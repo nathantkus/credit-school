@@ -1,0 +1,2069 @@
+{
+ "id": "a05",
+ "viz": {
+  "kind": "flow",
+  "title": "The transformer in five steps",
+  "cap": "One job, one mechanism, one stack, one window, and a look inside. Lesson 4 is the one you will use every week",
+  "nodes": [
+   {
+    "h": "The job",
+    "x": "Lesson 1: predict the next token, again and again",
+    "tone": "a"
+   },
+   {
+    "h": "The mechanism",
+    "x": "Lesson 2: attention lets tokens inform each other",
+    "tone": "b"
+   },
+   {
+    "h": "The stack",
+    "x": "Lesson 3: one block repeated, at real sizes",
+    "tone": "n"
+   },
+   {
+    "h": "The window",
+    "x": "Lesson 4: all the model sees for one answer",
+    "tone": "c"
+   },
+   {
+    "h": "The inside",
+    "x": "Lesson 5: what research can and cannot see",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a05-l1",
+   "big": "A language model does one thing: given the text so far, it gives every possible next token a probability. One token is picked and added, and it runs again. Everything it writes comes out of that loop.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Take away the chat window and a language model has one job. You hand it some text. It hands back a score for every [[token]] it knows: how likely is each one to come next? This is [[next-token-prediction|next-token prediction]], and it is the whole trick."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "The text so far, and one empty slot",
+     "cap": "Four tokens in. The model's entire output is a set of scores for what could fill the fifth",
+     "join": true,
+     "chips": [
+      {
+       "x": "The",
+       "tone": "n"
+      },
+      {
+       "x": " bank",
+       "tone": "n"
+      },
+      {
+       "x": " approved",
+       "tone": "n"
+      },
+      {
+       "x": " the",
+       "tone": "n"
+      },
+      {
+       "x": " ?",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Its answer: a chance for every token it knows",
+     "cap": "Example numbers for a toy list of eight tokens, so they add up to about 100%. A real model scores every token on a list of tens of thousands in the same way. The model does not choose",
+     "fmt": "pct",
+     "items": [
+      {
+       "label": "loan",
+       "v": 0.474,
+       "tone": "a"
+      },
+      {
+       "label": "application",
+       "v": 0.213,
+       "tone": "a"
+      },
+      {
+       "label": "request",
+       "v": 0.129,
+       "tone": "a"
+      },
+      {
+       "label": "merger",
+       "v": 0.071,
+       "tone": "b"
+      },
+      {
+       "label": "deal",
+       "v": 0.053,
+       "tone": "b"
+      },
+      {
+       "label": "budget",
+       "v": 0.035,
+       "tone": "b"
+      },
+      {
+       "label": "plan",
+       "v": 0.024,
+       "tone": "b"
+      },
+      {
+       "label": "banana",
+       "v": 0.002,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Something outside the network then picks one token from those [[token-probabilities|probabilities]], usually a likely one. That step is [[sampling]], and module 7 covers it. The picked token is glued to the end of the text, and the whole text goes back in for the next slot."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Writing is a loop, one token for each pass",
+     "cap": "Example. Each pass reads everything written so far and adds exactly one token",
+     "actors": [
+      {
+       "id": "app",
+       "h": "Your app",
+       "tone": "n"
+      },
+      {
+       "id": "m",
+       "h": "Model",
+       "tone": "a"
+      },
+      {
+       "id": "s",
+       "h": "Sampler",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "app",
+       "to": "m",
+       "x": "The bank approved the"
+      },
+      {
+       "from": "m",
+       "x": "Score every token on the list"
+      },
+      {
+       "from": "m",
+       "to": "s",
+       "x": "loan 47%, application 21%, request 13% and so on"
+      },
+      {
+       "from": "s",
+       "to": "m",
+       "x": "Picked: loan. The text is one token longer",
+       "dash": true
+      },
+      {
+       "from": "m",
+       "x": "Read all five tokens again and score again"
+      },
+      {
+       "from": "m",
+       "to": "s",
+       "x": "after 31%, to 22%, for 18% and so on"
+      },
+      {
+       "from": "s",
+       "to": "m",
+       "x": "Picked: after",
+       "dash": true
+      },
+      {
+       "from": "m",
+       "x": "Repeat until the token that means stop is picked"
+      },
+      {
+       "from": "m",
+       "to": "app",
+       "x": "The bank approved the loan after reviewing the file",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "A chat is a document being continued",
+     "x": "The model has no separate mode for answering questions. A chat app writes out a transcript: the instructions, your message, then a label that says the assistant speaks next. The model continues that text one token at a time. When an answer surprises you, ask what text it was continuing."
+    },
+    {
+     "t": "calc",
+     "title": "One token at a time takes time",
+     "x": "A reply cannot arrive faster than its tokens are written",
+     "inputs": [
+      {
+       "id": "reply",
+       "label": "Tokens in the reply",
+       "v": 400,
+       "fmt": "num",
+       "min": 50,
+       "max": 128000,
+       "step": 50,
+       "hint": "Quillbay's reader writes about 400 for each document"
+      },
+      {
+       "id": "speed",
+       "label": "Tokens written each second",
+       "v": 118,
+       "fmt": "num",
+       "min": 20,
+       "max": 400,
+       "step": 1,
+       "hint": "Measured for Claude Opus 5.5 at its maximum effort setting"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Time to write the reply",
+       "f": "reply / speed",
+       "fmt": "sec",
+       "key": true,
+       "expect": 3.39
+      },
+      {
+       "label": "About this many English words, at 1.8 tokens a word",
+       "f": "reply / 1.8",
+       "fmt": "num",
+       "expect": 222.2
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "How fast, how long",
+     "x": "As of December 2026, the measurement site Artificial Analysis clocked Claude Opus 5.5 writing 118 tokens a second at its maximum effort setting. Current Claude and OpenAI models may write up to 128,000 tokens in one reply, their [[max-output-tokens|output limit]]. Slide the calculator there: about 18 minutes. Apps soften the wait by showing text as it is written, called [[streaming-output|streaming]]. On current Anthropic, OpenAI and Gemini 4 price lists a [[output-tokens|written token]] also costs five times a read one."
+    },
+    {
+     "t": "h",
+     "x": "Why this is enough to look like reasoning"
+    },
+    {
+     "t": "p",
+     "x": "Predicting the next token sounds like the autocomplete on a phone. The difference is what it takes to do it well. To continue *wages on the W-2 are $84,000 and on the 1099 $6,000, so total income is*, a model has to add. To finish a contract clause it has to track who owes what. Training rewards whatever inner machinery makes the guess better."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "What good prediction forces a model to learn",
+     "cap": "Each level removes a little more error. The top one is where behavior that looks like reasoning comes from",
+     "top": "Hardest to predict",
+     "bottom": "Easiest to predict",
+     "layers": [
+      {
+       "h": "The situation",
+       "x": "Who wants what, what follows from what, what a careful writer would say next",
+       "tone": "a"
+      },
+      {
+       "h": "Facts about the world",
+       "x": "That a W-2 reports wages, that March comes before April",
+       "tone": "b"
+      },
+      {
+       "h": "Grammar and style",
+       "x": "A verb after its subject, a formal tone in a legal letter",
+       "tone": "c"
+      },
+      {
+       "h": "Spelling and word pieces",
+       "x": "Which tokens join up to make real words",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "It is not only looking one token ahead",
+     "x": "In 2025 Anthropic researchers traced what happens inside Claude 3.5 Haiku while it writes rhyming verse. They found that it picks the rhyme word first and then writes the line to reach it. The output is one token at a time. The computation behind each token can hold a plan. Lesson 5 comes back to this."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Likely is not the same as true",
+     "x": "The model is trained toward the likely next token, not the true one. Most of the time the two agree, which is why it is useful. Where they part, it writes something fluent and wrong in the same confident voice, a [[hallucination]]. So for each AI feature ask: what would make the right answer also the most likely continuation? Usually it is putting the facts on the page."
+    }
+   ],
+   "terms": [
+    "next-token-prediction",
+    "token-probabilities",
+    "sampling",
+    "token",
+    "output-tokens",
+    "max-output-tokens",
+    "streaming-output",
+    "hallucination"
+   ],
+   "quiz": [
+    {
+     "q": "In the bar chart, \"loan\" has a 47% chance. What does that number mean?",
+     "choices": [
+      "The model is 47% sure the sentence is true",
+      "47% of the reply has been written",
+      "If this text were continued many times, close to half the picks would be \"loan\"",
+      "The model has decided on \"loan\""
+     ],
+     "answer": 2,
+     "why": "The scores are chances for the next token only. They say nothing about truth, and nothing has been decided: a separate sampling step picks, and it could pick \"application\" on another run."
+    },
+    {
+     "q": "Quillbay's reader returns an employer name for a page where the name is torn off. Thinking in next tokens, what happened?",
+     "choices": [
+      "After the label for employer name, some name is the likely continuation, and nothing in the loop checks that it is true",
+      "The model looked the employer up in a database",
+      "The tokenizer added the name",
+      "The sampler ran out of tokens"
+     ],
+     "answer": 0,
+     "why": "The loop produces what usually follows the text so far. A field label is usually followed by a value, so a plausible value appears. Truth has to come from what is on the page and from checks outside the model."
+    },
+    {
+     "q": "A reply of 2,000 tokens takes about 17 seconds at 118 tokens a second. Ben wants it to feel faster without changing the model. Which helps most?",
+     "choices": [
+      "Send the prompt twice",
+      "Raise the output limit",
+      "Make the prompt longer",
+      "Show the tokens as they are written, and ask for a shorter reply"
+     ],
+     "answer": 3,
+     "why": "Writing time is tokens divided by speed. Streaming lets the user start reading at once, and fewer tokens means less to wait for. A higher limit or a longer prompt only adds work."
+    },
+    {
+     "q": "Which statement about a chat with a model is right?",
+     "choices": [
+      "The model stores your question, then looks up a matching answer",
+      "The app builds one long text and the model continues it token by token",
+      "The model writes the whole reply at once and reveals it slowly",
+      "The model searches the web for the nearest sentence"
+     ],
+     "answer": 1,
+     "why": "A chat is a transcript that the model keeps extending. There is no lookup and no finished reply held back: each token exists only after the pass that produced it."
+    }
+   ],
+   "practice": "Open any AI assistant and type the first half of a sentence from your own work, such as: The three documents a bank asks a new borrower for first are. Before you send it, write down the next five words you expect. Send it and compare. Then send the same text twice more and note what changed between the runs.",
+   "deeper": [
+    {
+     "label": "3Blue1Brown: transformers, the tech behind LLMs",
+     "url": "https://www.3blue1brown.com/lessons/gpt"
+    },
+    {
+     "label": "Andrej Karpathy: talks for a general audience",
+     "url": "https://karpathy.ai/"
+    }
+   ]
+  },
+  {
+   "id": "a05-l2",
+   "big": "Attention lets each token look back at every earlier token and take in the ones that matter to it. It is how a word gets its meaning from the words around it, and why transformers could be trained at scale.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Read this: *The loan was approved after the bank checked it.* You knew at once that *bank* is a lender and not a riverside, and that *it* is the loan. Nothing inside those two words told you. The other words did. A model needs a way to do the same, and that way is [[attention]]."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One sentence, two words that need help",
+     "cap": "Bank has two meanings, and it could point at either noun. The answers sit elsewhere in the sentence",
+     "join": true,
+     "chips": [
+      {
+       "x": "The",
+       "tone": "n"
+      },
+      {
+       "x": " loan",
+       "tone": "a"
+      },
+      {
+       "x": " was",
+       "tone": "n"
+      },
+      {
+       "x": " approved",
+       "tone": "n"
+      },
+      {
+       "x": " after",
+       "tone": "n"
+      },
+      {
+       "x": " the",
+       "tone": "n"
+      },
+      {
+       "x": " bank",
+       "tone": "c"
+      },
+      {
+       "x": " checked",
+       "tone": "n"
+      },
+      {
+       "x": " it",
+       "tone": "d"
+      },
+      {
+       "x": ".",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Each token starts with its [[embedding]] from module 4: for *bank*, a position between money and rivers. Attention lets it put one question to every earlier [[token]], *are you relevant to me?*, and pull in information from those that are. Afterwards its vector has moved. This *bank* now sits firmly with lenders."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Who looks at whom",
+     "cap": "Illustrative weights for one attention head. Read along a row: bank leans hardest on loan, so it becomes the lending kind of bank",
+     "corner": "This token",
+     "xlabel": "the token it looks at",
+     "ylabel": "the token being updated",
+     "xs": [
+      "loan",
+      "approved",
+      "after",
+      "bank",
+      "checked"
+     ],
+     "ys": [
+      "bank",
+      "checked",
+      "it"
+     ],
+     "cells": [
+      [
+       {
+        "x": "strong",
+        "tone": "a"
+       },
+       {
+        "x": "some",
+        "tone": "c"
+       },
+       {
+        "x": "faint"
+       },
+       {
+        "x": "itself",
+        "tone": "n"
+       },
+       {
+        "x": "not written yet",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "some",
+        "tone": "c"
+       },
+       {
+        "x": "faint"
+       },
+       {
+        "x": "faint"
+       },
+       {
+        "x": "strong",
+        "tone": "a"
+       },
+       {
+        "x": "itself",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "strong",
+        "tone": "a"
+       },
+       {
+        "x": "faint"
+       },
+       {
+        "x": "faint"
+       },
+       {
+        "x": "some",
+        "tone": "c"
+       },
+       {
+        "x": "some",
+        "tone": "c"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "It can only look back",
+     "x": "When a model writes, a token can look at everything before it and at nothing after it, because the rest does not exist yet. That is the cell marked *not written yet*. It is also why the order of a prompt matters: a question placed after a document can look at all of it."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "What \"it\" gathers, and what it becomes",
+     "cap": "Illustrative: the bottom row of the table, drawn. Arrows show where the token looks, and information flows back along them. Faint links are left out",
+     "nodes": [
+      {
+       "id": "loan",
+       "h": "loan",
+       "x": "The thing that was approved",
+       "col": 1,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "bank",
+       "h": "bank",
+       "x": "Who did the checking",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "chk",
+       "h": "checked",
+       "x": "An action that needs an object",
+       "col": 3,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "it",
+       "h": "it",
+       "x": "Before: a pointer to nothing yet",
+       "col": 2,
+       "row": 2,
+       "tone": "d"
+      },
+      {
+       "id": "res",
+       "h": "it, after attention",
+       "x": "Now carries: the loan that was approved",
+       "col": 2,
+       "row": 3,
+       "tone": "a"
+      }
+     ],
+     "edges": [
+      {
+       "from": "it",
+       "to": "loan",
+       "label": "strong"
+      },
+      {
+       "from": "it",
+       "to": "bank",
+       "label": "some"
+      },
+      {
+       "from": "it",
+       "to": "chk",
+       "label": "some"
+      },
+      {
+       "from": "it",
+       "to": "res",
+       "label": "becomes"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Many heads, many kinds of link"
+    },
+    {
+     "t": "p",
+     "x": "One pass of attention can follow only one kind of relationship. So each layer runs many passes side by side. Each is an [[attention-head|attention head]], free to learn its own job in training. Nobody hands out the jobs."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The kind of job a head can learn",
+     "cap": "Illustrative jobs, not findings from a real model. What a head ends up doing is learned in training and can only be found by study afterwards",
+     "cols": [
+      {
+       "h": "Pointer",
+       "tone": "a",
+       "x": "What does this pronoun stand for?",
+       "items": [
+        "\"it\" looks at \"loan\""
+       ]
+      },
+      {
+       "h": "Describer",
+       "tone": "b",
+       "x": "Which word does this one act on?",
+       "items": [
+        "\"approved\" looks at \"loan\""
+       ]
+      },
+      {
+       "h": "Neighbor",
+       "tone": "n",
+       "x": "What came just before?",
+       "items": [
+        "\"bank\" looks at \"the\""
+       ]
+      },
+      {
+       "h": "Labeller",
+       "tone": "c",
+       "x": "Which label owns this number?",
+       "items": [
+        "\"84,000\" looks at \"Wages\""
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The 2017 paper",
+     "x": "\"Attention Is All You Need\", posted on June 12, 2017 by Vaswani and seven co-authors, built a network on attention alone and named it the [[transformer|Transformer]]. Its base model had 6 layers with 8 heads each and 65 million [[parameter|parameters]]. It was built for translation, and it trained in about 12 hours on one machine with 8 [[gpu|graphics processors]] (GPUs)."
+    },
+    {
+     "t": "h",
+     "x": "Why this beat what came before"
+    },
+    {
+     "t": "p",
+     "x": "Before 2017 the standard design for language read the way you read aloud: one word at a time, carrying a running summary forward. Module 3 called it a [[recurrent-network|recurrent network]]."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Reading in a chain, against looking directly",
+     "cap": "The second column is why far more text could be used for training",
+     "cols": [
+      {
+       "h": "Recurrent network",
+       "tone": "n",
+       "x": "Read a word, update a summary, pass it on",
+       "items": [
+        "Word 1 reaches word 500 through 499 hand-offs",
+        "Early details fade along the way",
+        "Must run in order, so training is slow"
+       ]
+      },
+      {
+       "h": "Transformer",
+       "tone": "a",
+       "x": "Every token looks straight at every earlier one",
+       "items": [
+        "Word 1 is one step from word 500",
+        "Nothing has to survive a chain",
+        "All positions are trained at once on GPUs"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "The price of everyone looking at everyone",
+     "x": "Count every token against every token. Looking back only halves the total, and it grows the same way",
+     "inputs": [
+      {
+       "id": "tokens",
+       "label": "Tokens in the text",
+       "v": 8000,
+       "fmt": "num",
+       "min": 1000,
+       "max": 1000000,
+       "step": 1000,
+       "hint": "One Quillbay document is about 8,000"
+      }
+     ],
+     "outs": [
+      {
+       "id": "looks",
+       "label": "Looks, at most, for one head in one layer",
+       "f": "tokens * tokens",
+       "fmt": "compact",
+       "key": true,
+       "expect": 64000000
+      },
+      {
+       "label": "If the text doubles, the looks multiply by",
+       "f": "(2 * tokens) * (2 * tokens) / looks",
+       "fmt": "num",
+       "expect": 4
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Meaning comes from what is on the page",
+     "x": "Attention can only gather from tokens that are present. If the client's name, the tax year or the meaning of a term is not in the text the model was given, no head can find it, and the model fills the gap with a likely guess. And since every token looks at every other, doubling the text makes four times the work. Put in what matters. Leave out what does not."
+    }
+   ],
+   "terms": [
+    "attention",
+    "attention-head",
+    "transformer",
+    "embedding",
+    "recurrent-network",
+    "token",
+    "parameter",
+    "gpu"
+   ],
+   "quiz": [
+    {
+     "q": "In the table of who looks at whom, which earlier word does \"bank\" lean on most, and what does that do?",
+     "choices": [
+      "\"approved\", which makes it a verb",
+      "\"loan\", which pulls it toward its lending meaning",
+      "\"checked\", which tells it what happens next",
+      "\"after\", which fixes its place in time"
+     ],
+     "answer": 1,
+     "why": "The row for bank shows a strong weight on loan. Taking in information from loan moves the vector for bank toward the money sense. It cannot look at checked at all, because checked comes later in the sentence."
+    },
+    {
+     "q": "Staff type \"Is it complete?\" into the question box with no client file attached, and the answer is vague. In terms of attention, why?",
+     "choices": [
+      "The question is too short to tokenize",
+      "The model ran out of attention heads",
+      "Questions with pronouns are blocked",
+      "\"It\" has nothing on the page to point at, so no head can resolve it"
+     ],
+     "answer": 3,
+     "why": "Attention gathers only from tokens that are present. With no file in the text, the pronoun has no noun to attach to, and the model falls back on a generic continuation."
+    },
+    {
+     "q": "A prompt grows from 8,000 to 16,000 tokens. In the plain design, what happens to the amount of looking that attention has to do?",
+     "choices": [
+      "It becomes about four times as much",
+      "It doubles",
+      "It stays the same",
+      "It halves, because the text is spread thinner"
+     ],
+     "answer": 0,
+     "why": "Each token looks at each token, so the work is the token count multiplied by itself. Doubling the count multiplies the looks by four. Doubling is the tempting answer and it undercounts."
+    },
+    {
+     "q": "Why could transformers be trained on far more text than recurrent networks?",
+     "choices": [
+      "They need no training data",
+      "They use fewer parameters",
+      "Every position can be worked on at once on GPUs, where the older design had to go word by word",
+      "They skip rare words"
+     ],
+     "answer": 2,
+     "why": "A recurrent network must finish word 1 before word 2. A transformer handles all positions of a text together, which suits chips built to do many sums at the same moment. The number of parameters is not the reason."
+    }
+   ],
+   "practice": "Take one sentence from a real client email that contains \"it\", \"they\" or \"this\". Draw an arrow from each of those words to the word it stands for. Then find an email where the word it stands for is in an earlier message, not this one. That second kind is what a model cannot resolve unless your product puts the earlier message on the page.",
+   "deeper": [
+    {
+     "label": "Attention Is All You Need, the 2017 paper",
+     "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+     "label": "3Blue1Brown: transformers, the tech behind LLMs",
+     "url": "https://www.3blue1brown.com/lessons/gpt"
+    }
+   ]
+  },
+  {
+   "id": "a05-l3",
+   "big": "A transformer is one block repeated many times. Each block lets tokens share information, then lets each token work alone, and adds the result to a running record. From model to model, what changes is mostly size.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Lessons 1 and 2 gave you the job, predict the next token, and the key move, attention. This lesson shows how a [[transformer]] stacks those pieces in [[neural-layer|layers]], and how big the real thing is. You will never tune these parts. Knowing them lets you read a model card, the fact sheet a lab publishes for a model."
+    },
+    {
+     "t": "viz",
+     "kind": "net",
+     "title": "The 2017 base Transformer, drawn small",
+     "cap": "Each column is a layer. A real layer holds 512 numbers for every token, not five dots. The last column gives one score for each token on the list of about 37,000",
+     "layers": [
+      {
+       "h": "Token vectors",
+       "x": "512 numbers each",
+       "n": 5,
+       "tone": "n"
+      },
+      {
+       "h": "Block 1",
+       "x": "attention, then feed-forward",
+       "n": 5,
+       "tone": "a"
+      },
+      {
+       "h": "Block 2",
+       "x": "same shape",
+       "n": 5,
+       "tone": "a"
+      },
+      {
+       "h": "Three more blocks",
+       "x": "same again",
+       "n": 5,
+       "tone": "a"
+      },
+      {
+       "h": "Block 6",
+       "x": "last refinement",
+       "n": 5,
+       "tone": "a"
+      },
+      {
+       "h": "Scores",
+       "x": "one per token",
+       "n": 8,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "One block, two moves"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Each block reads the stream and adds to it",
+     "cap": "Nothing is overwritten. Each part adds its contribution to the running record, so early information can survive to the top",
+     "nodes": [
+      {
+       "id": "in",
+       "h": "Stream in",
+       "x": "What is known about this token so far",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "att",
+       "h": "Attention",
+       "x": "Gathers from other tokens",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "mid",
+       "h": "Stream",
+       "x": "Now with context added",
+       "col": 3,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "ff",
+       "h": "Feed-forward",
+       "x": "Works on this token alone",
+       "col": 4,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "out",
+       "h": "Stream out",
+       "x": "On to the next block",
+       "col": 5,
+       "row": 2,
+       "tone": "n"
+      }
+     ],
+     "edges": [
+      {
+       "from": "in",
+       "to": "att",
+       "label": "reads"
+      },
+      {
+       "from": "att",
+       "to": "mid",
+       "label": "adds"
+      },
+      {
+       "from": "mid",
+       "to": "ff",
+       "label": "reads"
+      },
+      {
+       "from": "ff",
+       "to": "out",
+       "label": "adds"
+      },
+      {
+       "from": "in",
+       "to": "mid"
+      },
+      {
+       "from": "mid",
+       "to": "out"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The running record is the [[residual-stream|residual stream]]: one list of numbers (a vector) for each token, which every block reads and adds to. [[attention|Attention]] is the only step where tokens exchange information. The [[feed-forward-layer|feed-forward layer]] then works on each token alone. Much of what a model knows as fact appears to be stored there."
+    },
+    {
+     "t": "h",
+     "x": "Order has to be added"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Same tokens, different order, different meaning",
+     "cap": "Attention by itself treats the tokens as a bag with no order. The small number is the position stamped on each token before block 1",
+     "rows": [
+      {
+       "h": "Sentence A",
+       "chips": [
+        {
+         "x": "The",
+         "tone": "n",
+         "sub": 1
+        },
+        {
+         "x": " bank",
+         "tone": "c",
+         "sub": 2
+        },
+        {
+         "x": " paid",
+         "tone": "n",
+         "sub": 3
+        },
+        {
+         "x": " Sam",
+         "tone": "a",
+         "sub": 4
+        }
+       ]
+      },
+      {
+       "h": "Sentence B",
+       "chips": [
+        {
+         "x": "Sam",
+         "tone": "a",
+         "sub": 1
+        },
+        {
+         "x": " paid",
+         "tone": "n",
+         "sub": 2
+        },
+        {
+         "x": " the",
+         "tone": "n",
+         "sub": 3
+        },
+        {
+         "x": " bank",
+         "tone": "c",
+         "sub": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Attention has no built-in sense of first and last. So before the first block, each token's vector is marked with where it sits. This is [[positional-encoding|positional encoding]], and it is how the model tells who paid whom."
+    },
+    {
+     "t": "h",
+     "x": "Real sizes"
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "Parameters in a large model of its day",
+     "cap": "Published counts only. Each gridline is ten times the one below. From 65 million to 2.8 trillion is about 43,000 times as many",
+     "log": true,
+     "fmt": "compact",
+     "xname": "Model",
+     "x": [
+      "2017 base",
+      "2017 big",
+      "2020 GPT-3",
+      "2026 Kimi K3.1 Pro"
+     ],
+     "series": [
+      {
+       "name": "Parameters",
+       "tone": "a",
+       "vals": [
+        65000000,
+        213000000,
+        175000000000,
+        2800000000000
+       ]
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "",
+      "2017 base Transformer",
+      "Later models"
+     ],
+     "rows": [
+      [
+       "Parameters",
+       "65 million",
+       "2.8 trillion in Kimi K3.1 Pro, with 104 billion active for any one token"
+      ],
+      [
+       "Blocks stacked",
+       "6",
+       "More, but with no checked count to quote here"
+      ],
+      [
+       "Token list",
+       "About 37,000",
+       "128,000 in Llama 3 (2024)"
+      ],
+      [
+       "Training text",
+       "4.5 million sentence pairs",
+       "Over 15 trillion tokens for Llama 3 (2024)"
+      ],
+      [
+       "Training hardware",
+       "8 GPUs on one machine",
+       "Two clusters of 24,000 GPUs each for Llama 3"
+      ]
+     ],
+     "note": "As of December 2026. The later column uses models whose sizes are published. The Anthropic, OpenAI and Google model pages read for this course give context sizes and prices, and no parameter counts. Kimi K3.1 Pro is the top-ranked model with published weights on the Artificial Analysis index. GPUs are graphics processors, the chips models are trained on."
+    },
+    {
+     "t": "calc",
+     "title": "From parameters to a file size",
+     "x": "Parameters, times the bits stored for each, divided by 8",
+     "inputs": [
+      {
+       "id": "params",
+       "label": "Parameters, in billions",
+       "v": 27,
+       "fmt": "num",
+       "min": 1,
+       "max": 2800,
+       "step": 1,
+       "hint": "27 is a model that runs on a laptop"
+      },
+      {
+       "id": "bits",
+       "label": "Bits stored for each parameter",
+       "v": 16,
+       "fmt": "num1",
+       "min": 4,
+       "max": 16,
+       "step": 0.5,
+       "hint": "16 is full size. 4.5 is a common compressed format"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Size of the model file",
+       "f": "params * bits / 8",
+       "fmt": "gb",
+       "key": true,
+       "expect": 54
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "What the numbers mean in practice",
+     "x": "As of December 2026, current Claude, GPT-6 and Gemini 4 models each read about 1,000,000 tokens in one request, their [[context-window|context window]]. Set the calculator to 2,800 billion [[parameter|parameters]] at 16 bits: 5,600 GB, far beyond any desk machine. A 27 billion parameter model at 4.5 bits is about 15 GB, small enough for a well-equipped laptop."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The design is public and small ones are cheap",
+     "x": "The recipe is not a secret. As of December 2026, Andrej Karpathy's open nanochat project trains a working model at the level of GPT-2 for about $48 in roughly 2 hours on a rented machine with 8 GPUs. What separates a frontier model is scale: data, chips and money."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Size is the dial that matters to you",
+     "x": "The design is nearly the same in every language model you can buy. What differs is size, and size sets the trade: a bigger stack is more capable, slower and costs more for each token. So the useful question is never how the model works inside. It is: what is the smallest model that passes our tests? Module 6 covers the sizes the labs sell."
+    }
+   ],
+   "terms": [
+    "transformer",
+    "residual-stream",
+    "feed-forward-layer",
+    "attention",
+    "positional-encoding",
+    "parameter",
+    "neural-layer",
+    "context-window"
+   ],
+   "quiz": [
+    {
+     "q": "In the block diagram, which part is the only place where one token learns anything about another token?",
+     "choices": [
+      "The feed-forward layer",
+      "The stream going out",
+      "Attention",
+      "The scores at the end"
+     ],
+     "answer": 2,
+     "why": "Attention gathers from other tokens. The feed-forward layer works on one token at a time, and the stream only carries what the two parts have added."
+    },
+    {
+     "q": "A model card says a model has 12 billion parameters stored at 16 bits each. Roughly how big is the file?",
+     "choices": [
+      "About 3 GB",
+      "About 24 GB",
+      "About 96 GB",
+      "About 192 GB"
+     ],
+     "answer": 1,
+     "why": "12 billion times 16 bits, divided by 8 bits in a byte, is 24 billion bytes, or 24 GB. 192 forgets to divide by 8, and 3 divides twice."
+    },
+    {
+     "q": "An engineer says two candidate models are both transformers with the same context window, but one has ten times the parameters. What should you expect?",
+     "choices": [
+      "They will behave the same, since the design is the same",
+      "The smaller one is always more accurate",
+      "The larger one cannot read images",
+      "The larger one is likely more capable, slower and more costly for each token, so test whether the smaller one passes"
+     ],
+     "answer": 3,
+     "why": "The design is shared. Size is the difference, and it buys capability at a cost in speed and price. The decision is made by testing the smaller model on your own task first."
+    },
+    {
+     "q": "Without position information, which pair of sentences could a transformer not tell apart?",
+     "choices": [
+      "\"The bank paid Sam\" and \"Sam paid the bank\"",
+      "\"The bank paid Sam\" and \"The bank paid Ben\"",
+      "\"The bank paid Sam\" and \"The bank sued Sam\"",
+      "\"The bank paid Sam\" and \"The bank paid Sam twice\""
+     ],
+     "answer": 0,
+     "why": "Those two use exactly the same tokens in a different order. Attention alone sees the same bag of tokens. The other pairs differ in the tokens themselves, so they can be told apart without position."
+    }
+   ],
+   "practice": "Find the public documentation page or model card for a model your product uses or could use. Write down every size it states: parameters, context window, output limit, token list. For each number the page does not give, write \"not published\". Take the list to your engineer and ask which of these numbers has ever changed a decision.",
+   "deeper": [
+    {
+     "label": "3Blue1Brown: how feed-forward layers might store facts",
+     "url": "https://www.3blue1brown.com/lessons/mlp"
+    },
+    {
+     "label": "Andrej Karpathy: Neural Networks, Zero to Hero",
+     "url": "https://karpathy.ai/zero-to-hero.html"
+    }
+   ]
+  },
+  {
+   "id": "a05-l4",
+   "big": "The context window is everything the model can see for one answer: instructions, history, documents, tool results and the answer itself. It has a fixed size, nothing outside it exists for the model, and nothing is remembered afterwards.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A staff user at Alder & Finch types into Quillbay's question box: *did we get all four quarterly statements for Sam Rivera?* The model that answers knows nothing about Sam. Everything it will use has to be laid in front of it, as one long line of tokens, for this one call. That line is the [[context-window|context window]]."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One call, as the model sees it",
+     "cap": "Example. To the model this is one unbroken line of tokens. The row labels are there for you",
+     "join": true,
+     "rows": [
+      {
+       "h": "System prompt",
+       "chips": [
+        {
+         "x": "You",
+         "tone": "a"
+        },
+        {
+         "x": " are",
+         "tone": "a"
+        },
+        {
+         "x": " Quillbay",
+         "tone": "a"
+        },
+        {
+         "x": "'s",
+         "tone": "a"
+        },
+        {
+         "x": " file",
+         "tone": "a"
+        },
+        {
+         "x": " assistant",
+         "tone": "a"
+        },
+        {
+         "x": ".",
+         "tone": "a"
+        },
+        {
+         "x": " Answer",
+         "tone": "a"
+        },
+        {
+         "x": " only",
+         "tone": "a"
+        },
+        {
+         "x": " from",
+         "tone": "a"
+        },
+        {
+         "x": " the",
+         "tone": "a"
+        },
+        {
+         "x": " documents",
+         "tone": "a"
+        },
+        {
+         "x": " ...",
+         "tone": "a"
+        }
+       ],
+       "x": "Standing instructions, sent every time"
+      },
+      {
+       "h": "Tools",
+       "chips": [
+        {
+         "x": "search",
+         "tone": "c"
+        },
+        {
+         "x": "_",
+         "tone": "c"
+        },
+        {
+         "x": "files",
+         "tone": "c"
+        },
+        {
+         "x": "(",
+         "tone": "c"
+        },
+        {
+         "x": "client",
+         "tone": "c"
+        },
+        {
+         "x": ",",
+         "tone": "c"
+        },
+        {
+         "x": " year",
+         "tone": "c"
+        },
+        {
+         "x": ")",
+         "tone": "c"
+        },
+        {
+         "x": " ...",
+         "tone": "c"
+        }
+       ],
+       "x": "Descriptions of what it may call"
+      },
+      {
+       "h": "History",
+       "chips": [
+        {
+         "x": "Staff",
+         "tone": "n"
+        },
+        {
+         "x": ":",
+         "tone": "n"
+        },
+        {
+         "x": " Which",
+         "tone": "n"
+        },
+        {
+         "x": " forms",
+         "tone": "n"
+        },
+        {
+         "x": " are",
+         "tone": "n"
+        },
+        {
+         "x": " missing",
+         "tone": "n"
+        },
+        {
+         "x": "?",
+         "tone": "n"
+        },
+        {
+         "x": " ...",
+         "tone": "n"
+        }
+       ],
+       "x": "Earlier turns, sent again"
+      },
+      {
+       "h": "Documents",
+       "chips": [
+        {
+         "x": "Statement",
+         "tone": "b"
+        },
+        {
+         "x": " period",
+         "tone": "b"
+        },
+        {
+         "x": ":",
+         "tone": "b"
+        },
+        {
+         "x": " Jan",
+         "tone": "b"
+        },
+        {
+         "x": " 1",
+         "tone": "b"
+        },
+        {
+         "x": " to",
+         "tone": "b"
+        },
+        {
+         "x": " Mar",
+         "tone": "b"
+        },
+        {
+         "x": " 31",
+         "tone": "b"
+        },
+        {
+         "x": " ...",
+         "tone": "b"
+        }
+       ],
+       "x": "The pages it needs, pasted in"
+      },
+      {
+       "h": "Answer",
+       "chips": [
+        {
+         "x": "Three",
+         "tone": "d"
+        },
+        {
+         "x": " of",
+         "tone": "d"
+        },
+        {
+         "x": " four",
+         "tone": "d"
+        },
+        {
+         "x": ".",
+         "tone": "d"
+        },
+        {
+         "x": " The",
+         "tone": "d"
+        }
+       ],
+       "x": "What it has written so far counts too"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The first row is the [[system-prompt|system prompt]]: standing instructions your team wrote. The second describes each [[tool-definition|tool]], an action the model may ask your code to run. The user types neither, and both are sent, and paid for, on every call."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Where the tokens go in that call",
+     "cap": "Example built on Quillbay's 8,000 tokens a document. 44,000 tokens in all, and the four statements are nearly three quarters of it",
+     "fmt": "tok",
+     "segs": [
+      {
+       "label": "System prompt",
+       "v": 2000,
+       "tone": "a"
+      },
+      {
+       "label": "Tool descriptions",
+       "v": 3000,
+       "tone": "c"
+      },
+      {
+       "label": "History",
+       "v": 6000,
+       "tone": "n"
+      },
+      {
+       "label": "Four statements",
+       "v": 32000,
+       "tone": "b"
+      },
+      {
+       "label": "Room for the answer",
+       "v": 1000,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Nothing is remembered between calls"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "The app sends the whole conversation again on every turn",
+     "cap": "The model is the same frozen file on every call. The memory lives in your app",
+     "actors": [
+      {
+       "id": "u",
+       "h": "Staff user",
+       "tone": "n"
+      },
+      {
+       "id": "a",
+       "h": "Quillbay app",
+       "tone": "a"
+      },
+      {
+       "id": "m",
+       "h": "Model",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "u",
+       "to": "a",
+       "x": "Question 1"
+      },
+      {
+       "from": "a",
+       "to": "m",
+       "x": "System prompt, documents, question 1"
+      },
+      {
+       "from": "m",
+       "to": "a",
+       "x": "Answer 1",
+       "dash": true
+      },
+      {
+       "from": "m",
+       "x": "Keeps nothing"
+      },
+      {
+       "from": "u",
+       "to": "a",
+       "x": "Question 2: and for last year?"
+      },
+      {
+       "from": "a",
+       "x": "Rebuilds the page from its own database"
+      },
+      {
+       "from": "a",
+       "to": "m",
+       "x": "System prompt, documents, question 1, answer 1, question 2"
+      },
+      {
+       "from": "m",
+       "to": "a",
+       "x": "Answer 2",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "This is why the second question in a chat costs more than the first: the [[conversation-history|history]] is sent again. It is also why a model can seem to forget. If the app trims old turns to save room, those turns are gone for the model."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What exists for the model, and what does not",
+     "cap": "The right column is a list of jobs for your product, not for the model",
+     "cols": [
+      {
+       "h": "In the window",
+       "tone": "a",
+       "x": "Seen on this call",
+       "items": [
+        "The system prompt",
+        "Tool descriptions and tool results",
+        "The turns the app chose to send again",
+        "The documents the app pasted in",
+        "The answer written so far"
+       ]
+      },
+      {
+       "h": "Not in the window",
+       "tone": "n",
+       "x": "Invisible unless your code puts it in",
+       "items": [
+        "Yesterday's conversation",
+        "The rest of your database",
+        "Pages 5 to 40 of a file, if only 1 to 4 were sent",
+        "Anything that happened after the model was trained",
+        "Other clients' files"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Memory features are notes, replayed",
+     "x": "Products with a [[model-memory|memory]] feature work the same way. Anthropic's November 2026 account of agent memory is plain about it: today's memory products save notes and feed them back in as text, and the model's weights do not change. It also lists the catch: a wrong or outdated note can persist."
+    },
+    {
+     "t": "h",
+     "x": "How big, and the limits of big"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Context windows, December 2026",
+     "cap": "As of December 2026, from each provider's own pages. A million tokens is roughly 555,000 English words on current Claude models",
+     "fmt": "compact",
+     "items": [
+      {
+       "label": "Local model run with Ollama, default",
+       "v": 4096,
+       "tone": "n"
+      },
+      {
+       "label": "Qwen3.8-27B, an open model for a laptop",
+       "v": 262144,
+       "tone": "n"
+      },
+      {
+       "label": "Grok 4.7",
+       "v": 500000,
+       "tone": "b"
+      },
+      {
+       "label": "Claude, all four current models",
+       "v": 1000000,
+       "tone": "a"
+      },
+      {
+       "label": "Gemini 4 Carbon",
+       "v": 1048576,
+       "tone": "a"
+      },
+      {
+       "label": "OpenAI GPT-6 family",
+       "v": 1050000,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "widget",
+     "name": "contextWindow"
+    },
+    {
+     "t": "p",
+     "x": "In the simulator, set the window to 1M, tokens a page to 2,000 (Quillbay's figure) and document pages to 400. A hundred Quillbay documents fit, with room to spare. Fitting is not the same as working well, for three reasons."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Accuracy.** Anthropic warns that accuracy and recall fall as the token count grows, an effect it calls [[context-rot|context rot]]",
+      "**Money.** Every token is paid for on every call, and some price lists charge more for each token once a prompt is long",
+      "**Time.** More to read means a longer wait before the first word of the answer"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Long prompts, as priced and as advised",
+     "x": "As of December 2026: Claude Haiku 5.5 costs five times as much for each token once a prompt passes 100,000 tokens, and OpenAI bills requests over 272,000 [[input-tokens|input tokens]] at higher rates. Anthropic's advice for long documents is to put them at the top and the question at the end, which improved answer quality by up to 30% in its tests."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "First ask what was on the page",
+     "x": "When an AI feature gives a wrong answer, do not start with the model. Ask to see the exact window for that call. Was the fact it needed in there? Was it buried under 200 pages that were not needed? Many failures are failures of what was put in the window, and that part is yours to design. Module 8 calls the craft [[context-engineering|context engineering]]."
+    }
+   ],
+   "terms": [
+    "context-window",
+    "system-prompt",
+    "conversation-history",
+    "context-rot",
+    "model-memory",
+    "tool-definition",
+    "input-tokens",
+    "context-engineering"
+   ],
+   "quiz": [
+    {
+     "q": "In the bar of where the tokens go, which change would shrink that call the most?",
+     "choices": [
+      "Shorten the system prompt by half",
+      "Drop the tool descriptions",
+      "Allow a shorter answer",
+      "Send only the statement pages that bear on the question, not all four whole documents"
+     ],
+     "answer": 3,
+     "why": "The four statements are 32,000 of the 44,000 tokens. Halving the system prompt saves 1,000 and dropping the tools saves 3,000. The big lever is almost always the documents."
+    },
+    {
+     "q": "A staff user says: \"I told it yesterday that this client files jointly, and today it has no idea.\" What is the most likely explanation?",
+     "choices": [
+      "Yesterday's conversation was not put into today's window, and the model keeps nothing itself",
+      "The model was retrained overnight and lost the fact",
+      "The context window shrank",
+      "The fact was too short to be stored"
+     ],
+     "answer": 0,
+     "why": "A model carries nothing from one call to the next. Unless the app saves the fact and sends it again, it does not exist for today's call. Nothing is retrained between chats."
+    },
+    {
+     "q": "Ben proposes pasting a client's entire 400-page file into every question. At Quillbay's 2,000 tokens a page that is 800,000 tokens, which fits in a window of a million. What is the best response?",
+     "choices": [
+      "Good plan: if it fits, the model reads it all equally well",
+      "It will not fit, so the idea fails",
+      "It fits, but accuracy tends to fall, every call pays for all of it and answers slow down, so send what the question needs",
+      "It fits, and long prompts are cheaper for each token"
+     ],
+     "answer": 2,
+     "why": "A window is a limit, not a target. Anthropic warns that accuracy and recall drop as the token count grows, and all 800,000 tokens are billed on each call: $2.40 a question at Quillbay's example price of $3 for a million. Some price lists also charge more for long prompts."
+    },
+    {
+     "q": "In the sequence figure, why is the message in step 7 longer than the one in step 2?",
+     "choices": [
+      "The model asked for more detail",
+      "The app has to send the first question and answer again along with the new question",
+      "The documents grew overnight",
+      "Step 7 includes the model's memory of step 3"
+     ],
+     "answer": 1,
+     "why": "The model kept nothing after step 3, so the app rebuilds the full conversation and sends it all. The model has no memory of its own to include."
+    }
+   ],
+   "practice": "Pick one AI feature in your product. Ask your engineer to save the complete input for one real call, exactly as it was sent, and to tell you the token count of each part: instructions, tools, history, documents. Draw it as one bar split into those parts. Circle the largest part and ask whether all of it was needed for that answer.",
+   "deeper": [
+    {
+     "label": "Anthropic: context windows",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "label": "Anthropic: effective context engineering for AI agents",
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    }
+   ]
+  },
+  {
+   "id": "a05-l5",
+   "big": "Researchers can now trace some of the steps a model takes inside. They have found concepts, plans and odd ways of doing sums, and that a model's account of its own thinking can be wrong. Most of it is unmapped.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A trained model is a file of numbers. Nobody wrote the rules inside it, so nobody can simply read them off. [[interpretability|Interpretability]] is the research that tries: it opens the model up while it runs and asks which patterns inside did the work."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "From raw numbers to a readable map",
+     "cap": "Anthropic's 2025 circuit tracing work drew maps like the last box for Claude 3.5 Haiku, and called the method an AI microscope",
+     "nodes": [
+      {
+       "h": "Activity",
+       "x": "Numbers inside the model change as it reads",
+       "tone": "n"
+      },
+      {
+       "h": "Features",
+       "x": "Patterns of activity that each stand for one idea",
+       "tone": "b"
+      },
+      {
+       "h": "Circuits",
+       "x": "Features linked in steps that carry out one move",
+       "tone": "a"
+      },
+      {
+       "h": "Attribution graph",
+       "x": "A map of the steps behind one answer",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "On March 27, 2025 Anthropic published what the microscope saw inside Claude 3.5 Haiku: features traced into [[circuit|circuits]], each drawn as an [[attribution-graph|attribution graph]]. Three findings are worth knowing. Each is established in the sense that it is published with its method, by one lab, on one model."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Finding 1: it settles on the rhyme before it writes the line",
+     "cap": "Illustrative couplet. The finding is Anthropic's: the model picks the rhyme word first, then writes toward it",
+     "join": true,
+     "rows": [
+      {
+       "h": "Line 1, given",
+       "chips": [
+        {
+         "x": "The",
+         "tone": "n"
+        },
+        {
+         "x": " file",
+         "tone": "n"
+        },
+        {
+         "x": " was",
+         "tone": "n"
+        },
+        {
+         "x": " late",
+         "tone": "n"
+        },
+        {
+         "x": ",",
+         "tone": "n"
+        },
+        {
+         "x": " the",
+         "tone": "n"
+        },
+        {
+         "x": " client",
+         "tone": "n"
+        },
+        {
+         "x": " made",
+         "tone": "n"
+        },
+        {
+         "x": " a",
+         "tone": "n"
+        },
+        {
+         "x": " fuss",
+         "tone": "c"
+        }
+       ]
+      },
+      {
+       "h": "Chosen first",
+       "chips": [
+        {
+         "x": " bus",
+         "tone": "a"
+        }
+       ],
+       "x": "Picked before line 2 begins"
+      },
+      {
+       "h": "Line 2, written after",
+       "chips": [
+        {
+         "x": "so",
+         "tone": "n"
+        },
+        {
+         "x": " Sam",
+         "tone": "n"
+        },
+        {
+         "x": " sent",
+         "tone": "n"
+        },
+        {
+         "x": " it",
+         "tone": "n"
+        },
+        {
+         "x": " over",
+         "tone": "n"
+        },
+        {
+         "x": " on",
+         "tone": "n"
+        },
+        {
+         "x": " the",
+         "tone": "n"
+        },
+        {
+         "x": " bus",
+         "tone": "a"
+        }
+       ],
+       "x": "Built to arrive at that word"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Finding 2: a sum runs on two paths, and the model describes a third",
+     "cap": "Illustrative sum. The finding is Anthropic's: two paths were traced inside the model. The carrying method is what it said when asked, and is not what it did",
+     "nodes": [
+      {
+       "id": "q",
+       "h": "36 plus 59",
+       "x": "The question",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "r",
+       "h": "Path 1: rough size",
+       "x": "Somewhere in the nineties",
+       "col": 2,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "d",
+       "h": "Path 2: last digit",
+       "x": "6 and 9 give a number ending in 5",
+       "col": 2,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "a",
+       "h": "95",
+       "x": "The two paths combine",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "s",
+       "h": "Asked how it did it",
+       "x": "Says: I added the ones and carried the 1",
+       "col": 4,
+       "row": 2,
+       "tone": "d"
+      }
+     ],
+     "edges": [
+      {
+       "from": "q",
+       "to": "r"
+      },
+      {
+       "from": "q",
+       "to": "d"
+      },
+      {
+       "from": "r",
+       "to": "a"
+      },
+      {
+       "from": "d",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "s",
+       "label": "asked",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Finding 3: the same [[feature|features]] are active for *the opposite of small* whatever language the question is in. Concepts are shared across languages. The sum shows the catch that matters most for a product. A model's explanation of its own method is one more piece of predicted text, not a readout. That is why [[self-report]] is weak evidence."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "How often written reasoning admitted using a planted hint",
+     "cap": "Anthropic test, April 2025. The models were given a hint and used it. Their written reasoning owned up to it in a minority of cases",
+     "fmt": "pct0",
+     "ref": {
+      "v": 1,
+      "label": "Every time"
+     },
+     "items": [
+      {
+       "label": "Claude 3.7 Sonnet",
+       "v": 0.25,
+       "tone": "a"
+      },
+      {
+       "label": "DeepSeek R1",
+       "v": 0.39,
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Known, claimed and not known"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Where interpretability stands, December 2026",
+     "cap": "From Anthropic's and OpenAI's own publications. The middle column rests on one lab's early reports",
+     "cols": [
+      {
+       "h": "Established",
+       "tone": "a",
+       "x": "Published findings and stated practice",
+       "items": [
+        "Concepts shared across languages",
+        "Planning ahead in rhymes",
+        "Two-path addition, described wrongly by the model itself",
+        "Tools that turn internal states into plain text (2026)",
+        "Monitors that read internal activity, in use at Anthropic and described by OpenAI"
+       ]
+      },
+      {
+       "h": "Claimed",
+       "tone": "c",
+       "x": "One lab, early results",
+       "items": [
+        "Finding the mechanism behind a specific bad behavior \"is proving tractable\"",
+        "Watching written reasoning may work less well as models reason less visibly"
+       ]
+      },
+      {
+       "h": "Not known",
+       "tone": "n",
+       "x": "Limits the researchers state",
+       "items": [
+        "A full breakdown of a whole model",
+        "Most of the computation: the method captures only a fraction",
+        "How to do it fast: hours of human effort for a prompt of tens of words",
+        "Whether it can be a main line of defense"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Already used as a second check",
+     "x": "Some of this has left the lab. Anthropic says tools that decode a model's internal states now run inside monitoring systems in production. OpenAI describes training activation classifiers: monitors that read a model's internal activity to detect and interrupt rule-breaking behavior as it happens."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The field's own verdict",
+     "x": "As of December 2026, Anthropic's interpretability team says it has moved away from trying to map a whole model and toward safety uses it expects to matter within 6 to 18 months. In its own words, white-box methods, meaning ones that look inside the model, are \"not yet reliable enough to serve as a primary line of defense\"."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "The model's story is not the audit trail",
+     "x": "When a bank asks how your product reached an answer, a demand often called [[explainability]], the model's own explanation is not the answer. What you can stand behind is what you control and record: the exact input, the source page each field came from, the checks your code ran, and your test results. Interpretability is real science and worth following. It is not yet a control you can buy."
+    }
+   ],
+   "terms": [
+    "interpretability",
+    "feature",
+    "circuit",
+    "attribution-graph",
+    "self-report",
+    "explainability"
+   ],
+   "quiz": [
+    {
+     "q": "Dale Whitcombe at Harlow Regional Bank asks how Quillbay can show why a field was read as $84,000. Which answer holds up?",
+     "choices": [
+      "We ask the model to explain its reasoning and store what it says",
+      "We keep the source page and where on it the value sits, the checks that ran, and our test results",
+      "Interpretability tools show us the circuit behind every answer",
+      "The reader is 97% accurate, so no explanation is needed"
+     ],
+     "answer": 1,
+     "why": "Evidence you record and control stands up. A model's account of its own method is weak evidence: research has caught one describing a method it did not use. Circuit tracing takes hours for a short prompt and is not a product feature."
+    },
+    {
+     "q": "In the figure of the sum, which box shows something the model did not do?",
+     "choices": [
+      "Path 1: rough size",
+      "Path 2: last digit",
+      "The two paths combine",
+      "The carrying method it described when asked"
+     ],
+     "answer": 3,
+     "why": "The two paths and their combination were traced inside the model. The carry-the-1 description is what it wrote when asked, and it does not match the traced computation."
+    },
+    {
+     "q": "A vendor's deck says: \"Our AI is fully interpretable. We can see exactly why it makes every decision.\" Given where research stood in December 2026, how should you treat this?",
+     "choices": [
+      "With doubt: published methods capture only a fraction of a model's computation and take hours for a short prompt",
+      "As settled: all frontier models are now fully mapped",
+      "As irrelevant: nobody studies the inside of models",
+      "As proof that the vendor trained its own model"
+     ],
+     "answer": 0,
+     "why": "The researchers themselves say a full breakdown of a whole model has been hard and that their methods are not yet reliable enough to be a primary defense. Ask the vendor what exactly it records for each decision."
+    },
+    {
+     "q": "Which of these sits in the Claimed column, not yet established?",
+     "choices": [
+      "The model picks a rhyme word before writing the line",
+      "The same features are active across languages",
+      "Finding the mechanism behind specific bad behaviors is proving tractable",
+      "The model adds along two paths"
+     ],
+     "answer": 2,
+     "why": "The tractability statement is Anthropic's own early assessment in a December 2026 update. The other three are published findings with their methods shown."
+    }
+   ],
+   "practice": "Ask an AI assistant to add two three-digit numbers, then ask it how it worked the answer out. Write its explanation down. Beside it, write one sentence on why this lesson treats that explanation as weak evidence of what happened inside. Then list three things your own product records that would be better evidence of how an answer was reached.",
+   "deeper": [
+    {
+     "label": "Anthropic: tracing the thoughts of a large language model",
+     "url": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    },
+    {
+     "label": "Anthropic interpretability team: priorities update, December 2026",
+     "url": "https://transformer-circuits.pub/2026/priorities-update/index.html"
+    },
+    {
+     "label": "Anthropic: reasoning models do not always say what they think",
+     "url": "https://www.anthropic.com/research/reasoning-models-dont-say-think"
+    }
+   ]
+  }
+ ]
+}

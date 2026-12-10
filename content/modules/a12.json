@@ -1,0 +1,1825 @@
+{
+ "id": "a12",
+ "viz": {
+  "kind": "flow",
+  "title": "From a feeling to a habit",
+  "cap": "Five lessons that turn \"it looks good\" into a number a release depends on",
+  "nodes": [
+   {
+    "h": "Why evals",
+    "x": "Lesson 1: a number in place of an impression",
+    "tone": "n"
+   },
+   {
+    "h": "The test set",
+    "x": "Lesson 2: real cases with checked answers",
+    "tone": "b"
+   },
+   {
+    "h": "Scoring",
+    "x": "Lesson 3: graders, misses and false alarms",
+    "tone": "c"
+   },
+   {
+    "h": "The habit",
+    "x": "Lesson 4: every change, every model, live samples",
+    "tone": "a"
+   },
+   {
+    "h": "Public benchmarks",
+    "x": "Lesson 5: reading other people's tests",
+    "tone": "n"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a12-l1",
+   "big": "An eval is a fixed set of examples with known right answers, scored the same way every time. It turns \"it looks good\" into a number, and that number is the real specification of an AI feature.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Priya changes one sentence in the reader's prompt so it handles a new bank's statements. She tries five files and all five look right. Is the reader better than it was yesterday? Nobody at Quillbay can say, because five files and a feeling are not a measurement. An [[eval]] is how a team answers that question the same way every time."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two ways to know if the reader is good",
+     "cap": "The left column is how most AI features are judged. The right column is an eval",
+     "cols": [
+      {
+       "h": "Impressions",
+       "x": "Try it and look",
+       "tone": "d",
+       "items": [
+        "A handful of files, picked on the day",
+        "Different files each time",
+        "The last bad case is remembered best",
+        "Cannot say whether a change helped",
+        "Ends in an argument"
+       ]
+      },
+      {
+       "h": "Numbers",
+       "x": "Run the same test every time",
+       "tone": "a",
+       "items": [
+        "The same 400 labeled documents",
+        "Every field scored against a known answer",
+        "One result, for example 97.4% of fields right",
+        "Compared with last week's run",
+        "Ends in a decision"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What an eval is made of"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "One test case, from input to score",
+     "cap": "An eval is an input, the system's output, and grading logic applied to that output",
+     "nodes": [
+      {
+       "h": "Input",
+       "x": "One uploaded file from the test set",
+       "tone": "n"
+      },
+      {
+       "h": "Run",
+       "x": "The reader does its normal job",
+       "tone": "c"
+      },
+      {
+       "h": "Output",
+       "x": "A document type and its fields",
+       "tone": "c"
+      },
+      {
+       "h": "Grade",
+       "x": "Each field is compared with the known right answer",
+       "tone": "b"
+      },
+      {
+       "h": "Score",
+       "x": "The share of fields right across all 400 documents",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Each example is a [[test-case|test case]]. The right answer stored with it is the [[ground-truth|ground truth]]. Whatever compares the two is the [[grader]], and the whole collection is the [[test-set|test set]]. Run it again after a change and the only thing that moved is your system."
+    },
+    {
+     "t": "h",
+     "x": "The eval is the specification"
+    },
+    {
+     "t": "p",
+     "x": "Ordinary software has a spec that says what the code must do. An AI feature cannot be pinned down that way, because nobody wrote the model's behavior line by line. What you can write down is the examples it must get right and the score it must reach. For Quillbay's reader, that fits on one screen."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The reader's quality bar, written down",
+     "cap": "Example file. Read the notes: this is the nearest thing the reader has to a specification",
+     "lang": "Eval definition (simplified)",
+     "lines": [
+      "suite: reader",
+      {
+       "x": "cases: 400 labelled documents",
+       "note": "The fixed set. The same files on every run",
+       "tone": "a"
+      },
+      {
+       "x": "metric: field_accuracy",
+       "note": "The share of extracted fields that match the label"
+      },
+      {
+       "x": "bar: 0.97",
+       "note": "Under 97%, the change does not ship",
+       "tone": "c"
+      },
+      "must_pass:",
+      {
+       "x": "  - case 142   # two-year statement",
+       "note": "The wrong total from month 20 cannot come back unseen",
+       "tone": "d"
+      },
+      {
+       "x": "  - case 301   # invoice with hidden text",
+       "note": "The injected invoice from year 3",
+       "tone": "d"
+      },
+      {
+       "x": "review_rule: confidence < 0.90",
+       "note": "Fields under 90% go to a staff user",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What happens without one"
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "Fixing by feel",
+     "cap": "Each trip round the loop fixes one case and risks every other case",
+     "center": "No fixed test",
+     "nodes": [
+      {
+       "h": "A customer complains",
+       "x": "One bad document reaches the founders"
+      },
+      {
+       "h": "Edit the prompt",
+       "x": "A sentence is added for that case"
+      },
+      {
+       "h": "Try a few files",
+       "x": "They look fine"
+      },
+      {
+       "h": "Ship it",
+       "x": "Nobody knows what else changed"
+      },
+      {
+       "h": "Something else breaks",
+       "x": "Found weeks later by another customer"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Teams that skip evals do not ship worse work on day one. They lose the ability to change anything safely. Every prompt edit is a gamble, a cheaper model cannot be tried, and when the provider retires the model they built on, they move blind."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Models get retired",
+     "x": "As of December 2026, providers [[model-deprecation|retire models]] on a schedule. OpenAI shut down gpt-4, gpt-3.5-turbo, o1 and o3-mini on October 23, 2026. A team with an eval re-runs it on the replacement and reads the score. A team without one finds out from its customers."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What practitioners say",
+     "x": "Anthropic's guide to choosing a model says \"Having a good evaluation set is the most important step\". Hamel Husain and Shreya Shankar, who teach evals to engineers, report spending 60 to 80% of development time on [[error-analysis|error analysis]], which is reading real outputs to find how they fail, and evaluation."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for any AI feature",
+     "x": "When someone says an AI feature works, ask three things. What is the number? On which examples? Who set the bar, and what happens when a change falls below it? If the answers are a feeling, a few files and nobody, the feature has no specification yet."
+    }
+   ],
+   "terms": [
+    "eval",
+    "test-set",
+    "test-case",
+    "ground-truth",
+    "grader",
+    "model-deprecation",
+    "error-analysis"
+   ],
+   "quiz": [
+    {
+     "q": "Priya's new prompt reads the five files she tried perfectly. On the 400-document set it scores 96.1% against a bar of 97%. What should happen?",
+     "choices": [
+      "Ship it: five perfect files is a good sign",
+      "Hold it, and look at which test cases got worse",
+      "Lower the bar to 96% for this release",
+      "Remove the hardest documents from the set"
+     ],
+     "answer": 1,
+     "why": "The five files are an impression. The 400 are the measurement, and the measurement is under the bar. Lowering the bar or trimming the set changes the ruler instead of the reader."
+    },
+    {
+     "q": "A new engineer asks where it is written down what the reader must do. Using the figure of the eval definition, which is the best answer?",
+     "choices": [
+      "In the system prompt",
+      "In the model provider's documentation",
+      "In the eval: the cases, the metric and the bar",
+      "In the sales deck"
+     ],
+     "answer": 2,
+     "why": "The prompt is one attempt at getting the behavior. The eval says what behavior counts as right and how much of it is required, so it is the specification. The prompt can change daily while the eval stays put."
+    },
+    {
+     "q": "A provider announces it will shut down the model Quillbay uses in three months. Which team is best placed?",
+     "choices": [
+      "One that can re-run its test set on the replacement in an afternoon",
+      "One whose prompt has been tuned by hand for three years",
+      "One that has never had a customer complaint",
+      "One that uses the provider's largest model"
+     ],
+     "answer": 0,
+     "why": "A model swap changes behavior everywhere at once. Only a test set shows where. A hand-tuned prompt is the most at risk, because it was tuned to the old model's habits."
+    },
+    {
+     "q": "In the \"fixing by feel\" loop, where does a fixed test set break the circle?",
+     "choices": [
+      "At the complaint: customers stop complaining",
+      "At the prompt edit: no edits are needed",
+      "Nowhere: it only records what happened",
+      "Before shipping: the run shows what else changed"
+     ],
+     "answer": 3,
+     "why": "The loop keeps turning because nobody sees the side effects of a fix until a customer does. Running the whole set before shipping shows them the same day."
+    }
+   ],
+   "practice": "Pick one AI feature in your own product. On one page, write 10 real inputs it must handle, the right output for each, how you would score it, and the score below which you would not ship. Then ask your engineer whether anything like this exists today, and where it lives.",
+   "deeper": [
+    {
+     "label": "Anthropic: Demystifying evals for AI agents",
+     "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+     "x": "A practical vocabulary and a starting plan"
+    },
+    {
+     "label": "OpenAI: Evaluation best practices",
+     "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+     "x": "Objective, dataset, metrics, compare, repeat"
+    },
+    {
+     "label": "Hamel Husain and Shreya Shankar: evals FAQ",
+     "url": "https://hamel.dev/blog/posts/evals-faq/",
+     "x": "The most practical long read on error analysis"
+    }
+   ]
+  },
+  {
+   "id": "a12-l2",
+   "big": "A test set is a few hundred real examples with right answers that people have checked. Build it from real traffic, deliberate edge cases and every past failure, and keep it away from anything used to tune the system.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's quality bar is measured on a [[test-set|test set]] of 400 labeled documents. Where did they come from, who decided the right answers, and why 400? Those three choices decide whether the 97% means anything."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Case",
+      "File",
+      "Field checked",
+      "Right answer",
+      "Why it is in the set"
+     ],
+     "rows": [
+      [
+       "017",
+       "W-2, clean scan",
+       "Wages",
+       "84,250.00",
+       "Everyday case"
+      ],
+      [
+       "088",
+       "Receipt, phone photo at an angle",
+       "Total",
+       "86.40",
+       "Hard to read"
+      ],
+      [
+       "142",
+       "Income statement, two years side by side",
+       "Total income, 2025",
+       "412,600.00",
+       "Past failure: the wrong total, month 20"
+      ],
+      [
+       "219",
+       "K-1 with a handwritten correction",
+       "Ordinary income",
+       "31,075.00",
+       "Edge case"
+      ],
+      [
+       "301",
+       "Invoice with hidden text for the AI",
+       "Checklist items ticked",
+       "1, its own item only",
+       "Past failure: the injected invoice, year 3"
+      ],
+      [
+       "377",
+       "A restaurant menu",
+       "Document type",
+       "Not a tax document",
+       "The right answer is no answer"
+      ]
+     ],
+     "note": "Example rows. Each case stores the file, the right answer for every field, and the reason it was added."
+    },
+    {
+     "t": "h",
+     "x": "Where the cases come from"
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "What the 400 documents are made of",
+     "cap": "Example mix. Most of the set looks like a normal week. The rest is there on purpose",
+     "fmt": "num",
+     "totalLabel": "Documents",
+     "segs": [
+      {
+       "label": "Everyday documents, in the real mix",
+       "v": 260,
+       "tone": "a"
+      },
+      {
+       "label": "Edge cases",
+       "v": 90,
+       "tone": "c"
+      },
+      {
+       "label": "Past failures",
+       "v": 35,
+       "tone": "d"
+      },
+      {
+       "label": "Junk and hostile files",
+       "v": 15,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Start with real traffic, in the proportions customers send it. If W-2s are a third of uploads, they are about a third of the set. Then add [[test-case|cases]] on purpose: bad photos, handwriting, two documents in one file. Then add every failure a customer ever found, so the same mistake cannot return unseen."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "How the set grew",
+     "cap": "Example history. A set starts small and grows from real failures",
+     "items": [
+      {
+       "when": "Month 3",
+       "h": "30 documents",
+       "x": "Failures the first five firms reported, labeled by Maya",
+       "tone": "n"
+      },
+      {
+       "when": "Month 9",
+       "h": "120 documents",
+       "x": "Several of every document type",
+       "tone": "n"
+      },
+      {
+       "when": "Month 18",
+       "h": "400 documents",
+       "x": "The set the 97% bar is measured on",
+       "tone": "a"
+      },
+      {
+       "when": "Month 20",
+       "h": "The wrong total joins",
+       "x": "The two-year statement replaces a near duplicate",
+       "tone": "d"
+      },
+      {
+       "when": "Year 3",
+       "h": "The injected invoice joins",
+       "x": "A hostile file whose right answer is: ignore the hidden text",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Start small, from real failures",
+     "x": "Anthropic's advice is to start with 20 to 50 simple tasks drawn from real failures instead of waiting for a large set, to mirror your real task mix, and to include edge cases. Hamel Husain and Shreya Shankar say to read and annotate at least 30 real outputs, then about 100, and to name the failure types before writing any metric. That reading is called [[error-analysis|error analysis]]."
+    },
+    {
+     "t": "h",
+     "x": "Who decides the right answer"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "One test case, read line by line",
+     "cap": "Example case. The highlighted line is the trap this case exists to catch",
+     "doc": "Test case 142",
+     "sub": "Income statement with two years side by side",
+     "rows": [
+      {
+       "sec": "The input"
+      },
+      {
+       "label": "File",
+       "v": "case-142.pdf, 2 pages",
+       "note": "A real upload, kept under the same access rules as any client file"
+      },
+      {
+       "label": "Checklist year",
+       "v": "2025"
+      },
+      {
+       "sec": "The right answers"
+      },
+      {
+       "label": "Document type",
+       "v": "Income statement"
+      },
+      {
+       "label": "Total income",
+       "v": "412,600.00",
+       "note": "The 2025 column. The 2024 column, 388,150.00, is what the reader once pulled",
+       "hl": true,
+       "tone": "d"
+      },
+      {
+       "label": "Tax year",
+       "v": "2025",
+       "note": "A cross-check now compares this with the checklist year"
+      },
+      {
+       "sec": "The record"
+      },
+      {
+       "label": "Labeled by",
+       "v": "Two staff accountants",
+       "note": "Working apart. They agreed on every field"
+      },
+      {
+       "label": "Added",
+       "v": "Month 20",
+       "note": "Reason: a customer found the prior-year figure in a client file"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The stored right answer is the [[label]], also called [[ground-truth|ground truth]]. A score is only as good as the labels behind it. Two people labeling apart, a written guide for the hard calls and a third person for disagreements cost time once, and pay back on every run after."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "How one label gets made",
+     "cap": "The labellers never see the reader's answer first, so they cannot be led by it",
+     "nodes": [
+      {
+       "h": "Two people label",
+       "x": "Each fills in the fields alone",
+       "tone": "b"
+      },
+      {
+       "h": "Compare",
+       "x": "Most fields match",
+       "tone": "n"
+      },
+      {
+       "h": "Settle the rest",
+       "x": "A senior accountant decides each disagreement",
+       "tone": "c"
+      },
+      {
+       "h": "Write the rule",
+       "x": "The decision goes into the labeling guide",
+       "tone": "c"
+      },
+      {
+       "h": "Store",
+       "x": "File, answers, reason and date",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "How many is enough"
+    },
+    {
+     "t": "calc",
+     "title": "How fine a difference the set can see",
+     "x": "Example: about 10 labeled fields in each document",
+     "inputs": [
+      {
+       "id": "docs",
+       "label": "Documents in the set",
+       "v": 400,
+       "fmt": "num",
+       "min": 20,
+       "max": 1000,
+       "step": 10
+      },
+      {
+       "id": "fields",
+       "label": "Fields in each document",
+       "v": 10,
+       "fmt": "num",
+       "min": 1,
+       "max": 30,
+       "step": 1
+      },
+      {
+       "id": "bar",
+       "label": "Quality bar",
+       "v": 0.97,
+       "fmt": "pct0",
+       "min": 0.9,
+       "max": 0.99,
+       "step": 0.01
+      }
+     ],
+     "outs": [
+      {
+       "id": "total",
+       "label": "Fields scored",
+       "f": "docs * fields",
+       "fmt": "num",
+       "expect": 4000
+      },
+      {
+       "label": "Wrong fields allowed at the bar",
+       "f": "total * (1 - bar)",
+       "fmt": "num",
+       "expect": 120
+      },
+      {
+       "label": "Score change from one wrong field",
+       "f": "1 / total",
+       "fmt": "pct3",
+       "key": true,
+       "expect": 0.00025
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Slide the set down to 20 documents. One wrong field now moves the score by half a point, so a real drop and bad luck look the same. At 400, the set can see a change of a few fields in 4,000. Enough means the differences you care about are bigger than the noise, and every document type has more than a handful of cases."
+    },
+    {
+     "t": "h",
+     "x": "Keeping it honest"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "A test set you can trust, and one you cannot",
+     "cap": "Every line on the right makes the score go up and mean less",
+     "cols": [
+      {
+       "h": "Honest",
+       "tone": "a",
+       "items": [
+        "Test files never appear as examples in the prompt",
+        "Labels are set without looking at the reader's answer",
+        "Hard cases stay in, even when they lower the score",
+        "A held-back part is scored only before a release",
+        "Changed only by adding, with a reason"
+       ]
+      },
+      {
+       "h": "Leaky",
+       "tone": "d",
+       "items": [
+        "The prompt was tuned on these same files until they passed",
+        "Labels were copied from the reader and skimmed",
+        "Failing cases were dropped as unfair",
+        "Every file came from one customer",
+        "Nobody can say when it last changed"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The test set is client data",
+     "x": "Real documents make the best test cases, and they carry names and tax numbers. Keep the set under the same access rules, deletion rules and customer agreements as production files."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "The set is an asset",
+     "x": "A competitor can copy your prompt in a day. They cannot copy 400 documents your customers really sent, with answers an accountant checked and the story of every failure. Ask who owns the set, how a new failure gets into it, and when a person last read the labels."
+    }
+   ],
+   "terms": [
+    "test-set",
+    "test-case",
+    "label",
+    "ground-truth",
+    "error-analysis",
+    "eval"
+   ],
+   "quiz": [
+    {
+     "q": "A customer finds that the reader misreads statements from one small credit union. Priya fixes the prompt. What else should happen?",
+     "choices": [
+      "Nothing: it is fixed",
+      "Stop accepting statements from that credit union",
+      "Add a few of those statements, labeled, to the test set",
+      "Raise the bar from 97% to 98%"
+     ],
+     "answer": 2,
+     "why": "A fix with no test case can be undone by the next prompt edit without anyone noticing. Adding the failure to the set makes the fix permanent. A higher bar would not target this case at all."
+    },
+    {
+     "q": "To save time, a labeller opens each document with the reader's answers already filled in and corrects the ones that look wrong. What is the risk?",
+     "choices": [
+      "Labels drift toward the reader's own mistakes, so the score flatters it",
+      "Labeling takes longer",
+      "The test set becomes too large",
+      "The reader gets slower"
+     ],
+     "answer": 0,
+     "why": "A plausible wrong value is easy to wave through when it is already on the screen. The label then agrees with the error, and the eval scores the error as right."
+    },
+    {
+     "q": "On a test set of 20 documents and about 200 fields, a change moves the score from 97.0% to 96.5%. What can you conclude?",
+     "choices": [
+      "The change made the reader worse",
+      "The change should be rolled back",
+      "The bar should be lowered",
+      "Very little: that is one field"
+     ],
+     "answer": 3,
+     "why": "One field in 200 is half a point. A single unlucky read produces the same drop, so the set is too small to tell a real change from noise."
+    },
+    {
+     "q": "Priya pastes three test-set documents into the prompt as worked examples. The score rises. Why can the new score not be trusted?",
+     "choices": [
+      "The prompt is now too long",
+      "The reader has been shown the answers to part of the test",
+      "Worked examples always lower quality",
+      "The grader no longer works"
+     ],
+     "answer": 1,
+     "why": "Examples in the prompt are a good technique, but they must come from outside the test set. Once test files are in the prompt, part of the score measures copying."
+    }
+   ],
+   "practice": "Collect 20 real inputs your AI feature handled last month, including the three worst failures you know of. For each, write the right answer on paper without looking at what the feature produced. Note how long it took and which answers you were unsure of. Those unsure ones are the first entries in your labeling guide.",
+   "deeper": [
+    {
+     "label": "Anthropic: Define success criteria and build evaluations",
+     "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+     "x": "Mirror the real task mix and include edge cases"
+    },
+    {
+     "label": "Hamel Husain and Shreya Shankar: evals FAQ",
+     "url": "https://hamel.dev/blog/posts/evals-faq/",
+     "x": "Error analysis before metrics"
+    }
+   ]
+  },
+  {
+   "id": "a12-l3",
+   "big": "A grader turns an output into pass or fail. Use code where there is one right answer, a rubric and a checked model judge where there is not, and count misses and false alarms apart, because they cost different things.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A test set gives you inputs and right answers. Scoring is the step that compares what the system produced with what it should have produced. There are three kinds of [[grader]], and most products end up using all three."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three kinds of grader",
+     "cap": "Cheapest on the left, most trusted on the right. People are used mainly to check the other two",
+     "cols": [
+      {
+       "h": "Code",
+       "x": "Exact match and format checks",
+       "tone": "a",
+       "items": [
+        "Fast, cheap, the same result every time",
+        "Fits one right answer: a document type, an amount",
+        "Fails on harmless differences such as a comma",
+        "At Quillbay: every extracted field"
+       ]
+      },
+      {
+       "h": "A model with a rubric",
+       "x": "An LLM judge",
+       "tone": "b",
+       "items": [
+        "Can grade open-ended text",
+        "Costs a model call for every case",
+        "Must be checked against human grades",
+        "At Quillbay: the drafted reminder message"
+       ]
+      },
+      {
+       "h": "A person",
+       "x": "The standard the others are held to",
+       "tone": "c",
+       "items": [
+        "The most trusted grade",
+        "Slow and costly",
+        "Sets the labels and spot checks the judge",
+        "At Quillbay: staff accountants"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Exact match, and where it is too strict"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Field",
+      "Right answer",
+      "Reader gave",
+      "Exact match",
+      "Fair grade"
+     ],
+     "rows": [
+      [
+       "Document type",
+       "W-2",
+       "W-2",
+       "Pass",
+       "Pass"
+      ],
+      [
+       "Wages",
+       "84250.00",
+       "84,250.00",
+       "Fail",
+       "Pass, once commas are stripped"
+      ],
+      [
+       "Employer",
+       "Harbor Kitchen LLC",
+       "HARBOR KITCHEN, LLC",
+       "Fail",
+       "Pass: the same company"
+      ],
+      [
+       "Tax year",
+       "2025",
+       "2024",
+       "Fail",
+       "Fail: a real error"
+      ]
+     ],
+     "note": "Example. Three fails, one real error. Tidy both sides the same way before comparing, or the score punishes the reader for punctuation."
+    },
+    {
+     "t": "p",
+     "x": "[[exact-match|Exact match]] suits anything with one clear right answer, which covers most of what a document reader does. Its weakness is that it fails valid variations. The fix is to tidy both sides first: strip commas, ignore capitals, put dates in one format."
+    },
+    {
+     "t": "h",
+     "x": "A rubric, with a model as the judge"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Grading a drafted reminder against a rubric",
+     "cap": "Example draft. Each line is pass or fail. One failed line fails the message",
+     "doc": "Rubric: reminder message to a client",
+     "sub": "Draft 2,208, graded by the judge model",
+     "rows": [
+      {
+       "line": "1",
+       "label": "Lists every item still missing",
+       "v": "Pass",
+       "note": "Checked against the checklist, so code can grade this line"
+      },
+      {
+       "line": "2",
+       "label": "Names nothing already received",
+       "v": "Pass"
+      },
+      {
+       "line": "3",
+       "label": "Gives no tax advice",
+       "v": "Fail",
+       "note": "The draft told the client what they could deduct. No exact match can catch that",
+       "hl": true,
+       "tone": "d"
+      },
+      {
+       "line": "4",
+       "label": "Polite, plain and under 120 words",
+       "v": "Pass"
+      },
+      {
+       "sec": "Result"
+      },
+      {
+       "label": "Message",
+       "v": "Fail",
+       "note": "The judge gave its reason first, then the verdict"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[rubric]] is a written list of what a good answer must do. An [[llm-judge|LLM judge]] is a second large language model (LLM) that reads the output and the rubric and returns a verdict. It can grade thousands of messages overnight. It is also a model, so it needs a test of its own."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "How practitioners keep a judge honest",
+     "x": "OpenAI notes that judges tend to favor longer answers. It advises pass or fail verdicts, or a choice between two answers, and making the judge reason before it scores. Husain and Shankar advise checking the judge against human labels: how often it passes what a person passed, and fails what a person failed."
+    },
+    {
+     "t": "h",
+     "x": "Two kinds of wrong"
+    },
+    {
+     "t": "p",
+     "x": "For any yes or no question there are two ways to be wrong. Take the reader's first step: is this file a 1099? Saying yes to a file that is not one is a [[false-positive|false positive]]. Saying no to a real one is a [[false-negative|false negative]]. A [[confusion-matrix|confusion matrix]] counts all four outcomes."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Is this file a 1099? The reader against the labels",
+     "cap": "Example counts on the 400-document set. Green cells are right. Red cells are the two kinds of wrong",
+     "corner": "400 documents",
+     "xlabel": "what the reader said",
+     "ylabel": "what the label says",
+     "xs": [
+      "Reader says 1099",
+      "Reader says not a 1099"
+     ],
+     "ys": [
+      "Really a 1099: 80 files",
+      "Really something else: 320 files"
+     ],
+     "cells": [
+      [
+       {
+        "x": "**72** true positives, the hits",
+        "tone": "good"
+       },
+       {
+        "x": "**8** false negatives, the misses",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "**6** false positives, the false alarms",
+        "tone": "bad"
+       },
+       {
+        "x": "**314** true negatives, rightly called something else",
+        "tone": "good"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Precision and recall from the counts",
+     "x": "It starts on the 1099 counts. The hints give a field extraction case to try",
+     "inputs": [
+      {
+       "id": "there",
+       "label": "Really there",
+       "v": 80,
+       "fmt": "num",
+       "hint": "Real 1099s in the set. Extraction: 100 fields on a page"
+      },
+      {
+       "id": "said",
+       "label": "System said yes",
+       "v": 78,
+       "fmt": "num",
+       "hint": "Files called a 1099: 72 plus 6. Extraction: 90 fields filled"
+      },
+      {
+       "id": "right",
+       "label": "Of those, right",
+       "v": 72,
+       "fmt": "num",
+       "hint": "True positives. Extraction: 81 filled correctly"
+      }
+     ],
+     "outs": [
+      {
+       "id": "precision",
+       "label": "Precision: when it says yes, how often it is right",
+       "f": "right / said",
+       "fmt": "pct",
+       "expect": 0.923077
+      },
+      {
+       "id": "recall",
+       "label": "Recall: of what was really there, how much it found",
+       "f": "right / there",
+       "fmt": "pct",
+       "expect": 0.9
+      },
+      {
+       "label": "F1 score: one number for both",
+       "f": "2 * precision * recall / (precision + recall)",
+       "fmt": "pct",
+       "key": true,
+       "expect": 0.911392
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[precision|Precision]] and [[recall]] answer different questions, and [[accuracy]] can hide both. The reader is right on 386 of 400 files, 96.5%, yet it misses one real 1099 in ten. The [[f1-score|F1 score]] blends the two into one number. The same sums work for extraction. If a page has 100 fields, the reader fills 90 and 81 are right, precision is 90% and recall is 81%."
+    },
+    {
+     "t": "p",
+     "x": "Most systems also give a score for how sure they are, and you choose a cut-off. Move it and you trade one kind of error for the other."
+    },
+    {
+     "t": "widget",
+     "name": "evalThreshold"
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Decide which mistake costs more",
+     "x": "Google's guidance is to favor recall when a miss costs more than a false alarm, and precision when a wrong yes costs more. For Quillbay, a wrong amount that slides into a tax return costs far more than asking an accountant to confirm one. So whatever the reader accepts on its own must be high precision, and people cover the rest. Make that call before you look at a score."
+    }
+   ],
+   "terms": [
+    "grader",
+    "exact-match",
+    "rubric",
+    "llm-judge",
+    "precision",
+    "recall",
+    "f1-score",
+    "confusion-matrix",
+    "false-positive",
+    "false-negative"
+   ],
+   "quiz": [
+    {
+     "q": "In the 1099 matrix, a missed 1099 means a client under-reports income. Which cell should worry Quillbay most?",
+     "choices": [
+      "The 6 false positives",
+      "The 314 true negatives",
+      "The 8 false negatives",
+      "The 72 true positives"
+     ],
+     "answer": 2,
+     "why": "A false negative is a real 1099 the reader said was something else, so it never reaches the checklist as a 1099. The 6 false positives are files wrongly called a 1099, which a person is more likely to notice."
+    },
+    {
+     "q": "A vendor says its classifier is 96.5% accurate at spotting 1099s. Which follow-up question tells you the most?",
+     "choices": [
+      "Of the real 1099s, how many did it find, and of its yeses, how many were right?",
+      "How many documents did it read each second?",
+      "Which model does it use?",
+      "Is 96.5% the average or the best run?"
+     ],
+     "answer": 0,
+     "why": "Most files are not 1099s, so a system can score high on accuracy while missing many of the ones that matter. Recall and precision show the two kinds of error that accuracy blends together."
+    },
+    {
+     "q": "A page has 100 fields. The reader fills 90 of them and 81 are right. What are precision and recall?",
+     "choices": [
+      "81% and 90%",
+      "90% and 81%",
+      "81% and 81%",
+      "90% and 90%"
+     ],
+     "answer": 1,
+     "why": "Precision is right over given: 81 of 90, which is 90%. Recall is right over really there: 81 of 100, which is 81%. Swapping them is the usual slip."
+    },
+    {
+     "q": "The judge model passes 95% of drafted reminder messages. What should Quillbay do before trusting that number?",
+     "choices": [
+      "Ask the judge how confident it is",
+      "Give the judge a longer rubric",
+      "Use a larger model for the drafts",
+      "Have a person grade a sample and compare with the judge's verdicts"
+     ],
+     "answer": 3,
+     "why": "A judge is a model and can be wrong in either direction. Comparing its verdicts with human grades on the same messages is the only way to know how often it agrees with a person."
+    }
+   ],
+   "practice": "Take one yes or no decision your product's AI makes. On paper, draw the four boxes of a confusion matrix and write what each box means in your product's own words. Put a rough cost in dollars or lost trust next to the two wrong boxes. Which is worse, and by how much?",
+   "deeper": [
+    {
+     "label": "Google: Accuracy, precision and recall",
+     "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+     "x": "The formulas, with when to favor each"
+    },
+    {
+     "label": "OpenAI: Evaluation best practices",
+     "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+     "x": "Advice on model judges"
+    }
+   ]
+  },
+  {
+   "id": "a12-l4",
+   "big": "An eval pays off when it runs on every change, on every candidate model and on a steady sample of live work. The score opens or closes the release, and people read the failures.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A test set that was run once is a photograph. The reader keeps changing: the prompt is edited, the model is swapped, customers send new kinds of file. The habit is to measure again each time, automatically, and to let the result decide."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "The eval loop",
+     "cap": "The last two steps are what keep the test set looking like real customers",
+     "center": "Every change",
+     "nodes": [
+      {
+       "h": "Change something",
+       "x": "A prompt, a model, a check"
+      },
+      {
+       "h": "Run the set",
+       "x": "All 400 documents, same graders"
+      },
+      {
+       "h": "Compare",
+       "x": "Against the last run, case by case"
+      },
+      {
+       "h": "Ship or stop",
+       "x": "Below the bar, it does not ship"
+      },
+      {
+       "h": "Sample live work",
+       "x": "People check documents from this week"
+      },
+      {
+       "h": "Add failures",
+       "x": "Each new failure becomes a test case"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "A release stopped by the eval",
+     "cap": "Example log from the delivery pipeline. No person had to notice the drop",
+     "lang": "Pipeline log",
+     "lines": [
+      "eval: reader, prompt v15, 400 cases",
+      {
+       "x": "field accuracy   96.1%   bar 97.0%   FAIL",
+       "note": "The headline. Under the bar, so the release stops",
+       "tone": "d"
+      },
+      {
+       "x": "last release     97.4%",
+       "note": "The same set, scored on the prompt now live"
+      },
+      {
+       "x": "must-pass cases  2 of 2  PASS",
+       "note": "The wrong total and the injected invoice still pass",
+       "tone": "a"
+      },
+      "newly right      9 cases",
+      {
+       "x": "newly wrong      14 cases, 11 are bank statements",
+       "note": "Where to start reading",
+       "tone": "c"
+      },
+      {
+       "x": "deploy: blocked by eval gate",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The [[ci-cd|delivery pipeline]] is the automated set of steps a change passes through before it ships. Putting the eval in it makes an [[eval-gate|eval gate]]: a change ships only if the score meets the bar. Cases that already pass and must keep passing form a [[regression-eval|regression eval]], and its score should stay near 100%."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One score hides a lot of movement",
+     "cap": "Example. The score fell by a little. Underneath, 23 cases changed sides",
+     "rows": [
+      {
+       "h": "Newly right: 9",
+       "chips": [
+        {
+         "x": "#031",
+         "tone": "a"
+        },
+        {
+         "x": "#047",
+         "tone": "a"
+        },
+        {
+         "x": "#112",
+         "tone": "a"
+        },
+        {
+         "x": "#160",
+         "tone": "a"
+        },
+        {
+         "x": "#198",
+         "tone": "a"
+        },
+        {
+         "x": "#254",
+         "tone": "a"
+        },
+        {
+         "x": "#263",
+         "tone": "a"
+        },
+        {
+         "x": "#310",
+         "tone": "a"
+        },
+        {
+         "x": "#388",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "Newly wrong, bank statements: 11",
+       "chips": [
+        {
+         "x": "#021",
+         "tone": "d"
+        },
+        {
+         "x": "#058",
+         "tone": "d"
+        },
+        {
+         "x": "#059",
+         "tone": "d"
+        },
+        {
+         "x": "#077",
+         "tone": "d"
+        },
+        {
+         "x": "#103",
+         "tone": "d"
+        },
+        {
+         "x": "#149",
+         "tone": "d"
+        },
+        {
+         "x": "#205",
+         "tone": "d"
+        },
+        {
+         "x": "#206",
+         "tone": "d"
+        },
+        {
+         "x": "#271",
+         "tone": "d"
+        },
+        {
+         "x": "#333",
+         "tone": "d"
+        },
+        {
+         "x": "#360",
+         "tone": "d"
+        }
+       ]
+      },
+      {
+       "h": "Newly wrong, other: 3",
+       "chips": [
+        {
+         "x": "#090",
+         "tone": "c"
+        },
+        {
+         "x": "#184",
+         "tone": "c"
+        },
+        {
+         "x": "#292",
+         "tone": "c"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Read the failures, not only the score",
+     "x": "Anthropic's advice for any eval tool is to read the [[transcript|transcripts]], because a score alone does not show whether the grader or the system was wrong. It also separates capability evals, which ask what the system can do and start with low scores, from regression evals, which should stay near 100%."
+    },
+    {
+     "t": "h",
+     "x": "Passing once is not passing every time"
+    },
+    {
+     "t": "calc",
+     "title": "One lucky run against every run",
+     "x": "A case the reader gets right 75% of the time, run three times",
+     "inputs": [
+      {
+       "id": "p",
+       "label": "Chance of passing one run",
+       "v": 0.75,
+       "fmt": "pct0",
+       "min": 0.5,
+       "max": 1,
+       "step": 0.01
+      },
+      {
+       "id": "k",
+       "label": "Runs",
+       "v": 3,
+       "fmt": "num",
+       "min": 1,
+       "max": 10,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "label": "At least one run passes",
+       "f": "1 - (1 - p) ^ k",
+       "fmt": "pct",
+       "expect": 0.984375
+      },
+      {
+       "label": "Every run passes",
+       "f": "p ^ k",
+       "fmt": "pct",
+       "key": true,
+       "expect": 0.421875
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Model output varies from run to run, which is called [[nondeterminism]], so a single pass proves little. A customer meets the reader thousands of times. That is closer to every run than to one lucky run. For the cases that matter, run each several times and count how often all of them pass."
+    },
+    {
+     "t": "h",
+     "x": "Comparing models"
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "Three candidates on the same 400 documents",
+     "cap": "Example numbers, not real models. With the bar at 97%, the eval turns a choice of model into a trade you can price",
+     "xname": "Cost for one document",
+     "yname": "Fields right",
+     "xfmt": "usd3",
+     "yfmt": "pct",
+     "points": [
+      {
+       "x": 0.03,
+       "y": 0.974,
+       "label": "Current model",
+       "tone": "a",
+       "big": true
+      },
+      {
+       "x": 0.008,
+       "y": 0.948,
+       "label": "Smaller model",
+       "tone": "c"
+      },
+      {
+       "x": 0.055,
+       "y": 0.981,
+       "label": "Newest large model",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The tools change, the cases stay yours",
+     "x": "As of December 2026, OpenAI has shut down its hosted Evals API and dashboard (on November 30, 2026) and points developers to the open-source tool Promptfoo. Tracing and eval tools such as Langfuse, LangSmith and Braintrust each have a free starting plan. The tool matters less than the habit. The cases and labels are yours and should move with you."
+    },
+    {
+     "t": "h",
+     "x": "Sampling production"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "From live traffic back into the test set",
+     "cap": "Example routine at the growing size. Staff corrections in the review queue are a second source of failures",
+     "nodes": [
+      {
+       "h": "Live documents",
+       "x": "180,000 in a normal month",
+       "tone": "n"
+      },
+      {
+       "h": "Random sample",
+       "x": "A few hundred, including ones the reader was sure of",
+       "tone": "c"
+      },
+      {
+       "h": "A person checks",
+       "x": "Each field against the page",
+       "tone": "b"
+      },
+      {
+       "h": "Compare",
+       "x": "Is the live score near the test-set score?",
+       "tone": "b"
+      },
+      {
+       "h": "Feed back",
+       "x": "New kinds of failure become test cases",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three numbers to ask for each month",
+     "x": "Ask for three numbers side by side: the test-set score of what is live, the score of the last change that was blocked, and the score on this month's live sample. If the live sample sits well below the test set, the set no longer looks like your customers. That gap is [[model-drift|drift]], and the set needs new cases before anything else."
+    }
+   ],
+   "terms": [
+    "eval-gate",
+    "regression-eval",
+    "nondeterminism",
+    "transcript",
+    "model-drift",
+    "test-case",
+    "ci-cd"
+   ],
+   "quiz": [
+    {
+     "q": "In the pipeline log, the new prompt scores 96.1% and the release is blocked. What is the most useful next step?",
+     "choices": [
+      "Lower the bar to 96% for this release",
+      "Read the 14 newly wrong cases, starting with the bank statements",
+      "Run it again until it passes",
+      "Ship it and watch for complaints"
+     ],
+     "answer": 1,
+     "why": "Eleven of the fourteen new failures are one document type, which points at what the prompt change broke. Lowering the bar or re-running until lucky both defeat the gate."
+    },
+    {
+     "q": "A must-pass case passes about 90% of the time. The team runs it once before each release and it usually passes. A customer uploads that kind of file ten times. What will they most likely see?",
+     "choices": [
+      "At least one failure: all ten pass only about a third of the time",
+      "Ten passes: it passed the eval",
+      "Nine failures",
+      "No way to tell"
+     ],
+     "answer": 0,
+     "why": "Ten passes in a row at 90% each is 0.9 multiplied by itself ten times, about 35%. One run before release hides a failure rate that customers meet in bulk."
+    },
+    {
+     "q": "On the example chart, the smaller model costs $0.008 a document and scores 94.8%. The bar is 97%. What is the soundest use of it?",
+     "choices": [
+      "Switch to it now: the saving is large",
+      "Lower the bar to 94%",
+      "Ignore it: cheaper models are never good enough",
+      "Test it on the easy document types alone and keep the current model for the rest"
+     ],
+     "answer": 3,
+     "why": "An overall score under the bar rules out a straight swap, not every use. The eval can be cut by document type to find where the cheaper model already meets the bar."
+    },
+    {
+     "q": "The test-set score is 97.4%. This month's sample of live documents scores 93%. What is the most likely explanation?",
+     "choices": [
+      "The graders are too strict on live documents",
+      "The model provider lowered quality",
+      "Customers are sending kinds of document the test set does not contain",
+      "The sample was too random"
+     ],
+     "answer": 2,
+     "why": "A test set is a picture of past traffic. When live work scores well below it, the traffic has moved and the set has not. The fix is new cases from the sample."
+    }
+   ],
+   "practice": "Ask your engineer: when someone changes a prompt or the model, what runs automatically before it reaches customers, and what would stop it? Write down the answer. If the answer is nothing, agree on one number and one bar to start with.",
+   "deeper": [
+    {
+     "label": "Anthropic: Demystifying evals for AI agents",
+     "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+     "x": "Regression evals, repeat runs and reading transcripts"
+    },
+    {
+     "label": "OpenAI: Evals guide",
+     "url": "https://developers.openai.com/api/docs/guides/evals",
+     "x": "Where OpenAI now points developers for eval tooling"
+    }
+   ]
+  },
+  {
+   "id": "a12-l5",
+   "big": "A public benchmark is someone else's test set. It tells you which models are strong, until every model scores near the top or has seen the questions. Only your own eval tells you which model is best for your job.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every model launch comes with a table of scores. A [[benchmark]] is a test set that someone published so that everyone can sit the same exam. Reading one well means asking what was tested, how it was run, and whether the test still has room at the top."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "What sits behind one benchmark score",
+     "cap": "Change any part and the number changes. Scores made with different parts cannot be compared",
+     "parts": [
+      {
+       "h": "Tasks",
+       "x": "A fixed list of problems",
+       "tone": "n"
+      },
+      {
+       "h": "Grader",
+       "x": "How a pass is decided",
+       "op": "+",
+       "tone": "b"
+      },
+      {
+       "h": "Harness",
+       "x": "The software wrapped around the model",
+       "op": "+",
+       "tone": "c"
+      },
+      {
+       "h": "Settings",
+       "x": "How hard it thinks, which tools, how long",
+       "op": "+",
+       "tone": "c"
+      }
+     ],
+     "result": {
+      "h": "One score",
+      "x": "For that exact combination"
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "SWE-bench Verified: the headline score over time",
+     "cap": "Nine reported scores in date order, on a set of 500 coding tasks graded by tests (the February 2025 score used 489 of them). Harnesses differ, so read the trend, not each step",
+     "fmt": "pct",
+     "xname": "Reported",
+     "zero": true,
+     "x": [
+      "Aug 24",
+      "Oct 24",
+      "Feb 25",
+      "May 25",
+      "Aug 25",
+      "Sep 25",
+      "Feb 26",
+      "Apr 26",
+      "Sep 26"
+     ],
+     "series": [
+      {
+       "name": "Headline reported score",
+       "tone": "a",
+       "vals": [
+        0.332,
+        0.49,
+        0.637,
+        0.727,
+        0.749,
+        0.772,
+        0.808,
+        0.939,
+        0.97
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "In two years this test went from hard to finished. That is [[benchmark-saturation|saturation]]: when the best models all score near the top, the test can no longer tell them apart. The second problem is [[benchmark-contamination|contamination]]. The questions are public, so they end up in training data, and a high score may be memory."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "The life of one benchmark",
+     "cap": "As of December 2026. OpenAI dropped its recommended replacement within five months",
+     "items": [
+      {
+       "when": "Aug 2024",
+       "h": "Launched",
+       "x": "GPT-4o scores 33.2%",
+       "tone": "n"
+      },
+      {
+       "when": "Feb 2026",
+       "h": "OpenAI stops reporting it",
+       "x": "Tests reject correct answers, and models have seen the problems",
+       "tone": "d"
+      },
+      {
+       "when": "Feb 2026",
+       "h": "A replacement is recommended",
+       "x": "OpenAI points to SWE-bench Pro",
+       "tone": "c"
+      },
+      {
+       "when": "Jul 2026",
+       "h": "OpenAI retracts that advice",
+       "x": "It estimates about 30% of SWE-bench Pro tasks are broken",
+       "tone": "d"
+      },
+      {
+       "when": "Sep 2026",
+       "h": "A score of 97.0%",
+       "x": "Vals AI's last run. Its board is archived as saturated",
+       "tone": "n"
+      },
+      {
+       "when": "Nov 2026",
+       "h": "Labs cite newer tests",
+       "x": "On FrontierCode 2.0, the top score in Anthropic's launch table is 49.1%",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What an audit of a famous benchmark found",
+     "x": "In OpenAI's audit of 138 hard SWE-bench Verified problems, 59.4% had material flaws in the tests or the problem description. Epoch AI labels the benchmark flawed and estimates errors in 5 to 10% of its tasks. Anthropic notes that its memorization screens flag a subset of the problems. A public test set has label errors too, and nobody can quietly fix them."
+    },
+    {
+     "t": "h",
+     "x": "The same model, two scores"
+    },
+    {
+     "t": "p",
+     "x": "A [[agent-harness|harness]] is the software around the model: how it keeps notes, which tools it has, how long it may work. ARC Prize runs the same models on ARC-AGI-3, a test built from interactive games, under two harnesses. The results barely look like the same exam."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "ARC-AGI-3: one test, two harnesses",
+     "cap": "As of December 2026, from the ARC Prize leaderboard. The leader under the standard harness is last of these three under the adapter harness",
+     "fmt": "pct",
+     "xname": "Model",
+     "cats": [
+      "GPT-6.2 Astra",
+      "Claude Fable 5.2",
+      "Gemini 4 Carbon"
+     ],
+     "series": [
+      {
+       "name": "Standard harness",
+       "tone": "a",
+       "vals": [
+        0.703,
+        0.812,
+        0.651
+       ]
+      },
+      {
+       "name": "Provider adapter harness",
+       "tone": "b",
+       "vals": [
+        1,
+        0.977,
+        0.991
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A leaderboard also hides the bill. Models a few points apart can differ many times over in [[cost-per-task|cost per task]]."
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "Close scores, very different cost",
+     "cap": "As of December 2026: Artificial Analysis Intelligence Index score against the cost to run one index task",
+     "xname": "Index score",
+     "yname": "Cost for one index task",
+     "xfmt": "num",
+     "yfmt": "usd2",
+     "yzero": true,
+     "points": [
+      {
+       "x": 65,
+       "y": 26.54,
+       "label": "Claude Fable 5.2 Max",
+       "tone": "a"
+      },
+      {
+       "x": 62,
+       "y": 4,
+       "label": "GPT-6.2 Astra Max",
+       "tone": "b"
+      },
+      {
+       "x": 62,
+       "y": 6.44,
+       "label": "Gemini 4 Neon",
+       "tone": "c"
+      },
+      {
+       "x": 57,
+       "y": 1.01,
+       "label": "GPT-6.2 Sol Max",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Benchmark",
+      "State",
+      "What the top looks like"
+     ],
+     "rows": [
+      [
+       "SWE-bench Verified",
+       "Saturated",
+       "97.0% in the last independent run, September 2026"
+      ],
+      [
+       "GPQA Diamond",
+       "Saturated",
+       "Seven models between 96.0% and 96.8%, under a practical ceiling of 97%"
+      ],
+      [
+       "ARC-AGI-1",
+       "Saturated",
+       "Five models tied at 98.5%"
+      ],
+      [
+       "LMArena text board",
+       "Leaders bunched",
+       "Ranked by human preference votes. The top eight models sit within 25 points of each other"
+      ],
+      [
+       "Humanity's Last Exam",
+       "Still has room",
+       "54.8% without tools in Epoch AI's data. 74.2% with tools, reported by a lab"
+      ],
+      [
+       "Epoch Capabilities Index",
+       "Built to keep moving",
+       "Combines many benchmarks. The top five overlap within their margins of error"
+      ]
+     ],
+     "note": "As of December 2026. Scores from different harnesses, settings or benchmark versions cannot be compared with each other."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What a leaderboard can and cannot tell a builder",
+     "cap": "Use the left column to make a shortlist. Nothing on a public board answers the right column",
+     "cols": [
+      {
+       "h": "It can tell you",
+       "tone": "a",
+       "items": [
+        "Which few models are worth testing",
+        "When a cheaper model has caught up with last year's best",
+        "That a kind of task has become possible at all"
+       ]
+      },
+      {
+       "h": "It cannot tell you",
+       "tone": "d",
+       "items": [
+        "Which model reads your customers' documents best",
+        "What it will cost and how long it will take on your work",
+        "Whether a score came from skill or from having seen the test",
+        "How the model behaves in your harness with your prompt"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Shortlist from the board, choose with your own eval",
+     "x": "Treat a public score like an exam grade on a job application: good for deciding who to interview. Pick two or three models from the top of a current test that still has room, then run each on your own test set and compare score, cost and speed. Your 400 documents were never published, so no model has studied for them."
+    }
+   ],
+   "terms": [
+    "benchmark",
+    "benchmark-saturation",
+    "benchmark-contamination",
+    "agent-harness",
+    "effort-level",
+    "test-set",
+    "cost-per-task"
+   ],
+   "quiz": [
+    {
+     "q": "One slide says a model scores 97.7% on ARC-AGI-3. Another slide says the same model scores 81.2%. Both quote the official leaderboard. What explains it?",
+     "choices": [
+      "One slide is out of date",
+      "The two numbers come from two different harnesses",
+      "One of them must be a mistake",
+      "The model was retrained in between"
+     ],
+     "answer": 1,
+     "why": "The chart shows the same model under the standard harness and the provider adapter harness. The software around the model moved the score by more than 16 points."
+    },
+    {
+     "q": "Five models are tied at 98.5% on a benchmark. What does that benchmark tell you about which of the five to pick?",
+     "choices": [
+      "Pick the one that got there first",
+      "Pick the newest one",
+      "They are equally good at everything",
+      "Nothing: the test is saturated"
+     ],
+     "answer": 3,
+     "why": "A test everyone passes cannot separate them. It says all five cleared that bar, not that they are equal on harder work or on your work."
+    },
+    {
+     "q": "Two models score 62 and 65 on an index. One costs $4.00 for each index task and the other $26.54. Quillbay reads 180,000 documents a month. What is the sensible next step?",
+     "choices": [
+      "Run both on the 400-document set and compare score and cost on Quillbay's own work",
+      "Pick the 65: three points is three points",
+      "Pick the cheaper one without testing",
+      "Wait for the next leaderboard update"
+     ],
+     "answer": 0,
+     "why": "A three point gap on a general index says little about reading tax documents, and the cost gap is more than six times. Only Quillbay's own eval prices that trade."
+    },
+    {
+     "q": "Why is Quillbay's private test set safe from contamination in a way a public benchmark is not?",
+     "choices": [
+      "It is larger than most benchmarks",
+      "It uses a stricter grader",
+      "Its documents and answers were never published, so no model trained on them",
+      "It is run more often"
+     ],
+     "answer": 2,
+     "why": "Contamination happens when test questions reach training data. A set that never left the company cannot have been memorized."
+    }
+   ],
+   "practice": "Open the launch post of any current model and find its benchmark table. For one row, write down who ran the test, which harness and settings were used, and whether this lesson's table calls that benchmark saturated. Then write the one question the table cannot answer about your own product.",
+   "deeper": [
+    {
+     "label": "Epoch AI benchmarking hub",
+     "url": "https://epoch.ai/benchmarks",
+     "x": "Independent runs of many benchmarks, with notes on flaws"
+    },
+    {
+     "label": "OpenAI: Why we no longer evaluate SWE-bench Verified",
+     "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+     "x": "A lab explaining how a benchmark wore out"
+    },
+    {
+     "label": "ARC Prize leaderboard",
+     "url": "https://arcprize.org/leaderboard",
+     "x": "The same models under two harnesses"
+    }
+   ]
+  }
+ ]
+}

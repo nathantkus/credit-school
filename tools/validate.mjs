@@ -1,23 +1,25 @@
 // Checks every content file against the rules in docs/AUTHORING.md.
-// Run: node tools/validate.mjs            (all modules)
-//      node tools/validate.mjs m05 m06    (only these modules)
+// Run: node tools/validate.mjs            (all three schools)
+//      node tools/validate.mjs m05 s06 a02  (only these modules)
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { runCalc, FORMATS, dig, evaluate } from '../js/calc.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const KINDS = ['flow', 'formula', 'stack', 'balance', 'tree', 'timeline', 'cycle', 'compare', 'tiles', 'matrix', 'anatomy', 'scale', 'segbar', 'bars', 'cols', 'line', 'waterfall', 'graph'];
+const KINDS = ['flow', 'formula', 'stack', 'balance', 'tree', 'timeline', 'cycle', 'compare', 'tiles', 'matrix', 'anatomy', 'scale', 'segbar', 'bars', 'cols', 'line', 'waterfall', 'graph', 'seq', 'net', 'scatter', 'chips', 'code'];
 const TONES = ['a', 'b', 'c', 'd', 'n', 'good', 'warn', 'bad'];
 const BLOCKS = ['p', 'h', 'h3', 'list', 'steps', 'callout', 'table', 'viz', 'calc', 'widget'];
-const CALLOUTS = ['key', 'watch', 'job', 'rule', 'law'];
-const WIDGETS = ['payment', 'dscr', 'cre', 'borrowingBase', 'globalCashFlow', 'ratios', 'spreadIt', 'riskRating', 'flashcards', 'docChecklist'];
+const CALLOUTS = ['key', 'watch', 'job', 'rule', 'law', 'real', 'now', 'think'];
+const WIDGETS = ['payment', 'dscr', 'cre', 'borrowingBase', 'globalCashFlow', 'ratios', 'spreadIt', 'riskRating', 'flashcards', 'docChecklist',
+  'uptime', 'capacity', 'cacheSim', 'queueSim', 'latencyBudget', 'cloudBill', 'tokenCost', 'contextWindow', 'sampler', 'embeddingMap', 'gradient', 'evalThreshold', 'agentLoop', 'neuron'];
 const errs = []; const warns = []; let where = '';
 const E = (m) => errs.push(`${where}: ${m}`); const W = (m) => warns.push(`${where}: ${m}`);
 const load = (p) => { try { return JSON.parse(readFileSync(join(root, p), 'utf8')); } catch (e) { where = p; E('not valid JSON: ' + e.message); return null; } };
 
-const cur = load('content/curriculum.json'); const caseFile = load('content/case.json') || {};
-const glossary = existsSync(join(root, 'content/glossary.json')) ? load('content/glossary.json') || [] : [];
+const cfg = load('content/schools.json') || { schools: [] }; const caseFile = load('content/case.json') || {};
+const schools = cfg.schools.map((s) => ({ ...s, cur: existsSync(join(root, s.curriculum)) ? load(s.curriculum) : null, gloss: existsSync(join(root, s.glossary)) ? load(s.glossary) || [] : [] }));
+const glossary = schools.flatMap((s) => s.gloss);
 const gl = new Set(glossary.map((g) => g.id));
 
 // ---- text rules ----
@@ -32,7 +34,7 @@ function text(s, kind) { // kind: 'body' keeps sentence punctuation, 'label' mus
   for (const m of s.matchAll(/\{\{\s*([^}|]+?)\s*(?:\|\s*([a-z0-9]+)\s*)?\}\}/g)) { const v = dig(caseFile, m[1].replace(/^case\./, '')); if (v === undefined || (v !== null && typeof v === 'object')) E(`case token not found: ${m[0]}`); if (m[2] && !FORMATS.includes(m[2])) E(`unknown format in ${m[0]}`); if (typeof v === 'number' && !m[2]) W(`number token without a format: ${m[0]}`); }
   if (/\{\{|\}\}/.test(s.replace(/\{\{[^}]*\}\}/g, ''))) E(`broken token braces in "${s.slice(0, 60)}"`);
   for (const m of s.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) { const id = m[1].trim().toLowerCase(); if (gl.size && !gl.has(id)) E(`glossary word not found: [[${m[1]}]]`); }
-  for (const m of s.matchAll(/\]\(([^)]+)\)/g)) if (!/^https:\/\//.test(m[1])) E(`link must start with https://: ${m[1]}`);
+  for (const m of s.matchAll(/\]\(([^)]+)\)/g)) if (!/^https:\/\//.test(m[1]) && !/^#\/(p|l|m|tools|glossary|resources|case|atlas|docs)\b/.test(m[1])) E(`link must start with https:// (or be a page of this site such as #/p/company): ${m[1]}`);
 }
 const words = (s) => (typeof s === 'string' ? s.replace(/\{\{[^}]*\}\}/g, 'x').split(/\s+/).filter(Boolean).length : 0);
 const tone = (t) => { if (t !== undefined && !TONES.includes(t)) E(`unknown tone "${t}"`); };
@@ -61,7 +63,15 @@ const VIZ = {
   line: (s) => { const c = arr(s.x, 'line.x', 2, 14); arr(s.series, 'line.series', 1, 4).forEach((x) => { if (!isStr(x.name)) E('series needs "name"'); if (!Array.isArray(x.vals) || x.vals.length !== c.length) E('series vals must match x'); else x.vals.forEach((v) => v === null || numv(v, 'series value')); if (x.tone && !['a', 'b', 'c', 'd'].includes(x.tone)) E('series tone must be a, b, c or d'); }); fmtOk(s.fmt); if (s.ref) numv(s.ref.v, 'line.ref.v'); },
   waterfall: (s) => { const it = arr(s.items, 'waterfall.items', 3, 9); it.forEach((i) => { if (!isStr(i.label)) E('waterfall item needs "label"'); numv(i.v, 'waterfall v'); if (!['start', 'add', 'sub', 'total'].includes(i.kind)) E('waterfall kind must be start, add, sub or total'); text(i.label, 'label'); }); if (it[0] && it[0].kind !== 'start') E('waterfall must begin with kind "start"');
     let run = 0; it.forEach((i) => { if (i.kind === 'start') run = i.v; else if (i.kind === 'add') run += i.v; else if (i.kind === 'sub') run -= Math.abs(i.v); else if (i.kind === 'total' && Math.abs(run - i.v) > 1) E(`waterfall total ${i.v} does not match the running total ${run}`); }); fmtOk(s.fmt); },
-  graph: (s) => { const ids = new Set(); arr(s.nodes, 'graph.nodes', 2, 10).forEach((n) => { boxy(n, 'graph node'); if (!isStr(n.id)) E('graph node needs "id"'); ids.add(n.id); if (!Number.isInteger(n.col) || !Number.isInteger(n.row) || n.col < 1 || n.col > 4 || n.row < 1 || n.row > 4) E('graph node needs col and row from 1 to 4'); }); (s.edges || []).forEach((e) => { if (!ids.has(e.from) || !ids.has(e.to)) E(`graph edge points at a missing node: ${e.from} to ${e.to}`); text(e.label, 'label'); if (words(e.label) > 3) W('graph edge label should be 3 words or fewer'); }); },
+  graph: (s) => { const ids = new Set(); arr(s.nodes, 'graph.nodes', 2, 14).forEach((n) => { boxy(n, 'graph node'); if (!isStr(n.id)) E('graph node needs "id"'); ids.add(n.id); if (!Number.isInteger(n.col) || !Number.isInteger(n.row) || n.col < 1 || n.col > 5 || n.row < 1 || n.row > 5) E('graph node needs col and row from 1 to 5'); });
+    (s.zones || []).forEach((z) => { if (!isStr(z.h)) E('graph zone needs "h"'); text(z.h, 'label'); tone(z.tone); if (![z.col, z.row].every((v) => Number.isInteger(v) && v >= 1 && v <= 5)) E('graph zone needs col and row from 1 to 5'); if (words(z.h) > 4) W('graph zone label should be 4 words or fewer'); }); (s.edges || []).forEach((e) => { if (s.zones && e.label && String(e.label).length > 12) W(`graph edge label "${e.label}" is long and will be clipped between boxes; keep it to 12 characters`); if (!ids.has(e.from) || !ids.has(e.to)) E(`graph edge points at a missing node: ${e.from} to ${e.to}`); text(e.label, 'label'); if (words(e.label) > 3) W('graph edge label should be 3 words or fewer'); }); },
+  seq: (s) => { const ids = new Set(); arr(s.actors, 'seq.actors', 2, 5).forEach((a) => { boxy(a, 'seq actor'); if (!isStr(a.id)) E('seq actor needs "id"'); ids.add(a.id); if (words(a.h) > 3) W(`seq actor name should be 3 words or fewer: "${a.h}"`); if (a.x) W('seq actors take a name only; put detail in the steps'); });
+    arr(s.steps, 'seq.steps', 2, 12).forEach((st) => { if (!ids.has(st.from) || (st.to !== undefined && !ids.has(st.to))) E(`seq step points at a missing actor: ${st.from} to ${st.to}`); if (!isStr(st.x)) E('seq step needs "x"'); text(st.x, 'label'); if (words(st.x) > 14) W(`seq step text should be 14 words or fewer (${words(st.x)})`); }); },
+  net: (s) => arr(s.layers, 'net.layers', 2, 6).forEach((l) => { if (!isStr(l.h)) E('net layer needs "h"'); text(l.h, 'label'); text(l.x, 'label'); if (!Number.isInteger(l.n) || l.n < 1 || l.n > 8) E('net layer "n" must be a whole number from 1 to 8 (the dots drawn)'); if (words(l.h) > 3 || words(l.x) > 4) W('net layer labels must be very short (h 3 words, x 4 words)'); if (l.tone && !['a', 'b', 'c', 'd', 'n'].includes(l.tone)) E('net layer tone must be a, b, c, d or n'); }),
+  scatter: (s) => { arr(s.points, 'scatter.points', 2, 30).forEach((p) => { numv(p.x, 'point x'); numv(p.y, 'point y'); if (!isStr(p.label)) E('point needs "label"'); text(p.label, 'label'); text(p.note, 'label'); if (p.tone && !['a', 'b', 'c', 'd', 'n'].includes(p.tone)) E('point tone must be a, b, c, d or n'); if (words(p.label) > 4) W(`point label should be 4 words or fewer: "${p.label}"`); });
+    [s.fmt, s.xfmt, s.yfmt].forEach(fmtOk); text(s.xname, 'label'); text(s.yname, 'label'); (s.legend || []).forEach((l) => { text(l.label, 'label'); tone(l.tone); }); (s.links || []).forEach((l) => { if (!Array.isArray(l) || l.length !== 2 || !s.points[l[0]] || !s.points[l[1]]) E('scatter link must be a pair of point positions, counting from 0'); }); if (!s.bare && (!isStr(s.xname) || !isStr(s.yname))) E('scatter needs "xname" and "yname" (or "bare": true for a map with no numbers)'); },
+  chips: (s) => { const rows = s.rows || [{ chips: s.chips }]; arr(rows, 'chips.rows', 1, 5).forEach((r) => { text(r.h, 'label'); text(r.x, 'label'); arr(r.chips, 'chips', 1, 40).forEach((c) => { const o = typeof c === 'string' ? { x: c } : c; if (typeof o.x !== 'string' || !o.x.length) E('chip needs text'); tone(o.tone); if (String(o.x).length > 28) W(`chip text is long: "${o.x}"`); }); }); },
+  code: (s) => { let notes = 0; arr(s.lines, 'code.lines', 2, 18).forEach((l) => { const o = typeof l === 'string' ? { x: l } : l; if (typeof o.x !== 'string') E('code line needs "x"'); else { if (/[—–]/.test(o.x)) E('em or en dash in a code line'); if (o.x.length > 64) W(`code line is ${o.x.length} characters; keep it under 64 so it does not wrap`); } text(o.note, 'label'); tone(o.tone); if (o.note) notes++; if (words(o.note) > 18) W('code note should be 18 words or fewer'); }); if (!notes) E('code needs at least one line with a "note"'); text(s.lang, 'label'); },
 };
 
 function checkBlock(b, tally) {
@@ -83,13 +93,14 @@ function checkBlock(b, tally) {
   }
 }
 
-function checkLesson(l, meta) {
+function checkLesson(l, meta, rules = { wpm: 55, visuals: 0 }) {
   if (!isStr(l.big)) E('needs "big" (the one big idea)'); text(l.big, 'body'); if (words(l.big) > 40) E(`"big" is ${words(l.big)} words; keep it to 40`);
   const tally = { words: words(l.big), kinds: new Set() }; arr(l.blocks, 'blocks', 5, 40).forEach((b) => checkBlock(b, tally));
   const visuals = (tally.viz || 0) + (tally.calc || 0) + (tally.widget || 0);
-  if ((tally.viz || 0) < 2) E(`needs at least 2 figures (has ${tally.viz || 0})`); if (visuals < 3 && (meta.min || 10) >= 12) W(`a ${meta.min} minute lesson usually carries 3 or more visuals (has ${visuals})`);
+  if ((tally.viz || 0) < 2) E(`needs at least 2 figures (has ${tally.viz || 0})`); if (rules.visuals && visuals < rules.visuals) E(`needs at least ${rules.visuals} visuals: figures, worked examples or a simulator (has ${visuals})`); else if (visuals < 3 && (meta.min || 10) >= 12) W(`a ${meta.min} minute lesson usually carries 3 or more visuals (has ${visuals})`);
+  if (rules.visuals && tally.kinds.size < 2) E('use at least 2 different kinds of figure');
   if (l.blocks && l.blocks[0] && !['p', 'viz'].includes(l.blocks[0].t)) W('start with a short paragraph or a figure');
-  const target = (meta.min || 10) * 55; if (tally.words < target * 0.55) E(`too thin: ${tally.words} words of prose for a ${meta.min} minute lesson (aim for about ${target})`); if (tally.words > target * 1.6) E(`too long: ${tally.words} words for a ${meta.min} minute lesson (aim for about ${target})`);
+  const target = (meta.min || 10) * rules.wpm; if (tally.words < target * 0.55) E(`too thin: ${tally.words} words of prose for a ${meta.min} minute lesson (aim for about ${target})`); if (tally.words > target * 1.6) E(`too long: ${tally.words} words for a ${meta.min} minute lesson (aim for about ${target})`);
   let run = 0; (l.blocks || []).forEach((b) => { if (b.t === 'p') { run++; if (run === 4) W('four paragraphs in a row with no figure, list or callout'); } else run = 0; });
   arr(l.quiz, 'quiz', 3, 5).forEach((q) => { if (!isStr(q.q) || !isStr(q.why)) E('quiz question needs "q" and "why"'); text(q.q, 'body'); text(q.why, 'body'); const c = arr(q.choices, 'quiz choices', 3, 4); c.forEach((x) => text(x, 'label')); if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= c.length) E('quiz "answer" must be the position of the right choice, counting from 0'); });
   if (Array.isArray(l.quiz) && l.quiz.length >= 3 && new Set(l.quiz.map((q) => q.answer)).size === 1) E('every quiz answer is in the same position; mix them');
@@ -100,18 +111,26 @@ function checkLesson(l, meta) {
 }
 
 // ---- run ----
-const only = process.argv.slice(2).filter((a) => /^m\d\d$/.test(a)); const lessonsOf = {}; const ids = new Set();
-if (cur) { where = 'curriculum'; const phaseMods = new Set(cur.phases.flatMap((p) => p.modules)); for (const m of cur.modules) { if (ids.has(m.id)) E(`module id used twice: ${m.id}`); ids.add(m.id); if (!phaseMods.has(m.id)) E(`${m.id} is in no phase`); text(m.title, 'label'); text(m.x, 'body'); (m.can || []).forEach((c) => text(c, 'label')); lessonsOf[m.id] = m.lessons; for (const l of m.lessons) { if (ids.has(l.id)) E(`lesson id used twice: ${l.id}`); ids.add(l.id); if (!l.id.startsWith(m.id + '-l')) E(`lesson id ${l.id} must start with ${m.id}-l`); text(l.title, 'label'); text(l.covers, 'label'); } } }
+const only = process.argv.slice(2).filter((a) => /^[msa]\d\d$/.test(a)); const lessonsOf = {}; const ids = new Set(); const schoolOfMod = {};
+for (const sc of schools) { const cur = sc.cur; if (!cur) continue; where = sc.curriculum; const phaseMods = new Set(cur.phases.flatMap((p) => p.modules)); const tracks = new Set(cur.tracks.map((t) => t.id));
+  for (const m of cur.modules) { if (!m.id.startsWith(sc.prefix) || !/^[msa]\d\d$/.test(m.id)) E(`module id ${m.id} must be "${sc.prefix}" and two digits`); if (ids.has(m.id)) E(`module id used twice: ${m.id}`); ids.add(m.id); schoolOfMod[m.id] = sc; if (!phaseMods.has(m.id)) E(`${m.id} is in no phase`); if (!tracks.has(m.track)) E(`${m.id} has an unknown track "${m.track}"`); text(m.title, 'label'); text(m.x, 'body'); (m.can || []).forEach((c) => text(c, 'label')); lessonsOf[m.id] = m.lessons;
+    for (const l of m.lessons) { if (ids.has(l.id)) E(`lesson id used twice: ${l.id}`); ids.add(l.id); if (!l.id.startsWith(m.id + '-l')) E(`lesson id ${l.id} must start with ${m.id}-l`); text(l.title, 'label'); text(l.covers, 'label'); } }
+  for (const p of cur.phases) { text(p.name, 'label'); text(p.x, 'label'); for (const id of p.modules) if (!cur.modules.some((m) => m.id === id)) E(`phase ${p.id} lists a missing module ${id}`); }
+  for (const ms of cur.milestones || []) { if (!cur.modules.some((m) => m.id === ms.after)) E(`milestone "${ms.title}" comes after a missing module`); text(ms.title, 'label'); text(ms.x, 'label'); } }
 let written = 0, total = 0; const kindUse = {};
-for (const m of cur ? cur.modules : []) { total += m.lessons.length; if (only.length && !only.includes(m.id)) continue; const p = `content/modules/${m.id}.json`; if (!existsSync(join(root, p))) { if (only.length) { where = m.id; E('file is missing'); } continue; }
-  const f = load(p); if (!f) continue; where = m.id; if (f.id !== m.id) E('"id" does not match the file name'); if (f.viz) checkBlock({ t: 'viz', ...f.viz }, { words: 0, kinds: new Set() });
-  const got = new Map((f.lessons || []).map((l) => [l.id, l])); for (const meta of m.lessons) { where = meta.id; const l = got.get(meta.id); if (!l) { E('lesson is missing from the module file'); continue; } const t = checkLesson(l, meta); written++; t.kinds.forEach((k) => { kindUse[k] = (kindUse[k] || 0) + 1; }); }
+for (const sc of schools) for (const m of sc.cur ? sc.cur.modules : []) { total += m.lessons.length; if (only.length && !only.includes(m.id)) continue; const p = `content/modules/${m.id}.json`; if (!existsSync(join(root, p))) { if (only.length) { where = m.id; E('file is missing'); } continue; }
+  const f = load(p); if (!f) continue; where = m.id; if (f.id !== m.id) E('"id" does not match the file name');
+  const local = []; for (const g of f.glossary || []) { if (!/^[a-z0-9-]+$/.test(g.id || '')) E(`bad glossary id "${g.id}"`); else if (gl.has(g.id)) E(`glossary word "${g.id}" already exists; link it instead of defining it again`); else { gl.add(g.id); local.push(g.id); } if (!isStr(g.term) || !isStr(g.def)) E(`glossary word ${g.id} needs "term" and "def"`); text(g.term, 'label'); text(g.def, 'body'); }
+  if (f.viz) checkBlock({ t: 'viz', ...f.viz }, { words: 0, kinds: new Set() }); const modKinds = new Set();
+  const got = new Map((f.lessons || []).map((l) => [l.id, l])); for (const meta of m.lessons) { where = meta.id; const l = got.get(meta.id); if (!l) { E('lesson is missing from the module file'); continue; } const t = checkLesson(l, meta, sc.rules); written++; t.kinds.forEach((k) => { kindUse[k] = (kindUse[k] || 0) + 1; modKinds.add(k); }); }
+  if (sc.rules.visuals && got.size === m.lessons.length && modKinds.size < 6) { where = m.id; W(`the module uses only ${modKinds.size} kinds of figure; aim for 6 or more`); }
   for (const id of got.keys()) if (!m.lessons.some((l) => l.id === id)) { where = m.id; E(`lesson ${id} is not in the curriculum`); } }
 if (!only.length) {
-  where = 'glossary'; const seen = new Set(); for (const g of glossary) { if (!/^[a-z0-9-]+$/.test(g.id || '')) E(`bad id "${g.id}"`); if (seen.has(g.id)) E(`id used twice: ${g.id}`); seen.add(g.id); if (!isStr(g.term) || !isStr(g.def)) E(`${g.id} needs "term" and "def"`); text(g.term, 'label'); text(g.def.replace(/\[\[[^\]]*\]\]/g, ''), 'body'); (g.see || []).forEach((s) => { if (!gl.has(s)) E(`${g.id} "see" points at a missing word: ${s}`); }); }
+  where = 'glossary'; const seen = new Set(); for (const g of glossary) { where = 'glossary/' + g.id; if (!/^[a-z0-9-]+$/.test(g.id || '')) E(`bad id "${g.id}"`); if (seen.has(g.id)) E(`id used twice: ${g.id}`); seen.add(g.id); if (!isStr(g.term) || !isStr(g.def)) E(`${g.id} needs "term" and "def"`); text(g.term, 'label'); text(g.def.replace(/\[\[[^\]]*\]\]/g, ''), 'body'); (g.see || []).forEach((s) => { if (!gl.has(s)) E(`"see" points at a missing word: ${s}`); }); }
   for (const [file, keys] of [['atlas', ['id', 'name', 'family', 'x', 'purpose', 'repay', 'module']], ['docs', ['id', 'name', 'group', 'x', 'why', 'module']]]) { if (!existsSync(join(root, `content/${file}.json`))) continue; const data = load(`content/${file}.json`) || []; const s2 = new Set(); for (const a of data) { where = `${file}/${a.id}`; keys.forEach((k) => { if (!isStr(a[k])) E(`needs "${k}"`); }); if (s2.has(a.id)) E('id used twice'); s2.add(a.id); if (a.module && !lessonsOf[a.module]) E(`module ${a.module} does not exist`); for (const [k, v] of Object.entries(a)) { if (k === 'viz') checkBlock({ t: 'viz', ...v }, { words: 0, kinds: new Set() }); else if (Array.isArray(v)) v.forEach((x) => text(x, 'label')); else if (typeof v === 'string' && !['id', 'module', 'tone'].includes(k)) text(v, k === 'name' || k === 'family' || k === 'group' ? 'label' : 'body'); } } }
-  if (existsSync(join(root, 'content/resources.json'))) { const r = load('content/resources.json'); where = 'resources'; if (r) { text(r.x, 'body'); for (const g of r.groups || []) { text(g.name, 'label'); text(g.x, 'body'); for (const i of g.items || []) { if (!isStr(i.name) || !isStr(i.x)) E('item needs "name" and "x"'); text(i.name, 'label'); text(i.by, 'label'); text(i.x, 'body'); if (i.url && !/^https?:\/\//.test(i.url)) E(`bad url ${i.url}`); } } } }
-  for (const f of readdirSync(join(root, 'content/modules'))) if (!/^m\d\d\.json$/.test(f) || !lessonsOf[f.slice(0, 3)]) { where = f; E('module file does not match any module in the curriculum'); }
+  for (const rf of ['resources', 'resources-software', 'resources-ai']) if (existsSync(join(root, `content/${rf}.json`))) { const r = load(`content/${rf}.json`); where = rf; if (r) { text(r.x, 'body'); for (const g of r.groups || []) { text(g.name, 'label'); text(g.x, 'body'); for (const i of g.items || []) { if (!isStr(i.name) || !isStr(i.x)) E('item needs "name" and "x"'); text(i.name, 'label'); text(i.by, 'label'); text(i.x, 'body'); if (i.url && !/^https?:\/\//.test(i.url)) E(`bad url ${i.url}`); } } } }
+  for (const f of readdirSync(join(root, 'content/modules'))) if (!/^[msa]\d\d\.json$/.test(f) || !lessonsOf[f.slice(0, 3)]) { where = f; E('module file does not match any module in the curriculum'); }
+  if (existsSync(join(root, 'content/pages'))) for (const f of readdirSync(join(root, 'content/pages'))) { if (!f.endsWith('.json')) continue; const pg = load(`content/pages/${f}`); where = 'pages/' + f; if (!pg) continue; if (!isStr(pg.title)) E('page needs a "title"'); text(pg.title, 'label'); text(pg.x, 'body'); text(pg.asOf, 'body'); const tally = { words: 0, kinds: new Set() }; arr(pg.blocks, 'page blocks', 2, 80).forEach((b) => checkBlock(b, tally)); }
 }
 for (const w of warns) console.log('warn  ' + w); for (const e of errs) console.log('ERROR ' + e);
 console.log(`\n${written} of ${only.length ? only.reduce((a, id) => a + (lessonsOf[id] || []).length, 0) : total} lessons checked, ${errs.length} errors, ${warns.length} warnings`); if (Object.keys(kindUse).length) console.log('figures used: ' + Object.entries(kindUse).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', '));

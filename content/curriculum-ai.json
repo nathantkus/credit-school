@@ -1,0 +1,970 @@
+{
+ "title": "AI",
+ "tracks": [
+  {
+   "id": "ideas",
+   "name": "Ideas",
+   "tone": "n"
+  },
+  {
+   "id": "models",
+   "name": "How models work",
+   "tone": "a"
+  },
+  {
+   "id": "build",
+   "name": "Building with models",
+   "tone": "b"
+  },
+  {
+   "id": "trust",
+   "name": "Quality and safety",
+   "tone": "d"
+  },
+  {
+   "id": "field",
+   "name": "The field",
+   "tone": "c"
+  }
+ ],
+ "phases": [
+  {
+   "id": "p1",
+   "name": "What AI is",
+   "x": "The map of the field and the one idea under all of it: learning from examples",
+   "modules": [
+    "a01",
+    "a02"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "How models work",
+   "x": "Neurons, tokens, attention, training and the habits of a language model",
+   "modules": [
+    "a03",
+    "a04",
+    "a05",
+    "a06",
+    "a07"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Building with models",
+   "x": "Prompts, costs, your own data, tools and agents",
+   "modules": [
+    "a08",
+    "a09",
+    "a10",
+    "a11"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Making it work in a product",
+   "x": "Measuring quality, staying safe, reading documents and running your own models",
+   "modules": [
+    "a12",
+    "a13",
+    "a14",
+    "a15"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "The field",
+   "x": "The industry, the rules, safety and where a small company fits",
+   "modules": [
+    "a16",
+    "a17",
+    "a18",
+    "a19"
+   ]
+  },
+  {
+   "id": "p6",
+   "name": "Put it together",
+   "x": "Specify, design, test and defend one AI feature",
+   "modules": [
+    "a20"
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "a01",
+   "track": "ideas",
+   "title": "The map of AI",
+   "x": "What the words mean, how we got here, what the machines can do today and who makes them.",
+   "can": [
+    "Place machine learning, deep learning and language models on one map",
+    "Say what changed in 2012, 2017 and 2022",
+    "Describe what current models can and cannot do, with dates"
+   ],
+   "lessons": [
+    {
+     "id": "a01-l1",
+     "title": "What people mean by AI",
+     "min": 8,
+     "covers": "AI, machine learning, deep learning, generative AI and large language models as nested circles; rules versus learning; what is new and what is old"
+    },
+    {
+     "id": "a01-l2",
+     "title": "Seventy years in ten minutes",
+     "min": 10,
+     "covers": "A timeline from the 1950s to December 2026; the three things that changed everything: data, compute and the transformer; the pace since 2022"
+    },
+    {
+     "id": "a01-l3",
+     "title": "What models can do now",
+     "min": 10,
+     "covers": "A capability map as of December 2026: text, code, images, audio, video, using a computer, long tasks; measured progress; where they still fail"
+    },
+    {
+     "id": "a01-l4",
+     "title": "Who makes AI",
+     "min": 8,
+     "covers": "The stack from chips to clouds to labs to models to apps; the main labs and what each is known for; open versus closed models"
+    },
+    {
+     "id": "a01-l5",
+     "title": "How to keep up",
+     "min": 8,
+     "covers": "Signal versus noise; primary sources; how to read a model release; a weekly routine that takes thirty minutes"
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "track": "ideas",
+   "title": "How machines learn",
+   "x": "A model is a function with adjustable numbers. Learning is adjusting them until the answers come out right.",
+   "can": [
+    "Explain training data, a model and a loss in plain words",
+    "Describe gradient descent with a picture",
+    "Tell overfitting from real learning"
+   ],
+   "lessons": [
+    {
+     "id": "a02-l1",
+     "title": "Learning from examples",
+     "min": 8,
+     "covers": "A model as a function with adjustable numbers; inputs, outputs and labels; supervised, self-supervised and reinforcement learning"
+    },
+    {
+     "id": "a02-l2",
+     "title": "Loss and gradient descent",
+     "min": 10,
+     "covers": "Measuring how wrong the model is; rolling downhill; the learning rate; what one training step does"
+    },
+    {
+     "id": "a02-l3",
+     "title": "Generalizing",
+     "min": 10,
+     "covers": "Training set versus test set; overfitting and underfitting; why more data helps; what happens when the world shifts"
+    },
+    {
+     "id": "a02-l4",
+     "title": "Training versus using",
+     "min": 8,
+     "covers": "Training once at great cost, then answering many times cheaply; the weights are the product; what a model file is"
+    },
+    {
+     "id": "a02-l5",
+     "title": "Classic machine learning",
+     "min": 8,
+     "covers": "Regression, classification, decision trees, clustering; where it still beats language models, such as tables of numbers and credit scores"
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "track": "models",
+   "title": "Neural networks",
+   "x": "Simple units, stacked deep, that can learn almost any pattern.",
+   "can": [
+    "Work out what one artificial neuron computes",
+    "Explain why depth matters",
+    "Say why training needs GPUs"
+   ],
+   "lessons": [
+    {
+     "id": "a03-l1",
+     "title": "One neuron",
+     "min": 8,
+     "covers": "Weighted sum, bias and activation; what a weight means; a neuron as a tiny decision"
+    },
+    {
+     "id": "a03-l2",
+     "title": "Layers",
+     "min": 8,
+     "covers": "Stacking neurons; hidden layers build features from features; depth versus width; counting parameters"
+    },
+    {
+     "id": "a03-l3",
+     "title": "How a network learns",
+     "min": 10,
+     "covers": "Backpropagation as passing blame backwards; batches and epochs; why it takes GPUs"
+    },
+    {
+     "id": "a03-l4",
+     "title": "Kinds of network",
+     "min": 8,
+     "covers": "Convolutional, recurrent, transformer and diffusion models; what each was built for; why one design took over"
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "track": "models",
+   "title": "Tokens and embeddings",
+   "x": "How text, images and sound become numbers a model can work with.",
+   "can": [
+    "Estimate the tokens in a page of text",
+    "Explain an embedding as a position on a map of meaning",
+    "Say how a scanned page is fed to a model"
+   ],
+   "lessons": [
+    {
+     "id": "a04-l1",
+     "title": "Text becomes tokens",
+     "min": 10,
+     "covers": "Tokenizers; tokens per word and per page; why models count in tokens; odd effects on spelling, numbers and other languages"
+    },
+    {
+     "id": "a04-l2",
+     "title": "Meaning as position",
+     "min": 10,
+     "covers": "Embeddings: words and passages as points in space; near means similar; directions that carry meaning"
+    },
+    {
+     "id": "a04-l3",
+     "title": "Measuring similarity",
+     "min": 8,
+     "covers": "Cosine similarity and nearest neighbors; what embeddings are used for: search, grouping, recommendations, spotting duplicates"
+    },
+    {
+     "id": "a04-l4",
+     "title": "Images, audio and pages as tokens",
+     "min": 8,
+     "covers": "Patches and frames; multimodal models; how a scanned page is read; what a page costs in tokens"
+    }
+   ]
+  },
+  {
+   "id": "a05",
+   "track": "models",
+   "title": "The transformer",
+   "x": "The design behind every modern language model: predict the next token, with attention.",
+   "can": [
+    "Explain next-token prediction and why it is enough",
+    "Describe what attention does",
+    "List what sits in a context window and what does not"
+   ],
+   "lessons": [
+    {
+     "id": "a05-l1",
+     "title": "Predict the next token",
+     "min": 10,
+     "covers": "The whole trick; a probability for every possible next token; writing one token at a time; why this produces reasoning-like behavior"
+    },
+    {
+     "id": "a05-l2",
+     "title": "Attention",
+     "min": 10,
+     "covers": "Every token looks at every other token; what attention heads pick up; why this beat earlier designs"
+    },
+    {
+     "id": "a05-l3",
+     "title": "Inside the stack",
+     "min": 8,
+     "covers": "Layers, the running stream of information, feed-forward blocks, position; real magnitudes of parameters, layers and context"
+    },
+    {
+     "id": "a05-l4",
+     "title": "The context window",
+     "min": 10,
+     "covers": "Everything the model sees for one answer: system prompt, history, documents, tools, output; no memory between calls; the limits of long context"
+    },
+    {
+     "id": "a05-l5",
+     "title": "Looking inside a model",
+     "min": 8,
+     "covers": "Interpretability findings: features, circuits, planning ahead, how a model does arithmetic; what is and is not known about what happens inside"
+    }
+   ]
+  },
+  {
+   "id": "a06",
+   "track": "models",
+   "title": "How frontier models are made",
+   "x": "From raw text and a warehouse of chips to an assistant with a character.",
+   "can": [
+    "Describe pretraining and what comes out of it",
+    "Explain how a text predictor is turned into an assistant",
+    "Say why compute sets the pace of the field"
+   ],
+   "lessons": [
+    {
+     "id": "a06-l1",
+     "title": "Pretraining",
+     "min": 10,
+     "covers": "Learning from a large share of the written internet: data, compute, cost and time; scaling laws; what comes out is a text predictor"
+    },
+    {
+     "id": "a06-l2",
+     "title": "From predictor to assistant",
+     "min": 10,
+     "covers": "Fine-tuning on conversations, human feedback, reinforcement learning, published constitutions and model specs; where character and refusals come from"
+    },
+    {
+     "id": "a06-l3",
+     "title": "Reasoning models",
+     "min": 8,
+     "covers": "Thinking before answering; thinking budgets; when it helps and what it costs"
+    },
+    {
+     "id": "a06-l4",
+     "title": "Compute",
+     "min": 10,
+     "covers": "GPUs, data centers and power; the spending numbers; training versus inference compute; why chips set the pace"
+    },
+    {
+     "id": "a06-l5",
+     "title": "Model families and sizes",
+     "min": 8,
+     "covers": "Flagship, mid and small models; distillation; quantization; open-weight models; why one lab sells three sizes"
+    }
+   ]
+  },
+  {
+   "id": "a07",
+   "track": "models",
+   "title": "How models behave",
+   "x": "The habits of a language model: why it varies, why it makes things up, what it knows and where it is weak.",
+   "can": [
+    "Explain temperature and why answers vary",
+    "Say why models hallucinate and what reduces it",
+    "Describe the jagged edge of what models do well"
+   ],
+   "lessons": [
+    {
+     "id": "a07-l1",
+     "title": "Sampling and temperature",
+     "min": 8,
+     "covers": "From probabilities to one choice; temperature and top-p; why the same prompt gives different answers"
+    },
+    {
+     "id": "a07-l2",
+     "title": "Hallucination",
+     "min": 10,
+     "covers": "Why fluent is not the same as true; what raises and lowers it; grounding answers in sources; how to catch it"
+    },
+    {
+     "id": "a07-l3",
+     "title": "What a model knows, and when",
+     "min": 8,
+     "covers": "Training cutoff; no live knowledge without tools; memory features; why a model describes itself poorly"
+    },
+    {
+     "id": "a07-l4",
+     "title": "Strengths and weak spots",
+     "min": 10,
+     "covers": "The jagged frontier as of late 2026: what is easy and hard for models; arithmetic, counting, long documents, following instructions, flattery"
+    },
+    {
+     "id": "a07-l5",
+     "title": "Not a person, not a program",
+     "min": 8,
+     "covers": "A third kind of thing; mental models that help and ones that mislead; sensitivity to wording"
+    }
+   ]
+  },
+  {
+   "id": "a08",
+   "track": "build",
+   "title": "Prompting and context",
+   "x": "Telling a model what you want, and choosing what it gets to see.",
+   "can": [
+    "Read a production prompt and name its parts",
+    "Write an instruction a model cannot misread",
+    "Decide what belongs in the context window"
+   ],
+   "lessons": [
+    {
+     "id": "a08-l1",
+     "title": "Anatomy of a prompt",
+     "min": 10,
+     "covers": "System prompt, user turn, examples, documents, output format; a real prompt read line by line"
+    },
+    {
+     "id": "a08-l2",
+     "title": "Being clear",
+     "min": 8,
+     "covers": "Say what you want and why; show examples; define done; the new-colleague test"
+    },
+    {
+     "id": "a08-l3",
+     "title": "Structured output",
+     "min": 8,
+     "covers": "JSON and schemas; forcing a format through a tool; validating and retrying; why the code downstream needs it"
+    },
+    {
+     "id": "a08-l4",
+     "title": "Context engineering",
+     "min": 10,
+     "covers": "Choosing what goes in the window: retrieved passages, summaries, notes, order; context rot; why less is often more"
+    },
+    {
+     "id": "a08-l5",
+     "title": "Prompts as code",
+     "min": 8,
+     "covers": "Versions, tests and review for prompts; templates and variables; when a prompt change is a release"
+    }
+   ]
+  },
+  {
+   "id": "a09",
+   "track": "build",
+   "title": "The API and the economics",
+   "x": "What one call to a model looks like, what it costs and how to choose a model.",
+   "can": [
+    "Read an API request and response",
+    "Work out the cost of a task in tokens and dollars",
+    "Choose a model on price, quality and speed"
+   ],
+   "lessons": [
+    {
+     "id": "a09-l1",
+     "title": "One API call",
+     "min": 8,
+     "covers": "A request and a response read line by line: model, messages, token limit, stop reason, usage"
+    },
+    {
+     "id": "a09-l2",
+     "title": "What it costs",
+     "min": 10,
+     "covers": "Input and output prices; the price ladder as of December 2026; the cost of one task worked out; pages and images"
+    },
+    {
+     "id": "a09-l3",
+     "title": "Cheaper and faster",
+     "min": 10,
+     "covers": "Prompt caching, batch processing, smaller models, routing, shorter outputs, streaming; the trade between latency, cost and quality"
+    },
+    {
+     "id": "a09-l4",
+     "title": "Limits and capacity",
+     "min": 8,
+     "covers": "Rate limits and tiers, context limits, provider outages; fallbacks, more than one provider, buying through a cloud"
+    },
+    {
+     "id": "a09-l5",
+     "title": "Choosing a model",
+     "min": 10,
+     "covers": "Benchmarks and what they hide; testing on your own task; the price, quality and speed frontier as of December 2026; when to switch"
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "track": "build",
+   "title": "Giving models your knowledge",
+   "x": "A model does not know your data. Three ways to give it, and how to do the main one well.",
+   "can": [
+    "Choose between pasting, retrieving and training",
+    "Draw the retrieval pipeline",
+    "Say what makes retrieval good or bad"
+   ],
+   "lessons": [
+    {
+     "id": "a10-l1",
+     "title": "Why retrieval",
+     "min": 8,
+     "covers": "The model does not know your data; paste it in, fetch it on demand, or train it in; when each fits"
+    },
+    {
+     "id": "a10-l2",
+     "title": "Retrieval step by step",
+     "min": 10,
+     "covers": "Split, embed, store, search, assemble, answer; what a vector database does"
+    },
+    {
+     "id": "a10-l3",
+     "title": "Making retrieval good",
+     "min": 10,
+     "covers": "Chunk size, keyword plus meaning search, reranking, contextual retrieval, filters; measuring whether the right passage came back"
+    },
+    {
+     "id": "a10-l4",
+     "title": "Long context and letting the model search",
+     "min": 8,
+     "covers": "Whole documents in the window; agentic search; when a retrieval pipeline is the wrong tool"
+    },
+    {
+     "id": "a10-l5",
+     "title": "Citations and grounding",
+     "min": 8,
+     "covers": "Quoting the source; citation features; allowing the answer I do not know; checking an answer against the page"
+    }
+   ]
+  },
+  {
+   "id": "a11",
+   "track": "build",
+   "title": "Tools and agents",
+   "x": "Models that act: calling functions, working in loops, using computers.",
+   "can": [
+    "Explain how a model calls a tool",
+    "Tell a workflow from an agent and pick the right one",
+    "Describe what agents can finish alone as of late 2026"
+   ],
+   "lessons": [
+    {
+     "id": "a11-l1",
+     "title": "Tool use",
+     "min": 10,
+     "covers": "How a model calls a function: definition, request, result, loop; what tools make possible"
+    },
+    {
+     "id": "a11-l2",
+     "title": "The agent loop",
+     "min": 10,
+     "covers": "A model, tools and a loop: plan, act, observe; knowing when to stop; fixed workflows versus agents"
+    },
+    {
+     "id": "a11-l3",
+     "title": "MCP and connectors",
+     "min": 8,
+     "covers": "The Model Context Protocol in pictures; servers and clients; skills; why a shared standard matters"
+    },
+    {
+     "id": "a11-l4",
+     "title": "Agents that write code and use computers",
+     "min": 10,
+     "covers": "Coding agents, computer use and browser agents as of December 2026; what they finish alone; task time horizons"
+    },
+    {
+     "id": "a11-l5",
+     "title": "Many agents and long tasks",
+     "min": 8,
+     "covers": "Orchestrator and sub-agents; memory and notes; compaction; cost; when more agents make things worse"
+    },
+    {
+     "id": "a11-l6",
+     "title": "Designing an agent",
+     "min": 10,
+     "covers": "Start simple; workflow or agent; tools as the interface; guardrails and approvals; a worked design on the running example"
+    }
+   ]
+  },
+  {
+   "id": "a12",
+   "track": "trust",
+   "title": "Evaluation",
+   "x": "You cannot improve what you do not measure. How teams test AI the way they test code.",
+   "can": [
+    "Explain what an eval is and why it is the real specification",
+    "Build a small test set with honest labels",
+    "Compute precision and recall and say which one matters"
+   ],
+   "lessons": [
+    {
+     "id": "a12-l1",
+     "title": "Why evals",
+     "min": 8,
+     "covers": "Impressions versus numbers; the eval as the product specification; what happens to teams that skip it"
+    },
+    {
+     "id": "a12-l2",
+     "title": "Building a test set",
+     "min": 10,
+     "covers": "Real examples, edge cases, labels, how many is enough; keeping it honest; the 400 document set in the running example"
+    },
+    {
+     "id": "a12-l3",
+     "title": "Scoring",
+     "min": 10,
+     "covers": "Exact match, rubrics, grading by a model and its traps; precision and recall for extraction; the confusion matrix"
+    },
+    {
+     "id": "a12-l4",
+     "title": "Evals as a habit",
+     "min": 8,
+     "covers": "Re-running on every change, comparing models, sampling production, human review"
+    },
+    {
+     "id": "a12-l5",
+     "title": "Reading public benchmarks",
+     "min": 8,
+     "covers": "What a benchmark measures, saturation, contamination, what a leaderboard does and does not tell a builder"
+    }
+   ]
+  },
+  {
+   "id": "a13",
+   "track": "trust",
+   "title": "Reliability and safety in products",
+   "x": "What can go wrong when a model meets real users and real data, and how to limit the damage.",
+   "can": [
+    "Map the ways an AI feature fails",
+    "Explain prompt injection and why it is hard",
+    "Design the handoff between model and human"
+   ],
+   "lessons": [
+    {
+     "id": "a13-l1",
+     "title": "What can go wrong",
+     "min": 8,
+     "covers": "A map of failures: wrong, harmful, leaked, hijacked, expensive, slow; rating each by likelihood and cost"
+    },
+    {
+     "id": "a13-l2",
+     "title": "Prompt injection",
+     "min": 10,
+     "covers": "Instructions hidden in data; direct versus indirect; documented cases; why it is unsolved; limiting what a hijacked model can reach"
+    },
+    {
+     "id": "a13-l3",
+     "title": "Guardrails",
+     "min": 8,
+     "covers": "Checks on the way in and on the way out; allow lists, schemas, moderation; their cost and their false alarms"
+    },
+    {
+     "id": "a13-l4",
+     "title": "Humans in the loop",
+     "min": 10,
+     "covers": "Confidence, review queues, approval before actions, sampling; designing the handoff so people stay alert"
+    },
+    {
+     "id": "a13-l5",
+     "title": "Privacy and data handling",
+     "min": 10,
+     "covers": "What is sent to the provider, retention, training on your data, zero-retention terms, redaction, where data sits"
+    }
+   ]
+  },
+  {
+   "id": "a14",
+   "track": "build",
+   "title": "Document AI",
+   "x": "Getting facts out of business documents: the job at the center of the running example.",
+   "can": [
+    "Compare OCR with a model that reads the page directly",
+    "Draw the classify, extract, check pipeline",
+    "Say how a reader's accuracy should be measured"
+   ],
+   "lessons": [
+    {
+     "id": "a14-l1",
+     "title": "Reading a page",
+     "min": 10,
+     "covers": "OCR versus vision-language models; layout, tables, handwriting and stamps; what accuracy to expect"
+    },
+    {
+     "id": "a14-l2",
+     "title": "Classify, extract, check",
+     "min": 10,
+     "covers": "The pipeline for a business document; schemas; cross-checks and arithmetic; the running example's reader end to end"
+    },
+    {
+     "id": "a14-l3",
+     "title": "Confidence and verification",
+     "min": 10,
+     "covers": "Why a model's own confidence is weak evidence; second reads, rules, showing the source; what a reviewer needs on screen"
+    },
+    {
+     "id": "a14-l4",
+     "title": "Long and messy files",
+     "min": 8,
+     "covers": "Hundred-page PDFs, mixed bundles, splitting, page limits, keeping cost under control"
+    },
+    {
+     "id": "a14-l5",
+     "title": "Measuring a reader",
+     "min": 8,
+     "covers": "Accuracy per field versus per document; the cost of each kind of error; watching for drift"
+    }
+   ]
+  },
+  {
+   "id": "a15",
+   "track": "build",
+   "title": "Customizing and running models",
+   "x": "When to change the model itself, and when to run one on your own hardware.",
+   "can": [
+    "Say when fine-tuning beats prompting",
+    "Name the strongest open models and their licenses",
+    "Compare the cost of an API with running a model yourself"
+   ],
+   "lessons": [
+    {
+     "id": "a15-l1",
+     "title": "Fine-tuning",
+     "min": 10,
+     "covers": "What it changes; the data it needs; LoRA; what providers offer; when it beats prompting and when it does not"
+    },
+    {
+     "id": "a15-l2",
+     "title": "Open-weight models",
+     "min": 8,
+     "covers": "The strongest open models as of December 2026, their licenses, why companies choose them"
+    },
+    {
+     "id": "a15-l3",
+     "title": "Running a model yourself",
+     "min": 10,
+     "covers": "GPUs, memory, quantization, serving; cost against an API; privacy and control"
+    },
+    {
+     "id": "a15-l4",
+     "title": "Distillation and small models",
+     "min": 8,
+     "covers": "Teacher and student; sending easy work to small models; AI on the device"
+    }
+   ]
+  },
+  {
+   "id": "a16",
+   "track": "field",
+   "title": "The industry",
+   "x": "Who builds what, who pays whom, and what the last two years changed.",
+   "can": [
+    "Draw the AI stack from chips to apps",
+    "Name the main labs and their current models",
+    "Explain how AI products are priced"
+   ],
+   "lessons": [
+    {
+     "id": "a16-l1",
+     "title": "The AI stack and where the money goes",
+     "min": 10,
+     "covers": "Chips, data centers, clouds, labs, apps; spending and revenue numbers; who depends on whom"
+    },
+    {
+     "id": "a16-l2",
+     "title": "The labs and their models",
+     "min": 10,
+     "covers": "The line-up as of December 2026 with prices and context sizes; how the labs differ"
+    },
+    {
+     "id": "a16-l3",
+     "title": "How AI products are priced and sold",
+     "min": 8,
+     "covers": "Seats, usage and outcomes; margins when every answer has a cost; what buyers now expect"
+    },
+    {
+     "id": "a16-l4",
+     "title": "AI and software work",
+     "min": 8,
+     "covers": "Coding agents in numbers; what changed for engineering teams; companies built around AI from the start"
+    },
+    {
+     "id": "a16-l5",
+     "title": "The last two years",
+     "min": 10,
+     "covers": "The 2025 to 2026 timeline, and what each event changed"
+    }
+   ]
+  },
+  {
+   "id": "a17",
+   "track": "field",
+   "title": "Rules and risk",
+   "x": "The laws, the banking guidance and the contracts that shape what an AI company may do.",
+   "can": [
+    "Sketch the EU AI Act tiers and the US patchwork",
+    "Explain what a bank's risk team asks an AI vendor and why",
+    "Say what AI clauses now appear in customer contracts"
+   ],
+   "lessons": [
+    {
+     "id": "a17-l1",
+     "title": "The map of AI regulation",
+     "min": 10,
+     "covers": "EU AI Act tiers and dates; the US federal and state patchwork; what is in force as of December 2026"
+    },
+    {
+     "id": "a17-l2",
+     "title": "AI in banking",
+     "min": 10,
+     "covers": "Model risk management, third-party risk, fair lending and adverse action; what examiners and bank risk teams ask an AI vendor"
+    },
+    {
+     "id": "a17-l3",
+     "title": "Privacy, data and contracts",
+     "min": 8,
+     "covers": "Data terms with model providers, customer contracts, subprocessors, the AI clauses buyers now add"
+    },
+    {
+     "id": "a17-l4",
+     "title": "Copyright and ownership",
+     "min": 8,
+     "covers": "Training data disputes, who owns AI output, what the main rulings say"
+    },
+    {
+     "id": "a17-l5",
+     "title": "An AI governance pack",
+     "min": 8,
+     "covers": "Model inventory, use policy, risk assessment and the documents a buyer asks for; the NIST AI Risk Management Framework as the frame"
+    }
+   ]
+  },
+  {
+   "id": "a18",
+   "track": "field",
+   "title": "Safety and the long view",
+   "x": "Why the people building AI worry about it, what they do about it, and where the curves point.",
+   "can": [
+    "Tell misuse, accident and misalignment risks apart",
+    "Describe what a lab's safety framework commits it to",
+    "Read a capability trend chart and its uncertainty"
+   ],
+   "lessons": [
+    {
+     "id": "a18-l1",
+     "title": "Why capable AI is a safety problem",
+     "min": 8,
+     "covers": "Misuse, accidents, misalignment; why the labs themselves raise it; sober examples"
+    },
+    {
+     "id": "a18-l2",
+     "title": "What labs do about it",
+     "min": 10,
+     "covers": "Safety frameworks, evaluations, red teaming, system cards, safety levels; what recent system cards reported"
+    },
+    {
+     "id": "a18-l3",
+     "title": "Alignment and interpretability",
+     "min": 8,
+     "covers": "Getting a model to want what we want; looking inside; the open problems"
+    },
+    {
+     "id": "a18-l4",
+     "title": "Where this may go",
+     "min": 10,
+     "covers": "Trends in task length and cost; forecasts and how far apart they are; bottlenecks; scenarios without hype"
+    },
+    {
+     "id": "a18-l5",
+     "title": "What it means for a small company",
+     "min": 8,
+     "covers": "Planning when the tools improve every few months; the skills that keep their value"
+    }
+   ]
+  },
+  {
+   "id": "a19",
+   "track": "field",
+   "title": "Strategy for an AI company",
+   "x": "Where value sits when the model is rented, and how to build so better models help you.",
+   "can": [
+    "Say where value sits in an AI product",
+    "Work out the unit economics of an AI feature",
+    "Name real moats and real risks"
+   ],
+   "lessons": [
+    {
+     "id": "a19-l1",
+     "title": "Where value sits",
+     "min": 10,
+     "covers": "Model, product, data, distribution, trust; the wrapper question; what a model upgrade does to a product"
+    },
+    {
+     "id": "a19-l2",
+     "title": "Build so better models make you better",
+     "min": 8,
+     "covers": "Avoid scaffolding the next model deletes; the bitter lesson; bet on the trend"
+    },
+    {
+     "id": "a19-l3",
+     "title": "Unit economics of an AI feature",
+     "min": 10,
+     "covers": "Cost per task, gross margin, pricing, the falling cost curve; a worked model on the running example"
+    },
+    {
+     "id": "a19-l4",
+     "title": "Moats and risks",
+     "min": 8,
+     "covers": "Workflow depth, proprietary data and evals, switching costs, compliance; dependence on a provider"
+    },
+    {
+     "id": "a19-l5",
+     "title": "An AI operating rhythm",
+     "min": 8,
+     "covers": "Model upgrades, releases gated by evals, cost reviews, incident reviews, staying current"
+    }
+   ]
+  },
+  {
+   "id": "a20",
+   "track": "build",
+   "title": "Capstone: ship an AI feature",
+   "x": "Take the running example's document reader from idea to a design a bank would accept.",
+   "can": [
+    "Write a specification with a quality bar and a cost bar",
+    "Draw the full design with its safeguards",
+    "Answer a regulated buyer's questions with evidence"
+   ],
+   "lessons": [
+    {
+     "id": "a20-l1",
+     "title": "Specify the feature",
+     "min": 10,
+     "covers": "The document reader: inputs, outputs, quality bar, cost bar, what is out of scope"
+    },
+    {
+     "id": "a20-l2",
+     "title": "Design the system",
+     "min": 10,
+     "covers": "Prompt, context, tools, human review and fallbacks, drawn as one diagram with every choice explained"
+    },
+    {
+     "id": "a20-l3",
+     "title": "Prove it works",
+     "min": 10,
+     "covers": "The eval plan, launch criteria, monitoring after launch"
+    },
+    {
+     "id": "a20-l4",
+     "title": "Defend it to a bank",
+     "min": 10,
+     "covers": "The questions a regulated buyer asks about an AI feature, and the answers with their evidence"
+    }
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "after": "a02",
+   "title": "You know what AI is",
+   "x": "You can place any AI headline on the map and explain how a machine learns from examples"
+  },
+  {
+   "after": "a07",
+   "title": "You know how a language model works",
+   "x": "You can explain tokens, attention, training and why models make things up"
+  },
+  {
+   "after": "a11",
+   "title": "You can design an AI feature",
+   "x": "You can write a prompt, cost a call, bring in your own data and say when an agent is the right tool"
+  },
+  {
+   "after": "a15",
+   "title": "You can ship one you trust",
+   "x": "You can measure quality, limit the damage of a failure and choose between an API and your own model"
+  },
+  {
+   "after": "a19",
+   "title": "You know the field",
+   "x": "You can follow the industry, the rules and the safety debate, and say where value sits"
+  },
+  {
+   "after": "a20",
+   "title": "You can defend it to a buyer",
+   "x": "You can specify, design and test an AI feature and answer a bank's questions about it"
+  }
+ ]
+}

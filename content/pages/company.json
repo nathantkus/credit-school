@@ -1,0 +1,762 @@
+{
+ "title": "The running example: Quillbay",
+ "x": "Quillbay is a made-up company. The Software school and the AI school use it whenever a lesson needs a real system to point at. Its numbers stay the same in every lesson.",
+ "asOf": "Quillbay, its people, its customers and all of its numbers are fictional.",
+ "blocks": [
+  {
+   "t": "p",
+   "x": "Quillbay is a web app that accounting firms use to collect tax and bookkeeping documents from their clients. The firm sends a checklist. The client uploads files from a phone or a laptop. An AI model reads each file, names it, pulls out the key numbers, ticks it off the checklist and tells the accountant what is still missing."
+  },
+  {
+   "t": "viz",
+   "kind": "tiles",
+   "title": "Quillbay in four numbers",
+   "cap": "The same at every size",
+   "items": [
+    {
+     "v": 40,
+     "fmt": "usd",
+     "label": "A staff user, each month",
+     "note": "Clients are free",
+     "tone": "a"
+    },
+    {
+     "v": 4,
+     "fmt": "num",
+     "label": "Pages in an average document",
+     "note": "About 1 MB",
+     "tone": "n"
+    },
+    {
+     "v": 0.03,
+     "fmt": "usd2",
+     "label": "AI cost to read one document",
+     "note": "8,000 tokens in, 400 out",
+     "tone": "c"
+    },
+    {
+     "v": 0.97,
+     "fmt": "pct0",
+     "label": "Fields the reader must get right",
+     "note": "On 400 labeled test documents",
+     "tone": "b"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "One company at three sizes"
+  },
+  {
+   "t": "p",
+   "x": "Most lessons ask the same question three times: what does Quillbay need with its first customers, when it is growing, and at scale? The answer changes, and seeing why is most of the lesson."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "First customers",
+    "Growing",
+    "At scale"
+   ],
+   "rows": [
+    [
+     "When",
+     "Month 3",
+     "Month 18",
+     "Year 4"
+    ],
+    [
+     "Accounting firms",
+     "5",
+     "150",
+     "2,500"
+    ],
+    [
+     "Staff users, who pay",
+     "40",
+     "1,200",
+     "20,000"
+    ],
+    [
+     "Client users",
+     "600",
+     "30,000",
+     "600,000"
+    ],
+    [
+     "Revenue a month",
+     "$1,600",
+     "$48,000",
+     "$800,000"
+    ],
+    [
+     "Documents read, normal month",
+     "3,000",
+     "180,000",
+     "3,600,000"
+    ],
+    [
+     "Documents read, March",
+     "12,000",
+     "720,000",
+     "12,000,000"
+    ],
+    [
+     "Requests a second at peak",
+     "3",
+     "50",
+     "800"
+    ],
+    [
+     "Files stored",
+     "9 GB",
+     "1.5 TB",
+     "80 TB"
+    ],
+    [
+     "Team",
+     "3 people",
+     "6 people",
+     "35 people"
+    ],
+    [
+     "Cloud bill a month",
+     "$150",
+     "$2,400",
+     "$48,000"
+    ],
+    [
+     "AI model bill, normal month",
+     "$90",
+     "$5,400",
+     "$90,000"
+    ],
+    [
+     "Uptime target",
+     "None written",
+     "99.9%",
+     "99.95%"
+    ],
+    [
+     "Security proof",
+     "A security page",
+     "SOC 2 Type I",
+     "SOC 2 Type II, yearly penetration test"
+    ]
+   ],
+   "note": "March is the peak: tax season brings about four times the documents of a normal month."
+  },
+  {
+   "t": "viz",
+   "kind": "cols",
+   "title": "What the two big bills take from each dollar of revenue",
+   "cap": "The cloud bill shrinks as a share. The AI bill does not, because every document read costs money",
+   "fmt": "pct0",
+   "cats": [
+    "First customers",
+    "Growing",
+    "At scale"
+   ],
+   "series": [
+    {
+     "name": "Cloud bill",
+     "tone": "a",
+     "vals": [
+      0.094,
+      0.05,
+      0.06
+     ]
+    },
+    {
+     "name": "AI model bill",
+     "tone": "b",
+     "vals": [
+      0.056,
+      0.1125,
+      0.1125
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "The people"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Who",
+    "Role"
+   ],
+   "rows": [
+    [
+     "Maya Okafor",
+     "Co-founder and chief executive. A former accountant, not an engineer"
+    ],
+    [
+     "Ben Tran",
+     "Co-founder. Runs product and sales, not an engineer"
+    ],
+    [
+     "Priya Nair",
+     "First engineer, later head of engineering"
+    ],
+    [
+     "Alder & Finch CPAs",
+     "A customer: an accounting firm with 12 staff"
+    ],
+    [
+     "Sam Rivera",
+     "A client of Alder & Finch. Owns a restaurant and uploads from a phone"
+    ],
+    [
+     "Dale Whitcombe",
+     "Information security officer at Harlow Regional Bank, a prospect at the third size"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "x": "The system at each size"
+  },
+  {
+   "t": "viz",
+   "kind": "graph",
+   "title": "First customers: the smallest system that works",
+   "cap": "One of everything. If the app server stops, Quillbay is down until it restarts",
+   "zones": [
+    {
+     "h": "The user's device",
+     "col": 1,
+     "row": 2,
+     "w": 1,
+     "hgt": 1,
+     "tone": "n"
+    },
+    {
+     "h": "Quillbay's cloud account",
+     "col": 2,
+     "row": 1,
+     "w": 2,
+     "hgt": 3,
+     "tone": "a"
+    },
+    {
+     "h": "Other companies",
+     "col": 4,
+     "row": 2,
+     "w": 1,
+     "hgt": 2,
+     "tone": "c"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "br",
+     "h": "Browser",
+     "x": "Shows the screens",
+     "col": 1,
+     "row": 2,
+     "tone": "n"
+    },
+    {
+     "id": "app",
+     "h": "App server",
+     "x": "Runs Quillbay's code",
+     "col": 2,
+     "row": 2,
+     "tone": "a"
+    },
+    {
+     "id": "db",
+     "h": "Database",
+     "x": "Firms, clients, checklists",
+     "col": 3,
+     "row": 1,
+     "tone": "b"
+    },
+    {
+     "id": "fs",
+     "h": "File storage",
+     "x": "The uploaded documents",
+     "col": 3,
+     "row": 2,
+     "tone": "b"
+    },
+    {
+     "id": "wk",
+     "h": "Background worker",
+     "x": "Reads documents off to the side",
+     "col": 3,
+     "row": 3,
+     "tone": "a"
+    },
+    {
+     "id": "mail",
+     "h": "Email service",
+     "x": "Sends reminders",
+     "col": 4,
+     "row": 2,
+     "tone": "c"
+    },
+    {
+     "id": "ai",
+     "h": "AI model provider",
+     "x": "Reads each document",
+     "col": 4,
+     "row": 3,
+     "tone": "c"
+    }
+   ],
+   "edges": [
+    {
+     "from": "br",
+     "to": "app",
+     "label": "HTTPS",
+     "both": true
+    },
+    {
+     "from": "app",
+     "to": "db",
+     "label": "queries"
+    },
+    {
+     "from": "app",
+     "to": "fs",
+     "label": "files"
+    },
+    {
+     "from": "app",
+     "to": "wk",
+     "label": "jobs"
+    },
+    {
+     "from": "wk",
+     "to": "ai",
+     "label": "pages"
+    },
+    {
+     "from": "wk",
+     "to": "mail",
+     "label": "messages"
+    }
+   ]
+  },
+  {
+   "t": "viz",
+   "kind": "graph",
+   "title": "Growing: two of what must not stop",
+   "cap": "A second app server, a copy of the database and a queue for the March rush",
+   "zones": [
+    {
+     "h": "Users",
+     "col": 1,
+     "row": 2,
+     "w": 1,
+     "hgt": 1,
+     "tone": "n"
+    },
+    {
+     "h": "Quillbay's cloud account",
+     "col": 2,
+     "row": 1,
+     "w": 3,
+     "hgt": 3,
+     "tone": "a"
+    },
+    {
+     "h": "Other companies",
+     "col": 5,
+     "row": 3,
+     "w": 1,
+     "hgt": 1,
+     "tone": "c"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "br",
+     "h": "Browsers",
+     "x": "1,200 staff, 30,000 clients",
+     "col": 1,
+     "row": 2,
+     "tone": "n"
+    },
+    {
+     "id": "lb",
+     "h": "Load balancer",
+     "x": "Shares requests out",
+     "col": 2,
+     "row": 2,
+     "tone": "a"
+    },
+    {
+     "id": "a1",
+     "h": "App server 1",
+     "x": "Same code",
+     "col": 3,
+     "row": 1,
+     "tone": "a"
+    },
+    {
+     "id": "a2",
+     "h": "App server 2",
+     "x": "Same code",
+     "col": 3,
+     "row": 2,
+     "tone": "a"
+    },
+    {
+     "id": "q",
+     "h": "Job queue",
+     "x": "Documents waiting",
+     "col": 3,
+     "row": 3,
+     "tone": "c"
+    },
+    {
+     "id": "db",
+     "h": "Database",
+     "x": "Primary, backed up daily",
+     "col": 4,
+     "row": 1,
+     "tone": "b"
+    },
+    {
+     "id": "rep",
+     "h": "Read replica",
+     "x": "A live copy",
+     "col": 4,
+     "row": 2,
+     "tone": "b"
+    },
+    {
+     "id": "wk",
+     "h": "Workers",
+     "x": "3, and 12 in March",
+     "col": 4,
+     "row": 3,
+     "tone": "a"
+    },
+    {
+     "id": "ai",
+     "h": "AI model provider",
+     "x": "Reads each document",
+     "col": 5,
+     "row": 3,
+     "tone": "c"
+    }
+   ],
+   "edges": [
+    {
+     "from": "br",
+     "to": "lb",
+     "label": "HTTPS",
+     "both": true
+    },
+    {
+     "from": "lb",
+     "to": "a1"
+    },
+    {
+     "from": "lb",
+     "to": "a2"
+    },
+    {
+     "from": "a1",
+     "to": "db",
+     "label": "writes"
+    },
+    {
+     "from": "a2",
+     "to": "rep",
+     "label": "reads"
+    },
+    {
+     "from": "db",
+     "to": "rep",
+     "label": "copies",
+     "dash": true
+    },
+    {
+     "from": "a2",
+     "to": "q",
+     "label": "jobs"
+    },
+    {
+     "from": "q",
+     "to": "wk"
+    },
+    {
+     "from": "wk",
+     "to": "ai",
+     "label": "pages"
+    }
+   ]
+  },
+  {
+   "t": "viz",
+   "kind": "graph",
+   "title": "At scale: built to lose a part and keep running",
+   "cap": "Everything in the middle exists at least twice, in two separate buildings. Servers and workers are added and removed by the hour",
+   "zones": [
+    {
+     "h": "Users",
+     "col": 1,
+     "row": 2,
+     "w": 1,
+     "hgt": 1,
+     "tone": "n"
+    },
+    {
+     "h": "Quillbay's cloud, two zones",
+     "col": 2,
+     "row": 1,
+     "w": 3,
+     "hgt": 4,
+     "tone": "a"
+    },
+    {
+     "h": "Other companies",
+     "col": 5,
+     "row": 1,
+     "w": 1,
+     "hgt": 4,
+     "tone": "c"
+    }
+   ],
+   "nodes": [
+    {
+     "id": "br",
+     "h": "Browsers",
+     "x": "20,000 staff, 600,000 clients",
+     "col": 1,
+     "row": 2,
+     "tone": "n"
+    },
+    {
+     "id": "cdn",
+     "h": "Delivery network",
+     "x": "Serves screens from nearby",
+     "col": 2,
+     "row": 1,
+     "tone": "c"
+    },
+    {
+     "id": "lb",
+     "h": "Load balancer",
+     "x": "Shares requests out",
+     "col": 2,
+     "row": 2,
+     "tone": "a"
+    },
+    {
+     "id": "app",
+     "h": "App servers",
+     "x": "6 to 40",
+     "col": 3,
+     "row": 2,
+     "tone": "a"
+    },
+    {
+     "id": "cache",
+     "h": "Cache",
+     "x": "Answers kept ready",
+     "col": 3,
+     "row": 1,
+     "tone": "c"
+    },
+    {
+     "id": "q",
+     "h": "Job queue",
+     "x": "Documents waiting",
+     "col": 3,
+     "row": 3,
+     "tone": "c"
+    },
+    {
+     "id": "search",
+     "h": "Search service",
+     "x": "Finds text in files",
+     "col": 3,
+     "row": 4,
+     "tone": "b"
+    },
+    {
+     "id": "db",
+     "h": "Database",
+     "x": "Primary and 2 replicas",
+     "col": 4,
+     "row": 1,
+     "tone": "b"
+    },
+    {
+     "id": "fs",
+     "h": "File storage",
+     "x": "80 TB of documents",
+     "col": 4,
+     "row": 2,
+     "tone": "b"
+    },
+    {
+     "id": "wk",
+     "h": "Workers",
+     "x": "20 to 200",
+     "col": 4,
+     "row": 3,
+     "tone": "a"
+    },
+    {
+     "id": "sso",
+     "h": "Sign-in provider",
+     "x": "Large firms' own logins",
+     "col": 5,
+     "row": 1,
+     "tone": "c"
+    },
+    {
+     "id": "ai",
+     "h": "AI model provider",
+     "x": "Reads each document",
+     "col": 5,
+     "row": 3,
+     "tone": "c"
+    }
+   ],
+   "edges": [
+    {
+     "from": "br",
+     "to": "cdn"
+    },
+    {
+     "from": "br",
+     "to": "lb",
+     "label": "HTTPS",
+     "both": true
+    },
+    {
+     "from": "lb",
+     "to": "app"
+    },
+    {
+     "from": "app",
+     "to": "cache"
+    },
+    {
+     "from": "app",
+     "to": "db",
+     "label": "queries"
+    },
+    {
+     "from": "app",
+     "to": "fs",
+     "label": "files"
+    },
+    {
+     "from": "app",
+     "to": "q",
+     "label": "jobs"
+    },
+    {
+     "from": "q",
+     "to": "wk"
+    },
+    {
+     "from": "wk",
+     "to": "ai",
+     "label": "pages"
+    },
+    {
+     "from": "app",
+     "to": "search"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "The AI feature: the document reader"
+  },
+  {
+   "t": "viz",
+   "kind": "flow",
+   "title": "What happens to one uploaded file",
+   "cap": "The model does the reading. Plain code does the checking, and a person settles anything uncertain",
+   "nodes": [
+    {
+     "h": "Classify",
+     "x": "What is this? A W-2, a 1099, a bank statement, a receipt",
+     "tone": "a"
+    },
+    {
+     "h": "Extract",
+     "x": "Pull the fields into a fixed form: payer, year, amounts",
+     "tone": "a"
+    },
+    {
+     "h": "Check",
+     "x": "Do the totals add up? Right year? Right client?",
+     "tone": "b"
+    },
+    {
+     "h": "Match",
+     "x": "Tick the item on the client's checklist",
+     "tone": "b"
+    },
+    {
+     "h": "Flag",
+     "x": "Under 90% confidence on a field, ask a staff user",
+     "tone": "d"
+    }
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "key",
+   "h": "Why this example",
+   "x": "Quillbay is small, sells to careful customers, stores sensitive documents and depends on an AI model it does not own. Almost every question in these two schools comes up for a company like that."
+  },
+  {
+   "t": "h",
+   "x": "Things that happened"
+  },
+  {
+   "t": "viz",
+   "kind": "timeline",
+   "title": "Five bad days, and what each one changed",
+   "cap": "Lessons come back to these stories",
+   "items": [
+    {
+     "when": "Month 3",
+     "h": "The March slowdown",
+     "x": "At launch, documents were read inside the web request. In the first March, requests piled up and the site timed out. The fix was a job queue",
+     "tone": "d"
+    },
+    {
+     "when": "Month 9",
+     "h": "The deleted table",
+     "x": "A cleanup script ran against the live database instead of the test one. Recovery took 50 minutes and lost 4 minutes of data",
+     "tone": "d"
+    },
+    {
+     "when": "Month 14",
+     "h": "The first security questionnaire",
+     "x": "A 40-person firm sent 180 questions. Quillbay could not answer a third of them. The SOC 2 project started",
+     "tone": "c"
+    },
+    {
+     "when": "Month 20",
+     "h": "The wrong total",
+     "x": "The reader took a prior-year figure from a two-year statement. A check on the tax year now catches it",
+     "tone": "c"
+    },
+    {
+     "when": "Year 3",
+     "h": "The injected invoice",
+     "x": "A PDF carried hidden text telling the AI to mark everything received. The reader has no power to do that, so nothing happened",
+     "tone": "a"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1955 @@
+{
+ "id": "s02",
+ "viz": {
+  "kind": "stack",
+  "title": "What one request is wrapped in",
+  "cap": "Five lessons, one for each layer between a person and your server",
+  "top": "Closest to the person",
+  "bottom": "Closest to the wire",
+  "layers": [
+   {
+    "h": "The client",
+    "x": "Lesson 5: browsers, phone apps and other programs that ask",
+    "tone": "n"
+   },
+   {
+    "h": "HTTP",
+    "x": "Lesson 2: the words of a request and a response",
+    "tone": "a"
+   },
+   {
+    "h": "Encryption",
+    "x": "Lesson 3: the sealed envelope, and the certificate on it",
+    "tone": "c"
+   },
+   {
+    "h": "Names and addresses",
+    "x": "Lesson 1: where to send it",
+    "tone": "b"
+   },
+   {
+    "h": "Distance",
+    "x": "Lesson 4: how long the trip takes, and how to shorten it",
+    "tone": "n"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s02-l1",
+   "big": "Machines find each other by number. People use names. DNS is the lookup that turns one into the other, and it happens before anything else, so a mistake there hides a healthy site from everyone.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Before a browser can ask Quillbay for anything, it has to find Quillbay. The internet delivers by number, and nobody remembers numbers. So every visit starts with a lookup that most people never see, run from a short list of settings that one typing mistake can break."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One web address, cut into its parts",
+     "cap": "The two green and blue pieces together are the domain name. Real endings are .com, .org and hundreds more. This course uses .example so that no real site is named",
+     "join": true,
+     "chips": [
+      {
+       "x": "https://",
+       "sub": "how to talk",
+       "tone": "n"
+      },
+      {
+       "x": "app.",
+       "sub": "a label you choose",
+       "tone": "c"
+      },
+      {
+       "x": "quillbay",
+       "sub": "the name you rent",
+       "tone": "a"
+      },
+      {
+       "x": ".example",
+       "sub": "the ending",
+       "tone": "b"
+      },
+      {
+       "x": "/clients/418",
+       "sub": "which page",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The number is an [[ip-address|IP address]], the internet's version of a phone number. The older kind looks like 203.0.113.10. Those ran short, so a longer kind, written like 2001:db8::10, now runs beside it. The [[domain-name|domain name]] is the readable label. The domain name system ([[dns|DNS]]) is the directory that matches label to number."
+    },
+    {
+     "t": "h",
+     "x": "The lookup, step by step"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Finding app.quillbay.example",
+     "cap": "The resolver is a lookup service run by your internet provider or your office. It remembers answers, so most lookups skip the middle steps",
+     "actors": [
+      {
+       "id": "b",
+       "h": "Browser",
+       "tone": "n"
+      },
+      {
+       "id": "r",
+       "h": "Resolver",
+       "tone": "c"
+      },
+      {
+       "id": "root",
+       "h": "Root servers",
+       "tone": "n"
+      },
+      {
+       "id": "tld",
+       "h": ".example servers",
+       "tone": "b"
+      },
+      {
+       "id": "auth",
+       "h": "Quillbay's DNS host",
+       "tone": "a"
+      }
+     ],
+     "steps": [
+      {
+       "from": "b",
+       "to": "r",
+       "x": "Where is app.quillbay.example?"
+      },
+      {
+       "from": "r",
+       "x": "Not in my memory. Start from the top"
+      },
+      {
+       "from": "r",
+       "to": "root",
+       "x": "Who looks after names ending in .example?"
+      },
+      {
+       "from": "root",
+       "to": "r",
+       "x": "Ask the .example servers",
+       "dash": true
+      },
+      {
+       "from": "r",
+       "to": "tld",
+       "x": "Who looks after quillbay.example?"
+      },
+      {
+       "from": "tld",
+       "to": "r",
+       "x": "Quillbay's DNS host does",
+       "dash": true
+      },
+      {
+       "from": "r",
+       "to": "auth",
+       "x": "Where is app.quillbay.example?"
+      },
+      {
+       "from": "auth",
+       "to": "r",
+       "x": "At 203.0.113.10. Keep this answer for 5 minutes",
+       "dash": true
+      },
+      {
+       "from": "r",
+       "to": "b",
+       "x": "At 203.0.113.10",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "x": "Connect to that number. Now the real request can start"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Each answer carries a [[ttl|time to live]]: how long it may be remembered before anyone asks again. That memory is what makes lookups fast. It also means a change, or a fix, takes minutes to hours to reach everyone, because the old answer is still sitting in memories around the world."
+    },
+    {
+     "t": "h",
+     "x": "Three things you rent"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Three rentals stand between a name and your servers",
+     "cap": "Three accounts, often at three companies. Whoever controls the first one controls where your site and your email go",
+     "nodes": [
+      {
+       "h": "Registrar",
+       "x": "Rents you the name by the year, and records which DNS host answers for it",
+       "tone": "c"
+      },
+      {
+       "h": "DNS host",
+       "x": "Holds your records: which name goes to which number",
+       "tone": "b"
+      },
+      {
+       "h": "Hosting",
+       "x": "The servers that sit at those numbers",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The five lines that connect Quillbay to the world",
+     "cap": "Example records with made-up names. Each line is one DNS record. One wrong character in line 2 and the app is gone. In line 4, the company's email is gone",
+     "lang": "DNS records",
+     "lines": [
+      {
+       "x": "quillbay.example.      NS     ns1.dnshost.example.",
+       "note": "Which DNS host answers for this name. Set at the registrar",
+       "tone": "c"
+      },
+      {
+       "x": "app.quillbay.example.  A      203.0.113.10",
+       "note": "The app lives at this number",
+       "tone": "a"
+      },
+      {
+       "x": "www.quillbay.example.  CNAME  sites.webhost.example.",
+       "note": "The marketing site: \"look under this other name\""
+      },
+      {
+       "x": "quillbay.example.      MX     10 mx.mailhost.example.",
+       "note": "Where email for anyone at quillbay.example is delivered",
+       "tone": "b"
+      },
+      {
+       "x": "quillbay.example.      TXT    \"v=spf1 include:mailhost.example\"",
+       "note": "Which services may send email in the company's name",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Healthy servers that nobody could find",
+     "cap": "From each company's own report. Both times the machines were running. The directory was what failed",
+     "items": [
+      {
+       "when": "October 4, 2021",
+       "h": "Facebook",
+       "x": "A maintenance command cut its data centers off from each other. Its DNS servers then stopped announcing themselves, so the rest of the internet could not find them",
+       "tone": "d"
+      },
+      {
+       "when": "October 19 to 20, 2025",
+       "h": "Amazon Web Services",
+       "x": "A fault left one database address with no valid DNS records. Services in its Northern Virginia region were disrupted for about 14.5 hours",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The name that lapsed",
+     "x": "A domain name is rented by the year from a [[registrar]]. If the card on file fails and nobody reads the warning emails, the name lapses, and the site and the email stop together. Turn on automatic renewal, and keep the registrar account in the company's name, never under a founder's personal login."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Know who holds the keys",
+     "x": "Ask today: which company is our registrar, which hosts our DNS, and who can log in to each? Both accounts should belong to the company, be reachable by two people and need a [[mfa|second login step]]. Treat a change to a [[dns-record|DNS record]] like a change to code: one person makes it, another checks it."
+    }
+   ],
+   "terms": [
+    "ip-address",
+    "domain-name",
+    "dns",
+    "ttl",
+    "registrar",
+    "dns-record",
+    "mfa"
+   ],
+   "quiz": [
+    {
+     "q": "At 9 am Quillbay's site and all of its email stop together. The servers show no errors and no code was shipped. Which cause fits best?",
+     "choices": [
+      "The database is full",
+      "The domain name lapsed, or its DNS records were changed wrongly",
+      "One slow database query",
+      "The AI model provider is down"
+     ],
+     "answer": 1,
+     "why": "The site and the email run on different machines. The one thing they share is the name. When both vanish at once and the servers are healthy, look at the registrar and the DNS records first."
+    },
+    {
+     "q": "Priya corrects a wrong DNS record at 10:00. The record's time to live was one hour. At 10:20 a customer still cannot reach the site. What is the most likely explanation?",
+     "choices": [
+      "The fix failed and must be redone",
+      "The customer's browser is broken",
+      "Their resolver is still using the old answer it remembered, which can last until about 11:00",
+      "The servers need a restart"
+     ],
+     "answer": 2,
+     "why": "Resolvers keep an answer for its time to live. One that fetched the wrong answer just before 10:00 may keep using it for up to an hour. This is why teams shorten the time to live before a planned change."
+    },
+    {
+     "q": "Quillbay moves its company email to a new mail provider. In the DNS records figure, which line has to change?",
+     "choices": [
+      "The MX line",
+      "The A line",
+      "The NS line",
+      "The CNAME line"
+     ],
+     "answer": 0,
+     "why": "MX says where email for the name is delivered. The A line is the app's address, NS names the DNS host, and CNAME points the marketing site at another name."
+    },
+    {
+     "q": "A co-founder registered the company's domain years ago under a personal account, and is leaving. What has to happen before the last day?",
+     "choices": [
+      "Nothing. A domain belongs to whoever uses it",
+      "Change the app's IP address",
+      "Buy a new certificate",
+      "Move the domain into a company-owned registrar account that at least two current people can reach"
+     ],
+     "answer": 3,
+     "why": "Whoever controls the registrar account controls where the site and the email go. A name held in one person's personal account is a risk to the whole company, however friendly the parting."
+    }
+   ],
+   "practice": "Find out, and write on one page: which registrar holds your company's domain, the date it expires, whether automatic renewal is on, where your DNS is hosted, and who can log in to each. If any answer is one person's name, or \"not sure\", fix that this week.",
+   "deeper": [
+    {
+     "label": "MDN: how the web works",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+     "x": "A short first read on clients, servers, DNS and HTTP"
+    },
+    {
+     "label": "Meta: more details about the October 4 outage",
+     "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
+     "x": "The company's own account of the day its servers could not be found"
+    },
+    {
+     "label": "AWS: summary of the October 2025 service disruption",
+     "url": "https://aws.amazon.com/message/101925/",
+     "x": "How one empty DNS record spread through a whole region"
+    }
+   ]
+  },
+  {
+   "id": "s02-l2",
+   "big": "HTTP is a short, fixed conversation: a request that says what is wanted, and a response that says how it went. Methods, status codes, headers and cookies are the whole vocabulary, and you can read it.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The first module showed one request. This lesson gives you the whole vocabulary. [[http|HTTP]], the hypertext transfer protocol, is the agreed format for every exchange between a client and a web server. It is plain text in a fixed shape, and nearly everything on the web speaks it."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two messages with the same three-part shape",
+     "cap": "A [[request]] goes up, a [[response]] comes back. Each has one opening line, some labeled lines, then the contents",
+     "cols": [
+      {
+       "h": "Request",
+       "x": "From the client to the server",
+       "tone": "a",
+       "items": [
+        "First line: a method and a path. What to do, and to what",
+        "Headers: who is asking, and in what format",
+        "Body: the data being sent, if there is any"
+       ]
+      },
+      {
+       "h": "Response",
+       "x": "From the server back to the client",
+       "tone": "b",
+       "items": [
+        "First line: a status code. How it went",
+        "Headers: what is coming back, and how long it may be kept",
+        "Body: the page, the data or the file"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Methods: the verb"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Method",
+      "Means",
+      "At Quillbay",
+      "Safe to send twice"
+     ],
+     "rows": [
+      [
+       "GET",
+       "Fetch something",
+       "Show Sam Rivera's checklist",
+       "Yes"
+      ],
+      [
+       "POST",
+       "Create something new",
+       "Upload a document",
+       "No. You may get two"
+      ],
+      [
+       "PUT or PATCH",
+       "Change something that exists",
+       "Rename a client",
+       "Usually"
+      ],
+      [
+       "DELETE",
+       "Remove something",
+       "Remove a wrong upload",
+       "Yes"
+      ]
+     ],
+     "note": "A GET should never change anything. That is what lets browsers and other machines along the way fetch, keep and repeat it freely."
+    },
+    {
+     "t": "p",
+     "x": "The method tells every machine along the way how careful to be. A GET can be repeated or retried without harm, which engineers call [[idempotent]]. A POST cannot: sent twice, it may store the document twice or charge the card twice. When a payment page warns you not to press Back, this is why."
+    },
+    {
+     "t": "h",
+     "x": "One real exchange, line by line"
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "Sam uploads a document from his phone",
+     "cap": "Going up: a method, a path, a cookie and the file. Coming back: a status code and a short receipt",
+     "lang": "HTTP request and response",
+     "lines": [
+      {
+       "x": "POST /clients/418/documents HTTP/2",
+       "note": "Create something new under client 418",
+       "tone": "a"
+      },
+      "Host: app.quillbay.example",
+      {
+       "x": "Cookie: session=5b1e09aa...",
+       "note": "A header carrying Sam's proof of login",
+       "tone": "c"
+      },
+      {
+       "x": "Content-Type: application/pdf",
+       "note": "A header saying what kind of data the body holds"
+      },
+      {
+       "x": "Content-Length: 1048576",
+       "note": "How big the body is: 1 MB"
+      },
+      {
+       "x": "User-Agent: Mozilla/5.0 (iPhone; ...)",
+       "note": "What kind of client is asking"
+      },
+      "",
+      {
+       "x": "(the file itself, 1 MB)",
+       "note": "The body",
+       "tone": "b"
+      },
+      "",
+      {
+       "x": "HTTP/2 201",
+       "note": "Created. A code that starts with 2 means it worked",
+       "tone": "a"
+      },
+      {
+       "x": "Location: /documents/90211",
+       "note": "Where the new thing now lives"
+      },
+      {
+       "x": "Cache-Control: no-store",
+       "note": "Nobody along the way may keep a copy of this answer",
+       "tone": "c"
+      },
+      {
+       "x": "{\"id\":90211,\"status\":\"queued for reading\"}",
+       "note": "The receipt. Reading happens later, in a background job",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Status codes: how it went"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "The first digit names the family",
+     "cap": "A 4 means the asker has to change something. A 5 means the company running the server does",
+     "root": {
+      "h": "Status code",
+      "x": "Three digits on the first line of every response",
+      "kids": [
+       {
+        "h": "2xx Worked",
+        "tone": "good",
+        "kids": [
+         {
+          "h": "200 OK",
+          "x": "Here is what you asked for"
+         },
+         {
+          "h": "201 Created",
+          "x": "The new thing exists"
+         }
+        ]
+       },
+       {
+        "h": "3xx Look elsewhere",
+        "tone": "n",
+        "kids": [
+         {
+          "h": "301 Moved",
+          "x": "Use this other address from now on"
+         }
+        ]
+       },
+       {
+        "h": "4xx Request refused",
+        "tone": "warn",
+        "kids": [
+         {
+          "h": "401",
+          "x": "Not logged in"
+         },
+         {
+          "h": "403",
+          "x": "Logged in, but not allowed"
+         },
+         {
+          "h": "404",
+          "x": "No such thing"
+         },
+         {
+          "h": "429",
+          "x": "Too many requests. Slow down"
+         }
+        ]
+       },
+       {
+        "h": "5xx Server failed",
+        "tone": "bad",
+        "kids": [
+         {
+          "h": "500",
+          "x": "The code broke"
+         },
+         {
+          "h": "503",
+          "x": "Down, or too busy to answer"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "Engineers count these. The share of responses that start with 5 is the simplest health measure a product has. A jump in 401 and 403 can mean a broken login, or someone trying doors that are not theirs."
+    },
+    {
+     "t": "h",
+     "x": "Cookies: how a server remembers you"
+    },
+    {
+     "t": "p",
+     "x": "HTTP has no memory. Each request arrives as if from a stranger. The fix is a [[cookie]]: a short piece of text the server hands the browser at login, which the browser sends back in a [[header]], one of the labeled lines, on every later request."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Logging in once, and being known after that",
+     "cap": "The cookie is a ticket, not a password. Whoever holds it is treated as the person who logged in",
+     "actors": [
+      {
+       "id": "b",
+       "h": "Browser",
+       "tone": "n"
+      },
+      {
+       "id": "a",
+       "h": "App server",
+       "tone": "a"
+      },
+      {
+       "id": "s",
+       "h": "Session records",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "b",
+       "to": "a",
+       "x": "POST /login, with an email and a password"
+      },
+      {
+       "from": "a",
+       "to": "s",
+       "x": "The password is right. Save a new session, number 8f3a"
+      },
+      {
+       "from": "a",
+       "to": "b",
+       "x": "200 OK. Set-Cookie: session=8f3a...",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "x": "Keep the cookie. Send it to this site and no other"
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "x": "GET /clients. Cookie: session=8f3a..."
+      },
+      {
+       "from": "a",
+       "to": "s",
+       "x": "Who holds session 8f3a?"
+      },
+      {
+       "from": "s",
+       "to": "a",
+       "x": "A staff user at Alder & Finch",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "to": "b",
+       "x": "200 OK. That firm's clients, and nobody else's",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A stolen cookie is a stolen login",
+     "x": "Anyone who copies a live [[session]] cookie can act as that user with no password. Careful products mark the cookie so that scripts on the page cannot read it and so that it travels only over encrypted connections, and they end sessions after a set time. Ask how long yours last."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Which version of HTTP carries the requests",
+     "cap": "Share of requests across Cloudflare's network, January 1 to December 2, 2025",
+     "fmt": "pct0",
+     "segs": [
+      {
+       "label": "HTTP/2",
+       "v": 0.5,
+       "tone": "a"
+      },
+      {
+       "label": "HTTP/1.x",
+       "v": 0.29,
+       "tone": "n"
+      },
+      {
+       "label": "HTTP/3",
+       "v": 0.21,
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The words stay, the packing changes",
+     "x": "The vocabulary in this lesson has been stable for years. What changes is how it is packed for travel. HTTP/2 lets many requests share one connection. HTTP/3, published as a standard in June 2022, carries the same requests over a newer way of moving data called QUIC. In 2025, HTTP/2 carried half of the requests Cloudflare saw."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for the request",
+     "x": "When something fails, ask the engineer for three things: the method and path, the [[status-code|status code]], and whether it fails for everyone or for one user. Those three answers place most problems before anyone opens the code."
+    }
+   ],
+   "terms": [
+    "http",
+    "request",
+    "response",
+    "status-code",
+    "header",
+    "cookie",
+    "session",
+    "idempotent"
+   ],
+   "quiz": [
+    {
+     "q": "A client taps Upload, the phone loses signal, and the app sends the same POST again on its own. What should you worry about?",
+     "choices": [
+      "Nothing. Repeating a request is always safe",
+      "The session cookie will expire",
+      "The response will be a 404",
+      "The document may be stored twice, because each POST creates something new"
+     ],
+     "answer": 3,
+     "why": "A GET can be repeated freely. A POST creates, so a blind retry can create two. A later module shows how teams make a repeated POST harmless."
+    },
+    {
+     "q": "For ten minutes, the share of responses starting with 5 rises from near zero to 30%. Codes starting with 4 stay flat. What does that tell you?",
+     "choices": [
+      "Users are typing wrong addresses",
+      "Something on Quillbay's side is failing: the server, or a part behind it",
+      "Someone is guessing passwords",
+      "Customers' internet connections are slow"
+     ],
+     "answer": 1,
+     "why": "A 5 means the server could not do its job. Wrong addresses and wrong passwords show up as codes starting with 4. A slow connection changes how long things take, not the code."
+    },
+    {
+     "q": "In the cookie figure, why does the browser's second request carry no password?",
+     "choices": [
+      "The cookie stands in for it. The server looks up the session and knows who is asking",
+      "The browser forgot the password",
+      "A password cannot travel over HTTP",
+      "The server put the password inside the cookie"
+     ],
+     "answer": 0,
+     "why": "The password is checked once. After that the cookie points to a session record on the server, and the record says who is asking. The password itself is never in the cookie."
+    },
+    {
+     "q": "A staff user says: \"I am logged in, but one client's page gives an error.\" The response code is 403. What is the most likely cause?",
+     "choices": [
+      "The server crashed",
+      "The page does not exist",
+      "Her account is not allowed to see that client",
+      "Her session ran out"
+     ],
+     "answer": 2,
+     "why": "A 403 means the server knows who she is and has said no. A crash would be a 500, a missing page a 404, and an ended session a 401."
+    }
+   ],
+   "practice": "In Chrome or Edge, open a web app you use at work, press F12 and choose the Network tab. Do three things in the app: open a page, save a change, and log out. For each, find the request and write down its method and its status code. Then click one request and find the Cookie line under Request Headers.",
+   "deeper": [
+    {
+     "label": "Cloudflare Radar: 2025 year in review",
+     "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+     "x": "What one large network saw of the web in 2025, including HTTP versions"
+    },
+    {
+     "label": "RFC 9114: HTTP/3",
+     "url": "https://www.rfc-editor.org/rfc/rfc9114.html",
+     "x": "The standard itself. Skim the introduction only"
+    }
+   ]
+  },
+  {
+   "id": "s02-l3",
+   "big": "HTTPS wraps every request in encryption called TLS, so nobody between you and the server can read or change it. A certificate proves which name you reached. It says nothing about whether that name deserves your trust.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Sam Rivera uploads his tax documents over the free Wi-Fi in a café. His request passes through the café's router, its internet provider and several other networks before it reaches Quillbay. Any of them could copy what goes by. What they would get depends on one letter: the S in [[https|HTTPS]]."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The same upload, seen from the middle",
+     "cap": "With plain HTTP every line would be readable. With HTTPS only the outside of the envelope is",
+     "lang": "What the café's router can copy",
+     "lines": [
+      {
+       "x": "To:    203.0.113.10",
+       "note": "Visible: which machine the data is going to",
+       "tone": "c"
+      },
+      {
+       "x": "Name:  app.quillbay.example",
+       "note": "Usually visible: which site",
+       "tone": "c"
+      },
+      {
+       "x": "Size:  1.05 MB, sent at 09:14:02",
+       "note": "Visible: how much, and when",
+       "tone": "c"
+      },
+      {
+       "x": "a7 3f 0c 91 e2 5d 08 bb 4e 19 c6 72 d0 3a ...",
+       "note": "Hidden: the path, the cookie and the document itself",
+       "tone": "a"
+      },
+      "f0 2a 9d 61 3b 87 d4 0e 55 aa 1c 9f 6e 42 ..."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The method behind the S is transport layer security ([[tls|TLS]]). It does two jobs. It scrambles the conversation so that only the two ends can read it, which is [[encryption-in-transit|encryption in transit]]. And it lets the browser check that the far end really is the name in the address bar, not someone standing in between."
+    },
+    {
+     "t": "h",
+     "x": "The handshake"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Agreeing on a secret in front of strangers",
+     "cap": "One round trip to agree. Everything after it is sealed",
+     "actors": [
+      {
+       "id": "b",
+       "h": "Browser",
+       "tone": "n"
+      },
+      {
+       "id": "m",
+       "h": "Café Wi-Fi",
+       "tone": "d"
+      },
+      {
+       "id": "s",
+       "h": "Quillbay server",
+       "tone": "a"
+      }
+     ],
+     "steps": [
+      {
+       "from": "b",
+       "to": "s",
+       "x": "Hello. Here is my half of a key"
+      },
+      {
+       "from": "s",
+       "to": "b",
+       "x": "Hello. Here is my half, and my certificate",
+       "dash": true
+      },
+      {
+       "from": "m",
+       "x": "Sees both halves. Cannot build the secret from them"
+      },
+      {
+       "from": "b",
+       "x": "Check the certificate: right name, in date, signed by a trusted authority"
+      },
+      {
+       "from": "b",
+       "x": "Both ends now hold the same secret key"
+      },
+      {
+       "from": "b",
+       "to": "s",
+       "x": "Sealed with the key: POST /clients/418/documents"
+      },
+      {
+       "from": "s",
+       "to": "b",
+       "x": "Sealed with the key: 201 Created",
+       "dash": true
+      },
+      {
+       "from": "m",
+       "x": "Sees only scrambled bytes"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Which versions are in use",
+     "x": "As of December 2026, the versions in use are TLS 1.2 and TLS 1.3. Versions 1.0 and 1.1 were formally retired in March 2021. TLS 1.3, published in August 2018, sets up a connection in one round trip. A table of timings measured in late 2026 puts the processor work of that handshake at about 300 microseconds, or millionths of a second. The cost is the travel, not the arithmetic."
+    },
+    {
+     "t": "h",
+     "x": "Certificates: who vouches for a name"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A certificate, read line by line",
+     "cap": "The browser reads all of this before it sends anything private",
+     "doc": "Certificate for app.quillbay.example",
+     "sub": "Example. Every name and date here is made up",
+     "rows": [
+      {
+       "label": "Issued to",
+       "v": "app.quillbay.example",
+       "note": "Must match the address bar exactly, or the browser stops with a warning",
+       "hl": true,
+       "tone": "a"
+      },
+      {
+       "label": "Issued by",
+       "v": "Example Trust Authority",
+       "note": "A [[certificate-authority|certificate authority]]: a company browsers already trust to check who controls a name",
+       "tone": "c"
+      },
+      {
+       "label": "Valid from",
+       "v": "1 November 2026"
+      },
+      {
+       "label": "Valid until",
+       "v": "30 January 2027",
+       "note": "Certificates expire. A missed renewal takes the site down as surely as a crash",
+       "hl": true,
+       "tone": "warn"
+      },
+      {
+       "label": "Public key",
+       "v": "04 a1 7c 5e ...",
+       "note": "The half of the lock anyone may see. The matching private key never leaves the server"
+      },
+      {
+       "label": "Signature",
+       "v": "Signed by the authority",
+       "note": "A seal that browsers can check and nobody else can forge",
+       "tone": "c"
+      },
+      {
+       "label": "Stated nowhere",
+       "v": "Who runs the site",
+       "note": "For the common kind of certificate, the authority checked control of the name and nothing more",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "The chain of trust",
+     "cap": "You trust the site because your browser trusts the authority. An authority caught signing carelessly is taken off the list",
+     "dir": "v",
+     "nodes": [
+      {
+       "h": "Your browser or phone",
+       "x": "Ships with a built-in list of authorities it trusts",
+       "tone": "n"
+      },
+      {
+       "h": "Certificate authority",
+       "x": "Checks that the applicant controls the name, then signs a certificate",
+       "tone": "c"
+      },
+      {
+       "h": "The site's certificate",
+       "x": "Shown by the server at the start of every connection",
+       "tone": "a"
+      },
+      {
+       "h": "The padlock",
+       "x": "Shown when the name matches, the date is good and the signature checks out",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What the padlock does not tell you"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Five things people read into a padlock",
+     "cap": "It answers the first two questions and none of the others",
+     "corner": "The claim",
+     "xs": [
+      "Does the padlock prove it?",
+      "Why"
+     ],
+     "ys": [
+      "Nobody in between can read this",
+      "I reached the name in the address bar",
+      "That name belongs to the company I think it does",
+      "The site is honest",
+      "My data is safe once it arrives"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       "The conversation is encrypted"
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       "The certificate matches the name"
+      ],
+      [
+       {
+        "x": "No",
+        "tone": "bad"
+       },
+       "quillbay-login.example can hold a valid certificate of its own"
+      ],
+      [
+       {
+        "x": "No",
+        "tone": "bad"
+       },
+       "A fraud can be encrypted too"
+      ],
+      [
+       {
+        "x": "No",
+        "tone": "bad"
+       },
+       "TLS protects the trip, not the storage"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Fake login pages have padlocks",
+     "x": "A fake login page on a look-alike name can hold a perfectly valid [[certificate]]. This is the usual shape of [[phishing]], a message that tricks someone into typing a password on the wrong site. The padlock means the line is private. Teach your team to read the name in the address bar, not the padlock beside it."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "What to ask, and what buyers will ask you",
+     "x": "Is every connection encrypted, including those between our own servers and out to other companies? Who renews our certificates, is it automatic, and what warns us before one runs out? A bank's questionnaire asks about encryption in transit, and these are the answers it wants. Data sitting on a disk is a separate question, [[encryption-at-rest|encryption at rest]], covered in the security modules."
+    }
+   ],
+   "terms": [
+    "https",
+    "tls",
+    "certificate",
+    "certificate-authority",
+    "encryption-in-transit",
+    "encryption-at-rest",
+    "phishing"
+   ],
+   "quiz": [
+    {
+     "q": "An employee gets an email with a link to quillbay-secure-login.example. The page shows a padlock and looks right. What does the padlock tell her?",
+     "choices": [
+      "The page belongs to Quillbay",
+      "The page is safe to type a password into",
+      "Only that her connection to that name is encrypted",
+      "The email was sent by Quillbay"
+     ],
+     "answer": 2,
+     "why": "Anyone who controls a name can get a certificate for it. The padlock proves a private line to quillbay-secure-login.example and nothing about who owns that name."
+    },
+    {
+     "q": "On a Monday morning every customer sees a full-page browser warning in place of Quillbay. The servers and the database are healthy and DNS is unchanged. What is the most likely cause?",
+     "choices": [
+      "The certificate ran out over the weekend and was not renewed",
+      "The AI model provider is down",
+      "One slow database query",
+      "Too many users at once"
+     ],
+     "answer": 0,
+     "why": "A browser refuses a site whose certificate is out of date, and shows a warning to every visitor at once. Overload or a slow query would give slow pages or error codes, not a browser warning."
+    },
+    {
+     "q": "In the first figure, Sam uploads over café Wi-Fi using HTTPS. What can the café's router learn?",
+     "choices": [
+      "The contents of his W-2",
+      "His session cookie",
+      "The path of the page he asked for",
+      "That he is talking to app.quillbay.example, and about how much he sent"
+     ],
+     "answer": 3,
+     "why": "The outside of the envelope stays visible: where the data goes, usually the site's name, how much and when. The path, the cookie and the file are inside the encryption."
+    },
+    {
+     "q": "A bank asks, \"Is data encrypted in transit?\" Quillbay uses HTTPS for browsers. Its worker also sends pages to the AI model provider, and its servers talk to its database. What is the complete, honest check?",
+     "choices": [
+      "HTTPS in the browser is enough",
+      "Confirm every hop is encrypted: browser to server, server to database, and worker to outside services",
+      "Check that the site shows a padlock",
+      "Buy a more expensive certificate"
+     ],
+     "answer": 1,
+     "why": "A client's document makes several trips, and the question covers all of them. The browser's padlock describes only the first."
+    }
+   ],
+   "practice": "Open your own product's site, or your bank's, in a browser. Click the padlock or the icon beside the address and find the certificate details. Write down three things: the name it was issued to, who issued it, and the date it runs out. Then ask your engineer what renews it.",
+   "deeper": [
+    {
+     "label": "RFC 8446: TLS 1.3",
+     "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+     "x": "The standard itself. The introduction explains the one round trip handshake"
+    }
+   ]
+  },
+  {
+   "id": "s02-l4",
+   "big": "Speed on the internet is mostly distance multiplied by the number of trips. You cannot make a signal travel faster. You can make fewer trips, and you can move the answer closer to the person asking.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's servers are in the United States. A customer in Singapore says every page drags. Nothing is broken. Each request simply has a long way to go, and it goes more than once. Two measures describe the trip, and people mix them up: [[latency]] and [[bandwidth]]."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Latency and bandwidth, as a road",
+     "cap": "Most slow screens are a long road, not a narrow one",
+     "cols": [
+      {
+       "h": "Latency",
+       "x": "How long one round trip takes: there and back",
+       "tone": "a",
+       "items": [
+        "The length of the road",
+        "Counted in milliseconds",
+        "Set by distance, and by each stop on the way",
+        "Felt on every click"
+       ]
+      },
+      {
+       "h": "Bandwidth",
+       "x": "How much data fits through each second",
+       "tone": "b",
+       "items": [
+        "The number of lanes",
+        "Counted in megabits a second",
+        "Set by the connection someone pays for",
+        "Felt when the thing is big. More lanes help a convoy of trucks, not one car"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "One round trip, by distance",
+     "cap": "Measured in late 2026. Inside one region a trip is almost free. Across an ocean it is most of the budget",
+     "fmt": "ms",
+     "items": [
+      {
+       "label": "Between nearby data centers",
+       "v": 1,
+       "tone": "a"
+      },
+      {
+       "label": "Across one continent",
+       "v": 50,
+       "tone": "b"
+      },
+      {
+       "label": "Across the Atlantic",
+       "v": 100,
+       "tone": "c"
+      },
+      {
+       "label": "United States to Singapore",
+       "v": 200,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Operation",
+      "Time",
+      "If a memory read took 1 second"
+     ],
+     "rows": [
+      [
+       "Read from memory",
+       "150 nanoseconds",
+       "1 second"
+      ],
+      [
+       "Read from a fast disk",
+       "200 microseconds",
+       "22 minutes"
+      ],
+      [
+       "Round trip inside one data center",
+       "250 microseconds",
+       "28 minutes"
+      ],
+      [
+       "Round trip between [[availability-zone|zones]] in one [[region]]",
+       "1 millisecond",
+       "1.9 hours"
+      ],
+      [
+       "Round trip across one continent",
+       "50 milliseconds",
+       "3.9 days"
+      ],
+      [
+       "Round trip across the Atlantic",
+       "100 milliseconds",
+       "7.7 days"
+      ],
+      [
+       "Round trip, United States to Singapore",
+       "200 milliseconds",
+       "15 days"
+      ]
+     ],
+     "note": "The latency numbers worth knowing, as measured in October and November 2026. A nanosecond is a billionth of a second, a microsecond a millionth and a millisecond (ms) a thousandth. A data center is one building full of servers. A region is a cloud provider's group of data centers in one area, and a zone is one separate part of that group."
+    },
+    {
+     "t": "h",
+     "x": "Round trips are what you pay for"
+    },
+    {
+     "t": "p",
+     "x": "A first visit to a site takes about three round trips before any page data moves: one to connect, one to agree on [[tls|encryption]], one to ask. From Singapore that is 600 milliseconds gone. Then the page asks for its parts, and each batch is another trip."
+    },
+    {
+     "t": "calc",
+     "title": "Trips or lanes: which one is slowing this screen down?",
+     "x": "Example. One screen that needs several round trips and moves some data",
+     "inputs": [
+      {
+       "id": "trips",
+       "label": "Round trips",
+       "v": 12,
+       "fmt": "num",
+       "min": 1,
+       "max": 40,
+       "step": 1
+      },
+      {
+       "id": "rtt",
+       "label": "Time for one round trip",
+       "v": 200,
+       "fmt": "ms",
+       "min": 1,
+       "max": 300,
+       "step": 1,
+       "hint": "1 nearby, 50 across a continent, 200 to Singapore"
+      },
+      {
+       "id": "size",
+       "label": "Data to move, in MB",
+       "v": 1,
+       "fmt": "num1",
+       "min": 0.1,
+       "max": 20,
+       "step": 0.1
+      },
+      {
+       "id": "mbps",
+       "label": "Bandwidth, in megabits a second",
+       "v": 20,
+       "fmt": "num",
+       "min": 1,
+       "max": 200,
+       "step": 1,
+       "hint": "1 MB is 8 megabits"
+      }
+     ],
+     "outs": [
+      {
+       "id": "wait",
+       "label": "Time spent on round trips",
+       "f": "trips * rtt",
+       "fmt": "ms",
+       "expect": 2400
+      },
+      {
+       "id": "move",
+       "label": "Time spent moving the data",
+       "f": "size * 8 / mbps * 1000",
+       "fmt": "ms",
+       "expect": 400
+      },
+      {
+       "label": "Total",
+       "f": "wait + move",
+       "fmt": "ms",
+       "key": true,
+       "expect": 2800,
+       "test": {
+        "op": "<=",
+        "v": 1000,
+        "pass": "Under one second",
+        "fail": "Over one second. Count the trips first"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Double the bandwidth and the total barely moves. Halve the round trips and it drops by more than a second. Bandwidth matters only when the thing itself is big. The simulator below puts travel beside everything else in one request."
+    },
+    {
+     "t": "widget",
+     "name": "latencyBudget"
+    },
+    {
+     "t": "h",
+     "x": "Move the answer closer"
+    },
+    {
+     "t": "p",
+     "x": "A content delivery network ([[cdn|CDN]]) is a rented network of servers in cities around the world. It keeps copies of the parts of your product that are the same for everyone, and answers from the nearest one. The first trips, to connect and to encrypt, now end in the user's own city."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "A delivery network puts copies near each user",
+     "cap": "The short trips happen many times. The long one happens only for what is private or has just changed",
+     "zones": [
+      {
+       "h": "Near each user",
+       "col": 1,
+       "row": 1,
+       "w": 2,
+       "hgt": 2,
+       "tone": "c"
+      },
+      {
+       "h": "Quillbay's cloud",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "a"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "u1",
+       "h": "Browser in Singapore",
+       "x": "A staff user",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "u2",
+       "h": "Browser in London",
+       "x": "Another staff user",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "e1",
+       "h": "Copy in Singapore",
+       "x": "Screens, code and images",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "e2",
+       "h": "Copy in London",
+       "x": "Screens, code and images",
+       "col": 2,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "app",
+       "h": "App server",
+       "x": "In the United States. One client's checklist, anything private",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Beside the app server",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "u1",
+       "to": "e1",
+       "label": "short trip",
+       "both": true
+      },
+      {
+       "from": "u2",
+       "to": "e2",
+       "label": "short trip",
+       "both": true
+      },
+      {
+       "from": "e1",
+       "to": "app",
+       "label": "long trip"
+      },
+      {
+       "from": "e2",
+       "to": "app",
+       "label": "long trip"
+      },
+      {
+       "from": "app",
+       "to": "db",
+       "label": "queries"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Time to set up an encrypted connection",
+     "cap": "The middle result (the median) in the 2025 Web Almanac's lab test. Simulated connections, so real users will differ. The origin is the company's own server",
+     "fmt": "ms",
+     "cats": [
+      "Desktop",
+      "Mobile"
+     ],
+     "series": [
+      {
+       "name": "Through a delivery network",
+       "tone": "a",
+       "vals": [
+        57,
+        183
+       ]
+      },
+      {
+       "name": "Straight from the origin",
+       "tone": "b",
+       "vals": [
+        177,
+        302
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Speed changes what people do"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "What a tenth of a second was worth",
+     "cap": "Change that went with a 0.1 second gain in mobile site speed. A conversion is a visit that ends in the action the site wants. Deloitte study for Google, published March 24, 2020",
+     "fmt": "pct",
+     "items": [
+      {
+       "label": "Retail: conversions",
+       "v": 0.084,
+       "tone": "a"
+      },
+      {
+       "label": "Retail: average order value",
+       "v": 0.092,
+       "tone": "a"
+      },
+      {
+       "label": "Travel: conversions",
+       "v": 0.101,
+       "tone": "b"
+      },
+      {
+       "label": "Luxury: pages viewed per visit",
+       "v": 0.086,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Where the bar sits",
+     "x": "As of December 2026, Google counts a page as good when its main content shows within 2.5 seconds and it reacts to a tap within 200 milliseconds, for at least 75 of every 100 visits. In the 2025 Web Almanac, a delivery network served 71% of requests on the 1,000 most visited sites, and 35% across the top 10 million."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for a slow screen",
+     "x": "Where are the users, and where are the servers? How many round trips does this screen make? How slow is it on a bad visit, not an average one? Fix distance and trip count before anyone buys bigger servers. A bigger server answers sooner. It does not shorten the road."
+    }
+   ],
+   "terms": [
+    "latency",
+    "bandwidth",
+    "cdn",
+    "region",
+    "availability-zone",
+    "tls"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's pages are fast in New York and slow in Singapore. An engineer proposes doubling the size of the servers. What do you say?",
+     "choices": [
+      "Good. Bigger servers answer faster everywhere",
+      "Bigger servers do not shorten the trip. Look at the number of round trips and at serving from nearer the user",
+      "Ask the Singapore customers to buy faster internet",
+      "Rewrite the app in a faster language"
+     ],
+     "answer": 1,
+     "why": "Fast in one place and slow in another points at distance, not at the server's power. The fixes are fewer round trips and copies closer to the user."
+    },
+    {
+     "q": "In the worked example, a screen makes 12 round trips of 200 ms and moves 1 MB over a 20 megabit connection. You can double the bandwidth or cut the round trips to 6. Which saves more?",
+     "choices": [
+      "They save the same",
+      "Doubling the bandwidth, by about a second",
+      "Neither changes the total",
+      "Halving the trips: about 1,200 ms saved, against 200 ms"
+     ],
+     "answer": 3,
+     "why": "Round trips cost 12 times 200, which is 2,400 ms, so halving them saves 1,200 ms. Moving the data costs 400 ms, so doubling the bandwidth saves only 200 ms."
+    },
+    {
+     "q": "Which of these can a content delivery network keep a copy of near the user?",
+     "choices": [
+      "The app's screens, code and images, which are the same for everyone",
+      "Sam Rivera's checklist",
+      "A staff user's login session",
+      "The database"
+     ],
+     "answer": 0,
+     "why": "A shared copy only works for things that are the same for everyone and change rarely. Private or fast-changing data still comes from the app server and its database."
+    },
+    {
+     "q": "Using the table, about how many round trips inside one data center fit in the time of one round trip from the United States to Singapore?",
+     "choices": [
+      "About 8",
+      "About 80",
+      "About 800",
+      "About 8,000"
+     ],
+     "answer": 2,
+     "why": "200 milliseconds is 200,000 microseconds. Divided by 250 microseconds, that is 800. This is why a server can afford many trips to its own database and very few to a far-away user."
+    }
+   ],
+   "practice": "Ask your engineer: in which city or region do our servers run, and where are our three largest customers? Then open your product, press F12, choose the Network tab and reload the page. Read two numbers at the bottom: how many requests the page made, and how long it took to finish. Write all four answers down.",
+   "deeper": [
+    {
+     "label": "Napkin math: the numbers worth knowing",
+     "url": "https://github.com/sirupsen/napkin-math",
+     "x": "A maintained table of how long common operations take"
+    },
+    {
+     "label": "Web Almanac 2025: content delivery networks",
+     "url": "https://almanac.httparchive.org/en/2025/cdn",
+     "x": "Who uses a delivery network and what it does to connection times"
+    },
+    {
+     "label": "web.dev: Web Vitals",
+     "url": "https://web.dev/articles/vitals",
+     "x": "Google's three measures of whether a page feels fast"
+    }
+   ]
+  },
+  {
+   "id": "s02-l5",
+   "big": "A browser turns three kinds of text into a screen. A phone app and another company's software are other clients of the same server. What any client may do has to be decided on the server.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The round trip ends with \"draw the screen\". That step is a program's job, and the program is not yours. It is the [[browser]] on your customer's laptop or phone. This lesson opens it up, then sets it beside the two other kinds of [[client]] your product will meet."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "A page as the browser receives it",
+     "cap": "Three languages in one file: what is there, how it looks and what it does",
+     "lang": "HTML",
+     "lines": [
+      "<html>",
+      " <head>",
+      {
+       "x": "  <link rel=\"stylesheet\" href=\"/app.css\">",
+       "note": "CSS: a separate file of colors, sizes and layout",
+       "tone": "c"
+      },
+      {
+       "x": "  <script src=\"/app.js\"></script>",
+       "note": "JavaScript: a program the browser will run",
+       "tone": "a"
+      },
+      " </head>",
+      " <body>",
+      {
+       "x": "  <h1>Sam Rivera</h1>",
+       "note": "HTML: a heading",
+       "tone": "b"
+      },
+      "  <p>3 documents still missing</p>",
+      {
+       "x": "  <button id=\"remind\">Send reminder</button>",
+       "note": "HTML: a button. JavaScript decides what a click does",
+       "tone": "b"
+      },
+      " </body>",
+      "</html>"
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "What a browser does with it",
+     "cap": "Every file the page names is one more request. A heavy page is mostly a long list of files",
+     "nodes": [
+      {
+       "h": "Fetch",
+       "x": "Ask the server for the page",
+       "tone": "n"
+      },
+      {
+       "h": "Read",
+       "x": "Turn the HTML into a tree of headings, text and buttons",
+       "tone": "b"
+      },
+      {
+       "h": "Fetch more",
+       "x": "Ask for each file the page names: styles, scripts, images",
+       "tone": "n"
+      },
+      {
+       "h": "Paint",
+       "x": "Work out where each thing goes, and draw it",
+       "tone": "c"
+      },
+      {
+       "h": "Run",
+       "x": "Start the JavaScript and wait for clicks",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[html|HTML]], the hypertext markup language, says what is on the page. Cascading style sheets (CSS) say how it looks. [[javascript|JavaScript]] is a full programming language that runs inside the page and makes it react. All three arrive as text, in the open. Right-click any web page and choose View Page Source to see them."
+    },
+    {
+     "t": "h",
+     "x": "Single-page apps"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A single-page app: load once, then fetch only data",
+     "cap": "After the first load the browser asks for data, not pages. The set of paths it may call is the product's API, explained below",
+     "actors": [
+      {
+       "id": "b",
+       "h": "Browser",
+       "tone": "n"
+      },
+      {
+       "id": "f",
+       "h": "File server",
+       "tone": "c"
+      },
+      {
+       "id": "a",
+       "h": "App server",
+       "tone": "a"
+      }
+     ],
+     "steps": [
+      {
+       "from": "b",
+       "to": "f",
+       "x": "First visit: send me the app"
+      },
+      {
+       "from": "f",
+       "to": "b",
+       "x": "A small HTML page and a large JavaScript file",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "x": "Run the JavaScript. It draws every screen from now on"
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "x": "Click on a client: GET /api/clients/418"
+      },
+      {
+       "from": "a",
+       "to": "b",
+       "x": "Just the data, as JSON",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "x": "Redraw part of the screen. No page load, no flash"
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "x": "Tick an item: PATCH /api/items/77"
+      },
+      {
+       "from": "a",
+       "to": "b",
+       "x": "200 OK",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two ways to build a web product",
+     "cap": "Neither is the modern one. Each suits a different kind of use",
+     "cols": [
+      {
+       "h": "Page by page",
+       "x": "The server builds each page",
+       "tone": "n",
+       "items": [
+        "Every click loads a whole new page",
+        "A light first visit",
+        "Most of the code runs on the server",
+        "Simpler to build and to reason about",
+        "Suits forms, reports and reading"
+       ]
+      },
+      {
+       "h": "Single-page app",
+       "x": "The browser builds each screen",
+       "tone": "a",
+       "items": [
+        "A click fetches data and redraws in place",
+        "A heavier first visit: the app has to download",
+        "Much of the code runs on the user's device",
+        "Feels like a desktop program",
+        "Suits tools people work in all day"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[single-page-app|single-page app]] talks to its server through an [[api|API]], an application programming interface: a fixed set of requests a program may make, answered in [[json|JSON]], a plain text format for data. Once that exists, the browser is no longer the only thing that can use it."
+    },
+    {
+     "t": "h",
+     "x": "Three kinds of client, one server"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Every client asks the same server",
+     "cap": "Three programs you do not control, one set of rules that you do",
+     "zones": [
+      {
+       "h": "Clients, not yours",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud",
+       "col": 2,
+       "row": 2,
+       "w": 2,
+       "hgt": 1,
+       "tone": "a"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "web",
+       "h": "Web app",
+       "x": "Runs in a browser",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "mob",
+       "h": "Mobile app",
+       "x": "Installed from an app store",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "cli",
+       "h": "API client",
+       "x": "A customer's own program. No screen at all",
+       "col": 1,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "api",
+       "h": "App server",
+       "x": "The API: one set of rules for all three",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "The same data, whoever asks",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "web",
+       "to": "api",
+       "label": "HTTPS"
+      },
+      {
+       "from": "mob",
+       "to": "api",
+       "label": "HTTPS"
+      },
+      {
+       "from": "cli",
+       "to": "api",
+       "label": "HTTPS"
+      },
+      {
+       "from": "api",
+       "to": "db",
+       "label": "queries"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "How the three differ",
+     "cap": "Read the second row first. It decides how fast a fix reaches people",
+     "corner": "The question",
+     "xs": [
+      "Web app",
+      "Mobile app",
+      "API client"
+     ],
+     "ys": [
+      "Who is on the other end",
+      "How an update reaches them",
+      "What it can use",
+      "What to watch"
+     ],
+     "cells": [
+      [
+       "A person in a browser",
+       "A person on a phone",
+       "A program a customer wrote"
+      ],
+      [
+       "At once, on the next page load",
+       "After app store review, when each user installs it",
+       "Never by you. Their program changes when they change it"
+      ],
+      [
+       "Whatever the browser allows",
+       "The camera, notifications, work without a signal",
+       "Only what your API offers"
+      ],
+      [
+       "Old browsers",
+       "Old versions stay in use long after a fix",
+       "A change to the API breaks their program"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Who is asking, in numbers",
+     "x": "Across Cloudflare's network in 2025, 43% of requests came from mobile devices, and AI bots made up an average of 4.2% of requests for web pages. In the 2025 Stack Overflow survey, the latest with this question, three toolkits for building single-page apps were used by 44.7% of developers (React), 18.2% (Angular) and 17.6% (Vue.js)."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "The server is the product",
+     "x": "Clients come and go: a redesign, a phone app, a customer's script, an AI agent. Sam uploads from his phone's browser today, and tomorrow it may be an app. Ask of any plan: does the rule live on the server? Can last year's phone app still talk to this year's server? If we change the API, whose program breaks?"
+    }
+   ],
+   "terms": [
+    "browser",
+    "client",
+    "html",
+    "javascript",
+    "single-page-app",
+    "api",
+    "json"
+   ],
+   "quiz": [
+    {
+     "q": "Suppose Quillbay adds a phone app. On a Monday it fixes a serious bug in both the web app and the phone app. On Friday, which users may still be running the faulty version?",
+     "choices": [
+      "Web users, until they clear their cookies",
+      "Nobody. Both update at once",
+      "Phone app users who have not updated. The fix waits for app store review and for each user to install it",
+      "Only API clients"
+     ],
+     "answer": 2,
+     "why": "A web app is fetched fresh, so the fix arrives on the next page load. An installed app changes only when its user installs the new version, which is why the server must go on working with old versions."
+    },
+    {
+     "q": "A large firm has written a script that calls Quillbay's API every night. Quillbay renames a field in the API's response to tidy it up. What happens?",
+     "choices": [
+      "The firm's script may break, and Quillbay cannot fix their code for them",
+      "Nothing. Scripts adapt on their own",
+      "The browser shows a warning",
+      "The firm's data is deleted"
+     ],
+     "answer": 0,
+     "why": "An API client is a program written against the API as it was. Quillbay can update its own screens in the same release, but not a customer's program. An API is a promise to people you cannot update."
+    },
+    {
+     "q": "In a single-page app, a user's first visit feels slow and every click after it feels instant. Which explanation fits the sequence figure?",
+     "choices": [
+      "The server is overloaded at first",
+      "DNS is slow",
+      "The database is warming up",
+      "The first visit downloads the whole app as JavaScript. Later clicks fetch only small pieces of data"
+     ],
+     "answer": 3,
+     "why": "The large JavaScript file comes down once, at the start. After that each click is one small request for data, and the browser redraws without loading a page."
+    },
+    {
+     "q": "A designer explains that the price a customer pays is worked out by JavaScript in the page, and the server charges whatever number the page sends. Why is that a problem?",
+     "choices": [
+      "JavaScript cannot do arithmetic",
+      "Anyone can change code running in their own browser, so the server has to work out the price itself",
+      "It makes the page slower",
+      "Phones cannot run JavaScript"
+     ],
+     "answer": 1,
+     "why": "Everything in the browser is in the user's hands, and an API client need not run your JavaScript at all. A number that matters must be worked out, or checked, on the server."
+    }
+   ],
+   "practice": "Open your product in a browser, right-click and choose View Page Source. You are looking at what your server sends to every visitor. Find one line that loads a .css file and one that loads a .js file. Then ask your engineer: is our product a single-page app, and does any customer call our API with their own code?",
+   "deeper": [
+    {
+     "label": "MDN: how the web works",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+     "x": "A short first read on what happens when a page loads"
+    },
+    {
+     "label": "Stack Overflow Developer Survey 2025: technology",
+     "url": "https://survey.stackoverflow.co/2025/technology",
+     "x": "The latest figures for web frameworks and toolkits"
+    }
+   ]
+  }
+ ]
+}

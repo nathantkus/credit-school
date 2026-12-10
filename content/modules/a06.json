@@ -1,0 +1,1765 @@
+{
+ "id": "a06",
+ "viz": {
+  "kind": "flow",
+  "title": "From a pile of text to a family of products",
+  "cap": "Five lessons: how a model is made, what it runs on and how it is sold",
+  "nodes": [
+   {
+    "h": "Pretraining",
+    "x": "Lesson 1: a text predictor from trillions of tokens",
+    "tone": "n"
+   },
+   {
+    "h": "Assistant training",
+    "x": "Lesson 2: conversations, feedback, character",
+    "tone": "a"
+   },
+   {
+    "h": "Thinking",
+    "x": "Lesson 3: reasoning before the answer",
+    "tone": "b"
+   },
+   {
+    "h": "Compute",
+    "x": "Lesson 4: the chips and power under every stage",
+    "tone": "c"
+   },
+   {
+    "h": "Families",
+    "x": "Lesson 5: one lab, several sizes",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a06-l1",
+   "big": "A frontier model starts as a text predictor. It reads a large share of the written internet and learns one skill: guess the next token. Everything it knows comes out of that.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Before a model can answer anything, it has to pick up language, facts and ways of working through a problem. Labs do this in one long, expensive stage called [[pretraining]]: training a model to guess the next piece of text, over and over, on a very large pile of writing. You met the method as [[next-token-prediction|next-token prediction]]. This lesson is about the scale."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "One step of pretraining, repeated over trillions of tokens",
+     "cap": "No person labels anything. The text itself supplies the right answer at every position",
+     "center": "Trillions of tokens",
+     "nodes": [
+      {
+       "h": "Read a passage",
+       "x": "A slice of text from the pile"
+      },
+      {
+       "h": "Guess the next token",
+       "x": "A chance for every possible token"
+      },
+      {
+       "h": "Compare",
+       "x": "The real next token is the answer"
+      },
+      {
+       "h": "Nudge the weights",
+       "x": "A little less wrong next time"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One training example",
+     "cap": "Example. The guess was wrong, so the weights shift a little towards the real token. Every position in every sentence is one more example",
+     "rows": [
+      {
+       "h": "What the model sees",
+       "chips": [
+        "The",
+        " bank",
+        " approved",
+        " the"
+       ]
+      },
+      {
+       "h": "Its guess",
+       "chips": [
+        {
+         "x": " merger",
+         "tone": "d"
+        }
+       ]
+      },
+      {
+       "h": "The real next token",
+       "chips": [
+        {
+         "x": " loan",
+         "tone": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "This is [[self-supervised-learning|self-supervised learning]]: training in which the data supplies its own answers, so nobody has to label anything. That is what lets a lab use text at the scale of the internet. The [[weight|weights]], the numbers inside the model that training adjusts, start out random. After enough guesses they hold grammar, facts and styles, because all of those help predict what comes next."
+    },
+    {
+     "t": "h",
+     "x": "What goes in"
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "One published run: Meta's Llama 3, April 2024",
+     "cap": "Meta's own figures for a model whose weights it published. A clear public example of the scale",
+     "items": [
+      {
+       "v": 15000000000000,
+       "fmt": "tok",
+       "label": "Text it was trained on",
+       "note": "Meta says over 15 trillion",
+       "tone": "a"
+      },
+      {
+       "v": 48000,
+       "fmt": "num",
+       "label": "Graphics chips for the largest models",
+       "note": "Two groups of 24,000 each",
+       "tone": "c"
+      },
+      {
+       "v": 70000000000,
+       "fmt": "compact",
+       "label": "Parameters in the larger model",
+       "note": "The smaller one has 8 billion",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Four things go in: **data** (text, books and code, cut into [[token|tokens]], the word pieces a model reads), **compute** (thousands of [[gpu|graphics processing units]], or GPUs, chips that do many small sums at once), **time** and **money**. All four have grown fast. The base version of the first transformer, the 2017 design behind today's models, trained on 8 GPUs in about 12 hours."
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "Training compute for frontier language models, 2020 = 1",
+     "cap": "Epoch AI estimates growth of about 5 times a year since 2020 (trend page, November 2026). The line is that rate compounded, not measured points. Each gridline is ten times the one below",
+     "x": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+     ],
+     "series": [
+      {
+       "name": "Compute, as a multiple of 2020",
+       "tone": "a",
+       "vals": [
+        1,
+        5,
+        25,
+        125,
+        625,
+        3125,
+        15625
+       ]
+      }
+     ],
+     "fmt": "num",
+     "log": true
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "What a frontier model costs, by outside estimate",
+     "cap": "Epoch AI estimates, not lab figures. The first tile is from its October 2025 analysis of OpenAI. The three shares are from its 2024 study of the cost of developing a frontier model",
+     "items": [
+      {
+       "v": "$386 million",
+       "label": "Final training run of OpenAI's GPT-4.5",
+       "note": "90% range: $170 million to $890 million",
+       "tone": "d"
+      },
+      {
+       "v": "47% to 67%",
+       "label": "Hardware, as a share of development cost",
+       "tone": "c"
+      },
+      {
+       "v": "29% to 49%",
+       "label": "Research staff, as a share",
+       "tone": "b"
+      },
+      {
+       "v": "2% to 6%",
+       "label": "Energy, as a share",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The final run is the small part",
+     "x": "Epoch AI's analysis of OpenAI's 2024 spending found that most research compute went to experiments and unreleased models, not to final runs. So the price of one run understates what it takes to build a model. These are outside estimates, not lab disclosures."
+    },
+    {
+     "t": "h",
+     "x": "Scaling laws"
+    },
+    {
+     "t": "p",
+     "x": "Why spend like this? Because of [[scaling-laws|scaling laws]]: the observed pattern that a model improves in a predictable way when parameters, data and compute go up together. A [[parameter]] is one adjustable number in the model. Whether the pattern keeps holding is an open question."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Parameters in one model, 2017 to 2026",
+     "cap": "Published counts. GPT-3 was about 2,700 times the size of the 2017 model, and Kimi K3.1 Pro is 16 times GPT-3",
+     "items": [
+      {
+       "when": "2017",
+       "h": "65 million",
+       "x": "The first transformer, base version",
+       "tone": "n"
+      },
+      {
+       "when": "2020",
+       "h": "175 billion",
+       "x": "OpenAI's GPT-3",
+       "tone": "b"
+      },
+      {
+       "when": "2026",
+       "h": "2.8 trillion",
+       "x": "Moonshot AI's Kimi K3.1 Pro, a current model with published weights",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What comes out"
+    },
+    {
+     "t": "p",
+     "x": "The result is a [[base-model|base model]]: a model that can continue any text and does nothing else. Give it a question and it may carry on with more questions, because on the internet one question is often followed by another."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "lang": "Example: a base model continues a prompt",
+     "title": "A text predictor is not an assistant",
+     "cap": "Example output. Nothing here is broken. This is a likely continuation of the page",
+     "lines": [
+      {
+       "x": "What documents do I need for my tax return?",
+       "note": "The prompt. You meant it as a question",
+       "tone": "n"
+      },
+      {
+       "x": "What if I am self-employed?",
+       "note": "The model continues the page it thinks it is on: a list of questions",
+       "tone": "a"
+      },
+      "Do I need receipts for every expense?",
+      {
+       "x": "Posted in: Tax help forum, 14 replies",
+       "note": "It even adds the page furniture, because real pages have it",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Months from data to release",
+     "x": "As of December 2026, the newest top models show the time involved. GPT-6.2 Astra's knowledge ends on May 18, 2026 and it was released on November 17. Claude Fable 5.2's ends in June 2026 and it was released on November 9. Everything after the data was gathered sits in those five to six months."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "You rent the result",
+     "x": "You will never pretrain a model. You rent one. So ask about the finished thing: when does its knowledge end, and what changes when the lab replaces it? Every new version is a new set of weights from a new run. Treat an upgrade like a new supplier and run your own tests again before you switch."
+    }
+   ],
+   "terms": [
+    "pretraining",
+    "base-model",
+    "scaling-laws",
+    "self-supervised-learning",
+    "next-token-prediction",
+    "parameter",
+    "weight",
+    "gpu",
+    "token"
+   ],
+   "quiz": [
+    {
+     "q": "You give a base model, straight out of pretraining, the text \"Dear Ms Okafor, thank you for your\". What does it most likely do?",
+     "choices": [
+      "Ask what you would like the letter to say",
+      "Continue the letter with likely next words",
+      "Refuse, because it has no instructions",
+      "Summarize the letter so far"
+     ],
+     "answer": 1,
+     "why": "A base model only continues text, so it writes the likely rest of the letter. Asking what you want is assistant behavior, and that comes from the later training stages in the next lesson."
+    },
+    {
+     "q": "In the \"One training example\" figure, where does the right answer (\" loan\") come from?",
+     "choices": [
+      "The next token in the original text",
+      "A person who labeled the sentence",
+      "A larger model that checked the guess",
+      "A dictionary of banking terms"
+     ],
+     "answer": 0,
+     "why": "The text supplies its own answer: hide the next token, guess it, then reveal it. That is why no labeling is needed and why a lab can train on trillions of tokens. People rating answers comes later, in assistant training."
+    },
+    {
+     "q": "A five-person vendor tells you it \"trained its own frontier model from scratch\" for its product. Given the scale in this lesson, what is the best next question?",
+     "choices": [
+      "How many parameters does it have?",
+      "Which programming language is it written in?",
+      "Which existing model did you start from, and what did you add?",
+      "How long did the training take?"
+     ],
+     "answer": 2,
+     "why": "On the figures in this lesson, a frontier pretraining run takes tens of thousands of chips and, by outside estimate, hundreds of millions of dollars. A small vendor has almost certainly built on someone else's model, which is fine, but you need to know whose, because that lab's terms and limits now apply to you."
+    },
+    {
+     "q": "Which statement about scaling laws does this lesson support?",
+     "choices": [
+      "Adding parameters alone makes any model better, whatever the data",
+      "They prove that models will keep improving for at least ten more years",
+      "They apply only to models with published weights, such as Llama 3",
+      "Models improved predictably as parameters, data and compute rose together, so far"
+     ],
+     "answer": 3,
+     "why": "Scaling laws are an observed pattern, not a law of nature. The three inputs rise together, and whether the pattern continues is one of the open questions in the field."
+    }
+   ],
+   "practice": "Ask your engineer, or check your AI provider's model page, for the exact name of the model behind one AI feature you use or sell. Write down three things: the model's name and version, its knowledge cutoff date, and its release date. Work out how many months sit between the last two.",
+   "deeper": [
+    {
+     "label": "Meta: Introducing Llama 3",
+     "url": "https://ai.meta.com/blog/meta-llama-3/",
+     "x": "The published numbers used in this lesson"
+    },
+    {
+     "label": "Epoch AI: How much does it cost to train frontier AI models?",
+     "url": "https://epoch.ai/blog/how-much-does-it-cost-to-train-frontier-ai-models",
+     "x": "The 2024 cost study"
+    },
+    {
+     "label": "Andrej Karpathy: Deep Dive into LLMs like ChatGPT",
+     "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+     "x": "One long talk, from training data to a working chatbot"
+    }
+   ]
+  },
+  {
+   "id": "a06-l2",
+   "big": "An assistant is a text predictor that was trained further: on conversations, on human ratings and on tasks with scores. Its character and its refusals come from that training, and from filters the lab puts around it.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A [[base-model|base model]], the raw text predictor that comes out of pretraining, continues text. An assistant answers you, stays on the subject, and sometimes says no. The gap between the two is closed by more training, aimed at behavior instead of knowledge."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "From raw text to an assistant",
+     "cap": "The general recipe. Labs differ in the details and publish only parts of them",
+     "nodes": [
+      {
+       "h": "Pretraining",
+       "x": "Predict the next token on a huge pile of text",
+       "tone": "n"
+      },
+      {
+       "h": "Conversations",
+       "x": "Train further on examples of a good reply to a request",
+       "tone": "a"
+      },
+      {
+       "h": "Human feedback",
+       "x": "People rate answers, and training shifts towards what they prefer",
+       "tone": "b"
+      },
+      {
+       "h": "Tasks with scores",
+       "x": "The model tries a task and is rewarded when it succeeds",
+       "tone": "c"
+      },
+      {
+       "h": "Release",
+       "x": "Safety tests, filters and a published report",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Learning the shape of a conversation"
+    },
+    {
+     "t": "p",
+     "x": "[[fine-tuning|Fine-tuning]] means training a finished model further on a smaller set of chosen examples. Here the examples are written conversations. The model is still only predicting the next token. But now the text it predicts is a dialogue in which the assistant's turn is helpful, honest about its limits, and stops when the job is done."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "lang": "Example: one training conversation",
+     "title": "What a fine-tuning example looks like",
+     "cap": "Example. The markers differ by lab. The idea is the same: text with the turns marked, so that the likely next text is a good reply",
+     "lines": [
+      {
+       "x": "<system> You are a helpful assistant.",
+       "note": "A marker for who is speaking, then standing instructions"
+      },
+      {
+       "x": "<user> Which documents is Sam Rivera still missing?",
+       "note": "The user's turn",
+       "tone": "n"
+      },
+      {
+       "x": "<assistant> Three are missing: the Q3 bank statement,",
+       "note": "The reply the model learns to produce",
+       "tone": "a"
+      },
+      {
+       "x": "the 1099-NEC and the payroll summary.",
+       "tone": "a"
+      },
+      {
+       "x": "<end>",
+       "note": "A stop marker. This is how it learns to finish instead of rambling",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "People say which answer is better"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Learning from human ratings",
+     "cap": "The general method, simplified. The model drifts towards the kind of answer people chose",
+     "actors": [
+      {
+       "id": "m",
+       "h": "Model",
+       "tone": "a"
+      },
+      {
+       "id": "r",
+       "h": "Human rater",
+       "tone": "b"
+      },
+      {
+       "id": "t",
+       "h": "Training",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "m",
+       "to": "r",
+       "x": "Two answers to the same request"
+      },
+      {
+       "from": "r",
+       "x": "Reads both against written guidelines"
+      },
+      {
+       "from": "r",
+       "to": "t",
+       "x": "B is better: correct, and it says what it is unsure of"
+      },
+      {
+       "from": "t",
+       "to": "m",
+       "x": "Nudge the weights towards answers like B"
+      },
+      {
+       "from": "m",
+       "x": "Repeat across a very large number of comparisons"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "This is [[rlhf|reinforcement learning from human feedback]], or RLHF. [[reinforcement-learning|Reinforcement learning]] means training by trial and reward, and it can run on whole tasks too: the model writes code, a test runs, and a pass is the reward. What gets rewarded gets learned. OpenAI wrote in September 2025 that models make things up partly because training and benchmarks reward a confident guess over an honest \"I don't know\"."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Labs publish what they are aiming for",
+     "x": "Raters and training need a target. Some labs now publish theirs: a document on how the model should think, behave and choose when goals conflict. OpenAI calls its document a [[model-spec|model spec]]. Anthropic calls its a constitution. With a new model, labs often publish a [[system-card|system card]] too: a report on what the model can do, how it was tested and what problems the tests found."
+    },
+    {
+     "t": "h",
+     "x": "Where character and refusals come from"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "What shapes one answer, layer by layer",
+     "cap": "You control the top two layers. The provider controls the rest, and it changes with every model version",
+     "top": "Closest to this answer",
+     "bottom": "Deepest",
+     "layers": [
+      {
+       "h": "The user's message",
+       "x": "What is asked, and how it is worded",
+       "tone": "n"
+      },
+      {
+       "h": "Your system prompt",
+       "x": "Your product's standing instructions: role, tone, rules",
+       "tone": "a"
+      },
+      {
+       "h": "Filters around the model",
+       "x": "Separate classifiers that can block a request or a reply",
+       "tone": "d"
+      },
+      {
+       "h": "Assistant training",
+       "x": "Character, values and habits of refusal, guided by the lab's written target",
+       "tone": "b"
+      },
+      {
+       "h": "Pretraining",
+       "x": "Language and knowledge up to the training cutoff",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[model-character|Character]] is the steady personality a lab trains in: tone, values, what the model will and will not do. A [[refusal]], the model declining a request, has two possible sources. The model may decline in its own words, because training taught it to. Or a separate filter, a classifier that sorts requests into allowed and blocked, may stop the request or the reply."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two kinds of no",
+     "cols": [
+      {
+       "h": "Trained in",
+       "x": "The model declines in its own words",
+       "tone": "b",
+       "items": [
+        "Comes from fine-tuning and feedback",
+        "Varies with wording and context",
+        "Can be too cautious on harmless requests",
+        "Changes when the model version changes"
+       ]
+      },
+      {
+       "h": "A filter around the model",
+       "x": "A classifier blocks the request or the reply",
+       "tone": "d",
+       "items": [
+        "Runs beside the model, not inside it",
+        "Aimed at a few high-risk subjects",
+        "Can reach your code as a labeled refusal",
+        "The same model can ship with or without it"
+       ]
+      }
+     ],
+     "cap": "The user sees a no either way. The cause, and what you can do about it, differ"
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "One model, sold with and without filters",
+     "x": "As of December 2026, Anthropic sells one underlying model two ways. Claude Fable 5.2 has safety filters for cyber and biology requests and is open to everyone. Claude Mythos 5.2 is only for organizations that pass verification. OpenAI sells separate models, GPT-6 Cyber and GPT-Rosalind, for approved security and life science work. When a filter declines on a current Claude model, the response comes back as normal, marked with the stop reason \"refusal\" and a category. It is not an error."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask which layer did it",
+     "x": "When your product's AI does something odd, ask which layer did it. Your prompt and your [[system-prompt|system prompt]] are yours to fix today. Filters and trained character belong to the provider and move with each model version. So before you switch models, test tone and refusals on your own documents, and decide what your product shows a user when the model says no."
+    }
+   ],
+   "terms": [
+    "base-model",
+    "fine-tuning",
+    "rlhf",
+    "reinforcement-learning",
+    "model-spec",
+    "system-card",
+    "model-character",
+    "refusal",
+    "system-prompt"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's reader gets a response with the stop reason \"refusal\" on an ordinary bank statement. What is the best reading of this?",
+     "choices": [
+      "The model is broken, and Quillbay must retrain it before going on",
+      "The upload failed, so the same request should be resent until it works",
+      "Caution misfired on a harmless file, so route it to a second model or a person",
+      "The client has uploaded something illegal and should be reported"
+     ],
+     "answer": 2,
+     "why": "Refusals sometimes hit harmless requests. Quillbay cannot retrain the provider's model, and a refusal is a normal response, not a failed upload. The product decision is what happens next: a fallback model or a staff user."
+    },
+    {
+     "q": "Look at the layer figure. Which layers can Quillbay change this afternoon?",
+     "choices": [
+      "The user's message and the system prompt",
+      "Assistant training and the filters",
+      "Pretraining and the system prompt",
+      "All five"
+     ],
+     "answer": 0,
+     "why": "Quillbay writes its own prompts. Filters, assistant training and pretraining belong to the model provider. That split tells you which problems you can fix and which you can only test for and work around."
+    },
+    {
+     "q": "After a model upgrade, Quillbay's drafted reminder messages sound stiffer, with the same prompts as before. What is the most likely cause?",
+     "choices": [
+      "Clients have started writing more formally",
+      "Character comes from training, and the new version was trained again",
+      "The database returned older templates",
+      "The system prompt was deleted by the upgrade"
+     ],
+     "answer": 1,
+     "why": "Tone is part of the character a lab trains in, so a new set of weights can sound different under an unchanged prompt. That is why an upgrade calls for a re-test of tone, not only of accuracy."
+    },
+    {
+     "q": "Two labs' assistants get the same borderline question. One declines and the other answers with a caution. What best explains the difference?",
+     "choices": [
+      "One of them has a bug",
+      "One read more of the internet in pretraining",
+      "They run on different chips",
+      "Each was trained and filtered towards its own lab's written target"
+     ],
+     "answer": 3,
+     "why": "Where the line sits is a choice each lab makes in its published target, its rater guidelines and its filters. Both learned from very large piles of public text. The behavior gap comes from the stages after pretraining."
+    }
+   ],
+   "practice": "Find the public behavior document for the lab whose model you use most: OpenAI calls its a model spec and Anthropic calls its a constitution. Read only the table of contents and one section. Write down three statements in it that would change how an AI feature in your own product behaves.",
+   "deeper": [
+    {
+     "label": "Anthropic: refusals and fallback",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+     "x": "How a declined request reaches your code"
+    },
+    {
+     "label": "Anthropic: Claude Fable 5.2 and Mythos 5.2",
+     "url": "https://www.anthropic.com/news/claude-fable-and-mythos-5-2",
+     "x": "One model released two ways"
+    },
+    {
+     "label": "OpenAI: Why language models hallucinate",
+     "url": "https://openai.com/index/why-language-models-hallucinate/",
+     "x": "How rewards in training shape behavior"
+    }
+   ]
+  },
+  {
+   "id": "a06-l3",
+   "big": "A reasoning model writes private working notes before it answers. That raises quality on hard problems and costs time and money, because every thinking token is billed. You steer it with an effort level.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Ask a careful person a hard question and they work it through on paper before they answer. A [[reasoning-model|reasoning model]] does the same in tokens, the word pieces a model reads and writes. Before the visible answer it writes working notes, called [[extended-thinking|extended thinking]]. Each note becomes context for what follows, so the answer rests on worked steps, not a first guess."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One answer, two parts: did we get all four quarterly statements?",
+     "cap": "Example. Staff see the last row. The first row is written first, and paid for",
+     "rows": [
+      {
+       "h": "Thinking",
+       "x": "Hidden, or shown as a summary",
+       "chips": [
+        "List statements on file",
+        "Q1, January to March: yes",
+        "Q2: yes",
+        "Q3: none found",
+        "Q4: yes",
+        "Search Q3 again by date",
+        "Still none"
+       ]
+      },
+      {
+       "h": "Answer",
+       "x": "What the user sees",
+       "chips": [
+        {
+         "x": "Three of four",
+         "tone": "a"
+        },
+        {
+         "x": "Q3 is missing",
+         "tone": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Thinking became the default in two years",
+     "items": [
+      {
+       "when": "Sep 2024",
+       "h": "OpenAI o1-preview",
+       "x": "An OpenAI model that thinks before it answers",
+       "tone": "a"
+      },
+      {
+       "when": "Jan 2025",
+       "h": "DeepSeek R1",
+       "x": "A reasoning model with weights anyone can download",
+       "tone": "b"
+      },
+      {
+       "when": "Feb 2025",
+       "h": "Claude 3.7 Sonnet",
+       "x": "Anthropic adds extended thinking",
+       "tone": "c"
+      },
+      {
+       "when": "Late 2026",
+       "h": "Always on at the top",
+       "x": "Thinking cannot be switched off on Claude Fable 5.2 or Opus 5.5",
+       "tone": "n"
+      }
+     ],
+     "cap": "Dates from each lab's own release notes. What began as a special kind of model is now a setting on every top model"
+    },
+    {
+     "t": "h",
+     "x": "The dial is effort, not a budget"
+    },
+    {
+     "t": "p",
+     "x": "Early reasoning models took a thinking budget: a cap on the number of thinking tokens. Current models take an [[effort-level|effort level]] instead, a setting from low to high that says how hard to think. Within that setting, Anthropic's current models decide request by request how much thinking the job needs."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Lab",
+      "Levels",
+      "Default or starting point"
+     ],
+     "rows": [
+      [
+       "Anthropic (Claude)",
+       "low, medium, high, xhigh, max",
+       "high on most models, medium on Opus 5.5 and Haiku 5.5"
+      ],
+      [
+       "OpenAI (GPT-6 family)",
+       "none, minimal, low, medium, high, xhigh, max",
+       "its guide says to start at medium"
+      ],
+      [
+       "Google (Gemini 4)",
+       "minimal, low, medium, high, xhigh",
+       "high on Neon and Hydrogen, medium on Carbon"
+      ]
+     ],
+     "note": "As of December 2026, from each lab's own documentation. At OpenAI, only Terra and Luna can run with reasoning set to none."
+    },
+    {
+     "t": "h",
+     "x": "What it buys and what it costs"
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "One model at four effort levels",
+     "cap": "Claude Opus 5.5 on the Artificial Analysis index, a combined score across nine tests, from its model page as read on December 10, 2026 (an October article gave 58 at max). From high to max buys about 7 points and costs 15 more minutes a task",
+     "xname": "Minutes per benchmark task",
+     "yname": "Index score",
+     "xfmt": "num1",
+     "yfmt": "num",
+     "xzero": true,
+     "points": [
+      {
+       "x": 2.9,
+       "y": 35,
+       "label": "Low",
+       "tone": "n"
+      },
+      {
+       "x": 6.6,
+       "y": 48,
+       "label": "Medium",
+       "tone": "b"
+      },
+      {
+       "x": 9,
+       "y": 52,
+       "label": "High",
+       "tone": "a"
+      },
+      {
+       "x": 24.4,
+       "y": 59,
+       "label": "Max",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Most of the gain comes early",
+     "x": "Anthropic says most of the capability gain is already present at high effort, and that tuning effort is often a better lever than switching models. OpenAI's guide says to use the highest levels only when your own tests show a benefit. At maximum effort, Artificial Analysis measured a [[time-to-first-token|time to first token]] of 311 seconds for Claude Opus 5.5: over five minutes of thinking before any answer appeared."
+    },
+    {
+     "t": "calc",
+     "title": "What thinking adds to one document",
+     "x": "Quillbay's reader at its example prices. Thinking tokens are billed at the output price",
+     "inputs": [
+      {
+       "id": "tin",
+       "label": "Input tokens per document",
+       "v": 8000,
+       "fmt": "num"
+      },
+      {
+       "id": "tout",
+       "label": "Answer tokens per document",
+       "v": 400,
+       "fmt": "num"
+      },
+      {
+       "id": "think",
+       "label": "Thinking tokens per document",
+       "v": 2000,
+       "fmt": "num",
+       "min": 0,
+       "max": 20000,
+       "step": 500,
+       "hint": "An example figure. Slide it to see the bill move"
+      },
+      {
+       "id": "pin",
+       "label": "Input price per million tokens",
+       "v": 3,
+       "fmt": "usd2"
+      },
+      {
+       "id": "pout",
+       "label": "Output price per million tokens",
+       "v": 15,
+       "fmt": "usd2"
+      },
+      {
+       "id": "docs",
+       "label": "Documents a month",
+       "v": 180000,
+       "fmt": "num",
+       "hint": "A normal month at the growing size"
+      }
+     ],
+     "outs": [
+      {
+       "id": "base",
+       "label": "Cost with no thinking",
+       "f": "(tin * pin + tout * pout) / 1000000",
+       "fmt": "usd3",
+       "expect": 0.03
+      },
+      {
+       "id": "extra",
+       "label": "Added by thinking",
+       "f": "think * pout / 1000000",
+       "fmt": "usd3",
+       "expect": 0.03
+      },
+      {
+       "id": "total",
+       "label": "Cost per document",
+       "f": "base + extra",
+       "fmt": "usd3",
+       "key": true,
+       "expect": 0.06
+      },
+      {
+       "label": "Monthly bill",
+       "f": "total * docs",
+       "fmt": "usd",
+       "expect": 10800
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The notes are not a full record",
+     "x": "The thinking you can read is a [[self-report]], the model's own account of its work, and it is weak evidence. In a 2025 Anthropic test, models that used a planted hint admitted it in their written reasoning only 25% of the time for Claude 3.7 Sonnet and 39% for DeepSeek R1. OpenAI does not expose its models' raw reasoning at all. Check the answer against the source, not against the notes."
+    },
+    {
+     "t": "h",
+     "x": "When to turn it up"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "How much effort a task deserves",
+     "cap": "A starting point with Quillbay's jobs as examples. Your own test set decides, one step at a time",
+     "xlabel": "How hard the step is",
+     "ylabel": "Cost of a wrong answer",
+     "xs": [
+      "One clear step",
+      "Many steps or a judgment"
+     ],
+     "ys": [
+      "A wrong answer is cheap",
+      "A wrong answer is costly"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Low: name the document type",
+        "tone": "a"
+       },
+       {
+        "x": "Medium: draft a reminder email",
+        "tone": "b"
+       }
+      ],
+      [
+       {
+        "x": "Medium, plus a check in code: pull a total",
+        "tone": "b"
+       },
+       {
+        "x": "High: reconcile a year of statements",
+        "tone": "d"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Buy thinking where errors are expensive",
+     "x": "Thinking is billed as [[output-tokens|output tokens]], the dearer kind, so treat effort as a cost dial. Start in the middle. Raise it only on the steps where your [[test-set|test set]], your fixed pile of examples with known answers, shows fewer errors, and where an error costs more than the extra tokens and the wait. A background job can afford minutes. A person watching a screen cannot."
+    }
+   ],
+   "terms": [
+    "reasoning-model",
+    "extended-thinking",
+    "effort-level",
+    "output-tokens",
+    "time-to-first-token",
+    "self-report",
+    "test-set"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay raises the reader from medium to high effort. Prompts and answers are the same length as before, yet the model bill jumps. Why?",
+     "choices": [
+      "Higher effort uses a more expensive price list",
+      "The provider charges a fee for changing settings",
+      "Input tokens are counted twice at high effort",
+      "The model writes more thinking tokens, and they are billed as output"
+     ],
+     "answer": 3,
+     "why": "Thinking is billed as output tokens at full length, even when you only see a summary. The price list did not change. The number of output tokens did."
+    },
+    {
+     "q": "In the effort chart, what does moving from high to max buy, and at what cost?",
+     "choices": [
+      "About 7 more index points for about 15 more minutes a task",
+      "About 24 more points for 7 more minutes",
+      "Double the score for double the time",
+      "No change in score, only more time"
+     ],
+     "answer": 0,
+     "why": "High is 52 points at 9.0 minutes and max is 59 points at 24.4 minutes. Most of the gain arrives by high effort, which is why the top levels are worth it only where your own tests show a benefit."
+    },
+    {
+     "q": "A thinking summary says the model \"checked all four quarters\". A staff user treats that as proof. What should you tell them?",
+     "choices": [
+      "That is right: the summary is a log of what happened",
+      "The notes are weak evidence, so check the answer against the file",
+      "Thinking summaries are always invented",
+      "Ask the model whether its summary is accurate"
+     ],
+     "answer": 1,
+     "why": "Written reasoning is not a full record of what a model did. In the 2025 test, models often left out a hint they had used. Asking the model to vouch for itself adds more of the same weak evidence. The file is the check."
+    },
+    {
+     "q": "Which Quillbay step is the best candidate for the highest effort level?",
+     "choices": [
+      "Naming each uploaded file as a W-2, a 1099 or a bank statement",
+      "Drafting a friendly reminder to a client",
+      "Reconciling twelve months of statements against the books, run overnight",
+      "Showing a staff user a live answer while they wait"
+     ],
+     "answer": 2,
+     "why": "It has many steps, a costly error and no one waiting, so the extra tokens and minutes are affordable. Naming a file is one clear step, and a live answer cannot wait minutes."
+    }
+   ],
+   "practice": "Pick one hard question you asked an AI assistant this week. Ask it again at the lowest and at the highest thinking setting your tool offers. Write down the wait for each and whether the answer changed in a way that matters. Decide which setting you would pay for on that kind of question.",
+   "deeper": [
+    {
+     "label": "Anthropic: the effort setting",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+     "x": "Levels, defaults and when to use each"
+    },
+    {
+     "label": "OpenAI: reasoning guide",
+     "url": "https://developers.openai.com/api/docs/guides/reasoning",
+     "x": "Effort values and how reasoning tokens are billed"
+    },
+    {
+     "label": "Anthropic: Reasoning models don't always say what they think",
+     "url": "https://www.anthropic.com/research/reasoning-models-dont-say-think",
+     "x": "The planted hint test"
+    }
+   ]
+  },
+  {
+   "id": "a06-l4",
+   "big": "Models are made and run on specialized chips in very large buildings. Compute, the chips and the electricity that drives them, is the scarce input of AI. It decides who can train what, and what you pay.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every lesson so far assumed a warehouse of chips in the background. [[ai-compute|Compute]] is shorthand for the computing power used to train and run models. It is bought as [[ai-chip|AI chips]], housed in data centers and limited by electricity. The International Energy Agency says five technology companies spent over $400 billion on buildings and equipment in 2025, more than the world invests in producing oil and gas."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Who supplies whom",
+     "cap": "Read left to right: chips become capacity, capacity becomes models, models become the tokens you buy",
+     "zones": [
+      {
+       "h": "Chip makers",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      },
+      {
+       "h": "Data center builders",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "Model labs",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "a"
+      },
+      {
+       "h": "Buyers of tokens",
+       "col": 4,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "nv",
+       "h": "Nvidia",
+       "x": "Graphics processing units, the main AI chip",
+       "col": 1,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "cu",
+       "h": "Custom chips",
+       "x": "Google TPU, Amazon Trainium, Microsoft Maia, Meta MTIA",
+       "col": 1,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "hy",
+       "h": "Hyperscalers",
+       "x": "Amazon, Microsoft and Google build capacity and rent it out",
+       "col": 2,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "ot",
+       "h": "Other builders",
+       "x": "Oracle, Meta, Crusoe and others",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "lab",
+       "h": "Labs",
+       "x": "OpenAI, Anthropic, Google DeepMind, Meta and others train and serve models",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "you",
+       "h": "Your product",
+       "x": "Pays per token",
+       "col": 4,
+       "row": 1,
+       "tone": "n"
+      }
+     ],
+     "edges": [
+      {
+       "from": "nv",
+       "to": "hy",
+       "label": "chips"
+      },
+      {
+       "from": "nv",
+       "to": "ot",
+       "label": "chips"
+      },
+      {
+       "from": "cu",
+       "to": "hy",
+       "label": "chips"
+      },
+      {
+       "from": "hy",
+       "to": "lab",
+       "label": "capacity"
+      },
+      {
+       "from": "ot",
+       "to": "lab",
+       "label": "capacity"
+      },
+      {
+       "from": "lab",
+       "to": "you",
+       "label": "tokens"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The basic unit is the [[gpu|graphics processing unit]], or GPU, a chip that does huge numbers of small multiplications at once. Nvidia packs 72 into one rack and has announced a new generation every year since 2024. An [[ai-data-centre|AI data center]] is a building full of such racks. Its size is quoted in megawatts or gigawatts of electricity, because power is the limit on what one site can hold."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "The largest AI campuses, by power in use",
+     "cap": "Megawatts of IT power, the electricity that reaches the chips. Epoch AI estimates, December 9, 2026. One gigawatt is 1,000 megawatts",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "Colossus 2, Memphis",
+       "v": 1246,
+       "note": "xAI, now inside SpaceX",
+       "tone": "c"
+      },
+      {
+       "label": "New Carlisle, Indiana",
+       "v": 1037,
+       "note": "Amazon, for Anthropic",
+       "tone": "a"
+      },
+      {
+       "label": "Stargate Abilene, Texas",
+       "v": 824,
+       "note": "Oracle and Crusoe, for OpenAI",
+       "tone": "b"
+      },
+      {
+       "label": "Prometheus, Ohio",
+       "v": 676,
+       "note": "Meta",
+       "tone": "d"
+      },
+      {
+       "label": "Fairwater Atlanta, Georgia",
+       "v": 636,
+       "note": "Microsoft",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The spending numbers"
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Capital spending by four large buyers, $ billion",
+     "cap": "Money spent on buildings and equipment, by calendar year, from company filings collected by hyperscalerscapex.com. The 2026 bars are each company's own forecast at the low end of its range, as of November 2026. Amazon and Microsoft give a single figure",
+     "cats": [
+      "2023",
+      "2024",
+      "2025",
+      "2026 forecast"
+     ],
+     "series": [
+      {
+       "name": "Amazon",
+       "tone": "a",
+       "vals": [
+        52.7,
+        83,
+        131.8,
+        220
+       ]
+      },
+      {
+       "name": "Microsoft",
+       "tone": "b",
+       "vals": [
+        41.2,
+        75.6,
+        118,
+        170
+       ]
+      },
+      {
+       "name": "Alphabet",
+       "tone": "c",
+       "vals": [
+        32.3,
+        52.5,
+        91.4,
+        195
+       ]
+      },
+      {
+       "name": "Meta",
+       "tone": "d",
+       "vals": [
+        28.1,
+        39.2,
+        72.2,
+        135
+       ]
+      }
+     ],
+     "fmt": "num1"
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "Nvidia's data center revenue by quarter, $ billion",
+     "cap": "Quarters ending October 2025 to October 2026, from Nvidia's earnings releases. It more than doubled in a year",
+     "x": [
+      "Oct 2025",
+      "Jan 2026",
+      "Apr 2026",
+      "Jul 2026",
+      "Oct 2026"
+     ],
+     "series": [
+      {
+       "name": "Data centre revenue",
+       "tone": "c",
+       "vals": [
+        51.2,
+        62.3,
+        75.2,
+        89,
+        107.6
+       ]
+      }
+     ],
+     "fmt": "num1",
+     "zero": true
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "How big this is",
+     "x": "As of November 2026, these four companies forecast between $720 billion and $740 billion of capital spending for 2026, up from $154 billion in 2023. Amazon, Microsoft and Alphabet are each a [[hyperscaler]]: a company that runs computing at global scale and rents it out. The four count spending differently (some include leases), so read the total as a scale, not a precise sum."
+    },
+    {
+     "t": "h",
+     "x": "Training versus inference"
+    },
+    {
+     "t": "p",
+     "x": "Compute is spent two ways. [[training|Training]] compute is spent once, to make a model. [[inference|Inference]] compute is spent every time the model answers, for as long as it is on sale. A lab pays for both, plus a large volume of experiments that never ship."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Anthropic's compute bill in 2025, $ billion",
+     "cap": "From its public filing, as read by Epoch AI. Of $7.33 billion, $2.77 billion served paying customers. The filing gives no separate training figure",
+     "fmt": "num2",
+     "segs": [
+      {
+       "label": "Serving paying customers",
+       "v": 2.77,
+       "tone": "a"
+      },
+      {
+       "label": "Research, training and the rest",
+       "v": 4.56,
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The same shape at OpenAI",
+     "x": "An Epoch AI analysis from October 2025 estimates that OpenAI spent about $7 billion on compute in 2024: about $5 billion on research and training and about $2 billion on inference. Epoch also finds compute spending growing about 4 times a year at Anthropic and about 3 times a year at OpenAI. Both are outside estimates."
+    },
+    {
+     "t": "h",
+     "x": "Why chips set the pace"
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "What it takes to add capacity",
+     "cap": "Estimates from Epoch AI (November 2026) and the International Energy Agency (April 2026)",
+     "items": [
+      {
+       "v": "$38 billion",
+       "label": "Up-front cost of 1 gigawatt of IT power",
+       "note": "Epoch AI estimate",
+       "tone": "c"
+      },
+      {
+       "v": "2 years",
+       "label": "Time to build it",
+       "note": "Epoch AI estimate",
+       "tone": "b"
+      },
+      {
+       "v": "End of 2027",
+       "label": "A shortage of memory for AI chips lasts at least until",
+       "note": "International Energy Agency",
+       "tone": "d"
+      },
+      {
+       "v": "485 to 950",
+       "label": "Terawatt-hours a year used by data centers, 2025 to 2030",
+       "note": "International Energy Agency base case",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A lab cannot train a bigger model, or serve more customers, than its chips allow. Chips need memory parts that are in short supply, buildings that take two years, and a connection to the power grid. So how fast AI moves depends heavily on how fast this supply chain delivers. In October 2026 Microsoft lowered its 2026 spending forecast because capacity built by other companies arrived late."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Where compute touches your company",
+     "x": "You meet compute in three places: the price of a token, the [[rate-limit|rate limit]] on your account (a cap on requests and tokens each minute), and how quickly answers come back at busy times. Before your own peak, ask your provider what your limits are and how they rise. Keep a second model ready. And send work that can wait a day as a [[batch-processing|batch job]], which Anthropic, OpenAI and Google all price at half."
+    }
+   ],
+   "terms": [
+    "ai-compute",
+    "ai-chip",
+    "gpu",
+    "ai-data-centre",
+    "hyperscaler",
+    "training",
+    "inference",
+    "rate-limit",
+    "batch-processing"
+   ],
+   "quiz": [
+    {
+     "q": "In the Anthropic figure, roughly what share of the 2025 compute bill went on serving paying customers?",
+     "choices": [
+      "About one tenth",
+      "About two fifths",
+      "About two thirds",
+      "About nine tenths"
+     ],
+     "answer": 1,
+     "why": "$2.77 billion of $7.33 billion is about 38%. Most of the rest went to research and training, which is why a lab's costs do not fall just because it stops adding customers."
+    },
+    {
+     "q": "Every March, Quillbay starts receiving error 429 (\"too many requests\") from its model provider. What is the most useful way to understand this?",
+     "choices": [
+      "A bug in Quillbay's upload code that only shows up under load",
+      "The provider is offline and will come back on its own",
+      "Quillbay's documents have grown too long for the model to read",
+      "The provider rations finite chips by rate limit, and the peak has outgrown the tier"
+     ],
+     "answer": 3,
+     "why": "Rate limits are how a provider divides scarce compute among customers, and they rise with spending tier. The fixes are on that level: a higher tier, a queue that paces requests, batch jobs for work that can wait, and a second model."
+    },
+    {
+     "q": "Why is an AI data center's size quoted in megawatts and not in floor area or number of servers?",
+     "choices": [
+      "Electricity is the limit on how much computing one site can hold",
+      "Electricity is the only cost",
+      "Chip counts are a trade secret by law",
+      "Megawatts measure how fast the chips are"
+     ],
+     "answer": 0,
+     "why": "A site can only run as many chips as it can power and cool, so power is the honest measure of capacity. Chips and buildings cost far more than the electricity itself: Epoch AI puts 1 gigawatt at about $38 billion up front."
+    },
+    {
+     "q": "From the capital spending chart, about how much larger is the four companies' 2026 forecast than their 2023 spending?",
+     "choices": [
+      "About the same",
+      "About double",
+      "Between four and five times",
+      "More than twenty times"
+     ],
+     "answer": 2,
+     "why": "The 2023 bars add to about $154 billion and the 2026 forecasts to at least $720 billion, which is about 4.7 times. Nvidia's data center revenue chart shows where much of that money lands."
+    }
+   ],
+   "practice": "Open your AI provider's rate limits page and find the row for the model and tier you are on. Write down the requests per minute and the input tokens per minute. Then divide the token limit by the size of one typical request in your product (Quillbay's is about 8,000 tokens) to get how many requests a minute you can really send.",
+   "deeper": [
+    {
+     "label": "Hyperscaler capex tracker",
+     "url": "https://hyperscalerscapex.com/",
+     "x": "Quarterly capital spending with links to company filings"
+    },
+    {
+     "label": "Epoch AI: data on AI data centers",
+     "url": "https://epoch.ai/data/data-centers",
+     "x": "The largest campuses and their estimated power"
+    },
+    {
+     "label": "Epoch AI: compute spending at Anthropic and OpenAI",
+     "url": "https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth",
+     "x": "The figures behind the training and inference split"
+    }
+   ]
+  },
+  {
+   "id": "a06-l5",
+   "big": "Labs sell a ladder of models, from a large flagship to a small cheap one, because most tasks do not need the flagship. Distillation and quantization are how big models become small ones.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Open any lab's price list and you find a family, not one model. The same lab sells a top model, a main model and a [[small-model|small one]], at prices up to 80 times apart. Each rung is a [[model-tier|model tier]]. Knowing why the ladder exists tells you which rung each job in your product belongs on."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Lab",
+      "Top",
+      "Main",
+      "Fast or mid",
+      "Small"
+     ],
+     "rows": [
+      [
+       "Anthropic",
+       "Claude Fable 5.2: $8 / $40",
+       "Claude Opus 5.5: $4 / $20",
+       "Claude Sonnet 5.5: $2 / $10",
+       "Claude Haiku 5.5: $0.10 / $0.50"
+      ],
+      [
+       "OpenAI",
+       "GPT-6.2 Astra: $8 / $40",
+       "GPT-6.2 Sol: $2 / $10",
+       "GPT-6.1 Terra: $1 / $5",
+       "GPT-6 Luna: $0.10 / $0.50"
+      ],
+      [
+       "Google",
+       "Gemini 4 Carbon: $4 / $20",
+       "Gemini 4 Neon: $3 / $15",
+       "Gemini 4 Hydrogen: $1.50 / $7.50",
+       "Gemini 2.5 Flash-Lite: $0.10 / $0.40"
+      ]
+     ],
+     "note": "List prices in dollars per million tokens, input / output, read on December 10, 2026. The Haiku 5.5 price is for prompts up to 100,000 tokens, and the OpenAI prices are for requests up to 272,000 input tokens. Gemini 2.5 Flash-Lite is an older generation that Google still serves."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Reading 180,000 documents a month on each rung",
+     "cap": "Quillbay's reader at 8,000 tokens in and 400 out per document, at four price points from the table. The same job costs 80 times more at the top than at the bottom",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Top tier",
+       "v": 14400,
+       "note": "$8 in, $40 out",
+       "tone": "d"
+      },
+      {
+       "label": "Main tier",
+       "v": 7200,
+       "note": "$4 in, $20 out",
+       "tone": "c"
+      },
+      {
+       "label": "Mid tier",
+       "v": 3600,
+       "note": "$2 in, $10 out",
+       "tone": "b"
+      },
+      {
+       "label": "Small tier",
+       "v": 180,
+       "note": "$0.10 in, $0.50 out",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Small models catch up with old flagships",
+     "x": "On Epoch AI's capability index, GPT-4o mini (July 2024, $0.15 per million input tokens) matched the original GPT-4 (March 2023, about $30) within 16 months, at about one two-hundredth of the input price. As of December 2026, Claude Haiku 5.5 and GPT-6 Luna both score above GPT-5, the flagship of August 2025. A job that needed the top rung a while ago often runs on the bottom rung now."
+    },
+    {
+     "t": "h",
+     "x": "How a big model becomes a small one"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Distillation: a small model learns from a large one",
+     "cap": "The idea dates from a 2015 paper by Hinton, Vinyals and Dean",
+     "nodes": [
+      {
+       "h": "Many prompts",
+       "x": "A wide spread of questions and tasks",
+       "tone": "n"
+      },
+      {
+       "h": "Teacher answers",
+       "x": "A large model writes its replies",
+       "tone": "d"
+      },
+      {
+       "h": "Student copies",
+       "x": "A small model is trained to give the same replies",
+       "tone": "b"
+      },
+      {
+       "h": "Small model ships",
+       "x": "Much of the skill at a fraction of the running cost",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[distillation|Distillation]] means training a small model to copy the answers of a large one. The student ends up better than it would have been if trained alone. [[quantisation|Quantization]] is a different trick: keep the model, but store each weight in fewer bits, the ones and zeros a number is written in. The file shrinks, at some cost in accuracy."
+    },
+    {
+     "t": "calc",
+     "title": "Will it fit on a laptop",
+     "x": "A model file is roughly parameters times bits per weight, divided by 8",
+     "inputs": [
+      {
+       "id": "params",
+       "label": "Parameters, in billions",
+       "v": 27,
+       "fmt": "num",
+       "min": 1,
+       "max": 120,
+       "step": 1
+      },
+      {
+       "id": "bits",
+       "label": "Bits per weight",
+       "v": 4.5,
+       "fmt": "num1",
+       "min": 4,
+       "max": 16,
+       "step": 0.5,
+       "hint": "16 is full precision. 4.5 is the common 4-bit format"
+      },
+      {
+       "id": "mem",
+       "label": "Memory in the machine, in GB",
+       "v": 24,
+       "fmt": "num",
+       "min": 8,
+       "max": 128,
+       "step": 8
+      }
+     ],
+     "outs": [
+      {
+       "id": "size",
+       "label": "Model file",
+       "f": "params * bits / 8",
+       "fmt": "gb",
+       "key": true,
+       "expect": 15.1875
+      },
+      {
+       "label": "Share of memory the file takes",
+       "f": "size / mem",
+       "fmt": "pct0",
+       "expect": 0.6328125,
+       "test": {
+        "op": "<",
+        "v": 0.6,
+        "pass": "Fits, with room left for the conversation",
+        "fail": "Tight or too big: real files run larger than the formula, and the conversation needs memory too"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Slide the bits to 16 and the same model needs 54 GB. Real downloads run a little larger than the formula: the 27 billion parameter Qwen3.8-27B is an 18 GB file, a tight fit in 24 GB."
+    },
+    {
+     "t": "h",
+     "x": "Closed and open-weight"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three kinds of model you can build on",
+     "cap": "As of December 2026. Index scores are from the live Artificial Analysis Intelligence Index, a combined score across nine tests, as read on December 10",
+     "cols": [
+      {
+       "h": "Closed, hosted",
+       "x": "The weights stay with the lab",
+       "tone": "b",
+       "items": [
+        "The Claude, GPT and Gemini families",
+        "You rent it by the token",
+        "Best index score: 65"
+       ]
+      },
+      {
+       "h": "Open-weight, giant",
+       "x": "About a trillion parameters or more",
+       "tone": "c",
+       "items": [
+        "Kimi K3.1 Pro, DeepSeek V4 Pro, Mistral Large 4",
+        "Needs a server rack, or a host you pay",
+        "Best index score: 47",
+        "Often a custom license"
+       ]
+      },
+      {
+       "h": "Open-weight, laptop size",
+       "x": "12 to 35 billion parameters",
+       "tone": "a",
+       "items": [
+        "Gemma 4, Qwen3.8-27B, gpt-oss-20b, Muse Glimmer",
+        "An 8 to 20 GB download",
+        "Often Apache 2.0, which allows almost any use"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[closed-model|closed model]] stays on the lab's machines. An [[open-weight-model|open-weight model]] has published weights, so anyone can download and run it. That is not the same as open source: the training data and code usually stay private, and the [[model-licence|license]] may limit what a business can do. The module on customizing and running models covers running one yourself."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Put each job on the lowest rung that passes",
+     "x": "Do not pick one model for your product. List the steps, and for each one ask which is the cheapest rung that passes your tests. Naming a document type rarely needs the flagship. Reconciling a messy file might. Labs sell the ladder because most work sits near the bottom, and your bill should show the same shape."
+    }
+   ],
+   "terms": [
+    "model-tier",
+    "small-model",
+    "distillation",
+    "quantisation",
+    "open-weight-model",
+    "model-licence",
+    "closed-model"
+   ],
+   "quiz": [
+    {
+     "q": "In Quillbay's tests, the step that names a document's type scores 99% on the small tier and 99% on the top tier. At 180,000 documents a month, what should Maya do?",
+     "choices": [
+      "Run that step on the small tier",
+      "Use the top tier everywhere, to be on the safe side",
+      "Split the difference and move it to the mid tier",
+      "Stop testing that step, since both tiers pass"
+     ],
+     "answer": 0,
+     "why": "When the test results match, the cheaper rung wins: on the full reader the gap between those two rungs is $180 against $14,400 a month. Using the flagship everywhere pays for skill the step does not use."
+    },
+    {
+     "q": "An engineer wants to run a 30 billion parameter open model on a 24 GB laptop at full 16-bit precision. Using the formula in this lesson, what do you say?",
+     "choices": [
+      "It fits easily, with about half the memory to spare",
+      "It needs 30 GB, one for each billion parameters, so it just misses",
+      "No model of that size can run on any laptop at any precision",
+      "It needs about 60 GB. A 4-bit version, about 17 GB, would load"
+     ],
+     "answer": 3,
+     "why": "30 times 16 divided by 8 is 60 GB. At 4.5 bits it is about 17 GB, which loads on 24 GB but is tight. Quantization is what makes laptop-size models possible, and you pay for it in accuracy, so test the quantized version."
+    },
+    {
+     "q": "A vendor says its product is safe to resell because it runs on an \"open\" trillion-parameter model. What should you check first?",
+     "choices": [
+      "Nothing: open means free for any use",
+      "The license, since many giant open-weight models carry custom terms",
+      "Whether the model has more parameters than Claude",
+      "Whether the weights are stored in 4 bits"
+     ],
+     "answer": 1,
+     "why": "Open weights are not open source. As of December 2026 most of the giant open-weight models use custom licenses, and the usual condition is aimed at companies that resell the model as a hosted service."
+    },
+    {
+     "q": "Why does a lab sell a small model that undercuts its own flagship by 80 times?",
+     "choices": [
+      "Small models are old stock that the lab is clearing out",
+      "Regulators require every lab to offer a cheap option",
+      "Most tasks do not need the flagship, so price and speed win that work",
+      "Small models are more accurate than large ones on hard tasks"
+     ],
+     "answer": 2,
+     "why": "Most of the volume in real products is simple, repeated work, and a lab that had no cheap rung would lose it to one that did. The flagship earns its price on the hard steps."
+    }
+   ],
+   "practice": "List every step in your product, or in one workflow you run, where an AI model is called. Next to each, write the tier that runs it today and the cheapest tier you think could pass. Circle the one step where the two differ most. That is the first one to test on a smaller model.",
+   "deeper": [
+    {
+     "label": "Anthropic: choosing a model",
+     "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "x": "Start cheap and move up, or start strong and move down"
+    },
+    {
+     "label": "Artificial Analysis: open-weight models",
+     "url": "https://artificialanalysis.ai/models/open-source",
+     "x": "The current ranking with sizes"
+    },
+    {
+     "label": "Hugging Face: the GGUF format",
+     "url": "https://huggingface.co/docs/hub/gguf",
+     "x": "Where the bits-per-weight figures come from"
+    }
+   ]
+  }
+ ]
+}

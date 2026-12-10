@@ -52,6 +52,10 @@ export function merge(a, b) {
   return out;
 }
 
+// ---------- which school is open ----------
+export const getSchool = () => localStorage.getItem('cs.school') || '';
+export const setSchool = (id) => localStorage.setItem('cs.school', id);
+
 // ---------- theme ----------
 export function getTheme() { return localStorage.getItem(K.theme) || 'auto'; }
 export function applyTheme(t = getTheme()) { const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = dark ? 'dark' : 'light'; }

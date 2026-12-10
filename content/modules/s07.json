@@ -1,0 +1,2476 @@
+{
+ "id": "s07",
+ "viz": {
+  "kind": "tree",
+  "title": "The decisions this module covers",
+  "cap": "Lesson 1 says what makes a decision architecture. Lessons 2 to 5 take the four that cost most to change",
+  "root": {
+   "h": "Architecture",
+   "x": "Lesson 1: the choices that are costly to undo",
+   "tone": "n",
+   "kids": [
+    {
+     "h": "Shape",
+     "x": "Lesson 2: one program or many",
+     "tone": "a"
+    },
+    {
+     "h": "Boundaries",
+     "x": "Lesson 3: layers, and who may call whom",
+     "tone": "b"
+    },
+    {
+     "h": "Tenancy",
+     "x": "Lesson 4: many customers in one system",
+     "tone": "c"
+    },
+    {
+     "h": "Technology",
+     "x": "Lesson 5: boring by default, bought where possible",
+     "tone": "d"
+    }
+   ]
+  }
+ },
+ "lessons": [
+  {
+   "id": "s07-l1",
+   "big": "Architecture is the small set of decisions that are expensive to change later: where data lives, how the parts are split, what you depend on. Everything else can be fixed next week.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Most decisions in software are cheap. A button moves, a screen is redrawn, a report gains a column, and next week it can change back. A few decisions are different. Change one of them and half the code changes with it. Those few are the [[architecture]]."
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "Where Quillbay's decisions sit",
+     "cap": "Example placement with no exact numbers. The top right corner is architecture: much depends on it and it is costly to undo",
+     "bare": true,
+     "xname": "Cost to undo",
+     "yname": "How much else depends on it",
+     "legend": [
+      {
+       "tone": "n",
+       "label": "Change it any week"
+      },
+      {
+       "tone": "b",
+       "label": "Costly, but contained"
+      },
+      {
+       "tone": "d",
+       "label": "Architecture"
+      }
+     ],
+     "points": [
+      {
+       "x": 0.6,
+       "y": 0.6,
+       "label": "Button wording",
+       "tone": "n"
+      },
+      {
+       "x": 1.3,
+       "y": 1.9,
+       "label": "Page layout",
+       "tone": "n"
+      },
+      {
+       "x": 2.8,
+       "y": 1.0,
+       "label": "Report columns",
+       "tone": "n"
+      },
+      {
+       "x": 3.2,
+       "y": 2.4,
+       "label": "Email vendor",
+       "tone": "b"
+      },
+      {
+       "x": 4.2,
+       "y": 3.4,
+       "label": "A code library",
+       "tone": "b"
+      },
+      {
+       "x": 4.8,
+       "y": 4.2,
+       "label": "AI model provider",
+       "tone": "b"
+      },
+      {
+       "x": 6.6,
+       "y": 5.8,
+       "label": "Programming language",
+       "tone": "d"
+      },
+      {
+       "x": 8.4,
+       "y": 5.0,
+       "label": "Public API shape",
+       "tone": "d"
+      },
+      {
+       "x": 6.4,
+       "y": 7.6,
+       "label": "One program or many",
+       "tone": "d"
+      },
+      {
+       "x": 9.4,
+       "y": 6.8,
+       "label": "The main database",
+       "tone": "d",
+       "big": true
+      },
+      {
+       "x": 8.8,
+       "y": 8.8,
+       "label": "Keeping customers apart",
+       "tone": "d",
+       "big": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Engineers call the top right corner [[one-way-door|one-way doors]]: easy to walk through, hard to come back. They deserve slow, written decisions. Everything in the bottom left is a two-way door, and deciding it slowly is its own kind of waste."
+    },
+    {
+     "t": "h",
+     "x": "Boxes and arrows"
+    },
+    {
+     "t": "p",
+     "x": "Architecture is drawn as boxes and arrows. A box is a part that runs code or stores something. An arrow is one part calling another. Here is Quillbay at its second size, with 150 firms."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Quillbay's architecture at 150 firms",
+     "cap": "Example system. Two servers share the requests, and one database sits behind everything",
+     "zones": [
+      {
+       "h": "Users' devices",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud account",
+       "col": 2,
+       "row": 1,
+       "w": 3,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Another company",
+       "col": 3,
+       "row": 4,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "br",
+       "h": "Browsers and phones",
+       "x": "Staff and clients",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "x": "Shares requests between the servers",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "app",
+       "h": "2 app servers",
+       "x": "Identical. Either can answer any request",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Postgres database",
+       "x": "The one copy that takes writes",
+       "col": 4,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "rep",
+       "h": "Read replica",
+       "x": "A live copy for heavy reports",
+       "col": 4,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "fs",
+       "h": "File storage",
+       "x": "Every uploaded document",
+       "col": 4,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "q",
+       "h": "Job queue",
+       "x": "Documents waiting to be read",
+       "col": 2,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "3 workers",
+       "x": "12 in March",
+       "col": 3,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "ai",
+       "h": "AI provider",
+       "x": "Reads the pages",
+       "col": 3,
+       "row": 4,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "br",
+       "to": "lb",
+       "label": "HTTPS",
+       "both": true
+      },
+      {
+       "from": "lb",
+       "to": "app"
+      },
+      {
+       "from": "app",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "app",
+       "to": "rep",
+       "label": "reports"
+      },
+      {
+       "from": "db",
+       "to": "rep",
+       "label": "copies",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "to": "q",
+       "label": "jobs"
+      },
+      {
+       "from": "q",
+       "to": "wk",
+       "label": "next job"
+      },
+      {
+       "from": "wk",
+       "to": "fs",
+       "label": "files"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "label": "pages"
+      }
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Where does the data live?",
+       "x": "Find the boxes that store things. They are the hardest to change and the worst to lose."
+      },
+      {
+       "h": "What is there only one of?",
+       "x": "A lone box on the path is a [[single-point-of-failure|single point of failure]]: one fault there stops everything."
+      },
+      {
+       "h": "Which arrows leave your own account?",
+       "x": "Each one is another company you depend on."
+      },
+      {
+       "h": "Which arrow is busiest?",
+       "x": "That is where ten times the traffic will hurt first."
+      },
+      {
+       "h": "What is missing?",
+       "x": "Diagrams leave out backups, monitoring and how code gets shipped. Ask where they are."
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Four things that pull against each other"
+    },
+    {
+     "t": "p",
+     "x": "Every architecture decision trades among four goods: speed for the user, cost to run, safety of the data, and simplicity for the team. You rarely get more of one without paying in another."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "What four common moves buy and cost",
+     "cap": "Read across a row. No move is green in every column, and simplicity pays for most of them",
+     "corner": "The move",
+     "xs": [
+      "Speed",
+      "Cost",
+      "Safety",
+      "Simplicity"
+     ],
+     "ys": [
+      "Add a cache, a store of ready answers",
+      "Run in a second zone, a separate data center",
+      "Split into many services",
+      "A database for each customer"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Faster pages",
+        "tone": "good"
+       },
+       {
+        "x": "Less database load",
+        "tone": "good"
+       },
+       {
+        "x": "May show old data",
+        "tone": "warn"
+       },
+       {
+        "x": "One more part to run",
+        "tone": "bad"
+       }
+      ],
+      [
+       "The same",
+       {
+        "x": "About double for the database",
+        "tone": "bad"
+       },
+       {
+        "x": "Survives the loss of one building",
+        "tone": "good"
+       },
+       {
+        "x": "More to set up and test",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "Often slower: more network trips",
+        "tone": "warn"
+       },
+       {
+        "x": "Higher",
+        "tone": "bad"
+       },
+       {
+        "x": "A fault can be contained",
+        "tone": "good"
+       },
+       {
+        "x": "Much harder to run and debug",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "No slow-downs from other customers",
+        "tone": "good"
+       },
+       {
+        "x": "Higher for each customer",
+        "tone": "bad"
+       },
+       {
+        "x": "Strongest separation",
+        "tone": "good"
+       },
+       {
+        "x": "Every change runs many times",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Quillbay's architecture was decided over four years",
+     "cap": "Example. Most changes followed a real pain. Nobody drew the year 4 system on day one",
+     "items": [
+      {
+       "when": "Month 0",
+       "h": "One server, one Postgres database",
+       "x": "The plainest shape that could work",
+       "tone": "a"
+      },
+      {
+       "when": "Month 3",
+       "h": "A job queue",
+       "x": "After reading uploads inside the request made the site time out in its first March",
+       "tone": "d"
+      },
+      {
+       "when": "Month 9",
+       "h": "Recovery proven",
+       "x": "A deleted table came back with 4 minutes of data lost",
+       "tone": "d"
+      },
+      {
+       "when": "Month 18",
+       "h": "Two servers and a read replica",
+       "x": "A 99.9% uptime target leaves no room for a lone server",
+       "tone": "b"
+      },
+      {
+       "when": "Year 4",
+       "h": "Two zones, a cache, separate big-firm databases",
+       "x": "What 2,500 firms and bank buyers require",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "One table, nine months",
+     "x": "Figma ran on a single Postgres database in 2020. Its database stack then grew almost 100 times in four years. When it first split one table across several databases, in September 2023, that one table took about nine months of work. Data decisions are the slowest to change, so they deserve the most thought."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Sort the decision before you debate it",
+     "x": "When your engineer brings a choice, ask first: could we undo this in a week? If yes, let them decide today. If no, ask for the options in writing, what each would cost to reverse, and what would make you look again. Spend your attention on the one-way doors."
+    }
+   ],
+   "terms": [
+    "architecture",
+    "one-way-door",
+    "single-point-of-failure",
+    "load-balancer",
+    "replica",
+    "cache",
+    "availability-zone",
+    "queue"
+   ],
+   "quiz": [
+    {
+     "q": "On Quillbay's diagram at 150 firms, which of these boxes, if it failed, would stop every staff user at once?",
+     "choices": [
+      "One of the 2 app servers",
+      "The Postgres database",
+      "The read replica",
+      "One of the 3 workers"
+     ],
+     "answer": 1,
+     "why": "There is only one database that takes writes, and every request needs it. The other app server would carry on alone, the replica only serves reports, and a lost worker just slows document reading."
+    },
+    {
+     "q": "Which decision deserves a written comparison of options before anyone builds?",
+     "choices": [
+      "The wording of the upload button",
+      "Which chart library draws the dashboard",
+      "How each firm's data is kept apart from the others",
+      "The color of the status badges"
+     ],
+     "answer": 2,
+     "why": "How customers are kept apart touches every table and every query, so undoing it means rewriting much of the product. The other three sit in the bottom left of the map and can change any week."
+    },
+    {
+     "q": "A buyer wants Quillbay to survive the loss of a whole data center building. Going by the table, what is the main price of running in a second zone?",
+     "choices": [
+      "Slower pages",
+      "Weaker safety",
+      "Nothing",
+      "Higher cost and more to set up and test"
+     ],
+     "answer": 3,
+     "why": "The second zone row is green only under Safety. Cost and Simplicity are both red. Speed stays the same, so slower pages is not the price."
+    },
+    {
+     "q": "An engineer asks for a week to compare two date-picker components. What is the best response?",
+     "choices": [
+      "It is a two-way door: pick one today and swap it later if it disappoints",
+      "Take two weeks and write it up",
+      "Ask the board",
+      "Build your own to avoid the choice"
+     ],
+     "answer": 0,
+     "why": "A date picker is cheap to replace and little else depends on it. Careful study is for decisions that are costly to undo. Spending a week here takes a week from something that matters."
+    }
+   ],
+   "practice": "Ask your engineer to draw your system as boxes and arrows on one page, or find the latest drawing. Mark each box that stores data, each box there is only one of, and each arrow that goes to another company. Then list the three decisions in it that would take longest to undo.",
+   "deeper": [
+    {
+     "label": "Figma: how the databases team lived to tell the scale",
+     "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
+     "x": "One database decision, followed over four years"
+    },
+    {
+     "label": "The System Design Primer",
+     "url": "https://github.com/donnemartin/system-design-primer",
+     "x": "Many more box and arrow diagrams to practice reading"
+    }
+   ]
+  },
+  {
+   "id": "s07-l2",
+   "big": "A monolith is one program. Microservices are many small ones talking over the network. Most companies should start with one well-divided program and split a piece off only when a clear reason appears.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The first shape question is how many programs your product is. One program that does everything is a [[monolith]]. Many small programs, each owning one job and calling the others over the network, are [[microservice|microservices]]. Between them sits the [[modular-monolith|modular monolith]]: one program with firm walls inside."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "A modular monolith: one program, walls inside",
+     "cap": "Example. Four modules, shipped together as one program, sharing one database. Modules call each other only through marked doors",
+     "zones": [
+      {
+       "h": "One program, one release",
+       "col": 1,
+       "row": 1,
+       "w": 2,
+       "hgt": 2,
+       "tone": "a"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "acc",
+       "h": "Accounts",
+       "x": "Firms, staff, sign-in",
+       "col": 1,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "bill",
+       "h": "Billing",
+       "x": "Plans and invoices",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "chk",
+       "h": "Checklists",
+       "x": "Items and their status",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "doc",
+       "h": "Documents",
+       "x": "Uploads and the reader",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "One Postgres database",
+       "x": "Each module owns its own tables",
+       "col": 1,
+       "row": 3,
+       "span": 2,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "bill",
+       "to": "acc",
+       "label": "seats"
+      },
+      {
+       "from": "doc",
+       "to": "chk",
+       "label": "tick"
+      },
+      {
+       "from": "chk",
+       "to": "acc",
+       "label": "access"
+      },
+      {
+       "from": "chk",
+       "to": "db",
+       "label": "tables"
+      },
+      {
+       "from": "doc",
+       "to": "db",
+       "label": "tables"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Inside one program, Billing asking Accounts for a seat count is one line of code calling another: instant, and it cannot get lost on the way. Now draw the same product as four separate programs."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "The same product as microservices",
+     "cap": "Example. Four programs, four databases, four releases. Every arrow between services is now a network call that can be slow or fail",
+     "zones": [
+      {
+       "h": "Billing team",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "Accounts team",
+       "col": 2,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Checklists team",
+       "col": 3,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      },
+      {
+       "h": "Documents team",
+       "col": 4,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "d"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "gw",
+       "h": "Front door",
+       "x": "Sends each request to the right service",
+       "col": 1,
+       "row": 1,
+       "span": 4,
+       "tone": "n"
+      },
+      {
+       "id": "bill",
+       "h": "Billing service",
+       "x": "Its own release",
+       "col": 1,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "acc",
+       "h": "Accounts service",
+       "x": "Its own release",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "chk",
+       "h": "Checklist service",
+       "x": "Its own release",
+       "col": 3,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "doc",
+       "h": "Document service",
+       "x": "Its own release",
+       "col": 4,
+       "row": 2,
+       "tone": "d"
+      },
+      {
+       "id": "d1",
+       "h": "Billing database",
+       "col": 1,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "d2",
+       "h": "Accounts database",
+       "col": 2,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "d3",
+       "h": "Checklist database",
+       "col": 3,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "d4",
+       "h": "Document database",
+       "col": 4,
+       "row": 3,
+       "tone": "d"
+      }
+     ],
+     "edges": [
+      {
+       "from": "gw",
+       "to": "bill"
+      },
+      {
+       "from": "gw",
+       "to": "acc"
+      },
+      {
+       "from": "gw",
+       "to": "chk"
+      },
+      {
+       "from": "gw",
+       "to": "doc"
+      },
+      {
+       "from": "bill",
+       "to": "acc",
+       "label": "seats"
+      },
+      {
+       "from": "chk",
+       "to": "acc",
+       "label": "access"
+      },
+      {
+       "from": "doc",
+       "to": "chk",
+       "label": "tick"
+      },
+      {
+       "from": "bill",
+       "to": "d1"
+      },
+      {
+       "from": "acc",
+       "to": "d2"
+      },
+      {
+       "from": "chk",
+       "to": "d3"
+      },
+      {
+       "from": "doc",
+       "to": "d4"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three shapes, what each gives and what each costs",
+     "cap": "The middle column keeps most of the left column's ease and much of the right column's order",
+     "cols": [
+      {
+       "h": "Monolith",
+       "x": "One program, no rules inside",
+       "tone": "n",
+       "items": [
+        "One thing to build, test and ship",
+        "A call between parts is instant and cannot fail",
+        "Easy with a few engineers",
+        "With many engineers, everyone trips over everyone"
+       ]
+      },
+      {
+       "h": "Modular monolith",
+       "x": "One program, firm walls inside",
+       "tone": "a",
+       "items": [
+        "Still one thing to ship and run",
+        "Each module has an owner and a marked door",
+        "Teams work in parallel in one body of code",
+        "Takes discipline: the walls are only rules"
+       ]
+      },
+      {
+       "h": "Microservices",
+       "x": "Many programs on a network",
+       "tone": "d",
+       "items": [
+        "Each team ships on its own schedule",
+        "One service can grow or fail alone",
+        "Every call can now be slow or fail",
+        "Many things to release, watch and secure"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Team size is the driver"
+    },
+    {
+     "t": "p",
+     "x": "Microservices solve a people problem more than a technical one. When hundreds of engineers change one program, they wait on each other. Splitting it lets each team ship alone. The price is paid in operations: every service needs its own release, its own [[monitoring]] and someone [[on-call|on call]] to fix it at night. So count people before you count services."
+    },
+    {
+     "t": "calc",
+     "title": "How coordination grows with the team",
+     "x": "Each pair of engineers is one line of communication that might be needed",
+     "inputs": [
+      {
+       "id": "n",
+       "label": "Engineers",
+       "v": 4,
+       "fmt": "num",
+       "min": 1,
+       "max": 40,
+       "step": 1,
+       "hint": "Quillbay has 1, then 4, then 22"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Other people each engineer may need to keep up with",
+       "f": "n - 1",
+       "fmt": "num",
+       "expect": 3
+      },
+      {
+       "label": "Pairs of engineers",
+       "f": "n * (n - 1) / 2",
+       "fmt": "num",
+       "key": true,
+       "expect": 6
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "At 4 engineers there are 6 pairs, and one conversation settles most things. At 22 there are 231, and nobody can keep up with everyone. Boundaries, whether modules or services, are how a team stops needing to."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Quillbay's shape at each size",
+     "cap": "Example. The split at the third size follows a reason, not a fashion: the reader's load swings far more than the rest of the product",
+     "nodes": [
+      {
+       "h": "1 engineer",
+       "x": "A plain monolith. No pairs to coordinate",
+       "tone": "n"
+      },
+      {
+       "h": "4 engineers",
+       "x": "A modular monolith. 6 pairs, one room",
+       "tone": "a"
+      },
+      {
+       "h": "22 engineers",
+       "x": "A modular monolith, plus the document reader as its own service. 231 pairs, several teams",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Who runs which"
+    },
+    {
+     "t": "p",
+     "x": "Very large sites run on plain shapes. The numbers below come from the companies' own engineering posts."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "The servers behind Stack Overflow on February 9, 2016",
+     "cap": "27 machines and one main application answered 209 million requests that day. Source: Nick Craver, February 2016",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "Web servers",
+       "v": 11,
+       "tone": "a"
+      },
+      {
+       "label": "Database servers",
+       "v": 4,
+       "tone": "b"
+      },
+      {
+       "label": "Load balancers",
+       "v": 4,
+       "tone": "n"
+      },
+      {
+       "label": "Search servers",
+       "v": 3,
+       "tone": "c"
+      },
+      {
+       "label": "Tag engine servers",
+       "v": 3,
+       "tone": "c"
+      },
+      {
+       "label": "Cache servers",
+       "v": 2,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Shopify's core application in 2020",
+     "cap": "One program, divided into components that have owners. Source: Shopify Engineering, September 2020",
+     "items": [
+      {
+       "v": "1",
+       "label": "application",
+       "note": "A single program",
+       "tone": "a"
+      },
+      {
+       "v": "2.8M",
+       "label": "lines of code",
+       "note": "More than",
+       "tone": "a"
+      },
+      {
+       "v": 37,
+       "fmt": "num",
+       "label": "components",
+       "note": "The walls inside",
+       "tone": "a"
+      },
+      {
+       "v": "100s",
+       "label": "of developers",
+       "note": "Working in it at once",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Splitting only for a reason",
+     "x": "Shopify moves a function into its own service only for a clear reason, because many services raise overall complexity. Its two examples are storefront pages, which are read-only and very busy, and card storage, which holds sensitive data. In 2023 a team at Amazon Prime Video went the other way: it packed one monitoring tool, built from many small cloud parts, into a single program. The title of its article puts the cut in infrastructure cost at 90%."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Microservices with a small team",
+     "x": "A team of four that splits its product into ten services has removed no coordination. It has added ten releases, ten things to monitor and dozens of network calls that can fail, and the same four people still own all of it."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask what problem the split solves",
+     "x": "When someone proposes a new service, ask which of three problems it solves: teams blocking each other, one part needing far more machines than the rest, or data that must be walled off. If none applies, keep it a module. A module with a clean door can become a service later."
+    }
+   ],
+   "terms": [
+    "monolith",
+    "modular-monolith",
+    "microservice",
+    "release",
+    "on-call",
+    "monitoring",
+    "timeout"
+   ],
+   "quiz": [
+    {
+     "q": "In the microservices picture, Billing needs the seat count from Accounts. What is new compared with the monolith?",
+     "choices": [
+      "Nothing: it is the same call",
+      "Billing can now read the Accounts database directly",
+      "The call crosses the network, so it can be slow or fail and needs a plan for both",
+      "The call is faster"
+     ],
+     "answer": 2,
+     "why": "Inside one program the call is instant and cannot get lost. Between two programs it is a network request, with everything the last module said about timeouts and retries. Reading another service's database directly is exactly what the split forbids."
+    },
+    {
+     "q": "Quillbay has 4 engineers and one product. A new hire proposes splitting it into 8 services \"to be ready for scale\". What is the strongest objection?",
+     "choices": [
+      "It adds the work of running 8 programs without solving any problem four people have",
+      "Postgres cannot serve 8 services",
+      "Services are slower to write",
+      "Customers would notice the change"
+     ],
+     "answer": 0,
+     "why": "Four people in one room do not block each other, so the main benefit of services is absent, while every cost arrives at once. Stack Overflow shows that scale alone does not require the split."
+    },
+    {
+     "q": "Which is a clear reason to move one piece into its own service, of the kind Shopify describes?",
+     "choices": [
+      "The piece is rarely used",
+      "The code for it is messy",
+      "A new engineer prefers another language",
+      "The piece holds card data that must be walled off from the rest"
+     ],
+     "answer": 3,
+     "why": "Sensitive data that needs its own wall is one of Shopify's two stated examples. Messy code is a reason to tidy the module, and moving it to a service only puts the mess behind a network call."
+    },
+    {
+     "q": "Quillbay grows from 4 engineers to 22. What happens to the number of pairs who may need to coordinate?",
+     "choices": [
+      "It grows about 5 times, like the headcount",
+      "It grows almost 40 times, from 6 to 231",
+      "It stays the same",
+      "It doubles"
+     ],
+     "answer": 1,
+     "why": "Pairs grow with the square of the headcount: 22 times 21 divided by 2 is 231. That is why a shape that worked at 4 people strains at 22, and why boundaries matter more as the team grows."
+    }
+   ],
+   "practice": "Ask your engineer: is our product one program or several, and what are its main modules? Draw the modules as boxes and write the owner on each. Then ask which module, if any, has a real reason to become its own service, and what that reason is.",
+   "deeper": [
+    {
+     "label": "Shopify: under deconstruction, the state of Shopify's monolith",
+     "url": "https://shopify.engineering/shopify-monolith",
+     "x": "How a very large company keeps one program in order"
+    },
+    {
+     "label": "Stack Overflow: the architecture, 2016 edition",
+     "url": "https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/",
+     "x": "A huge site on a short list of servers"
+    }
+   ]
+  },
+  {
+   "id": "s07-l3",
+   "big": "Good software is divided so that each part has one job and one door. Clean boundaries let people work side by side. A leaky one makes every change a surprise somewhere else.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Open almost any business application and you find the same three [[layer|layers]]. One shows things to people. One holds the rules of the business. One stores the data. The split is old and plain, and it is the first boundary worth protecting."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "The three layers of Quillbay",
+     "cap": "Each layer talks only to the one next to it. The middle layer is where the business lives",
+     "top": "What people touch",
+     "bottom": "What lasts",
+     "layers": [
+      {
+       "h": "Presentation",
+       "x": "Web screens, the phone app and the public API. Shows and collects, decides nothing",
+       "tone": "n"
+      },
+      {
+       "h": "Logic",
+       "x": "The rules: who may see a client, when an item counts as received, what a firm is billed",
+       "tone": "a"
+      },
+      {
+       "h": "Data",
+       "x": "Postgres tables and file storage. Keeps what the logic tells it to keep",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "One click passing down through the layers and back",
+     "cap": "Example. The rules are checked once, in the middle. The phone app and the public API reach the same rules by the same door",
+     "actors": [
+      {
+       "id": "s",
+       "h": "Screen",
+       "tone": "n"
+      },
+      {
+       "id": "l",
+       "h": "Logic",
+       "tone": "a"
+      },
+      {
+       "id": "d",
+       "h": "Data",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "s",
+       "to": "l",
+       "x": "Mark Sam's W-2 as received"
+      },
+      {
+       "from": "l",
+       "x": "May this user edit client 418? Yes"
+      },
+      {
+       "from": "l",
+       "x": "Is the tax year on the form 2025? Yes"
+      },
+      {
+       "from": "l",
+       "to": "d",
+       "x": "Save: item 7 is received"
+      },
+      {
+       "from": "d",
+       "to": "l",
+       "x": "Saved",
+       "dash": true
+      },
+      {
+       "from": "l",
+       "to": "s",
+       "x": "Done. 11 of 14 items received",
+       "dash": true
+      },
+      {
+       "from": "s",
+       "x": "Redraw the checklist"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Now suppose a rule leaks upward. The web screen checks the tax year itself, and the phone app does not. Sam uploads last year's form from his phone and it is accepted. A rule that lives in two places will sooner or later disagree with itself."
+    },
+    {
+     "t": "h",
+     "x": "Coupling and cohesion"
+    },
+    {
+     "t": "p",
+     "x": "Two words describe how well a system is divided. [[coupling|Coupling]] is how much one part depends on the insides of another. You want it low. [[cohesion|Cohesion]] is how well the things inside one part belong together. You want it high."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "A leaky boundary: two modules reach into another's tables",
+     "cap": "Example. The dashed arrows skip the door. Now the Checklists team cannot rename a column without breaking two other modules",
+     "zones": [
+      {
+       "h": "Checklists module",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "rem",
+       "h": "Reminders",
+       "x": "Drafts messages to clients",
+       "col": 1,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "chk",
+       "h": "Checklists",
+       "x": "The door",
+       "col": 2,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "rep",
+       "h": "Reports",
+       "x": "Progress for the firm",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "t",
+       "h": "Checklist tables",
+       "x": "The insides",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "chk",
+       "to": "t",
+       "label": "owns"
+      },
+      {
+       "from": "rem",
+       "to": "t",
+       "label": "reads",
+       "dash": true
+      },
+      {
+       "from": "rep",
+       "to": "t",
+       "label": "reads",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "A clean boundary: one door",
+     "cap": "Example. Reminders and Reports ask the Checklists module. What sits behind the door can change freely",
+     "zones": [
+      {
+       "h": "Checklists module",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "rem",
+       "h": "Reminders",
+       "x": "Drafts messages to clients",
+       "col": 1,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "chk",
+       "h": "Checklists",
+       "x": "The door",
+       "col": 2,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "rep",
+       "h": "Reports",
+       "x": "Progress for the firm",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "t",
+       "h": "Checklist tables",
+       "x": "The insides",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "rem",
+       "to": "chk",
+       "label": "asks"
+      },
+      {
+       "from": "rep",
+       "to": "chk",
+       "label": "asks"
+      },
+      {
+       "from": "chk",
+       "to": "t",
+       "label": "owns"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The first picture is tight coupling. Three parts now know how the checklist tables are laid out, so three parts must change together. The second is loose coupling: only the door is shared, and the door is a small promise."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "High cohesion and low cohesion",
+     "cap": "Example modules. The first changes for one reason. The second changes for every reason, so everyone edits it",
+     "rows": [
+      {
+       "h": "Billing",
+       "x": "Things that change together",
+       "chips": [
+        {
+         "x": "plans",
+         "tone": "a"
+        },
+        {
+         "x": "invoices",
+         "tone": "a"
+        },
+        {
+         "x": "payments",
+         "tone": "a"
+        },
+        {
+         "x": "receipts",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "Helpers",
+       "x": "A junk drawer",
+       "chips": [
+        {
+         "x": "send email",
+         "tone": "n"
+        },
+        {
+         "x": "tax year math",
+         "tone": "b"
+        },
+        {
+         "x": "resize image",
+         "tone": "c"
+        },
+        {
+         "x": "invoice total",
+         "tone": "d"
+        },
+        {
+         "x": "format phone",
+         "tone": "n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What boundaries buy"
+    },
+    {
+     "t": "p",
+     "x": "With clean doors, two engineers can change two modules in the same week without a meeting. Each only has to keep its own door's promise. It is the contract of an application programming interface (API), from the last module, applied inside one program."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "The price of mess, in Martin Fowler's example",
+     "cap": "The same feature built in clean code and in messy code. The two extra days are the interest",
+     "fmt": "days",
+     "items": [
+      {
+       "label": "In clean code",
+       "v": 4,
+       "tone": "a"
+      },
+      {
+       "label": "In messy code",
+       "v": 6,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Mess charges interest",
+     "x": "Ward Cunningham named this [[technical-debt|technical debt]] in 1992. Flaws inside the code make each later change slower, and the extra effort is the interest. Martin Fowler's example above puts a number on it. A leaky boundary is one of the quickest ways to run up the debt."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Listen for the word \"also\"",
+     "x": "You cannot inspect code, but you can hear coupling. Ask how long a small change takes, and why. If the answer is \"we also have to change this, and that, and retest those\", a boundary is leaking. Ask which one, and what it would take to put a door on it."
+    }
+   ],
+   "terms": [
+    "layer",
+    "coupling",
+    "cohesion",
+    "technical-debt",
+    "api",
+    "table"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay adds a rule: a document cannot be marked received if its tax year is wrong. Where should the rule live so that the web app, the phone app and the public API all obey it?",
+     "choices": [
+      "In the logic layer, once",
+      "In each screen",
+      "In the phone app only",
+      "In a note to staff"
+     ],
+     "answer": 0,
+     "why": "Every way into the product passes through the logic layer, so a rule placed there is enforced for all of them. A rule copied into each screen will be missed in one of them, which is the leak in the tax year example."
+    },
+    {
+     "q": "In the leaky picture, the Checklists team renames a column in its own table. What happens?",
+     "choices": [
+      "Nothing outside Checklists",
+      "The database refuses the change",
+      "Only the screens change",
+      "Reminders and Reports break, because they read that table directly"
+     ],
+     "answer": 3,
+     "why": "The dashed arrows show two other modules reading the table without going through the door, so they depend on its column names. In the clean picture the same rename would touch nothing outside Checklists."
+    },
+    {
+     "q": "Which module shows low cohesion?",
+     "choices": [
+      "A Billing module holding plans, invoices and payments",
+      "A Helpers module holding email sending, image resizing and invoice totals",
+      "A Documents module holding uploads and the reader",
+      "An Accounts module holding firms, staff and sign-in"
+     ],
+     "answer": 1,
+     "why": "The three things in Helpers have nothing to do with each other, so the module changes for unrelated reasons and belongs to nobody. The other three each hold things that change together."
+    },
+    {
+     "q": "A two day change to reminder wording took nine days because four other parts needed edits and retests. What does that suggest?",
+     "choices": [
+      "The engineer is slow",
+      "Reminder wording is hard",
+      "Tight coupling: other parts depend on the insides of reminders",
+      "The team needs more people"
+     ],
+     "answer": 2,
+     "why": "When a small change spreads to parts that should not care, those parts know too much about each other. More people would not help: they would be editing the same tangle."
+    }
+   ],
+   "practice": "Pick the last change that took your team much longer than expected. Ask the engineer who did it to list every part of the system they had to touch. Draw those parts as boxes, with an arrow for each reason one part forced a change in another. Circle the arrow that surprised them.",
+   "deeper": [
+    {
+     "label": "Martin Fowler: technical debt",
+     "url": "https://martinfowler.com/bliki/TechnicalDebt.html",
+     "x": "The source of the four days and six days example"
+    },
+    {
+     "label": "A Philosophy of Software Design, by John Ousterhout",
+     "url": "https://web.stanford.edu/~ouster/cgi-bin/aposd.php",
+     "x": "A short book on what makes software simple or complex"
+    }
+   ]
+  },
+  {
+   "id": "s07-l4",
+   "big": "One running system serves every customer, so something must keep each customer's data apart. The three ways to do it trade cost against separation, and enterprise buyers will ask which one you chose.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay does not run a copy of itself for each accounting firm. One system serves all 2,500. Each firm is a [[tenant]], like a tenant in an apartment building: its own locked rooms, shared plumbing. Serving many tenants from one system is [[multi-tenancy]], and it is why software sold by subscription is cheap to run."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Three ways to keep firms' data apart",
+     "cap": "Left to right: more separation, more cost, and more work for each new customer",
+     "zones": [
+      {
+       "h": "Shared tables",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "Schema per customer",
+       "col": 2,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      },
+      {
+       "h": "Database per customer",
+       "col": 3,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "d"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "app",
+       "h": "Quillbay's code",
+       "x": "The same program in all three",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "s1",
+       "h": "One set of tables",
+       "x": "In one database, for every firm",
+       "col": 1,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "s2",
+       "h": "Every row tagged",
+       "x": "A firm id says whose it is",
+       "col": 1,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "c1",
+       "h": "Firm A's tables",
+       "x": "One database",
+       "col": 2,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "c2",
+       "h": "Firm B's tables",
+       "x": "The same database",
+       "col": 2,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "d1",
+       "h": "Firm A's database",
+       "x": "Its own",
+       "col": 3,
+       "row": 2,
+       "tone": "d"
+      },
+      {
+       "id": "d2",
+       "h": "Firm B's database",
+       "x": "Its own",
+       "col": 3,
+       "row": 3,
+       "tone": "d"
+      }
+     ],
+     "edges": [
+      {
+       "from": "app",
+       "to": "s1"
+      },
+      {
+       "from": "app",
+       "to": "c1"
+      },
+      {
+       "from": "app",
+       "to": "d1"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Cloud vendors name the ends of this range. Amazon calls shared resources the pool model and dedicated ones the silo model, with bridge for a mix. The middle option gives each customer a [[schema]], here a named set of tables inside one database. How well tenants are kept apart is called [[tenant-isolation|tenant isolation]]."
+    },
+    {
+     "t": "h",
+     "x": "Shared tables rest on one line"
+    },
+    {
+     "t": "p",
+     "x": "With shared tables, every table has a column saying which firm a row belongs to. Every query, written in [[sql|SQL]], the language for asking a database questions, must filter on that column. All of the separation rests on that filter never being forgotten."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The line that keeps firms apart",
+     "cap": "Example queries. The second one is the bug every multi-tenant product fears",
+     "lang": "SQL",
+     "lines": [
+      {
+       "x": "SELECT * FROM documents",
+       "note": "Fetch documents"
+      },
+      {
+       "x": "WHERE client_id = 418",
+       "note": "for this client"
+      },
+      {
+       "x": "  AND firm_id = 212;",
+       "note": "and only if the client belongs to the firm that is asking",
+       "tone": "good"
+      },
+      "",
+      "SELECT * FROM documents",
+      {
+       "x": "WHERE client_id = 418;",
+       "note": "The filter is missing. Any firm that guesses 418 sees Sam's files",
+       "tone": "bad"
+      },
+      "",
+      {
+       "x": "CREATE POLICY one_firm ON documents",
+       "note": "The safety net: the database itself refuses other firms' rows",
+       "tone": "a"
+      },
+      "  USING (firm_id = current_firm());"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The top API risk is a missing ownership check",
+     "x": "OWASP's list of security risks for application programming interfaces (APIs) puts this first: an API hands over a record by its id without checking that the caller owns it. Microsoft's guidance for shared databases points to row-level security, where the database enforces that a query returns only one tenant's rows. Then one forgotten filter is a bug, not a breach."
+    },
+    {
+     "t": "h",
+     "x": "What each model costs"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "The three models compared",
+     "cap": "Drawn from Microsoft's and Crunchy Data's published guidance. No column wins every row",
+     "corner": "What you care about",
+     "xs": [
+      "Shared tables",
+      "Schema per customer",
+      "Database per customer"
+     ],
+     "ys": [
+      "Cost for each customer",
+      "Separation",
+      "Restore one customer",
+      "Change the table design",
+      "Noisy neighbors"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Lowest",
+        "tone": "good"
+       },
+       {
+        "x": "Low",
+        "tone": "good"
+       },
+       {
+        "x": "Highest",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "Weakest: rests on rules",
+        "tone": "warn"
+       },
+       {
+        "x": "In between",
+        "tone": "warn"
+       },
+       {
+        "x": "Strongest",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Hard",
+        "tone": "bad"
+       },
+       {
+        "x": "In between",
+        "tone": "warn"
+       },
+       {
+        "x": "Easy",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Once",
+        "tone": "good"
+       },
+       {
+        "x": "Once for every schema",
+        "tone": "bad"
+       },
+       {
+        "x": "Once for every database",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "One busy firm can slow the rest",
+        "tone": "bad"
+       },
+       {
+        "x": "Still one shared machine",
+        "tone": "warn"
+       },
+       {
+        "x": "Least",
+        "tone": "good"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Model",
+      "Microsoft",
+      "Crunchy Data"
+     ],
+     "rows": [
+      [
+       "Database per customer",
+       "1 to 100,000s of customers",
+       "Tens. Best avoided beyond about 50"
+      ],
+      [
+       "Schema per customer",
+       "Not rated",
+       "Hundreds"
+      ],
+      [
+       "Shared tables",
+       "1 to 1,000,000s, split across databases",
+       "Larger counts, up to millions"
+      ]
+     ],
+     "note": "Two published rules of thumb for how many customers each model suits, read in December 2026. They disagree, which tells you this is judgment and not law."
+    },
+    {
+     "t": "h",
+     "x": "Noisy neighbors"
+    },
+    {
+     "t": "p",
+     "x": "In an apartment building, one tenant's party keeps the whole floor awake. In shared software, one firm's bulk upload can fill the queue and slow every other firm. That firm is a [[noisy-neighbor|noisy neighbor]]. The usual cure is a fair turn for each tenant and a cap on any one."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Firm A uploads thousands of files at once",
+     "cap": "Example queue, front on the left. Top: first come, first served, so B and C wait behind all of A. Bottom: firms take turns, so B and C barely notice",
+     "rows": [
+      {
+       "h": "One line",
+       "x": "B and C are stuck at the back",
+       "chips": [
+        {
+         "x": "A",
+         "tone": "d"
+        },
+        {
+         "x": "A",
+         "tone": "d"
+        },
+        {
+         "x": "A",
+         "tone": "d"
+        },
+        {
+         "x": "A",
+         "tone": "d"
+        },
+        {
+         "x": "A",
+         "tone": "d"
+        },
+        {
+         "x": "A",
+         "tone": "d"
+        },
+        {
+         "x": "C",
+         "tone": "b"
+        },
+        {
+         "x": "B",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "A turn each",
+       "x": "A still finishes, a little later",
+       "chips": [
+        {
+         "x": "A",
+         "tone": "d"
+        },
+        {
+         "x": "B",
+         "tone": "a"
+        },
+        {
+         "x": "C",
+         "tone": "b"
+        },
+        {
+         "x": "A",
+         "tone": "d"
+        },
+        {
+         "x": "A",
+         "tone": "d"
+        },
+        {
+         "x": "A",
+         "tone": "d"
+        },
+        {
+         "x": "A",
+         "tone": "d"
+        },
+        {
+         "x": "A",
+         "tone": "d"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What Quillbay does, and what buyers ask"
+    },
+    {
+     "t": "p",
+     "x": "Quillbay mixes two models: shared tables for most firms, and a database each for the largest. Large buyers such as Harlow Regional Bank often ask for a database of their own, and are worth the extra cost. Dale Whitcombe, the bank's information security officer, sends questions like the ones below."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Quillbay at 2,500 firms",
+     "cap": "Example. Most firms share tables. The largest have a database each",
+     "items": [
+      {
+       "v": 2470,
+       "fmt": "num",
+       "label": "firms on shared tables",
+       "note": "A firm id on every row",
+       "tone": "b"
+      },
+      {
+       "v": 30,
+       "fmt": "num",
+       "label": "firms with their own database",
+       "note": "The largest customers",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A buyer's questions about tenancy",
+     "cap": "Example questionnaire page. Each question maps to a row of the comparison table above",
+     "doc": "Vendor security questionnaire",
+     "sub": "Section 4: separation of customer data",
+     "rows": [
+      {
+       "sec": "Separation"
+      },
+      {
+       "line": "4.1",
+       "label": "Is our data logically or physically separated from other customers?",
+       "note": "Shared tables are logical separation. A database of your own is physical",
+       "hl": true
+      },
+      {
+       "line": "4.2",
+       "label": "What stops one customer's user from reading another's records?",
+       "note": "A good answer names two layers: the check in code and the rule in the database"
+      },
+      {
+       "line": "4.3",
+       "label": "How is that separation tested?",
+       "note": "Automated tests that sign in as firm A and try to fetch firm B's data"
+      },
+      {
+       "sec": "Recovery and exit"
+      },
+      {
+       "line": "4.4",
+       "label": "Can our data be restored without affecting other customers?",
+       "note": "Easy with a database of your own, hard with shared tables",
+       "tone": "c"
+      },
+      {
+       "line": "4.5",
+       "label": "Can all our data be deleted when we leave?",
+       "note": "Backups included. Find out how long that really takes",
+       "tone": "c"
+      },
+      {
+       "sec": "Performance"
+      },
+      {
+       "line": "4.6",
+       "label": "Can another customer's load slow our service?",
+       "note": "The noisy neighbor question. Answer with your caps and fair turns",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Choose for the customer you want in three years",
+     "x": "Shared tables with a firm id, enforced by the database, is where most small products start. What you must settle early is whether a large customer could later be moved to its own database without a rewrite. Microsoft's guidance warns that switching tenancy model later is sometimes costly. Ask your engineer that one question now."
+    }
+   ],
+   "terms": [
+    "tenant",
+    "multi-tenancy",
+    "tenant-isolation",
+    "noisy-neighbor",
+    "schema",
+    "sql",
+    "security-questionnaire",
+    "queue",
+    "database"
+   ],
+   "quiz": [
+    {
+     "q": "A new report page shows one firm another firm's client names. Under shared tables, what is the most likely cause?",
+     "choices": [
+      "The database is too small",
+      "Two firms share a password",
+      "A backup was restored",
+      "A query that forgot to filter by firm id, with no database rule behind it"
+     ],
+     "answer": 3,
+     "why": "With shared tables, the firm filter on each query is what keeps tenants apart. A new page is where a new query is written and the filter is easiest to miss. A database rule would have refused the rows anyway."
+    },
+    {
+     "q": "A bank says it will sign only if its data can be restored and deleted on its own, without touching any other customer. Which model answers that most directly?",
+     "choices": [
+      "A database for that customer",
+      "A bigger shared database",
+      "Shared tables",
+      "A cache for that customer"
+     ],
+     "answer": 0,
+     "why": "With its own database, restoring or deleting the bank's data is an operation on one database and nobody else is involved. In shared tables its rows are mixed with everyone's, which is why the table rates that row \"Hard\"."
+    },
+    {
+     "q": "One firm starts a huge import and other firms' documents take an hour to be read. Which fix targets the cause?",
+     "choices": [
+      "Move every firm to its own database",
+      "Ask the firm to stop",
+      "Give each firm a fair turn in the queue and cap any one firm's share",
+      "Buy a bigger app server"
+     ],
+     "answer": 2,
+     "why": "The problem is one tenant taking the whole line. Taking turns fixes it at the line. Separate databases for everyone is a very costly cure for a queueing problem, and the queue would still be shared."
+    },
+    {
+     "q": "Quillbay has 150 firms and 4 engineers. An adviser says to give every firm its own database \"for safety\". What is the main cost?",
+     "choices": [
+      "Slower queries",
+      "150 databases to change, back up and watch, with four people",
+      "Nothing: databases are cheap",
+      "Firms would have to sign in differently"
+     ],
+     "answer": 1,
+     "why": "Every change to the table design would run 150 times, and each database needs its own backups and monitoring. One published rule of thumb says to avoid this model beyond about 50 customers."
+    }
+   ],
+   "practice": "Ask your engineer three questions and write down the answers. How is each customer's data kept apart: shared tables, a schema each, or a database each? What stops a query that forgets the customer filter? Could we move one large customer to its own database, and how long would that take?",
+   "deeper": [
+    {
+     "label": "Microsoft: multi-tenant SaaS database tenancy patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/saas-tenancy-app-design-patterns",
+     "x": "The models compared, with the trade-offs of each"
+    },
+    {
+     "label": "AWS: silo, pool and bridge models",
+     "url": "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/silo-pool-and-bridge-models.html",
+     "x": "The three names buyers and auditors often use"
+    },
+    {
+     "label": "Crunchy Data: designing your Postgres database for multi-tenancy",
+     "url": "https://www.crunchydata.com/blog/designing-your-postgres-database-for-multi-tenancy",
+     "x": "A Postgres vendor's rules of thumb"
+    }
+   ]
+  },
+  {
+   "id": "s07-l5",
+   "big": "Be new where customers pay you to be new, and boring everywhere else. Use proven parts, rent what is not your product, know what leaving would take, and write the big decisions down.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay has one thing no competitor can buy off the shelf: a document reader tuned to tax paperwork. Everything else it needs, such as a database, a queue, sign-in and email, thousands of companies needed first. Every hour spent being original there is an hour not spent on the reader."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What a boring choice buys",
+     "cap": "Boring does not mean old or bad. It means the surprises have already happened to someone else",
+     "cols": [
+      {
+       "h": "A proven tool",
+       "x": "Used by many teams for years",
+       "tone": "a",
+       "items": [
+        "Its failures are known and written up",
+        "Engineers you hire already know it",
+        "Vendors and AI coding tools support it well",
+        "Most problems have an answer one search away"
+       ]
+      },
+      {
+       "h": "A new tool",
+       "x": "Exciting, and thinly tested",
+       "tone": "d",
+       "items": [
+        "You find its failures yourself, with customers watching",
+        "Few people to hire or ask",
+        "Help is a chat room and the source code",
+        "It may be abandoned, or change its license"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Databases developers used in 2026",
+     "cap": "Share of respondents, Stack Overflow Developer Survey, published October 2026. The top of a list like this is what boring looks like",
+     "fmt": "pct",
+     "items": [
+      {
+       "label": "PostgreSQL",
+       "v": 0.579,
+       "tone": "a"
+      },
+      {
+       "label": "SQLite",
+       "v": 0.421
+      },
+      {
+       "label": "MySQL",
+       "v": 0.351
+      },
+      {
+       "label": "Redis",
+       "v": 0.283
+      },
+      {
+       "label": "Microsoft SQL Server",
+       "v": 0.271
+      },
+      {
+       "label": "MariaDB",
+       "v": 0.203
+      },
+      {
+       "label": "MongoDB",
+       "v": 0.19
+      },
+      {
+       "label": "Elasticsearch",
+       "v": 0.148
+      },
+      {
+       "label": "Oracle",
+       "v": 0.094
+      },
+      {
+       "label": "DynamoDB",
+       "v": 0.093
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Small teams, proven parts",
+     "x": "WhatsApp had 32 engineers for more than 450 million active users when Facebook bought it in February 2014, by the count of its investor Sequoia. Figma stayed on Postgres while its database stack grew almost 100 times between 2020 and 2024. A narrow product on proven parts lets a small team carry a very large load."
+    },
+    {
+     "t": "p",
+     "x": "A useful habit is to treat novelty as a budget. A small company can afford to be new in one or two places. Quillbay spends its budget on the AI reader. Postgres, a standard queue and a managed platform cost it nothing from that budget."
+    },
+    {
+     "t": "h",
+     "x": "Build, buy or rent"
+    },
+    {
+     "t": "p",
+     "x": "The same thinking settles [[build-vs-buy|build versus buy]]. Module 17 prices the common services. The rule itself fits in one picture."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Should Quillbay build it?",
+     "cap": "Start at the top. Most paths end in buying",
+     "root": {
+      "h": "Is this what customers pay us for?",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "Yes",
+        "h": "Build it",
+        "x": "The document reader, the checklist rules",
+        "tone": "a"
+       },
+       {
+        "edge": "No",
+        "h": "Does a vendor sell it?",
+        "tone": "n",
+        "kids": [
+         {
+          "edge": "Yes",
+          "h": "Buy or rent it",
+          "x": "Sign-in, email, payments, error tracking, the database",
+          "tone": "b"
+         },
+         {
+          "edge": "No",
+          "h": "Build the smallest version",
+          "x": "And look again in a year",
+          "tone": "c"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "calc",
+     "title": "Build or buy: sending email",
+     "x": "Three years of a mail service against building and looking after your own. The engineer cost is an example figure",
+     "inputs": [
+      {
+       "id": "price",
+       "label": "Mail service, a month",
+       "v": 15,
+       "fmt": "usd",
+       "hint": "Postmark Basic, 10,000 emails, list price in December 2026"
+      },
+      {
+       "id": "months",
+       "label": "Months",
+       "v": 36,
+       "fmt": "num",
+       "min": 12,
+       "max": 60,
+       "step": 12
+      },
+      {
+       "id": "buildWeeks",
+       "label": "Engineer weeks to build your own",
+       "v": 3,
+       "fmt": "num",
+       "min": 1,
+       "max": 12,
+       "step": 1,
+       "hint": "Example"
+      },
+      {
+       "id": "careWeeks",
+       "label": "Engineer weeks a year to look after it",
+       "v": 2,
+       "fmt": "num",
+       "min": 0,
+       "max": 8,
+       "step": 1,
+       "hint": "Example"
+      },
+      {
+       "id": "weekCost",
+       "label": "Cost of one engineer week",
+       "v": 3000,
+       "fmt": "usd",
+       "min": 1500,
+       "max": 6000,
+       "step": 500,
+       "hint": "Example"
+      }
+     ],
+     "outs": [
+      {
+       "id": "buy",
+       "label": "Buying, over the period",
+       "f": "price * months",
+       "fmt": "usd",
+       "expect": 540
+      },
+      {
+       "id": "build",
+       "label": "Building, over the period",
+       "f": "(buildWeeks + careWeeks * months / 12) * weekCost",
+       "fmt": "usd",
+       "expect": 27000
+      },
+      {
+       "label": "Building costs this many times more",
+       "f": "build / buy",
+       "fmt": "num",
+       "key": true,
+       "expect": 50
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Managed services and lock-in"
+    },
+    {
+     "t": "p",
+     "x": "Renting a part that a vendor runs for you is called a [[managed-service|managed service]]. It costs more than running the part yourself and gives back engineering time. The other side of the trade is [[lock-in]]: how hard it would be to leave. Some lock-in is a fair price. What matters is knowing the exit cost before you sign."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "What managed costs, and what leaving took",
+     "x": "As of December 2026, Amazon's managed Postgres costs about twice a plain rented server of similar size: $0.168 an hour against $0.0816. On leaving: 37signals moved seven applications off the cloud and onto its own servers in about six months, and its yearly cloud bill fell from about $3.2 million in 2022 to $1.3 million by October 2024."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Quillbay's exits, sorted by how hard they are",
+     "cap": "Example estimates. Standard parts are easy to leave. Parts that only one vendor sells are not",
+     "corner": "The part",
+     "xs": [
+      "Standard, or one vendor only?",
+      "What leaving takes"
+     ],
+     "ys": [
+      "Mail service",
+      "Managed Postgres",
+      "AI model provider",
+      "A cloud vendor's own database"
+     ],
+     "cells": [
+      [
+       "Standard",
+       {
+        "x": "Days: change one connection",
+        "tone": "good"
+       }
+      ],
+      [
+       "Standard, runs on any host",
+       {
+        "x": "Weeks: copy the data to another host",
+        "tone": "good"
+       }
+      ],
+      [
+       "Similar APIs, different behavior",
+       {
+        "x": "Weeks: the AI instructions are rewritten and retested",
+        "tone": "warn"
+       }
+      ],
+      [
+       "One vendor only",
+       {
+        "x": "Months: rewrite everything that touches it",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Write the decision down"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A decision record, read line by line",
+     "cap": "Example. One page, written once and never edited. A later record replaces it",
+     "doc": "Decision record 014",
+     "sub": "How we keep firms' data apart",
+     "rows": [
+      {
+       "label": "Date and status",
+       "v": "Year 3, accepted",
+       "note": "A year from now this answers \"when, and is it still true?\""
+      },
+      {
+       "label": "Context",
+       "v": "Bank buyers ask for separation",
+       "note": "The problem, in two or three sentences"
+      },
+      {
+       "label": "Options",
+       "v": "Shared, a schema each, a database each",
+       "note": "What was on the table, including what was turned down"
+      },
+      {
+       "label": "Decision",
+       "v": "Shared tables. Own database for the largest firms",
+       "note": "One sentence a new engineer can repeat",
+       "hl": true
+      },
+      {
+       "label": "Why",
+       "v": "Lowest cost for most firms",
+       "note": "The reasons, so nobody has to guess later"
+      },
+      {
+       "label": "Consequences",
+       "v": "Two paths to test and run",
+       "note": "What this makes harder. Honest records list the costs",
+       "tone": "d"
+      },
+      {
+       "label": "Revisit when",
+       "v": "Over 100 firms need their own",
+       "note": "The trigger for looking again",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Where the two documents sit",
+     "cap": "The design document is written before the work, to be argued with. The decision record is written after, to be remembered",
+     "nodes": [
+      {
+       "h": "Design document",
+       "x": "A few pages: problem, options, proposal, risks",
+       "tone": "b"
+      },
+      {
+       "h": "Comments",
+       "x": "Others poke holes while changing course is free",
+       "tone": "n"
+      },
+      {
+       "h": "Decision",
+       "x": "Made by a named person",
+       "tone": "a"
+      },
+      {
+       "h": "Decision record",
+       "x": "One page: what, why, and what was turned down",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions before any new technology",
+     "x": "What does this let us do that the boring option cannot? Who else our size runs it for real customers? What would it take to leave? For a one-way door, ask for a [[design-doc|design document]] first and a [[decision-record|decision record]] after. Both are written in plain language, and you can read them."
+    }
+   ],
+   "terms": [
+    "build-vs-buy",
+    "managed-service",
+    "lock-in",
+    "design-doc",
+    "decision-record",
+    "one-way-door",
+    "postgres"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's engineer wants to replace Postgres with a database released last year because it wins a speed test. Quillbay has no speed problem. What is the best question?",
+     "choices": [
+      "How much faster is it?",
+      "What problem do we have that Postgres cannot solve, and who else our size runs the new one?",
+      "Can we switch this month?",
+      "Is it free?"
+     ],
+     "answer": 1,
+     "why": "The main database is a one-way door, and novelty there has to buy something the product needs. Speed that solves no problem is not a reason. How much faster is the tempting question, and it accepts the premise."
+    },
+    {
+     "q": "In the email example, buying costs $540 over three years and building about $27,000. What would have to be true for building to make sense?",
+     "choices": [
+      "Sending email would have to be what customers pay Quillbay for",
+      "The vendor's price would have to double",
+      "The team would have to enjoy the work",
+      "Email volume would have to fall"
+     ],
+     "answer": 0,
+     "why": "Building earns its cost only where it makes the product better than competitors' in a way customers pay for. A doubled price is still $1,080 against $27,000."
+    },
+    {
+     "q": "Going by the exits table, which of Quillbay's dependencies carries the most lock-in?",
+     "choices": [
+      "The mail service",
+      "Managed Postgres",
+      "A database that only one cloud vendor sells",
+      "The AI model provider"
+     ],
+     "answer": 2,
+     "why": "Nothing else speaks that database's language, so leaving means rewriting every part that touches it. Postgres is open source and runs anywhere, and the AI provider takes weeks of retesting, not months of rewriting."
+    },
+    {
+     "q": "A new head of engineering asks why the 30 largest firms have their own databases. Where should the answer be?",
+     "choices": [
+      "In the memory of whoever was there",
+      "In a comment in one code file",
+      "In a chat thread from year 3",
+      "In a dated decision record listing the options, the choice and the reasons"
+     ],
+     "answer": 3,
+     "why": "People leave and chat threads sink. A decision record is short, dated and findable, and it lists what was turned down, which is the part nobody remembers."
+    }
+   ],
+   "practice": "List the technologies and vendors your product is built on. Mark each one boring or new, and built or bought. For every item marked new, write one sentence on what it gives you that a proven option would not. Then ask your engineer for the decision record behind the hardest one to leave. If there is none, write it together.",
+   "deeper": [
+    {
+     "label": "37signals: we have left the cloud",
+     "url": "https://world.hey.com/dhh/we-have-left-the-cloud-251760fb",
+     "x": "What leaving a vendor took for one company"
+    },
+    {
+     "label": "Stack Overflow Developer Survey 2026: technology",
+     "url": "https://survey.stackoverflow.co/2026/technology",
+     "x": "What developers actually use, by share"
+    },
+    {
+     "label": "Sequoia: four numbers on WhatsApp",
+     "url": "https://sequoiacap.com/article/four-numbers-that-explain",
+     "x": "32 engineers and 450 million users, from its investor"
+    }
+   ]
+  }
+ ]
+}

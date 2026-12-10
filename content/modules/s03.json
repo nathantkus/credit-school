@@ -1,0 +1,2118 @@
+{
+ "id": "s03",
+ "viz": {
+  "kind": "flow",
+  "title": "How an idea becomes running code",
+  "cap": "Five lessons: the loop, then the record, the people, the plan and the new tools that run through it",
+  "nodes": [
+   {
+    "h": "The loop",
+    "x": "Lesson 1: eight stages from idea to learning",
+    "tone": "a"
+   },
+   {
+    "h": "The record",
+    "x": "Lesson 2: commits, branches, pull requests",
+    "tone": "b"
+   },
+   {
+    "h": "The people",
+    "x": "Lesson 3: eight jobs, however few the team",
+    "tone": "c"
+   },
+   {
+    "h": "The plan",
+    "x": "Lesson 4: specs, tickets, estimates, trade-offs",
+    "tone": "b"
+   },
+   {
+    "h": "The new tools",
+    "x": "Lesson 5: AI coding assistants and agents",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s03-l1",
+   "big": "Software is built in a loop: decide, design, build, review, test, release, watch, learn. Most of the calendar time is waiting, not typing. Teams that send small changes around the loop often are both faster and safer.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A customer tells Ben that clients keep asking which documents are still missing. He wants a 'what is left' page in the client portal. Between that sentence and a client seeing the page, the idea passes through eight stages. Every software team runs the same eight, whether it has three people or three thousand."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "The delivery loop",
+     "cap": "Eight stages in four pairs. The last stage feeds the first, so the loop never ends",
+     "center": "One change",
+     "nodes": [
+      {
+       "h": "Decide and design",
+       "x": "Pick the problem, sketch the answer",
+       "tone": "c"
+      },
+      {
+       "h": "Build and review",
+       "x": "Write the code, a second person reads it",
+       "tone": "a"
+      },
+      {
+       "h": "Test and release",
+       "x": "Machines check it, then it goes live",
+       "tone": "b"
+      },
+      {
+       "h": "Watch and learn",
+       "x": "See what users do, feed the next idea",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "One change, one working week",
+     "cap": "Example. Quillbay late in its first year, when releases still went out by hand on Fridays. Compare the hours of work with the days on the calendar",
+     "items": [
+      {
+       "when": "Monday 9 am",
+       "h": "Decide",
+       "x": "Ben and Priya pick this over two other requests",
+       "tone": "c"
+      },
+      {
+       "when": "Monday 11 am",
+       "h": "Design",
+       "x": "A one-page [[spec]], the written plan, and a sketch of the screen, done by 2 pm",
+       "tone": "c"
+      },
+      {
+       "when": "Monday 2 pm",
+       "h": "Build",
+       "x": "An engineer writes the code: 6 hours, finished Tuesday noon",
+       "tone": "a"
+      },
+      {
+       "when": "Tuesday noon",
+       "h": "Review",
+       "x": "Waits 14 working hours for a second engineer, then 2 hours of comments and fixes",
+       "tone": "a"
+      },
+      {
+       "when": "Thursday noon",
+       "h": "Test",
+       "x": "The automated tests pass in minutes. The change then waits for Friday",
+       "tone": "b"
+      },
+      {
+       "when": "Friday 4 pm",
+       "h": "Release",
+       "x": "It goes live together with eleven other changes",
+       "tone": "b"
+      },
+      {
+       "when": "Friday 5 pm",
+       "h": "Watch",
+       "x": "No new errors. Clients start opening the page",
+       "tone": "d"
+      },
+      {
+       "when": "The week after",
+       "h": "Learn",
+       "x": "Clients use it, and ask to upload from the same page. That is the next idea",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Add up the week. People worked on this change for 14 hours. It sat waiting for 26. That split is normal. The slow part of software is rarely the typing. It is the queues between people: waiting for a decision, for a reviewer, for the next [[release]]."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Forty working hours, split six ways",
+     "cap": "Example, the same change. The two gray slices are waiting, and together they are 65% of the week",
+     "fmt": "hrs",
+     "totalLabel": "Idea to live",
+     "segs": [
+      {
+       "label": "Decide and design",
+       "v": 5,
+       "tone": "c"
+      },
+      {
+       "label": "Write the code",
+       "v": 6,
+       "tone": "a"
+      },
+      {
+       "label": "Wait for a reviewer",
+       "v": 14,
+       "tone": "n"
+      },
+      {
+       "label": "Review and fixes",
+       "v": 2,
+       "tone": "a"
+      },
+      {
+       "label": "Wait for Friday's release",
+       "v": 12,
+       "tone": "n"
+      },
+      {
+       "label": "Release and first watch",
+       "v": 1,
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Why small batches win"
+    },
+    {
+     "t": "p",
+     "x": "A [[batch-size|batch]] is how much change travels around the loop together. That Friday release carried twelve changes. If it breaks, any of the twelve could be the cause, and all twelve waited for the slowest one. Send each change on its own and both problems shrink."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Big batches against small ones",
+     "cap": "The same work, cut differently. Small batches depend on automation, which the Shipping software module covers",
+     "cols": [
+      {
+       "h": "One big release a month",
+       "x": "Many changes travel together",
+       "tone": "d",
+       "items": [
+        "Finished work waits weeks for users",
+        "A failure has dozens of suspects",
+        "Undoing it undoes everything",
+        "Release day is tense, so it happens less"
+       ]
+      },
+      {
+       "h": "Many small releases a day",
+       "x": "Each change travels alone",
+       "tone": "a",
+       "items": [
+        "Users get it the same day",
+        "A failure has one suspect",
+        "Undo one change and keep the rest",
+        "Releasing is routine, so it gets automated"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "How many suspects when a release breaks",
+     "x": "Example numbers. Slide the releases a month and watch the hunt shrink",
+     "inputs": [
+      {
+       "id": "changes",
+       "label": "Changes finished a month",
+       "v": 48,
+       "fmt": "num",
+       "min": 12,
+       "max": 120,
+       "step": 12
+      },
+      {
+       "id": "releases",
+       "label": "Releases a month",
+       "v": 4,
+       "fmt": "num",
+       "min": 1,
+       "max": 100,
+       "step": 1,
+       "hint": "Quillbay later ships about 5 times a day, which is about 100 a month"
+      },
+      {
+       "id": "check",
+       "label": "Minutes to rule out one change",
+       "v": 20,
+       "fmt": "mins"
+      }
+     ],
+     "outs": [
+      {
+       "id": "per",
+       "label": "Changes in each release",
+       "f": "max(1, changes / releases)",
+       "fmt": "num1",
+       "expect": 12
+      },
+      {
+       "id": "wait",
+       "label": "Average working days a finished change waits",
+       "f": "20 / releases / 2",
+       "fmt": "num1",
+       "expect": 2.5
+      },
+      {
+       "label": "Longest hunt for the cause of a bad release",
+       "f": "per * check / 60",
+       "fmt": "hrs",
+       "key": true,
+       "expect": 4
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Fast teams also break less",
+     "cap": "DORA 2024 report, the last one with this table. Change fail rate is the share of releases that need an urgent fix",
+     "items": [
+      {
+       "v": "Under 1 day",
+       "label": "Top group: finished code to live",
+       "tone": "a"
+      },
+      {
+       "v": 0.05,
+       "fmt": "pct0",
+       "label": "Top group: change fail rate",
+       "tone": "a"
+      },
+      {
+       "v": "1 to 6 months",
+       "label": "Bottom group: finished code to live",
+       "tone": "d"
+      },
+      {
+       "v": 0.4,
+       "fmt": "pct0",
+       "label": "Bottom group: change fail rate",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Merge at least once a day",
+     "x": "DORA is a long-running research program on software delivery. Its 2016 and 2017 data found that higher performing teams keep three or fewer active [[branch|branches]], meaning separate lines of unfinished work, and merge them into the main code at least daily. In its 2024 report, the top group shipped on demand, many times a day, and the bottom group between once a month and once every six months."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Live is not finished",
+     "x": "Watch and learn are the stages teams skip first. Until someone checks whether clients open the page and what they do next, the team has shipped code and learned nothing. Ask for the number a week after every release."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask where the change waits",
+     "x": "Ask your engineer one question: if we changed one word on the login page right now, when would a customer see it, and where would it wait on the way? The answer is your real loop. Shorten the longest wait before you ask anyone to work faster."
+    }
+   ],
+   "terms": [
+    "spec",
+    "code-review",
+    "automated-test",
+    "release",
+    "branch",
+    "batch-size",
+    "dora-metrics"
+   ],
+   "quiz": [
+    {
+     "q": "In the example week, which single change would bring the 'what is left' page to clients soonest?",
+     "choices": [
+      "Have the engineer write the code in 3 hours, not 6",
+      "Skip the one-page spec",
+      "Release as soon as the tests pass, not on Fridays",
+      "Hold the decision meeting on Friday instead"
+     ],
+     "answer": 2,
+     "why": "Waiting for Friday's release costs 12 hours. Halving the coding saves 3. The spec is part of 5 hours of deciding and designing, and skipping it risks building the wrong thing."
+    },
+    {
+     "q": "A team finishes 48 changes a month and releases twice a month. One release breaks the upload page. How many changes are suspects?",
+     "choices": [
+      "24",
+      "12",
+      "48",
+      "2"
+     ],
+     "answer": 0,
+     "why": "48 changes over 2 releases is 24 in each, and any of them could be the cause. Twelve is the answer at four releases a month, the example in the lesson."
+    },
+    {
+     "q": "To cut outages, a founder proposes releasing once a quarter 'to be careful'. What does the DORA table suggest?",
+     "choices": [
+      "Fewer releases mean fewer failures",
+      "The group that ships fastest also has the lowest share of failed releases",
+      "Release frequency and failures are unrelated",
+      "Only large companies can release often"
+     ],
+     "answer": 1,
+     "why": "In the 2024 table the top group goes from finished code to live in under a day and fails on 5% of releases. The bottom group takes months and fails on 40%. Big, rare releases carry more suspects and more risk each."
+    },
+    {
+     "q": "The page has been live for two weeks. Which stage of the loop tells you whether it was worth building?",
+     "choices": [
+      "Review",
+      "Test",
+      "Release",
+      "Watch and learn"
+     ],
+     "answer": 3,
+     "why": "Review and tests say the code does what was asked. Only watching what clients do says whether what was asked was the right thing."
+    }
+   ],
+   "practice": "Pick one change your product shipped recently. Ask your engineer for five times: when it was requested, when coding started, when the code was finished, when it was reviewed, and when it went live. Draw them on a line, shade the waiting, and circle the longest wait.",
+   "deeper": [
+    {
+     "label": "DORA: trunk-based development",
+     "url": "https://dora.dev/capabilities/trunk-based-development/",
+     "x": "Why merging small changes daily goes with better delivery"
+    },
+    {
+     "label": "DORA: the delivery metrics",
+     "url": "https://dora.dev/guides/dora-metrics-four-keys/",
+     "x": "The measures behind the table in this lesson"
+    }
+   ]
+  },
+  {
+   "id": "s03-l2",
+   "big": "Version control keeps every saved change to the code, with who made it and why. Engineers work on separate branches and propose merges through pull requests. Nothing is overwritten, so any earlier version can be brought back.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In month 20, Quillbay's reader pulled a prior-year figure from a two-year statement. Priya had to change code that customers were using that same minute, without breaking it, and leave a record of what she did. The tool for that is [[version-control|version control]], and nearly every team uses one called Git."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The project's history is a list of commits",
+     "cap": "Example. Each line is one saved change, newest first. Read the notes, not the commands",
+     "lang": "Git history",
+     "lines": [
+      {
+       "x": "$ git log --oneline",
+       "note": "Ask Git for the history, one line for each commit"
+      },
+      {
+       "x": "9c2e7d1 Merge pull request #482: check the tax year",
+       "note": "A merge: a branch of work joined the main code",
+       "tone": "a"
+      },
+      {
+       "x": "4b8a0f3 Pick the latest year, add a two-year statement test",
+       "note": "The code on the left names this exact version for good"
+      },
+      "e30b2aa Show upload progress on phones",
+      "a1f39e2 Compare the year on the page with the checklist",
+      "77d0c5b Fix typo in the reminder email",
+      "",
+      {
+       "x": "$ git revert 9c2e7d1",
+       "note": "Undo, by adding a new commit that reverses an old one. The old one stays in the history",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Each line is a [[commit]]: one saved change, with an author, a time and a note. The [[repository]] is the folder that holds the code plus every commit ever made. Old commits are never rewritten. So the team can see the code as it stood on any day, and an undo is one more commit."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Why nothing is lost",
+     "x": "A commit is added to the history and never edited. Every engineer's laptop holds the whole history, and so does the hosting service. Losing one machine loses nothing."
+    },
+    {
+     "t": "h",
+     "x": "Branches and merges"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "A branch leaves the main line and comes back",
+     "cap": "The same five commits as a picture. Customers run what is on main. Work on the branch cannot reach them before the merge",
+     "zones": [
+      {
+       "h": "Main: what customers run",
+       "col": 1,
+       "row": 1,
+       "w": 5,
+       "hgt": 1,
+       "tone": "a"
+      },
+      {
+       "h": "Branch: year-check",
+       "col": 2,
+       "row": 2,
+       "w": 3,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "a",
+       "h": "Typo fix",
+       "x": "Commit 77d0c5b",
+       "col": 1,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "b",
+       "h": "Upload progress",
+       "x": "Another engineer, same day",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "m",
+       "h": "Merge",
+       "x": "Commit 9c2e7d1",
+       "col": 5,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "c",
+       "h": "Compare the years",
+       "x": "Commit a1f39e2, before review",
+       "col": 2,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "d",
+       "h": "Pick the latest year",
+       "x": "Commit 4b8a0f3, with a test",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "m"
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "label": "branch"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "m",
+       "label": "merge"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[branch]] is a separate line of work where code can sit half finished without touching what customers run. A [[merge]] folds the branch back into the [[main-branch|main branch]]. Two engineers changed the code on the same day here, and neither overwrote the other."
+    },
+    {
+     "t": "h",
+     "x": "The pull request"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A pull request, from push to merge",
+     "cap": "A pull request is a proposal to merge. To push is to send commits from a laptop up to the hosting service, the team's shared copy of the repository online",
+     "actors": [
+      {
+       "id": "e",
+       "h": "Priya",
+       "tone": "c"
+      },
+      {
+       "id": "s",
+       "h": "Hosting service",
+       "tone": "b"
+      },
+      {
+       "id": "r",
+       "h": "Reviewer",
+       "tone": "a"
+      }
+     ],
+     "steps": [
+      {
+       "from": "e",
+       "to": "s",
+       "x": "Push the branch and open pull request #482"
+      },
+      {
+       "from": "s",
+       "x": "Run every automated test on the branch"
+      },
+      {
+       "from": "s",
+       "to": "r",
+       "x": "Please review pull request #482"
+      },
+      {
+       "from": "r",
+       "to": "s",
+       "x": "Comment: the prior year can come first. Add a test"
+      },
+      {
+       "from": "s",
+       "to": "e",
+       "x": "A reviewer left a comment",
+       "dash": true
+      },
+      {
+       "from": "e",
+       "to": "s",
+       "x": "Push a second commit: pick the latest year, with a test"
+      },
+      {
+       "from": "s",
+       "x": "Run the tests again: 214 passed"
+      },
+      {
+       "from": "r",
+       "to": "s",
+       "x": "Approve"
+      },
+      {
+       "from": "e",
+       "to": "s",
+       "x": "Merge into main"
+      },
+      {
+       "from": "s",
+       "x": "Record who approved, what changed and when"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Reading a pull request page",
+     "cap": "A founder can read this page without reading a line of code",
+     "doc": "Pull request #482",
+     "sub": "Quillbay's repository on its hosting service (example)",
+     "rows": [
+      {
+       "label": "Title",
+       "v": "Check the tax year before accepting a figure",
+       "note": "What the change does, in one line"
+      },
+      {
+       "label": "Author",
+       "v": "Priya Nair"
+      },
+      {
+       "label": "Linked ticket",
+       "v": "QB-298 Wrong total from a two-year statement",
+       "note": "Why the change exists. No reason attached is a warning sign"
+      },
+      {
+       "label": "Branch",
+       "v": "year-check into main"
+      },
+      {
+       "label": "Size",
+       "v": "3 files, 42 lines added, 7 removed",
+       "note": "Small enough to read properly in one sitting",
+       "tone": "c"
+      },
+      {
+       "label": "Checks",
+       "v": "214 of 214 tests passed",
+       "note": "Run by a machine on every push. A failure here blocks the merge",
+       "tone": "b"
+      },
+      {
+       "label": "Review",
+       "v": "Approved by a second engineer",
+       "note": "Someone other than the author read it. Auditors ask for this"
+      },
+      {
+       "label": "Status",
+       "v": "Merged",
+       "note": "Now part of main, and in the next release"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What Git does and what a hosting service adds",
+     "cap": "Git is the tool. The hosting service is where the team, the checks and the record live",
+     "cols": [
+      {
+       "h": "Git",
+       "x": "On each engineer's laptop",
+       "tone": "a",
+       "items": [
+        "Commits: the history",
+        "Branches and merges",
+        "Bringing back any old version",
+        "Works with no network"
+       ]
+      },
+      {
+       "h": "A hosting service",
+       "x": "A shared home for the repository, such as GitHub or GitLab",
+       "tone": "b",
+       "items": [
+        "One copy everyone syncs with, kept off the laptops",
+        "Pull requests and review",
+        "Automatic checks on every push",
+        "Who may read and who may change",
+        "A record of who approved what"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The scale of it",
+     "x": "As of October 2026, GitHub reported more than 225 million developers on its platform. In the year to September 30, 2026 it recorded 34.3 billion commits and 1.3 billion merged pull requests."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions about your repository",
+     "x": "Ask who can change main without a [[pull-request|pull request]]: the good answer is nobody. Ask who the administrators of the hosting account are, and whether the company or a contractor owns it. Ask whether an engineer who leaves loses access the same day. A bank's reviewer will ask all three."
+    }
+   ],
+   "terms": [
+    "version-control",
+    "repository",
+    "commit",
+    "branch",
+    "merge",
+    "main-branch",
+    "pull-request",
+    "code-review",
+    "automated-test"
+   ],
+   "quiz": [
+    {
+     "q": "A release on Friday breaks the reminder emails, and the engineer traces it to the last merge. What is the safest quick fix that version control offers?",
+     "choices": [
+      "Edit the code on the live server by hand",
+      "Revert the merge: add a commit that reverses it",
+      "Delete the history after that merge",
+      "Ask every engineer to send their code again"
+     ],
+     "answer": 1,
+     "why": "A revert undoes one change with a new commit, so the history stays whole and the fix goes through the normal checks. Editing the live server leaves no record and is lost on the next release."
+    },
+    {
+     "q": "In the branch picture, when can a customer first be affected by the commit 'Compare the years'?",
+     "choices": [
+      "As soon as it is committed on the branch",
+      "When the pull request is opened",
+      "After the merge into main",
+      "When the reviewer comments"
+     ],
+     "answer": 2,
+     "why": "Customers run what is on main. A commit on a branch, and an open pull request, are still proposals. Only the merge puts the change on the line that gets released."
+    },
+    {
+     "q": "A pull request page shows 1,900 lines added, no linked ticket, checks passed, and approval four minutes after it was opened. What should worry you most?",
+     "choices": [
+      "Nobody can read 1,900 lines in four minutes, so the review did not really happen",
+      "The checks passed too quickly",
+      "It changed too few files",
+      "It was merged on a weekday"
+     ],
+     "answer": 0,
+     "why": "Passing checks only show that existing tests still pass. The review line is meant to prove a second person read the change, and four minutes for 1,900 lines says they did not."
+    },
+    {
+     "q": "A contractor built your first version, and the repository lives in the contractor's own hosting account. What is the risk?",
+     "choices": [
+      "Git will stop working when the contract ends",
+      "The history is lost every time they push",
+      "The tests cannot run there",
+      "The company does not control who can read or change its own code"
+     ],
+     "answer": 3,
+     "why": "The code and its history are the company's main asset. If the account belongs to someone else, so do the keys. Move the repository into an account the company owns, with a founder as an administrator."
+    }
+   ],
+   "practice": "Ask your engineer to open the most recent merged pull request and share the screen. Find five things on the page: the title, the linked ticket, the size, the checks and the reviewer. Then ask who has administrator rights on the hosting account, and write the names down.",
+   "deeper": [
+    {
+     "label": "GitHub Octoverse 2026",
+     "url": "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+     "x": "The yearly count of commits, pull requests and developers"
+    }
+   ]
+  },
+  {
+   "id": "s03-l3",
+   "big": "Eight jobs get done on every software product: product, design, frontend, backend, infrastructure, quality, security and data. A big company has a team for each. A company of three has the same eight jobs and three people.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "When Quillbay had three people, nobody held the title of security engineer. The security work still existed. Titles are how large companies divide the work. The work itself is the same at every size, so learn the jobs first and the titles second."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Eight jobs around one product",
+     "cap": "Read left to right: what to build, building it, keeping it up and safe",
+     "zones": [
+      {
+       "h": "Decide what to build",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      },
+      {
+       "h": "Build it",
+       "col": 2,
+       "row": 1,
+       "w": 2,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Run and protect it",
+       "col": 4,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "pr",
+       "h": "Product",
+       "x": "Which problem, for whom, in what order",
+       "col": 1,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "de",
+       "h": "Design",
+       "x": "How it looks and how a task flows",
+       "col": 1,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "fe",
+       "h": "Frontend",
+       "x": "The screens, in the browser or on a phone",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "be",
+       "h": "Backend",
+       "x": "Rules, checks and data on the server",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "qa",
+       "h": "Quality",
+       "x": "Proving a change works before users see it",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "da",
+       "h": "Data",
+       "x": "Usage numbers, reports, test sets for the AI",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "in",
+       "h": "Infrastructure",
+       "x": "Servers, releases, monitoring, the cloud bill",
+       "col": 4,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "se",
+       "h": "Security",
+       "x": "Access, secrets, customer questionnaires",
+       "col": 4,
+       "row": 2,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "pr",
+       "to": "fe",
+       "label": "spec"
+      },
+      {
+       "from": "fe",
+       "to": "be",
+       "label": "requests",
+       "both": true
+      },
+      {
+       "from": "be",
+       "to": "in",
+       "label": "runs on"
+      },
+      {
+       "from": "pr",
+       "to": "de"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "An engineer who works on both the frontend and the backend is called [[full-stack]]. The word [[devops|DevOps]] names the habit of having the people who write the code also ship it and run it. Small teams hire for both, because they cannot afford a wall between any two boxes."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "A company of three wears the same eight hats",
+     "cap": "Example. Quillbay at month 3. Quality and security are shared, which often means nobody owns them",
+     "rows": [
+      {
+       "h": "Maya",
+       "x": "Chief executive, a former accountant",
+       "chips": [
+        {
+         "x": "Product",
+         "tone": "c"
+        },
+        {
+         "x": "Quality",
+         "tone": "a"
+        },
+        {
+         "x": "Security",
+         "tone": "b"
+        }
+       ]
+      },
+      {
+       "h": "Ben",
+       "x": "Product and sales",
+       "chips": [
+        {
+         "x": "Product",
+         "tone": "c"
+        },
+        {
+         "x": "Design",
+         "tone": "c"
+        },
+        {
+         "x": "Data",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "The engineer",
+       "x": "On contract",
+       "chips": [
+        {
+         "x": "Frontend",
+         "tone": "a"
+        },
+        {
+         "x": "Backend",
+         "tone": "a"
+        },
+        {
+         "x": "Quality",
+         "tone": "a"
+        },
+        {
+         "x": "Data",
+         "tone": "a"
+        },
+        {
+         "x": "Infrastructure",
+         "tone": "b"
+        },
+        {
+         "x": "Security",
+         "tone": "b"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Quillbay's team at three sizes",
+     "cap": "From the running example. Engineers go from one person in three to about two in three",
+     "fmt": "num",
+     "xname": "Size",
+     "cats": [
+      "Month 3",
+      "Month 18",
+      "Year 4"
+     ],
+     "series": [
+      {
+       "name": "Engineers",
+       "tone": "a",
+       "vals": [
+        1,
+        4,
+        22
+       ]
+      },
+      {
+       "name": "Everyone else",
+       "tone": "b",
+       "vals": [
+        2,
+        2,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "How the hats get handed out"
+    },
+    {
+     "t": "p",
+     "x": "As the team grows, each job moves from shared to owned. The jobs customers see every day get an owner first. The quiet ones, security above all, tend to wait until a customer or an auditor asks."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Who holds each job as Quillbay grows",
+     "cap": "Example. Gold cells are shared hats, green cells have an owner, red has nobody",
+     "corner": "The job",
+     "xs": [
+      "Month 3, 3 people",
+      "Month 18, 6 people",
+      "Year 4, 35 people"
+     ],
+     "ys": [
+      "Product",
+      "Design",
+      "Frontend and backend",
+      "Infrastructure",
+      "Quality",
+      "Security",
+      "Data"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Both founders",
+        "tone": "c"
+       },
+       {
+        "x": "Ben",
+        "tone": "a"
+       },
+       {
+        "x": "Product managers",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "Ben, from templates",
+        "tone": "c"
+       },
+       {
+        "x": "Ben and a contract designer",
+        "tone": "c"
+       },
+       {
+        "x": "Designers",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "One contract engineer",
+        "tone": "c"
+       },
+       {
+        "x": "Four full-stack engineers",
+        "tone": "a"
+       },
+       {
+        "x": "Engineers in product teams",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "A small-team platform does most of it",
+        "tone": "c"
+       },
+       {
+        "x": "One engineer, part time",
+        "tone": "c"
+       },
+       {
+        "x": "A platform team, with someone always on call",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "Maya clicks through each release",
+        "tone": "c"
+       },
+       {
+        "x": "Automated tests, written by every engineer",
+        "tone": "a"
+       },
+       {
+        "x": "Every team owns its tests",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "Nobody by name",
+        "tone": "bad"
+       },
+       {
+        "x": "Priya, alongside the SOC 2 security audit",
+        "tone": "c"
+       },
+       {
+        "x": "A security lead",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "Ben reads a dashboard",
+        "tone": "c"
+       },
+       {
+        "x": "One engineer keeps the AI test set",
+        "tone": "c"
+       },
+       {
+        "x": "A data engineer",
+        "tone": "a"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The hats nobody picks up",
+     "x": "Product and backend always get done, because customers notice at once. Security, quality and infrastructure are quiet until they fail. Quillbay learned this in month 14, when a customer's [[security-questionnaire|security questionnaire]] asked 180 questions and a third had no answer. The hat had no owner."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A narrow product keeps the team small",
+     "x": "When Facebook bought WhatsApp in February 2014, WhatsApp had over 450 million active users and 32 engineers, according to its investor Sequoia. A strict focus on one product kept the system small enough for a few people to cover every job."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Put a name on every hat",
+     "x": "List the eight jobs and write one name beside each. Where one person appears five times, decide what to take off them: buy a [[managed-service|managed service]], hire a contractor, or drop the work on purpose. A line with no name is a risk you have accepted without choosing it."
+    }
+   ],
+   "terms": [
+    "frontend",
+    "backend",
+    "full-stack",
+    "product-manager",
+    "devops",
+    "managed-service",
+    "security-questionnaire",
+    "soc-2",
+    "on-call"
+   ],
+   "quiz": [
+    {
+     "q": "In the grid, which of these jobs at month 18 still depends on someone doing it part time alongside other work?",
+     "choices": [
+      "Product",
+      "Frontend and backend",
+      "Quality",
+      "Infrastructure"
+     ],
+     "answer": 3,
+     "why": "Infrastructure is a gold cell at month 18: one engineer, part time. Product, frontend and backend, and quality all have owners by then."
+    },
+    {
+     "q": "A bank prospect asks who is responsible for security at your five-person company. Which answer is strongest?",
+     "choices": [
+      "We are too small to need a security person",
+      "A named person owns it alongside other work, and here is what they do each month",
+      "Our cloud provider handles security",
+      "Everyone is responsible for security"
+     ],
+     "answer": 1,
+     "why": "A reviewer wants one name and a routine. 'Everyone' means no one, and a cloud provider secures its own buildings and machines, not your accounts and code."
+    },
+    {
+     "q": "Your one engineer spends two days a week keeping servers updated and releases working. What is the first option to look at?",
+     "choices": [
+      "Hire a second backend engineer",
+      "Stop the updates until after launch",
+      "Move to a managed platform that does this work, so most of the hat goes away",
+      "Ask the engineer to do it at weekends"
+     ],
+     "answer": 2,
+     "why": "Infrastructure is the hat a small team can most easily rent out. A second backend engineer would add product speed but leave the same two days of server work in place."
+    },
+    {
+     "q": "Clients say the upload screen is confusing on a phone, though every upload works correctly. Whose job is this?",
+     "choices": [
+      "Design",
+      "Backend",
+      "Infrastructure",
+      "Security"
+     ],
+     "answer": 0,
+     "why": "Nothing is broken, so it is not a backend or infrastructure fault. How a task flows on the screen is design work, even when the person doing it is a founder."
+    }
+   ],
+   "practice": "Write the eight jobs down the side of a page: product, design, frontend, backend, infrastructure, quality, security, data. Beside each, write who does it at your company today and roughly how many hours a week. Mark any job with no name, and any person named more than four times.",
+   "deeper": []
+  },
+  {
+   "id": "s03-l4",
+   "big": "A plan turns a goal into a spec, and a spec into tickets small enough to finish in days. Estimates are ranges, not promises. When time runs short, cut scope or move the date. Do not cut quality.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Alder & Finch asks whether clients can photograph documents with a phone. Ben says yes, and that it will be ready by February, before tax season. Now there is a goal and a date. Planning is the work of finding out whether the two fit, before the team is three weeks in."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "From a goal to tickets",
+     "cap": "Example. Each ticket is small enough to build and review in a few days. One box says what will not be built",
+     "root": {
+      "h": "Goal",
+      "x": "Clients can upload from a phone camera before tax season",
+      "tone": "c",
+      "kids": [
+       {
+        "h": "Spec",
+        "x": "One page: who it is for, what done means, what is left out",
+        "tone": "b",
+        "kids": [
+         {
+          "h": "QB-310",
+          "x": "Camera button on the upload page",
+          "tone": "a"
+         },
+         {
+          "h": "QB-311",
+          "x": "Join several photos into one document",
+          "tone": "a"
+         },
+         {
+          "h": "QB-312",
+          "x": "Turn away blurry photos with a clear message",
+          "tone": "a"
+         },
+         {
+          "h": "QB-313",
+          "x": "The reader accepts phone photos",
+          "tone": "a"
+         },
+         {
+          "h": "Left out",
+          "x": "Cropping or editing photos in the app",
+          "tone": "n"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "A [[spec]] is a short written agreement on what will be built and why. A [[ticket]] is one piece of that work in a tracking tool, with an owner and a status. The list of tickets not yet started is the [[ticket-backlog|backlog]]. The most useful line in a spec is often the one that says what is left out."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Reading one ticket",
+     "cap": "If the 'done when' line is vague, the estimate under it means nothing",
+     "doc": "Ticket QB-311",
+     "sub": "From Quillbay's tracking tool (example)",
+     "rows": [
+      {
+       "label": "Title",
+       "v": "Join several photos into one document"
+      },
+      {
+       "label": "Type",
+       "v": "Feature",
+       "note": "The other common types are bug (something broken) and chore (upkeep)"
+      },
+      {
+       "label": "Why",
+       "v": "A W-2 photographed as two pages must arrive as one file",
+       "note": "The reason, so the engineer can make sensible choices alone"
+      },
+      {
+       "label": "Done when",
+       "v": "A client takes up to 10 photos and staff see one document",
+       "note": "The test of finished, written before work starts",
+       "tone": "a"
+      },
+      {
+       "label": "Out of scope",
+       "v": "Reordering pages after upload",
+       "note": "Said out loud, so nobody builds it by accident"
+      },
+      {
+       "label": "Estimate",
+       "v": "2 to 4 days",
+       "note": "A range, because a guess has a spread",
+       "tone": "c"
+      },
+      {
+       "label": "Owner",
+       "v": "One engineer",
+       "note": "One name. Shared tickets stall"
+      },
+      {
+       "label": "Status",
+       "v": "In review",
+       "note": "Where it sits on the board today"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Two ways to run the week"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Sprints against continuous flow",
+     "cap": "Many teams mix the two. Either one beats having no system",
+     "cols": [
+      {
+       "h": "Sprints",
+       "x": "Fixed blocks of time, usually two weeks",
+       "tone": "b",
+       "items": [
+        "Pick a set of tickets at the start",
+        "Show what was finished at the end",
+        "Good when others need a regular date",
+        "Risk: work is stretched or rushed to fit the block"
+       ]
+      },
+      {
+       "h": "Continuous flow",
+       "x": "No blocks. Pull the next ticket when one is finished",
+       "tone": "a",
+       "items": [
+        "A limit on tickets in progress at once",
+        "Priorities can change any day",
+        "Good for small teams and support work",
+        "Risk: no natural moment to stop and look back"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "A board with a limit on work in progress",
+     "cap": "Example. Both middle rows are full, so nothing new starts until a review is finished. The limit is what keeps tickets moving",
+     "rows": [
+      {
+       "h": "To do",
+       "x": "The top of the backlog",
+       "chips": [
+        {
+         "x": "QB-312",
+         "tone": "n"
+        },
+        {
+         "x": "QB-313",
+         "tone": "n"
+        },
+        {
+         "x": "QB-316",
+         "tone": "n"
+        },
+        {
+         "x": "QB-317",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "In progress",
+       "x": "Limit 2",
+       "chips": [
+        {
+         "x": "QB-310",
+         "tone": "a"
+        },
+        {
+         "x": "QB-314",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "In review",
+       "x": "Limit 2",
+       "chips": [
+        {
+         "x": "QB-311",
+         "tone": "c"
+        },
+        {
+         "x": "QB-309",
+         "tone": "c"
+        }
+       ]
+      },
+      {
+       "h": "Done this week",
+       "chips": [
+        {
+         "x": "QB-305",
+         "tone": "b"
+        },
+        {
+         "x": "QB-306",
+         "tone": "b"
+        },
+        {
+         "x": "QB-308",
+         "tone": "b"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Estimates and why they miss"
+    },
+    {
+     "t": "p",
+     "x": "An estimate counts the work an engineer can see. It leaves out the work nobody can see yet, and it assumes a week with nothing else in it. Both assumptions fail in the same direction, which is why plans run late far more often than early."
+    },
+    {
+     "t": "calc",
+     "title": "From estimated days to calendar days",
+     "x": "Example numbers. Slide the two factors and watch the date move",
+     "inputs": [
+      {
+       "id": "est",
+       "label": "Estimated working days",
+       "v": 20,
+       "fmt": "num",
+       "min": 5,
+       "max": 60,
+       "step": 5
+      },
+      {
+       "id": "surprise",
+       "label": "Extra work found along the way",
+       "v": 0.3,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 1,
+       "step": 0.05,
+       "hint": "Work nobody could see at the start"
+      },
+      {
+       "id": "focus",
+       "label": "Share of the week left for planned work",
+       "v": 0.6,
+       "fmt": "pct0",
+       "min": 0.3,
+       "max": 1,
+       "step": 0.05,
+       "hint": "The rest goes to bugs, support, review and meetings"
+      }
+     ],
+     "outs": [
+      {
+       "id": "real",
+       "label": "Working days of real effort",
+       "f": "est * (1 + surprise)",
+       "fmt": "num1",
+       "expect": 26
+      },
+      {
+       "id": "cal",
+       "label": "Working days on the calendar",
+       "f": "real / focus",
+       "fmt": "num1",
+       "key": true,
+       "expect": 43.33
+      },
+      {
+       "label": "Compared with the first estimate",
+       "f": "cal / est",
+       "fmt": "x1",
+       "expect": 2.1667
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Where the week goes",
+     "x": "In a 2018 survey of more than 1,000 developers by Stripe and Harris Poll, the average working week was 41.1 hours. Of those, 17.3 went to [[technical-debt|old shortcuts]] and bad code, not to new work. That leaves about 58% of the week, close to where the calculator starts. The figures are self-reported."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "The date is at risk: four levers",
+     "cap": "Scope is the lever a founder controls, and the one that is safe to pull",
+     "corner": "Lever",
+     "xs": [
+      "What you gain",
+      "What you pay"
+     ],
+     "ys": [
+      "Cut scope",
+      "Move the date",
+      "Cut quality",
+      "Add people"
+     ],
+     "cells": [
+      [
+       {
+        "x": "The date holds",
+        "tone": "good"
+       },
+       "A smaller first version. Say which parts wait"
+      ],
+      [
+       {
+        "x": "The whole feature ships",
+        "tone": "warn"
+       },
+       "A broken promise, unless you say so early"
+      ],
+      [
+       {
+        "x": "It looks on time",
+        "tone": "bad"
+       },
+       "Skipped tests and review come back as bugs"
+      ],
+      [
+       {
+        "x": "Little, this month",
+        "tone": "warn"
+       },
+       "New people need weeks to learn the code, and take time from those who know it"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Fix two, flex one",
+     "x": "Before you promise a date, decide which of [[scope]] and date can move, and say so. Quality is not on the table: a late feature costs one hard conversation, and a broken one costs trust with a bank. Then ask for the estimate as a range, and plan on the far end of it."
+    }
+   ],
+   "terms": [
+    "spec",
+    "ticket",
+    "ticket-backlog",
+    "sprint",
+    "continuous-flow",
+    "scope",
+    "code-review",
+    "technical-debt"
+   ],
+   "quiz": [
+    {
+     "q": "An engineer estimates 10 working days. Past projects found about 30% extra work, and about 60% of each week goes to planned work. Roughly how many working days should you plan for?",
+     "choices": [
+      "10",
+      "13",
+      "16",
+      "22"
+     ],
+     "answer": 3,
+     "why": "10 days times 1.3 is 13 days of real effort. At 60% of each week, 13 divided by 0.6 is about 22 working days. Thirteen counts the surprises but still assumes a week with nothing else in it."
+    },
+    {
+     "q": "Three weeks before the tax-season deadline, phone upload is half done. Which move protects the customer relationship best?",
+     "choices": [
+      "Ship camera upload for single pages on the date, and tell the firm that multi-page comes in March",
+      "Skip review and the blurry-photo check to save time",
+      "Add two contractors this week",
+      "Say nothing and hope it lands"
+     ],
+     "answer": 0,
+     "why": "Cutting scope keeps the date and the quality, and saying so keeps the trust. Skipping review trades the deadline for bugs in tax season. New contractors need weeks before they help."
+    },
+    {
+     "q": "Which of these tickets is ready to be estimated?",
+     "choices": [
+      "Make uploads better",
+      "Improve the phone experience, see the call notes",
+      "Turn away photos under 1,000 pixels wide with the message 'Too blurry, please retake'",
+      "Fix the thing Sam reported"
+     ],
+     "answer": 2,
+     "why": "Only the third says what done looks like, so two engineers would build the same thing. The others need a conversation first, and any estimate for them is a guess about a guess."
+    },
+    {
+     "q": "Your board shows 9 tickets in progress and 1 finished this week. What is the likely fix?",
+     "choices": [
+      "Add more tickets so nobody is idle",
+      "Limit work in progress, so tickets are finished before new ones start",
+      "Switch to a different tracking tool",
+      "Estimate in hours instead of days"
+     ],
+     "answer": 1,
+     "why": "Nine things started and one finished means work is piling up between stages. A limit forces the team to finish and review before starting. Being busy is not the same as shipping."
+    }
+   ],
+   "practice": "Take one feature you have promised a customer. Write its spec on half a page: who it is for, what done means, and what is left out. Then ask your engineer for an estimate as a range, and for the one thing most likely to make it run long.",
+   "deeper": [
+    {
+     "label": "Stripe: The Developer Coefficient (2018)",
+     "url": "https://stripe.com/files/reports/the-developer-coefficient.pdf",
+     "x": "The survey behind the 41.1 hour week"
+    }
+   ]
+  },
+  {
+   "id": "s03-l5",
+   "big": "AI coding tools now write many first drafts. They are fast where the task is clear and the result is easy to check, and unreliable where it needs judgment. Review and tests decide whether that speed is safe.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Priya types one paragraph: build ticket QB-310, a camera button on the upload page, and make the tests pass. Twenty minutes later a [[pull-request|pull request]] is waiting for her. She did not write a line of it. Her job has moved from writing the change to deciding whether to accept it."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three ways the tools work",
+     "cap": "Many products offer all three. The third is the one changing how teams work",
+     "cols": [
+      {
+       "h": "Suggest",
+       "x": "Finishes the line as an engineer types",
+       "tone": "n",
+       "items": [
+        "Lives inside the code editor",
+        "The engineer accepts or ignores each suggestion",
+        "Saves typing, not thinking"
+       ]
+      },
+      {
+       "h": "Answer",
+       "x": "A chat that has read the code",
+       "tone": "b",
+       "items": [
+        "Explains unfamiliar code",
+        "Points at the likely cause of an error",
+        "The engineer still makes the change"
+       ]
+      },
+      {
+       "h": "Do the task",
+       "x": "A coding agent",
+       "tone": "a",
+       "items": [
+        "Reads the project and edits many files",
+        "Runs commands and the tests",
+        "Fixes what fails and tries again",
+        "Hands back a pull request"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "An [[coding-assistant|AI coding assistant]] is any of these. A [[coding-agent|coding agent]] is the third kind: a model working in a loop with tools until the task is done or it gives up. Six of the best known are below."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Product",
+      "Maker",
+      "A plan to start on",
+      "List price a month"
+     ],
+     "rows": [
+      [
+       "Claude Code",
+       "Anthropic",
+       "Team, standard seat",
+       "$25 a seat, or $20 paid yearly"
+      ],
+      [
+       "Devin",
+       "Cognition",
+       "Teams",
+       "$80 flat for up to 100 members"
+      ],
+      [
+       "GitHub Copilot",
+       "Microsoft",
+       "Business",
+       "$19 a seat"
+      ],
+      [
+       "Google Antigravity",
+       "Google",
+       "Business",
+       "From $30 a seat"
+      ],
+      [
+       "Grok Build, formerly Cursor",
+       "SpaceX",
+       "Premium, an individual plan",
+       "$30"
+      ],
+      [
+       "OpenAI Codex",
+       "OpenAI",
+       "ChatGPT Business",
+       "$25 a user, or $20 paid yearly"
+      ]
+     ],
+     "note": "As of December 10, 2026, in US dollars, from each product's own pricing page. In alphabetical order: a list, not a ranking. Each fee buys a usage allowance, and heavy use is billed on top in credits or tokens."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "An agent takes one ticket",
+     "cap": "AGENTS.md is an open format for project rules that many coding agents read. The sandbox is a sealed copy of the project where the agent can run commands",
+     "actors": [
+      {
+       "id": "e",
+       "h": "Priya",
+       "tone": "c"
+      },
+      {
+       "id": "g",
+       "h": "Coding agent",
+       "tone": "a"
+      },
+      {
+       "id": "s",
+       "h": "Sandbox",
+       "tone": "n"
+      }
+     ],
+     "steps": [
+      {
+       "from": "e",
+       "to": "g",
+       "x": "Build ticket QB-310. Project rules are in AGENTS.md"
+      },
+      {
+       "from": "g",
+       "to": "s",
+       "x": "Read the upload page code and its tests"
+      },
+      {
+       "from": "g",
+       "to": "s",
+       "x": "Edit 4 files, then run the tests"
+      },
+      {
+       "from": "s",
+       "to": "g",
+       "x": "2 of 221 tests fail",
+       "dash": true
+      },
+      {
+       "from": "g",
+       "to": "s",
+       "x": "Fix the cause and run the tests again"
+      },
+      {
+       "from": "s",
+       "to": "g",
+       "x": "221 of 221 pass",
+       "dash": true
+      },
+      {
+       "from": "g",
+       "to": "e",
+       "x": "Pull request opened, with a summary of the change",
+       "dash": true
+      },
+      {
+       "from": "e",
+       "x": "Read every changed line. Try it on a phone"
+      },
+      {
+       "from": "e",
+       "to": "g",
+       "x": "The button is hidden on small screens. Fix it"
+      },
+      {
+       "from": "g",
+       "to": "e",
+       "x": "Fixed, and the tests still pass",
+       "dash": true
+      },
+      {
+       "from": "e",
+       "x": "Approve and merge"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What they do well and badly"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "What developers use AI tools for",
+     "cap": "Stack Overflow Developer Survey 2026, the five most common tasks. Writing tests is on the list",
+     "fmt": "pct0",
+     "items": [
+      {
+       "label": "Writing code in a familiar area",
+       "v": 0.69,
+       "tone": "a"
+      },
+      {
+       "label": "Debugging or refactoring",
+       "v": 0.64,
+       "tone": "a"
+      },
+      {
+       "label": "Answering simple technical questions",
+       "v": 0.59,
+       "tone": "b"
+      },
+      {
+       "label": "Writing tests",
+       "v": 0.58,
+       "tone": "a"
+      },
+      {
+       "label": "Writing code in an unfamiliar area",
+       "v": 0.56,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Hand it over, or keep it?",
+     "cap": "Two questions to ask of any task before an agent gets it",
+     "corner": "The task is",
+     "xs": [
+      "Easy to check",
+      "Hard to check"
+     ],
+     "ys": [
+      "Clearly specified",
+      "Vague"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Hand it over and review the result. *A camera button with tests*",
+        "tone": "good"
+       },
+       {
+        "x": "The agent drafts, a senior engineer reads every line. *Who may see which client*",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Write the spec first, then hand it over. *'Make the upload page nicer'*",
+        "tone": "warn"
+       },
+       {
+        "x": "Keep it. A person decides what is wanted. *How to keep firms' data apart*",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The pattern: agents are strong where a test can say pass or fail, and weak where success is a matter of judgment. They sound just as sure either way."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Late 2026 in three numbers",
+     "cap": "GitHub Octoverse, October 2026, and METR, November 2026. METR also found models do worse on tasks that need judgment without clear feedback",
+     "items": [
+      {
+       "v": 0.17,
+       "fmt": "pct0",
+       "label": "Pull requests on GitHub started by an AI agent's first draft, March 2026",
+       "tone": "n"
+      },
+      {
+       "v": "Over 40%",
+       "label": "The same share by September 2026",
+       "tone": "a"
+      },
+      {
+       "v": "About 40 hours",
+       "label": "Length of task, in a skilled person's time, that the best models finish about half the time",
+       "note": "METR's estimate, with very wide error bars",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The safety net"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "What stands between an agent's code and a customer",
+     "cap": "The same net that catches a person's mistakes. With agents, more code falls into it every day",
+     "top": "An agent writes a change",
+     "bottom": "A customer uses it",
+     "layers": [
+      {
+       "h": "The agent's own test run",
+       "x": "It fixes what it can see failing. It cannot see what no test covers",
+       "tone": "c"
+      },
+      {
+       "h": "Automated tests in the pipeline",
+       "x": "Every test on every change, run by a machine the agent does not control",
+       "tone": "a"
+      },
+      {
+       "h": "Human review",
+       "x": "A named engineer reads the change and owns it from then on",
+       "tone": "a"
+      },
+      {
+       "h": "Staging",
+       "x": "The change runs in a private copy of the product first",
+       "tone": "b"
+      },
+      {
+       "h": "Gradual release and monitoring",
+       "x": "A small share of users first, with the error numbers watched",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "An agent reads things you did not write",
+     "x": "A coding agent reads tickets, web pages and other people's code, and any of that text can be written to steer it. In May 2025, researchers showed that an issue, a public bug report, planted in a public repository could make a user's agent copy data from private repositories into a public pull request. Give an agent the narrowest access that does the job, and keep a person on the merge."
+    },
+    {
+     "t": "h",
+     "x": "What it changes about speed and hiring"
+    },
+    {
+     "t": "calc",
+     "title": "Faster typing, same queues",
+     "x": "Example. The week from the first lesson: 6 of its 40 hours were writing code",
+     "inputs": [
+      {
+       "id": "total",
+       "label": "Hours from idea to live",
+       "v": 40,
+       "fmt": "hrs"
+      },
+      {
+       "id": "coding",
+       "label": "Hours of that spent writing code",
+       "v": 6,
+       "fmt": "hrs",
+       "min": 2,
+       "max": 30,
+       "step": 1
+      },
+      {
+       "id": "speed",
+       "label": "How many times faster the agent writes",
+       "v": 3,
+       "fmt": "x1",
+       "min": 1,
+       "max": 10,
+       "step": 1
+      },
+      {
+       "id": "extra",
+       "label": "Extra hours to review the agent's work",
+       "v": 1,
+       "fmt": "hrs",
+       "min": 0,
+       "max": 6,
+       "step": 0.5
+      }
+     ],
+     "outs": [
+      {
+       "id": "newc",
+       "label": "Hours of writing now",
+       "f": "coding / speed",
+       "fmt": "hrs",
+       "expect": 2
+      },
+      {
+       "id": "newt",
+       "label": "Idea to live now",
+       "f": "total - coding + newc + extra",
+       "fmt": "hrs",
+       "key": true,
+       "expect": 37
+      },
+      {
+       "label": "Time saved on the whole trip",
+       "f": "1 - newt / total",
+       "fmt": "pct",
+       "expect": 0.075
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "AI amplifies the team it joins",
+     "x": "DORA, a research program on software delivery, surveyed nearly 5,000 people in 2025. It found that AI use now goes with more output and also with more releases that fail or need rework. Its central claim: AI magnifies the strengths of strong teams and the problems of struggling ones. An early 2025 METR trial even found experienced developers took about 19% longer with AI tools, though its later follow-up pointed the other way, with ranges that include zero."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Hiring, as of late 2026",
+     "x": "The Stanford AI Index 2026 reports that employment of software developers aged 22 to 25 fell nearly 20% from 2024. In the 2026 Stack Overflow survey, 48% of developers said they trust AI output only when they can easily check it. The scarce skill is moving from writing code to specifying work and judging results."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Buy the tools, then guard the net",
+     "x": "Let your engineers use these tools, and pay for the seats. Then ask two questions every month. Did the share of failed releases go up? Is every merged change still read by a person who can explain it?"
+    }
+   ],
+   "terms": [
+    "coding-assistant",
+    "coding-agent",
+    "pull-request",
+    "code-review",
+    "automated-test",
+    "agent-sandbox",
+    "human-in-the-loop",
+    "task-time-horizon",
+    "staging",
+    "canary"
+   ],
+   "quiz": [
+    {
+     "q": "Which task is the best one to hand to a coding agent with normal review?",
+     "choices": [
+      "Decide how customer data should be kept apart between firms",
+      "Add a 'download as spreadsheet' button to the checklist page, matching an existing button and its tests",
+      "Rewrite the permission checks the week before a bank's audit",
+      "Choose which feature to build next"
+     ],
+     "answer": 1,
+     "why": "The button is clearly specified and easy to check against an existing pattern. Data separation and permissions are hard to check and costly to get wrong, and choosing what to build is a judgment no test can grade."
+    },
+    {
+     "q": "An agent writes code five times faster, yet features reach customers only slightly sooner. Going by the calculator, what is the most likely reason?",
+     "choices": [
+      "The agent is slower than it looks",
+      "The engineers are resisting the tool",
+      "The tests are too strict",
+      "Most of the week was waiting for review and release, which the agent did not change"
+     ],
+     "answer": 3,
+     "why": "Writing code was 6 hours of a 40 hour trip. Making 6 hours shorter cannot save more than 6. The queues for review and release are where the time is, and agents add to the review queue."
+    },
+    {
+     "q": "An agent's pull request arrives saying all 221 tests pass. What does that tell the reviewer?",
+     "choices": [
+      "Only that the rules already covered by tests still hold, so read the change and ask what the tests do not cover",
+      "That it is safe to merge unread",
+      "That the agent wrote no bugs",
+      "That the tests must be too easy"
+     ],
+     "answer": 0,
+     "why": "Tests prove the things they test. A new behavior may have no test at all, or a test the agent wrote to match its own misunderstanding. The human read is a separate layer of the net."
+    },
+    {
+     "q": "Your team adopted coding agents six months ago and output is up. Which number tells you whether the safety net is holding?",
+     "choices": [
+      "Lines of code written",
+      "Pull requests opened",
+      "The share of releases that needed an urgent fix or had to be undone",
+      "Hours the agents ran"
+     ],
+     "answer": 2,
+     "why": "DORA found AI use goes with more output and more instability. Output measures are sure to rise. The share of failed releases is the measure that shows whether quality kept up."
+    }
+   ],
+   "practice": "Ask your engineer to show you one pull request that an AI agent drafted. Ask three things and write down the answers: what instruction the agent was given, what the engineer changed before approving it, and which test would have failed if the agent had got the main rule wrong.",
+   "deeper": [
+    {
+     "label": "Stack Overflow Developer Survey 2026: AI",
+     "url": "https://survey.stackoverflow.co/2026/ai",
+     "x": "What developers use AI tools for, and how far they trust them"
+    },
+    {
+     "label": "DORA 2025: State of AI-assisted Software Development",
+     "url": "https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf",
+     "x": "The study behind 'AI amplifies the team it joins'"
+    },
+    {
+     "label": "GitHub Octoverse 2026",
+     "url": "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+     "x": "Pull requests started by agents, by month"
+    }
+   ]
+  }
+ ]
+}

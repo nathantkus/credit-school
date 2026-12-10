@@ -39,6 +39,7 @@ export function rich(str) {
     return g ? `<button type="button" class="term" data-term="${key}">${label}</button>` : label;
   });
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s = s.replace(/\[([^\]]+)\]\((#\/[a-z0-9\/-]+)\)/g, '<a href="$2">$1</a>');
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>').replace(/`([^`]+)`/g, '<code>$1</code>');
   return s;
 }
@@ -66,7 +67,7 @@ export function initTerms() {
     const b = e.target.closest && e.target.closest('.term');
     if (!b) { if (popEl && !e.target.closest('.pop')) close(); return; }
     close(); const g = ctx.glossary[b.dataset.term]; if (!g) return;
-    popEl = h('div', { class: 'pop', role: 'dialog', 'aria-label': g.term }, h('b', null, g.term), h('div', { html: rich(g.def.replace(/\[\[|\]\]/g, '')) }),
+    popEl = h('div', { class: 'pop', role: 'dialog', 'aria-label': g.term }, h('b', null, g.term), h('div', { html: rich(g.def.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, id, w) => w || (ctx.glossary[id] ? ctx.glossary[id].term.toLowerCase() : id.replace(/-/g, ' ')))) }),
       g.see ? h('div', { class: 'small muted', style: { marginTop: '6px' } }, 'See also: ' + g.see.map((k) => (ctx.glossary[k] ? ctx.glossary[k].term : k)).join(', ')) : null);
     document.body.append(popEl);
     const r = b.getBoundingClientRect(); const pr = popEl.getBoundingClientRect();

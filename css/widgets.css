@@ -105,3 +105,59 @@ table.w-spread td.w-mark{width:1%;white-space:nowrap}
 
 /* statement headers wrap so the amounts stay on screen */
 table.w-src th,table.w-spread th{white-space:normal}
+
+/* ---------- simulators (js/widgets-tech.js). Everything new wears a wt- prefix ---------- */
+.wt-outs{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start}
+.wt-slider{gap:4px}.wt-slider input[type=range]{margin-inline:0}
+.wt-lab{display:flex;justify-content:space-between;align-items:baseline;gap:2px 10px;flex-wrap:wrap}
+.wt-lab output{margin-left:auto;font-weight:650;font-size:.9rem;color:var(--ink);white-space:nowrap}
+.wt-cap{font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.widget .wt-in>p{color:var(--ink-2)}
+.wt-two{padding-bottom:10px}
+.wt-svg{min-width:0}
+.wt-svg+.seg-legend,.wt-svg+.viz-legend{margin-top:14px}
+.wt-seg i:focus-visible,.wt-svg rect:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* uptime: the chain of parts */
+.wt-chain{display:flex;flex-wrap:wrap;align-items:center;gap:12px 0}
+.wt-part{display:flex;align-items:center;min-width:0}
+.wt-arrow{flex:none;position:relative;width:20px;height:2px;margin:0 7px 0 5px;background:var(--ink-3)}
+.wt-arrow::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:2px solid var(--ink-3);border-right:2px solid var(--ink-3);transform:rotate(45deg)}
+.wt-stack{display:grid;gap:4px;min-width:0}
+.wt-chain .box{padding:8px 10px}
+.wt-end{font-size:.8rem;font-weight:700;color:var(--ink-2)}
+/* capacity: one box a server, filled to how busy it is */
+.wt-servers{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wt-srv{position:relative;flex:none;width:30px;height:46px;border:1.5px solid var(--line-2);border-radius:6px;background:var(--raised);overflow:hidden}
+.wt-srv i{position:absolute;left:0;right:0;bottom:0;background:var(--s-b)}
+.wt-srv u{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed var(--ink)}
+.wt-srv.wt-spare{border-style:dashed}
+/* sampler */
+.wt-cut{opacity:.45}
+.wt-prompt{margin-bottom:16px}
+.widget .bl .wt-score{display:inline-block;font-size:.76rem;white-space:nowrap}
+/* map of meaning */
+.wt-word{cursor:pointer;outline:none}
+.wt-word:hover text{fill:var(--ink)}
+.wt-word:focus-visible .wt-hit{stroke:var(--accent);stroke-width:2}
+/* precision and recall */
+.sw.wt-hollow{background:var(--surface);border:2px solid var(--ink-3);border-radius:999px}
+.wt-mx td{min-width:0;padding:10px 6px}
+.wt-mx td b{display:block;font-size:1.4rem;line-height:1.1}
+.wt-mx td span{display:block;font-size:.84rem;font-weight:650}
+.wt-mx td small{display:block;font-size:.78rem;color:var(--ink-2)}
+.wt-mx th.rowh{white-space:normal}
+/* agent transcript */
+.widget .wt-log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.widget .wt-log li{display:grid;gap:3px;margin:0;padding:10px 12px;border-radius:10px;border-left:4px solid var(--tone,var(--line-2));background:var(--tone-soft,var(--raised));font-size:.92rem;line-height:1.45;color:var(--ink-2)}
+.widget .wt-log li[aria-current]{box-shadow:inset 0 0 0 1.5px var(--tone)}
+.wt-log b{color:var(--ink);font-weight:650}
+.wt-log code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:var(--ink);background:none;padding:0;overflow-wrap:anywhere}
+/* a label that sits on top of a line keeps a rim of the card colour so it stays readable */
+.viz svg text.wt-halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+/* the seventh fill for a bar with many slices: a green far enough from the series green in each theme */
+.wt-grid{--wt-7:var(--q1)}
+[data-theme="dark"] .wt-grid{--wt-7:var(--q4)}
+/* a tile whose value is words, not a number: the label keeps its width and the words wrap */
+.out.wt-words{grid-template-columns:auto minmax(0,1fr)}
+.widget .out.wt-words em{font-size:1.05rem;line-height:1.25;overflow-wrap:anywhere}
+.w-res>*,.w-outs>*{min-width:0}

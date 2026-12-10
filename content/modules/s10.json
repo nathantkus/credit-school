@@ -1,0 +1,2017 @@
+{
+ "id": "s10",
+ "viz": {
+  "kind": "cycle",
+  "title": "Reliability is a loop, not a state",
+  "cap": "Lessons 1 and 3 set the target. Lesson 2 watches it. Lessons 4 and 5 are what happens when it is missed",
+  "center": "Staying up",
+  "nodes": [
+   {
+    "h": "Set a target",
+    "x": "The nines and the error budget"
+   },
+   {
+    "h": "Watch",
+    "x": "Logs, metrics, traces, alerts"
+   },
+   {
+    "h": "Respond",
+    "x": "One lead, customers told early"
+   },
+   {
+    "h": "Recover",
+    "x": "Backups that restore, a second zone"
+   },
+   {
+    "h": "Learn",
+    "x": "A blameless review with owners"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s10-l1",
+   "big": "Uptime is a percentage that hides a number of hours. Parts in a row multiply and make the whole weaker than its weakest part. Parts side by side make it stronger. A service agreement pays credits, not damages.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Dale Whitcombe, the security officer at Harlow Regional Bank, asks Quillbay one question on a call: what is your [[uptime]]? Uptime, also called availability, is the share of time a product is working. Maya answers 99.95%. It sounds like almost always. The useful move is to turn the percentage into time, because time is what a customer feels."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Availability is time working divided by all the time",
+     "cap": "Example year with 8.76 hours of downtime. The percentage looks close to perfect and still hides a full working day",
+     "parts": [
+      {
+       "h": "Hours it worked",
+       "v": 8751.24,
+       "fmt": "num2",
+       "tone": "a"
+      },
+      {
+       "op": "÷",
+       "h": "Hours in a year",
+       "v": 8760,
+       "fmt": "num",
+       "tone": "n"
+      }
+     ],
+     "result": {
+      "h": "Availability",
+      "x": "Called three nines",
+      "v": 0.999,
+      "fmt": "pct"
+     }
+    },
+    {
+     "t": "table",
+     "head": [
+      "Availability",
+      "Called",
+      "Down in a year",
+      "Down in a 30 day month",
+      "Down in a day"
+     ],
+     "rows": [
+      [
+       "99%",
+       "Two nines",
+       "3.65 days",
+       "7.2 hours",
+       "14.4 minutes"
+      ],
+      [
+       "99.5%",
+       "Two and a half",
+       "1.83 days",
+       "3.6 hours",
+       "7.2 minutes"
+      ],
+      [
+       "99.9%",
+       "Three nines",
+       "8.76 hours",
+       "43.2 minutes",
+       "1.44 minutes"
+      ],
+      [
+       "99.95%",
+       "Three and a half",
+       "4.38 hours",
+       "21.6 minutes",
+       "43.2 seconds"
+      ],
+      [
+       "99.99%",
+       "Four nines",
+       "52.6 minutes",
+       "4.32 minutes",
+       "8.64 seconds"
+      ],
+      [
+       "99.999%",
+       "Five nines",
+       "5.26 minutes",
+       "25.9 seconds",
+       "0.87 seconds"
+      ]
+     ],
+     "note": "From the availability table in Google's site reliability book, which assumes no planned downtime. Quillbay's target is 99.9% at its growing size and 99.95% at scale."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Each nine is ten times harder",
+     "x": "Each extra nine cuts the allowed downtime to a tenth. Quillbay's 99.95% allows 21.6 minutes in a month. The deleted table in month 9 took the site down for 50 minutes, more than two months of that allowance."
+    },
+    {
+     "t": "h",
+     "x": "Parts in a row multiply"
+    },
+    {
+     "t": "p",
+     "x": "A request to Quillbay passes through several parts: a server, a database, file storage. Every one must work for the request to succeed, so their availabilities multiply. The result is always worse than the weakest part. Cloud providers publish a monthly promise for each part, so you can do the sum before you build anything."
+    },
+    {
+     "t": "calc",
+     "title": "A chain of three parts",
+     "x": "Each part only just meets the promise Amazon publishes for it. Change any of them",
+     "inputs": [
+      {
+       "id": "server",
+       "label": "One rented server",
+       "v": 0.995,
+       "fmt": "pct2",
+       "min": 0.99,
+       "max": 0.9999,
+       "step": 0.0001
+      },
+      {
+       "id": "db",
+       "label": "One database, in one data center",
+       "v": 0.995,
+       "fmt": "pct2",
+       "min": 0.99,
+       "max": 0.9999,
+       "step": 0.0001
+      },
+      {
+       "id": "storage",
+       "label": "File storage",
+       "v": 0.999,
+       "fmt": "pct2",
+       "min": 0.99,
+       "max": 0.9999,
+       "step": 0.0001
+      }
+     ],
+     "outs": [
+      {
+       "id": "chain",
+       "label": "All three working at once",
+       "f": "server * db * storage",
+       "fmt": "pct2",
+       "expect": 0.98903,
+       "key": true
+      },
+      {
+       "id": "down",
+       "label": "Down in a year",
+       "f": "(1 - chain) * 8760",
+       "fmt": "hrs",
+       "expect": 96.05
+      },
+      {
+       "label": "Down in a year, in days",
+       "f": "down / 24",
+       "fmt": "num1",
+       "expect": 4
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Parts side by side"
+    },
+    {
+     "t": "p",
+     "x": "The cure is a twin. Put two servers side by side behind a [[load-balancer|load balancer]], the front door that sends each request to a healthy server, and the pair is down only when both are down at once. Two servers at 99.5% each are both down 0.5% of 0.5% of the time, so the pair reaches 99.9975%. A part with no twin is a [[single-point-of-failure|single point of failure]]."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Where Quillbay has twins at its growing size",
+     "cap": "Green parts have a twin that is already working. The database has a standby that takes minutes to step in, so it sets the ceiling for the whole chain",
+     "nodes": [
+      {
+       "id": "u",
+       "h": "Browsers",
+       "x": "Staff and clients",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "x": "Run by the cloud provider",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "a1",
+       "h": "App server 1",
+       "x": "Either one can answer",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "a2",
+       "h": "App server 2",
+       "x": "Either one can answer",
+       "col": 3,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database primary",
+       "x": "One machine takes every write",
+       "col": 4,
+       "row": 2,
+       "tone": "d"
+      },
+      {
+       "id": "rp",
+       "h": "Read replica",
+       "x": "A live copy that can be promoted",
+       "col": 5,
+       "row": 2,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "u",
+       "to": "lb",
+       "label": "HTTPS"
+      },
+      {
+       "from": "lb",
+       "to": "a1"
+      },
+      {
+       "from": "lb",
+       "to": "a2"
+      },
+      {
+       "from": "a1",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "a2",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "db",
+       "to": "rp",
+       "label": "copies",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Twins can fail together",
+     "x": "The sum assumes the two copies fail for unrelated reasons. A bad release or a power cut in one building takes both at once. That is why twins go in different [[availability-zone|availability zones]], separate data centers in one region, and why a new version goes to one server before the other. Switching to a standby, such as a database [[replica]], is called [[failover]], and it needs practice."
+    },
+    {
+     "t": "p",
+     "x": "The simulator below opens with three parts at 99.9% each, so the chain shows 99.7%. Tick Two side by side on one part and it rises to 99.8%. It counts a month as 730 hours, a twelfth of a year, so 99.9% shows 43 min 48 s where the table's 30 day month gives 43.2 minutes."
+    },
+    {
+     "t": "widget",
+     "name": "uptime"
+    },
+    {
+     "t": "h",
+     "x": "What a service level agreement really promises"
+    },
+    {
+     "t": "p",
+     "x": "A [[sla|service level agreement]] (SLA) is a contract promise about uptime, with a remedy if it is missed. Read one line by line and three things stand out: what is measured, over what period, and what you get back. These are the terms Amazon publishes for its rented servers."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A cloud provider's uptime promise, line by line",
+     "cap": "The remedy is a discount on that one service. It is not payment for the business you lost while it was down",
+     "doc": "Amazon EC2 service level agreement",
+     "sub": "Published terms, last updated May 25, 2022",
+     "rows": [
+      {
+       "sec": "The promise, measured each month"
+      },
+      {
+       "line": "1",
+       "label": "Uptime at Region level",
+       "v": "99.99%",
+       "note": "The higher of the two commitments. About 4 minutes a month. Read the agreement for the exact condition"
+      },
+      {
+       "line": "2",
+       "label": "Uptime of one virtual machine",
+       "v": "99.5%",
+       "note": "A single rented server. 3.6 hours down in a month is inside the promise",
+       "tone": "d"
+      },
+      {
+       "sec": "The remedy if line 1 is missed"
+      },
+      {
+       "line": "3",
+       "label": "Uptime under 99.99%",
+       "v": "10% credit"
+      },
+      {
+       "line": "4",
+       "label": "Uptime under 99.0%",
+       "v": "30% credit"
+      },
+      {
+       "line": "5",
+       "label": "Uptime under 95.0%",
+       "v": "100% credit",
+       "note": "More than 36 hours down in a month. The most you get back is that month's bill for the service",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Amazon's promise for",
+      "Uptime each month",
+      "Down in a 30 day month, still inside it"
+     ],
+     "rows": [
+      [
+       "One managed database",
+       "99.5%",
+       "3.6 hours"
+      ],
+      [
+       "A managed database with a standby in a second zone",
+       "99.95%",
+       "21.6 minutes"
+      ],
+      [
+       "Standard file storage",
+       "99.9%",
+       "43.2 minutes"
+      ]
+     ],
+     "note": "As of December 2026, from Amazon's published service level agreements. The two-zone database lists at about twice the price of the single one. Extra nines are bought with second copies."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions before you promise a number",
+     "x": "What does an hour of downtime cost your customer, and in which week of the year? Which single part sets your ceiling? What does your own contract promise, and is it looser than the chain underneath can deliver? Never sign a number tighter than your parts multiplied together."
+    }
+   ],
+   "terms": [
+    "uptime",
+    "sla",
+    "single-point-of-failure",
+    "load-balancer",
+    "availability-zone",
+    "failover",
+    "replica"
+   ],
+   "quiz": [
+    {
+     "q": "At scale, Quillbay's uptime target is 99.95%, measured each month. One Tuesday in March the site is down for 40 minutes. Has Quillbay met its target for March?",
+     "choices": [
+      "Yes, 40 minutes is far less than 1% of a month",
+      "Yes, as long as nothing else goes wrong that month",
+      "No, 99.95% allows 21.6 minutes in a month",
+      "It cannot be known until the end of the year"
+     ],
+     "answer": 2,
+     "why": "The table gives 21.6 minutes a month at 99.95%, so 40 minutes is nearly double the allowance. It feels small against a whole month, which is why the percentage has to be turned into minutes."
+    },
+    {
+     "q": "A request passes through three parts in a row. Each is available 99.9% of the time. What is the availability of the whole?",
+     "choices": [
+      "About 99.7%, worse than any one part",
+      "99.9%, the same as each part",
+      "99.99%, because three parts back each other up",
+      "99.9% divided by three"
+     ],
+     "answer": 0,
+     "why": "Parts in a row multiply: 0.999 times 0.999 times 0.999 is about 0.997. Parts only back each other up when they sit side by side and either one can do the job."
+    },
+    {
+     "q": "Your cloud provider misses its uptime promise and your product is down for six hours on your busiest day. What does a typical service level agreement give you?",
+     "choices": [
+      "Payment for the sales you lost",
+      "A refund of the whole year",
+      "Nothing unless you sue",
+      "A credit of part of that service's bill"
+     ],
+     "answer": 3,
+     "why": "The published terms pay service credits: a share of what you paid for that one service that month. Your lost business is yours to carry, which is why the design matters more than the contract."
+    },
+    {
+     "q": "Quillbay runs two app servers side by side and one database in one zone. It has money for one improvement to uptime. Where does it go?",
+     "choices": [
+      "A third app server",
+      "A standby for the database in a second zone",
+      "A faster load balancer",
+      "A stronger promise in the customer contract"
+     ],
+     "answer": 1,
+     "why": "The app servers already have a twin, so the single database sets the ceiling. A third server improves a part that is already strong. Changing the contract changes what you owe, not how often you are down."
+    }
+   ],
+   "practice": "Find the uptime promise in the contract or terms page of one software product your company pays for. Write down the percentage, turn it into minutes a month with the table, and note what the remedy is and what the terms leave out.",
+   "deeper": [
+    {
+     "label": "Google SRE book: availability table",
+     "url": "https://sre.google/sre-book/availability-table/",
+     "x": "The source of the nines table"
+    },
+    {
+     "label": "Amazon EC2 service level agreement",
+     "url": "https://aws.amazon.com/compute/sla/",
+     "x": "The terms read line by line in this lesson"
+    }
+   ]
+  },
+  {
+   "id": "s10-l2",
+   "big": "You cannot fix what you cannot see. Logs say what happened, metrics say how much, traces say where the time went. Watch four signals, alert on what customers feel, and never trust an average.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At 9:41 on a March morning, Sam Rivera tries to upload a bank statement from a phone and gets an error. Does Quillbay find out from a chart, or from Sam's accountant an hour later? [[monitoring|Monitoring]] is collecting signals from a running system so people can see whether it is healthy. There are three kinds of signal, and each answers a different question."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three signals, three questions",
+     "cap": "Metrics tell you that something is wrong. Logs and traces tell you what",
+     "cols": [
+      {
+       "h": "Logs",
+       "x": "A diary: one timestamped line each time something happens",
+       "tone": "n",
+       "items": [
+        "Answers: what happened?",
+        "Read after a problem, by searching",
+        "Must never hold passwords or private data"
+       ]
+      },
+      {
+       "h": "Metrics",
+       "x": "Numbers measured over time and drawn as charts",
+       "tone": "a",
+       "items": [
+        "Answers: how much, and is it changing?",
+        "Cheap to keep, so alerts watch them",
+        "Example: failed requests a minute"
+       ]
+      },
+      {
+       "h": "Traces",
+       "x": "The path of one request through every part",
+       "tone": "b",
+       "items": [
+        "Answers: where did the time go?",
+        "Shows each step and how long it took",
+        "Example: one slow page, step by step"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The log lines for Sam's failed upload",
+     "lang": "Log entry",
+     "cap": "Example. Engineers search millions of these by the id on the second line",
+     "lines": [
+      {
+       "x": "2027-03-12T09:41:07Z ERROR upload failed",
+       "note": "When, how serious, and what. ERROR lines are the ones to count",
+       "tone": "d"
+      },
+      {
+       "x": "  request_id=7c1f9e tenant=alder-finch",
+       "note": "The id ties this entry to the trace of the same request. Tenant means the customer firm",
+       "tone": "b"
+      },
+      {
+       "x": "  route=\"POST /documents\" status=504",
+       "note": "A status starting with 5: the fault is on Quillbay's side"
+      },
+      {
+       "x": "  error=\"file storage timeout after 10000 ms\"",
+       "note": "The cause, as the program saw it",
+       "tone": "c"
+      },
+      {
+       "x": "  duration_ms=10012"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "One [[log]] entry explains one failure. To see whether it is one user or everyone, you need a [[metric]]: a number measured over time. The chart below is the share of requests that failed, every ten minutes. The dashed line is where an [[alert]], an automatic message to a person, is set to fire."
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "Share of requests that failed, that morning",
+     "cap": "Example. The line crosses the alert level at 9:40, so an engineer was already looking when Sam's upload failed at 9:41",
+     "x": [
+      "9:20",
+      "9:30",
+      "9:40",
+      "9:50",
+      "10:00",
+      "10:10",
+      "10:20",
+      "10:30"
+     ],
+     "xname": "Time",
+     "series": [
+      {
+       "name": "Requests that failed",
+       "tone": "a",
+       "vals": [
+        0.002,
+        0.004,
+        0.028,
+        0.065,
+        0.071,
+        0.012,
+        0.002,
+        0.002
+       ]
+      }
+     ],
+     "fmt": "pct",
+     "ref": {
+      "v": 0.02,
+      "label": "Alert at"
+     }
+    },
+    {
+     "t": "h",
+     "x": "Where the time went"
+    },
+    {
+     "t": "p",
+     "x": "A [[trace]] follows one request through every step and times each one. When a page is slow, it points at the step to fix. Here is a client page that took nearly two seconds."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "One slow page, step by step",
+     "cap": "Example trace, 1,800 ms in all. One step took nine tenths of the time, so it is the only step worth fixing",
+     "fmt": "ms",
+     "items": [
+      {
+       "label": "Check the login",
+       "v": 15,
+       "tone": "n"
+      },
+      {
+       "label": "Load the client record",
+       "v": 35,
+       "tone": "n"
+      },
+      {
+       "label": "List the documents, 41 database questions",
+       "v": 1640,
+       "tone": "d"
+      },
+      {
+       "label": "Fetch file previews",
+       "v": 70,
+       "tone": "n"
+      },
+      {
+       "label": "Build the page",
+       "v": 40,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Four numbers on the wall"
+    },
+    {
+     "t": "p",
+     "x": "A dashboard is a screen of live charts. It can hold hundreds, and most teams look at four first. Engineers call them the four [[golden-signals|golden signals]]: how slow ([[latency]]), how busy, how broken, and how full ([[saturation]])."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Quillbay's four golden signals on a normal morning",
+     "cap": "Example readings at the growing size. Each tile is one chart on the dashboard",
+     "items": [
+      {
+       "v": "420 ms",
+       "label": "Latency",
+       "note": "How long requests take. 95 in 100 finish within this",
+       "tone": "a"
+      },
+      {
+       "v": "10 a second",
+       "label": "Traffic",
+       "note": "How much is being asked of the system",
+       "tone": "b"
+      },
+      {
+       "v": "0.2%",
+       "label": "Errors",
+       "note": "The share of requests that fail",
+       "tone": "d"
+      },
+      {
+       "v": "62%",
+       "label": "Saturation",
+       "note": "How full the fullest part is. Here, the database processor",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Why averages hide slow requests"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Twenty requests in a row",
+     "cap": "Example. Nineteen are fast and one is very slow. The average, 590 ms, describes none of them",
+     "chips": [
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "8 s",
+       "tone": "d"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      },
+      {
+       "x": "0.2 s",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "The average against the slow tail",
+     "x": "Nineteen fast requests and one slow one in every twenty",
+     "inputs": [
+      {
+       "id": "fast",
+       "label": "A fast request",
+       "v": 200,
+       "fmt": "ms",
+       "min": 50,
+       "max": 1000,
+       "step": 50
+      },
+      {
+       "id": "slow",
+       "label": "A slow request",
+       "v": 8000,
+       "fmt": "ms",
+       "min": 1000,
+       "max": 20000,
+       "step": 500
+      },
+      {
+       "id": "share",
+       "label": "Share of requests that are slow",
+       "v": 0.05,
+       "fmt": "pct0",
+       "min": 0.01,
+       "max": 0.2,
+       "step": 0.01
+      },
+      {
+       "id": "perDay",
+       "label": "Requests one staff user makes in a day",
+       "v": 200,
+       "fmt": "num",
+       "min": 50,
+       "max": 400,
+       "step": 10
+      }
+     ],
+     "outs": [
+      {
+       "id": "avg",
+       "label": "Average response time",
+       "f": "fast * (1 - share) + slow * share",
+       "fmt": "ms",
+       "expect": 590
+      },
+      {
+       "label": "Slow requests each staff user meets in a day",
+       "f": "perDay * share",
+       "fmt": "num",
+       "expect": 10,
+       "key": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The fix is to report a [[percentile]]. The 95th percentile, written p95, is the time that 95 requests in 100 beat. The 99th, p99, is the time 99 in 100 beat. In this example the average is 590 ms and the p99 is 8 seconds. Your largest customers, the ones with the most data, tend to live in that slow tail."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Good teams report the tail",
+     "x": "Google's page speed standard, Core Web Vitals, judges a site at the 75th percentile of page loads, not the average. When Discord moved its message database, it reported in March 2023 that the slowest 1% of reads fell from between 40 and 125 ms to about 15 ms. The three signal names in this lesson follow the definitions published by the OpenTelemetry project."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Too many alerts is the same as none",
+     "x": "An alert should mean a person must act now. Alert on what customers feel, such as errors and slow pages, not on every busy processor. A team that gets sixty alerts a week learns to ignore them, and then misses the one that matters."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for your engineer",
+     "x": "How would we know something is broken before a customer tells us? What are our p95 and p99, not our average? Which alerts fired last month, and how many of them needed a person to do anything?"
+    }
+   ],
+   "terms": [
+    "monitoring",
+    "log",
+    "metric",
+    "trace",
+    "alert",
+    "percentile",
+    "golden-signals",
+    "saturation",
+    "latency"
+   ],
+   "quiz": [
+    {
+     "q": "The dashboard shows an average response time of 400 ms, yet the three largest firms keep complaining that Quillbay is slow. What do you ask for first?",
+     "choices": [
+      "The average over a longer period",
+      "The p95 and p99 response times",
+      "The number of servers running",
+      "A list of every log entry from today"
+     ],
+     "answer": 1,
+     "why": "An average can look fine while a small share of requests take many seconds, and large customers with the most data are the likeliest to be in that share. A longer average hides the tail even more."
+    },
+    {
+     "q": "On the chart of failed requests, when did the alert fire, and what does that tell you about Sam's failed upload at 9:41?",
+     "choices": [
+      "At 10:00, so Sam's report was the first warning",
+      "At 9:20, so the alert was a false alarm",
+      "It never fired, because errors stayed under 10%",
+      "At 9:40, so the team knew before any customer wrote in"
+     ],
+     "answer": 3,
+     "why": "The line crosses the 2% level at 9:40. Monitoring exists so that the first alarm is a chart and not a customer. The peak at 10:00 is the worst moment, not the first sign."
+    },
+    {
+     "q": "One page is slow for one accountant. An engineer wants to know which step inside that request took the time. Which signal answers that?",
+     "choices": [
+      "A trace of that request",
+      "The traffic metric",
+      "The error rate metric",
+      "The status page"
+     ],
+     "answer": 0,
+     "why": "A trace records the path of one request and the time spent in each step. Metrics add many requests together, so they show that something is slow and not which step."
+    },
+    {
+     "q": "Quillbay's engineers get about sixty alerts a week and ignore most of them. What is the best change?",
+     "choices": [
+      "Send every alert to the founders as well",
+      "Add alerts so nothing can be missed",
+      "Keep only alerts that mean a person must act, tied to what customers feel",
+      "Turn alerts off and check the dashboard each morning"
+     ],
+     "answer": 2,
+     "why": "Alerts work when they are few and each one means act now. Adding more, or more readers, deepens the habit of ignoring them. Checking once a day means an outage at 10 am waits until tomorrow."
+    }
+   ],
+   "practice": "Ask your engineer to show you the main dashboard. Find the four golden signals on it and write down today's p95 response time. If any of the four is missing, ask what would tell you first that it had gone wrong.",
+   "deeper": [
+    {
+     "label": "OpenTelemetry: observability primer",
+     "url": "https://opentelemetry.io/docs/concepts/observability-primer/",
+     "x": "Short definitions of logs, metrics and traces"
+    }
+   ]
+  },
+  {
+   "id": "s10-l3",
+   "big": "Pick the few measurements customers feel, set a target for each, and treat the gap between the target and perfect as a budget. Spend it on shipping. When it is gone, stop and fix.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Two people at Quillbay want opposite things. Ben wants features shipped fast. Priya wants nothing to break. Both are right, and arguing it out every week wastes everyone's time. Three terms from Google's site reliability book turn the argument into a number both of them can read."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Indicator, objective, agreement",
+     "cap": "The reading, the line you hold yourself to, and the looser line you put in a contract",
+     "nodes": [
+      {
+       "h": "Indicator",
+       "x": "The reading. This month 99.93% of requests succeeded",
+       "tone": "b"
+      },
+      {
+       "h": "Objective",
+       "x": "The target the team sets itself: 99.9%",
+       "tone": "a"
+      },
+      {
+       "h": "Agreement",
+       "x": "The contract promise to customers: 99.5%, with credits if missed",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[sli|service level indicator]] (SLI) is a measurement of what customers get. A [[slo|service level objective]] (SLO) is the target you set for it. A [[sla|service level agreement]] (SLA) is the promise in a contract. The objective is tighter than the agreement on purpose, so the team gets a warning well before a customer is owed money."
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "One month for Quillbay, on one line",
+     "cap": "Example month. The reading clears the team's own target of 99.9% and sits far above the contract line of 99.5%",
+     "min": 0.993,
+     "max": 1,
+     "fmt": "pct2",
+     "zones": [
+      {
+       "to": 0.995,
+       "label": "Contract broken",
+       "tone": "bad"
+      },
+      {
+       "to": 0.999,
+       "label": "Own target missed, no credits owed",
+       "tone": "warn"
+      },
+      {
+       "to": 1,
+       "label": "On target",
+       "tone": "good"
+      }
+     ],
+     "marks": [
+      {
+       "v": 0.9993,
+       "label": "This month"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "What the customer does",
+      "Indicator",
+      "Objective"
+     ],
+     "rows": [
+      [
+       "Opens a checklist",
+       "Share of page requests answered without an error",
+       "99.9%"
+      ],
+      [
+       "Uploads a document",
+       "Share of uploads accepted on the first try",
+       "99.9%"
+      ],
+      [
+       "Waits for a document to be read",
+       "Share of documents read within 5 minutes",
+       "95%"
+      ]
+     ],
+     "note": "Example indicators for Quillbay. Each measures something a customer would notice, not something inside a machine."
+    },
+    {
+     "t": "h",
+     "x": "The error budget"
+    },
+    {
+     "t": "p",
+     "x": "No target is 100%. Whatever the target leaves over is the [[error-budget|error budget]]: the amount of failure you have agreed to accept. A 99.9% target over a 30 day month leaves 43.2 minutes. That budget is there to be spent, on releases that might go wrong and on plain bad luck."
+    },
+    {
+     "t": "calc",
+     "title": "This month's budget",
+     "x": "Set the target, then enter the minutes of downtime so far",
+     "inputs": [
+      {
+       "id": "slo",
+       "label": "Objective",
+       "v": 0.999,
+       "fmt": "pct2",
+       "min": 0.99,
+       "max": 0.9999,
+       "step": 0.0001
+      },
+      {
+       "id": "used",
+       "label": "Minutes down so far this month",
+       "v": 50,
+       "fmt": "num",
+       "min": 0,
+       "max": 120,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "budget",
+       "label": "Budget for a 30 day month",
+       "f": "(1 - slo) * 43200",
+       "fmt": "mins",
+       "expect": 43.2
+      },
+      {
+       "label": "Budget left",
+       "f": "max(0, budget - used)",
+       "fmt": "mins",
+       "expect": 0
+      },
+      {
+       "label": "Share of the budget used",
+       "f": "used / budget",
+       "fmt": "pct0",
+       "expect": 1.157,
+       "key": true,
+       "test": {
+        "op": "<=",
+        "v": 1,
+        "pass": "Budget left. Keep shipping",
+        "fail": "Budget spent. Pause risky releases"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The starting figure is the deleted table from month 9: 50 minutes down in one afternoon. Had the 99.9% target existed then, that single [[incident]] would have spent the whole month's budget and more."
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "A month's budget, burning down",
+     "cap": "Example month at a 99.9% target. One incident on day 12 took 26 minutes. Small failures took the rest",
+     "x": [
+      "Day 1",
+      "Day 5",
+      "Day 10",
+      "Day 15",
+      "Day 20",
+      "Day 25",
+      "Day 30"
+     ],
+     "series": [
+      {
+       "name": "Minutes of budget left",
+       "tone": "a",
+       "vals": [
+        43.2,
+        41,
+        39,
+        13,
+        11,
+        9,
+        8
+       ]
+      }
+     ],
+     "fmt": "mins"
+    },
+    {
+     "t": "h",
+     "x": "The deal"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "What the budget tells the team to do",
+     "cap": "The rule is agreed in advance, so nobody has to win an argument on the day",
+     "root": {
+      "h": "How much error budget is left this month?",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "Most of it",
+        "h": "Ship as normal",
+        "x": "Release often. Try the risky feature",
+        "tone": "good"
+       },
+       {
+        "edge": "Under a quarter",
+        "h": "Slow down",
+        "x": "Smaller releases, to a few customers first",
+        "tone": "warn"
+       },
+       {
+        "edge": "None",
+        "h": "Stop and fix",
+        "x": "Pause new features. Work on the causes until the budget returns",
+        "tone": "bad"
+       }
+      ]
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Where the idea comes from",
+     "x": "Google's site reliability book states that \"100% is probably never the right reliability target\". When a service uses up its budget, releases are halted while the team works on testing and stability. Google even takes one internal service down on purpose in a quarter when it has been too reliable, so other teams do not come to depend on it never failing."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Settle the rule before the bad month",
+     "x": "Set the target from what customers need, not from pride. Then agree two things in advance: who may pause releases when the budget is gone, and what counts as downtime. A target that is never missed is either too loose or is costing you speed."
+    }
+   ],
+   "terms": [
+    "sli",
+    "slo",
+    "sla",
+    "error-budget",
+    "incident"
+   ],
+   "quiz": [
+    {
+     "q": "On the scale figure, this month's reading is 99.93%. The team's objective is 99.9% and the contract promises 99.5%. What is the position?",
+     "choices": [
+      "The contract is broken and credits are owed",
+      "The objective is missed but the contract holds",
+      "Nothing can be said until the year ends",
+      "Both lines are cleared, with a little budget left"
+     ],
+     "answer": 3,
+     "why": "The reading is above both lines. The gap between 99.93% and 100% is budget already spent, and the gap between 99.9% and 99.93% is what is left. Credits are owed only below the contract line."
+    },
+    {
+     "q": "It is the 14th. An incident has used the whole month's error budget. Ben wants to ship a large new feature to every customer on the 15th. What does the deal say?",
+     "choices": [
+      "Hold it, or release it to a few customers, and spend the time on the causes",
+      "Ship it, because features bring in revenue",
+      "Raise the objective to 99.99% first",
+      "Lower the objective so that there is budget again"
+     ],
+     "answer": 0,
+     "why": "A spent budget means the customers have already had the failure the team agreed to accept. Changing the target to suit the day makes the number meaningless. A tighter target would leave even less budget."
+    },
+    {
+     "q": "A team has a 99.9% objective. For two years it has never used more than a tenth of its error budget. What does that most likely mean?",
+     "choices": [
+      "The monitoring is broken",
+      "It could ship faster or take more risk than it does",
+      "The objective should be raised to 100%",
+      "Customers are unhappy"
+     ],
+     "answer": 1,
+     "why": "Unspent budget is caution nobody asked for. The team is more careful than its own target requires and is paying for that in speed. A 100% target is never right, because nothing can then be changed safely."
+    },
+    {
+     "q": "Which of these is the best service level indicator for Quillbay?",
+     "choices": [
+      "Processor use on the app servers",
+      "The number of releases a week",
+      "The share of uploads accepted on the first try",
+      "The number of servers running"
+     ],
+     "answer": 2,
+     "why": "An indicator should measure what a customer feels. A busy processor or a count of servers says something about machines, and customers can be perfectly happy or badly served at any value of either."
+    }
+   ],
+   "practice": "Write down the one thing customers do most in your product. Ask your engineer what share of those attempts succeeded last month and where that number can be looked up. That is your first indicator. Then agree a target for it and work out the budget in minutes or in failed attempts.",
+   "deeper": [
+    {
+     "label": "Google SRE book: service level objectives",
+     "url": "https://sre.google/sre-book/service-level-objectives/",
+     "x": "The definitions of indicator, objective and agreement"
+    },
+    {
+     "label": "Google SRE book: embracing risk",
+     "url": "https://sre.google/sre-book/embracing-risk/",
+     "x": "Why 100% is the wrong target, and how the error budget works"
+    }
+   ]
+  },
+  {
+   "id": "s10-l4",
+   "big": "An incident is handled by a routine, not by heroics: notice fast, name one lead, restore service first, tell customers early, then review without blame. Most big outages start with a change pushed everywhere at once.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Something will break. What separates a calm company from a panicked one is whether everyone already knows the routine. An [[incident]] is an unplanned event that harms service for customers. Here is one at Quillbay, from the first [[alert]] to the all clear."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A 45 minute incident, message by message",
+     "cap": "Example. Three jobs and three people. The lead decides and does not type commands",
+     "actors": [
+      {
+       "id": "m",
+       "h": "Monitoring",
+       "tone": "n"
+      },
+      {
+       "id": "l",
+       "h": "Incident lead",
+       "tone": "a"
+      },
+      {
+       "id": "e",
+       "h": "Engineer",
+       "tone": "b"
+      },
+      {
+       "id": "c",
+       "h": "Communicator",
+       "tone": "c"
+      },
+      {
+       "id": "u",
+       "h": "Customers",
+       "tone": "n"
+      }
+     ],
+     "steps": [
+      {
+       "from": "m",
+       "to": "l",
+       "x": "9:40 Alert: uploads failing, errors above 2%"
+      },
+      {
+       "from": "l",
+       "x": "Declares an incident, severity 1, and takes the lead"
+      },
+      {
+       "from": "l",
+       "to": "e",
+       "x": "Find the cause. If a release just went out, undo it"
+      },
+      {
+       "from": "l",
+       "to": "c",
+       "x": "Post to the status page now"
+      },
+      {
+       "from": "c",
+       "to": "u",
+       "x": "9:46 Uploads are failing. We are investigating"
+      },
+      {
+       "from": "e",
+       "to": "l",
+       "x": "10:10 The 9:30 release is undone. Errors are falling",
+       "dash": true
+      },
+      {
+       "from": "l",
+       "x": "Waits for 15 minutes of normal readings"
+      },
+      {
+       "from": "c",
+       "to": "u",
+       "x": "10:25 Fixed. Uploads work. A review will follow"
+      },
+      {
+       "from": "l",
+       "x": "Books the review for this week"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Three roles matter even in a team of four. The lead decides. The engineer works on the system. The communicator talks to customers so the engineer is left alone. In a tiny team one person may hold two roles, never all three. Whoever carries the phone that week is [[on-call]]. Undoing a release is a [[rollback]], and it ends most incidents faster than finding the cause."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Level",
+      "What it means",
+      "Who is told",
+      "Example at Quillbay"
+     ],
+     "rows": [
+      [
+       "Severity 1",
+       "The product is down or data is at risk",
+       "Everyone, at once. Status page updated",
+       "Nobody can log in"
+      ],
+      [
+       "Severity 2",
+       "A main feature is broken for many users",
+       "The on-call engineer and a lead, at once",
+       "Documents are not being read"
+      ],
+      [
+       "Severity 3",
+       "A small fault with a way around it",
+       "The team, on the next working day",
+       "One report shows the wrong date"
+      ]
+     ],
+     "note": "Example levels. A [[severity-level|severity level]] is agreed in advance, so nobody debates how serious a problem is while it is happening."
+    },
+    {
+     "t": "h",
+     "x": "Telling customers"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The status page during the same incident",
+     "cap": "Each post says what is broken, what still works, and when the next update will come",
+     "doc": "status.quillbay.example",
+     "sub": "Example status page, hosted apart from the product",
+     "rows": [
+      {
+       "line": "9:46",
+       "label": "Uploads are failing for some users. Viewing and downloading files work",
+       "v": "Investigating",
+       "note": "Posted six minutes in, before the cause is known",
+       "tone": "d"
+      },
+      {
+       "line": "9:58",
+       "label": "A change we released at 9:30 caused this. We are undoing it. Next update by 10:30",
+       "v": "Identified",
+       "note": "Names a time for the next update, then keeps it",
+       "tone": "c"
+      },
+      {
+       "line": "10:10",
+       "label": "The change is undone and uploads are succeeding. We are watching closely",
+       "v": "Monitoring"
+      },
+      {
+       "line": "10:25",
+       "label": "Uploads work normally. Files sent between 9:40 and 10:10 may need to be sent again",
+       "v": "Resolved",
+       "note": "Tells customers what they need to do, if anything",
+       "tone": "a"
+      },
+      {
+       "line": "Later",
+       "label": "A written review will be posted here within five working days",
+       "v": "Review",
+       "note": "The promise that turns a bad morning into trust",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "Say something early",
+     "x": "Many teams aim to post within 15 minutes, even if all they can say is that they are looking. Silence reads as not knowing or not caring. A [[status-page|status page]] must run on different systems from the product, or it goes down with it."
+    },
+    {
+     "t": "h",
+     "x": "What well-known outages teach"
+    },
+    {
+     "t": "p",
+     "x": "Large companies publish detailed reports after their worst days. They are free lessons. Read down the six below and notice how few began with a machine wearing out. Most began with a person or a program changing something, everywhere at once."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Six outages, from the companies' own reports",
+     "cap": "Orange marks an outage that began with a change or a command from a person. Five of the six did",
+     "items": [
+      {
+       "when": "Jan 31, 2017",
+       "h": "GitLab",
+       "x": "An engineer ran a delete on the main database by mistake. Down about 18 hours, about 6 hours of data lost. The regular backups had been failing silently",
+       "tone": "d"
+      },
+      {
+       "when": "Oct 4, 2021",
+       "h": "Facebook",
+       "x": "A routine maintenance command cut every link in its backbone network. The tools engineers needed for the repair ran over the same network",
+       "tone": "d"
+      },
+      {
+       "when": "Jul 19, 2024",
+       "h": "CrowdStrike",
+       "x": "A configuration update, live for 78 minutes, crashed an estimated 8.5 million Windows machines. Its tests had missed a mismatch between 21 fields and 20",
+       "tone": "d"
+      },
+      {
+       "when": "Oct 19 to 20, 2025",
+       "h": "Amazon Web Services",
+       "x": "A hidden timing bug left a core database service in Northern Virginia with no valid address. About 14.5 hours, across many services in that region",
+       "tone": "n"
+      },
+      {
+       "when": "Nov 18, 2025",
+       "h": "Cloudflare",
+       "x": "A database permissions change doubled the size of a configuration file past a fixed limit and crashed the software that read it",
+       "tone": "d"
+      },
+      {
+       "when": "Dec 5, 2025",
+       "h": "Cloudflare",
+       "x": "A configuration change set off an old bug. About 28% of its web traffic returned errors for about 25 minutes",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Four numbers from those reports",
+     "cap": "A short cause can have a very long tail",
+     "items": [
+      {
+       "v": "78 min",
+       "label": "CrowdStrike",
+       "note": "Time the bad update was live. 8.5 million machines took it",
+       "tone": "d"
+      },
+      {
+       "v": "14.5 hours",
+       "label": "Amazon Web Services",
+       "note": "The root fault was repaired in under 3 hours. The knock-on effects ran nearly 12 more",
+       "tone": "n"
+      },
+      {
+       "v": "18 hours",
+       "label": "GitLab",
+       "note": "Recovered from a copy an engineer happened to take by hand 6 hours earlier",
+       "tone": "d"
+      },
+      {
+       "v": "28%",
+       "label": "Cloudflare, Dec 5",
+       "note": "Share of its web traffic that failed, for about 25 minutes",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Lesson",
+      "Seen at"
+     ],
+     "rows": [
+      [
+       "Send every change, configuration included, to a small group first",
+       "CrowdStrike, Cloudflare"
+      ],
+      [
+       "One region is one thing that can fail. Several zones did not help",
+       "Amazon Web Services"
+      ],
+      [
+       "Recovery tools must not depend on the system they recover",
+       "Facebook"
+      ],
+      [
+       "A [[backup]] that has never been restored is not a backup",
+       "GitLab"
+      ]
+     ],
+     "note": "Sending a change to a small group first is a [[canary|canary release]], covered in the Shipping software module."
+    },
+    {
+     "t": "h",
+     "x": "The review"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two ways to review the same mistake",
+     "cap": "The blameless questions find fixes that still work when a different person is on duty",
+     "cols": [
+      {
+       "h": "Blame asks",
+       "tone": "d",
+       "items": [
+        "Who ran the command?",
+        "Why were they careless?",
+        "How do we make sure they never do it again?"
+       ]
+      },
+      {
+       "h": "A blameless review asks",
+       "tone": "a",
+       "items": [
+        "Why could that command reach the live database at all?",
+        "What did the screen show the person at that moment?",
+        "What check would have stopped anyone?"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[postmortem]] is the written review: the effect on customers, the timeline, the causes, and follow-up actions with an owner and a date. Blameless means it assumes people acted in good faith with what they knew. That is practical, not kind. People who fear blame hide the facts you need."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "When to write one",
+     "x": "Google's site reliability book lists its usual triggers for a written review: downtime customers could see beyond a set threshold, any data loss, an on-call engineer having to step in, or a failure that monitoring did not catch. GitLab published its full review ten days after its 2017 outage, mistakes included."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Your job in an incident",
+     "x": "It is not to debug. Check three things: one person is clearly leading, customers have heard from you, and nobody is asking the engineer for updates every five minutes. Afterwards, read the review and make sure its actions get real time in the plan."
+    }
+   ],
+   "terms": [
+    "incident",
+    "on-call",
+    "status-page",
+    "postmortem",
+    "rollback",
+    "alert",
+    "severity-level",
+    "canary",
+    "backup"
+   ],
+   "quiz": [
+    {
+     "q": "Ten minutes into an outage, the cause is still unknown. What should Quillbay's status page say?",
+     "choices": [
+      "Nothing until the cause is known, to avoid being wrong",
+      "What is affected, that it is being investigated, and when the next update will come",
+      "That the cloud provider is probably at fault",
+      "That everything is working, to avoid alarm"
+     ],
+     "answer": 1,
+     "why": "Customers need to know you have seen it and when they will hear more. Waiting for the cause leaves them guessing, and a guess about blame may have to be taken back."
+    },
+    {
+     "q": "On the timeline, which outage best supports the rule that your repair tools must not run on the system they are meant to repair?",
+     "choices": [
+      "Facebook, October 2021",
+      "CrowdStrike, July 2024",
+      "Cloudflare, December 2025",
+      "GitLab, January 2017"
+     ],
+     "answer": 0,
+     "why": "Facebook's engineers could not reach their own tools because those tools ran over the broken backbone. GitLab teaches the backup lesson, and CrowdStrike and Cloudflare teach staged rollout."
+    },
+    {
+     "q": "An engineer ran a script against the live database by mistake. In the review, which question is most useful to ask first?",
+     "choices": [
+      "Who approved hiring this engineer?",
+      "How should the engineer be warned?",
+      "Did the engineer read the instructions?",
+      "What allowed a script to run against the live database without a check?"
+     ],
+     "answer": 3,
+     "why": "The same mistake is open to the next tired person unless the system changes. Questions about the individual produce a careful engineer for a month and no lasting fix."
+    },
+    {
+     "q": "Five of the six outages on the timeline began the same way. What habit does that point to for Quillbay?",
+     "choices": [
+      "Buy more servers",
+      "Stop releasing changes during working hours",
+      "Send every change to a small share of users first and watch before widening",
+      "Move to a different cloud provider"
+     ],
+     "answer": 2,
+     "why": "They began with a change that reached everything at once. A staged rollout limits the damage to a few users for a few minutes. Releasing at night only means fewer people are awake to notice."
+    }
+   ],
+   "practice": "Write a one page incident routine for your company: who leads, who talks to customers, where the status page lives, and how soon the first update goes out. Then ask your engineer when the last incident was and whether a written review exists.",
+   "deeper": [
+    {
+     "label": "Google SRE book: postmortem culture",
+     "url": "https://sre.google/sre-book/postmortem-culture/",
+     "x": "What a blameless review is and when to write one"
+    },
+    {
+     "label": "GitLab: postmortem of the database outage of January 31",
+     "url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+     "x": "A full public review, mistakes included"
+    },
+    {
+     "label": "Cloudflare: the outage of November 18, 2025",
+     "url": "https://blog.cloudflare.com/18-november-2025-outage/",
+     "x": "A recent report written the same day"
+    }
+   ]
+  },
+  {
+   "id": "s10-l5",
+   "big": "Disaster recovery comes down to two numbers you choose in advance: how much data you can lose and how long you can be down. Backups only count once you have restored from one.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In month 9, a Quillbay engineer ran a cleanup script against [[production]], the live system, when it was meant for the test copy. A table of client records was gone. The Databases module told the story minute by minute. Measured the way a customer would measure it, that afternoon comes down to two gaps, and they are the whole subject of [[disaster-recovery|disaster recovery]]."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "The deleted table: 54 minutes, split in two",
+     "cap": "Quillbay example. The script ran at 2:14 pm. The database was rebuilt as it stood at 2:10 pm, and the site was back at 3:04 pm",
+     "fmt": "mins",
+     "totalLabel": "From the last good data to back in service",
+     "segs": [
+      {
+       "label": "Data lost: saved between 2:10 and 2:14, gone for good",
+       "v": 4,
+       "tone": "d"
+      },
+      {
+       "label": "Time down: from the mistake at 2:14 to service at 3:04",
+       "v": 50,
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Those two gaps have names. The [[rpo|recovery point objective]] (RPO) is the most data, measured in time, that you accept losing. The [[rto|recovery time objective]] (RTO) is the longest you accept being down. Objectives are what you plan for. That afternoon Quillbay's actual figures were 4 minutes and 50 minutes."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Two bad days, measured the same way",
+     "cap": "Quillbay is the running example. GitLab's figures are from its own report on January 31, 2017. The difference was a recovery method that had been set up and that worked",
+     "items": [
+      {
+       "v": "4 min",
+       "label": "Quillbay: data lost",
+       "tone": "a"
+      },
+      {
+       "v": "50 min",
+       "label": "Quillbay: time down",
+       "tone": "a"
+      },
+      {
+       "v": "6 hours",
+       "label": "GitLab: data lost",
+       "tone": "d"
+      },
+      {
+       "v": "18 hours",
+       "label": "GitLab: time down",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Backups on paper",
+     "x": "GitLab had backups. In practice the regular ones had been failing silently: the backup tool was the wrong version for the database, and the failure emails were being rejected. Recovery relied on a copy an engineer had happened to take by hand about six hours earlier. A [[backup]] you have never restored is a hope."
+    },
+    {
+     "t": "h",
+     "x": "Backups that restore"
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "The restore drill",
+     "cap": "The only proof that a backup works. The time it takes is your real recovery time",
+     "center": "Every quarter",
+     "nodes": [
+      {
+       "h": "Pick a backup",
+       "x": "A real one, from last night"
+      },
+      {
+       "h": "Restore it",
+       "x": "Into a spare database, never the live one"
+      },
+      {
+       "h": "Check the data",
+       "x": "Count the rows. Open a known client"
+      },
+      {
+       "h": "Time it",
+       "x": "Start to finish, with a stopwatch"
+      },
+      {
+       "h": "Update the runbook",
+       "x": "Write down every step that surprised you"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[replica]], a live copy of the database, does not replace this. It copies a mistaken delete within moments. What saved Quillbay was [[point-in-time-recovery|point-in-time recovery]]: a nightly backup plus the record of every change since, so the database can be rebuilt as of any chosen minute. The written steps live in a [[runbook]], so someone other than the expert can follow them."
+    },
+    {
+     "t": "h",
+     "x": "How much protection to buy"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Four levels of protection",
+     "cap": "Typical figures, not promises. Each column adds to the ones before it. A standby copies a bad delete at once, so it never replaces the first two",
+     "corner": "",
+     "xs": [
+      "Nightly backup",
+      "Point-in-time recovery",
+      "Standby in a second zone",
+      "Copies in a second region"
+     ],
+     "ys": [
+      "Protects against",
+      "Data lost at worst",
+      "Time to be back",
+      "Cost"
+     ],
+     "cells": [
+      [
+       "A bad delete",
+       "A bad delete or a bad release",
+       "One data center failing",
+       "A whole region failing"
+      ],
+      [
+       {
+        "x": "Up to a day",
+        "tone": "d"
+       },
+       "Minutes",
+       "Seconds or none",
+       "Minutes"
+      ],
+      [
+       "Hours",
+       "About an hour",
+       {
+        "x": "Minutes",
+        "tone": "a"
+       },
+       "Hours"
+      ],
+      [
+       "Lowest",
+       "Low",
+       "About double for the database",
+       "Highest"
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Quillbay at scale: two zones, and copies kept far away",
+     "cap": "Example layout. Losing Zone A costs minutes. Losing the whole region means rebuilding from the far copies, which costs hours",
+     "zones": [
+      {
+       "h": "Zone A",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Zone B",
+       "col": 2,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "A second region",
+       "col": 3,
+       "row": 3,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "x": "Sends users to a healthy zone",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "a1",
+       "h": "App servers",
+       "x": "Half the fleet",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "a2",
+       "h": "App servers",
+       "x": "The other half",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "d1",
+       "h": "Database primary",
+       "x": "Takes every write",
+       "col": 1,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "d2",
+       "h": "Database replica",
+       "x": "One of two. Takes over if Zone A fails",
+       "col": 2,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "bk",
+       "h": "Backup copies",
+       "x": "Backups and the record of changes",
+       "col": 3,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "lb",
+       "to": "a1"
+      },
+      {
+       "from": "lb",
+       "to": "a2"
+      },
+      {
+       "from": "a1",
+       "to": "d1",
+       "label": "queries"
+      },
+      {
+       "from": "a2",
+       "to": "d1",
+       "label": "queries"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "copies",
+       "dash": true
+      },
+      {
+       "from": "d2",
+       "to": "bk",
+       "label": "backups",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Zones and regions, December 2026",
+     "x": "As of December 2026, Amazon says each of its [[region|regions]] has at least three [[availability-zone|zones]], set up to 60 miles apart, and that it does not copy your data between regions unless you set that up. In its outage of October 2025 in Northern Virginia, being in several zones did not help, because the fault was region-wide."
+    },
+    {
+     "t": "h",
+     "x": "The plan a customer asks for"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The continuity section of a bank's vendor questionnaire",
+     "cap": "Example questions of the kind Dale Whitcombe sends. Every answer is a document or a date, never just a yes",
+     "doc": "Vendor security questionnaire",
+     "sub": "Harlow Regional Bank, section 9: continuity (example)",
+     "rows": [
+      {
+       "line": "9.1",
+       "label": "Do you have a written disaster recovery plan?",
+       "v": "The plan",
+       "note": "They ask for the document itself"
+      },
+      {
+       "line": "9.2",
+       "label": "State your recovery time and recovery point objectives",
+       "v": "1 hour, 5 minutes",
+       "note": "Example targets. Promise only what a drill has shown you can meet",
+       "tone": "c"
+      },
+      {
+       "line": "9.3",
+       "label": "When was the plan last tested, and what was the result?",
+       "v": "A dated drill",
+       "note": "The question small vendors most often fail. A date and a measured time answer it",
+       "tone": "d"
+      },
+      {
+       "line": "9.4",
+       "label": "Where are backups kept, and who is able to delete them?",
+       "v": "A place, a list"
+      },
+      {
+       "line": "9.5",
+       "label": "What happens if your cloud region is unavailable?",
+       "v": "A rebuild plan"
+      },
+      {
+       "line": "9.6",
+       "label": "What happens if a key supplier, such as your AI provider, is down?",
+       "v": "A fallback",
+       "note": "Continuity covers suppliers and people as well as servers",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Choose the two numbers, then prove them",
+     "x": "Ask customers what an hour down and an hour of lost work would cost them in their busiest week. Buy the cheapest setup that meets those two numbers, then prove it with a drill. The wider [[bcp|business continuity plan]] covers people, suppliers and offices too, and banks ask when it was last tested."
+    }
+   ],
+   "terms": [
+    "disaster-recovery",
+    "rpo",
+    "rto",
+    "backup",
+    "replica",
+    "point-in-time-recovery",
+    "runbook",
+    "bcp",
+    "availability-zone",
+    "region"
+   ],
+   "quiz": [
+    {
+     "q": "In the figure of the deleted table, the database was rebuilt as of 2:10 pm, the script ran at 2:14 pm and service returned at 3:04 pm. What were the actual recovery point and recovery time?",
+     "choices": [
+      "50 minutes of data lost, 4 minutes down",
+      "4 minutes of data lost, 50 minutes down",
+      "54 minutes of data lost, no time down",
+      "No data lost, 54 minutes down"
+     ],
+     "answer": 1,
+     "why": "The recovery point is the gap back to the last good data: 2:10 to 2:14. The recovery time is the gap forward to service: 2:14 to 3:04. The two are easy to swap, and they are bought with different things."
+    },
+    {
+     "q": "Quillbay has a read replica that follows the main database moment by moment. An engineer deletes a table by mistake. Does the replica save the data?",
+     "choices": [
+      "Yes, the replica still holds the table",
+      "Yes, if someone switches to the replica within an hour",
+      "Only if the replica is in another region",
+      "No, the delete is copied to the replica within moments"
+     ],
+     "answer": 3,
+     "why": "A replica protects against a machine failing, not against a mistake. It faithfully copies the delete. Only a backup or point-in-time recovery can go back to before the mistake."
+    },
+    {
+     "q": "Which setup protects Quillbay if its cloud provider's whole region fails for a day?",
+     "choices": [
+      "Backups and a tested rebuild plan in a second region",
+      "Two app servers in one zone",
+      "A standby database in a second zone of the same region",
+      "A larger database machine"
+     ],
+     "answer": 0,
+     "why": "Zones protect against one data center failing. A region-wide fault takes every zone in it, as Amazon's October 2025 outage showed. Only something kept outside the region helps."
+    },
+    {
+     "q": "Harlow Regional Bank asks when Quillbay last tested its disaster recovery plan. Which answer serves Quillbay best?",
+     "choices": [
+      "Our cloud provider handles recovery for us",
+      "We have never needed to use it",
+      "We restored last night's backup on a named date, and it took 38 minutes",
+      "We take backups every night"
+     ],
+     "answer": 2,
+     "why": "The bank is asking for proof, and proof is a date and a measured result. Taking backups says nothing about whether they restore, which is the exact gap GitLab found on its worst day."
+    }
+   ],
+   "practice": "Ask your engineer two questions and write down the answers: if the main database were deleted right now, how much data would we lose and how long until we are back? Then ask when a backup was last restored, and how long it took.",
+   "deeper": [
+    {
+     "label": "AWS: disaster recovery objectives",
+     "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html",
+     "x": "Plain definitions of the two recovery objectives"
+    },
+    {
+     "label": "GitLab: postmortem of the database outage of January 31",
+     "url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+     "x": "What it looks like when every backup method fails at once"
+    }
+   ]
+  }
+ ]
+}

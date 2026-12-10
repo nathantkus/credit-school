@@ -1,0 +1,2640 @@
+{
+ "id": "a11",
+ "viz": {
+  "kind": "stack",
+  "title": "Six lessons, each standing on the one below",
+  "cap": "Read it from the bottom. A tool call is the brick, the loop is the wall, and design is deciding how high to build",
+  "top": "What you decide",
+  "bottom": "What it is made of",
+  "layers": [
+   {
+    "h": "Designing an agent",
+    "x": "Lesson 6: start simple, choose tools, add approvals",
+    "tone": "d"
+   },
+   {
+    "h": "Many agents and long tasks",
+    "x": "Lesson 5: sub-agents, notes, compaction, cost",
+    "tone": "c"
+   },
+   {
+    "h": "Agents that code and use computers",
+    "x": "Lesson 4: what they finish alone as of December 2026",
+    "tone": "c"
+   },
+   {
+    "h": "MCP and connectors",
+    "x": "Lesson 3: a shared plug for tools, and skills",
+    "tone": "b"
+   },
+   {
+    "h": "The agent loop",
+    "x": "Lesson 2: plan, act, observe, repeat",
+    "tone": "a"
+   },
+   {
+    "h": "Tool use",
+    "x": "Lesson 1: how a model asks for a function to be run",
+    "tone": "a"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a11-l1",
+   "big": "A model can only produce text. Tool use lets that text be a request: run this function with these inputs. Your code decides whether to run it and sends back the result. Every agent is built from that one exchange.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Ask the question box whether Sam Rivera's four quarterly statements have arrived, and the honest answer lives in Quillbay's database, not in any model. The model cannot open a database. What it can do is write a precise request for your code to open it. That is [[tool-use|tool use]], also called function calling."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "One tool call, start to finish",
+     "cap": "The model appears twice: once to ask for the tool, once to read the result and answer. Step 4 is where your code can say no",
+     "actors": [
+      {
+       "id": "st",
+       "h": "Staff user",
+       "tone": "n"
+      },
+      {
+       "id": "app",
+       "h": "Quillbay app",
+       "tone": "a"
+      },
+      {
+       "id": "m",
+       "h": "Model",
+       "tone": "d"
+      },
+      {
+       "id": "t",
+       "h": "Checklist tool",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "st",
+       "to": "app",
+       "x": "Did we get all four quarterly statements for Sam Rivera?"
+      },
+      {
+       "from": "app",
+       "to": "m",
+       "x": "The question, plus the list of tools on offer"
+      },
+      {
+       "from": "m",
+       "to": "app",
+       "x": "Request: run get_checklist for client 418",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "x": "Check: may this staff user see client 418?"
+      },
+      {
+       "from": "app",
+       "to": "t",
+       "x": "Run get_checklist(418)"
+      },
+      {
+       "from": "t",
+       "to": "app",
+       "x": "14 items. 3 missing, including the Q3 statement",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "to": "m",
+       "x": "The tool result, as text"
+      },
+      {
+       "from": "m",
+       "to": "app",
+       "x": "Three of four statements are in. Q3 is missing",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "to": "st",
+       "x": "The answer on screen",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Four things happen here: a definition, a request, a result, and a trip back to the model. Start with the definition. A [[tool-definition|tool]] is described to the model in words, and the model decides when to use it by reading that description."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "A tool definition",
+     "cap": "Example, in simplified form. Each provider spells the fields a little differently. All of them ask for the same three things: a name, a description and the inputs",
+     "lang": "Tool definition, sent with every request",
+     "lines": [
+      {
+       "x": "name: get_checklist",
+       "note": "The name the model will ask for",
+       "tone": "a"
+      },
+      {
+       "x": "description:",
+       "note": "Written for the model to read. It chooses a tool from this text alone",
+       "tone": "b"
+      },
+      {
+       "x": "  Returns every checklist item for one client,",
+       "note": "What the tool does"
+      },
+      {
+       "x": "  each marked received or missing.",
+       "note": "What comes back"
+      },
+      {
+       "x": "  Use it for any question about what has arrived.",
+       "note": "When to reach for it. Leave this out and the model may never call the tool"
+      },
+      {
+       "x": "inputs:",
+       "note": "What the model must fill in when it asks",
+       "tone": "c"
+      },
+      {
+       "x": "  client_id: a whole number, required",
+       "note": "One input, its type, and that it cannot be left blank"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The model's request, and what goes back",
+     "cap": "Example, in simplified form. The model wrote the first four lines. Quillbay's code wrote the last four, after running the function",
+     "lang": "Tool call and tool result",
+     "lines": [
+      {
+       "x": "stop reason: tool call",
+       "note": "The model stopped to ask for a tool, not because it had finished",
+       "tone": "d"
+      },
+      {
+       "x": "tool call:",
+       "note": "Written by the model. It is a request, and nothing has run yet"
+      },
+      {
+       "x": "  name: get_checklist",
+       "note": "Which tool it wants",
+       "tone": "a"
+      },
+      {
+       "x": "  inputs: client_id = 418",
+       "note": "The inputs, in the shape the definition set",
+       "tone": "c"
+      },
+      {
+       "x": "tool result:",
+       "note": "Written by your code, and sent back on the next call",
+       "tone": "b"
+      },
+      {
+       "x": "  answers: get_checklist, client_id = 418",
+       "note": "Ties the result to the request it answers"
+      },
+      {
+       "x": "  content: 14 items. Received: 11. Missing: 3,",
+       "note": "What the function returned, as plain text"
+      },
+      {
+       "x": "    including the Q3 2025 bank statement.",
+       "note": "Short and to the point. The model pays to read every word"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The last part is the trip back. The result returns to the model as one more piece of text, and the model either answers or asks for another tool. Two or three round trips are common. An open-ended chain of them is an agent, the subject of the next lesson."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "The model never runs anything",
+     "x": "The model writes a request. Your code reads it, checks it and decides whether to run it. That gap is where every permission, limit and approval lives. A model can be fooled into asking for anything. It can only get what your code is willing to do."
+    },
+    {
+     "t": "h",
+     "x": "Where tools run"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Client tools and server tools",
+     "cap": "Example layout. Client tools run in your application, on your data, under your rules. Server tools run on the provider's side",
+     "zones": [
+      {
+       "h": "Quillbay's cloud",
+       "col": 1,
+       "row": 1,
+       "w": 2,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Model provider",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "app",
+       "h": "Quillbay app",
+       "x": "Offers tools, runs requests",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "tool",
+       "h": "get_checklist",
+       "x": "A client tool: Quillbay's own code",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Checklists and clients",
+       "col": 1,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "m",
+       "h": "Model",
+       "x": "Asks for tools, reads results",
+       "col": 3,
+       "row": 1,
+       "tone": "d"
+      },
+      {
+       "id": "ws",
+       "h": "Web search",
+       "x": "A server tool: the provider runs it",
+       "col": 3,
+       "row": 2,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "app",
+       "to": "m",
+       "label": "calls",
+       "both": true
+      },
+      {
+       "from": "app",
+       "to": "tool",
+       "label": "runs"
+      },
+      {
+       "from": "tool",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "m",
+       "to": "ws",
+       "label": "runs"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Server tools carry their own fees",
+     "x": "As of December 2026, a [[web-search-tool|web search tool]] run on the provider's side costs $10 per 1,000 searches at both Anthropic and OpenAI. Google charges $14 per 1,000 for search grounding after 5,000 free a month."
+    },
+    {
+     "t": "h",
+     "x": "What tools make possible"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three things a model cannot do alone",
+     "cap": "Tools turn a writer into a worker. The risk rises from left to right",
+     "cols": [
+      {
+       "h": "Look things up",
+       "x": "Read tools",
+       "tone": "b",
+       "items": [
+        "Live data: the checklist as it stands now",
+        "Private data the model never saw",
+        "The web, for anything newer than its training"
+       ]
+      },
+      {
+       "h": "Work things out",
+       "x": "Compute tools",
+       "tone": "a",
+       "items": [
+        "Run a short program for exact arithmetic",
+        "Analyze a spreadsheet",
+        "Check that totals add up"
+       ]
+      },
+      {
+       "h": "Change things",
+       "x": "Write tools",
+       "tone": "d",
+       "items": [
+        "Draft or send a message",
+        "Update a record",
+        "Hard to undo, so these need limits and approvals"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The middle column matters more than it looks. A model estimates arithmetic. With [[code-execution|code execution]], a tool that runs a short program in a sealed-off environment and returns the output, the sum is computed and not guessed. For numbers a bank will read, that difference is the point."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Fewer, clearer tools",
+     "x": "Anthropic's advice on tool design, published in September 2025, is to offer a few high-impact tools with clear descriptions. It also found that a concise tool response used about one third of the tokens of a detailed one. Every tool definition and every result is text the model reads, and you pay for it on each call."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Read the tool list like a job description",
+     "x": "Ask your engineer for the list of tools each AI feature can call, in one table: name, what it reads, what it changes. That list is the outer limit of what the feature can ever do, whatever the prompt says and whatever a document tricks it into wanting. If a tool on the list worries you, that is the conversation to have."
+    }
+   ],
+   "terms": [
+    "tool-use",
+    "tool-definition",
+    "model-call",
+    "stop-reason",
+    "web-search-tool",
+    "code-execution",
+    "tool-permissions",
+    "authorization"
+   ],
+   "quiz": [
+    {
+     "q": "In the sequence figure, at which step could Quillbay stop a staff user at one firm from reading another firm's client?",
+     "choices": [
+      "Step 2, when the tools are offered",
+      "Step 4, when the app checks the request before running it",
+      "Step 7, when the result goes back",
+      "Step 8, when the model answers"
+     ],
+     "answer": 1,
+     "why": "The model only asks. The app decides whether to run the function, and it can check who is signed in first. By step 7 the data has already been fetched."
+    },
+    {
+     "q": "The question box keeps answering checklist questions from earlier turns of the conversation instead of calling get_checklist. What do you ask the engineer to look at first?",
+     "choices": [
+      "The size of the context window",
+      "The database indexes",
+      "The tool's description: does it say when to use it?",
+      "The output limit"
+     ],
+     "answer": 2,
+     "why": "The model chooses a tool by reading its description. If the description does not say to use it for any question about what has arrived, the model may not reach for it."
+    },
+    {
+     "q": "A document with planted instructions convinces the model to request a tool called delete_client. No such tool was defined. What happens?",
+     "choices": [
+      "Nothing is deleted: the app has no function to run for that request",
+      "The model deletes the client directly",
+      "The provider runs the deletion",
+      "The database tries and then rejects it"
+     ],
+     "answer": 0,
+     "why": "A model's request is only text. With no matching function in the app there is nothing to run. This is why the tool list, not the prompt, sets the limit of what a feature can do."
+    },
+    {
+     "q": "Which of these tools most needs an approval step before it runs?",
+     "choices": [
+      "get_checklist",
+      "search_files",
+      "A calculator",
+      "send_reminder_to_client"
+     ],
+     "answer": 3,
+     "why": "The first three only read or compute. Sending a message to a client changes something outside the system and cannot be taken back."
+    }
+   ],
+   "practice": "Ask your engineer for the tool list of one AI feature in your product. For each tool write one line: what it reads, what it can change, and what would happen if it ran with the worst possible inputs. Circle any tool where that last answer makes you uncomfortable.",
+   "deeper": [
+    {
+     "label": "Anthropic: tool use overview",
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+     "x": "The vendor's own description of the definition, request and result exchange"
+    },
+    {
+     "label": "Anthropic: Writing tools for agents",
+     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+     "x": "Why a few clear tools beat many narrow ones"
+    }
+   ]
+  },
+  {
+   "id": "a11-l2",
+   "big": "An agent is a model calling tools in a loop: choose a step, take it, read the result, choose again. A workflow uses the same parts with the steps fixed in code. Prefer the workflow when the steps are known.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "One tool call answers one question. Real tasks take several: find the files, read each one, cope with the one that errors, draft something, check it. Put the tool call from the last lesson inside a loop, let the model choose each next step, and you have an [[agent]]."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "The agent loop",
+     "cap": "Each turn of the loop is one model call. The model reads everything so far and picks the next step",
+     "center": "Model, tools and a loop",
+     "nodes": [
+      {
+       "h": "Plan",
+       "x": "Decide the next step"
+      },
+      {
+       "h": "Act",
+       "x": "Ask for one tool"
+      },
+      {
+       "h": "Observe",
+       "x": "Read the result as text"
+      },
+      {
+       "h": "Check",
+       "x": "Done, stuck, or go again?"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Step through an example run below. The task: find which of Alder & Finch's client files still lack a bank statement, and draft reminders. Watch for three things: the tool error at step 5 and what the model does about it, the token count rising with every step, and the place where the agent stops to ask a person."
+    },
+    {
+     "t": "widget",
+     "name": "agentLoop"
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "That run, in numbers",
+     "cap": "The first three counts are from the simulator above, which counts each step's tokens once. The last is Anthropic's published estimate from June 2025",
+     "items": [
+      {
+       "v": 11,
+       "fmt": "num",
+       "label": "Steps",
+       "note": "For a task a person would call one job",
+       "tone": "n"
+      },
+      {
+       "v": 7,
+       "fmt": "num",
+       "label": "Tool calls",
+       "note": "One failed and was redone in smaller pieces",
+       "tone": "a"
+      },
+      {
+       "v": 4470,
+       "fmt": "num",
+       "label": "Tokens, each step counted once",
+       "note": "A real agent rereads the history on every model call, so its bill is higher",
+       "tone": "c"
+      },
+      {
+       "v": "About 4 times",
+       "label": "Tokens an agent uses, compared with a chat",
+       "note": "Anthropic's figure from its own systems",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A loop multiplies everything",
+     "x": "Each turn of the loop is a model call that rereads the whole history, so cost grows faster than the step count. The simulator adds each step once to reach 4,470 tokens. A real agent would be billed for more, because early steps are read again on every later call. So is an early mistake. Long loops need budgets, and someone to read full runs now and then."
+    },
+    {
+     "t": "h",
+     "x": "Knowing when to stop"
+    },
+    {
+     "t": "table",
+     "head": [
+      "The loop ends when",
+      "Who decides",
+      "In the run above"
+     ],
+     "rows": [
+      [
+       "The task is done",
+       "The model",
+       "Step 11: it reports and stops"
+      ],
+      [
+       "An action needs a yes",
+       "The tool list: it can ask, not send",
+       "Step 10: it waits for a person"
+      ],
+      [
+       "A step limit is reached",
+       "The harness",
+       "Not reached"
+      ],
+      [
+       "A token or cost budget is spent",
+       "The harness",
+       "Not reached"
+      ],
+      [
+       "It repeats the same failing call",
+       "The harness",
+       "Avoided at step 6: it changed its approach"
+      ]
+     ],
+     "note": "A loop with no limits set in code can run, and bill, until someone notices."
+    },
+    {
+     "t": "p",
+     "x": "The code that runs the loop is called the [[agent-harness|agent harness]]: it offers the tools, carries the history and enforces the limits. Only the first row of the table is the model's own judgment. The others are ordinary code, and they are the ones you can count on."
+    },
+    {
+     "t": "h",
+     "x": "Workflow or agent"
+    },
+    {
+     "t": "p",
+     "x": "Not everything built from a model and tools should loop. Quillbay's main AI feature, the document reader, runs the same five steps on every file."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Quillbay's document reader is a workflow",
+     "cap": "Five steps in an order set by code. A model is called inside some steps, and it never chooses what comes next",
+     "nodes": [
+      {
+       "h": "Classify",
+       "x": "Which kind of document is this?",
+       "tone": "a"
+      },
+      {
+       "h": "Extract",
+       "x": "Pull the fields into a fixed form, called a schema",
+       "tone": "a"
+      },
+      {
+       "h": "Check",
+       "x": "Totals add up, the year is right, the name matches",
+       "tone": "b"
+      },
+      {
+       "h": "Match",
+       "x": "Tie it to one checklist item",
+       "tone": "b"
+      },
+      {
+       "h": "Flag",
+       "x": "Send anything uncertain to a person",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Workflow and agent",
+     "cap": "The same model and the same tools. The difference is who holds the plan",
+     "cols": [
+      {
+       "h": "Workflow",
+       "x": "Code sets the steps",
+       "tone": "a",
+       "items": [
+        "The same path every time",
+        "Cost per run is known in advance",
+        "Easy to test one step at a time",
+        "Fits when you can write the steps down",
+        "At Quillbay: the document reader"
+       ]
+      },
+      {
+       "h": "Agent",
+       "x": "The model sets the steps",
+       "tone": "d",
+       "items": [
+        "The path differs from run to run",
+        "Cost varies with how far it wanders",
+        "Tested by reading whole runs",
+        "Fits when each step depends on what turns up",
+        "At Quillbay: open questions about a client's file"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The standard advice",
+     "x": "Anthropic's guide Building effective agents, from December 2024, draws this same line: a [[ai-workflow|workflow]] is a system where code fixes the order of steps, and an agent is one where the model decides. Its core advice: \"we recommend finding the simplest solution possible, and only increasing complexity when needed\"."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Can you write the steps on a whiteboard?",
+     "x": "If you can list the steps before the work starts, build a workflow and keep the predictability. Reach for an agent only where the next step truly depends on what the last one found. Then ask two things of any agent: what stops it, and who is told when it stops."
+    }
+   ],
+   "terms": [
+    "agent",
+    "agent-loop",
+    "agent-harness",
+    "ai-workflow",
+    "tool-use",
+    "human-approval",
+    "cost-per-task",
+    "transcript"
+   ],
+   "quiz": [
+    {
+     "q": "At step 5 of the simulator the tool returns an error saying the limit is 5 files. What did the model do next?",
+     "choices": [
+      "It sent the same call again until it worked",
+      "It stopped and reported failure",
+      "It read the error and split the work into three smaller calls",
+      "It skipped the checklists"
+     ],
+     "answer": 2,
+     "why": "The result of a tool, including an error, comes back as text the model reads. Here the error said why it failed, so the model changed its approach. Repeating the same call would have failed the same way."
+    },
+    {
+     "q": "Which Quillbay feature should be a workflow and not an agent?",
+     "choices": [
+      "Reading each uploaded document: classify, extract, check, match",
+      "Answering open questions about a client's file",
+      "Working out why a client's totals disagree across documents",
+      "Finding which files across a firm mention a new property"
+     ],
+     "answer": 0,
+     "why": "The reader's steps are the same for every document and can be written down in advance, so code should hold the order. The other three depend on what is found along the way."
+    },
+    {
+     "q": "An agent ran overnight and spent $900 calling the same failing tool. Which missing control would have prevented it?",
+     "choices": [
+      "A better system prompt",
+      "A larger context window",
+      "A faster model",
+      "A step or cost limit enforced by the harness"
+     ],
+     "answer": 3,
+     "why": "Limits in code hold whatever the model does. A better prompt might make the loop less likely, but only a hard limit makes it impossible."
+    },
+    {
+     "q": "Why did the agent in the simulator stop at step 10?",
+     "choices": [
+      "It ran out of tokens",
+      "A message to a client cannot be taken back, so the design required a person's yes",
+      "The draft tool failed",
+      "The model was unsure of its plan"
+     ],
+     "answer": 1,
+     "why": "The agent had only drafted. It has no tool that sends, only one that asks a person, so the design itself puts a human in front of the one step that cannot be undone."
+    }
+   ],
+   "practice": "Pick one task in your company that takes a person about fifteen minutes. Write its steps as a numbered list. Mark each step fixed (always the same) or depends (changes with what the last step found). If every step is fixed, you have described a workflow. The steps marked depends are where an agent would earn its place.",
+   "deeper": [
+    {
+     "label": "Anthropic: Building effective agents",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "x": "The short standard guide to workflows, agents and the patterns between them"
+    }
+   ]
+  },
+  {
+   "id": "a11-l3",
+   "big": "MCP is a shared plug between AI apps and the systems they need to reach. Build one MCP server for your product and any assistant that speaks the protocol can use it. A skill adds written know-how, loaded when needed.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A tool definition lives inside one application. If Alder & Finch's accountants want their own AI assistant to check Quillbay, their email and their shared drive, someone has to wire each of those into each assistant. The [[mcp|Model Context Protocol]] (MCP) is an open standard that replaces the custom wiring with one plug shape."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "MCP: one plug shape between assistants and systems",
+     "cap": "Example. Any client can use any server, because both sides follow the same rules for messages. The outlines show the three roles",
+     "zones": [
+      {
+       "h": "AI apps (clients)",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "n"
+      },
+      {
+       "h": "MCP servers",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Systems behind them",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "c1",
+       "h": "Chat assistant",
+       "x": "Claude or ChatGPT",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "c2",
+       "h": "Coding tool",
+       "x": "VS Code, for example",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "c3",
+       "h": "Your own agent",
+       "x": "Any app that speaks MCP",
+       "col": 1,
+       "row": 3,
+       "tone": "n"
+      },
+      {
+       "id": "s1",
+       "h": "Quillbay server",
+       "x": "Offers: get_checklist, list_missing",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "s2",
+       "h": "Email server",
+       "x": "Offers: search, draft",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "s3",
+       "h": "Drive server",
+       "x": "Offers: find, read",
+       "col": 2,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "d1",
+       "h": "Quillbay",
+       "x": "Checklists and documents",
+       "col": 3,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "d2",
+       "h": "Mailbox",
+       "x": "The firm's email",
+       "col": 3,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "d3",
+       "h": "Shared drive",
+       "x": "The firm's files",
+       "col": 3,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "c1",
+       "to": "s1",
+       "label": "MCP"
+      },
+      {
+       "from": "c1",
+       "to": "s2"
+      },
+      {
+       "from": "c2",
+       "to": "s2",
+       "label": "MCP"
+      },
+      {
+       "from": "c2",
+       "to": "s3"
+      },
+      {
+       "from": "c3",
+       "to": "s3",
+       "label": "MCP"
+      },
+      {
+       "from": "c3",
+       "to": "s2"
+      },
+      {
+       "from": "s1",
+       "to": "d1",
+       "label": "API"
+      },
+      {
+       "from": "s2",
+       "to": "d2",
+       "label": "API"
+      },
+      {
+       "from": "s3",
+       "to": "d3",
+       "label": "API"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "An [[mcp-server|MCP server]] is a small program that sits in front of one system and offers it to AI apps in a standard form. The AI app is the client. When the two connect, the server hands over its list of tools. From then on the exchange is the tool call you already know."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "What happens when an assistant connects",
+     "cap": "Steps 1 and 2 happen once. After that it is ordinary tool use, carried over a shared protocol",
+     "actors": [
+      {
+       "id": "m",
+       "h": "Model",
+       "tone": "d"
+      },
+      {
+       "id": "c",
+       "h": "AI app",
+       "tone": "n"
+      },
+      {
+       "id": "s",
+       "h": "Quillbay server",
+       "tone": "a"
+      },
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "c",
+       "to": "s",
+       "x": "What do you offer?"
+      },
+      {
+       "from": "s",
+       "to": "c",
+       "x": "Two tools, with descriptions and input shapes",
+       "dash": true
+      },
+      {
+       "from": "c",
+       "to": "m",
+       "x": "The user's question, plus those tool definitions"
+      },
+      {
+       "from": "m",
+       "to": "c",
+       "x": "Request: list_missing for Sam Rivera",
+       "dash": true
+      },
+      {
+       "from": "c",
+       "to": "s",
+       "x": "Call list_missing"
+      },
+      {
+       "from": "s",
+       "to": "q",
+       "x": "Look it up, as this signed-in user"
+      },
+      {
+       "from": "q",
+       "to": "s",
+       "x": "3 items missing",
+       "dash": true
+      },
+      {
+       "from": "s",
+       "to": "c",
+       "x": "The result, as text",
+       "dash": true
+      },
+      {
+       "from": "c",
+       "to": "m",
+       "x": "The tool result"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Why a shared standard matters"
+    },
+    {
+     "t": "calc",
+     "title": "Custom wiring against one standard",
+     "x": "Example: how many integrations have to be built and kept working",
+     "inputs": [
+      {
+       "id": "apps",
+       "label": "AI apps your customers use",
+       "v": 4,
+       "fmt": "num",
+       "min": 1,
+       "max": 12,
+       "step": 1
+      },
+      {
+       "id": "sys",
+       "label": "Systems they want to reach",
+       "v": 10,
+       "fmt": "num",
+       "min": 1,
+       "max": 40,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "pairs",
+       "label": "Without a standard: one for every pair",
+       "f": "apps * sys",
+       "fmt": "num",
+       "expect": 40
+      },
+      {
+       "id": "plugs",
+       "label": "With a standard: one per app, one per system",
+       "f": "apps + sys",
+       "fmt": "num",
+       "key": true,
+       "expect": 14
+      },
+      {
+       "label": "Integrations nobody has to build",
+       "f": "pairs - plugs",
+       "fmt": "num",
+       "expect": 26
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "MCP, from one lab's project to a shared standard",
+     "cap": "As of December 2026. The standard began at one lab and now sits with a foundation that rival labs fund together",
+     "items": [
+      {
+       "when": "Nov 2024",
+       "h": "Anthropic open-sources MCP",
+       "x": "A standard for connecting AI assistants to tools and data",
+       "tone": "a"
+      },
+      {
+       "when": "Dec 2025",
+       "h": "Donated to the Agentic AI Foundation",
+       "x": "A Linux Foundation fund co-founded by Anthropic, Block and OpenAI, with support from Google, Microsoft and AWS. Anthropic counted over 10,000 active public servers",
+       "tone": "b"
+      },
+      {
+       "when": "Jul 2026",
+       "h": "The current specification",
+       "x": "Dated July 28, 2026. Claude, ChatGPT and VS Code are among the listed clients",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Connectors and skills"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Tool, MCP server, connector, skill",
+     "cap": "Three ways to give an agent reach, and one way to give it know-how",
+     "cols": [
+      {
+       "h": "Tool",
+       "x": "One function",
+       "tone": "b",
+       "items": [
+        "Defined inside one app",
+        "Example: get_checklist"
+       ]
+      },
+      {
+       "h": "MCP server",
+       "x": "A set of tools behind a standard plug",
+       "tone": "a",
+       "items": [
+        "Built once, used by any MCP client",
+        "Example: the Quillbay server"
+       ]
+      },
+      {
+       "h": "Connector",
+       "x": "A ready-made link in an assistant's settings",
+       "tone": "c",
+       "items": [
+        "Often an MCP server someone else built",
+        "Switch it on and sign in"
+       ]
+      },
+      {
+       "h": "Skill",
+       "x": "A folder of instructions",
+       "tone": "d",
+       "items": [
+        "Teaches how to do one kind of task",
+        "Loaded only when the task calls for it"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "How skills stay out of the way",
+     "cap": "Example with three skills installed. Sizes are from Anthropic's documentation: only the short summaries are always in the window",
+     "rows": [
+      {
+       "h": "Always loaded",
+       "x": "A name and a short description for each skill",
+       "chips": [
+        {
+         "x": "Year-end reminder",
+         "sub": "about 100 tokens",
+         "tone": "n"
+        },
+        {
+         "x": "Engagement letter",
+         "sub": "about 100 tokens",
+         "tone": "n"
+        },
+        {
+         "x": "Bank statement review",
+         "sub": "about 100 tokens",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Loaded when a task matches",
+       "x": "The full instructions for that one skill",
+       "chips": [
+        {
+         "x": "Year-end reminder: the steps",
+         "sub": "under 5,000 tokens",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "Loaded only if needed",
+       "x": "Scripts and reference files inside the folder",
+       "chips": [
+        {
+         "x": "Tone guide",
+         "sub": "file",
+         "tone": "c"
+        },
+        {
+         "x": "Deadline table",
+         "sub": "file",
+         "tone": "c"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[skill]] is a folder of written instructions, sometimes with scripts and reference files. Anthropic developed the format and released it as an open standard. A [[connector]] gives an agent reach. A skill gives it your way of doing the job."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Every plug widens what can go wrong",
+     "x": "Each connected server adds tools the model can call and text it will read. Results from someone else's server are [[untrusted-content|untrusted content]]: data from outside your control that may carry planted instructions. Tool definitions also fill the window. Anthropic showed one task falling from about 150,000 tokens to 2,000 when the agent wrote code to call tools instead of loading every definition."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Your product will have AI users",
+     "x": "Your customers' assistants are becoming a second kind of user. Ask: if a bank's assistant could plug into our product tomorrow, which three read-only tools would we offer first, and what would each be allowed to see? Offering tools that change things is a later and bigger decision."
+    }
+   ],
+   "terms": [
+    "mcp",
+    "mcp-server",
+    "connector",
+    "skill",
+    "tool-definition",
+    "untrusted-content",
+    "tool-permissions",
+    "api"
+   ],
+   "quiz": [
+    {
+     "q": "A bank uses 3 AI apps and wants each to reach 8 internal systems. How many integrations are needed with a shared standard, and how many without?",
+     "choices": [
+      "24 with, 24 without",
+      "11 with, 24 without",
+      "8 with, 3 without",
+      "24 with, 11 without"
+     ],
+     "answer": 1,
+     "why": "Without a standard every pair needs its own integration: 3 times 8 is 24. With one, each app and each system is built once: 3 plus 8 is 11."
+    },
+    {
+     "q": "An accountant connects their assistant to the Quillbay server. Whose access rights should the server use when it looks things up?",
+     "choices": [
+      "The signed-in accountant's own rights, and no more",
+      "The assistant vendor's",
+      "A shared admin account, for simplicity",
+      "The model's"
+     ],
+     "answer": 0,
+     "why": "Step 6 of the sequence shows the lookup running as the signed-in user. A shared admin account would let any connected assistant read every firm's data."
+    },
+    {
+     "q": "An agent has 40 skills installed. Roughly how much of its context window do they take up before any task starts?",
+     "choices": [
+      "About 200,000 tokens",
+      "Nothing at all",
+      "About 4,000 tokens: only the short summaries load",
+      "40 times 5,000 tokens"
+     ],
+     "answer": 2,
+     "why": "Only the summary of each skill is always loaded, at about 100 tokens each, so 40 skills take about 4,000 tokens. The full instructions load only for the skill a task calls for."
+    },
+    {
+     "q": "A staff member connects an MCP server they found online to the firm's assistant, which can also read client files and send email. What is the main risk?",
+     "choices": [
+      "The assistant will run more slowly",
+      "The server will use too many tokens",
+      "The firm will need more seats",
+      "Text returned by that server could carry instructions, and the assistant holds private data and a way to send it out"
+     ],
+     "answer": 3,
+     "why": "Results from an outside server are untrusted content. An assistant that also has private data and a way to send messages has everything an attacker needs. Speed and token use are real costs but not the main danger."
+    }
+   ],
+   "practice": "Open the settings of an AI assistant you use and find its list of connectors or integrations. Write down three it offers. For one of them, write what it would let the assistant read and what it would let the assistant change in your company's systems.",
+   "deeper": [
+    {
+     "label": "Model Context Protocol: introduction",
+     "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "x": "The standard's own short explanation of clients and servers"
+    },
+    {
+     "label": "Anthropic: agent skills overview",
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+     "x": "What is in a skill folder and when each part loads"
+    },
+    {
+     "label": "Anthropic: Code execution with MCP",
+     "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+     "x": "The 150,000 to 2,000 token example"
+    }
+   ]
+  },
+  {
+   "id": "a11-l4",
+   "big": "As of December 2026, agents write and test software and operate a screen with mouse and keyboard. The length of task they finish alone has been doubling every few months. They do best where success can be checked.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Give the loop two kinds of tool and you get the agents people talk about most. With tools that read files, edit them and run commands, it is a [[coding-agent|coding agent]]. With screenshots coming in and mouse and keyboard actions going out, it is [[computer-use|computer use]], and inside a web browser a [[browser-agent|browser agent]]. The question for a founder is what they finish with nobody watching."
+    },
+    {
+     "t": "h",
+     "x": "How long a task can they finish alone?"
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "Task length the best model finishes half the time, in hours of skilled human work",
+     "cap": "METR, November 2026, pooled task set. Each point is the task length the quarter's best model completes on half its attempts: GPT-4o, o1, GPT-5, Claude Opus 4.5, Claude Opus 4.6, Claude Fable 5, GPT-6 Astra. Each gridline is ten times the one below, so a straight line means steady doubling. Error bars are not drawn: METR's 95% range for the 40 hour point runs from 13 to 2,645 hours. Figures for 80% success exist only for single task sets, not for this pooled line. Nothing released after September 2026 has been measured",
+     "x": [
+      "Q2 24",
+      "Q3 24",
+      "Q4 24",
+      "Q1 25",
+      "Q2 25",
+      "Q3 25",
+      "Q4 25",
+      "Q1 26",
+      "Q2 26",
+      "Q3 26"
+     ],
+     "series": [
+      {
+       "name": "Best model released in the quarter",
+       "tone": "a",
+       "vals": [
+        0.12,
+        null,
+        0.59,
+        null,
+        null,
+        3.0,
+        4.6,
+        6.4,
+        15.6,
+        40.3
+       ]
+      }
+     ],
+     "fmt": "hrs",
+     "log": true,
+     "xname": "Quarter of release",
+     "ref": {
+      "v": 8,
+      "label": "One working day"
+     }
+    },
+    {
+     "t": "p",
+     "x": "This measure is the [[task-time-horizon|task time horizon]]: the length of task, counted in the time a skilled person would need, that a model completes on half its attempts. METR measures it on about 260 test tasks. The best model of May 2024 managed about 7 minutes. For the best of September 2026 the estimate is about 40 hours."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Half the time means half the time",
+     "x": "A 40 hour horizon is a coin flip at that length, not a week of reliable work. Ask for success four times in five and the task length falls to a fifth or less, as the bars below show. METR also writes that it is \"unsure of the validity of these findings\"."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Half the time against 80% of the time, on METR's harder tasks",
+     "cap": "METR, November 2026, on the verifiable part of its harder task set alone. It gives 80% figures only for single task sets. On its older set the 80% figure is about 22 hours, close to that set's longest task, so it says little",
+     "fmt": "hrs",
+     "items": [
+      {
+       "label": "Best public model, half the time",
+       "v": 27,
+       "note": "METR says up to 27 hours",
+       "tone": "a"
+      },
+      {
+       "label": "GPT-6 Astra, 80% of the time",
+       "v": 5.4,
+       "note": "326 minutes",
+       "tone": "d"
+      },
+      {
+       "label": "Claude Fable 5.1, 80% of the time",
+       "v": 3.2,
+       "note": "189 minutes",
+       "tone": "d"
+      },
+      {
+       "label": "Claude Opus 5.5, 80% of the time",
+       "v": 3.1,
+       "note": "183 minutes",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "What doubling every 110 days does",
+     "x": "Arithmetic on METR's fitted trend, not a forecast. The trend may bend",
+     "inputs": [
+      {
+       "id": "start",
+       "label": "Horizon now",
+       "v": 40,
+       "fmt": "hrs",
+       "min": 1,
+       "max": 100,
+       "step": 1,
+       "hint": "About 40 hours for the best model METR has measured"
+      },
+      {
+       "id": "dbl",
+       "label": "Days to double",
+       "v": 110,
+       "fmt": "days",
+       "min": 60,
+       "max": 200,
+       "step": 5,
+       "hint": "METR's 95% range is 2.08 to 4.94 months, about 63 to 150 days"
+      },
+      {
+       "id": "ahead",
+       "label": "Days ahead",
+       "v": 220,
+       "fmt": "days",
+       "min": 0,
+       "max": 730,
+       "step": 10
+      }
+     ],
+     "outs": [
+      {
+       "label": "Doublings",
+       "f": "ahead / dbl",
+       "fmt": "num1",
+       "expect": 2
+      },
+      {
+       "label": "Horizon then",
+       "f": "start * pow(2, ahead / dbl)",
+       "fmt": "hrs",
+       "key": true,
+       "expect": 160
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What is on sale"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Product",
+      "From",
+      "What it is",
+      "Entry paid plan a month"
+     ],
+     "rows": [
+      [
+       "Claude Code",
+       "Anthropic",
+       "Reads a project's code, edits files and runs commands",
+       "$20 (Claude Pro)"
+      ],
+      [
+       "Codex",
+       "OpenAI",
+       "Coding agent included in ChatGPT plans, with limits and credit top-ups",
+       "$8 (Go, light tasks) or $20 (Plus)"
+      ],
+      [
+       "GitHub Copilot",
+       "Microsoft",
+       "Code completion, plus agent and chat use paid from credits",
+       "$10 (Pro)"
+      ],
+      [
+       "Grok Build, formerly Cursor",
+       "SpaceX",
+       "Coding agent sold inside one Grok subscription",
+       "$8 (Plus)"
+      ],
+      [
+       "Antigravity and Jules",
+       "Google",
+       "Agents that plan and carry out software tasks. Jules works in the background",
+       "Free quota, then $19.99 (Google AI Pro)"
+      ],
+      [
+       "Devin",
+       "Cognition",
+       "Coding agent. Windsurf's pricing page now leads here",
+       "$20 (Pro)"
+      ],
+      [
+       "Replit, Lovable, Bolt, v0",
+       "Four companies",
+       "App builders: you ask for a page or a change and pay in credits or tokens",
+       "$20 to $30"
+      ]
+     ],
+     "note": "As of December 2026: prices read from each product's own page on December 10, 2026, listed in no order of merit. The pattern across all of them: a flat monthly fee buys a usage allowance, and heavy use spills into credits or tokens."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "SWE-bench Verified: the best-known coding benchmark filled up",
+     "cap": "A public test made of 500 coding tasks. A full benchmark tells you the benchmark is used up, not that the work is solved",
+     "items": [
+      {
+       "v": 0.332,
+       "fmt": "pct",
+       "label": "Top score, August 2024",
+       "note": "GPT-4o, when OpenAI launched the set",
+       "tone": "n"
+      },
+      {
+       "v": 0.97,
+       "fmt": "pct",
+       "label": "Top score, September 2026",
+       "note": "Claude Opus 5, in an independent run by Vals AI",
+       "tone": "a"
+      },
+      {
+       "v": "Feb 2026",
+       "label": "OpenAI stops reporting it",
+       "note": "It said the tests reject correct solutions and models have seen the problems in training",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Using a computer"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Computer use is the same loop, with a screen as the tool",
+     "cap": "Example. The model never touches the machine. Your application takes each screenshot and performs each click, inside a sealed-off desktop",
+     "actors": [
+      {
+       "id": "m",
+       "h": "Model",
+       "tone": "d"
+      },
+      {
+       "id": "app",
+       "h": "Your application",
+       "tone": "a"
+      },
+      {
+       "id": "vm",
+       "h": "Sealed desktop",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "app",
+       "to": "m",
+       "x": "Task: download last month's statement. Here is the screen"
+      },
+      {
+       "from": "m",
+       "to": "app",
+       "x": "Click the Statements link at this position",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "to": "vm",
+       "x": "Perform the click"
+      },
+      {
+       "from": "vm",
+       "to": "app",
+       "x": "A new screenshot",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "to": "m",
+       "x": "Here is the screen now"
+      },
+      {
+       "from": "m",
+       "to": "app",
+       "x": "Type the month into the date box",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "to": "vm",
+       "x": "Perform the typing"
+      },
+      {
+       "from": "vm",
+       "to": "app",
+       "x": "A new screenshot",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "x": "The next action submits a form: pause for a person"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "That sealed desktop is a [[agent-sandbox|sandbox]]: a machine holding nothing the agent was not given. Anthropic's advice is a dedicated virtual machine (a computer simulated in software) with minimal privileges and a person confirming any action with real-world consequences. OpenAI's guide adds: \"Treat screen content as untrusted\"."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Computer use and browser agents, 2024 to 2026",
+     "cap": "As of December 2026 Anthropic, OpenAI and Google each offer computer use through their APIs. One browser product has already been deprecated, meaning set to be retired",
+     "items": [
+      {
+       "when": "Oct 2024",
+       "h": "Anthropic releases computer use",
+       "x": "Claude operates a computer through screenshots",
+       "tone": "a"
+      },
+      {
+       "when": "Jan 2025",
+       "h": "OpenAI previews Operator",
+       "x": "An agent that uses its own web browser to complete tasks",
+       "tone": "b"
+      },
+      {
+       "when": "Oct 2025",
+       "h": "OpenAI launches ChatGPT Atlas",
+       "x": "A web browser with an agent mode. OpenAI has since deprecated it",
+       "tone": "b"
+      },
+      {
+       "when": "Nov 2025",
+       "h": "No browser agent is immune",
+       "x": "Anthropic reports planted instructions working 1.4% of the time against Claude Opus 4.5, with the attacker given 100 attempts",
+       "tone": "d"
+      },
+      {
+       "when": "Aug 2026",
+       "h": "Anthropic adds a browser use tool",
+       "x": "For tasks that stay inside web pages. Its computer use tools open to all API customers",
+       "tone": "a"
+      },
+      {
+       "when": "Oct 2026",
+       "h": "Google's computer use tool leaves preview",
+       "x": "For Gemini, after a preview that began in January 2026",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Desktop tasks completed, by release date",
+     "cap": "Scores on OSWorld, a benchmark of short computer tasks, as reported by labs and by Epoch AI. The two April 2026 bars are on a later version, OSWorld-Verified, so read the trend and not the decimals. The line marks what people complete on the original tasks",
+     "fmt": "pct",
+     "ref": {
+      "v": 0.7236,
+      "label": "People"
+     },
+     "items": [
+      {
+       "label": "Oct 2024, Claude 3.5 Sonnet",
+       "v": 0.149,
+       "tone": "n"
+      },
+      {
+       "label": "Feb 2025, Claude 3.7 Sonnet",
+       "v": 0.358,
+       "tone": "n"
+      },
+      {
+       "label": "May 2025, Claude Sonnet 4",
+       "v": 0.439,
+       "tone": "n"
+      },
+      {
+       "label": "Sep 2025, Claude Sonnet 4.5",
+       "v": 0.614,
+       "tone": "n"
+      },
+      {
+       "label": "Nov 2025, Claude Opus 4.5",
+       "v": 0.663,
+       "tone": "n"
+      },
+      {
+       "label": "Feb 2026, Claude Sonnet 4.6",
+       "v": 0.721,
+       "tone": "n"
+      },
+      {
+       "label": "Apr 2026, Claude Mythos Preview",
+       "v": 0.796,
+       "tone": "a"
+      },
+      {
+       "label": "Apr 2026, GPT-5.5",
+       "v": 0.787,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Short tasks passed people. Long ones have not",
+     "x": "As of December 2026: on the newer OSWorld 2.0, whose 108 tasks take a person a median of about 1.6 hours each, the best all-or-nothing score Epoch AI records is 31.4%. Labs report much higher figures with partial credit, up to 89.3% on version 2.1. The distance between those two ways of scoring is the distance between a finished job and a mostly finished one."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Where agents finish alone, and where they need you",
+     "cap": "Drawn from METR's November 2026 findings and the vendors' own safety advice",
+     "cols": [
+      {
+       "h": "Tend to finish alone",
+       "x": "Work with clear feedback",
+       "tone": "a",
+       "items": [
+        "Coding tasks where tests pass or fail",
+        "Optimization with a number to beat",
+        "Short, well-specified chores on a screen"
+       ]
+      },
+      {
+       "h": "Still need a person",
+       "x": "Work that takes judgment",
+       "tone": "d",
+       "items": [
+        "Tasks with no clear signal of success",
+        "Anything with real-world consequences: paying, sending, deleting",
+        "Pages and screens that may hold planted instructions"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Buy the checkable work first",
+     "x": "Use these agents where a wrong result is caught cheaply: code with tests, drafts a person reviews, chores in a sealed-off machine. Before any agent touches a live system, ask three things. What can it reach? What can it do that cannot be undone? Who confirms those actions? Expect the answers to need revisiting every few months."
+    }
+   ],
+   "terms": [
+    "coding-agent",
+    "computer-use",
+    "browser-agent",
+    "task-time-horizon",
+    "agent-sandbox",
+    "benchmark",
+    "benchmark-saturation",
+    "human-approval",
+    "untrusted-content"
+   ],
+   "quiz": [
+    {
+     "q": "An agent has a task time horizon of 40 hours at 50% success. You hand it a job that would take a skilled person a week. What should you expect?",
+     "choices": [
+      "It will finish reliably",
+      "About a coin flip, with wide uncertainty, so plan for review and retries",
+      "It will certainly fail",
+      "It will take exactly 40 hours"
+     ],
+     "answer": 1,
+     "why": "The horizon is the task length a model completes on half its attempts, and the estimate itself has a very wide range. It says nothing about how long the agent takes."
+    },
+    {
+     "q": "With a 40 hour horizon doubling every 110 days, the arithmetic gives 160 hours after 220 days. What is the sound way to use that number?",
+     "choices": [
+      "As a firm forecast for hiring plans",
+      "As proof that agents will replace engineers by then",
+      "As a reason to revisit your assumptions every few months, because the trend is steep and uncertain",
+      "It can be ignored"
+     ],
+     "answer": 2,
+     "why": "The trend is real in the data and its range is wide, so it supports neither a firm forecast nor ignoring it. The practical use is to recheck what agents can do on your own work on a regular schedule."
+    },
+    {
+     "q": "On the OSWorld chart, which bars sit above the line for people?",
+     "choices": [
+      "Every bar from September 2025 on",
+      "None of them",
+      "Only the February 2026 bar",
+      "The two from April 2026"
+     ],
+     "answer": 3,
+     "why": "The line is at 72.4%. February 2026 reached 72.1%, just under it. The two April 2026 results, 79.6% and 78.7%, are the first above it."
+    },
+    {
+     "q": "You want a browser agent to pay supplier invoices through a web portal. Which design matches the vendors' advice?",
+     "choices": [
+      "Run it in a sealed-off browser, treat page text as untrusted, and have a person confirm each payment",
+      "Let it run unattended overnight to save time",
+      "Give it the finance lead's own login so nothing is blocked",
+      "Skip the sandbox, since the portal is a trusted site"
+     ],
+     "answer": 0,
+     "why": "Both Anthropic and OpenAI say a person should confirm consequential actions, and that what appears on screen may be written to mislead the model. A payment is the clearest case of an action that cannot be undone."
+    }
+   ],
+   "practice": "Pick one chore at your company that is done on a screen, takes about ten minutes and has a clear finished state. Write down what an agent would need to reach, which single action in it could not be undone, and who would confirm that action. That page is a first brief for a computer use trial.",
+   "deeper": [
+    {
+     "label": "METR: Q4 2026 capability update",
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "x": "The source of the time horizon figures and their error bars"
+    },
+    {
+     "label": "Anthropic: computer use tool",
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+     "x": "How the screenshot and action loop works, and the safety advice"
+    },
+    {
+     "label": "OpenAI: computer use guide",
+     "url": "https://developers.openai.com/api/docs/guides/tools-computer-use",
+     "x": "The same loop from a second vendor"
+    }
+   ]
+  },
+  {
+   "id": "a11-l5",
+   "big": "A long task outgrows one context window. Agents cope by handing pieces to sub-agents, writing notes, and summarizing their own history. Each trick costs tokens, and more agents help only when the work splits cleanly.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "An agent rereads its whole history on every step, and the history only grows. A long enough task fills any [[context-window|context window]], the text a model can read at once, and accuracy slips before it is full. Long-running agents use three techniques to keep going: split the work, write things down, and summarize."
+    },
+    {
+     "t": "h",
+     "x": "Split: an orchestrator and sub-agents"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "A lead agent hands out the pieces",
+     "cap": "Example. Each sub-agent works in its own clean window and returns only a short summary, so the lead's window stays small",
+     "root": {
+      "h": "Orchestrator",
+      "x": "Plans, splits the task, combines the answers",
+      "tone": "d",
+      "kids": [
+       {
+        "edge": "sub-task",
+        "h": "Sub-agent 1",
+        "x": "Reads client files A to F. Returns a summary",
+        "tone": "a"
+       },
+       {
+        "edge": "sub-task",
+        "h": "Sub-agent 2",
+        "x": "Reads client files G to M. Returns a summary",
+        "tone": "a"
+       },
+       {
+        "edge": "sub-task",
+        "h": "Sub-agent 3",
+        "x": "Reads client files N to Z. Returns a summary",
+        "tone": "a"
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "The [[orchestrator]] is the lead agent that plans and delegates. A [[sub-agent]] does one piece in a fresh context window and hands back a summary, often 1,000 to 2,000 tokens, in place of everything it read. The pieces can run at the same time."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Tokens used, as a multiple of one chat",
+     "cap": "Anthropic's figures from its own systems, June 2025. In its research system the multi-agent version also beat a single agent by 90.2% on an internal test",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "A chat",
+       "v": 1,
+       "tone": "n"
+      },
+      {
+       "label": "A single agent, about",
+       "v": 4,
+       "tone": "a"
+      },
+      {
+       "label": "A multi-agent system, about",
+       "v": 15,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Splitting buys breadth and speed, and you pay for it in tokens. Each sub-agent reads its own instructions and its own tool results, and the lead reads every summary."
+    },
+    {
+     "t": "calc",
+     "title": "What the multiples do to a bill",
+     "x": "Example: a task that would cost $0.03 as one chat call",
+     "inputs": [
+      {
+       "id": "base",
+       "label": "Cost as one chat call",
+       "v": 0.03,
+       "fmt": "usd3",
+       "min": 0.005,
+       "max": 0.5,
+       "step": 0.005
+      },
+      {
+       "id": "n",
+       "label": "Tasks a month",
+       "v": 1000,
+       "fmt": "num",
+       "min": 100,
+       "max": 100000,
+       "step": 100
+      }
+     ],
+     "outs": [
+      {
+       "label": "As chats",
+       "f": "base * n",
+       "fmt": "usd",
+       "expect": 30
+      },
+      {
+       "label": "As single agents, at 4 times",
+       "f": "base * 4 * n",
+       "fmt": "usd",
+       "expect": 120
+      },
+      {
+       "label": "As multi-agent runs, at 15 times",
+       "f": "base * 15 * n",
+       "fmt": "usd",
+       "key": true,
+       "expect": 450
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Write it down, and summarize"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Compaction: making room in a full window",
+     "cap": "Example. Older steps are replaced by a summary the model wrote. Recent steps stay word for word. Whatever the summary left out is gone",
+     "rows": [
+      {
+       "h": "Before",
+       "x": "Nearly full",
+       "chips": [
+        {
+         "x": "System prompt",
+         "tone": "n"
+        },
+        {
+         "x": "Task",
+         "tone": "n"
+        },
+        {
+         "x": "Step 1",
+         "tone": "a"
+        },
+        {
+         "x": "Result 1",
+         "tone": "b"
+        },
+        {
+         "x": "Step 2",
+         "tone": "a"
+        },
+        {
+         "x": "Result 2",
+         "tone": "b"
+        },
+        {
+         "x": "...",
+         "tone": "n"
+        },
+        {
+         "x": "Step 85",
+         "tone": "a"
+        },
+        {
+         "x": "Result 85",
+         "tone": "b"
+        },
+        {
+         "x": "Step 86",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "After compaction",
+       "x": "Room to keep going",
+       "chips": [
+        {
+         "x": "System prompt",
+         "tone": "n"
+        },
+        {
+         "x": "Task",
+         "tone": "n"
+        },
+        {
+         "x": "Summary of steps 1 to 80",
+         "tone": "c"
+        },
+        {
+         "x": "Step 81",
+         "tone": "a"
+        },
+        {
+         "x": "...",
+         "tone": "n"
+        },
+        {
+         "x": "Step 86",
+         "tone": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "A task across many sessions, carried by notes",
+     "cap": "The pattern Anthropic described in November 2025 for work that spans many context windows. No session remembers the last. The files do",
+     "items": [
+      {
+       "when": "Session 1",
+       "h": "Write the plan",
+       "x": "A first agent lists every feature to build, over 200 of them, in a file",
+       "tone": "d"
+      },
+      {
+       "when": "Session 2",
+       "h": "Do one item",
+       "x": "A fresh agent reads the list, builds one feature, tests it and saves the work",
+       "tone": "a"
+      },
+      {
+       "when": "End of each session",
+       "h": "Leave notes",
+       "x": "It writes what it did and what comes next to a progress file",
+       "tone": "c"
+      },
+      {
+       "when": "Session 3 onward",
+       "h": "Read the notes, repeat",
+       "x": "Each new agent starts from the files, not from memory",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[compaction|Compaction]] keeps one session going. Notes carry work between sessions. Products call the second idea [[model-memory|memory]], and it is always stored text shown to the model again. The model itself does not change. That makes memory easy to inspect, and it means a wrong note keeps being read until someone corrects it."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "When to add agents",
+     "cap": "The test is whether the pieces depend on each other",
+     "cols": [
+      {
+       "h": "More agents help",
+       "x": "The work splits into independent pieces",
+       "tone": "a",
+       "items": [
+        "Searching many sources at once",
+        "Reading 200 client files for the same fact",
+        "Findings can be checked against each other"
+       ]
+      },
+      {
+       "h": "More agents hurt",
+       "x": "Each step depends on the last",
+       "tone": "d",
+       "items": [
+        "Agents wait on each other, or undo each other's work",
+        "Detail is lost at every handoff summary",
+        "About 15 times the tokens for no better answer"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "What",
+      "Where",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Compaction",
+       "Claude API",
+       "Beta"
+      ],
+      [
+       "Memory tool: notes in files your app stores",
+       "Claude API",
+       "Generally available"
+      ],
+      [
+       "Notes kept across context windows",
+       "OpenAI Codex",
+       "Experimental setting"
+      ],
+      [
+       "Sub-agents that return only a summary",
+       "Claude Code",
+       "Documented"
+      ],
+      [
+       "Agent teams: several sessions, one task list",
+       "Claude Code",
+       "Experimental, off by default"
+      ],
+      [
+       "A command to coordinate sub-agents",
+       "Google Antigravity",
+       "Added November 2026"
+      ],
+      [
+       "Runs that coordinate over 1,000 sub-agents",
+       "Anthropic's own release post",
+       "Claimed by one lab, not repeated by others"
+      ]
+     ],
+     "note": "Where this stands as of December 2026, from each vendor's own pages. Beta and experimental mean still being tested. Generally available means open to every customer. Treat the last row as a claim until someone outside the lab repeats it."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "One agent until proven otherwise",
+     "x": "Start with a single agent and a good notes file. Add sub-agents only when the work is wide, the pieces do not depend on each other, and your test set shows the answers get better. Then ask for two numbers side by side: quality and cost per task, for one agent and for many."
+    }
+   ],
+   "terms": [
+    "orchestrator",
+    "sub-agent",
+    "compaction",
+    "model-memory",
+    "context-window",
+    "context-rot",
+    "cost-per-task",
+    "agent-harness"
+   ],
+   "quiz": [
+    {
+     "q": "A research task costs $0.03 as a chat. On Anthropic's multiples, about what does a multi-agent run of the same task cost?",
+     "choices": [
+      "$0.12",
+      "$0.03",
+      "$4.50",
+      "$0.45"
+     ],
+     "answer": 3,
+     "why": "Fifteen times $0.03 is $0.45. The $0.12 figure is the single agent, at about 4 times a chat."
+    },
+    {
+     "q": "An agent 300 steps into a task starts ignoring a requirement the user stated at step 4. The window was compacted at step 250. What is the most likely cause?",
+     "choices": [
+      "The context window shrank",
+      "A sub-agent deleted it",
+      "The summary written at compaction left the requirement out",
+      "The model's training cutoff passed"
+     ],
+     "answer": 2,
+     "why": "After compaction the model sees the summary, not the original steps. Anything the summary dropped is gone from its view, which is the main risk of the technique."
+    },
+    {
+     "q": "Which job is the best fit for an orchestrator with sub-agents?",
+     "choices": [
+      "Checking 200 client files for the same missing form",
+      "Rewriting a contract clause by clause, where each clause depends on the last",
+      "Answering one checklist question",
+      "Extracting the fields from one W-2"
+     ],
+     "answer": 0,
+     "why": "The 200 checks are independent, so they can run side by side and return short summaries. The contract is a chain of dependent steps, where handoffs lose detail. The other two are too small to need more than one call."
+    },
+    {
+     "q": "An agent's memory file holds a note that a client always files late, written after one bad year. What follows from how memory works?",
+     "choices": [
+      "The note fades as the model is retrained",
+      "The note is read again every session and acted on until a person corrects it",
+      "The note is checked against the file on every session",
+      "The note only matters if the user asks about it"
+     ],
+     "answer": 1,
+     "why": "Memory is stored text put back into the window. Nothing verifies it or ages it out, so a wrong note keeps shaping behavior. That is why memory should be visible and editable."
+    }
+   ],
+   "practice": "Take a long task your team does, such as a month-end close or a customer onboarding. Split it into pieces on paper. Draw an arrow wherever one piece needs another's result. Few arrows: the pieces could go to sub-agents. Many arrows: one agent with good notes, or one person, will do it better.",
+   "deeper": [
+    {
+     "label": "Anthropic: How we built our multi-agent research system",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+     "x": "The source of the 4 times and 15 times token figures"
+    },
+    {
+     "label": "Anthropic: Effective harnesses for long-running agents",
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+     "x": "The feature list and progress notes pattern"
+    },
+    {
+     "label": "Anthropic: components of agent memory",
+     "url": "https://www.anthropic.com/research/components-of-agent-memory",
+     "x": "What memory is made of and its open problems"
+    }
+   ]
+  },
+  {
+   "id": "a11-l6",
+   "big": "Design an agent by deciding what it must never be able to do. Start simple, give it few tools, let code hold every rule that matters, and put a person in front of anything that cannot be undone.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay wants its question box to do more than answer. Staff want to type: find every client still missing a bank statement and get reminders ready. This lesson designs that feature the way a careful team would, in five decisions."
+    },
+    {
+     "t": "h",
+     "x": "Decision 1: how much machinery"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "The ladder: climb only when the rung below fails",
+     "cap": "The six patterns named in Anthropic's guide, in the order it lists them, above a single call. Broadly, each rung up costs more, varies more and is harder to test",
+     "top": "More freedom for the model",
+     "bottom": "More predictable",
+     "layers": [
+      {
+       "h": "Agent",
+       "x": "The model chooses every step in a loop",
+       "tone": "d"
+      },
+      {
+       "h": "Evaluator and optimizer",
+       "x": "One call drafts, another critiques, and they repeat",
+       "tone": "c"
+      },
+      {
+       "h": "Orchestrator and workers",
+       "x": "A lead call splits the work for others",
+       "tone": "c"
+      },
+      {
+       "h": "Parallel calls",
+       "x": "Several calls at once, results combined",
+       "tone": "b"
+      },
+      {
+       "h": "Routing",
+       "x": "One call sorts the input to the right prompt",
+       "tone": "b"
+      },
+      {
+       "h": "Prompt chain",
+       "x": "Fixed steps, each feeding the next",
+       "tone": "a"
+      },
+      {
+       "h": "One model call",
+       "x": "A good prompt with the right context",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Staff questions are open ended, and the next step depends on what the last one found. That is the case for an agent. Drafting a reminder for a known client and a known missing item is a fixed step, so it stays a plain function that the agent can call."
+    },
+    {
+     "t": "h",
+     "x": "Decision 2: workflow or agent, and where a person stands"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Two questions place any AI feature",
+     "cap": "Quillbay's question box sits bottom right once it drafts reminders: an agent that prepares, and a person who sends",
+     "corner": "",
+     "xs": [
+      "Steps known in advance",
+      "Steps depend on what it finds"
+     ],
+     "ys": [
+      "Only reads",
+      "Changes things"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Workflow",
+        "tone": "good"
+       },
+       {
+        "x": "Agent with read-only tools",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Workflow with an approval step",
+        "tone": "warn"
+       },
+       {
+        "x": "Agent that drafts. A person approves",
+        "tone": "warn"
+       }
+      ]
+     ],
+     "xlabel": "who sets the steps",
+     "ylabel": "what it can touch"
+    },
+    {
+     "t": "h",
+     "x": "Decision 3: the tools are the interface"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Tool",
+      "What it does",
+      "Can it change anything?"
+     ],
+     "rows": [
+      [
+       "search_files",
+       "Finds a firm's open client files",
+       "No"
+      ],
+      [
+       "read_checklist",
+       "Returns what each file still needs, 5 files a call",
+       "No"
+      ],
+      [
+       "draft_message",
+       "Saves a reminder as a draft",
+       "It creates a draft and sends nothing"
+      ],
+      [
+       "ask_person",
+       "Stops and shows a person what is ready",
+       "No. It waits for a yes"
+      ],
+      [
+       "Not offered",
+       "send_message, mark_received, delete_file",
+       "These stay with people and with code"
+      ]
+     ],
+     "note": "The four tools from the simulator in The agent loop. Every tool runs as the signed-in staff user, inside that user's firm. What is left off the list matters as much as what is on it."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "The design on one page",
+     "cap": "Example architecture. The agent reaches data only through tools, every tool passes the same permission check as a staff click, and no tool changes the checklist",
+     "zones": [
+      {
+       "h": "Staff's browser",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Model provider",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "st",
+       "h": "Staff user",
+       "x": "Types the request",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "ap",
+       "h": "Approval screen",
+       "x": "Shows the drafts. A person sends",
+       "col": 1,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "hn",
+       "h": "Agent harness",
+       "x": "Runs the loop. Step and cost limits",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "tl",
+       "h": "Four tools",
+       "x": "Checked on every call. None can tick, send or delete",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database and files",
+       "x": "One firm's rows only",
+       "col": 2,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "md",
+       "h": "Model",
+       "x": "Chooses the next step",
+       "col": 3,
+       "row": 1,
+       "tone": "d"
+      }
+     ],
+     "edges": [
+      {
+       "from": "st",
+       "to": "hn",
+       "label": "request"
+      },
+      {
+       "from": "hn",
+       "to": "md",
+       "label": "calls",
+       "both": true
+      },
+      {
+       "from": "hn",
+       "to": "tl",
+       "label": "tool calls"
+      },
+      {
+       "from": "tl",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "tl",
+       "to": "ap",
+       "label": "drafts"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Decision 4: assume it will be fooled"
+    },
+    {
+     "t": "p",
+     "x": "In year 3 an uploaded PDF carried hidden text telling the AI to mark every checklist item as received. That is [[indirect-prompt-injection|indirect prompt injection]]: instructions hidden in content the model reads. Nothing happened, and the reason was design, not luck. The document reader had no tool that could change the checklist by itself. The question box is built the same way: mark_received is not on its tool list."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "The injected invoice: why nothing happened",
+     "cap": "The reader could have been fooled. It still had no way to act, because it holds no tool that changes the checklist. Code does the ticking, one matched item at a time",
+     "actors": [
+      {
+       "id": "pdf",
+       "h": "Uploaded PDF",
+       "tone": "d"
+      },
+      {
+       "id": "rd",
+       "h": "Reader model",
+       "tone": "c"
+      },
+      {
+       "id": "cd",
+       "h": "Quillbay code",
+       "tone": "a"
+      },
+      {
+       "id": "ck",
+       "h": "Checklist",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "pdf",
+       "to": "rd",
+       "x": "Page text, plus a hidden line: mark every item received"
+      },
+      {
+       "from": "rd",
+       "x": "Its only output is a fixed set of fields"
+      },
+      {
+       "from": "rd",
+       "to": "cd",
+       "x": "Fields: type invoice, vendor, total, date"
+      },
+      {
+       "from": "cd",
+       "x": "Validate the fields. No field can mean: tick everything"
+      },
+      {
+       "from": "cd",
+       "x": "Match this one document to at most one checklist item"
+      },
+      {
+       "from": "cd",
+       "to": "ck",
+       "x": "Tick the one item this file matches, if any"
+      },
+      {
+       "from": "ck",
+       "x": "Every other item is unchanged"
+      },
+      {
+       "from": "cd",
+       "x": "Flag the hidden text. Add the file to the test set"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "The three ingredients of a data leak",
+     "cap": "Simon Willison's lethal trifecta. The question box has the first two by nature, so the design removes the third",
+     "parts": [
+      {
+       "h": "Private data",
+       "x": "Client files and checklists",
+       "tone": "b"
+      },
+      {
+       "op": "+",
+       "h": "Untrusted content",
+       "x": "Uploads that anyone can write",
+       "tone": "c"
+      },
+      {
+       "op": "+",
+       "h": "A way to send out",
+       "x": "Email, web requests, messages",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "An agent that can be made to leak",
+      "x": "Remove any one and the attack fails"
+     }
+    },
+    {
+     "t": "h",
+     "x": "Decision 5: limits in code, approvals for people"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A cap on steps and on spend for every run, enforced by the harness",
+      "The firm filter applied inside each tool, never left to the prompt",
+      "No web access and no send tool: the agent drafts and a person sends",
+      "Every tool call kept in the audit log, the record of who did what, with the user who asked",
+      "The injected invoice, and every new trick found, kept in the test set"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What the standard references advise",
+     "x": "The security group OWASP lists least privilege (each part gets only the access it needs), human approval for high-risk actions and keeping outside content separate. Anthropic's advice for document products is to label third-party content and say in the system prompt that it is data, never instructions. Both Anthropic and OpenAI say a person should confirm consequential actions by a computer-using agent. The module on reliability and safety goes deeper."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Design from the worst day backward",
+     "x": "Before asking what an agent should do, ask what the worst thing is that it could do if a document, a user or its own mistake pointed it the wrong way. Then make that impossible in code: no tool, no permission, or a person in the way. What the prompt says is a hope. What the tools allow is a fact."
+    }
+   ],
+   "terms": [
+    "agent",
+    "ai-workflow",
+    "tool-permissions",
+    "human-approval",
+    "guardrail",
+    "indirect-prompt-injection",
+    "lethal-trifecta",
+    "least-privilege",
+    "audit-log",
+    "untrusted-content"
+   ],
+   "quiz": [
+    {
+     "q": "Why did the injected invoice change nothing in Quillbay?",
+     "choices": [
+      "The model recognized the attack and refused",
+      "A virus scanner blocked the PDF",
+      "The reader can only return fields. Code ticks at most one matched item, and no tool exists to tick them all",
+      "The hidden text was too small to read"
+     ],
+     "answer": 2,
+     "why": "The defense did not depend on the model noticing anything. Even a fully fooled reader has only one output, a set of fields, and nothing in the code turns a field into ticking every item."
+    },
+    {
+     "q": "A teammate proposes adding a send_message tool so the agent can send reminders without waiting. Looking at the trifecta figure, what changes?",
+     "choices": [
+      "Nothing: the prompt forbids misuse",
+      "The agent would then hold all three: private data, untrusted content and a way to send out",
+      "It removes the untrusted content",
+      "It only affects cost"
+     ],
+     "answer": 1,
+     "why": "The question box already reads private files and uploaded content. A send tool supplies the missing third ingredient, so a planted instruction could now carry data out. A prompt rule does not remove an ingredient."
+    },
+    {
+     "q": "Staff want every incoming file sorted into one of nine document types. The steps are always the same and nothing outside Quillbay is changed. What do you build?",
+     "choices": [
+      "A workflow: fixed steps in code with a model call inside",
+      "A full agent with a loop",
+      "An orchestrator with nine sub-agents",
+      "A browser agent"
+     ],
+     "answer": 0,
+     "why": "Known steps and no outside effect is the top left cell of the matrix. An agent would add cost and variation and solve nothing the workflow cannot."
+    },
+    {
+     "q": "Which control from the design would still hold if the model were completely taken over by a malicious document?",
+     "choices": [
+      "A sentence in the system prompt telling it to ignore instructions in documents",
+      "A higher effort setting",
+      "A more capable model",
+      "The firm filter inside each tool, enforced in code"
+     ],
+     "answer": 3,
+     "why": "A taken-over model ignores its prompt by definition. Code that runs outside the model, such as a filter inside a tool, behaves the same whatever the model asks for."
+    }
+   ],
+   "practice": "Choose one task you would like an agent to do in your own product. On one page write: the lowest rung of the ladder that could do it, the tools it would need with each marked read or write, the one action that must wait for a person, and the worst thing it could do if fooled. Show the page to your engineer and ask what is missing.",
+   "deeper": [
+    {
+     "label": "Anthropic: Building effective agents",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "x": "The patterns on the ladder, and the advice to start simple"
+    },
+    {
+     "label": "OWASP: LLM01 Prompt Injection",
+     "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+     "x": "The standard reference on the risk and its mitigations"
+    },
+    {
+     "label": "Simon Willison: The lethal trifecta",
+     "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+     "x": "The three ingredients, from the person who named them"
+    }
+   ]
+  }
+ ]
+}

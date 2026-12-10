@@ -1,0 +1,2128 @@
+{
+ "id": "a09",
+ "viz": {
+  "kind": "flow",
+  "title": "From one call to a model chosen on purpose",
+  "cap": "Five lessons: read a call, price it, make it cheaper and faster, plan for its limits, then choose the model",
+  "nodes": [
+   {
+    "h": "The call",
+    "x": "Lesson 1: a request and a response",
+    "tone": "a"
+   },
+   {
+    "h": "The cost",
+    "x": "Lesson 2: tokens times the price list",
+    "tone": "c"
+   },
+   {
+    "h": "The levers",
+    "x": "Lesson 3: cache, batch, route, shorten, stream",
+    "tone": "c"
+   },
+   {
+    "h": "The limits",
+    "x": "Lesson 4: rate limits, windows, outages",
+    "tone": "d"
+   },
+   {
+    "h": "The choice",
+    "x": "Lesson 5: your own test picks the model",
+    "tone": "b"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a09-l1",
+   "big": "Every AI feature comes down to one exchange. Your code sends a request naming a model, the messages and a limit. Back come text, the reason it stopped and a count of tokens used. The count is the bill.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay does not run a model. It rents one, a call at a time, from a [[model-provider|model provider]] through an [[api|API]], a doorway one program uses to ask another for work. Each [[model-call|model call]] is a single round trip, the same shape as the web request in the Software school. Read one and you have read them all."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "One document, one call",
+     "cap": "The provider keeps nothing between calls. Everything the model needs travels in the request",
+     "actors": [
+      {
+       "id": "w",
+       "h": "Queue worker",
+       "tone": "a"
+      },
+      {
+       "id": "p",
+       "h": "Provider API",
+       "tone": "c"
+      },
+      {
+       "id": "m",
+       "h": "Model",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "w",
+       "x": "Build the prompt from the upload"
+      },
+      {
+       "from": "w",
+       "to": "p",
+       "x": "Request: API key, model name, messages, output limit"
+      },
+      {
+       "from": "p",
+       "x": "Check the key and the account's limits"
+      },
+      {
+       "from": "p",
+       "to": "m",
+       "x": "Run this prompt"
+      },
+      {
+       "from": "m",
+       "x": "Write the answer, one token at a time"
+      },
+      {
+       "from": "m",
+       "to": "p",
+       "x": "The text",
+       "dash": true
+      },
+      {
+       "from": "p",
+       "to": "w",
+       "x": "Response: text, stop reason, token counts",
+       "dash": true
+      },
+      {
+       "from": "w",
+       "x": "Parse, check, save, and log the usage"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The request"
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "What Quillbay's worker sends",
+     "cap": "Example with placeholder names, not one provider's exact format. Field names differ between providers. The four marked ideas are the same everywhere",
+     "lang": "API request",
+     "lines": [
+      {
+       "x": "POST https://api.provider.example/v1/messages",
+       "note": "A web request like any other, sent over HTTPS"
+      },
+      {
+       "x": "Authorization: Bearer qb-key-8f3a...",
+       "note": "The API key. It tells the provider whom to bill",
+       "tone": "d"
+      },
+      "",
+      {
+       "x": "{ \"model\": \"mid-model-2026-11\",",
+       "note": "Which model, by exact name and version",
+       "tone": "a"
+      },
+      {
+       "x": "  \"max_tokens\": 1000,",
+       "note": "The output limit: the most the model may write",
+       "tone": "c"
+      },
+      {
+       "x": "  \"system\": \"You read tax and bookkeeping documents...\",",
+       "note": "The system prompt from module a08"
+      },
+      {
+       "x": "  \"messages\": [",
+       "note": "The conversation so far. Here it is one user turn",
+       "tone": "b"
+      },
+      "    { \"role\": \"user\",",
+      "      \"content\": [ 4 page images, text layer, request ] }",
+      {
+       "x": "  ] }",
+       "note": "No temperature line. Current top models reject or ignore it and offer an effort level (module a07)"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The API key spends your money",
+     "x": "Anyone holding the key can make calls that land on your bill. It is a [[secret]]: it belongs on the server, never in the browser or a mobile app. Each environment should have its own key, so that one can be canceled without stopping the product."
+    },
+    {
+     "t": "h",
+     "x": "The response"
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "What comes back about ten seconds later",
+     "cap": "Example with placeholder names, simplified. Three things to read: the content, why it stopped, and what it used",
+     "lang": "API response",
+     "lines": [
+      {
+       "x": "HTTP/2 200",
+       "note": "It worked. 429 would mean slow down. 500 means the provider broke"
+      },
+      "{ \"model\": \"mid-model-2026-11\",",
+      {
+       "x": "  \"content\": \"{ doc_type: W-2, tax_year: 2025, ... }\",",
+       "note": "The model's answer: the JSON from module a08",
+       "tone": "b"
+      },
+      {
+       "x": "  \"stop_reason\": \"end_turn\",",
+       "note": "Why it stopped. This value means it finished by itself",
+       "tone": "a"
+      },
+      {
+       "x": "  \"usage\": {",
+       "note": "The meter reading for this one call",
+       "tone": "c"
+      },
+      {
+       "x": "    \"input_tokens\": 7940,",
+       "note": "What the model read: prompt, pages, request"
+      },
+      {
+       "x": "    \"output_tokens\": 410 } }",
+       "note": "What it wrote. Priced about five times higher per token"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The [[stop-reason|stop reason]] is the field teams forget to read. A reply that hit the [[max-output-tokens|output limit]] is cut off mid-sentence, and half of a structured answer is worse than none. A [[refusal]] also arrives as a normal response, not as an error: the model declined, and this field says so."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Why did it stop, and what does the code do",
+     "cap": "Four endings. Only the first means the answer is ready for your own checks",
+     "root": {
+      "h": "Stop reason",
+      "kids": [
+       {
+        "h": "Finished",
+        "x": "The model reached the end of its answer",
+        "tone": "good",
+        "kids": [
+         {
+          "h": "Use it",
+          "x": "After your own checks",
+          "tone": "n"
+         }
+        ]
+       },
+       {
+        "h": "Hit the output limit",
+        "x": "The answer is cut off",
+        "tone": "warn",
+        "kids": [
+         {
+          "h": "Raise the limit and retry",
+          "x": "Never save half an answer",
+          "tone": "n"
+         }
+        ]
+       },
+       {
+        "h": "Wants a tool",
+        "x": "It asks your code to run a function",
+        "tone": "b",
+        "kids": [
+         {
+          "h": "Run it and call again",
+          "x": "Module a11",
+          "tone": "n"
+         }
+        ]
+       },
+       {
+        "h": "Refused",
+        "x": "The model declined the request",
+        "tone": "bad",
+        "kids": [
+         {
+          "h": "Send to a person",
+          "x": "Or to a second model",
+          "tone": "n"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "No memory between calls"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "A three-question chat is three calls, each longer than the last",
+     "cap": "The provider stores nothing. Your code resends the whole conversation every time, and pays to have it read every time",
+     "rows": [
+      {
+       "h": "Call 1",
+       "chips": [
+        {
+         "x": "System",
+         "tone": "a"
+        },
+        {
+         "x": "Question 1",
+         "tone": "b"
+        }
+       ],
+       "x": "Reads 2 pieces"
+      },
+      {
+       "h": "Call 2",
+       "chips": [
+        {
+         "x": "System",
+         "tone": "a"
+        },
+        {
+         "x": "Question 1",
+         "tone": "b"
+        },
+        {
+         "x": "Answer 1",
+         "tone": "c"
+        },
+        {
+         "x": "Question 2",
+         "tone": "b"
+        }
+       ],
+       "x": "Reads 4"
+      },
+      {
+       "h": "Call 3",
+       "chips": [
+        {
+         "x": "System",
+         "tone": "a"
+        },
+        {
+         "x": "Question 1",
+         "tone": "b"
+        },
+        {
+         "x": "Answer 1",
+         "tone": "c"
+        },
+        {
+         "x": "Question 2",
+         "tone": "b"
+        },
+        {
+         "x": "Answer 2",
+         "tone": "c"
+        },
+        {
+         "x": "Question 3",
+         "tone": "b"
+        }
+       ],
+       "x": "Reads 6"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Sizes as of December 2026",
+     "x": "The current models from Anthropic, OpenAI and Google each accept about 1,000,000 tokens in one request. Anthropic's and OpenAI's can write up to 128,000 tokens in one reply. Models that think before answering bill their hidden thinking as output tokens at all three, so the output count can be far larger than the text you see."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three things to log on every call",
+     "x": "Ask your engineer whether every call records the model name, the stop reason and the two token counts, tied to the customer and the feature. With those you can answer the questions that matter later: what does one customer cost, which feature is the expensive one, and how often are answers cut off or refused."
+    }
+   ],
+   "terms": [
+    "api",
+    "model-call",
+    "model-provider",
+    "api-key",
+    "secret",
+    "max-output-tokens",
+    "stop-reason",
+    "input-tokens",
+    "output-tokens",
+    "refusal"
+   ],
+   "quiz": [
+    {
+     "q": "A reply arrives whose stop reason says it hit the output limit, and the JSON ends halfway through a field. What should the code do?",
+     "choices": [
+      "Save what it has",
+      "Retry with a higher limit, and never save the half answer",
+      "Mark the document as unreadable",
+      "Switch providers"
+     ],
+     "answer": 1,
+     "why": "The model was not finished. The document is fine and so is the provider. The limit was set too low for this answer, so raise it and ask again."
+    },
+    {
+     "q": "In the response figure, which line is the basis of the bill?",
+     "choices": [
+      "HTTP/2 200",
+      "content",
+      "stop_reason",
+      "usage"
+     ],
+     "answer": 3,
+     "why": "The usage block counts input and output tokens, and price is charged per token. The content is what you wanted. The usage is what you pay for."
+    },
+    {
+     "q": "A staff user has a 30-question conversation in the question box. Why does the 30th question cost far more than the first?",
+     "choices": [
+      "The model slows down over time",
+      "Prices rise during the day",
+      "The whole conversation so far is resent as input on every call",
+      "The provider stores the chat and charges rent"
+     ],
+     "answer": 2,
+     "why": "The provider keeps nothing between calls, so call 30 carries 29 questions and 29 answers as input. That is the chips figure, continued."
+    },
+    {
+     "q": "Which of these is set in the request, not reported in the response?",
+     "choices": [
+      "The output limit",
+      "The stop reason",
+      "The output token count",
+      "The model's answer"
+     ],
+     "answer": 0,
+     "why": "Your code chooses the output limit before the call. The other three are what the provider reports afterward."
+    }
+   ],
+   "practice": "Ask your engineer to show you one real request and response from your product's logs, with customer data masked. Find the model name, the output limit, the stop reason and the two token counts. Keep the two counts: the next lesson turns them into dollars.",
+   "deeper": [
+    {
+     "label": "Anthropic: context windows",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "x": "What counts as input and output in one call"
+    },
+    {
+     "label": "Anthropic: refusals and fallback",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+     "x": "A refusal as a stop reason, not an error"
+    }
+   ]
+  },
+  {
+   "id": "a09-l2",
+   "big": "You pay for tokens read and tokens written, and written tokens cost about five times more. Multiply one task's tokens by the price list, then by tasks a month. Set that beside what the customer pays.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A model has no monthly fee and no per-seat license. The meter runs on [[token|tokens]], the word pieces from module a04. [[input-tokens|Input tokens]] are everything the model reads. [[output-tokens|Output tokens]] are everything it writes. Prices are quoted for a million of each. This way of charging is [[token-pricing|per-token pricing]]."
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "Rules of thumb for size",
+     "x": "One English word is between one and two tokens. Anthropic puts a million tokens at roughly 555,000 words on its current models, and Google puts 100 Gemini tokens at 60 to 80 words. So a 500-word page of plain text is roughly 600 to 900 tokens. Counts differ by provider, which means the same document is a different number of tokens at each."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "One Quillbay document",
+     "cap": "Quillbay's fixed example prices: $3 for a million input tokens, $15 for a million output tokens. They are example prices for the arithmetic, not a quote",
+     "parts": [
+      {
+       "h": "Input",
+       "x": "8,000 tokens at $3 a million",
+       "v": 0.024,
+       "fmt": "usd3",
+       "tone": "b"
+      },
+      {
+       "h": "Output",
+       "x": "400 tokens at $15 a million",
+       "v": 0.006,
+       "fmt": "usd3",
+       "op": "+",
+       "tone": "c"
+      }
+     ],
+     "result": {
+      "h": "One document",
+      "x": "Output is 5% of the tokens and 20% of the cost",
+      "v": 0.03,
+      "fmt": "usd2"
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "The same arithmetic at three sizes",
+     "cap": "Quillbay's model bill in a normal month, at the example prices. At the third size, discounts bring a document down to $0.025. That is the next lesson",
+     "items": [
+      {
+       "v": 90,
+       "fmt": "usd",
+       "label": "First customers",
+       "note": "3,000 documents at $0.03"
+      },
+      {
+       "v": 5400,
+       "fmt": "usd",
+       "label": "Growing",
+       "note": "180,000 documents at $0.03"
+      },
+      {
+       "v": 90000,
+       "fmt": "usd",
+       "label": "At scale",
+       "note": "3,600,000 documents at $0.025"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The real price ladder"
+    },
+    {
+     "t": "p",
+     "x": "Each lab sells several sizes of model, a [[model-tier|model tier]] for each budget, and the gap from top to bottom is wide. Here is one Quillbay-sized document, 8,000 tokens in and 400 out, priced on every rung of the real lists."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "One document on each rung, December 2026",
+     "cap": "Real list prices read on December 10, 2026. Top to bottom is 80 times. Quillbay's example prices would sit on the $0.030 rung. Token counts differ by provider, so read the shape, not the last digit",
+     "fmt": "usd3",
+     "items": [
+      {
+       "label": "Claude Fable 5.2, GPT-6.2 Astra",
+       "v": 0.08,
+       "note": "$8 in, $40 out",
+       "tone": "d"
+      },
+      {
+       "label": "Claude Opus 5.5, Gemini 4 Carbon",
+       "v": 0.04,
+       "note": "$4 in, $20 out",
+       "tone": "c"
+      },
+      {
+       "label": "Gemini 4 Neon",
+       "v": 0.03,
+       "note": "$3 in, $15 out",
+       "tone": "c"
+      },
+      {
+       "label": "Claude Sonnet 5.5, GPT-6.2 Sol",
+       "v": 0.02,
+       "note": "$2 in, $10 out",
+       "tone": "b"
+      },
+      {
+       "label": "Gemini 4 Hydrogen",
+       "v": 0.015,
+       "note": "$1.50 in, $7.50 out",
+       "tone": "b"
+      },
+      {
+       "label": "GPT-6.1 Terra",
+       "v": 0.01,
+       "note": "$1 in, $5 out",
+       "tone": "b"
+      },
+      {
+       "label": "Claude Haiku 5.5, GPT-6 Luna",
+       "v": 0.001,
+       "note": "$0.10 in, $0.50 out",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Lab",
+      "Top",
+      "Main",
+      "Mid or fast",
+      "Small"
+     ],
+     "rows": [
+      [
+       "Anthropic",
+       "Fable 5.2: $8 / $40",
+       "Opus 5.5: $4 / $20",
+       "Sonnet 5.5: $2 / $10",
+       "Haiku 5.5: $0.10 / $0.50"
+      ],
+      [
+       "OpenAI",
+       "GPT-6.2 Astra: $8 / $40",
+       "GPT-6.2 Sol: $2 / $10",
+       "GPT-6.1 Terra: $1 / $5",
+       "GPT-6 Luna: $0.10 / $0.50"
+      ],
+      [
+       "Google",
+       "Gemini 4 Carbon: $4 / $20",
+       "Gemini 4 Neon: $3 / $15",
+       "Gemini 4 Hydrogen: $1.50 / $7.50",
+       "Gemini 2.5 Flash-Lite: $0.10 / $0.40"
+      ]
+     ],
+     "note": "List prices in dollars for a million tokens, input / output, as of December 10, 2026. Haiku 5.5's price is for prompts up to 100,000 tokens. OpenAI's prices are for requests up to 272,000 input tokens. Prices change often, so check the provider's own page."
+    },
+    {
+     "t": "calc",
+     "title": "Your own task on the ladder",
+     "x": "Output is priced at five times input on every row of the table but one (Gemini 2.5 Flash-Lite, at four times), so one price slider moves both",
+     "inputs": [
+      {
+       "id": "inTok",
+       "label": "Input tokens for one task",
+       "v": 8000,
+       "fmt": "tok",
+       "min": 500,
+       "max": 200000,
+       "step": 500
+      },
+      {
+       "id": "outTok",
+       "label": "Output tokens for one task",
+       "v": 400,
+       "fmt": "tok",
+       "min": 50,
+       "max": 20000,
+       "step": 50
+      },
+      {
+       "id": "price",
+       "label": "Input price for a million tokens",
+       "v": 3,
+       "fmt": "usd2",
+       "min": 0.1,
+       "max": 8,
+       "step": 0.1,
+       "hint": "Output is taken as five times this"
+      },
+      {
+       "id": "tasks",
+       "label": "Tasks a month",
+       "v": 180000,
+       "fmt": "num",
+       "min": 1000,
+       "max": 4000000,
+       "step": 1000
+      },
+      {
+       "id": "revenue",
+       "label": "Revenue a month",
+       "v": 48000,
+       "fmt": "usd",
+       "min": 1000,
+       "max": 1000000,
+       "step": 1000
+      }
+     ],
+     "outs": [
+      {
+       "id": "per",
+       "label": "Cost of one task",
+       "f": "(inTok * price + outTok * price * 5) / 1000000",
+       "fmt": "usd3",
+       "expect": 0.03
+      },
+      {
+       "id": "month",
+       "label": "Model bill a month",
+       "f": "per * tasks",
+       "fmt": "usd",
+       "key": true,
+       "expect": 5400
+      },
+      {
+       "label": "Share of revenue",
+       "f": "month / revenue",
+       "fmt": "pct2",
+       "expect": 0.1125
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The simulator below does the same sum and adds the two discounts from the next lesson. Its three starting points are example prices, not any provider's list: a small model at $0.50 in and $2.50 out, a mid model at $3 and $15, a large model at $8 and $40. Type in a real row from the table to price your own task."
+    },
+    {
+     "t": "widget",
+     "name": "tokenCost"
+    },
+    {
+     "t": "h",
+     "x": "Pages and pictures"
+    },
+    {
+     "t": "p",
+     "x": "Models read images and scanned pages too. Those are billed as tokens by a formula, not by the words on them, and each provider has its own formula. A picture about 1,000 pixels on each side is roughly 1,300 tokens on Claude and 1,200 on OpenAI at high detail. Pages differ far more: the same PDF can be several times more tokens at one provider than at another."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Tokens charged for one PDF page",
+     "cap": "Providers' published rules, read in December 2026. A page is not a fixed size, which is why you measure on your own documents",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "Gemini 4, low setting",
+       "v": 280,
+       "tone": "c"
+      },
+      {
+       "label": "Gemini 4, default setting",
+       "v": 560,
+       "tone": "c"
+      },
+      {
+       "label": "Gemini 4, high setting",
+       "v": 1120,
+       "tone": "c"
+      },
+      {
+       "label": "Claude, light page",
+       "v": 3068,
+       "note": "1,500 for text plus up to 1,568 for the image",
+       "tone": "a"
+      },
+      {
+       "label": "Claude, dense page",
+       "v": 4568,
+       "note": "3,000 for text plus up to 1,568 for the image",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Also on the bill, December 2026",
+     "x": "Hidden thinking is billed as output at all three providers. Tools carry their own fees: web search costs $10 for 1,000 searches at Anthropic and OpenAI. A 30-page PDF is about 92,000 to 137,000 input tokens on Claude and 16,800 at Gemini's default setting. Fewer tokens a page is cheaper. Whether the model still reads the small print is a question for your test set."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Cost per task against price per customer",
+     "x": "At the growing size a Quillbay staff user pays $40 a month, and their clients upload about 150 documents. At $0.03 each that is $4.50, or 11% of the price. Know this number for your own product. If the model bill is a small share of what the customer pays, quality matters more than price. If it is a large share, the next lesson is urgent."
+    }
+   ],
+   "terms": [
+    "token",
+    "input-tokens",
+    "output-tokens",
+    "token-pricing",
+    "model-tier",
+    "cost-per-task",
+    "ai-gross-margin",
+    "inference-cost"
+   ],
+   "quiz": [
+    {
+     "q": "A summarizer reads 50,000 tokens and writes 1,000. At $2 in and $10 out for a million tokens, what does one run cost?",
+     "choices": [
+      "$0.011",
+      "$0.11",
+      "$1.10",
+      "$0.60"
+     ],
+     "answer": 1,
+     "why": "Input is 50,000 times $2 divided by a million, which is $0.10. Output is 1,000 times $10 divided by a million, which is $0.01. Together $0.11."
+    },
+    {
+     "q": "On the ladder figure, Quillbay moves its reader from the $2 rung to the $0.10 rung and its test set shows no loss of quality. At 180,000 documents a month, about how much does the bill fall?",
+     "choices": [
+      "About $34",
+      "About $340",
+      "About $3,400",
+      "About $34,000"
+     ],
+     "answer": 2,
+     "why": "A document falls from $0.020 to $0.001. That is $3,600 a month down to $180, a drop of $3,420."
+    },
+    {
+     "q": "A feature writes long reports: 2,000 tokens in and 6,000 out. Which change cuts its cost most?",
+     "choices": [
+      "Ask for shorter reports, because output is most of the bill",
+      "Shorten the system prompt",
+      "Send fewer examples",
+      "Send smaller page images"
+     ],
+     "answer": 0,
+     "why": "With output at five times the input price, 6,000 output tokens cost fifteen times what 2,000 input tokens do. The other three choices trim the small part."
+    },
+    {
+     "q": "Two providers quote the same price per million tokens. Your 30-page scans cost three times more at one of them. What is the most likely reason?",
+     "choices": [
+      "A billing error",
+      "One charges for output and the other does not",
+      "A rate limit",
+      "Each turns a page into a different number of tokens"
+     ],
+     "answer": 3,
+     "why": "Price per token is only half the sum. The page figure shows one provider charging 560 tokens for a page by default where another charges 3,000 or more."
+    }
+   ],
+   "practice": "Take one AI task in your product. Get its average input and output tokens from your logs, or estimate them with the simulator above. Price it on three rungs of the table, multiply by a month of tasks, and divide by what your customers pay you in a month. Write the three percentages down.",
+   "deeper": [
+    {
+     "label": "Anthropic: pricing",
+     "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "x": "The current Claude price list"
+    },
+    {
+     "label": "OpenAI: pricing",
+     "url": "https://developers.openai.com/api/docs/pricing",
+     "x": "The current GPT price list"
+    },
+    {
+     "label": "Google: Gemini API pricing",
+     "url": "https://aistudio.google.com/docs/pricing",
+     "x": "The current Gemini price list"
+    }
+   ]
+  },
+  {
+   "id": "a09-l3",
+   "big": "There are six levers on the bill and the wait: cache what repeats, batch what can wait, use a smaller model, route by difficulty, write less, and stream. Each one trades among cost, speed and quality.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At Quillbay's third size, 3,600,000 documents at the example $0.03 each would cost $108,000 a month. It pays about $90,000. Nothing about the product changed. The engineers used discounts that every large provider offers and that many small teams never switch on."
+    },
+    {
+     "t": "h",
+     "x": "Levers 1 and 2: cache what repeats, batch what can wait"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Prompt caching: the provider remembers the opening",
+     "cap": "Example. The number under each piece is its tokens. The opening must match exactly, which is why fixed text goes first and the document last",
+     "rows": [
+      {
+       "h": "Call 1",
+       "chips": [
+        {
+         "x": "Rules and examples",
+         "sub": "1,600",
+         "tone": "c"
+        },
+        {
+         "x": "Document A",
+         "sub": "6,400",
+         "tone": "b"
+        }
+       ],
+       "x": "Opening read at full price or a little more, then stored"
+      },
+      {
+       "h": "Call 2",
+       "chips": [
+        {
+         "x": "Rules and examples",
+         "sub": "1,600",
+         "tone": "good"
+        },
+        {
+         "x": "Document B",
+         "sub": "6,400",
+         "tone": "b"
+        }
+       ],
+       "x": "Opening read from cache at about a tenth of the price"
+      },
+      {
+       "h": "Call 3",
+       "chips": [
+        {
+         "x": "Rules, one word edited",
+         "sub": "1,600",
+         "tone": "bad"
+        },
+        {
+         "x": "Document C",
+         "sub": "6,400",
+         "tone": "b"
+        }
+       ],
+       "x": "No match. Full price again"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[prompt-caching|Prompt caching]] suits Quillbay because 1,600 of its 8,000 input tokens are the same standing instructions on every call. [[batch-processing|Batch processing]] is the second discount: hand over a pile of requests, accept the answers within 24 hours, pay half. A new firm loading last year's files does not need each answer in ten seconds."
+    },
+    {
+     "t": "calc",
+     "title": "From $0.030 to $0.025 a document",
+     "x": "Example mix at Quillbay's third size, at the example prices of $3 and $15. A cache read is charged at a tenth of the input price",
+     "inputs": [
+      {
+       "id": "cached",
+       "label": "Share of input read from cache",
+       "v": 0.2,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 0.9,
+       "step": 0.05,
+       "hint": "1,600 of 8,000 tokens"
+      },
+      {
+       "id": "batch",
+       "label": "Share of documents sent by batch",
+       "v": 0.05,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 1,
+       "step": 0.05,
+       "hint": "Half price, answers within 24 hours"
+      },
+      {
+       "id": "docs",
+       "label": "Documents a month",
+       "v": 3600000,
+       "fmt": "num",
+       "min": 100000,
+       "max": 12000000,
+       "step": 100000
+      }
+     ],
+     "outs": [
+      {
+       "id": "fresh",
+       "label": "Input at full price",
+       "f": "8000 * (1 - cached) * 3 / 1000000",
+       "fmt": "usd4",
+       "expect": 0.0192
+      },
+      {
+       "id": "fromCache",
+       "label": "Input read from cache",
+       "f": "8000 * cached * 0.3 / 1000000",
+       "fmt": "usd4",
+       "expect": 0.00048
+      },
+      {
+       "id": "written",
+       "label": "Output",
+       "f": "400 * 15 / 1000000",
+       "fmt": "usd4",
+       "expect": 0.006
+      },
+      {
+       "id": "live",
+       "label": "One document, answered now",
+       "f": "fresh + fromCache + written",
+       "fmt": "usd4",
+       "expect": 0.02568
+      },
+      {
+       "id": "blend",
+       "label": "Average document after batch",
+       "f": "live * (1 - 0.5 * batch)",
+       "fmt": "usd4",
+       "key": true,
+       "expect": 0.025038
+      },
+      {
+       "id": "month",
+       "label": "Bill a month",
+       "f": "blend * docs",
+       "fmt": "usd",
+       "expect": 90136.8
+      },
+      {
+       "label": "Saved against list price",
+       "f": "0.03 * docs - month",
+       "fmt": "usd",
+       "expect": 17863.2
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The discounts as of December 2026",
+     "x": "Anthropic, OpenAI and Google all give 50% off for batch jobs that may take up to 24 hours. All three read cached input at a tenth of the normal price or less. Writing to the cache costs a little extra at Anthropic and OpenAI. A cache needs a minimum size: 512 tokens at Anthropic, 1,024 at OpenAI, 4,096 on Gemini 4. Quillbay's 1,600-token opening clears the first two and not the third. A cache expires when unused, after 5 minutes by default at Anthropic and 30 at OpenAI. On Claude the two discounts stack."
+    },
+    {
+     "t": "h",
+     "x": "Levers 3 and 4: a smaller model, and routing"
+    },
+    {
+     "t": "p",
+     "x": "The price list spans 80 times from top to bottom, so the largest saving is a [[small-model|small model]] wherever it is good enough. [[model-routing|Model routing]] decides this per task: a cheap model takes every document first, and only the ones it is unsure about go on to an expensive one."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Routing: the small model first, the large one for the hard fifth",
+     "cap": "Example split, priced on two real rungs of lesson 2's ladder (December 2026): $0.001 a document at $0.10 in, $0.020 at $2 in. Sending everything to the larger model would cost $0.020",
+     "parts": [
+      {
+       "h": "Easy documents",
+       "x": "80% stop at the small model, at $0.001 each",
+       "v": 0.0008,
+       "fmt": "usd4",
+       "tone": "a"
+      },
+      {
+       "h": "Hard documents",
+       "x": "20% pay for both models, $0.021 each",
+       "v": 0.0042,
+       "fmt": "usd4",
+       "op": "+",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "Average document",
+      "x": "A quarter of the all-large cost",
+      "v": 0.005,
+      "fmt": "usd3"
+     }
+    },
+    {
+     "t": "h",
+     "x": "Levers 5 and 6: write less, and stream"
+    },
+    {
+     "t": "p",
+     "x": "Output tokens cost five times more and are also the slow part, because the model writes them one at a time. Asking for JSON only, with no restating of the question, cuts cost and the wait, which engineers call [[latency]], together. [[streaming-output|Streaming]] shows each word as it is written. The total time is the same, but the reader waits only for the [[time-to-first-token|first token]]."
+    },
+    {
+     "t": "h",
+     "x": "One more dial: effort"
+    },
+    {
+     "t": "p",
+     "x": "Beside the six levers sits the [[effort-level|effort level]], which sets how long a model thinks before it answers. Thinking is billed as output and takes time, so this dial moves cost, wait and quality together."
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "One model, Claude Opus 5.5, at four effort settings",
+     "cap": "Measured by Artificial Analysis on its index tasks, read December 10, 2026. It is the one model the facts cover at every setting. More thinking buys score and costs minutes",
+     "xname": "Minutes per task",
+     "yname": "Intelligence index score",
+     "xfmt": "num1",
+     "yfmt": "num",
+     "xzero": true,
+     "points": [
+      {
+       "x": 2.9,
+       "y": 35,
+       "label": "Low effort",
+       "tone": "a"
+      },
+      {
+       "x": 6.6,
+       "y": 48,
+       "label": "Medium",
+       "tone": "a"
+      },
+      {
+       "x": 9.0,
+       "y": 52,
+       "label": "High",
+       "tone": "a"
+      },
+      {
+       "x": 24.4,
+       "y": 59,
+       "label": "Max",
+       "tone": "a",
+       "big": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "The levers and what each one moves",
+     "cap": "The six levers plus the effort setting. No lever is free: read across a row before you pull it",
+     "xlabel": "Effect on",
+     "ylabel": "Lever",
+     "xs": [
+      "Cost",
+      "Wait",
+      "Quality"
+     ],
+     "ys": [
+      "Cache the opening",
+      "Batch",
+      "Smaller model",
+      "Routing",
+      "Shorter output",
+      "Streaming",
+      "Lower effort"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Down",
+        "tone": "good"
+       },
+       {
+        "x": "Same",
+        "tone": "n"
+       },
+       {
+        "x": "Same",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Half",
+        "tone": "good"
+       },
+       {
+        "x": "Up to 24 hours",
+        "tone": "bad"
+       },
+       {
+        "x": "Same",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Far down",
+        "tone": "good"
+       },
+       {
+        "x": "Shorter",
+        "tone": "good"
+       },
+       {
+        "x": "May fall: test",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Down",
+        "tone": "good"
+       },
+       {
+        "x": "Mixed",
+        "tone": "n"
+       },
+       {
+        "x": "May fall: test",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Down",
+        "tone": "good"
+       },
+       {
+        "x": "Shorter",
+        "tone": "good"
+       },
+       {
+        "x": "Same",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Same",
+        "tone": "n"
+       },
+       {
+        "x": "Feels shorter",
+        "tone": "good"
+       },
+       {
+        "x": "Same",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Down",
+        "tone": "good"
+       },
+       {
+        "x": "Shorter",
+        "tone": "good"
+       },
+       {
+        "x": "Lower",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What the providers themselves advise",
+     "x": "Anthropic's guide to speed lists four moves: pick a faster model, lower the effort setting, trim the prompt and the output, and stream the reply. Its guide to choosing a model says tuning effort is often a better lever than switching models. OpenAI's guide says to start at medium effort and go higher only when your own tests show a gain. Anthropic and OpenAI both sell a fast mode as of December 2026: the same model, quicker, at twice the standard price."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Start with the levers that risk nothing",
+     "x": "Caching, batch and shorter output do not change which model answers, so they cannot lower quality. Do those first. A smaller model, routing and lower effort can lower quality, so run the test set from module a08 before and after. Ask your engineer which of the first three are switched on today. Often the answer is none."
+    }
+   ],
+   "terms": [
+    "prompt-caching",
+    "batch-processing",
+    "model-routing",
+    "small-model",
+    "streaming-output",
+    "time-to-first-token",
+    "effort-level",
+    "latency",
+    "output-tokens",
+    "cost-per-task"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's engineer adds the current date and time as the first line of the system prompt. The model bill jumps. Why?",
+     "choices": [
+      "Dates are expensive tokens",
+      "The opening no longer matches from one call to the next, so nothing is read from cache",
+      "The batch discount was lost",
+      "The model thinks longer about dates"
+     ],
+     "answer": 1,
+     "why": "A cache matches only an identical opening. A clock in line one makes every call's opening new, so all 8,000 input tokens are charged at full price."
+    },
+    {
+     "q": "Which Quillbay job is the best fit for batch?",
+     "choices": [
+      "The question box staff type into",
+      "Reading a phone upload while the client watches the checklist",
+      "A new firm importing 40,000 files from last year",
+      "Drafting a reminder a staff user is waiting to send"
+     ],
+     "answer": 2,
+     "why": "Batch gives half price in return for answers within 24 hours. Only the import has nobody waiting on each answer."
+    },
+    {
+     "q": "In the effort figure, going from High to Max adds 7 points of score. What does it cost in time per task?",
+     "choices": [
+      "About 15 more minutes, from 9.0 to 24.4",
+      "About 2 more minutes",
+      "Nothing",
+      "About 6 more minutes"
+     ],
+     "answer": 0,
+     "why": "High is at 9.0 minutes and 52 points. Max is at 24.4 minutes and 59. The last few points are the most expensive ones."
+    },
+    {
+     "q": "In the routing example, what happens to the average cost if the small model is unsure on half the documents, not a fifth?",
+     "choices": [
+      "It stays at $0.005",
+      "It falls to $0.003",
+      "It doubles to $0.010",
+      "It rises to about $0.011, more than double"
+     ],
+     "answer": 3,
+     "why": "Half at $0.001 is $0.0005. Half at $0.021 is $0.0105. Together $0.011. Routing pays only when the cheap model can keep most of the work."
+    }
+   ],
+   "practice": "List every place your product calls a model. For each, write: must the answer come in seconds, or could it wait until tomorrow? Is the opening of the prompt the same on every call? Then ask your engineer which calls use caching and batch today. Mark the ones that could and do not.",
+   "deeper": [
+    {
+     "label": "Anthropic: prompt caching",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "x": "How a cached opening is matched and priced"
+    },
+    {
+     "label": "OpenAI: batch",
+     "url": "https://developers.openai.com/api/docs/guides/batch",
+     "x": "Half price for answers within 24 hours"
+    },
+    {
+     "label": "Anthropic: reducing latency",
+     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+     "x": "The two parts of the wait and four ways to shorten it"
+    }
+   ]
+  },
+  {
+   "id": "a09-l4",
+   "big": "A model provider is a supplier with a cap on what you can send each minute, a cap on what fits in one request, and bad days of its own. Plan for all three before a customer finds them.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay learned about queues in its first March. A queue protects Quillbay from its own traffic. The model provider protects itself the same way. A [[rate-limit|rate limit]] caps how many requests and how many tokens an account may send each minute. Go over, and the provider refuses calls until the minute rolls over."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Hitting the limit, and backing off",
+     "cap": "Status 429 means slow down. A well-built worker waits, then tries again, with a longer gap each time",
+     "actors": [
+      {
+       "id": "w",
+       "h": "Queue worker",
+       "tone": "a"
+      },
+      {
+       "id": "p",
+       "h": "Provider API",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "w",
+       "to": "p",
+       "x": "Call for the next document"
+      },
+      {
+       "from": "p",
+       "to": "w",
+       "x": "429 Too Many Requests. Retry after 20 seconds",
+       "dash": true
+      },
+      {
+       "from": "w",
+       "x": "Wait 20 seconds, plus a small random extra"
+      },
+      {
+       "from": "w",
+       "to": "p",
+       "x": "The same call again"
+      },
+      {
+       "from": "p",
+       "to": "w",
+       "x": "200 OK, with the answer",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Will the workers fit under the limit",
+     "x": "Example: each worker reads one document about every 10 seconds. The limit shown is a real one: Anthropic's published Start tier in December 2026. Other providers' limits are in the box below",
+     "inputs": [
+      {
+       "id": "workers",
+       "label": "Queue workers",
+       "v": 12,
+       "fmt": "num",
+       "min": 1,
+       "max": 200,
+       "step": 1,
+       "hint": "Quillbay runs 12 in March at the growing size and up to 200 at scale"
+      },
+      {
+       "id": "secs",
+       "label": "Seconds to read one document",
+       "v": 10,
+       "fmt": "num",
+       "min": 5,
+       "max": 30,
+       "step": 1
+      },
+      {
+       "id": "limit",
+       "label": "Input tokens allowed a minute",
+       "v": 2000000,
+       "fmt": "tok",
+       "min": 500000,
+       "max": 20000000,
+       "step": 500000
+      }
+     ],
+     "outs": [
+      {
+       "id": "perMin",
+       "label": "Documents a minute",
+       "f": "workers * 60 / secs",
+       "fmt": "num",
+       "expect": 72
+      },
+      {
+       "id": "need",
+       "label": "Input tokens a minute",
+       "f": "perMin * 8000",
+       "fmt": "tok",
+       "expect": 576000
+      },
+      {
+       "label": "Share of the limit used",
+       "f": "need / limit",
+       "fmt": "pct0",
+       "key": true,
+       "expect": 0.288,
+       "test": {
+        "op": "<=",
+        "v": 1,
+        "pass": "Under the limit",
+        "fail": "Over: calls come back with status 429"
+       }
+      },
+      {
+       "label": "Most workers the limit allows",
+       "f": "floor(limit / (8000 * 60 / secs))",
+       "fmt": "num",
+       "expect": 41
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Tiers as of December 2026",
+     "x": "Limits rise with what you spend, in steps called [[usage-tier|usage tiers]]. Anthropic's are Start, Build, Scale and Custom. Its Start tier allows 4,000 requests and 2,000,000 input tokens a minute on each of Opus 5.5, Sonnet 5.5 and Haiku 5.5. OpenAI's are Free, Build, Launch and Grow. Its Build tier allows 5,000 requests and 1,000,000 tokens a minute on its three larger models. Google sets limits per project across four tiers. On Claude, input read from cache does not count against the limit."
+    },
+    {
+     "t": "h",
+     "x": "The cap on one request"
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "How much fits in one request, and where the price changes",
+     "cap": "As of December 2026. Current flagship windows are about 1,000,000 tokens. The list price does not always hold all the way up",
+     "min": 0,
+     "max": 1000000,
+     "fmt": "tok",
+     "zones": [
+      {
+       "to": 100000,
+       "label": "Standard price",
+       "tone": "good"
+      },
+      {
+       "to": 272000,
+       "label": "Above 100K: Haiku 5.5 costs 5 times more",
+       "tone": "warn"
+      },
+      {
+       "to": 1000000,
+       "label": "Above 272K: OpenAI's long-context rates too",
+       "tone": "warn"
+      }
+     ],
+     "marks": [
+      {
+       "v": 8000,
+       "label": "One Quillbay document"
+      },
+      {
+       "v": 137000,
+       "label": "A 30-page PDF on Claude, high estimate"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The [[context-window|context window]] is the hard cap: prompt, documents and reply must all fit. Some caps are counted in pages. As of December 2026 Claude accepts up to 600 PDF pages in one request and Gemini up to 1,000. OpenAI caps a file by size, at 50 MB. A file over the cap must be split before the model sees it."
+    },
+    {
+     "t": "h",
+     "x": "When the provider has a bad day"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Three routes to an answer",
+     "cap": "Example design. One small piece of Quillbay's own code chooses the route, so a switch is a setting, not a rewrite",
+     "zones": [
+      {
+       "h": "Quillbay's cloud",
+       "col": 1,
+       "row": 1,
+       "w": 2,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Other companies",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "wk",
+       "h": "Queue worker",
+       "x": "Reads documents",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "gw",
+       "h": "Model gateway",
+       "x": "Picks a route, logs usage",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "rq",
+       "h": "Review queue",
+       "x": "If every route fails, a person",
+       "col": 2,
+       "row": 3,
+       "tone": "n"
+      },
+      {
+       "id": "p1",
+       "h": "Lab A, direct",
+       "x": "The usual route",
+       "col": 3,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "p2",
+       "h": "Lab A, through a cloud",
+       "x": "A second door to the same model",
+       "col": 3,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "p3",
+       "h": "Lab B",
+       "x": "A different model, tested in advance",
+       "col": 3,
+       "row": 3,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "wk",
+       "to": "gw",
+       "label": "calls"
+      },
+      {
+       "from": "gw",
+       "to": "p1",
+       "label": "first"
+      },
+      {
+       "from": "gw",
+       "to": "p2",
+       "label": "second",
+       "dash": true
+      },
+      {
+       "from": "gw",
+       "to": "p3",
+       "label": "third",
+       "dash": true
+      },
+      {
+       "from": "gw",
+       "to": "rq",
+       "label": "last",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Switching to a second route is a [[model-fallback|fallback]], and the code that switches is a [[model-gateway|model gateway]]. A fallback only works if the second model has passed your test set with its own tuned prompt. The same model is often sold through more than one door: Anthropic lists Claude on its own API and on Amazon Bedrock, Google Cloud and Microsoft Foundry. Each is a [[cloud-model-platform|cloud model platform]]."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three places to buy a model",
+     "cap": "The model may be identical. The contract, the data terms and the limits are not",
+     "cols": [
+      {
+       "h": "Direct from the lab",
+       "tone": "c",
+       "items": [
+        "The lab's own contract and data terms",
+        "Limits set by the lab's tiers",
+        "One more vendor for a bank to review"
+       ]
+      },
+      {
+       "h": "Through your cloud",
+       "tone": "a",
+       "items": [
+        "A bill and a contract you already have",
+        "The cloud's data terms apply, and can differ by model",
+        "Limits set by the cloud, not the lab"
+       ]
+      },
+      {
+       "h": "Through a router",
+       "tone": "b",
+       "items": [
+        "One API in front of many hosts",
+        "One open model can cost ten times more at one host than another",
+        "One more company in the path of customer data"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Planned outages: models are retired",
+     "x": "Not every outage is an accident. OpenAI shut down gpt-4, gpt-3.5-turbo, o1 and o3-mini on October 23, 2026. Any product still calling them had to move first. This is [[model-deprecation|model retirement]], and it comes with notice. A refusal is a small outage too: Anthropic offers a beta setting that retries a declined request on another model."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for the plan before the bad day",
+     "x": "Three questions for your engineer. What happens to a customer's upload if the provider is down for an hour? Has a second model passed our tests, and how long would the switch take? What is our limit per minute, and how close did we get last month? A bank reviewing you as a vendor looks at your resilience and at your own suppliers, so it will ask the first two."
+    }
+   ],
+   "terms": [
+    "rate-limit",
+    "usage-tier",
+    "context-window",
+    "retry",
+    "model-fallback",
+    "cloud-model-platform",
+    "model-deprecation",
+    "provider-dependence",
+    "model-gateway",
+    "status-code"
+   ],
+   "quiz": [
+    {
+     "q": "At scale Quillbay runs 200 workers in March. With the worked example's other numbers unchanged, what happens?",
+     "choices": [
+      "It uses 29% of the limit",
+      "It needs 9,600,000 input tokens a minute, almost five times the limit",
+      "Nothing: limits apply to each worker separately",
+      "The provider bills double"
+     ],
+     "answer": 1,
+     "why": "200 workers at 6 documents a minute each is 1,200 documents, or 9,600,000 input tokens. The limit applies to the whole account. Quillbay needs a higher tier, and caching helps on Claude because cached input is not counted."
+    },
+    {
+     "q": "The provider returns status 429 on a burst of calls. What should a well-built worker do?",
+     "choices": [
+      "Drop the documents",
+      "Retry at once in a tight loop",
+      "Mark the provider as down and switch for good",
+      "Wait as told, then retry with growing gaps"
+     ],
+     "answer": 3,
+     "why": "A 429 is a request to slow down, not a failure of the provider. Retrying at once makes the burst worse. Waiting, with a longer gap each time, lets the minute roll over."
+    },
+    {
+     "q": "Quillbay has a fallback to a second lab's model, but has never run its test set on it. What is the risk on the day it is used?",
+     "choices": [
+      "Quality may fall unnoticed, because the prompt was tuned for the first model",
+      "The second model will refuse every call",
+      "The bill will double",
+      "None: models are interchangeable"
+     ],
+     "answer": 0,
+     "why": "A prompt is tuned to one model. An untested fallback keeps the lights on while quietly sending wrong fields to customers."
+    },
+    {
+     "q": "A prospect bank already has a contract and a security review in place with a large cloud provider. Which buying route is most likely to shorten its review of Quillbay's AI supplier?",
+     "choices": [
+      "Direct from the lab",
+      "A router marketplace",
+      "The same model through that cloud's model platform"
+     ],
+     "answer": 2,
+     "why": "Buying through a cloud the bank has already reviewed adds no new company to its list. The other two routes each add one."
+    }
+   ],
+   "practice": "Find your provider's rate limit page and your own account's tier. Write down the requests and tokens allowed per minute. Then ask your engineer for the busiest minute last month. Work out what share of the limit it used, and what a month four times busier would need.",
+   "deeper": [
+    {
+     "label": "Anthropic: rate limits",
+     "url": "https://platform.claude.com/docs/en/api/rate-limits",
+     "x": "Tiers, limits per minute and how cached input is counted"
+    },
+    {
+     "label": "OpenAI: rate limits",
+     "url": "https://developers.openai.com/api/docs/guides/rate-limits",
+     "x": "Tiers and the advice on retrying with growing gaps"
+    },
+    {
+     "label": "OpenAI: deprecations",
+     "url": "https://developers.openai.com/api/docs/deprecations",
+     "x": "The schedule on which models are shut down"
+    }
+   ]
+  },
+  {
+   "id": "a09-l5",
+   "big": "Public leaderboards tell you which models are worth testing. Only your own test set tells you which one to use. Pick the cheapest model that clears your bar, and test again whenever the list changes.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "As of December 2026 three large labs each sell three or four current models, and smaller labs sell more. New models arrive every few weeks, and no one lab leads every board. You cannot choose by reputation, and you should not choose once. Choosing a model is a routine, like repricing a supplier contract."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Eleven current models, all released inside two months",
+     "cap": "Release dates in autumn 2026 of the models on lesson 2's ladder, from the labs' own release notes. Whatever you chose in August had a newer rival by late November",
+     "items": [
+      {
+       "when": "Sep 22",
+       "h": "GPT-6 Luna and Claude Opus 5.5",
+       "tone": "n"
+      },
+      {
+       "when": "Sep 28",
+       "h": "Claude Sonnet 5.5",
+       "tone": "a"
+      },
+      {
+       "when": "Oct 7",
+       "h": "Claude Haiku 5.5",
+       "tone": "a"
+      },
+      {
+       "when": "Oct 26",
+       "h": "GPT-6.1 Terra",
+       "tone": "b"
+      },
+      {
+       "when": "Nov 9",
+       "h": "Claude Fable 5.2",
+       "tone": "a"
+      },
+      {
+       "when": "Nov 10",
+       "h": "Gemini 4 Carbon",
+       "tone": "c"
+      },
+      {
+       "when": "Nov 12",
+       "h": "Gemini 4 Hydrogen",
+       "tone": "c"
+      },
+      {
+       "when": "Nov 17",
+       "h": "GPT-6.2 Astra and GPT-6.2 Sol",
+       "tone": "b"
+      },
+      {
+       "when": "Nov 18",
+       "h": "Gemini 4 Neon",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What a leaderboard shows, and what it hides"
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "Score against the cost of running the test",
+     "cap": "Artificial Analysis Intelligence Index, read December 10, 2026, each model at the top effort setting listed for it. Fable 5.2 and Astra have the same list price and differ more than sixfold in cost per task",
+     "xname": "Dollars to run one index task",
+     "yname": "Index score",
+     "xfmt": "usd2",
+     "yfmt": "num",
+     "xzero": true,
+     "legend": [
+      {
+       "tone": "a",
+       "label": "Anthropic"
+      },
+      {
+       "tone": "b",
+       "label": "OpenAI"
+      },
+      {
+       "tone": "c",
+       "label": "Google"
+      }
+     ],
+     "points": [
+      {
+       "x": 26.54,
+       "y": 65,
+       "label": "Claude Fable 5.2",
+       "tone": "a"
+      },
+      {
+       "x": 4.0,
+       "y": 62,
+       "label": "GPT-6.2 Astra",
+       "tone": "b"
+      },
+      {
+       "x": 6.44,
+       "y": 62,
+       "label": "Gemini 4 Neon",
+       "tone": "c"
+      },
+      {
+       "x": 1.01,
+       "y": 57,
+       "label": "GPT-6.2 Sol",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[benchmark]] is a public test with a published score. Read three things into this picture. The leaders sit within a few points of each other. List price is not [[cost-per-task|cost per task]], because some models use far more tokens to reach an answer. And none of these tasks is a blurred W-2 photographed on a phone."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Leaderboard",
+      "What it measures",
+      "First place"
+     ],
+     "rows": [
+      [
+       "Epoch Capabilities Index",
+       "Many benchmarks combined into one number",
+       "Claude Fable 5.2, with the top five overlapping"
+      ],
+      [
+       "Artificial Analysis index",
+       "Nine evaluations",
+       "Claude Fable 5.2 at 65, then two models at 62"
+      ],
+      [
+       "LMArena text board",
+       "Votes by people comparing two answers",
+       "Gemini 4 Carbon, with the top eight within 25 points"
+      ]
+     ],
+     "note": "As of December 10, 2026 (LMArena as of November 22). Scores from different boards, versions or effort settings cannot be compared with each other."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Cheap models now beat old flagships",
+     "cap": "Epoch Capabilities Index, read December 10, 2026. Prices are list prices for a million input tokens. Both $0.10 models outscore GPT-5, a flagship of August 2025",
+     "fmt": "num1",
+     "items": [
+      {
+       "label": "GPT-4, March 2023",
+       "v": 121.6,
+       "note": "$30 at launch",
+       "tone": "n"
+      },
+      {
+       "label": "GPT-5, August 2025",
+       "v": 150.0,
+       "note": "$1.25 at launch",
+       "tone": "n"
+      },
+      {
+       "label": "GPT-6 Luna",
+       "v": 156.4,
+       "note": "$0.10 today",
+       "tone": "a"
+      },
+      {
+       "label": "Claude Haiku 5.5",
+       "v": 160.1,
+       "note": "$0.10 today",
+       "tone": "a"
+      },
+      {
+       "label": "Claude Fable 5.2",
+       "v": 172.9,
+       "note": "$8 today, the current top score",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Fixed quality gets cheap. The frontier does not"
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "List price of a million input tokens: the newest large and small model at each date",
+     "cap": "This is price by tier, not the price of a fixed quality. Launch list prices at OpenAI and Anthropic. Large: GPT-4, GPT-4 Turbo, Claude 3 Opus, GPT-4o, GPT-4.1, GPT-5, Claude Opus 4.5, GPT-5.5, then today's $8 top tier. Small: GPT-3.5 Turbo, Claude 3 Haiku, GPT-4o mini, GPT-4.1 nano, GPT-5 nano, then today's $0.10 tier. GPT-4 and GPT-4o are worked out from OpenAI's own ratios. Each gridline is ten times the one below",
+     "log": true,
+     "fmt": "usd2",
+     "x": [
+      "Mar 2023",
+      "Nov 2023",
+      "Mar 2024",
+      "Mid 2024",
+      "Apr 2025",
+      "Aug 2025",
+      "Nov 2025",
+      "Apr 2026",
+      "Dec 2026"
+     ],
+     "series": [
+      {
+       "name": "Large model",
+       "tone": "a",
+       "vals": [
+        30,
+        10,
+        15,
+        5,
+        2,
+        1.25,
+        5,
+        5,
+        8
+       ]
+      },
+      {
+       "name": "Small model",
+       "tone": "b",
+       "vals": [
+        null,
+        1,
+        0.25,
+        0.15,
+        0.1,
+        0.05,
+        null,
+        null,
+        0.1
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "How fast a fixed level of quality gets cheaper",
+     "x": "Epoch AI measured the price of reaching a fixed benchmark score falling by a median of 50 times a year (March 2025). The venture firm a16z put it at about 10 times a year (November 2024). One example, worked from Epoch's index scores and the list prices: GPT-4o mini scored level with GPT-4 sixteen months later, at an input price 200 times lower. Epoch warns that the fastest drops may not last. The chart above shows the other half: the top tier itself fell to $1.25 and is back at $8."
+    },
+    {
+     "t": "h",
+     "x": "Your own test decides"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Quillbay's model bake-off",
+     "cap": "The public boards only choose the shortlist. The decision comes from the run on Quillbay's own documents",
+     "nodes": [
+      {
+       "h": "Shortlist",
+       "x": "Three or four models, from the boards and the price list",
+       "tone": "n"
+      },
+      {
+       "h": "Tune",
+       "x": "Adjust the prompt for each model",
+       "tone": "b"
+      },
+      {
+       "h": "Run",
+       "x": "All 400 labeled documents on each",
+       "tone": "c"
+      },
+      {
+       "h": "Compare",
+       "x": "Fields right, cost per document, seconds per document",
+       "tone": "c"
+      },
+      {
+       "h": "Pick",
+       "x": "The cheapest that clears the 97% bar",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Is the switch worth it",
+     "x": "Example: a candidate model clears the bar at a third of the cost. Moving takes engineering time",
+     "inputs": [
+      {
+       "id": "docs",
+       "label": "Documents a month",
+       "v": 180000,
+       "fmt": "num",
+       "min": 10000,
+       "max": 4000000,
+       "step": 10000
+      },
+      {
+       "id": "cur",
+       "label": "Cost of one document today",
+       "v": 0.03,
+       "fmt": "usd3",
+       "min": 0.001,
+       "max": 0.08,
+       "step": 0.001
+      },
+      {
+       "id": "cand",
+       "label": "Cost on the candidate model",
+       "v": 0.01,
+       "fmt": "usd3",
+       "min": 0.001,
+       "max": 0.08,
+       "step": 0.001
+      },
+      {
+       "id": "move",
+       "label": "One-time cost of moving",
+       "v": 6000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 50000,
+       "step": 500,
+       "hint": "Prompt tuning, test runs and a gradual release"
+      }
+     ],
+     "outs": [
+      {
+       "id": "saved",
+       "label": "Saved a month",
+       "f": "(cur - cand) * docs",
+       "fmt": "usd",
+       "expect": 3600
+      },
+      {
+       "label": "Months to earn back the move",
+       "f": "move / saved",
+       "fmt": "num1",
+       "key": true,
+       "expect": 1.6667,
+       "test": {
+        "op": "<=",
+        "v": 6,
+        "pass": "Pays back within six months",
+        "fail": "Slow payback: it may be better to wait"
+       }
+      },
+      {
+       "label": "Net saving in the first year",
+       "f": "saved * 12 - move",
+       "fmt": "usd",
+       "expect": 37200
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Speed is the third axis",
+     "x": "As of December 2026, Artificial Analysis lists minutes per benchmark task at low effort: 0.4 for GPT-6 Luna, 1.3 for GPT-6.1 Terra and for Gemini 4 Hydrogen, 2.9 for Claude Opus 5.5. At maximum effort Opus 5.5 takes 24.4. For a client watching a checklist, a slower model that scores two points higher may be the worse product."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "When to switch",
+     "x": "Run the bake-off again on four triggers: your model gets a retirement date, a new model lands on a cheaper rung, your own errors point at something a newer model does better, or a provider changes its terms. Anthropic's guide says a good evaluation set is the most important step in choosing a model. With one, a switch is a planned job. Without one, it is a leap."
+    }
+   ],
+   "terms": [
+    "benchmark",
+    "test-set",
+    "eval",
+    "cost-per-task",
+    "model-tier",
+    "frontier-model",
+    "small-model",
+    "model-deprecation",
+    "effort-level"
+   ],
+   "quiz": [
+    {
+     "q": "On the scatter, GPT-6.2 Sol scores 57 and Claude Fable 5.2 scores 65. What does the figure say about the price of that gap on this index?",
+     "choices": [
+      "Nothing: both cost the same to run",
+      "Sol is 8 points lower at about one twenty-sixth of the cost per task",
+      "Fable 5.2 is cheaper per task",
+      "Sol costs more for each token"
+     ],
+     "answer": 1,
+     "why": "Sol's tasks cost $1.01 each and Fable 5.2's cost $26.54. Whether 8 points are worth 26 times the money depends on the task, which is why you test on your own."
+    },
+    {
+     "q": "A new model tops a public leaderboard. What should Quillbay do first?",
+     "choices": [
+      "Switch at once",
+      "Ignore it: leaderboards mean nothing",
+      "Wait a year for the price to fall",
+      "Add it to the shortlist and run the 400-document test set on it"
+     ],
+     "answer": 3,
+     "why": "A leaderboard is a reason to test, not a reason to switch. Ignoring it throws away a possible saving. Only the run on Quillbay's own documents can settle it."
+    },
+    {
+     "q": "Two models have the same list price per token, yet one costs six times more to finish the same benchmark task. How can that happen?",
+     "choices": [
+      "It uses many more tokens, hidden thinking included, to reach its answer",
+      "A billing error",
+      "One of them is barred from the benchmark",
+      "One list price is per word, not per token"
+     ],
+     "answer": 0,
+     "why": "Cost per task is tokens used times price. With equal prices, the gap must be in the tokens, and thinking tokens are billed as output."
+    },
+    {
+     "q": "With the worked example's starting numbers, the move costs $6,000 and saves $3,600 a month. Cheaper rungs keep appearing. What is the sensible reading?",
+     "choices": [
+      "Never switch: something cheaper is always coming",
+      "Switch only when the old model is retired",
+      "The move pays back in under two months, so make it, and keep the test set ready for the next one"
+     ],
+     "answer": 2,
+     "why": "Waiting for the next price drop means paying the higher price every month until then. A payback of 1.7 months is short, and the test set makes the next move cheaper still."
+    }
+   ],
+   "practice": "Write a one-page scorecard for your main AI feature: the model you use now, its price rung, your quality bar, your cost per task and your typical wait. Add two candidate models from the price table in lesson 2. Ask your engineer what it would take to run your test cases on both.",
+   "deeper": [
+    {
+     "label": "Artificial Analysis: model leaderboard",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "x": "Score, cost per task and speed side by side"
+    },
+    {
+     "label": "Epoch AI: LLM inference price trends",
+     "url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+     "x": "How fast the price of a fixed score has fallen"
+    },
+    {
+     "label": "Anthropic: choosing a model",
+     "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "x": "One provider's own advice on test sets and effort"
+    }
+   ]
+  }
+ ]
+}

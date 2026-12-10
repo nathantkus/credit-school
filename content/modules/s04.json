@@ -1,0 +1,2051 @@
+{
+ "id": "s04",
+ "viz": {
+  "kind": "flow",
+  "title": "Five questions to ask of any database",
+  "cap": "Each lesson answers one. Together they are what an engineer means by a healthy database",
+  "nodes": [
+   {
+    "h": "What shape is the data?",
+    "x": "Lesson 1: tables, rows and keys",
+    "tone": "a"
+   },
+   {
+    "h": "Does it stay correct?",
+    "x": "Lesson 2: transactions and constraints",
+    "tone": "b"
+   },
+   {
+    "h": "Does it stay fast?",
+    "x": "Lesson 3: indexes and slow queries",
+    "tone": "c"
+   },
+   {
+    "h": "Is it the right kind?",
+    "x": "Lesson 4: the other families of database",
+    "tone": "n"
+   },
+   {
+    "h": "Can it be brought back?",
+    "x": "Lesson 5: backups, replicas and safe changes",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s04-l1",
+   "big": "A relational database keeps each kind of thing in its own table and links the tables by id numbers. Once you can read the table diagram, you can see what a product is able to know.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay knows which firms it serves, who each firm's clients are, and which documents each client still has to send. All of that sits in a [[relational-database|relational database]]: a program that keeps data in tables, like tidy spreadsheets that are linked to each other. Quillbay uses one called [[postgres|Postgres]]."
+    },
+    {
+     "t": "table",
+     "head": [
+      "id",
+      "firm_id",
+      "name",
+      "email"
+     ],
+     "rows": [
+      [
+       "418",
+       "7",
+       "Sam Rivera",
+       "sam@riverasgrill.example"
+      ],
+      [
+       "419",
+       "7",
+       "Nora Feld",
+       "nora@feldstudio.example"
+      ],
+      [
+       "420",
+       "7",
+       "Jordan Pike",
+       "jordan@pikeplumbing.example"
+      ],
+      [
+       "421",
+       "9",
+       "Lena Ortiz",
+       "lena@ortizdental.example"
+      ]
+     ],
+     "note": "Four rows of the `clients` table. Each [[table]] holds one kind of thing. A row is one client. A column is one fact recorded for every client. The `id` column is the [[primary-key|primary key]]: a number that names exactly one row and never changes."
+    },
+    {
+     "t": "p",
+     "x": "Notice what is missing. Sam Rivera's row does not say Alder & Finch. It says `firm_id` 7. That number is a [[foreign-key|foreign key]]: a pointer to row 7 of another table. The firm's name is stored once, in one place, so it can never be spelled two ways."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Following a key from one table to the next",
+     "cap": "The gold 7 is the same number in both tables. Matching the two is called a join",
+     "rows": [
+      {
+       "h": "clients, row 418",
+       "chips": [
+        {
+         "x": "418",
+         "sub": "id",
+         "tone": "n"
+        },
+        {
+         "x": "7",
+         "sub": "firm_id",
+         "tone": "c"
+        },
+        {
+         "x": "Sam Rivera",
+         "sub": "name",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "firms, row 7",
+       "chips": [
+        {
+         "x": "7",
+         "sub": "id",
+         "tone": "c"
+        },
+        {
+         "x": "Alder & Finch CPAs",
+         "sub": "name",
+         "tone": "n"
+        },
+        {
+         "x": "12",
+         "sub": "staff_seats",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Joined row",
+       "x": "What the join hands back",
+       "chips": [
+        {
+         "x": "Sam Rivera",
+         "tone": "a"
+        },
+        {
+         "x": "Alder & Finch CPAs",
+         "tone": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[join]] is the move you just watched: take a row, follow its key, and attach the matching row from the other table. A database does this millions of times a day. It is why a fact can be stored once and still appear on every screen that needs it."
+    },
+    {
+     "t": "h",
+     "x": "The table diagram"
+    },
+    {
+     "t": "p",
+     "x": "Draw every table as a box and every foreign key as an arrow, and you have a picture of the [[schema]]: the blueprint of the database. Engineers call it a table diagram. It is the fastest way to learn what a product can and cannot know."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Quillbay's main tables at the growing size",
+     "cap": "Each arrow is a foreign key, drawn from the table that holds the pointer to the table it points at. Read the first one as: many clients belong to one firm",
+     "nodes": [
+      {
+       "id": "firms",
+       "h": "firms",
+       "x": "150 rows, one per accounting firm",
+       "col": 1,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "staff",
+       "h": "staff_users",
+       "x": "1,200 rows, the accountants who log in",
+       "col": 2,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "clients",
+       "h": "clients",
+       "x": "30,000 rows, the firms' customers",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "items",
+       "h": "checklist_items",
+       "x": "What each client must send",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "docs",
+       "h": "documents",
+       "x": "About 1.5 million rows, one per uploaded file",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "fields",
+       "h": "fields",
+       "x": "Each value the AI read from a document",
+       "col": 4,
+       "row": 2,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "clients",
+       "to": "firms",
+       "label": "firm_id"
+      },
+      {
+       "from": "staff",
+       "to": "firms",
+       "label": "firm_id"
+      },
+      {
+       "from": "items",
+       "to": "clients",
+       "label": "client_id"
+      },
+      {
+       "from": "docs",
+       "to": "clients",
+       "label": "client_id"
+      },
+      {
+       "from": "docs",
+       "to": "items",
+       "label": "item_id"
+      },
+      {
+       "from": "fields",
+       "to": "docs",
+       "label": "document_id"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Asking a question"
+    },
+    {
+     "t": "p",
+     "x": "To get an answer, code sends the database a query written in [[sql|SQL]] (structured query language), the standard language for asking questions of tables. You will not write it. You can read it, because a query is nearly a sentence: which columns, from which tables, matched how, filtered how."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "Which documents are Alder & Finch's clients still missing?",
+     "cap": "Read the notes, not the syntax. Every query has the same bones: what, from where, matched how, filtered how",
+     "lang": "SQL query",
+     "lines": [
+      {
+       "x": "SELECT clients.name, checklist_items.name",
+       "note": "The columns wanted: the client's name and the item's name",
+       "tone": "a"
+      },
+      {
+       "x": "FROM checklist_items",
+       "note": "The table to start from"
+      },
+      {
+       "x": "JOIN clients",
+       "note": "Bring in a second table"
+      },
+      {
+       "x": "  ON clients.id = checklist_items.client_id",
+       "note": "How rows pair up: a primary key on one side, a foreign key on the other",
+       "tone": "c"
+      },
+      {
+       "x": "WHERE clients.firm_id = 7",
+       "note": "Keep only firm 7, Alder & Finch",
+       "tone": "b"
+      },
+      {
+       "x": "  AND checklist_items.status = 'missing'",
+       "note": "And only items not yet received"
+      },
+      {
+       "x": "ORDER BY clients.name;",
+       "note": "Sort the answer by client"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "clients.name",
+      "checklist_items.name"
+     ],
+     "rows": [
+      [
+       "Jordan Pike",
+       "Form 1099-NEC"
+      ],
+      [
+       "Nora Feld",
+       "Property tax bill"
+      ],
+      [
+       "Sam Rivera",
+       "W-2"
+      ],
+      [
+       "Sam Rivera",
+       "Form 1099-K"
+      ],
+      [
+       "Sam Rivera",
+       "March bank statement"
+      ]
+     ],
+     "note": "Five of the rows that come back. The answer is itself a small table, built on the spot from two stored ones. Sam Rivera appears three times because three of Sam's 14 items are missing, and a join returns one row for every match."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Why not one big sheet?",
+     "cap": "The left column is how a spreadsheet grows. The right column is why databases split things up",
+     "cols": [
+      {
+       "h": "One wide sheet",
+       "x": "Everything about a client on one row",
+       "tone": "d",
+       "items": [
+        "The firm's name is typed on all 200 of its client rows",
+        "Rename the firm and 200 rows must change",
+        "Miss one and the data disagrees with itself",
+        "A firm with no clients yet has no row to live on"
+       ]
+      },
+      {
+       "h": "Linked tables",
+       "x": "Each fact in one place, joined when needed",
+       "tone": "a",
+       "items": [
+        "The firm's name is stored once",
+        "Change one row and every screen follows",
+        "The database refuses a client that points at a missing firm",
+        "New questions are new joins, not new sheets"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The default choice",
+     "x": "As of December 2026, the latest Stack Overflow Developer Survey (published October 2026) has 58.4% of developers using SQL, and PostgreSQL as the most used database at 57.9%. The relational model is the oldest idea in this module and still the one most products start on. Lesson 4 covers the alternatives."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Your nouns should be the tables",
+     "x": "Ask your engineer for the table diagram and look for your business in it. Every noun you sell around, such as firm, client, checklist and document, should be a box. If a customer asks for something and no box or arrow can hold it, the request means changing the schema, and it will cost more than it sounds."
+    }
+   ],
+   "terms": [
+    "relational-database",
+    "table",
+    "primary-key",
+    "foreign-key",
+    "join",
+    "sql",
+    "schema",
+    "postgres"
+   ],
+   "quiz": [
+    {
+     "q": "Alder & Finch CPAs changes its name. In Quillbay's linked tables, how many rows must change?",
+     "choices": [
+      "One row in the firms table",
+      "Every client row that belongs to the firm",
+      "Every document uploaded by its clients",
+      "None, because names are worked out on the spot"
+     ],
+     "answer": 0,
+     "why": "The name is stored once, in the firm's own row. Client rows hold only the number 7, which does not change. Changing every client row is what the one wide sheet would force."
+    },
+    {
+     "q": "Ben wants a page that shows how many documents each staff accountant reviewed. Looking at the table diagram, what do you ask first?",
+     "choices": [
+      "Whether SQL is able to count rows",
+      "Whether the database is big enough",
+      "Whether anything records which staff user reviewed a document: no arrow links those two tables",
+      "Whether the page would load slowly"
+     ],
+     "answer": 2,
+     "why": "The diagram has no arrow between documents and staff_users, so the product does not know who reviewed what. The request is a schema change before it is a page. Counting is easy once the pointer exists."
+    },
+    {
+     "q": "In the query, which line makes sure the answer holds only Alder & Finch's clients?",
+     "choices": [
+      "SELECT clients.name, checklist_items.name",
+      "JOIN clients",
+      "ORDER BY clients.name",
+      "WHERE clients.firm_id = 7"
+     ],
+     "answer": 3,
+     "why": "WHERE is the filter. The JOIN line only pairs items with their clients, for every firm. Without the WHERE line the answer would list missing items for all 150 firms."
+    },
+    {
+     "q": "The answer table lists Sam Rivera three times. Why?",
+     "choices": [
+      "The clients table holds Sam's row three times",
+      "Three checklist items matched, and a join returns one row per match",
+      "The query ran three times",
+      "Sam belongs to three firms"
+     ],
+     "answer": 1,
+     "why": "Sam has one row in clients. Three rows in checklist_items point at it and pass the filter, so the join produces three rows. Duplicate client rows would be a data problem, and a primary key prevents them."
+    }
+   ],
+   "practice": "On one sheet of paper, draw the table diagram for your own product: a box for each kind of thing you store, three or four columns in each, and an arrow for every pointer between them. Then show it to your engineer and ask which boxes and arrows you got wrong.",
+   "deeper": [
+    {
+     "label": "CS50's Computer Science for Business",
+     "url": "https://cs50.harvard.edu/business/",
+     "x": "Harvard's free course for managers and founders, with a unit on databases"
+    }
+   ]
+  },
+  {
+   "id": "s04-l2",
+   "big": "A transaction is a group of changes the database treats as one: all of them happen or none do. It is why a crash in the middle of a job does not leave your data half changed.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "When Quillbay's reader finishes with Sam Rivera's W-2, three things must change. The extracted fields are saved. The checklist item is marked received. Sam's count of missing items drops from 3 to 2. That is three separate writes. Now picture the server losing power after the second."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Three writes, and a crash after the second",
+     "cap": "Only the first and last rows should ever exist. The second row is the kind of bug that surfaces months later as a number nobody can explain",
+     "rows": [
+      {
+       "h": "Before",
+       "chips": [
+        {
+         "x": "Fields: none",
+         "tone": "n"
+        },
+        {
+         "x": "W-2: missing",
+         "tone": "n"
+        },
+        {
+         "x": "Missing count: 3",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Crash, no transaction",
+       "x": "The list shows 2 missing and the count says 3. Nothing will ever correct it",
+       "chips": [
+        {
+         "x": "Fields: saved",
+         "tone": "good"
+        },
+        {
+         "x": "W-2: received",
+         "tone": "good"
+        },
+        {
+         "x": "Missing count: 3",
+         "tone": "bad"
+        }
+       ]
+      },
+      {
+       "h": "Crash, in a transaction",
+       "x": "The database undoes the first two writes. The job runs again later",
+       "chips": [
+        {
+         "x": "Fields: none",
+         "tone": "n"
+        },
+        {
+         "x": "W-2: missing",
+         "tone": "n"
+        },
+        {
+         "x": "Missing count: 3",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "After a commit",
+       "chips": [
+        {
+         "x": "Fields: saved",
+         "tone": "good"
+        },
+        {
+         "x": "W-2: received",
+         "tone": "good"
+        },
+        {
+         "x": "Missing count: 2",
+         "tone": "good"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[transaction]] is how code tells the database that some writes belong together. The code says begin, makes its changes, then says commit. Until the commit, nothing counts. If anything fails on the way, the database rolls back: it undoes every change in the group, as if none had started."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "The same job inside a transaction",
+     "cap": "The accountant asks twice. The first answer is the old truth and the second is the new one. No answer is ever a mix of the two",
+     "actors": [
+      {
+       "id": "w",
+       "h": "Worker",
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "tone": "b"
+      },
+      {
+       "id": "ac",
+       "h": "Accountant",
+       "tone": "n"
+      }
+     ],
+     "steps": [
+      {
+       "from": "w",
+       "to": "db",
+       "x": "Begin"
+      },
+      {
+       "from": "w",
+       "to": "db",
+       "x": "Save the W-2's fields"
+      },
+      {
+       "from": "w",
+       "to": "db",
+       "x": "Mark the W-2 item received"
+      },
+      {
+       "from": "ac",
+       "to": "db",
+       "x": "How many items is Sam missing?"
+      },
+      {
+       "from": "db",
+       "to": "ac",
+       "x": "3. Unfinished work is invisible",
+       "dash": true
+      },
+      {
+       "from": "w",
+       "to": "db",
+       "x": "Set Sam's missing count to 2"
+      },
+      {
+       "from": "w",
+       "to": "db",
+       "x": "Commit"
+      },
+      {
+       "from": "db",
+       "x": "Write all three changes to the log on disk"
+      },
+      {
+       "from": "db",
+       "to": "w",
+       "x": "Done. It is permanent now",
+       "dash": true
+      },
+      {
+       "from": "ac",
+       "to": "db",
+       "x": "How many now?"
+      },
+      {
+       "from": "db",
+       "to": "ac",
+       "x": "2",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Four promises"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What a transactional database guarantees",
+     "cap": "Engineers call the four ACID, from the first letters. When someone says a data store is not ACID, ask which of the four it gives up",
+     "cols": [
+      {
+       "h": "All or nothing",
+       "x": "Atomic",
+       "tone": "a",
+       "items": [
+        "Every change in the group lands, or none does",
+        "A crash halfway leaves no trace"
+       ]
+      },
+      {
+       "h": "Rules always hold",
+       "x": "Consistent",
+       "tone": "c",
+       "items": [
+        "Every commit must pass each rule set on the tables",
+        "A change that breaks a rule is refused whole"
+       ]
+      },
+      {
+       "h": "No peeking",
+       "x": "Isolated",
+       "tone": "b",
+       "items": [
+        "Other users never see half-finished work",
+        "Two people saving at once do not scramble each other"
+       ]
+      },
+      {
+       "h": "Done means done",
+       "x": "Durable",
+       "tone": "n",
+       "items": [
+        "A commit is on disk before the database says yes",
+        "It survives a crash one second later"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "From the PostgreSQL manual",
+     "x": "The PostgreSQL manual describes a transaction as bundling several steps into one all-or-nothing operation. Its example is a bank transfer: debit one account, credit another. It adds that the database records a transaction's changes in permanent storage before reporting success. That logging step is the fourth promise."
+    },
+    {
+     "t": "h",
+     "x": "Constraints, the safety net"
+    },
+    {
+     "t": "p",
+     "x": "A transaction protects a group of changes. A [[constraint]] protects every single row. It is a rule stored in the database itself and checked on every write, whichever piece of code or person is writing. When the code has a bug, the constraint is the thing that says no."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Five rules, five bad rows stopped",
+     "cap": "Each refusal becomes an error an engineer can see and fix that day. Without the rule, each becomes a wrong row found weeks later",
+     "doc": "Writes the database refused",
+     "sub": "Quillbay, one week (example)",
+     "rows": [
+      {
+       "sec": "Each line is a bug that never reached the data"
+      },
+      {
+       "line": "1",
+       "label": "Add a checklist item for client 99999",
+       "v": "Refused",
+       "note": "Foreign key: no such client exists",
+       "tone": "c"
+      },
+      {
+       "line": "2",
+       "label": "Add a second W-2 item for client 418",
+       "v": "Refused",
+       "note": "Unique: one item of each name per client",
+       "tone": "c"
+      },
+      {
+       "line": "3",
+       "label": "Set an item's status to 'recieved'",
+       "v": "Refused",
+       "note": "Check: only 'missing' or 'received' is allowed. The typo would have hidden the item from every list",
+       "tone": "c"
+      },
+      {
+       "line": "4",
+       "label": "Save a client with no firm",
+       "v": "Refused",
+       "note": "Not null: every client must belong to a firm",
+       "tone": "c"
+      },
+      {
+       "line": "5",
+       "label": "Set a document's page count to -4",
+       "v": "Refused",
+       "note": "Check: pages must be above zero",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A transaction stops at the database's edge",
+     "x": "A transaction covers one database. It cannot unsend an email, remove a file already placed in storage, or take back a call to the AI provider. Work that spans several systems can [[partial-failure|fail halfway]] and needs other tools. The module on APIs covers them in its lesson on failing halfway."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask what happens halfway",
+     "x": "For any feature that changes more than one thing, ask: what if it stops in the middle? Two good answers are \"it is one transaction\" and \"the job is [[idempotent|safe to run again]]\". A shrug means your data will slowly drift, and drifting data is what makes customers stop trusting the numbers on a screen."
+    }
+   ],
+   "terms": [
+    "transaction",
+    "constraint",
+    "foreign-key",
+    "postgres",
+    "idempotent",
+    "partial-failure"
+   ],
+   "quiz": [
+    {
+     "q": "A worker crashes after marking Sam's W-2 received and before lowering the missing count. All three writes were in one transaction. What does the accountant see afterward?",
+     "choices": [
+      "The item received and the count still at 3",
+      "The item received and the count at 2",
+      "The item still missing and the count still at 3",
+      "An error page until an engineer repairs the rows"
+     ],
+     "answer": 2,
+     "why": "Nothing was committed, so the database rolls back every change in the group. The data looks as it did before the job began, and the job can run again. The first choice is what happens with no transaction."
+    },
+    {
+     "q": "To move faster, an engineer wants to check in the app's code that a status is one of two allowed words, and skip the database constraint. What is the risk?",
+     "choices": [
+      "Any other script, import or future code path can still write a bad value",
+      "The app will run more slowly",
+      "Transactions will stop working",
+      "The database will refuse valid rows"
+     ],
+     "answer": 0,
+     "why": "A check in one piece of code guards one door. The database has many doors: imports, cleanup scripts, new features. A constraint guards the data itself. It costs almost nothing in speed."
+    },
+    {
+     "q": "A job sends the client a \"we received your W-2\" email and then saves its changes. The commit fails and rolls back. What is true now?",
+     "choices": [
+      "The email is recalled by the rollback",
+      "The database keeps the changes because the email went out",
+      "The job cannot be run again",
+      "The email is already sent, and the database says the W-2 is still missing"
+     ],
+     "answer": 3,
+     "why": "A rollback reaches only the database. The email left through another company's system and cannot be undone. This is why steps that touch the outside world are ordered and designed with care."
+    },
+    {
+     "q": "In the sequence, the accountant's first question is answered \"3\" even though the item has already been marked received. Which promise is at work?",
+     "choices": [
+      "Done means done",
+      "No peeking",
+      "All or nothing",
+      "Rules always hold"
+     ],
+     "answer": 1,
+     "why": "Until the commit, other users see none of the transaction's changes. That is isolation. All or nothing is about what survives a failure, not about what others can see while the work is in progress."
+    }
+   ],
+   "practice": "Pick one action in your product that changes several things at once, such as accepting an invitation or closing a file. Write the changes as a numbered list. Then ask your engineer whether they run in one transaction, and what a user would see if step 2 failed.",
+   "deeper": [
+    {
+     "label": "PostgreSQL tutorial: Transactions",
+     "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+     "x": "The manual's own short explanation, built on the bank transfer example"
+    }
+   ]
+  },
+  {
+   "id": "s04-l3",
+   "big": "A database finds rows two ways: by reading every row, or by looking them up in an index. Most pages that slow down as a product grows are missing an index or asking one question per row.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At month 18, Quillbay's documents table holds about 1.5 million rows. An accountant opens Sam Rivera's file and the app asks for Sam's documents. How the database finds those few rows among 1.5 million decides whether the page takes a blink or several seconds."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Finding one client's documents among 1.5 million rows",
+     "cap": "Rows or index steps touched. The second bar is too short to draw: an index over millions of rows is four or five levels deep",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "Read every row (a scan)",
+       "v": 1500000,
+       "tone": "d"
+      },
+      {
+       "label": "Walk the index",
+       "v": 5,
+       "tone": "a",
+       "note": "4 or 5 steps"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "An [[database-index|index]] is a second, sorted structure the database keeps beside a table. The PostgreSQL manual compares it to the index at the back of a book: you do not read every page to find one word. Inside, it is a tree. Each step down throws away most of what is left."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Looking up client 418 in an index on client_id",
+     "cap": "Three choices and the database is holding Sam's rows. Gray boxes were never opened, and most of them are not drawn. A far bigger table adds only a level or so",
+     "root": {
+      "h": "Clients 1 to 30,000",
+      "x": "Start at the top",
+      "tone": "a",
+      "kids": [
+       {
+        "h": "1 to 10,000",
+        "edge": "418 is in here",
+        "tone": "a",
+        "kids": [
+         {
+          "h": "1 to 500",
+          "edge": "and in here",
+          "tone": "a",
+          "kids": [
+           {
+            "h": "Client 418",
+            "x": "Points at Sam's exact rows in the table",
+            "tone": "a"
+           },
+           {
+            "h": "Client 419",
+            "tone": "n"
+           }
+          ]
+         },
+         {
+          "h": "501 to 1,000",
+          "tone": "n"
+         }
+        ]
+       },
+       {
+        "h": "10,001 to 20,000",
+        "tone": "n"
+       },
+       {
+        "h": "20,001 to 30,000",
+        "tone": "n"
+       }
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "What an index costs"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "One new document, five writes",
+     "cap": "Every index speeds up some reads and adds work to every write. The PostgreSQL manual's advice is to remove indexes nobody uses",
+     "top": "One upload",
+     "bottom": "All five finish before the upload counts as saved",
+     "layers": [
+      {
+       "h": "The row itself",
+       "x": "Added to the documents table",
+       "tone": "b"
+      },
+      {
+       "h": "Index on client_id",
+       "x": "So one client's file opens fast",
+       "tone": "c"
+      },
+      {
+       "h": "Index on item_id",
+       "x": "So a checklist item finds its files fast",
+       "tone": "c"
+      },
+      {
+       "h": "Index on upload date",
+       "x": "So \"this week\" filters fast",
+       "tone": "c"
+      },
+      {
+       "h": "Index on status",
+       "x": "So \"needs review\" lists fast",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The one-query-per-row trap"
+    },
+    {
+     "t": "p",
+     "x": "The second classic cause is not a slow query. It is a fast query run far too many times. A page lists a firm's 200 clients, then asks the database about each client separately. Engineers call it the [[n-plus-one|N+1 problem]]: one query for the list, plus one more for each of its N rows."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Loading one dashboard, the slow way",
+     "cap": "Each query is quick. The page is slow because of the trips. It passes every test on a demo firm with five clients",
+     "actors": [
+      {
+       "id": "a",
+       "h": "App server",
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "a",
+       "to": "db",
+       "x": "Query 1: the 200 clients of firm 7"
+      },
+      {
+       "from": "db",
+       "to": "a",
+       "x": "200 rows",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "to": "db",
+       "x": "Query 2: missing items for client 418"
+      },
+      {
+       "from": "db",
+       "to": "a",
+       "x": "3",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "to": "db",
+       "x": "Query 3: missing items for client 419"
+      },
+      {
+       "from": "db",
+       "to": "a",
+       "x": "1",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "x": "The same again for 197 more clients"
+      },
+      {
+       "from": "a",
+       "to": "db",
+       "x": "Query 201: missing items for the last client"
+      },
+      {
+       "from": "db",
+       "to": "a",
+       "x": "0",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "x": "201 round trips for one page. One query with a join would do"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "What the trap costs",
+     "x": "Round trips for one page and the time spent waiting on them, in milliseconds (ms), thousandths of a second",
+     "inputs": [
+      {
+       "id": "rows",
+       "label": "Rows in the list",
+       "v": 200,
+       "fmt": "num",
+       "min": 5,
+       "max": 2000,
+       "step": 5
+      },
+      {
+       "id": "trip",
+       "label": "Time for one round trip (example)",
+       "v": 2,
+       "fmt": "ms",
+       "min": 1,
+       "max": 10,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "trips",
+       "label": "Queries, one per row",
+       "f": "rows + 1",
+       "fmt": "num",
+       "expect": 201
+      },
+      {
+       "id": "wait",
+       "label": "Time waiting on the database",
+       "f": "trips * trip",
+       "fmt": "ms",
+       "key": true,
+       "expect": 402,
+       "test": {
+        "op": "<=",
+        "v": 100,
+        "pass": "Under a tenth of a second: feels instant",
+        "fail": "Over a tenth of a second: users feel the wait"
+       }
+      },
+      {
+       "label": "Time waiting with one joined query",
+       "f": "trip * 1",
+       "fmt": "ms",
+       "expect": 2
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Reading a slow query report"
+    },
+    {
+     "t": "p",
+     "x": "The database keeps score of every kind of query: how often it ran and how long each run took. Sorted by total time, that list shows where the database spends its day. You can read it without reading SQL."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Where the database's week went",
+     "cap": "Total time is calls multiplied by time per call. The top line is one kind of query using more than 35 hours of database time a week",
+     "doc": "Slow query report",
+     "sub": "Quillbay, last 7 days, sorted by total time (example)",
+     "rows": [
+      {
+       "sec": "What the query does, how often, how long each time, and the total"
+      },
+      {
+       "line": "1",
+       "label": "Checklist items for one client: 412,000 calls at 310 ms",
+       "v": "35.5 hours",
+       "note": "Slow every time and called often. Fix first: almost certainly a missing index",
+       "tone": "d"
+      },
+      {
+       "line": "2",
+       "label": "Missing items for one client: 2.1 million calls at 1.2 ms",
+       "v": "42 min",
+       "note": "Fast, but 2.1 million calls. The one-query-per-row trap",
+       "tone": "c"
+      },
+      {
+       "line": "3",
+       "label": "Monthly report for a firm: 150 calls at 8.4 seconds",
+       "v": "21 min",
+       "note": "Slow but rare. Leave it, or run it where it cannot slow users",
+       "tone": "n"
+      },
+      {
+       "line": "4",
+       "label": "Find a user at login: 96,000 calls at 0.4 ms",
+       "v": "38 s",
+       "note": "Healthy. An indexed lookup looks like this",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Half a billion queries a day",
+     "x": "On one day in February 2016, Stack Overflow answered 209 million web requests with about 505 million SQL queries, on four database servers, and built a question page in about 23 milliseconds. A relational database with the right indexes goes a very long way."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Fast in the demo, slow for the big customer",
+     "x": "When a page is fine for small customers and slow for large ones, suspect these two causes before anyone proposes a bigger server. Ask to see the slow query report once a month. Ask what the top line is, and whether the fix is an index, a join, or neither."
+    }
+   ],
+   "terms": [
+    "database-index",
+    "n-plus-one",
+    "join",
+    "sql",
+    "table",
+    "postgres"
+   ],
+   "quiz": [
+    {
+     "q": "The client list loads in 0.2 seconds for a five-person firm and 9 seconds for Quillbay's largest firm. In the log, every single query takes about 2 ms. What is the most likely cause?",
+     "choices": [
+      "A missing index on the clients table",
+      "One query per client: thousands of fast round trips",
+      "The largest firm's data sits on a slower disk",
+      "The app server needs more memory"
+     ],
+     "answer": 1,
+     "why": "Each query is fast, so no single lookup is missing an index. The time is in the number of trips, which grows with the number of clients. A missing index would show as one slow query, not thousands of quick ones."
+    },
+    {
+     "q": "In the slow query report, which line do you ask the engineer to fix first?",
+     "choices": [
+      "Checklist items for one client, because it has the most total time",
+      "Monthly report for a firm, because each run is the slowest",
+      "Missing items for one client, because it has the most calls",
+      "Find a user at login, because every user needs it"
+     ],
+     "answer": 0,
+     "why": "Total time is what the database spends, and line 1 takes 35.5 hours of it. The monthly report is slowest per run but costs 21 minutes a week. Line 2 is worth fixing next."
+    },
+    {
+     "q": "An engineer suggests adding an index to every column of every table \"to be safe\". What is the cost?",
+     "choices": [
+      "Queries can no longer use joins",
+      "The database will lose data in a crash",
+      "Reads get slower for small tables only",
+      "Every upload and edit gets slower, because each index is updated on each write"
+     ],
+     "answer": 3,
+     "why": "An index is a second structure the database must keep in step with the table. Each one adds work to every insert, update and delete. Index the lookups you actually make, and remove the ones nobody uses."
+    },
+    {
+     "q": "The documents table grows from 1.5 million rows to 80 million. A lookup of one client's documents through the index now takes roughly:",
+     "choices": [
+      "About 50 times longer, in step with the table",
+      "Twice as long for each doubling of the table",
+      "About the same: the tree gains a level or so",
+      "Longer than a scan of the whole table"
+     ],
+     "answer": 2,
+     "why": "The depth of the tree grows very slowly as rows are added, so the number of steps barely moves. That is the whole point of an index. A scan is the thing that grows 50 times."
+    }
+   ],
+   "practice": "Ask your engineer for the five queries that used the most total database time last week. For each, write down how many times it ran and how long one run took. Circle any that looks like the one-query-per-row trap: a huge number of calls, each very quick.",
+   "deeper": [
+    {
+     "label": "Use The Index, Luke: the search tree",
+     "url": "https://use-the-index-luke.com/sql/anatomy/the-tree",
+     "x": "A free web book on how indexes work, readable by a patient non-engineer"
+    },
+    {
+     "label": "PostgreSQL manual: introduction to indexes",
+     "url": "https://www.postgresql.org/docs/current/indexes-intro.html",
+     "x": "Two pages, including the book index comparison and the cost of each index"
+    },
+    {
+     "label": "Stack Overflow: the architecture, 2016 edition",
+     "url": "https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/",
+     "x": "The source of the request and query counts quoted here"
+    }
+   ]
+  },
+  {
+   "id": "s04-l4",
+   "big": "Other databases exist because some jobs fit tables badly: instant lookups, text search, similarity, streams of measurements, heavy reports. Start with one relational database. Add another store only for a job it cannot do.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "You will hear a dozen database names in your first year. Most belong to a handful of families, and each family is built around one shape of data and one kind of question. Learn the shapes and the names sort themselves out."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One product's data in five shapes",
+     "cap": "Five kinds of data from the same company. The shape decides which questions are cheap to ask",
+     "rows": [
+      {
+       "h": "Relational row",
+       "x": "Fixed columns, linked to other tables",
+       "chips": [
+        {
+         "x": "418",
+         "sub": "id",
+         "tone": "a"
+        },
+        {
+         "x": "7",
+         "sub": "firm_id",
+         "tone": "a"
+        },
+        {
+         "x": "Sam Rivera",
+         "sub": "name",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "Document",
+       "x": "A whole record in one bundle, and bundles need not match",
+       "chips": [
+        {
+         "x": "client-418",
+         "sub": "id",
+         "tone": "b"
+        },
+        {
+         "x": "name, items, notes, files",
+         "sub": "one flexible bundle",
+         "tone": "b"
+        }
+       ]
+      },
+      {
+       "h": "Key and value",
+       "x": "One name, one answer, straight from memory",
+       "chips": [
+        {
+         "x": "session:8f3a61c0",
+         "sub": "key",
+         "tone": "c"
+        },
+        {
+         "x": "user 31 of firm 7",
+         "sub": "value",
+         "tone": "c"
+        }
+       ]
+      },
+      {
+       "h": "Search index",
+       "x": "Each word lists the documents that contain it",
+       "chips": [
+        {
+         "x": "statement",
+         "sub": "word",
+         "tone": "d"
+        },
+        {
+         "x": "doc 12",
+         "tone": "n"
+        },
+        {
+         "x": "doc 87",
+         "tone": "n"
+        },
+        {
+         "x": "doc 301",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Time series",
+       "x": "One measurement after another, each stamped with its time",
+       "chips": [
+        {
+         "x": "41 ms",
+         "sub": "09:00",
+         "tone": "n"
+        },
+        {
+         "x": "44 ms",
+         "sub": "09:01",
+         "tone": "n"
+        },
+        {
+         "x": "390 ms",
+         "sub": "09:02",
+         "tone": "warn"
+        },
+        {
+         "x": "43 ms",
+         "sub": "09:03",
+         "tone": "n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Family",
+      "Built for",
+      "Poor at",
+      "Well-known products"
+     ],
+     "rows": [
+      [
+       "Relational",
+       "Business records that must stay correct and link together",
+       "Searching inside text, huge streams of events",
+       "Oracle, MySQL, SQL Server, PostgreSQL"
+      ],
+      [
+       "Document",
+       "Records whose shape varies from one to the next",
+       "Questions that cut across many records",
+       "MongoDB"
+      ],
+      [
+       "Key-value",
+       "One lookup by name, very fast: sessions, caches, counters",
+       "Any question except \"what is under this key?\"",
+       "Redis"
+      ],
+      [
+       "Search",
+       "Finding words in text and ranking the matches",
+       "Being the place the truth is kept",
+       "Elasticsearch"
+      ],
+      [
+       "Vector",
+       "Finding items of similar meaning, for AI features",
+       "Exact matches and totals",
+       "Pinecone, or a feature of another database"
+      ],
+      [
+       "Time series",
+       "Measurements over time, such as response times",
+       "Anything that is not a number with a timestamp",
+       "Often part of a monitoring tool"
+      ],
+      [
+       "Warehouse",
+       "Heavy reports across years of history",
+       "Serving live users quickly",
+       "Snowflake, Databricks, BigQuery"
+      ]
+     ],
+     "note": "Named products rank at or near the top of their family on the DB-Engines popularity ranking, December 2026. Document and key-value stores are the core of what people call [[nosql|NoSQL]]."
+    },
+    {
+     "t": "p",
+     "x": "Two of these confuse people most. A key-value store is the engine under most caches, which the next module covers. A [[data-warehouse|warehouse]] is a second home for copies of your data, where slow, sweeping questions can run without touching the product: revenue by month, usage by firm, three years of history."
+    },
+    {
+     "t": "p",
+     "x": "The vector family belongs to the AI school. A [[vector-database|vector database]] stores lists of numbers that stand for meaning, so an AI feature can find similar text. Postgres can do the same job through a free extension called pgvector."
+    },
+    {
+     "t": "h",
+     "x": "What teams actually use"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "The databases developers use most",
+     "cap": "Share of developers using each. Stack Overflow Developer Survey 2026, published October 2026. Green is relational, gold key-value, blue document, red-orange search. Developers could name several",
+     "fmt": "pct",
+     "items": [
+      {
+       "label": "PostgreSQL",
+       "v": 0.579,
+       "tone": "a"
+      },
+      {
+       "label": "SQLite",
+       "v": 0.421,
+       "tone": "a"
+      },
+      {
+       "label": "MySQL",
+       "v": 0.351,
+       "tone": "a"
+      },
+      {
+       "label": "Redis",
+       "v": 0.283,
+       "tone": "c"
+      },
+      {
+       "label": "Microsoft SQL Server",
+       "v": 0.271,
+       "tone": "a"
+      },
+      {
+       "label": "MariaDB",
+       "v": 0.203,
+       "tone": "a"
+      },
+      {
+       "label": "MongoDB",
+       "v": 0.19,
+       "tone": "b"
+      },
+      {
+       "label": "Elasticsearch",
+       "v": 0.148,
+       "tone": "d"
+      },
+      {
+       "label": "Oracle",
+       "v": 0.094,
+       "tone": "a"
+      },
+      {
+       "label": "DynamoDB",
+       "v": 0.093,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Two rankings, two answers",
+     "x": "As of December 2026, DB-Engines ranks Oracle first on overall attention, with PostgreSQL fourth and the only one of the top four whose score rose over the year. The developer survey measures hands-on use and puts PostgreSQL first and Oracle ninth. The two measure different things: what is talked about, searched for and hired for, and what developers reach for today."
+    },
+    {
+     "t": "h",
+     "x": "One source of truth, and copies"
+    },
+    {
+     "t": "p",
+     "x": "When a product does add a second or third store, the healthy pattern is the same every time. The relational database stays the single source of truth. The other stores hold copies shaped for one job. If a copy is lost or wrong, it is rebuilt from the truth."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Quillbay's data stores at scale",
+     "cap": "Example system. Solid arrows carry the truth. Dashed arrows feed copies, which can lag by seconds and can always be rebuilt",
+     "zones": [
+      {
+       "h": "Source of truth",
+       "col": 2,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "Copies for one job",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "app",
+       "h": "App servers",
+       "x": "Every change goes through here",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "pg",
+       "h": "Postgres",
+       "x": "Firms, clients, checklists, fields",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "obj",
+       "h": "File storage",
+       "x": "The uploaded documents",
+       "col": 2,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "cache",
+       "h": "Cache",
+       "x": "Key-value: hot answers held in memory",
+       "col": 3,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "search",
+       "h": "Search service",
+       "x": "The words in every document",
+       "col": 3,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "rep",
+       "h": "Read replica",
+       "x": "Heavy reports run here, away from live users",
+       "col": 3,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "app",
+       "to": "pg",
+       "label": "writes"
+      },
+      {
+       "from": "app",
+       "to": "obj",
+       "label": "files"
+      },
+      {
+       "from": "pg",
+       "to": "cache",
+       "label": "copies",
+       "dash": true
+      },
+      {
+       "from": "pg",
+       "to": "search",
+       "label": "copies",
+       "dash": true
+      },
+      {
+       "from": "pg",
+       "to": "rep",
+       "label": "copies",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Staying on one kind of database",
+     "x": "In 2020 Figma ran on a single Postgres database. As its database stack grew almost 100 times by 2024, it added caching, read replicas and more Postgres databases, not a different kind of store. Discord does use a specialized database, for trillions of chat messages. That is the scale at which one earns its place."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Before adding a database",
+     "cap": "Each extra store is one more thing to run, back up, secure, pay for and list in a security review",
+     "root": {
+      "h": "Is a job slow or impossible today?",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "No",
+        "h": "Add nothing",
+        "x": "A store you might need later costs you now",
+        "tone": "a"
+       },
+       {
+        "edge": "Yes",
+        "h": "Can Postgres already do it?",
+        "x": "With an index, a replica or an extension",
+        "tone": "n",
+        "kids": [
+         {
+          "edge": "Yes",
+          "h": "Do that first",
+          "x": "No new system to run, back up or secure",
+          "tone": "a"
+         },
+         {
+          "edge": "No",
+          "h": "Add the specialized store as a copy",
+          "x": "Postgres stays the source of truth",
+          "tone": "c"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Count the stores",
+     "x": "Ask your engineer how many places hold customer data, and which one wins when two disagree. One relational database plus file storage is a complete answer for a young product. Every store beyond that should come with the job it does that Postgres could not, and with how it is rebuilt if it is lost."
+    }
+   ],
+   "terms": [
+    "relational-database",
+    "nosql",
+    "data-warehouse",
+    "vector-database",
+    "postgres",
+    "cache",
+    "search-engine",
+    "replica"
+   ],
+   "quiz": [
+    {
+     "q": "An engineer proposes moving all client records from Postgres to a document database because it is \"more flexible\". Nothing is slow today. Using the decision tree, what do you say?",
+     "choices": [
+      "Yes, flexibility is worth having early",
+      "Yes, but keep Postgres as a copy",
+      "No job is slow or impossible today, so add nothing",
+      "Only if the document database is free"
+     ],
+     "answer": 2,
+     "why": "The tree's first question is whether a job is slow or impossible now. It is not. A second store adds running, backup and security work for a benefit nobody can name yet."
+    },
+    {
+     "q": "Quillbay's search service still lists a document that was deleted from Postgres an hour ago. Which store is right, and what follows?",
+     "choices": [
+      "Postgres is right. The search index is a copy that missed an update and should be refreshed",
+      "The search service is right, because it was updated more recently",
+      "Neither can be trusted until an engineer compares them by hand",
+      "Both are right, because they answer different questions"
+     ],
+     "answer": 0,
+     "why": "Postgres is the source of truth and the search index is a copy built from it. When they disagree, the copy is wrong by definition, and it can be rebuilt. This is why the pattern names one winner in advance."
+    },
+    {
+     "q": "Ben wants a chart of revenue by firm size over three years. The query takes 40 seconds and slows the app while it runs. What is the best first move?",
+     "choices": [
+      "Buy a data warehouse this week",
+      "Move all data to a key-value store",
+      "Add an index to every table",
+      "Run it on the read replica, away from live users"
+     ],
+     "answer": 3,
+     "why": "A replica is a copy Quillbay already has, and reports are what it is for. A warehouse is the right home once reports multiply and pull in billing and other sources. It is a second step, not the first."
+    },
+    {
+     "q": "In the survey chart, what does the picture say about the experience a new engineering hire is most likely to bring?",
+     "choices": [
+      "Mostly document databases",
+      "Relational databases: six of the ten bars, including the top three",
+      "Mostly key-value stores",
+      "An even spread across all families"
+     ],
+     "answer": 1,
+     "why": "PostgreSQL, SQLite, MySQL, SQL Server, MariaDB and Oracle are all relational. Redis, the most used of the rest, is usually run beside a relational database, not in place of one."
+    }
+   ],
+   "practice": "List every place your product keeps data: databases, file storage, caches, search, analytics tools, spreadsheets. Beside each one, write the family it belongs to and whether it holds the truth or a copy. Ask your engineer to check the list.",
+   "deeper": [
+    {
+     "label": "DB-Engines ranking",
+     "url": "https://db-engines.com/en/ranking",
+     "x": "The monthly popularity ranking of database systems, with a page for each family"
+    },
+    {
+     "label": "Stack Overflow Developer Survey 2026: technology",
+     "url": "https://survey.stackoverflow.co/2026/technology",
+     "x": "The source of the usage chart"
+    },
+    {
+     "label": "How Figma's databases team lived to tell the scale",
+     "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
+     "x": "Four years of growth on Postgres, told by the team that ran it"
+    }
+   ]
+  },
+  {
+   "id": "s04-l5",
+   "big": "A replica keeps you running when a machine dies. A backup lets you go back in time when the data itself is wrong. You need both, and a backup only counts once you have restored from it.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A database can be lost two ways. The machine can fail. Or the data can be damaged while the machine runs perfectly: a bad script, a bug, an attacker. Each needs its own kind of copy: a [[replica]] for the first, a [[backup]] for the second."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Three kinds of copy",
+     "cap": "Example setup at Quillbay's growing size. The replica is always a moment behind the primary. The backups are frozen moments",
+     "zones": [
+      {
+       "h": "Live copy",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "a"
+      },
+      {
+       "h": "Frozen copies",
+       "col": 3,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "app",
+       "h": "App servers",
+       "x": "Read and write",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "pri",
+       "h": "Primary database",
+       "x": "Takes every write",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "rep",
+       "h": "Replica",
+       "x": "Replays each change as it happens, ready to take over",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "bak",
+       "h": "Daily backup",
+       "x": "A full copy taken each night, kept in file storage",
+       "col": 3,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "log",
+       "h": "Change log archive",
+       "x": "Every change since that backup, in order",
+       "col": 3,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "app",
+       "to": "pri",
+       "label": "queries"
+      },
+      {
+       "from": "pri",
+       "to": "rep",
+       "label": "every change"
+      },
+      {
+       "from": "pri",
+       "to": "bak",
+       "label": "nightly"
+      },
+      {
+       "from": "pri",
+       "to": "log",
+       "label": "changes"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Which copy saves you",
+     "cap": "Read down the first column: a replica protects against broken machines and nothing else",
+     "corner": "What went wrong",
+     "xs": [
+      "Replica",
+      "Nightly backup",
+      "Backup plus change log"
+     ],
+     "ys": [
+      "The primary's machine dies",
+      "A script deletes a table",
+      "A bug corrupts rows for three days"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Takes over fast with almost nothing lost",
+        "tone": "good"
+       },
+       {
+        "x": "Works, but loses up to a day of changes and is slow",
+        "tone": "warn"
+       },
+       {
+        "x": "Works and loses little, but is slower than a replica",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "No help: the delete is copied at once",
+        "tone": "bad"
+       },
+       {
+        "x": "The table comes back as of last night",
+        "tone": "warn"
+       },
+       {
+        "x": "The table comes back as of the minute before",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "No help: the bad rows are copied too",
+        "tone": "bad"
+       },
+       {
+        "x": "Helps only if a backup older than the bug is kept",
+        "tone": "warn"
+       },
+       {
+        "x": "Rewind to just before the bug, within the days of log kept",
+        "tone": "good"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The third column has a name: [[point-in-time-recovery|point-in-time recovery]]. Managed database services, the kind a cloud provider runs for you, offer it as a setting. Someone has to switch it on and decide how many days of log to keep."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "How point-in-time recovery rebuilds a database",
+     "cap": "The replay can stop at any minute you choose, as far back as the log is kept. A nightly backup alone can only take you back to last night",
+     "parts": [
+      {
+       "h": "Last night's backup",
+       "x": "A full copy, frozen when it was taken",
+       "tone": "c"
+      },
+      {
+       "op": "+",
+       "h": "The change log",
+       "x": "Every change since, replayed in order and stopped at the minute you pick",
+       "tone": "c"
+      }
+     ],
+     "result": {
+      "h": "The database as it was at that minute",
+      "x": "Built in a fresh database, checked, then put into service"
+     }
+    },
+    {
+     "t": "h",
+     "x": "The deleted table"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Quillbay, month 9: fifty minutes",
+     "cap": "Example times. The change log is what limited the loss to four minutes. A replica would have repeated the delete within moments, as the matrix says",
+     "items": [
+      {
+       "when": "2:14 pm",
+       "h": "A cleanup script runs on the wrong database",
+       "x": "Meant for the test copy (staging), pointed at the live system (production). A table of client records is deleted",
+       "tone": "bad"
+      },
+      {
+       "when": "2:17 pm",
+       "h": "Errors flood in and the site is taken offline",
+       "x": "Stopping new writes keeps the damage from spreading",
+       "tone": "n"
+      },
+      {
+       "when": "2:22 pm",
+       "h": "Decision: rewind to 2:10 pm",
+       "x": "The last moment everyone is sure was good",
+       "tone": "n"
+      },
+      {
+       "when": "2:58 pm",
+       "h": "The restored database is checked",
+       "x": "Row counts match that morning's numbers",
+       "tone": "n"
+      },
+      {
+       "when": "3:04 pm",
+       "h": "Back online",
+       "x": "50 minutes down. The 4 minutes of work saved from 2:10 to 2:14 is gone for good",
+       "tone": "good"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "GitLab, January 31, 2017",
+     "x": "An engineer repairing a broken replica ran a delete on the primary by mistake and removed about 300 GB. The regular backups had been failing unnoticed. GitLab.com was rebuilt from a copy an engineer happened to have made by hand about six hours earlier. It was down about 18 hours and lost about six hours of changes."
+    },
+    {
+     "t": "p",
+     "x": "Data lost and time down, here 4 minutes and 50 minutes, are the two numbers of any recovery. The module on reliability turns them into targets: the [[rpo|recovery point objective]] and the [[rto|recovery time objective]]."
+    },
+    {
+     "t": "h",
+     "x": "Proving a backup works"
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Restore last night's backup into a spare database",
+       "x": "Never into production."
+      },
+      {
+       "h": "Check it",
+       "x": "Count the rows in the biggest tables and open one customer's file."
+      },
+      {
+       "h": "Time it",
+       "x": "That number is your real time to recover. Write it down."
+      },
+      {
+       "h": "Repeat on a schedule",
+       "x": "Put the next test in a calendar with a name beside it."
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Changing tables while users are working"
+    },
+    {
+     "t": "p",
+     "x": "The [[schema]], the layout of the tables, changes as the product grows. A scripted change to live tables is a [[schema-migration|migration]]. The danger is timing: during a release, old code and new code run side by side for a while, and both must work against the same tables. So a risky change is split into safe steps."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Renaming a column with no downtime",
+     "cap": "Five small steps, each safe to pause after. The one-step version breaks whichever version of the code is still running",
+     "nodes": [
+      {
+       "h": "1. Add",
+       "x": "Create the new column beside the old one. Old code ignores it",
+       "tone": "a"
+      },
+      {
+       "h": "2. Write both",
+       "x": "Release code that fills both columns on every save",
+       "tone": "a"
+      },
+      {
+       "h": "3. Copy",
+       "x": "Fill the new column for old rows, in small batches",
+       "tone": "b"
+      },
+      {
+       "h": "4. Switch",
+       "x": "Release code that reads only the new column",
+       "tone": "b"
+      },
+      {
+       "h": "5. Remove",
+       "x": "Days later, drop the old column",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for this week",
+     "x": "When did we last restore a backup, and how long did it take? How far back can we rewind, and to what minute? Who is able to run a script against production, and what stops it being pointed at the wrong database? If any answer is \"not sure\", that is the next task."
+    }
+   ],
+   "terms": [
+    "backup",
+    "replica",
+    "point-in-time-recovery",
+    "schema-migration",
+    "rpo",
+    "rto",
+    "schema",
+    "production",
+    "staging"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay has a replica and no backups. At 10:00 a bug sets every client's firm to the wrong value. At 10:05, what can the team do with the replica?",
+     "choices": [
+      "Switch to it and carry on with the correct data",
+      "Nothing useful: it holds the same wrong values",
+      "Rewind it to 9:59",
+      "Copy the correct rows back from it"
+     ],
+     "answer": 1,
+     "why": "A replica follows the primary change by change, including bad changes. It protects against a dead machine. Going back in time needs a backup, and going back to a chosen minute needs the change log as well."
+    },
+    {
+     "q": "Your engineer says: \"Backups run every night and the job shows a green tick.\" Which follow-up matters most?",
+     "choices": [
+      "How large is each backup?",
+      "Which hour of the night do they run?",
+      "Are they compressed?",
+      "When did we last restore one, and did the data check out?"
+     ],
+     "answer": 3,
+     "why": "A green tick says a job finished. It does not say the file can be turned back into a working database. GitLab's backups had been failing unnoticed. Only a test restore proves a backup."
+    },
+    {
+     "q": "In the month 9 story, the team rewound to 2:10 pm and not to 2:14 pm, when the script ran. What did that choice cost, and why make it?",
+     "choices": [
+      "It cost 4 minutes of saved work, in exchange for a restore point everyone was sure was clean",
+      "It cost nothing, because no one was working",
+      "It cost 50 minutes of data",
+      "Point-in-time recovery only works in ten-minute steps"
+     ],
+     "answer": 0,
+     "why": "Recovery can target any moment. The team picked a point safely before the script, and accepted losing the 4 minutes of work between. Restoring to the exact second risks including the first of the damage."
+    },
+    {
+     "q": "An engineer plans to rename a column and release the code that uses the new name in the same step. Quillbay's two app servers are updated one after the other. What breaks?",
+     "choices": [
+      "Nothing, as long as the release is quick",
+      "The backups taken that night",
+      "For a while, one server runs old code that asks for a column that no longer exists",
+      "The replica stops following the primary"
+     ],
+     "answer": 2,
+     "why": "During a release both versions of the code are live. The old one still asks for the old column name and fails. The five-step version keeps both names working until no old code is left."
+    }
+   ],
+   "practice": "Ask your engineer to restore last night's database backup into a spare database while you watch. Time it from the start to the moment you can open one real customer's record. Write the minutes down: that is your true recovery time today.",
+   "deeper": [
+    {
+     "label": "GitLab: postmortem of the database outage of January 31",
+     "url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+     "x": "The company's own account, including every backup method that turned out not to work"
+    },
+    {
+     "label": "PostgreSQL manual: backup and restore",
+     "url": "https://www.postgresql.org/docs/current/backup.html",
+     "x": "The three ways to back up a Postgres database, including point-in-time recovery"
+    },
+    {
+     "label": "CISA: back up business data",
+     "url": "https://www.cisa.gov/back-business-data",
+     "x": "The 3-2-1 rule and the advice to test restores, in one page"
+    }
+   ]
+  }
+ ]
+}

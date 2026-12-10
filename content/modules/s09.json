@@ -1,0 +1,1949 @@
+{
+ "id": "s09",
+ "viz": {
+  "kind": "flow",
+  "title": "From a laptop to customers, safely",
+  "cap": "Five lessons that follow one change out of the door, then measure how well the door works",
+  "nodes": [
+   {
+    "h": "Environments",
+    "x": "Lesson 1: the copies a change passes through",
+    "tone": "n"
+   },
+   {
+    "h": "The pipeline",
+    "x": "Lesson 2: the automatic path from commit to live",
+    "tone": "b"
+   },
+   {
+    "h": "Safe release",
+    "x": "Lesson 3: small steps, flags and a quick undo",
+    "tone": "a"
+   },
+   {
+    "h": "Setup as files",
+    "x": "Lesson 4: servers and containers written down",
+    "tone": "c"
+   },
+   {
+    "h": "Measures",
+    "x": "Lesson 5: the few numbers that show how it is going",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s09-l1",
+   "big": "The same code runs in several complete copies of the product: on a laptop, in staging and in production. What differs between them is settings, secrets and data. Most bugs that appear only for customers live in those differences.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In month 9 a Quillbay engineer ran a cleanup script. It was meant for the test copy of the product. It ran against the real one and deleted a table of customer records. Recovery cost 4 minutes of data and 50 minutes of downtime. The script worked as written. It was pointed at the wrong [[environment]]: one complete running copy of the product, with its own servers, database and settings."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three copies of one product",
+     "cap": "The same code runs in all three. What differs is who uses it, what data it holds and what a mistake costs",
+     "cols": [
+      {
+       "h": "Local",
+       "x": "An engineer's laptop",
+       "tone": "n",
+       "items": [
+        "Used by one engineer",
+        "A few dozen made-up records",
+        "Outside services faked or in test mode",
+        "Breaks many times a day, and that is fine"
+       ]
+      },
+      {
+       "h": "Staging",
+       "x": "A private copy shaped like the real thing",
+       "tone": "c",
+       "items": [
+        "Used by the team, and by you before a launch",
+        "Made-up or scrubbed data",
+        "Real services in test mode",
+        "Each break is a bug caught early"
+       ]
+      },
+      {
+       "h": "Production",
+       "x": "What customers use",
+       "tone": "a",
+       "items": [
+        "Used by every firm and every client",
+        "Real tax documents",
+        "Real email, real AI calls, real money",
+        "A break here is an incident"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "One change moves through three environments",
+     "cap": "Each environment has its own database. Nothing in the first two columns should hold a key to the third",
+     "zones": [
+      {
+       "h": "Laptop",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      },
+      {
+       "h": "Staging",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      },
+      {
+       "h": "Production",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "a"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "la",
+       "h": "App",
+       "col": 1,
+       "row": 1,
+       "x": "Started by hand",
+       "tone": "n"
+      },
+      {
+       "id": "ld",
+       "h": "Small database",
+       "col": 1,
+       "row": 2,
+       "x": "Made-up records",
+       "tone": "n"
+      },
+      {
+       "id": "sa",
+       "h": "App",
+       "col": 2,
+       "row": 1,
+       "x": "The build that production will get",
+       "tone": "c"
+      },
+      {
+       "id": "sd",
+       "h": "Staging database",
+       "col": 2,
+       "row": 2,
+       "x": "Scrubbed data",
+       "tone": "c"
+      },
+      {
+       "id": "pa",
+       "h": "App servers",
+       "col": 3,
+       "row": 1,
+       "x": "Serving customers",
+       "tone": "a"
+      },
+      {
+       "id": "pd",
+       "h": "Production database",
+       "col": 3,
+       "row": 2,
+       "x": "Real customer records",
+       "tone": "a"
+      }
+     ],
+     "edges": [
+      {
+       "from": "la",
+       "to": "sa",
+       "label": "same code"
+      },
+      {
+       "from": "sa",
+       "to": "pa",
+       "label": "same build"
+      },
+      {
+       "from": "la",
+       "to": "ld",
+       "label": "queries"
+      },
+      {
+       "from": "sa",
+       "to": "sd",
+       "label": "queries"
+      },
+      {
+       "from": "pa",
+       "to": "pd",
+       "label": "queries"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Settings and secrets"
+    },
+    {
+     "t": "p",
+     "x": "If the code is the same everywhere, something else must tell each copy which database to use and whether to send real email. That is [[configuration]]: settings kept outside the code, one set for each environment. Some settings are [[secret|secrets]], values that grant access, such as the key to the AI provider. A secret is never typed into the file. The file points to a locked store."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The same four settings in staging and in production",
+     "cap": "Read the notes, not the syntax. The names match and the values differ: the code asks for DATABASE_URL and gets whichever its environment holds",
+     "lang": "Configuration (example)",
+     "lines": [
+      "# staging",
+      {
+       "x": "DATABASE_URL  = postgres://staging-db.internal/quillbay",
+       "note": "Which database. One wrong word here and a test script hits real data",
+       "tone": "c"
+      },
+      {
+       "x": "AI_API_KEY    = secret://staging/ai-provider-key",
+       "note": "A pointer to the secrets store, not the key itself"
+      },
+      {
+       "x": "EMAIL_MODE    = sandbox",
+       "note": "Staging never emails a real client"
+      },
+      "DOC_READER_V2 = on",
+      "",
+      "# production",
+      {
+       "x": "DATABASE_URL  = postgres://prod-db.internal/quillbay",
+       "tone": "a"
+      },
+      "AI_API_KEY    = secret://production/ai-provider-key",
+      "EMAIL_MODE    = live",
+      {
+       "x": "DOC_READER_V2 = off",
+       "note": "A feature switched on in staging first. Lesson 3 returns to this",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A setting can take a network down",
+     "x": "On November 18, 2025 a database permissions change at Cloudflare made a configuration file double in size, past a built-in limit, and crashed the software that reads it. Cloudflare called it its worst outage since 2019. The trigger was a settings change, not new application code. Configuration needs the same review and step-by-step rollout as code."
+    },
+    {
+     "t": "h",
+     "x": "Why it works on one machine and not another"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Four differences and the bug each one causes",
+     "cap": "Containers, in lesson 4, remove the first row. Staging exists to catch the other three before customers do",
+     "corner": "What differs",
+     "xs": [
+      "On the laptop",
+      "In production",
+      "The bug it causes"
+     ],
+     "ys": [
+      "Versions",
+      "Data",
+      "Settings",
+      "Load"
+     ],
+     "cells": [
+      [
+       "Whatever the engineer installed",
+       "Fixed, and often different",
+       {
+        "x": "Code relies on something production lacks",
+        "tone": "d"
+       }
+      ],
+      [
+       "Thirty tidy records",
+       "Millions of messy ones",
+       {
+        "x": "Fast in testing, slow or wrong for a real firm",
+        "tone": "d"
+       }
+      ],
+      [
+       "Test keys, sandbox email",
+       "Live keys, real limits",
+       {
+        "x": "A setting present in one place and missing in the other",
+        "tone": "d"
+       }
+      ],
+      [
+       "One user",
+       "Hundreds at once",
+       {
+        "x": "Two requests collide on the same record",
+        "tone": "d"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Test data"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three kinds of test data",
+     "cap": "For a product that holds tax documents, the right-hand column is not an option",
+     "cols": [
+      {
+       "h": "Made-up data",
+       "x": "Invented firms, clients and documents",
+       "tone": "a",
+       "items": [
+        "Safe to share and safe to break",
+        "Misses the odd cases real files contain"
+       ]
+      },
+      {
+       "h": "Scrubbed copy",
+       "x": "Production data with names and numbers replaced",
+       "tone": "c",
+       "items": [
+        "Real shapes and sizes",
+        "Only as safe as the scrubbing"
+       ]
+      },
+      {
+       "h": "Raw production copy",
+       "x": "Real tax documents in a test system",
+       "tone": "d",
+       "items": [
+        "Finds the most bugs",
+        "Puts client data where controls are weakest",
+        "A finding in any security review"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The deleted table, again",
+     "x": "The month 9 mistake needed two things: a laptop that held the production database password, and a script that did not say which environment it was about to change. The usual fixes are to limit production access to a short list of people, log each use, and make scripts name their environment and wait for a typed yes."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions about your environments",
+     "x": "Who can change production, and is each change recorded? What data is in staging, and where did it come from? When did something last pass in staging and fail in production, and which of the four differences was it? The third answer tells you how much to trust a green test."
+    }
+   ],
+   "terms": [
+    "environment",
+    "production",
+    "staging",
+    "configuration",
+    "secret",
+    "point-in-time-recovery",
+    "feature-flag",
+    "container"
+   ],
+   "quiz": [
+    {
+     "q": "A new report passes every test on the laptop and in staging, then times out for Quillbay's largest firm in production. Which row of the matrix is the likeliest cause?",
+     "choices": [
+      "Versions",
+      "Data",
+      "Settings",
+      "None: it must be a new bug in the code"
+     ],
+     "answer": 1,
+     "why": "The code and settings were the same in staging. What staging lacked was a firm with years of real records. Slow only for the biggest customer points at the amount of data."
+    },
+    {
+     "q": "In the configuration file, AI_API_KEY is set to secret://production/ai-provider-key. What does that tell you?",
+     "choices": [
+      "The key is written in the file for anyone to read",
+      "Production has no AI key",
+      "The real key sits in a locked store and the file only points to it",
+      "Staging and production share one key"
+     ],
+     "answer": 2,
+     "why": "The line is a pointer. Anyone who reads the file learns where the key is kept and nothing about the key. Staging has its own pointer to its own key, so a leak in staging does not expose production."
+    },
+    {
+     "q": "An engineer proposes copying last night's production database into staging to chase a bug. For a product that holds client tax documents, what is the best reply?",
+     "choices": [
+      "Use made-up or scrubbed data, because staging has weaker controls than production",
+      "Go ahead, staging is private",
+      "Copy it, then delete it within a month",
+      "Copy only the largest firm"
+     ],
+     "answer": 0,
+     "why": "Staging is open to more people and watched less closely, so real client data there is exposed. The speed of a raw copy is tempting. Scrubbed data keeps the shapes and sizes that reveal the bug."
+    },
+    {
+     "q": "Which change would have done most to prevent the month 9 deleted table?",
+     "choices": [
+      "More tests for the cleanup script",
+      "A faster database",
+      "A second staging environment",
+      "Laptops and scripts hold no production password by default"
+     ],
+     "answer": 3,
+     "why": "The script did what it was written to do, so more tests would have passed. The damage needed a route from a laptop to the production database. Remove the route and the same slip harms only test data."
+    }
+   ],
+   "practice": "Ask your engineer to list your environments and to answer three things for each: what data is in it, who can change it, and where its secrets are kept. Put the answers in a table with three columns. If any cell says real customer data outside production, ask why.",
+   "deeper": [
+    {
+     "label": "Cloudflare outage of November 18, 2025",
+     "url": "https://blog.cloudflare.com/18-november-2025-outage/",
+     "x": "The company's own account of a configuration failure"
+    }
+   ]
+  },
+  {
+   "id": "s09-l2",
+   "big": "A delivery pipeline is an automatic assembly line. Every change is built, tested and shipped the same way, by a machine, in minutes. Small changes shipped often are safer than big changes shipped rarely.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At its growing size Quillbay ships about five times a day. Nobody stays late for a release. An engineer finishes a small change, a teammate reviews it, it is merged into the main line, which is the team's shared copy of the code, and a machine does the rest. That machine is the pipeline. The practice is called [[ci-cd|CI/CD]], short for continuous integration and continuous delivery."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "From a commit to customers",
+     "cap": "Example times in minutes. About 15 minutes from merge to customers, with no person in the loop after the review",
+     "nodes": [
+      {
+       "h": "Commit",
+       "x": "A small, reviewed change is merged into the main line",
+       "tone": "n"
+      },
+      {
+       "h": "Build",
+       "x": "The code is assembled into one package that can run",
+       "tone": "b",
+       "v": 2,
+       "fmt": "mins"
+      },
+      {
+       "h": "Test",
+       "x": "Automated tests run against the package",
+       "tone": "c",
+       "v": 6,
+       "fmt": "mins"
+      },
+      {
+       "h": "Deploy to staging",
+       "x": "The package goes to the private copy and is checked",
+       "tone": "c",
+       "v": 3,
+       "fmt": "mins"
+      },
+      {
+       "h": "Deploy to production",
+       "x": "The same package goes to customers",
+       "tone": "a",
+       "v": 4,
+       "fmt": "mins"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Each station can stop the line. The [[build]] turns source code into a package that can run. Tests check that the package still does what it did yesterday. A [[deploy]] puts it on servers. One rule holds it together: the package built once is the one that goes everywhere. Nothing is rebuilt or edited by hand on the way to [[production]]."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The pipeline is a text file kept with the code",
+     "cap": "Simplified. Real files are longer and read the same way: when to run, what to run, and what must pass first",
+     "lang": "Pipeline file (example)",
+     "lines": [
+      {
+       "x": "on: push to main",
+       "note": "When it runs: every time a change is merged into the main line"
+      },
+      "jobs:",
+      "  build:",
+      {
+       "x": "    run: build-image quillbay:$COMMIT",
+       "note": "One package, labeled with the exact change it came from",
+       "tone": "b"
+      },
+      "  test:",
+      "    needs: build",
+      {
+       "x": "    run: run-tests --all",
+       "note": "If one test fails the line stops here and nothing ships",
+       "tone": "c"
+      },
+      "  deploy-staging:",
+      "    needs: test",
+      "    run: deploy quillbay:$COMMIT --to staging",
+      "  deploy-production:",
+      {
+       "x": "    needs: deploy-staging",
+       "note": "The order is enforced by the file, not by someone remembering"
+      },
+      {
+       "x": "    run: deploy quillbay:$COMMIT --to production",
+       "note": "The same package that passed, not a fresh build",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What a failed build means"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A red build, then a green one",
+     "cap": "A red build is the system working. The bug met a test, not a customer",
+     "actors": [
+      {
+       "id": "e",
+       "h": "Engineer",
+       "tone": "n"
+      },
+      {
+       "id": "r",
+       "h": "Repository",
+       "tone": "b"
+      },
+      {
+       "id": "p",
+       "h": "Pipeline",
+       "tone": "c"
+      },
+      {
+       "id": "x",
+       "h": "Production",
+       "tone": "a"
+      }
+     ],
+     "steps": [
+      {
+       "from": "e",
+       "x": "Merge a change to the reminder email",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "x": "New commit: start",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "x": "Build passes. One test fails"
+      },
+      {
+       "from": "p",
+       "x": "Red: the reminder test broke",
+       "to": "e",
+       "dash": true
+      },
+      {
+       "from": "x",
+       "x": "Untouched. Customers stay on the last good version"
+      },
+      {
+       "from": "e",
+       "x": "Merge a fix",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "x": "New commit: start",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "x": "Build passes. All tests pass"
+      },
+      {
+       "from": "p",
+       "x": "Deploy the new version",
+       "to": "x"
+      },
+      {
+       "from": "p",
+       "x": "Green: live",
+       "to": "e",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Red means stop and fix",
+     "x": "A failed build blocks everyone, because nothing new ships until it is green. On a good team, fixing it comes before any other work. It usually takes minutes, because the change that broke it was small and recent. A build that stays red for days, or tests that people have learned to ignore, means the safety net is gone."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Tests that cry wolf",
+     "x": "A test that fails at random, with nothing wrong, is called a [[flaky-test|flaky test]]. A few of them teach a team to press retry and stop reading red builds. Ask how many tests were retried last week. Each one is either fixed or removed."
+    },
+    {
+     "t": "h",
+     "x": "Three words that sound alike"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Integration, delivery, deployment",
+     "cap": "Each includes the one before. Quillbay practices the third. A team that needs a recorded human approval stops at the second",
+     "cols": [
+      {
+       "h": "Continuous integration",
+       "x": "Merge often, check every merge",
+       "tone": "b",
+       "items": [
+        "Everyone merges into the main line often",
+        "Each merge is built and tested by a machine"
+       ]
+      },
+      {
+       "h": "Continuous delivery",
+       "x": "Always ready to ship",
+       "tone": "c",
+       "items": [
+        "The latest good build could go out at any time",
+        "A person presses the button"
+       ]
+      },
+      {
+       "h": "Continuous deployment",
+       "x": "Ships by itself",
+       "tone": "a",
+       "items": [
+        "Every good build goes to production",
+        "No button. The tests are the gate"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "How often good teams ship"
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Shipping is routine",
+     "cap": "Lesson 5 has the full table of what strong and weak teams look like",
+     "items": [
+      {
+       "v": 5,
+       "fmt": "num",
+       "label": "Deploys a day at Quillbay",
+       "note": "Growing size, four engineers"
+      },
+      {
+       "v": "Many a day",
+       "label": "The top group in DORA's 2024 report",
+       "note": "On demand, under a day from commit to live"
+      },
+      {
+       "v": 0.19,
+       "fmt": "pct0",
+       "label": "Share of survey respondents in that group",
+       "note": "DORA 2024 report"
+      },
+      {
+       "v": "45 billion",
+       "label": "Automated jobs run on GitHub in a year",
+       "note": "To September 30, 2026. About 1,440 a second"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Small batches, merged daily",
+     "x": "DORA, a long-running research program on software delivery, found in its 2016 and 2017 data that stronger teams merge into the main line at least once a day, keep three or fewer branches (side copies of the code) open, and have no code freezes, the periods before a release when merging is banned. The reason is arithmetic. A change of twenty lines that fails is found in minutes. A release holding three months of changes can take days to untangle."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for the path, not the tools",
+     "x": "Ask your engineer to walk one change from merge to customers. How long does it take? Which steps does a person do by hand? What happens when a test fails? Who is able to deploy, and is each deploy recorded? When shipping is slow or frightening, people save changes up, and big batches are where outages come from."
+    }
+   ],
+   "terms": [
+    "ci-cd",
+    "build",
+    "deploy",
+    "commit",
+    "automated-test",
+    "flaky-test",
+    "production",
+    "staging",
+    "repository",
+    "code-review"
+   ],
+   "quiz": [
+    {
+     "q": "The pipeline goes red on a Tuesday afternoon. What reaches customers while it is red?",
+     "choices": [
+      "The broken change, until someone notices",
+      "Nothing new: they stay on the last version that passed",
+      "Half of the change",
+      "Whatever is on the engineer's laptop"
+     ],
+     "answer": 1,
+     "why": "A failed test stops the line before the deploy step, so production keeps the last good package. That is the point of putting tests before deploy in the file."
+    },
+    {
+     "q": "In the pipeline file, why does the production step deploy quillbay:$COMMIT and not build the code again?",
+     "choices": [
+      "So the exact package that passed the tests is the one customers get",
+      "Because building twice costs too much",
+      "Because production cannot run builds",
+      "To keep the file short"
+     ],
+     "answer": 0,
+     "why": "A second build could differ in small ways from the one that was tested. Shipping the tested package means the tests were about the thing customers receive."
+    },
+    {
+     "q": "Team A ships one large release a quarter. Team B ships ten small changes a day. Something breaks after a release. Which team finds the cause faster, and why?",
+     "choices": [
+      "Team A, because it tested for three months",
+      "Team A, because it has fewer releases to check",
+      "Team B, because only a few lines changed since the last good version",
+      "Neither: batch size makes no difference"
+     ],
+     "answer": 2,
+     "why": "Team B has one small change to look at. Team A has a quarter's worth of changes tangled together. More testing time is the tempting answer, and it does not shrink the pile to search."
+    },
+    {
+     "q": "Quillbay wants a named person to approve each release to production, for its audit trail. Which practice is that?",
+     "choices": [
+      "Continuous integration",
+      "Continuous deployment",
+      "No pipeline at all",
+      "Continuous delivery"
+     ],
+     "answer": 3,
+     "why": "Continuous delivery keeps every good build ready to ship and leaves the final step to a person. Continuous deployment removes that button. Both still build and test every change automatically."
+    }
+   ],
+   "practice": "Ask your engineer to show you the pipeline's page for the last change that shipped. Write down the stations it went through, the minutes each took, and the total from merge to live. Then ask to see the last red build and what was done about it.",
+   "deeper": [
+    {
+     "label": "Continuous Integration, Martin Fowler",
+     "url": "https://martinfowler.com/articles/continuousIntegration.html",
+     "x": "The standard plain description of the practice"
+    },
+    {
+     "label": "Trunk-based development, DORA",
+     "url": "https://dora.dev/capabilities/trunk-based-development/",
+     "x": "Why small batches merged daily go with stronger teams"
+    }
+   ]
+  },
+  {
+   "id": "s09-l3",
+   "big": "A safe release reaches a few users before all of them, can be undone in minutes, and keeps putting code on servers separate from showing it to customers. The database is the part that cannot simply go back.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The pipeline ends with the words deploy to production. That step hides a choice. You can replace every server at once and hope, or you can move in steps and watch. Good teams move in steps, using one of three patterns, and they keep an undo ready. The undo is called a [[rollback]]: going back to the previous version."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "A rolling deploy on four servers",
+     "cap": "For a few minutes both versions are live. Both must work with the same database",
+     "rows": [
+      {
+       "h": "Start",
+       "x": "All four servers run the old version",
+       "chips": [
+        {
+         "x": "old",
+         "sub": "server 1",
+         "tone": "n"
+        },
+        {
+         "x": "old",
+         "sub": "server 2",
+         "tone": "n"
+        },
+        {
+         "x": "old",
+         "sub": "server 3",
+         "tone": "n"
+        },
+        {
+         "x": "old",
+         "sub": "server 4",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Step 1",
+       "x": "One server is replaced and checked",
+       "chips": [
+        {
+         "x": "new",
+         "sub": "server 1",
+         "tone": "a"
+        },
+        {
+         "x": "old",
+         "sub": "server 2",
+         "tone": "n"
+        },
+        {
+         "x": "old",
+         "sub": "server 3",
+         "tone": "n"
+        },
+        {
+         "x": "old",
+         "sub": "server 4",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Step 2",
+       "x": "Old and new serve users side by side",
+       "chips": [
+        {
+         "x": "new",
+         "sub": "server 1",
+         "tone": "a"
+        },
+        {
+         "x": "new",
+         "sub": "server 2",
+         "tone": "a"
+        },
+        {
+         "x": "old",
+         "sub": "server 3",
+         "tone": "n"
+        },
+        {
+         "x": "old",
+         "sub": "server 4",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Step 3",
+       "x": "Still no downtime",
+       "chips": [
+        {
+         "x": "new",
+         "sub": "server 1",
+         "tone": "a"
+        },
+        {
+         "x": "new",
+         "sub": "server 2",
+         "tone": "a"
+        },
+        {
+         "x": "new",
+         "sub": "server 3",
+         "tone": "a"
+        },
+        {
+         "x": "old",
+         "sub": "server 4",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Done",
+       "x": "All four run the new version",
+       "chips": [
+        {
+         "x": "new",
+         "sub": "server 1",
+         "tone": "a"
+        },
+        {
+         "x": "new",
+         "sub": "server 2",
+         "tone": "a"
+        },
+        {
+         "x": "new",
+         "sub": "server 3",
+         "tone": "a"
+        },
+        {
+         "x": "new",
+         "sub": "server 4",
+         "tone": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three ways to swap versions",
+     "cap": "They combine. Many teams send a new version to a canary first, then roll out the rest",
+     "cols": [
+      {
+       "h": "Rolling",
+       "x": "Replace servers a few at a time",
+       "tone": "n",
+       "items": [
+        "No extra servers needed",
+        "Both versions live for a few minutes",
+        "Undo: roll the old version back out the same way"
+       ]
+      },
+      {
+       "h": "Blue-green",
+       "x": "Two full copies, all traffic switched at once",
+       "tone": "b",
+       "items": [
+        "Costs a second copy while both exist",
+        "The new copy is checked before any user sees it",
+        "Undo: switch back, nearly instant"
+       ]
+      },
+      {
+       "h": "Canary",
+       "x": "A small share of users first",
+       "tone": "a",
+       "items": [
+        "A bad change reaches few users, for minutes",
+        "Needs good error numbers to watch",
+        "Undo: send the small share back"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A canary that passes",
+     "cap": "Example numbers. Had the error rate jumped at 5%, the pipeline would send that traffic back and stop: an automatic rollback",
+     "actors": [
+      {
+       "id": "p",
+       "h": "Pipeline",
+       "tone": "c"
+      },
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "tone": "n"
+      },
+      {
+       "id": "nv",
+       "h": "New version",
+       "tone": "a"
+      },
+      {
+       "id": "m",
+       "h": "Monitoring",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "p",
+       "x": "Start two servers with the new version",
+       "to": "nv"
+      },
+      {
+       "from": "p",
+       "x": "Send 5% of requests to the new version",
+       "to": "lb"
+      },
+      {
+       "from": "lb",
+       "x": "5% of real traffic",
+       "to": "nv"
+      },
+      {
+       "from": "nv",
+       "x": "Errors and speed, every minute",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "x": "Ten minutes in: same error rate as the old version",
+       "to": "p",
+       "dash": true
+      },
+      {
+       "from": "p",
+       "x": "Widen to 25%, then to 100%",
+       "to": "lb"
+      },
+      {
+       "from": "m",
+       "x": "Still healthy",
+       "to": "p",
+       "dash": true
+      },
+      {
+       "from": "p",
+       "x": "Retire the old servers"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The update that skipped the small group",
+     "x": "On July 19, 2024 CrowdStrike released a configuration update for its Windows security software at 04:09 UTC and fixed it at 05:27. Windows machines that took the update in those 78 minutes crashed. Microsoft estimated 8.5 million Windows devices were affected, under one percent of all Windows machines. The lesson drawn from it: every change, configuration included, should reach a small group first."
+    },
+    {
+     "t": "h",
+     "x": "Deploy is not release"
+    },
+    {
+     "t": "p",
+     "x": "So far, new code on the servers has meant users see it. The two can be pulled apart. A [[deploy]] puts code on servers. A [[release]] shows a change to users. A [[feature-flag|feature flag]] is the switch between them: the code ships switched off and is turned on later, for whoever you choose, with no further deploy."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "A new document reader: deployed once, released over two weeks",
+     "cap": "Example rollout. If anything looks wrong the flag goes off in seconds, with no deploy",
+     "items": [
+      {
+       "when": "Monday",
+       "h": "Deployed, switched off",
+       "x": "The code is on every server. No customer sees it",
+       "tone": "n"
+      },
+      {
+       "when": "Tuesday",
+       "h": "On for Quillbay staff",
+       "x": "The team uses it on real work",
+       "tone": "c"
+      },
+      {
+       "when": "Thursday",
+       "h": "On for Alder & Finch",
+       "x": "One friendly firm, told in advance",
+       "tone": "c"
+      },
+      {
+       "when": "Next Monday",
+       "h": "On for one firm in ten",
+       "x": "Error and accuracy numbers are watched",
+       "tone": "c"
+      },
+      {
+       "when": "Week 2",
+       "h": "On for everyone",
+       "x": "The launch email goes out on the day the founders choose",
+       "tone": "a"
+      },
+      {
+       "when": "Week 4",
+       "h": "Flag removed",
+       "x": "The old path is deleted so switches do not pile up",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "Flags are borrowed, not kept",
+     "x": "Every flag is a fork in the code, and each fork doubles the paths that can go wrong. A flag used for a launch should have an owner and a removal date. Flags that stay for good, such as a switch that turns a feature on for one paying plan, are fine, as long as someone keeps the list."
+    },
+    {
+     "t": "h",
+     "x": "The database does not go back"
+    },
+    {
+     "t": "p",
+     "x": "Code can return to yesterday's version. Data cannot: records written since the deploy would be lost. And during a rolling deploy, old and new code share one database. So a change to the database's shape, called a [[schema-migration|migration]], is made in small steps that both versions can live with."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Renaming a column without breaking anything",
+     "cap": "Five small deploys in place of one risky one. Each step can be undone until the last",
+     "nodes": [
+      {
+       "h": "Expand",
+       "x": "Add the new column. Old code ignores it",
+       "tone": "a"
+      },
+      {
+       "h": "Write both",
+       "x": "Deploy code that writes the old and the new column",
+       "tone": "c"
+      },
+      {
+       "h": "Copy",
+       "x": "Fill the new column for existing records",
+       "tone": "c"
+      },
+      {
+       "h": "Switch reads",
+       "x": "Deploy code that reads only the new column",
+       "tone": "c"
+      },
+      {
+       "h": "Contract",
+       "x": "Days later, drop the old column",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask how it is undone",
+     "x": "Before any release that worries you, ask three things. Who sees it first? What number tells us it is going badly? How do we undo it, and how long does that take? If the answer to the third is a restore from [[backup]], the change needs to be cut into smaller steps."
+    }
+   ],
+   "terms": [
+    "rolling-deploy",
+    "blue-green",
+    "canary",
+    "feature-flag",
+    "rollback",
+    "deploy",
+    "release",
+    "schema-migration",
+    "load-balancer",
+    "monitoring"
+   ],
+   "quiz": [
+    {
+     "q": "A new version raises the error rate from 0.2% to 4%. With which pattern do the fewest users see errors before it is caught?",
+     "choices": [
+      "Replacing every server at once",
+      "Blue-green with an immediate full switch",
+      "A canary at 5% of traffic",
+      "A rolling deploy with no checks between steps"
+     ],
+     "answer": 2,
+     "why": "A canary exposes one user in twenty and stops when the numbers move. A full blue-green switch has a fast undo, and every user still meets the bad version first."
+    },
+    {
+     "q": "Quillbay wants to announce a feature at a conference at 9 am on Thursday, with no deploy that morning. What makes that possible?",
+     "choices": [
+      "Deploy it earlier switched off, and turn the feature flag on at 9 am",
+      "Schedule a rolling deploy for 8:55 am",
+      "Ask customers not to log in before 9 am",
+      "Use a bigger server"
+     ],
+     "answer": 0,
+     "why": "A flag separates deploy from release. The code can sit on the servers for days, already tested in production by staff, and the launch is one switch. A deploy five minutes before going on stage is the risk the flag removes."
+    },
+    {
+     "q": "One rolling deploy both ships code that stops using an old database column and drops that column. What goes wrong?",
+     "choices": [
+      "Nothing, as long as tests pass",
+      "The load balancer stops",
+      "The new code runs slower",
+      "Servers still on the old version fail, because the column they read is gone"
+     ],
+     "answer": 3,
+     "why": "During a rolling deploy old and new code run side by side against one database. The old servers still read the column. Dropping it is the contract step, and it waits until no running code needs it."
+    },
+    {
+     "q": "In the rolling deploy picture, what must be true at step 2?",
+     "choices": [
+      "All users are on the new version",
+      "Old and new versions both work with the same database",
+      "The site is down for maintenance",
+      "The old servers have been deleted"
+     ],
+     "answer": 1,
+     "why": "Two servers run each version and all four share one database. Any database change must suit both, which is why database changes are split into small steps."
+    }
+   ],
+   "practice": "Pick the last feature your team launched. Ask your engineer: was the code on the servers before customers could see it, who saw it first, and how would it have been switched off? Draw the answers as a timeline like the one above. If deploy and release were the same moment, ask what a feature flag would have changed.",
+   "deeper": [
+    {
+     "label": "Canary release, martinfowler.com",
+     "url": "https://martinfowler.com/bliki/CanaryRelease.html",
+     "x": "A short definition with pictures"
+    },
+    {
+     "label": "Blue-green deployment, Martin Fowler",
+     "url": "https://martinfowler.com/bliki/BlueGreenDeployment.html",
+     "x": "The two-copies pattern and its fast undo"
+    },
+    {
+     "label": "Feature toggles, Pete Hodgson",
+     "url": "https://martinfowler.com/articles/feature-toggles.html",
+     "x": "The four kinds of flag and how to keep them under control"
+    }
+   ]
+  },
+  {
+   "id": "s09-l4",
+   "big": "Servers, networks and databases can be written down as text files, and a program packed into a sealed image runs the same everywhere. Together they give a system you can review, repeat and rebuild.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "There are two ways to set up a database in the cloud. One is to click through a dozen screens. The other is to write a short file that says what you want and let a tool create it. The second is [[infrastructure-as-code|infrastructure as code]]: servers and networks defined in files that are versioned, reviewed and tested like any other code."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "Quillbay's production database, written as a file",
+     "cap": "Simplified, in the style of tools such as Terraform. The file is the record of what exists, and its history shows who changed what",
+     "lang": "Infrastructure file (example)",
+     "lines": [
+      {
+       "x": "resource \"database\" \"production\" {",
+       "note": "One block for each thing that should exist"
+      },
+      "  engine         = \"postgres\"",
+      {
+       "x": "  size           = \"db.m7g.large\"",
+       "note": "Change this line to get a bigger machine. The change is reviewed first",
+       "tone": "b"
+      },
+      "  read_replicas  = 1",
+      {
+       "x": "  backup_days    = 14",
+       "note": "How long backups are kept. An auditor can read it here",
+       "tone": "c"
+      },
+      {
+       "x": "  public_address = false",
+       "note": "The network rule from the cloud module, written down and enforced",
+       "tone": "a"
+      },
+      "  encrypted      = true",
+      "}"
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Clicking against writing it down",
+     "cap": "The rule that makes the right-hand column true: no changes by hand on live servers",
+     "cols": [
+      {
+       "h": "Set up by hand",
+       "x": "Screens in the provider's console",
+       "tone": "n",
+       "items": [
+        "Fast the first time",
+        "Nobody remembers every setting",
+        "Staging slowly drifts away from production",
+        "Rebuilding after a disaster is guesswork"
+       ]
+      },
+      {
+       "h": "Set up from files",
+       "x": "Text files in the repository",
+       "tone": "a",
+       "items": [
+        "Every change is reviewed and recorded",
+        "Staging and production are built from the same files",
+        "The whole system can be rebuilt somewhere new",
+        "Evidence for a security review already exists"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Images and containers"
+    },
+    {
+     "t": "p",
+     "x": "Infrastructure as code describes the machines. A [[container-image|container image]] does the same for the program. It is a sealed, numbered package holding Quillbay's code plus the exact libraries it needs. A [[container]] is a running copy started from that image. The pipeline builds the image once, and that one image runs in staging and then in production."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "One image, built once, run everywhere",
+     "cap": "This is the package the pipeline lesson called quillbay:$COMMIT",
+     "nodes": [
+      {
+       "h": "Recipe file",
+       "x": "Lists the libraries and the code. With the common tool Docker it is called a Dockerfile",
+       "tone": "n"
+      },
+      {
+       "h": "Build",
+       "x": "The pipeline follows the recipe",
+       "tone": "b"
+      },
+      {
+       "h": "Image",
+       "x": "A sealed package, labeled with its commit",
+       "tone": "b"
+      },
+      {
+       "h": "Registry",
+       "x": "The shelf where images are kept",
+       "tone": "n"
+      },
+      {
+       "h": "Containers",
+       "x": "Running copies in staging, then in production",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Orchestration"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "An orchestrator replaces what fails",
+     "cap": "You state how many copies should run. The orchestrator keeps making that true",
+     "rows": [
+      {
+       "h": "Normal",
+       "x": "Six containers spread over three machines",
+       "chips": [
+        {
+         "x": "app",
+         "sub": "machine 1",
+         "tone": "a"
+        },
+        {
+         "x": "app",
+         "sub": "machine 1",
+         "tone": "a"
+        },
+        {
+         "x": "app",
+         "sub": "machine 2",
+         "tone": "a"
+        },
+        {
+         "x": "worker",
+         "sub": "machine 2",
+         "tone": "b"
+        },
+        {
+         "x": "worker",
+         "sub": "machine 3",
+         "tone": "b"
+        },
+        {
+         "x": "worker",
+         "sub": "machine 3",
+         "tone": "b"
+        }
+       ]
+      },
+      {
+       "h": "Machine 2 dies",
+       "x": "Two containers are gone",
+       "chips": [
+        {
+         "x": "app",
+         "sub": "machine 1",
+         "tone": "a"
+        },
+        {
+         "x": "app",
+         "sub": "machine 1",
+         "tone": "a"
+        },
+        {
+         "x": "lost",
+         "sub": "machine 2",
+         "tone": "bad"
+        },
+        {
+         "x": "lost",
+         "sub": "machine 2",
+         "tone": "bad"
+        },
+        {
+         "x": "worker",
+         "sub": "machine 3",
+         "tone": "b"
+        },
+        {
+         "x": "worker",
+         "sub": "machine 3",
+         "tone": "b"
+        }
+       ]
+      },
+      {
+       "h": "Seconds later",
+       "x": "Replacements start on the machines that are left",
+       "chips": [
+        {
+         "x": "app",
+         "sub": "machine 1",
+         "tone": "a"
+        },
+        {
+         "x": "app",
+         "sub": "machine 1",
+         "tone": "a"
+        },
+        {
+         "x": "app",
+         "sub": "machine 3",
+         "tone": "a"
+        },
+        {
+         "x": "worker",
+         "sub": "machine 1",
+         "tone": "b"
+        },
+        {
+         "x": "worker",
+         "sub": "machine 3",
+         "tone": "b"
+        },
+        {
+         "x": "worker",
+         "sub": "machine 3",
+         "tone": "b"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[orchestration|Orchestration]] is software that places containers on machines, restarts failed ones and adds copies under load. The best known orchestrator is [[kubernetes|Kubernetes]], open sourced by Google in 2014. The group of machines it manages is called a cluster. Kubernetes does not build your application, provide databases or set up logging and monitoring, so a team must add and run those too."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Should a small team run Kubernetes?",
+     "cap": "The first and last branches follow Google's guidance on choosing between its serverless container service and Kubernetes. The middle branch is a common halfway step",
+     "root": {
+      "h": "What do you run, and who runs it?",
+      "kids": [
+       {
+        "edge": "One app, one database, a few engineers",
+        "h": "No",
+        "x": "Use an app platform or a serverless container service. It restarts and scales containers for you",
+        "tone": "a"
+       },
+       {
+        "edge": "Many services, people for the platform",
+        "h": "Perhaps",
+        "x": "A managed Kubernetes service, where the provider runs the control software",
+        "tone": "c"
+       },
+       {
+        "edge": "Custom networks, complex stored state",
+        "h": "Yes, knowingly",
+        "x": "Full control of the cluster, and the staff to match",
+        "tone": "b"
+       }
+      ]
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Companies that said no",
+     "x": "Ably runs many thousands of machines across ten AWS regions. In 2021 it wrote that it does not use Kubernetes, and that running it needs \"a full engineering team just to keep the Kubernetes clusters running\". In 2023, 37signals replaced a Kubernetes-backed pipeline that often took minutes to deploy HEY with a simpler tool of its own that deploys in as little as 20 seconds. These are company opinions. Many teams choose the other way."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The latest survey, January 2026",
+     "x": "In the Cloud Native Computing Foundation's 2025 survey, published in January 2026, 82% of container users ran Kubernetes in production, up from 66% in 2023. Asked about obstacles, 47% named cultural change in development teams and 34% named complexity."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Files now, cluster later",
+     "x": "Ask for two things early: infrastructure in files, and one image that runs in every environment. Both are cheap and pay back at the first audit or outage. Treat your own Kubernetes cluster as a hire, not a tool. If nobody on the team would have it as their main job, rent a platform that hides it."
+    }
+   ],
+   "terms": [
+    "infrastructure-as-code",
+    "container-image",
+    "container",
+    "kubernetes",
+    "orchestration",
+    "staging",
+    "production",
+    "repository",
+    "paas",
+    "serverless"
+   ],
+   "quiz": [
+    {
+     "q": "A bank's reviewer asks how you know the production database has no public address. With infrastructure as code, what do you show?",
+     "choices": [
+      "A screenshot of the console taken today",
+      "The reviewed file where public_address is false, with its change history",
+      "The engineer's word",
+      "The cloud provider's brochure"
+     ],
+     "answer": 1,
+     "why": "The file states the setting and its history shows every change and who approved it. A screenshot proves one moment and says nothing about last month."
+    },
+    {
+     "q": "Staging and production behave differently and nobody knows why. Both were set up by hand, a year apart. What is the underlying cause?",
+     "choices": [
+      "Staging has less data",
+      "Containers are slower in staging",
+      "The pipeline is red",
+      "Drift: settings changed by hand in one and not in the other"
+     ],
+     "answer": 3,
+     "why": "Hand-built environments diverge one forgotten click at a time. Building both from the same files removes the difference. Less data is a real cause of some bugs, and it does not explain unknown differences in setup."
+    },
+    {
+     "q": "Quillbay has four engineers, one web app, a worker and a managed database. An engineer proposes running their own Kubernetes cluster. Which reply fits the sources in this lesson?",
+     "choices": [
+      "Use a platform that runs containers for us, and revisit when we have many services and someone to own the cluster",
+      "Yes: most container users run it, so we should",
+      "Yes, and move the database into it too",
+      "No: containers are a mistake"
+     ],
+     "answer": 0,
+     "why": "Google's guidance and the two company accounts point a small team with one app toward a service that runs containers for it. The 82% figure is the tempting argument, and it describes all container users, most of them far larger."
+    },
+    {
+     "q": "In the orchestrator picture, what did a person have to do when machine 2 died?",
+     "choices": [
+      "Restart the two containers by hand",
+      "Order a new machine",
+      "Nothing: the orchestrator saw the gap and started replacements",
+      "Roll back the last deploy"
+     ],
+     "answer": 2,
+     "why": "The team had stated that three app containers and three workers should run. The orchestrator compared that with what was running and closed the gap. Someone still has to find out why the machine died, later."
+    }
+   ],
+   "practice": "Ask your engineer two questions and write down the answers. If our cloud account vanished tonight, what would we rebuild it from, and how long would it take? Is the thing running in production the exact image that ran in staging? Then ask to see one infrastructure file and find the line that sets the database's size.",
+   "deeper": [
+    {
+     "label": "Infrastructure as code, Martin Fowler",
+     "url": "https://martinfowler.com/bliki/InfrastructureAsCode.html",
+     "x": "A one-page definition"
+    },
+    {
+     "label": "Kubernetes or Cloud Run, Google Cloud",
+     "url": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gke-and-cloud-run",
+     "x": "A provider's own guide to when a cluster is worth it"
+    },
+    {
+     "label": "No, we don't use Kubernetes, Ably",
+     "url": "https://ably.com/blog/no-we-dont-use-kubernetes",
+     "x": "One large company's reasons for doing without"
+    }
+   ]
+  },
+  {
+   "id": "s09-l5",
+   "big": "Four numbers describe how well a team ships: how often, how fast, how often it breaks, and how quickly it recovers. The best teams are good at all four at once. Use them to find bottlenecks, never to rank people.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "You cannot read the code, so how do you know whether engineering is going well? A research program called DevOps Research and Assessment (DORA) has surveyed software teams for years and keeps a short list of measures, the [[dora-metrics|DORA metrics]]. This lesson teaches the classic four, the ones in its 2024 report: two about speed and two about stability. None asks you to judge the code."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "The classic four measures, as in DORA's 2024 report",
+     "cap": "Two questions, two numbers each. DORA's guide now lists five and groups them another way: see the figure further down",
+     "root": {
+      "h": "How well does the team deliver?",
+      "kids": [
+       {
+        "edge": "How fast",
+        "h": "Speed",
+        "tone": "a",
+        "kids": [
+         {
+          "h": "Deployment frequency",
+          "x": "How often a change reaches production",
+          "tone": "a"
+         },
+         {
+          "h": "Change lead time",
+          "x": "From commit to running in production",
+          "tone": "a"
+         }
+        ]
+       },
+       {
+        "edge": "How safely",
+        "h": "Stability",
+        "tone": "d",
+        "kids": [
+         {
+          "h": "Change fail rate",
+          "x": "Share of deploys that need a rollback or an urgent fix",
+          "tone": "d"
+         },
+         {
+          "h": "Time to restore",
+          "x": "From a failed deploy to service back to normal",
+          "tone": "d"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Where each measure sits in the life of one change",
+     "cap": "The first two boxes are speed. The last two are stability",
+     "nodes": [
+      {
+       "h": "Commit",
+       "x": "The clock for lead time starts",
+       "tone": "n"
+      },
+      {
+       "h": "In production",
+       "x": "Lead time stops. Count these arrivals for deployment frequency",
+       "tone": "a"
+      },
+      {
+       "h": "It breaks",
+       "x": "The share of deploys that get here is the change fail rate",
+       "tone": "d"
+      },
+      {
+       "h": "Restored",
+       "x": "The time from the break to here is time to restore",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What the best teams look like"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Level",
+      "Change lead time",
+      "Deploys",
+      "Change fail rate",
+      "Time to restore",
+      "Share of respondents"
+     ],
+     "rows": [
+      [
+       "Elite",
+       "Less than one day",
+       "On demand, many a day",
+       "5%",
+       "Less than one hour",
+       "19%"
+      ],
+      [
+       "High",
+       "One day to one week",
+       "Daily to weekly",
+       "20%",
+       "Less than one day",
+       "22%"
+      ],
+      [
+       "Medium",
+       "One week to one month",
+       "Weekly to monthly",
+       "10%",
+       "Less than one day",
+       "35%"
+      ],
+      [
+       "Low",
+       "One to six months",
+       "Monthly to every six months",
+       "40%",
+       "One week to one month",
+       "25%"
+      ]
+     ],
+     "note": "DORA's 2024 report, page 13, the last one to publish this table. The shares add to 101% because of rounding. The 2025 report replaced the four levels with seven team profiles."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Change fail rate at each level",
+     "cap": "DORA 2024 report. The fastest group also breaks things least. The high group reports more failures than the medium group, so the levels are not a neat ladder on every measure",
+     "fmt": "pct0",
+     "items": [
+      {
+       "label": "Elite",
+       "v": 0.05,
+       "tone": "a"
+      },
+      {
+       "label": "High",
+       "v": 0.2,
+       "tone": "b"
+      },
+      {
+       "label": "Medium",
+       "v": 0.1,
+       "tone": "c"
+      },
+      {
+       "label": "Low",
+       "v": 0.4,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Speed and stability are not a trade. In the 2024 report the elite group, set against the low group, had 127 times faster lead time, 182 times more deploys a year, an 8 times lower change fail rate and 2,293 times faster recovery. The same report found that industry does not meaningfully predict the level. Selling to regulated customers is not a reason to ship slowly."
+    },
+    {
+     "t": "calc",
+     "title": "Quillbay's own change fail rate",
+     "x": "Deploys a day is from the Quillbay example. Working days and failed deploys are example numbers",
+     "inputs": [
+      {
+       "id": "perDay",
+       "label": "Deploys a working day",
+       "v": 5,
+       "fmt": "num",
+       "min": 1,
+       "max": 20,
+       "step": 1
+      },
+      {
+       "id": "days",
+       "label": "Working days in the month",
+       "v": 21,
+       "fmt": "num",
+       "min": 18,
+       "max": 23,
+       "step": 1
+      },
+      {
+       "id": "failed",
+       "label": "Deploys rolled back or fixed in a hurry",
+       "v": 5,
+       "fmt": "num",
+       "min": 0,
+       "max": 40,
+       "step": 1,
+       "hint": "Example"
+      }
+     ],
+     "outs": [
+      {
+       "id": "deploys",
+       "label": "Deploys in the month",
+       "f": "perDay * days",
+       "fmt": "num",
+       "expect": 105
+      },
+      {
+       "label": "Change fail rate",
+       "f": "failed / deploys",
+       "fmt": "pct",
+       "key": true,
+       "expect": 0.0476,
+       "test": {
+        "op": "<=",
+        "v": 0.05,
+        "pass": "At or under the 5% of the 2024 elite group",
+        "fail": "Above the 5% of the 2024 elite group"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Five failures in 105 deploys is 4.8%. Slide the failures to 6 and Quillbay drops out of the top group on this measure. One month proves little. The trend over a quarter is the signal."
+    },
+    {
+     "t": "h",
+     "x": "The list today"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "DORA's current list: five measures in two groups",
+     "cap": "From DORA's guide, read December 10, 2026. Recovery time has moved to the speed side, and rework rate is new since the 2024 table",
+     "cols": [
+      {
+       "h": "Throughput",
+       "x": "How fast changes move",
+       "tone": "a",
+       "items": [
+        "Change lead time",
+        "Deployment frequency",
+        "Failed deployment recovery time"
+       ]
+      },
+      {
+       "h": "Instability",
+       "x": "How often changes go wrong",
+       "tone": "d",
+       "items": [
+        "Change fail rate",
+        "Deployment rework rate, the new fifth measure"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "As of December 2026",
+     "x": "DORA's newest report is from September 2025. It has no level table, and no 2026 report was listed when this was checked. It found that teams using more AI ship more and still see more instability. Its central claim is that AI magnifies a strong team's strengths and a struggling team's problems."
+    },
+    {
+     "t": "h",
+     "x": "Using the numbers without gaming them"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The same four numbers, used two ways",
+     "cap": "A measure that becomes a target stops measuring. Keep these as a mirror",
+     "cols": [
+      {
+       "h": "As a target",
+       "x": "Hit the number or else",
+       "tone": "d",
+       "items": [
+        "Deploys are split in two to double the count",
+        "Failures are renamed so they do not count",
+        "Risky but needed changes are put off",
+        "Teams are ranked and stop sharing bad news"
+       ]
+      },
+      {
+       "h": "As a mirror",
+       "x": "What is slowing us down?",
+       "tone": "a",
+       "items": [
+        "All four are read together, never one alone",
+        "A team is compared with its own last quarter",
+        "A bad number starts a question, not a blame",
+        "The fix goes into the pipeline, not into the count"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Start with two questions",
+     "x": "Each quarter, ask how long a small change takes to reach customers and how often a deploy has to be undone. If lead time is long, look for the queue: review, slow tests, a manual approval. If the fail rate is high, look at the tests and the release steps. Ask for the trend, not for a ranking of engineers."
+    }
+   ],
+   "terms": [
+    "dora-metrics",
+    "deployment-frequency",
+    "change-lead-time",
+    "change-fail-rate",
+    "mttr",
+    "deploy",
+    "rollback",
+    "ci-cd",
+    "production"
+   ],
+   "quiz": [
+    {
+     "q": "A team deploys 40 times a month, and 10 of those need a rollback or an urgent fix. What is its change fail rate, and where does that sit against the 2024 table?",
+     "choices": [
+      "4%, better than the elite group",
+      "10%, level with the medium group",
+      "25%, worse than every group except the low one",
+      "40%, level with the low group"
+     ],
+     "answer": 2,
+     "why": "10 divided by 40 is 25%. The elite, medium and high groups are at 5%, 10% and 20%, and the low group is at 40%. Deploying often is good, and one in four going wrong says the tests or the release steps need work."
+    },
+    {
+     "q": "After deployment frequency became a bonus target, it doubled in a month while customers saw nothing new. What is the most likely explanation?",
+     "choices": [
+      "Deploys were split into smaller pieces to raise the count",
+      "The team hired more engineers",
+      "The servers got faster",
+      "Customers stopped logging in"
+     ],
+     "answer": 0,
+     "why": "A number tied to a reward gets optimized directly. Splitting one change into two deploys doubles the count and delivers the same work. That is why the four are read together and never used to pay or rank."
+    },
+    {
+     "q": "Lead time is three weeks. Writing a typical change takes two days. Where do you look?",
+     "choices": [
+      "At the engineers' typing speed",
+      "At the cloud provider",
+      "At the programming language",
+      "At the waiting: review queues, slow tests, manual approvals"
+     ],
+     "answer": 3,
+     "why": "Nineteen of the twenty-one days are spent waiting, not working. Lead time is mostly queue time, so the fix is in the path a change travels, not in how fast it is written."
+    },
+    {
+     "q": "A founder says: we sell to banks, so we must ship slowly to be safe. Which finding answers that?",
+     "choices": [
+      "Low performers have the lowest fail rate",
+      "The elite group is fastest and has the lowest fail rate, and industry does not predict the level",
+      "Banks forbid daily deploys",
+      "Speed always costs stability"
+     ],
+     "answer": 1,
+     "why": "In the 2024 data the fastest group fails least, at 5% against 40% for the slowest. Small, frequent changes are easier to test and to undo. Safety comes from the pipeline and release steps, not from waiting."
+    }
+   ],
+   "practice": "Ask your engineer for four numbers for last month: deploys, the usual time from merge to live, how many deploys were rolled back or needed an urgent fix, and how long the worst one took to put right. Put them beside the 2024 table and mark the level for each. Repeat next quarter and compare with yourself.",
+   "deeper": [
+    {
+     "label": "DORA's software delivery metrics",
+     "url": "https://dora.dev/guides/dora-metrics-four-keys/",
+     "x": "The current definitions of all five measures"
+    },
+    {
+     "label": "DORA 2024 report",
+     "url": "https://services.google.com/fh/files/misc/2024_final_dora_report.pdf",
+     "x": "The source of the table, on page 13"
+    },
+    {
+     "label": "DORA 2025 report",
+     "url": "https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf",
+     "x": "AI-assisted development and the seven team profiles"
+    }
+   ]
+  }
+ ]
+}

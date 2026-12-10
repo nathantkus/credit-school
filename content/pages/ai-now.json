@@ -1,0 +1,1157 @@
+{
+ "title": "AI right now",
+ "x": "A ten-minute catch-up on the field as it stood in December 2026: who makes the models, what they can do, how fast they are improving, where the money goes and which rules apply. Each figure names its source and date so that you can check it.",
+ "asOf": "Checked on December 10, 2026. Most figures were read on the source's own page that day, and press reports are named as press reports. Model names, prices and rankings change within weeks, so open the linked source before relying on a number.",
+ "blocks": [
+  {
+   "t": "h",
+   "x": "The models: who makes what"
+  },
+  {
+   "t": "p",
+   "x": "Each lab sells a ladder of [[model-tier|tiers]]: a top model for the hardest work, then cheaper ones. You pay per [[token]], a piece of a word, with a higher price for text the model writes than for text you send in. The [[context-window|context window]] is how much text a model holds at once. One million tokens is roughly 555,000 to 750,000 English words. [What it costs](#/l/a09-l2) works through a bill."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Lab",
+    "Model",
+    "Tier",
+    "Price in",
+    "Price out",
+    "Context window"
+   ],
+   "rows": [
+    [
+     "Anthropic",
+     "Claude Fable 5.2",
+     "Top",
+     "$8",
+     "$40",
+     "1M tokens"
+    ],
+    [
+     "Anthropic",
+     "Claude Opus 5.5",
+     "Main",
+     "$4",
+     "$20",
+     "1M tokens"
+    ],
+    [
+     "Anthropic",
+     "Claude Sonnet 5.5",
+     "Mid",
+     "$2",
+     "$10",
+     "1M tokens"
+    ],
+    [
+     "Anthropic",
+     "Claude Haiku 5.5",
+     "Small",
+     "$0.10",
+     "$0.50",
+     "1M tokens"
+    ],
+    [
+     "Google",
+     "Gemini 4 Carbon",
+     "Top",
+     "$4",
+     "$20",
+     "1M tokens"
+    ],
+    [
+     "Google",
+     "Gemini 4 Neon",
+     "Main",
+     "$3",
+     "$15",
+     "1M tokens"
+    ],
+    [
+     "Google",
+     "Gemini 4 Hydrogen",
+     "Fast",
+     "$1.50",
+     "$7.50",
+     "1M tokens"
+    ],
+    [
+     "OpenAI",
+     "GPT-6.2 Astra",
+     "Top",
+     "$8",
+     "$40",
+     "1.05M tokens"
+    ],
+    [
+     "OpenAI",
+     "GPT-6.2 Sol",
+     "Main",
+     "$2",
+     "$10",
+     "1.05M tokens"
+    ],
+    [
+     "OpenAI",
+     "GPT-6.1 Terra",
+     "Fast",
+     "$1",
+     "$5",
+     "1.05M tokens"
+    ],
+    [
+     "OpenAI",
+     "GPT-6 Luna",
+     "Small",
+     "$0.10",
+     "$0.50",
+     "1.05M tokens"
+    ]
+   ],
+   "note": "The three largest US labs in alphabetical order, each from its top tier down. List prices in US dollars per 1 million tokens, read on December 10, 2026 from the pricing pages of [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), [Google](https://aistudio.google.com/docs/pricing) and [OpenAI](https://developers.openai.com/api/docs/pricing). Claude Haiku 5.5 costs $0.50 in and $2.50 out when one prompt is over 100,000 tokens. OpenAI's prices rise when one request sends more than 272,000 tokens. Tier is this page's shorthand for where a model sits in its lab's line-up. The school's worked examples use a fixed example price of $3 in and $15 out. It equals Gemini 4 Neon's list price on this date, and it stays fixed when real prices move."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Lab",
+    "Model",
+    "Tier",
+    "Price in",
+    "Price out",
+    "Context window"
+   ],
+   "rows": [
+    [
+     "Alibaba",
+     "Qwen4-Max",
+     "Top",
+     "$1.50",
+     "$4.50",
+     "1M tokens"
+    ],
+    [
+     "DeepSeek",
+     "DeepSeek V4 Pro",
+     "Top",
+     "$1.32",
+     "$3.96",
+     "1M tokens"
+    ],
+    [
+     "DeepSeek",
+     "DeepSeek V4.1 Flash",
+     "Small",
+     "$0.30",
+     "$1.20",
+     "1M tokens"
+    ],
+    [
+     "Meta",
+     "Muse Wonder",
+     "Top",
+     "$4",
+     "$20",
+     "Not stated"
+    ],
+    [
+     "Mistral",
+     "Mistral Large 4",
+     "Top",
+     "$0.70",
+     "$2.10",
+     "Not stated"
+    ],
+    [
+     "Mistral",
+     "Mistral Small 4",
+     "Small",
+     "$0.15",
+     "$0.60",
+     "Not stated"
+    ],
+    [
+     "xAI, inside SpaceX",
+     "Grok 4.7",
+     "Top",
+     "$2",
+     "$6",
+     "500K tokens"
+    ]
+   ],
+   "note": "Five more labs, in alphabetical order. Read on December 10, 2026 from the pricing pages of [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing), [Mistral](https://docs.mistral.ai/inference/pricing) and [xAI](https://docs.grok.com/docs/models). DeepSeek's page calls these models deepseek-v4-pro and deepseek-flash, and its off-peak rates are half the peak rates shown. Mistral's main website showed $0.50 in and $1.50 out for a model it calls Mistral Large, and the two pages were not reconciled. Grok 4.7's price is for prompts under 200,000 tokens. Meta's price is as reported by TechCrunch on October 12, 2026. Alibaba's price and context window are as reported by The Next Web on November 16, 2026, and the hosting company [Together](https://www.together.ai/pricing) lists the same price. No Alibaba page was read."
+  },
+  {
+   "t": "p",
+   "x": "Price means little without quality. The chart sets each model's input price against the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models), one score that an independent testing site computes from nine evaluations. Some labs publish a model's weights, the trained numbers that make up the model, so anyone can run a copy. Those models are the gray dots."
+  },
+  {
+   "t": "viz",
+   "kind": "scatter",
+   "title": "Input price against a quality index, December 2026",
+   "cap": "Artificial Analysis index version 5.0.2 and list prices, both read December 10, 2026. The closed models' scores are at a high or maximum effort setting, the control for how hard a model works on a task. Claude Opus 5.5 (59, $4) is the unlabeled dot beside Gemini 4 Carbon. Kimi K3.1 Pro is priced as hosted by Together and Fireworks, and DeepSeek V4.1 Flash at its peak rate",
+   "xname": "Input price per 1 million tokens",
+   "yname": "Artificial Analysis Intelligence Index",
+   "xfmt": "usd2",
+   "yfmt": "num",
+   "xzero": true,
+   "points": [
+    {
+     "x": 8,
+     "y": 65,
+     "label": "Claude Fable 5.2",
+     "tone": "a"
+    },
+    {
+     "x": 4,
+     "y": 59,
+     "label": "Claude Opus 5.5",
+     "tone": "a",
+     "quiet": true
+    },
+    {
+     "x": 3,
+     "y": 62,
+     "label": "Gemini 4 Neon",
+     "tone": "b"
+    },
+    {
+     "x": 4,
+     "y": 60,
+     "label": "Gemini 4 Carbon",
+     "tone": "b"
+    },
+    {
+     "x": 8,
+     "y": 62,
+     "label": "GPT-6.2 Astra",
+     "tone": "c"
+    },
+    {
+     "x": 2,
+     "y": 57,
+     "label": "GPT-6.2 Sol",
+     "tone": "c"
+    },
+    {
+     "x": 2,
+     "y": 47,
+     "label": "Kimi K3.1 Pro",
+     "tone": "n"
+    },
+    {
+     "x": 0.3,
+     "y": 32,
+     "label": "DeepSeek V4.1 Flash",
+     "tone": "n"
+    },
+    {
+     "x": 0.7,
+     "y": 26,
+     "label": "Mistral Large 4",
+     "tone": "n"
+    }
+   ],
+   "legend": [
+    {
+     "tone": "a",
+     "label": "Anthropic"
+    },
+    {
+     "tone": "b",
+     "label": "Google"
+    },
+    {
+     "tone": "c",
+     "label": "OpenAI"
+    },
+    {
+     "tone": "n",
+     "label": "Open weights"
+    }
+   ]
+  },
+  {
+   "t": "viz",
+   "kind": "bars",
+   "title": "What it cost to run one task in the index",
+   "cap": "A price per token is not the cost of a finished job, because models use very different numbers of tokens on the same task. These four score 65, 62, 62 and 57 on the index. Artificial Analysis, read December 10, 2026",
+   "fmt": "usd2",
+   "items": [
+    {
+     "label": "Claude Fable 5.2, max effort",
+     "v": 26.54,
+     "tone": "a"
+    },
+    {
+     "label": "Gemini 4 Neon",
+     "v": 6.44,
+     "tone": "b"
+    },
+    {
+     "label": "GPT-6.2 Astra, max effort",
+     "v": 4,
+     "tone": "c"
+    },
+    {
+     "label": "GPT-6.2 Sol, max effort",
+     "v": 1.01,
+     "tone": "c"
+    }
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "now",
+   "h": "As of December 2026, no public ranking names one winner",
+   "x": "On the [Epoch Capabilities Index](https://epoch.ai/benchmarks), a second combined score, the top five models sit between 168.9 and 172.9 and their error ranges overlap. On [LMArena](https://arena.ai/leaderboard/text), where people vote for the answer they prefer, the top eight sat within 25 points of each other on November 22, 2026. Use a ranking to make a shortlist, then test the shortlisted models on your own work. [Choosing a model](#/l/a09-l5) shows how."
+  },
+  {
+   "t": "h",
+   "x": "What they can do now"
+  },
+  {
+   "t": "p",
+   "x": "A [[benchmark]] is a fixed set of tasks with a score, so that two models can be compared on the same work. When the best models all score near the top, the test is [[benchmark-saturation|saturated]] and can no longer tell them apart. [Reading public benchmarks](#/l/a12-l5) teaches how to read a score. Four results show how far the ceiling has moved."
+  },
+  {
+   "t": "viz",
+   "kind": "tiles",
+   "title": "Four measured results",
+   "cap": "Three are the best published score on that test, and one is the human score that models have passed. None is a typical result on everyday work",
+   "items": [
+    {
+     "v": "84.9%",
+     "label": "Office tasks where the model's work won or tied against a professional's",
+     "note": "GDPval, 1,320 tasks in 44 occupations. GPT-5.5, reported by OpenAI on April 23, 2026",
+     "tone": "a"
+    },
+    {
+     "v": "72.36%",
+     "label": "Human score on a test of operating a computer, passed by models in early 2026",
+     "note": "OSWorld. Anthropic reported 79.6% for Claude Mythos Preview on the verified version on April 7, 2026",
+     "tone": "b"
+    },
+    {
+     "v": "100%",
+     "label": "Research-level math problems solved",
+     "note": "FrontierMath Tier 4, three models. Epoch AI data read December 10, 2026. A model released in April 2025 scored 4.9%",
+     "tone": "c"
+    },
+    {
+     "v": "$16,843",
+     "label": "Final balance after running a simulated vending machine business from a $500 start",
+     "note": "Vending-Bench 2, Gemini 4 Neon. Andon Labs board read December 10, 2026. In Epoch AI's data a model released in June 2025 ended on $574",
+     "tone": "d"
+    }
+   ]
+  },
+  {
+   "t": "viz",
+   "kind": "cols",
+   "title": "Six tests, from the earliest score on record to the latest top score",
+   "cap": "SWE-bench is SWE-bench Verified, a coding test. GPQA is GPQA Diamond. FrontierMath T4 is its research-level tier. HLE is Humanity's Last Exam without tools. The two SWE-bench scores come from different test setups. Earliest scores are for models released from March 2023 to April 2025, and latest scores date from April to November 2026. Epoch AI data read December 10, 2026, with OpenAI for the earliest SWE-bench and latest GDPval scores and Vals AI for the latest SWE-bench score",
+   "fmt": "pct",
+   "xname": "Test",
+   "cats": [
+    "SWE-bench",
+    "ARC-AGI-2",
+    "GPQA",
+    "FrontierMath T4",
+    "GDPval",
+    "HLE"
+   ],
+   "series": [
+    {
+     "name": "Earliest score on record",
+     "tone": "a",
+     "vals": [
+      0.332,
+      0.065,
+      0.357,
+      0.049,
+      0.123,
+      0.08
+     ]
+    },
+    {
+     "name": "Latest top score",
+     "tone": "b",
+     "vals": [
+      0.97,
+      0.958,
+      0.968,
+      1,
+      0.849,
+      0.548
+     ]
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Kind of work",
+    "Test",
+    "Top result in the source named",
+    "Source"
+   ],
+   "rows": [
+    [
+     "Building software",
+     "FrontierSWE v2",
+     "69.9%, Claude Fable 5.2",
+     "Anthropic, November 9, 2026"
+    ],
+    [
+     "Command-line work",
+     "Terminal-Bench 4.1",
+     "71.2%, GitHub Copilot with Copilot Fusion",
+     "tbench.ai board, read December 10, 2026"
+    ],
+    [
+     "Long tasks operating a computer",
+     "OSWorld 2.0, strict scoring",
+     "31.4%, Claude Opus 5",
+     "Epoch AI data, read December 10, 2026"
+    ],
+    [
+     "Hard exam questions, no tools",
+     "Humanity's Last Exam",
+     "54.8%, GPT-6 Astra",
+     "Epoch AI data, read December 10, 2026"
+    ],
+    [
+     "The same exam with web search and code",
+     "Humanity's Last Exam",
+     "74.2%, Claude Fable 5.2",
+     "Anthropic, November 9, 2026"
+    ],
+    [
+     "Interactive games",
+     "ARC-AGI-3, Standard harness",
+     "81.2%, Claude Fable 5.2",
+     "ARC Prize board, read December 10, 2026"
+    ]
+   ],
+   "note": "These tests still have room at the top, so they still separate one model from another. A lab's own report covers the models and settings that lab chose. Anthropic itself reported 56.8% on the exam without tools for Claude Mythos Preview, an invitation-only model, on April 7, 2026, above the top of the Epoch AI series shown here. OSWorld 2.0 has 108 long tasks that take a person a median of about 1.6 hours each. On ARC-AGI-3 the same models score near 100% with a different [[agent-harness|harness]], the software wrapped around the model, so compare scores only within one setup."
+  },
+  {
+   "t": "callout",
+   "kind": "watch",
+   "h": "Where models are still weaker",
+   "x": "[METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), an independent evaluator, reported on November 20, 2026 that models match or beat skilled people on coding and optimization tasks with clear feedback. They do worse on tasks that need judgment without clear feedback, where METR writes that \"AI agents appear to have worse judgment than human experts\"."
+  },
+  {
+   "t": "h",
+   "x": "How fast it is moving"
+  },
+  {
+   "t": "p",
+   "x": "METR measures the [[task-time-horizon|task time horizon]]: the length of task, counted in the time a skilled person needs, that a model finishes half the time. The chart uses a log scale, where each gridline is ten times the one below, so a straight line means the horizon doubles at a steady pace. [Where this may go](#/l/a18-l4) looks at what the trend could mean."
+  },
+  {
+   "t": "viz",
+   "kind": "line",
+   "title": "Longest task a model finishes half the time, in minutes of skilled human work",
+   "cap": "Log scale: each gridline is ten times the one below. Each point is the longest 50% time horizon among models released that year. The two lines are different sets of tasks and cannot be joined. The older set is METR's Time Horizon 1.1 tasks. The pooled set adds the harder tasks that METR introduced in November 2026. The older set's 2026 point, 17.4 hours, is above the 16 hours METR says that set measures reliably. The pooled set's 2026 point, 40.3 hours, has a 95% range of 13 to 2,645 hours. No model released after September 2026 has been measured. METR data files, read December 10, 2026",
+   "fmt": "mins",
+   "log": true,
+   "xname": "Year the model was released",
+   "x": [
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "series": [
+    {
+     "name": "Older set",
+     "tone": "a",
+     "vals": [
+      0.6,
+      4,
+      38.8,
+      352.2,
+      1044.8
+     ]
+    },
+    {
+     "name": "Pooled set",
+     "tone": "b",
+     "vals": [
+      null,
+      null,
+      35.3,
+      275.4,
+      2416.3
+     ]
+    }
+   ]
+  },
+  {
+   "t": "viz",
+   "kind": "tiles",
+   "title": "The same trend in four numbers",
+   "cap": "METR, report of November 20, 2026, except the 7-month figure, which METR restated on January 29, 2026",
+   "items": [
+    {
+     "v": "110 days",
+     "label": "Time for the horizon to double, on METR's current fit across both task sets",
+     "note": "3.61 months. 95% range: 2.08 to 4.94 months",
+     "tone": "a"
+    },
+    {
+     "v": "7 months",
+     "label": "Doubling time in METR's first dataset, covering 2019 to 2025",
+     "note": "196 days",
+     "tone": "n"
+    },
+    {
+     "v": "40 hours",
+     "label": "Half-the-time horizon of GPT-6 Astra, the highest measured",
+     "note": "95% range: 13 to 2,645 hours",
+     "tone": "b"
+    },
+    {
+     "v": "5.4 hours",
+     "label": "Task length GPT-6 Astra finishes 8 times in 10",
+     "note": "On the verifiable part of the harder task set only",
+     "tone": "c"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Those ranges are the error bars: the span METR is 95% confident contains the true figure. A range of 13 to 2,645 hours runs from under two working days to more than a year of full-time work, and METR writes that it is \"unsure of the validity of these findings\". Read the trend, not the last point. No model released after September 2026 has a measured horizon yet."
+  },
+  {
+   "t": "p",
+   "x": "Price moves the other way. For a fixed level of quality, the studies below put the fall at about ten times a year or faster. The price of the top model has fallen far less."
+  },
+  {
+   "t": "viz",
+   "kind": "line",
+   "title": "Price per 1 million tokens, for a fixed level of quality and for the top model",
+   "cap": "Log scale: each gridline is ten times the one below. GPT-3 level is from a16z, November 12, 2024: $60 in November 2021 and $0.06 three years later. GPT-4 level is the input list price of models that score at or above GPT-4 on the Epoch Capabilities Index, read December 10, 2026: GPT-4 in March 2023, GPT-4o mini in July 2024, then Claude Haiku 5.5 (for prompts up to 100,000 tokens) and GPT-6 Luna in December 2026. Top model is GPT-4, then Claude Fable 5.2 and GPT-6.2 Astra at $8. Gemini 4 Carbon, Google's top model, lists at $4. The $30 for GPT-4 is derived from a later OpenAI statement, not read from a price table",
+   "fmt": "usd2",
+   "log": true,
+   "xname": "Year",
+   "x": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "series": [
+    {
+     "name": "GPT-3 level",
+     "tone": "a",
+     "vals": [
+      60,
+      null,
+      null,
+      0.06,
+      null,
+      null
+     ]
+    },
+    {
+     "name": "GPT-4 level",
+     "tone": "b",
+     "vals": [
+      null,
+      null,
+      30,
+      0.15,
+      null,
+      0.1
+     ]
+    },
+    {
+     "name": "Top model",
+     "tone": "c",
+     "vals": [
+      null,
+      null,
+      30,
+      null,
+      null,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "t": "viz",
+   "kind": "tiles",
+   "title": "How fast the price of fixed quality has fallen",
+   "cap": "Three published studies, dated 2024 and 2025, and one sum from list prices",
+   "items": [
+    {
+     "v": "10x a year",
+     "label": "Fall in cost for a model of equal performance",
+     "note": "a16z, November 12, 2024",
+     "tone": "a"
+    },
+    {
+     "v": "50x a year",
+     "label": "Median fall in the price to reach a fixed test score",
+     "note": "Epoch AI, March 12, 2025. The range across tests was 9x to 900x a year",
+     "tone": "b"
+    },
+    {
+     "v": "Over 280-fold",
+     "label": "Fall in the cost of running a system at GPT-3.5 level, from November 2022 to October 2024",
+     "note": "Stanford AI Index 2025",
+     "tone": "c"
+    },
+    {
+     "v": "200x",
+     "label": "Lower input price for GPT-4-level quality within 16 months",
+     "note": "GPT-4 in March 2023 against GPT-4o mini in July 2024, worked out from list prices. The GPT-4 price is derived, as the chart above notes",
+     "tone": "d"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "What changed in 2026"
+  },
+  {
+   "t": "viz",
+   "kind": "timeline",
+   "title": "January to June 2026",
+   "cap": "In date order. Dates are from each company's own announcement unless a news outlet is named. Rule changes have their own timeline further down",
+   "items": [
+    {
+     "when": "Feb 23",
+     "h": "OpenAI stops reporting SWE-bench Verified",
+     "x": "It said the tests reject correct answers and models had seen the problems in training. A widely quoted coding score stopped being a yardstick"
+    },
+    {
+     "when": "Mar 31",
+     "h": "OpenAI closes a $122 billion funding round",
+     "x": "The round valued the company at $852 billion. On June 8 it filed confidentially to sell shares to the public, as reported by TechCrunch"
+    },
+    {
+     "when": "Apr 7",
+     "h": "Claude Mythos Preview ships by invitation only",
+     "x": "Anthropic limited the model to invited partners for defensive cybersecurity work, under the name Project Glasswing, instead of selling it to everyone"
+    },
+    {
+     "when": "Apr 8",
+     "h": "Meta announces Muse Spark",
+     "x": "It was the first model from Meta Superintelligence Labs and the start of a new model family called Muse"
+    },
+    {
+     "when": "Apr 27",
+     "h": "Microsoft's license to OpenAI models becomes non-exclusive",
+     "x": "OpenAI may now serve its products on any cloud, not only Microsoft's"
+    },
+    {
+     "when": "May 28",
+     "h": "Anthropic raises $65 billion",
+     "x": "The round valued it at $965 billion. It said run-rate revenue had passed $47 billion, up from $14 billion in February"
+    },
+    {
+     "when": "Jun 9",
+     "h": "Claude Fable 5 adds a tier above Opus",
+     "x": "Anthropic's line-up gained a new top tier, the one Claude Fable 5.2 fills today"
+    },
+    {
+     "when": "Jun 12 to 16",
+     "h": "SpaceX goes public and buys Cursor",
+     "x": "SpaceX, which had merged with xAI, listed at $135 a share and agreed to buy the coding tool Cursor for $60 billion in stock, as reported by TechCrunch"
+    }
+   ]
+  },
+  {
+   "t": "viz",
+   "kind": "timeline",
+   "title": "July to December 2026",
+   "cap": "In date order. Prices are per 1 million tokens, in and out. Dates are from each company's own announcement unless a news outlet is named",
+   "items": [
+    {
+     "when": "Aug 19",
+     "h": "Computer use becomes generally available",
+     "x": "Computer use lets a model operate software on a screen. Anthropic made it a supported API feature on August 19, and Google did so on October 30"
+    },
+    {
+     "when": "Sep 3",
+     "h": "OpenAI launches GPT-6 Astra",
+     "x": "The first GPT-6 model arrived at $10 in and $50 out"
+    },
+    {
+     "when": "Oct 12",
+     "h": "Meta releases Muse Wonder",
+     "x": "Meta's top model launched at $4 in and $20 out, as reported by TechCrunch"
+    },
+    {
+     "when": "Nov 9 to 18",
+     "h": "Three labs refresh their top models",
+     "x": "Claude Fable 5.2, three Gemini 4 models and GPT-6.2 Astra and Sol arrive. Fable 5.2 and GPT-6.2 Astra cost $8 and $40, down from $10 and $50"
+    },
+    {
+     "when": "Nov 16",
+     "h": "Alibaba keeps Qwen4-Max weights closed",
+     "x": "Its previous top model, Qwen3.8-Max, was released with open weights. This one is sold only as a hosted service, as reported by The Next Web"
+    },
+    {
+     "when": "Nov 18",
+     "h": "Anthropic prices its public share sale",
+     "x": "It sold 980 million shares at $83, about $81.3 billion, and began trading on Nasdaq the next day. Its finances are now in public filings"
+    },
+    {
+     "when": "Nov 20",
+     "h": "METR reports a 40-hour time horizon",
+     "x": "The best models finish, half the time, tasks that take a skilled person about 40 hours. The error bars are very wide"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "The money and the machines"
+  },
+  {
+   "t": "p",
+   "x": "Run-rate revenue takes recent sales and scales them up to a full year. Anthropic's version is the last 28 days of usage fees times 13, plus monthly subscriptions times 12, and it says the figure is not an accounting number or a forecast. Spending on machines is far larger than the labs' revenue. A [[hyperscaler]] is one of the few companies that build data centers at the largest scale."
+  },
+  {
+   "t": "viz",
+   "kind": "cols",
+   "title": "Run-rate revenue of two labs, in billions of dollars",
+   "cap": "Each column is the nearest published figure, and a figure given as over, about or nearly a number is drawn at that number. Anthropic: its own statements for the start of 2025 and for August 2025, a Yahoo Finance report for the end of 2025, and its share-sale filing for October 31, 2026. OpenAI: its own figures for 2024 and the end of 2025, $10 billion confirmed to CNBC in June 2025, then nearly $70 billion as reported by Axios in late September 2026. The two labs count differently. Counted the way Anthropic counts sales through cloud partners, the Financial Times put OpenAI at about $50 billion on October 8, 2026",
+   "fmt": "usd",
+   "xname": "When",
+   "cats": [
+    "End of 2024",
+    "Mid 2025",
+    "End of 2025",
+    "Fall 2026"
+   ],
+   "series": [
+    {
+     "name": "Anthropic",
+     "tone": "a",
+     "vals": [
+      1,
+      5,
+      9,
+      81
+     ]
+    },
+    {
+     "name": "OpenAI",
+     "tone": "b",
+     "vals": [
+      6,
+      10,
+      20,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "t": "viz",
+   "kind": "cols",
+   "title": "Capital spending by four hyperscalers, in billions of dollars",
+   "cap": "Calendar years, companies in alphabetical order. The chart shows the four largest spenders the tracker follows. The 2026 column is each company's own guidance, its public forecast, with the midpoint for Alphabet ($195 to $205 billion) and Meta ($135 to $145 billion). The four together spent $154.3 billion in 2023 and $511.6 billion in the first nine months of 2026. Amazon and Alphabet count cash purchases, and Microsoft and Meta also count equipment on long-term leases. Yearly totals are sums of quarterly figures that hyperscalerscapex.com compiled from company filings, last verified November 18, 2026",
+   "fmt": "num1",
+   "xname": "Year",
+   "cats": [
+    "2023",
+    "2024",
+    "2025",
+    "2026 guidance"
+   ],
+   "series": [
+    {
+     "name": "Alphabet",
+     "tone": "a",
+     "vals": [
+      32.3,
+      52.5,
+      91.4,
+      200
+     ]
+    },
+    {
+     "name": "Amazon",
+     "tone": "b",
+     "vals": [
+      52.7,
+      83,
+      131.8,
+      220
+     ]
+    },
+    {
+     "name": "Meta",
+     "tone": "c",
+     "vals": [
+      28.1,
+      39.2,
+      72.2,
+      140
+     ]
+    },
+    {
+     "name": "Microsoft",
+     "tone": "d",
+     "vals": [
+      41.2,
+      75.6,
+      118,
+      170
+     ]
+    }
+   ]
+  },
+  {
+   "t": "viz",
+   "kind": "cols",
+   "title": "Nvidia revenue by quarter, in billions of dollars",
+   "cap": "Each column is the quarter that ended in the month shown. Data center revenue was about 93% of the total in the latest quarter. Nvidia quarterly results, the latest dated November 17, 2026",
+   "fmt": "num1",
+   "xname": "Quarter ended",
+   "cats": [
+    "Oct 2025",
+    "Jan 2026",
+    "Apr 2026",
+    "Jul 2026",
+    "Oct 2026"
+   ],
+   "series": [
+    {
+     "name": "Total revenue",
+     "tone": "a",
+     "vals": [
+      57,
+      68.1,
+      81.6,
+      96.2,
+      115.8
+     ]
+    },
+    {
+     "name": "Data center revenue",
+     "tone": "b",
+     "vals": [
+      51.2,
+      62.3,
+      75.2,
+      89,
+      107.6
+     ]
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Company",
+    "Chip",
+    "Where it stood in 2026"
+   ],
+   "rows": [
+    [
+     "Nvidia",
+     "Vera Rubin",
+     "Shipping. Nvidia said on December 1 that it ships more than 1,000 racks, or cabinets of servers, a month"
+    ],
+    [
+     "Amazon",
+     "Trainium",
+     "Amazon says Claude runs on more than 1 million Trainium2 chips"
+    ],
+    [
+     "Google",
+     "TPU 8, one chip for training and one for inference",
+     "Announced in April"
+    ],
+    [
+     "Meta",
+     "MTIA",
+     "Meta said in March that it runs hundreds of thousands and is building four new generations"
+    ],
+    [
+     "Microsoft",
+     "Maia 200",
+     "Introduced January 26. Serving Copilot by October 12"
+    ]
+   ],
+   "note": "Nvidia, which sells its chips to other companies, comes first. The other four, in alphabetical order, design chips of their own. Training is building a model and inference is running it for users. Each line is the company's own claim, from its own announcement in 2026. [Compute](#/l/a06-l4) and [The AI stack and where the money goes](#/l/a16-l1) go deeper."
+  },
+  {
+   "t": "viz",
+   "kind": "tiles",
+   "title": "Power, users and adoption",
+   "cap": "TWh is terawatt-hours, a unit of electricity use. A gigawatt is a unit of power, and the large US AI data centers that the International Energy Agency studied range from 0.6 to 5 gigawatts at full size. The two user counts use different measures and dates, so do not rank one product against the other",
+   "items": [
+    {
+     "v": "485 to 950 TWh",
+     "label": "Electricity used by the world's data centers in 2025, and the base case for 2030",
+     "note": "International Energy Agency, April 2026. 950 TWh would be about 3% of world demand",
+     "tone": "a"
+    },
+    {
+     "v": "$38 billion",
+     "label": "Up-front cost of a data center with 1 gigawatt of power for its computers",
+     "note": "Epoch AI estimate, updated November 5, 2026",
+     "tone": "b"
+    },
+    {
+     "v": "900 million",
+     "label": "Weekly users of ChatGPT",
+     "note": "OpenAI, February 2026, as reported by TechCrunch. Later press reports are higher",
+     "tone": "c"
+    },
+    {
+     "v": "Over 1 billion",
+     "label": "Monthly users of the Gemini app",
+     "note": "Google, October 2026",
+     "tone": "c"
+    },
+    {
+     "v": "19.8%",
+     "label": "US businesses that used AI in a two-week window",
+     "note": "Census Bureau, two weeks to May 3, 2026. In finance and insurance it was 33.9%",
+     "tone": "d"
+    },
+    {
+     "v": "39.2%",
+     "label": "Employed adults who used generative AI for work in the past week",
+     "note": "St. Louis Fed, second quarter of 2026",
+     "tone": "d"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Open models"
+  },
+  {
+   "t": "p",
+   "x": "An [[open-weight-model|open-weight model]] is one whose weights you can download and run yourself. They now come in two very different sizes: giant models that need a rack of servers, and small ones that run on a laptop. On the Artificial Analysis index, read December 10, 2026, the best open-weight model scores 47, against 65 for the best closed one. [Open-weight models](#/l/a15-l2) covers why companies choose them."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Model",
+    "Maker",
+    "Size",
+    "License",
+    "What it takes to run"
+   ],
+   "rows": [
+    [
+     "Kimi K3.1 Pro",
+     "Moonshot AI",
+     "2.8 trillion",
+     "Custom",
+     "A rack of servers. Top open-weight score on the index"
+    ],
+    [
+     "DeepSeek V4 Pro 0813",
+     "DeepSeek",
+     "1.7 trillion",
+     "MIT",
+     "A rack of servers"
+    ],
+    [
+     "Mistral Large 4",
+     "Mistral",
+     "About 1 trillion",
+     "Custom, a modified MIT",
+     "A rack of servers"
+    ],
+    [
+     "Muse Spark Open",
+     "Meta",
+     "816 billion",
+     "Custom",
+     "Meta showed it on two Mac Studio computers with up to 512 GB of memory each"
+    ],
+    [
+     "Gemma 4",
+     "Google",
+     "Up to 31 billion",
+     "Apache 2.0",
+     "The largest version is a 19 to 20 GB download and fits a 32 GB laptop"
+    ],
+    [
+     "Muse Glimmer",
+     "Meta",
+     "30 billion",
+     "Apache 2.0",
+     "An 18 GB download, a tight fit on a 24 GB laptop"
+    ],
+    [
+     "Qwen3.8-27B",
+     "Alibaba",
+     "27 billion",
+     "Apache 2.0",
+     "An 18 GB download, a tight fit on a 24 GB laptop"
+    ]
+   ],
+   "note": "Ordered from largest to smallest. Size is the number of [[parameter|parameters]], the trained numbers inside the model. Apache 2.0 and MIT licenses let you use, change and sell a model with almost no conditions. The custom licenses usually add conditions for companies that resell the model as a hosted service, so open weights no longer always means open source. You can also rent an open model from a hosting company, and the same model can cost ten times more at one host than at another. Sizes and licenses are from each model's own page, except Gemma 4's license, which is as reported by The Decoder. Download sizes are from Ollama. All read December 10, 2026."
+  },
+  {
+   "t": "h",
+   "x": "The rules"
+  },
+  {
+   "t": "p",
+   "x": "These dates matter to a US software company that sells an AI-assisted product to banks. The first timeline shows what applies now, the second what is proposed or scheduled. Short names: the Office of the Comptroller of the Currency (OCC), the Consumer Financial Protection Bureau (CFPB) and the National Institute of Standards and Technology (NIST). [AI in banking](#/l/a17-l2) teaches the bank rules. This is teaching material, not legal advice."
+  },
+  {
+   "t": "viz",
+   "kind": "timeline",
+   "title": "In effect as of December 2026",
+   "cap": "Laws, rules and agency guidance, in date order. The bank agency guidance does not have the force of law. Generative AI produces content, and agentic AI takes actions by itself. Sources: bank agency, Federal Register, European Commission and state pages, plus law firm summaries, read December 10, 2026",
+   "items": [
+    {
+     "when": "Jun 2023",
+     "h": "Interagency third-party risk guidance",
+     "x": "Still in place. It is why a bank asks a vendor about security, resilience, subcontractors, audit rights and limits on the use of its data"
+    },
+    {
+     "when": "May 12, 2025",
+     "h": "CFPB withdraws 67 guidance documents",
+     "x": "Its circulars on AI and denial notices went. Regulation B, the fair lending rule, did not change, so a lender must still give specific reasons for a denial"
+    },
+    {
+     "when": "Jan 1, 2026",
+     "h": "California and Texas AI laws take effect",
+     "x": "California's cover the largest model developers, summaries of training data and automated decisions. Texas bans AI built with intent to discriminate unlawfully"
+    },
+    {
+     "when": "Apr 17, 2026",
+     "h": "New bank model risk guidance",
+     "x": "SR 26-2 replaces SR 11-7 on how banks check their models. Generative and agentic AI are outside its scope. It mostly concerns banks above $30 billion in assets"
+    },
+    {
+     "when": "Jul 21, 2026",
+     "h": "CFPB Regulation B rule takes effect",
+     "x": "It says the Equal Credit Opportunity Act does not allow disparate impact claims, which rest on unequal results alone. Treating applicants differently on a prohibited basis stays barred"
+    },
+    {
+     "when": "Aug 2, 2026",
+     "h": "EU AI Act becomes generally applicable",
+     "x": "Most of the Act applies, including the rule to tell people they are talking to a chatbot. It reaches US companies whose systems are used in the EU"
+    },
+    {
+     "when": "Nov 4, 2026",
+     "h": "OCC framework for examiners on AI",
+     "x": "Bulletin 2026-54 tells examiners to weigh the consequences of failure, the agency given to the system and the human oversight that remains. It sets no expectations for banks"
+    }
+   ]
+  },
+  {
+   "t": "viz",
+   "kind": "timeline",
+   "title": "Proposed or scheduled",
+   "cap": "In date order. The first and third items are proposals or drafts, and the rest are dates already written into law. Dates as published on December 10, 2026, when no ruling in the Colorado case had been found. Any of them can move",
+   "items": [
+    {
+     "when": "Dec 16, 2026",
+     "h": "Comments close on proposed third-party risk guidance",
+     "x": "Four agencies proposed new guidance on September 11, 2026. It is not final. Once final it would replace the 2023 guidance"
+    },
+    {
+     "when": "Jan 1, 2027",
+     "h": "Colorado, California and New York duties start",
+     "x": "Colorado and California rules cover automated decisions in lending. New York's covers the largest model developers. A court order has suspended Colorado enforcement for now"
+    },
+    {
+     "when": "Feb 8, 2027",
+     "h": "Comments close on a NIST draft",
+     "x": "On December 9, 2026 NIST released a draft update to its voluntary 2023 risk management framework. It is a draft, open for public comment"
+    },
+    {
+     "when": "Dec 2, 2027",
+     "h": "EU high-risk rules apply",
+     "x": "They cover AI that scores the creditworthiness of individual people. A July 2026 amendment moved this date back from August 2026"
+    },
+    {
+     "when": "Aug 2, 2028",
+     "h": "EU high-risk rules reach regulated products",
+     "x": "This covers AI built into products that EU law already regulates, one year later than first planned"
+    }
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "law",
+   "h": "What this means when a bank reviews you",
+   "x": "Generative AI sits outside the [model risk guidance](https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm), so a bank falls back on general governance, third-party risk guidance and what [OCC examiners](https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-54.html) weigh. Expect questions on how the product works, what it does without a person, who reviews its output, whether the model provider trains on the bank's data, and whether output feeds a credit decision. If it does, [Regulation B](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/) still requires specific reasons for a denial."
+  },
+  {
+   "t": "h",
+   "x": "What to watch next"
+  },
+  {
+   "t": "viz",
+   "kind": "compare",
+   "title": "Open questions for 2027",
+   "cap": "These are questions, not forecasts. Nobody has the answers yet, and where a status could not be confirmed the item says so",
+   "cols": [
+    {
+     "h": "Capability",
+     "tone": "a",
+     "items": [
+      "Does the time horizon keep doubling about every 110 days? METR notes that a naive extension of the trend reaches 200 hours in July 2027",
+      "What do the models released in November 2026 score? METR's latest report stops at September's",
+      "Do models close the gap on tasks that need judgment without clear feedback?",
+      "Which tests become the shared yardstick now that the older ones are saturated?"
+     ]
+    },
+    {
+     "h": "Money",
+     "tone": "b",
+     "items": [
+      "Does OpenAI sell shares to the public? It filed confidentially in June 2026",
+      "Does revenue catch up with spending? The four hyperscalers' own forecasts add up to $720 to $740 billion of capital spending for 2026",
+      "Do top-model prices keep falling? The top tier at Anthropic and OpenAI went from $10 and $50 to $8 and $40 this fall",
+      "Does the gap between open and closed models narrow? It is 18 points on the Artificial Analysis index"
+     ]
+    },
+    {
+     "h": "Rules",
+     "tone": "c",
+     "items": [
+      "How does the court rule on Colorado's law? Enforcement is suspended until it decides, and no ruling was found as of December 10, 2026",
+      "Does the proposed third-party risk guidance become final, and what does it say about AI vendors?",
+      "Have the bank agencies published the request for information on AI that they said in April 2026 they plan? Its status was not confirmed on December 10, 2026",
+      "Does Congress override state AI laws? The White House asked it to in March 2026, and no such bill was found"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Where to keep up"
+  },
+  {
+   "t": "list",
+   "items": [
+    "[Simon Willison's Weblog](https://simonwillison.net/): daily hands-on notes on every notable model release, by an independent engineer",
+    "[Import AI](https://importai.substack.com/): a weekly digest of research papers with policy context, by Jack Clark",
+    "[The Batch](https://www.deeplearning.ai/the-batch/): a weekly news summary with a short note on why each story matters",
+    "[METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/): the source of the time horizon numbers",
+    "[Epoch AI](https://epoch.ai/): charts and data on models, chips and data centers",
+    "[Artificial Analysis](https://artificialanalysis.ai/leaderboards/models): live model rankings by quality, speed and price",
+    "[Stanford AI Index](https://hai.stanford.edu/ai-index): the yearly reference report",
+    "[Federal Reserve SR letters](https://www.federalreserve.gov/supervisionreg/srletters/srletters.htm): every active supervisory letter, including the model risk and third-party guidance",
+    "[Courses and books](#/resources): the full reading list for this school"
+   ]
+  }
+ ]
+}

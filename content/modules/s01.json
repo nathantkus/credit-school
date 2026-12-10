@@ -1,0 +1,2005 @@
+{
+ "id": "s01",
+ "viz": {
+  "kind": "flow",
+  "title": "From one click to the whole system",
+  "cap": "Five lessons that give you the picture every later module fills in",
+  "nodes": [
+   {
+    "h": "The round trip",
+    "x": "Lesson 1: what happens when you click",
+    "tone": "a"
+   },
+   {
+    "h": "The parts",
+    "x": "Lesson 2: the boxes in every product",
+    "tone": "b"
+   },
+   {
+    "h": "Code",
+    "x": "Lesson 3: what programs are and where they run",
+    "tone": "n"
+   },
+   {
+    "h": "Data",
+    "x": "Lesson 4: why it outlives the code",
+    "tone": "b"
+   },
+   {
+    "h": "The example",
+    "x": "Lesson 5: one company at three sizes",
+    "tone": "c"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s01-l1",
+   "big": "Every click is a round trip. The browser sends a request, a server runs code and asks a database, and a response comes back to be drawn. Everything else in this school is a part of that trip.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "An accountant at Alder & Finch opens Quillbay and clicks on a client, Sam Rivera, to see which tax documents are still missing. Half a second later the list is on screen. In that half second, four machines talked to each other. If you can follow that conversation, you can follow almost any conversation about software."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "One click, nine steps",
+     "cap": "Solid arrows ask, dashed arrows answer. Boxes on a line are work that machine does alone. DNS is the internet's directory: it turns a name into a number",
+     "actors": [
+      {
+       "id": "b",
+       "h": "Browser",
+       "tone": "n"
+      },
+      {
+       "id": "d",
+       "h": "DNS",
+       "tone": "c"
+      },
+      {
+       "id": "a",
+       "h": "App server",
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "b",
+       "to": "d",
+       "x": "Where is app.quillbay.example?"
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "x": "At the address 203.0.113.10",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "x": "Request: the checklist for client 418, with my login cookie"
+      },
+      {
+       "from": "a",
+       "x": "Check the cookie. Who is this, and may they see client 418?"
+      },
+      {
+       "from": "a",
+       "to": "db",
+       "x": "Query: checklist items for client 418"
+      },
+      {
+       "from": "db",
+       "to": "a",
+       "x": "14 rows",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "x": "Turn the rows into page data"
+      },
+      {
+       "from": "a",
+       "to": "b",
+       "x": "Response: 200 OK, with the data",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "x": "Draw the checklist on screen"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Four words carry most of this. The [[client]] is whatever asks: here, the browser. The [[server]] is whatever answers. A [[request]] goes one way and a [[response]] comes back. The server keeps nothing in its head between clicks. What must last lives in the [[database]]."
+    },
+    {
+     "t": "h",
+     "x": "The same trip as a map"
+    },
+    {
+     "t": "p",
+     "x": "A sequence shows order. A map shows where things live and who owns them. Quillbay at its first size is four boxes it runs and two it rents from other companies. Each dashed outline is a boundary where data passes from one owner's machines to another's. Security and reliability questions almost always sit on those lines."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Quillbay's system with its first customers",
+     "cap": "Example system. Follow a client's document: it crosses two boundaries before anyone reads it",
+     "zones": [
+      {
+       "h": "The user's device",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud account",
+       "col": 2,
+       "row": 1,
+       "w": 2,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Other companies",
+       "col": 4,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "br",
+       "h": "Browser",
+       "x": "Shows the screens",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "app",
+       "h": "App server",
+       "x": "Runs Quillbay's code",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Firms, clients, checklists",
+       "col": 3,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "fs",
+       "h": "File storage",
+       "x": "The uploaded documents",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "Background worker",
+       "x": "Slow jobs, off to the side",
+       "col": 3,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "mail",
+       "h": "Email service",
+       "x": "Sends reminders",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "ai",
+       "h": "AI model provider",
+       "x": "Reads each document",
+       "col": 4,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "br",
+       "to": "app",
+       "label": "HTTPS",
+       "both": true
+      },
+      {
+       "from": "app",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "app",
+       "to": "fs",
+       "label": "files"
+      },
+      {
+       "from": "app",
+       "to": "wk",
+       "label": "jobs"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "label": "pages"
+      },
+      {
+       "from": "wk",
+       "to": "mail",
+       "label": "messages"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What a request looks like"
+    },
+    {
+     "t": "p",
+     "x": "A request is plain text in a fixed shape, set by a standard called [[http|HTTP]]. You will never write one by hand. Engineers read them all day to find out why something failed, and four lines tell most of the story."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "lang": "HTTP request and response",
+     "title": "The checklist request, and what came back",
+     "cap": "Read the notes, not the syntax. The same four things are in every request on the web",
+     "lines": [
+      {
+       "x": "GET /clients/418/checklist HTTP/2",
+       "note": "What is wanted: fetch (GET) this path. A change would say POST",
+       "tone": "a"
+      },
+      {
+       "x": "Host: app.quillbay.example",
+       "note": "Which site. One machine can serve many"
+      },
+      {
+       "x": "Cookie: session=8f3a61c0...",
+       "note": "Proof of login. The server looks up who holds this session",
+       "tone": "c"
+      },
+      "Accept: application/json",
+      "",
+      {
+       "x": "HTTP/2 200",
+       "note": "The status code. 200 worked. 404 not found. 500 the server broke",
+       "tone": "a"
+      },
+      "Content-Type: application/json",
+      {
+       "x": "{\"client\":\"Sam Rivera\",\"received\":11,\"missing\":3}",
+       "note": "The data. The browser turns it into the screen",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The status code tells you whose problem it is",
+     "x": "When something breaks, ask for the [[status-code|status code]]. A code starting with 4 means the request was refused: not logged in, not allowed, not found. A code starting with 5 means the server itself failed. One digit points you at the right team."
+    },
+    {
+     "t": "h",
+     "x": "Where the time goes"
+    },
+    {
+     "t": "p",
+     "x": "Half a second is not spent in one place. Most of it is travel and waiting, not Quillbay's own code. That is why faster software usually comes from fewer trips and shorter distances, not from cleverer code. The word for this delay is [[latency]]."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Half a second, split six ways",
+     "cap": "Example timings for one request. Quillbay's own code is 30 of the 500 milliseconds",
+     "fmt": "ms",
+     "segs": [
+      {
+       "label": "Look up the name",
+       "v": 20,
+       "tone": "c"
+      },
+      {
+       "label": "Connect and encrypt",
+       "v": 70,
+       "tone": "c"
+      },
+      {
+       "label": "Travel there and back",
+       "v": 110,
+       "tone": "n"
+      },
+      {
+       "label": "App code",
+       "v": 30,
+       "tone": "a"
+      },
+      {
+       "label": "Database",
+       "v": 120,
+       "tone": "b"
+      },
+      {
+       "label": "Draw the screen",
+       "v": 150,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "widget",
+     "name": "latencyBudget"
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "Three speed limits",
+     "x": "A long-used rule of thumb: under a tenth of a second feels instant. Up to about one second, people keep their train of thought. After a few seconds they start to give up. Ask how long the slowest common action takes, not the average one."
+    },
+    {
+     "t": "h",
+     "x": "What sits under one button"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "The layers under a click",
+     "cap": "Each layer only talks to the one next to it. A problem in any layer looks the same from the top: the button did not work",
+     "top": "What the user sees",
+     "bottom": "What it runs on",
+     "layers": [
+      {
+       "h": "[[frontend|Frontend]]",
+       "x": "The screens, running in the browser on the user's device",
+       "tone": "n"
+      },
+      {
+       "h": "The internet",
+       "x": "Names, addresses and encryption that carry the request",
+       "tone": "c"
+      },
+      {
+       "h": "[[backend|Backend]]",
+       "x": "Quillbay's code on a server: checks, rules, decisions",
+       "tone": "a"
+      },
+      {
+       "h": "Data",
+       "x": "The database and file storage, where everything that lasts is kept",
+       "tone": "b"
+      },
+      {
+       "h": "Infrastructure",
+       "x": "Rented machines and networks in a cloud provider's building",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "First, place it on the trip",
+     "x": "When an engineer describes a problem or a plan, place it on the round trip. Is it in the browser, on the wire, in the server's code, or in the data? Each has different fixes, costs and people who can help. If nobody can say where it is, finding out is the first job."
+    }
+   ],
+   "terms": [
+    "client",
+    "server",
+    "request",
+    "response",
+    "database",
+    "http",
+    "status-code",
+    "latency",
+    "frontend",
+    "backend"
+   ],
+   "quiz": [
+    {
+     "q": "Every page is slow for one Quillbay customer in Australia and fast for customers in the United States, where the servers are. What is the most likely cause?",
+     "choices": [
+      "Their accounts hold more data",
+      "Distance: every round trip takes longer",
+      "The app's code runs slower for them",
+      "Their database is on an older version"
+     ],
+     "answer": 1,
+     "why": "When every page is slow for users in one place, the shared cause is the trip, not the code or the data. More data would slow some pages, not all of them."
+    },
+    {
+     "q": "A user reports an error. The engineer says the server answered with status 403. Where do you look first?",
+     "choices": [
+      "The server crashed and needs a restart",
+      "The network dropped the request",
+      "The database is full",
+      "The request was refused: this user is not allowed to see that"
+     ],
+     "answer": 3,
+     "why": "A code starting with 4 means the server worked and said no. A crash would be a code starting with 5, and a dropped network request would have no status code at all."
+    },
+    {
+     "q": "On the map, which arrow carries a client's document out of Quillbay's own cloud account and onto another company's machines?",
+     "choices": [
+      "Background worker to AI model provider",
+      "Browser to app server",
+      "App server to file storage",
+      "App server to database"
+     ],
+     "answer": 0,
+     "why": "The worker sends pages to the AI provider, which is another company. Browser to app server brings the file in. The other two arrows stay inside Quillbay's account."
+    },
+    {
+     "q": "The app server is restarted in the middle of the day. Users keep working and nothing is lost. Which sentence explains why?",
+     "choices": [
+      "The browser keeps a full copy of the data",
+      "The server keeps nothing between requests, so what lasts is in the database",
+      "Restarts are too fast to notice",
+      "The cloud provider copies the server's memory"
+     ],
+     "answer": 1,
+     "why": "Each request stands alone and reads what it needs from the database. That is what lets a team restart, replace or add servers freely. The browser holds only what is on screen."
+    }
+   ],
+   "practice": "Open a web app you use at work in Chrome or Edge. Press F12, open the Network tab, then click something in the app. Pick one line from the list and write down its method, its status code and its time in milliseconds. Then draw that click on paper as a round trip with four boxes.",
+   "deeper": []
+  },
+  {
+   "id": "s01-l2",
+   "big": "Almost every software product is the same six parts: a client, a server, a database, file storage, background jobs and outside services. Learn the six and you can read any system drawing.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Lesson 1 followed one click. Now step back and look at what the click passed through. Open up almost any product you pay for, from payroll to email, and you find the same six parts. Companies differ in how many of each they run, not in which ones."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Part",
+      "Its job",
+      "In a restaurant",
+      "At Quillbay"
+     ],
+     "rows": [
+      [
+       "[[client|Client]]",
+       "Shows screens and takes input",
+       "The dining room and the menu",
+       "Browser pages for staff, a portal for clients"
+      ],
+      [
+       "[[server|Server]]",
+       "Runs the rules and answers requests",
+       "The kitchen",
+       "One app server running Quillbay's code"
+      ],
+      [
+       "[[database|Database]]",
+       "Keeps small facts that must last",
+       "The order book and the accounts",
+       "Firms, clients and checklists"
+      ],
+      [
+       "[[object-storage|File storage]]",
+       "Keeps big things whole",
+       "The store room",
+       "Every uploaded document, about 1 MB each"
+      ],
+      [
+       "[[background-job|Background jobs]]",
+       "Does slow work off to the side",
+       "Prep cooks working out of sight",
+       "Reading each document, sending reminders"
+      ],
+      [
+       "Outside services",
+       "Work rented from another company",
+       "The bakery that delivers the bread",
+       "An AI model provider and an email service"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Frontend and backend"
+    },
+    {
+     "t": "p",
+     "x": "Engineers cut the picture in two. The [[frontend]] is everything that runs on the user's device. The [[backend]] is everything that runs on machines the company controls. The cut matters because the user's device is not yours. Anyone can open the browser's built-in tools, read the frontend's code and change what it sends."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "The six parts, and the line between frontend and backend",
+     "cap": "The map from lesson 1 with the brand names taken off. Only the left box runs where a user can touch it",
+     "zones": [
+      {
+       "h": "Frontend",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      },
+      {
+       "h": "Backend",
+       "col": 2,
+       "row": 1,
+       "w": 2,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Rented from others",
+       "col": 4,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "cl",
+       "h": "Client",
+       "x": "A browser or phone app",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "sv",
+       "h": "Server",
+       "x": "Runs the code, enforces the rules",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Facts that must last",
+       "col": 3,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "fs",
+       "h": "File storage",
+       "x": "Documents, images, backups",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "bg",
+       "h": "Background jobs",
+       "x": "Slow work, after the reply",
+       "col": 3,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "out",
+       "h": "Outside services",
+       "x": "Payments, email, AI, login",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "cl",
+       "to": "sv",
+       "label": "requests",
+       "both": true
+      },
+      {
+       "from": "sv",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "sv",
+       "to": "fs",
+       "label": "files"
+      },
+      {
+       "from": "sv",
+       "to": "bg",
+       "label": "jobs"
+      },
+      {
+       "from": "bg",
+       "to": "out",
+       "label": "calls"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two halves, two sets of rules",
+     "cap": "Read across each pair. The right column is the only one you can rely on",
+     "cols": [
+      {
+       "h": "Frontend",
+       "x": "Runs on the user's device",
+       "tone": "n",
+       "items": [
+        "Draws the screens and reacts to clicks",
+        "Its code is downloaded, so anyone can read it",
+        "The person using it can change it",
+        "Holds only what one user needs right now",
+        "Breaks differently on each browser and phone"
+       ]
+      },
+      {
+       "h": "Backend",
+       "x": "Runs on servers you rent",
+       "tone": "a",
+       "items": [
+        "Checks who is asking and what they may see",
+        "Its code stays private",
+        "Only your team can change it",
+        "Holds every customer's data",
+        "Breaks for everyone at once"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A rule in the frontend is only a suggestion",
+     "x": "Say the frontend hides the Delete button from junior staff, but the backend never checks. A curious user can still send the delete request by hand. Every rule that protects money, data or access must be enforced on the server. Hiding a button is a convenience, not a control."
+    },
+    {
+     "t": "h",
+     "x": "One upload, through all six"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Sam Rivera uploads a W-2, and each part does one thing",
+     "cap": "Sam has his answer after step 4, once the file is kept and noted. Steps 5 to 7 happen later, which is why the upload feels fast",
+     "dir": "v",
+     "nodes": [
+      {
+       "h": "1 Client",
+       "x": "Sam picks a photo of the form on his phone",
+       "tone": "n"
+      },
+      {
+       "h": "2 Server",
+       "x": "Checks his login and takes the file",
+       "tone": "a"
+      },
+      {
+       "h": "3 File storage",
+       "x": "Keeps the 1 MB file",
+       "tone": "b"
+      },
+      {
+       "h": "4 Database",
+       "x": "Notes one new document, not yet read. The server answers Sam",
+       "tone": "b"
+      },
+      {
+       "h": "5 Background job",
+       "x": "Picks the document up a moment later",
+       "tone": "a"
+      },
+      {
+       "h": "6 Outside service",
+       "x": "An AI model reads the pages and returns the fields",
+       "tone": "c"
+      },
+      {
+       "h": "7 Database",
+       "x": "The checklist item is ticked for the accountant",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What people mean by the stack"
+    },
+    {
+     "t": "p",
+     "x": "When someone asks \"what is your [[stack]]?\", they want the brand name in each box: which programming language, which database, which cloud. It is a list of choices, usually made once and lived with for years. It also decides who you can hire."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A stack, read line by line",
+     "cap": "Each line fills one of the six boxes. An engineer would say all of it in one breath",
+     "doc": "Quillbay's stack with its first customers",
+     "sub": "Example choices. Every name here is a common, widely used tool",
+     "rows": [
+      {
+       "sec": "Frontend"
+      },
+      {
+       "label": "Screens",
+       "v": "React, TypeScript",
+       "note": "A toolkit for building screens, and the language they are written in"
+      },
+      {
+       "sec": "Backend"
+      },
+      {
+       "label": "App server",
+       "v": "Python",
+       "note": "The language Quillbay's own code is written in",
+       "tone": "a"
+      },
+      {
+       "label": "Database",
+       "v": "[[postgres|Postgres]]",
+       "note": "A free and widely used database that keeps facts in tables",
+       "tone": "b"
+      },
+      {
+       "label": "File storage",
+       "v": "Object storage",
+       "note": "A rented space that holds each uploaded file whole",
+       "tone": "b"
+      },
+      {
+       "label": "Background jobs",
+       "v": "A worker",
+       "note": "The same code as the app server, started for slow work",
+       "tone": "a"
+      },
+      {
+       "sec": "Runs on"
+      },
+      {
+       "label": "Hosting",
+       "v": "A small-team platform",
+       "note": "Rents out the machines and keeps them updated"
+      },
+      {
+       "sec": "Rented, not built"
+      },
+      {
+       "label": "Reading documents",
+       "v": "An AI model provider",
+       "note": "Called over the internet, paid by use",
+       "tone": "c"
+      },
+      {
+       "label": "Email",
+       "v": "A mail service",
+       "note": "Sends the reminders",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A very large site is the same boxes",
+     "x": "On February 9, 2016, Stack Overflow answered 209 million requests in one day. Its own write-up lists the machines that did the work, among them 11 web servers, 4 database servers, 2 servers that keep ready answers in memory, 3 search servers and 4 [[load-balancer|load balancers]], which are machines that share requests out. One of the busiest sites in the world was the six parts, with a few more of each."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for the six-box drawing",
+     "x": "Ask your engineer to draw your product as these six parts on one page, with a brand name in each box and a line around everything another company runs. A box nobody can name is a gap. A part that appears twice needs a reason. A technical buyer or an investor will ask for this page first."
+    }
+   ],
+   "terms": [
+    "client",
+    "server",
+    "database",
+    "frontend",
+    "backend",
+    "stack",
+    "object-storage",
+    "background-job",
+    "postgres",
+    "load-balancer"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's frontend hides the \"Export all clients\" button from staff who are not partners. A bank's security reviewer asks whether that is enough. What is the right answer?",
+     "choices": [
+      "Yes, a hidden button cannot be clicked",
+      "Yes, as long as the page uses HTTPS",
+      "No, the server must also refuse the export for anyone who is not a partner",
+      "No, the button should be removed for everyone"
+     ],
+     "answer": 2,
+     "why": "The frontend runs on the user's device and can be changed there, so only a check on the server holds. HTTPS, the encrypted connection the browser uses, protects the trip. It does not enforce the rule."
+    },
+    {
+     "q": "Uploads succeed and the site is fast, but new documents sit unread for an hour and no checklist items get ticked. Which part do you ask about first?",
+     "choices": [
+      "The client",
+      "The background jobs",
+      "The database",
+      "File storage"
+     ],
+     "answer": 1,
+     "why": "The upload worked, so the client, the server and storage did their part. Reading happens after the reply, in a background job and the outside AI service it calls. A sick database would slow or break every page."
+    },
+    {
+     "q": "In the upload figure, at which step does Sam see that his upload worked?",
+     "choices": [
+      "After step 4, once the file is kept and noted",
+      "Step 5, when the background job picks it up",
+      "Step 6, when the AI model has read it",
+      "Step 7, when the checklist is ticked"
+     ],
+     "answer": 0,
+     "why": "The server answers as soon as the file is safely kept and noted. The slow work is handed to a background job, so Sam is not kept waiting for the AI model. Step 7 is when the accountant sees the result, not Sam."
+    },
+    {
+     "q": "An investor asks, \"What is your stack?\" Which answer fits the question?",
+     "choices": [
+      "We have 1,200 staff users at 150 firms",
+      "We ship about five times a day",
+      "We keep two app servers behind a load balancer",
+      "React and TypeScript in front, Python and Postgres behind, on a small-team hosting platform"
+     ],
+     "answer": 3,
+     "why": "The stack is the list of tools in each box. Counts of users or servers describe size, and shipping pace describes process. Neither names a tool."
+    }
+   ],
+   "practice": "Pick a product you use every week, such as your payroll or accounting tool. On one page, draw the six boxes and guess what is in each: what the client is, what the database must hold, which files it stores, what it does in the background and which outside services it probably rents. Draw the frontend and backend line.",
+   "deeper": [
+    {
+     "label": "Stack Overflow: the architecture, 2016 edition",
+     "url": "https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/",
+     "x": "The parts list of a very large site, from one of its engineers"
+    }
+   ]
+  },
+  {
+   "id": "s01-l3",
+   "big": "Code is text. To do anything it must be run, on a machine, by other software. Most of what runs was written by strangers. Your team's own code is a thin layer on top.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's product is, at bottom, a folder of text files. Nothing in that folder does anything until a machine runs it. This lesson follows the text from an engineer's keyboard to a running program, and shows how little of what runs was written at Quillbay."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "Nine lines of Quillbay's source code",
+     "cap": "You are reading, not writing. Notice who wrote which line",
+     "lang": "Python source code",
+     "lines": [
+      {
+       "x": "from pdftools import count_pages",
+       "note": "A library: someone else's code, borrowed for one job",
+       "tone": "c"
+      },
+      "",
+      {
+       "x": "MAX_PAGES = 40",
+       "note": "A rule Quillbay chose, written down as a number",
+       "tone": "a"
+      },
+      "",
+      {
+       "x": "def accept_upload(file, client):",
+       "note": "Quillbay's own logic, given a name",
+       "tone": "a"
+      },
+      {
+       "x": "    if count_pages(file) > MAX_PAGES:",
+       "note": "The borrowed code, put to use",
+       "tone": "c"
+      },
+      "        return \"Too long. Please split the file\"",
+      {
+       "x": "    client.documents.add(file)",
+       "note": "A change that must last: the file goes on record",
+       "tone": "b"
+      },
+      "    return \"Received\""
+     ]
+    },
+    {
+     "t": "p",
+     "x": "That text is [[source-code|source code]], written in a programming language: a small, strict vocabulary a machine can follow exactly. A handful of languages carry most products. The choice matters less than people think. What matters is that your team knows it well and that you can hire for it."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "The languages developers use most",
+     "cap": "Share of developers in the 2026 Stack Overflow survey who use each. Results published October 6, 2026",
+     "fmt": "pct",
+     "items": [
+      {
+       "label": "JavaScript",
+       "v": 0.62,
+       "note": "The language every browser runs",
+       "tone": "a"
+      },
+      {
+       "label": "SQL",
+       "v": 0.584,
+       "note": "The language for asking a database questions",
+       "tone": "b"
+      },
+      {
+       "label": "HTML and CSS",
+       "v": 0.582,
+       "note": "Describe what is on a page and how it looks",
+       "tone": "a"
+      },
+      {
+       "label": "Python",
+       "v": 0.58,
+       "note": "General purpose, common on servers",
+       "tone": "c"
+      },
+      {
+       "label": "Bash and Shell",
+       "v": 0.513,
+       "note": "Commands typed to a server",
+       "tone": "n"
+      },
+      {
+       "label": "TypeScript",
+       "v": 0.438,
+       "note": "JavaScript with stricter checks",
+       "tone": "a"
+      },
+      {
+       "label": "Java",
+       "v": 0.276,
+       "tone": "c"
+      },
+      {
+       "label": "C#",
+       "v": 0.271,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "From text to a running program"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "How source code becomes something that runs",
+     "cap": "The first box is a file. The last one is alive: it uses memory, answers requests and can crash",
+     "nodes": [
+      {
+       "h": "Source code",
+       "x": "Text files written by the team",
+       "tone": "a"
+      },
+      {
+       "h": "Dependencies",
+       "x": "Borrowed code is fetched and added",
+       "tone": "c"
+      },
+      {
+       "h": "Build",
+       "x": "Everything is packed into one program",
+       "tone": "n"
+      },
+      {
+       "h": "Runtime",
+       "x": "Software that reads the program and carries it out",
+       "tone": "n"
+      },
+      {
+       "h": "Process",
+       "x": "One running copy, in a server's memory",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The [[runtime]] carries out your code, the way a media player plays a song file. The [[operating-system|operating system]], such as Linux, shares one machine among programs. A [[process]] is one running copy of a program. Stop it, and whatever it held in memory is gone."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One Quillbay server: what is on disk, and what is running",
+     "cap": "Example. One program on disk, started four times. Each copy can crash without taking the others down",
+     "rows": [
+      {
+       "h": "On disk",
+       "x": "Programs. Files that do nothing until started",
+       "chips": [
+        {
+         "x": "Quillbay app",
+         "tone": "a"
+        },
+        {
+         "x": "Python runtime",
+         "tone": "n"
+        },
+        {
+         "x": "Operating system",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "In memory",
+       "x": "Processes. Running copies of the app",
+       "chips": [
+        {
+         "x": "Web copy 1",
+         "sub": "answers requests",
+         "tone": "a"
+        },
+        {
+         "x": "Web copy 2",
+         "sub": "answers requests",
+         "tone": "a"
+        },
+        {
+         "x": "Web copy 3",
+         "sub": "answers requests",
+         "tone": "a"
+        },
+        {
+         "x": "Worker copy",
+         "sub": "reads documents",
+         "tone": "c"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Most of it was written by someone else"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "What is running when Quillbay answers one click",
+     "cap": "Only the top layer is Quillbay's. Every layer under it is free to use, and still Quillbay's job to keep up to date",
+     "top": "Written at Quillbay",
+     "bottom": "Written by others",
+     "layers": [
+      {
+       "h": "Quillbay's own code",
+       "x": "The rules about firms, clients, checklists and documents",
+       "tone": "a"
+      },
+      {
+       "h": "Framework",
+       "x": "The skeleton: how requests, logins and database access are organized",
+       "tone": "c"
+      },
+      {
+       "h": "Libraries",
+       "x": "Many borrowed pieces: open a PDF, send an email, talk to the database",
+       "tone": "c"
+      },
+      {
+       "h": "Runtime",
+       "x": "Carries out the language the code is written in",
+       "tone": "n"
+      },
+      {
+       "h": "Operating system",
+       "x": "Shares the machine among programs",
+       "tone": "n"
+      },
+      {
+       "h": "Rented machines",
+       "x": "A cloud provider's hardware",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[library]] is borrowed code you call for one job. A [[framework]] is a larger kit that gives the product its skeleton. Each is a [[dependency]]: something your product cannot run without. Most are [[open-source|open source]], free for anyone to use. That is why a team of three can ship a real product in months."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Tool",
+      "What it is",
+      "Developers using it"
+     ],
+     "rows": [
+      [
+       "Node.js",
+       "A runtime: runs JavaScript on a server",
+       "48.7%"
+      ],
+      [
+       "React",
+       "A library for building screens",
+       "44.7%"
+      ],
+      [
+       "Next.js",
+       "A framework built on React",
+       "20.8%"
+      ],
+      [
+       "ASP.NET Core",
+       "A framework for the language C#",
+       "19.7%"
+      ]
+     ],
+     "note": "Four widely used web tools in the Stack Overflow survey, 2025 edition, the latest with this question. As of October 2026, GitHub ranked TypeScript first, Python second and JavaScript third by number of contributors."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Borrowed code is still your responsibility",
+     "x": "A flaw in a dependency is a flaw in your product, and the license it is shared under can change. Tools such as GitHub's Dependabot alert a team when something it depends on has a known security flaw. Someone has to read those alerts. Later modules on security and on open source come back to this."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Prefer the well-worn choice",
+     "x": "A widely used language and framework mean more people to hire, more answered questions and more maintained libraries. When your team proposes a tool, ask who else uses it. Then ask how many dependencies your product has, and who keeps them current."
+    }
+   ],
+   "terms": [
+    "source-code",
+    "library",
+    "framework",
+    "dependency",
+    "runtime",
+    "operating-system",
+    "process",
+    "open-source"
+   ],
+   "quiz": [
+    {
+     "q": "One of the worker processes on Quillbay's server crashes while it is halfway through reading a document. What is lost?",
+     "choices": [
+      "The program file on the server's disk",
+      "Every document uploaded that day",
+      "Only what that process held in memory. The file in storage and the rows in the database remain",
+      "The other running copies of the app"
+     ],
+     "answer": 2,
+     "why": "A process is one running copy. When it stops, its memory goes and nothing else does. The uploaded file and the database were never inside it, so the job can be picked up again."
+    },
+    {
+     "q": "An alert arrives: a library Quillbay uses to open PDF files has a known security flaw. Nobody at Quillbay wrote that library. Whose problem is it?",
+     "choices": [
+      "Quillbay's. It ships the library inside its product and must update it",
+      "Only the library's authors'",
+      "The cloud provider's",
+      "Nobody's, until an attack happens"
+     ],
+     "answer": 0,
+     "why": "A dependency is part of the product that customers use. Its authors may publish a fix, but only Quillbay can put that fix into Quillbay."
+    },
+    {
+     "q": "Your engineer proposes building the backend in an elegant language that very few developers use. Looking at the bar chart, what is the strongest worry?",
+     "choices": [
+      "It will run more slowly",
+      "Fewer people to hire and fewer maintained libraries to borrow",
+      "Customers will notice the difference",
+      "It cannot be used on a server"
+     ],
+     "answer": 1,
+     "why": "Customers never see the language. The cost of a rare choice is paid in hiring and in borrowed code that does not exist or is not kept up."
+    },
+    {
+     "q": "In the layers figure, where does the rule \"a document may be at most 40 pages\" live?",
+     "choices": [
+      "Operating system",
+      "Runtime",
+      "Libraries",
+      "Quillbay's own code"
+     ],
+     "answer": 3,
+     "why": "Rules about Quillbay's business are the one thing nobody else could have written. Everything below the top layer is general-purpose and knows nothing about documents or checklists."
+    }
+   ],
+   "practice": "Ask your engineer two questions and write down the answers: which language and framework is our product written in, and how many dependencies does it list? Then ask to see that list on screen for one minute. You are not reading it. You are seeing how long it is.",
+   "deeper": [
+    {
+     "label": "Stack Overflow Developer Survey 2026: technology",
+     "url": "https://survey.stackoverflow.co/2026/technology",
+     "x": "The languages and databases developers report using"
+    }
+   ]
+  },
+  {
+   "id": "s01-l4",
+   "big": "Code is the recipe and can be written again. Data is the record of what happened and cannot. Protect the data first: lost code costs weeks, and lost or wrong data can cost the company.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "By year 4, almost every line of Quillbay's first version has been replaced. The first W-2 that Sam Rivera uploaded is still there, and it must still open. Code comes and goes. What customers gave you stays, and it is the one part you cannot write again."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Logic and state",
+     "cap": "Read across each pair. The left column forgives mistakes. The right one does not",
+     "cols": [
+      {
+       "h": "Logic: the code",
+       "x": "What the system does",
+       "tone": "a",
+       "items": [
+        "The rules: who may see what, what counts as complete",
+        "Kept in version control, a record of every past version",
+        "Many copies: one on every engineer's laptop",
+        "A bad change is undone in minutes",
+        "A good team could write it again"
+       ]
+      },
+      {
+       "h": "State: the data",
+       "x": "What the system remembers",
+       "tone": "b",
+       "items": [
+        "The facts: firms, clients, documents, who did what",
+        "Kept in the database and in file storage",
+        "One live copy, plus whatever backups were made",
+        "A bad change stays until someone repairs it",
+        "Nobody can write it again. Customers will not upload it all twice"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Engineers call what a system remembers its [[state]], and the rules that act on it its logic. Lesson 1 showed the design that follows from this. Servers keep nothing between requests, which engineers call [[stateless]]. So every fact lives in one guarded place: the [[database]], with the files beside it in [[object-storage|file storage]]."
+    },
+    {
+     "t": "h",
+     "x": "Stored, or worked out on the spot"
+    },
+    {
+     "t": "p",
+     "x": "Not everything on a screen is stored. Some values are kept. Others are worked out fresh each time from the kept ones. The difference decides what a loss would cost. A worked-out value can always be made again. A stored one cannot."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "One screen, value by value",
+     "cap": "Blue lines are stored. Green lines are worked out from them each time the page loads",
+     "doc": "Sam Rivera's checklist screen",
+     "sub": "Example",
+     "rows": [
+      {
+       "label": "Client name",
+       "v": "Sam Rivera",
+       "note": "Stored. Typed in once by the firm",
+       "tone": "b"
+      },
+      {
+       "label": "Items on the checklist",
+       "v": "14",
+       "note": "Stored. One row in the database for each item",
+       "tone": "b"
+      },
+      {
+       "label": "Received",
+       "v": "11",
+       "note": "Worked out: count the rows marked received",
+       "tone": "a"
+      },
+      {
+       "label": "Still missing",
+       "v": "3",
+       "note": "Worked out: 14 less 11",
+       "tone": "a"
+      },
+      {
+       "label": "Complete",
+       "v": "79%",
+       "note": "Worked out: 11 divided by 14",
+       "tone": "a"
+      },
+      {
+       "label": "Last upload",
+       "v": "2 days ago",
+       "note": "Worked out from a stored date and today's date",
+       "tone": "a"
+      },
+      {
+       "label": "Wages on the W-2",
+       "v": "$52,400",
+       "note": "Stored. Read once by the AI model, then kept. Reading it again costs money and may not match",
+       "hl": true,
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Change what is stored and watch what is worked out",
+     "x": "The two stored values on the left are all the database holds. The rest follows",
+     "inputs": [
+      {
+       "id": "items",
+       "label": "Items on the checklist (stored)",
+       "v": 14,
+       "fmt": "num",
+       "min": 14,
+       "max": 30,
+       "step": 1
+      },
+      {
+       "id": "received",
+       "label": "Items received (stored)",
+       "v": 11,
+       "fmt": "num",
+       "min": 0,
+       "max": 14,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "missing",
+       "label": "Still missing (worked out)",
+       "f": "items - received",
+       "fmt": "num",
+       "expect": 3
+      },
+      {
+       "label": "Complete (worked out)",
+       "f": "received / items",
+       "fmt": "pct0",
+       "key": true,
+       "expect": 0.7857,
+       "test": {
+        "op": ">=",
+        "v": 1,
+        "pass": "Complete. Nothing left to chase",
+        "fail": "Still chasing documents"
+       }
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Why the data is the asset",
+     "x": "A competitor can copy your features. It cannot copy four years of your customers' records, and neither can you if they are lost. The data is what customers trust you with and what a careful buyer asks you to protect. Spend your care in that order: data first, code second."
+    },
+    {
+     "t": "h",
+     "x": "What a loss costs"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Three ways to have a bad day",
+     "cap": "Wrong data is the worst row. Nothing crashes, so nobody looks",
+     "corner": "What went wrong",
+     "xs": [
+      "How you find out",
+      "How it is fixed",
+      "What it costs"
+     ],
+     "ys": [
+      "A bug in the code",
+      "Data lost",
+      "Data wrong"
+     ],
+     "cells": [
+      [
+       "Errors and complaints, within minutes",
+       "Go back to yesterday's version",
+       {
+        "x": "A bad hour",
+        "tone": "n"
+       }
+      ],
+      [
+       "At once: screens come up empty",
+       "Restore a backup, if one exists and works",
+       {
+        "x": "Downtime, and everything since the last backup",
+        "tone": "warn"
+       }
+      ],
+      [
+       "Late, and often from a customer",
+       "Find and repair each wrong record",
+       {
+        "x": "Trust. Every number is now in doubt",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "One wrong command, two outcomes",
+     "cap": "Both teams ran a delete against the live database by mistake. GitLab's figures are approximate, from its own report",
+     "fmt": "mins",
+     "items": [
+      {
+       "label": "Quillbay, month 9: time down",
+       "v": 50,
+       "tone": "a"
+      },
+      {
+       "label": "GitLab, January 2017: time down",
+       "v": 1080,
+       "note": "About 18 hours",
+       "tone": "d"
+      },
+      {
+       "label": "Quillbay, month 9: data lost",
+       "v": 4,
+       "tone": "a"
+      },
+      {
+       "label": "GitLab, January 2017: data lost",
+       "v": 360,
+       "note": "About 6 hours of changes",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The difference was made months earlier",
+     "x": "On January 31, 2017, a GitLab engineer removed about 300 GB from the live database before stopping the command. The regular [[backup|backups]] had been failing silently, and the rescue came from a copy an engineer had happened to take by hand six hours before. Quillbay's fictional team had [[point-in-time-recovery|point-in-time recovery]], a way to rewind the database to a chosen minute, and had tested it."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions to ask this week",
+     "x": "Where, exactly, does our customers' data live? When did we last restore a backup into a test system, and how long did it take? If we found wrong data today, could we tell which records were touched and by what? \"I do not know\" to any of these is your next project."
+    }
+   ],
+   "terms": [
+    "state",
+    "database",
+    "object-storage",
+    "stateless",
+    "backup",
+    "point-in-time-recovery"
+   ],
+   "quiz": [
+    {
+     "q": "The checklist screen shows \"Complete: 79%\". An engineer suggests saving that percentage in the database so the page loads faster. What is the risk?",
+     "choices": [
+      "None. Stored values are always safer",
+      "It can now disagree with the rows it was worked out from, and something must keep the two in step",
+      "A percentage cannot be stored in a database",
+      "It will use too much disk space"
+     ],
+     "answer": 1,
+     "why": "A worked-out value is always right because it is made fresh from the stored facts. Store it as well and there are two versions of the truth. That can be worth it for speed, but it is a cost, not a free win."
+    },
+    {
+     "q": "Which of these losses would hurt Quillbay most at year 4?",
+     "choices": [
+      "The frontend's source code, with version control intact",
+      "One app server's disk",
+      "A week of the engineers' work",
+      "The file storage holding 80 TB of client documents, with no working backup"
+     ],
+     "answer": 3,
+     "why": "Code exists in many copies and can be written again. A server holds nothing that lasts. The documents exist once, came from 600,000 clients, and cannot be collected a second time."
+    },
+    {
+     "q": "In month 20 the AI reader saved a prior-year figure as this year's total on some documents. Nothing crashed. Why does the matrix rate this kind of failure worst?",
+     "choices": [
+      "No alarm goes off, so wrong data spreads until a person notices",
+      "It takes the whole site down",
+      "It can never be fixed",
+      "The code must be rewritten from scratch"
+     ],
+     "answer": 0,
+     "why": "Lost data announces itself. Wrong data looks exactly like right data, so it is found late, and by then nobody knows how far it has spread. That is why Quillbay added a cross-check on the tax year."
+    },
+    {
+     "q": "In the bar figure, Quillbay lost 4 minutes of data and GitLab about 6 hours, after the same kind of mistake. What best explains the gap?",
+     "choices": [
+      "Quillbay's database was smaller",
+      "GitLab's engineers reacted more slowly",
+      "Quillbay had a tested way to rewind the database. GitLab's backups had been failing unnoticed",
+      "Quillbay used a faster cloud provider"
+     ],
+     "answer": 2,
+     "why": "Both made the mistake quickly and noticed quickly. What differed was whether a working recovery method was already in place and had been tried. A backup nobody has restored is a hope, not a backup."
+    }
+   ],
+   "practice": "Open one screen of your own product, or of any app you use for work. List six values on it. Beside each, write S for stored or W for worked out, and for each W write which stored values it comes from. Then circle the stored value you would least like to lose.",
+   "deeper": [
+    {
+     "label": "GitLab: postmortem of the database outage of January 31",
+     "url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+     "x": "A company's own account of deleting its live database and finding its backups did not work"
+    }
+   ]
+  },
+  {
+   "id": "s01-l5",
+   "big": "Quillbay is one made-up company at three sizes. From first to third the load grows a thousandfold and the system gains parts, each forced by a number or a bad day. The round trip and the price stay the same.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every later module points at the same company, Quillbay, so you never have to learn a new example. It appears at three sizes: with its first customers, growing, and at scale. This lesson shows what moves between them and what does not. Every figure is laid out on [the running example page](#/p/company)."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Three sizes, three different worries",
+     "cap": "The product is the same. The question that keeps the founders awake is not",
+     "nodes": [
+      {
+       "h": "First customers",
+       "x": "Month 3. 5 firms, 40 paying staff, $1,600 a month. The worry: does anyone want this?",
+       "tone": "a"
+      },
+      {
+       "h": "Growing",
+       "x": "Month 18. 150 firms, 1,200 paying staff, $48,000 a month. The worry: will it stay up in March?",
+       "tone": "b"
+      },
+      {
+       "h": "At scale",
+       "x": "Year 4. 2,500 firms, 20,000 paying staff, $800,000 a month. The worry: can we prove it to a bank?",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "The load grows by thousands. The team does not",
+     "cap": "Each gridline is ten times the one below. Documents grow 1,200 times and users 500 times. The team grows about 12 times",
+     "log": true,
+     "fmt": "compact",
+     "x": [
+      "First customers",
+      "Growing",
+      "At scale"
+     ],
+     "series": [
+      {
+       "name": "Documents read a month",
+       "tone": "a",
+       "vals": [
+        3000,
+        180000,
+        3600000
+       ]
+      },
+      {
+       "name": "Paying staff users",
+       "tone": "b",
+       "vals": [
+        40,
+        1200,
+        20000
+       ]
+      },
+      {
+       "name": "People on the team",
+       "tone": "c",
+       "vals": [
+        3,
+        6,
+        35
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "That gap is the whole story of growing a software company. A system that needs one more person for every hundred customers never gets there. So at each size the team adds machinery, not people in step: parts that share the load, catch failures and show buyers the data is safe."
+    },
+    {
+     "t": "h",
+     "x": "What gets added, and why"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "The parts list at each size",
+     "cap": "Gray is carried over from the size before. Color is new at that size",
+     "rows": [
+      {
+       "h": "First customers",
+       "x": "One of everything",
+       "chips": [
+        {
+         "x": "App server",
+         "tone": "a"
+        },
+        {
+         "x": "Database",
+         "tone": "a"
+        },
+        {
+         "x": "File storage",
+         "tone": "a"
+        },
+        {
+         "x": "Background worker",
+         "tone": "a"
+        },
+        {
+         "x": "AI model provider",
+         "tone": "a"
+        },
+        {
+         "x": "Email service",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "Growing",
+       "x": "Two of whatever must not stop",
+       "chips": [
+        {
+         "x": "All six from before",
+         "tone": "n"
+        },
+        {
+         "x": "Load balancer",
+         "tone": "b"
+        },
+        {
+         "x": "Second app server",
+         "tone": "b"
+        },
+        {
+         "x": "Live copy of the database",
+         "tone": "b"
+        },
+        {
+         "x": "Daily backups",
+         "tone": "b"
+        },
+        {
+         "x": "Job queue",
+         "tone": "b"
+        },
+        {
+         "x": "3 to 12 workers",
+         "tone": "b"
+        },
+        {
+         "x": "Monitoring",
+         "tone": "b"
+        },
+        {
+         "x": "Test copy of the system",
+         "tone": "b"
+        },
+        {
+         "x": "Automated releases",
+         "tone": "b"
+        }
+       ]
+      },
+      {
+       "h": "At scale",
+       "x": "Built to lose a part and keep running",
+       "chips": [
+        {
+         "x": "Everything from before",
+         "tone": "n"
+        },
+        {
+         "x": "Second zone",
+         "tone": "c"
+        },
+        {
+         "x": "Autoscaling",
+         "tone": "c"
+        },
+        {
+         "x": "Cache of ready answers",
+         "tone": "c"
+        },
+        {
+         "x": "Copies near users (CDN)",
+         "tone": "c"
+        },
+        {
+         "x": "Search service",
+         "tone": "c"
+        },
+        {
+         "x": "Single sign-on",
+         "tone": "c"
+        },
+        {
+         "x": "Own databases for 30 firms",
+         "tone": "c"
+        },
+        {
+         "x": "Engineers on call",
+         "tone": "c"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Added",
+      "In plain words",
+      "What forced it"
+     ],
+     "rows": [
+      [
+       "Background [[worker]], then a job [[queue]] and more workers",
+       "Slow work done off to the side. Later, a waiting line with several processes clearing it",
+       "The first March: documents were read inside the request and the site timed out. By month 18, March brings 720,000 documents"
+      ],
+      [
+       "[[load-balancer|Load balancer]] and a second app server",
+       "Requests shared between two servers",
+       "150 firms stop work if the only server stops"
+      ],
+      [
+       "Backups that rewind to the minute",
+       "The database can be taken back to any moment",
+       "Paying customers' records. It paid off in month 9, with the deleted table"
+      ],
+      [
+       "Monitoring and a 99.9% [[uptime]] target",
+       "Alarms when the site is slow or down, and a written promise",
+       "Customers began asking how often it is down"
+      ],
+      [
+       "[[soc-2|SOC 2]] report",
+       "An outside auditor's report on how security is run",
+       "Month 14: a 40-person firm sent 180 security questions"
+      ],
+      [
+       "Second [[availability-zone|zone]] and [[autoscaling]]",
+       "A second building, and servers added by the hour",
+       "800 requests a second at peak, and a 99.95% target"
+      ],
+      [
+       "[[sso|Single sign-on]], own databases for the largest firms",
+       "Staff log in with their employer's account. Big customers' data sits apart",
+       "Large firms, and buyers such as a bank, ask for them"
+      ]
+     ],
+     "note": "Later modules take each of these parts in turn."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Real companies grow in the same order",
+     "x": "In 2020 the design tool Figma ran on a single Postgres database. By the end of 2022 it had added a [[cache]] to keep ready answers, read [[replica|replicas]] (live copies of the database that answer questions) and about a dozen separate databases. Its database system grew almost 100 times in four years, one step at a time."
+    },
+    {
+     "t": "h",
+     "x": "What stays the same"
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Four numbers that hardly move",
+     "cap": "Set these against the line chart above. The load changes by thousands. These do not",
+     "items": [
+      {
+       "v": 40,
+       "fmt": "usd",
+       "label": "A staff user, each month",
+       "note": "Clients are free",
+       "tone": "a"
+      },
+      {
+       "v": 4,
+       "fmt": "num",
+       "label": "Pages in an average document",
+       "note": "About 1 MB",
+       "tone": "n"
+      },
+      {
+       "v": 0.03,
+       "fmt": "usd2",
+       "label": "AI cost to read one document",
+       "note": "$0.025 at scale, after discounts",
+       "tone": "c"
+      },
+      {
+       "v": 4,
+       "fmt": "num",
+       "label": "Times busier in March than a normal month",
+       "note": "About 3.3 times at scale",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "The arithmetic that holds at every size",
+     "x": "Set the users and documents to any of the three sizes. The price and the cost of reading a document hardly move",
+     "inputs": [
+      {
+       "id": "staff",
+       "label": "Paying staff users",
+       "v": 1200,
+       "fmt": "num",
+       "min": 40,
+       "max": 20000,
+       "step": 40,
+       "hint": "40, then 1,200, then 20,000"
+      },
+      {
+       "id": "price",
+       "label": "Price for each, a month",
+       "v": 40,
+       "fmt": "usd"
+      },
+      {
+       "id": "docs",
+       "label": "Documents read in a normal month",
+       "v": 180000,
+       "fmt": "num",
+       "min": 3000,
+       "max": 3600000,
+       "step": 1000,
+       "hint": "3,000, then 180,000, then 3,600,000"
+      },
+      {
+       "id": "docCost",
+       "label": "AI cost to read one document",
+       "v": 0.03,
+       "fmt": "usd3",
+       "min": 0.02,
+       "max": 0.04,
+       "step": 0.005,
+       "hint": "$0.025 at scale, after discounts"
+      }
+     ],
+     "outs": [
+      {
+       "id": "revenue",
+       "label": "Revenue a month",
+       "f": "staff * price",
+       "fmt": "usd",
+       "expect": 48000
+      },
+      {
+       "id": "aiBill",
+       "label": "AI model bill a month",
+       "f": "docs * docCost",
+       "fmt": "usd",
+       "expect": 5400
+      },
+      {
+       "label": "AI bill as a share of revenue",
+       "f": "aiBill / revenue",
+       "fmt": "pct2",
+       "key": true,
+       "expect": 0.1125
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The shape from lesson 1 holds too. In year 4 a click is still a request, a server, a database and a response. There are more of each."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "A benchmark to hold it against",
+     "x": "In SaaS Capital's 2026 survey of more than 1,000 private business software companies, published June 10, 2026, the company in the middle of the range (the median) spent 5% of its yearly subscription revenue on hosting. Quillbay's cloud bill at the growing size is $2,400 on $48,000 of revenue: the same 5%. Its AI model bill, $5,400, is a second and larger line."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Build for the size you are",
+     "x": "Do not build the year 4 system in month 3. Every part in the third row costs money and attention each month. Add a part when a number or a bad day forces it, and know which number you are watching. When someone proposes new machinery, ask: what breaks, and when, if we wait?"
+    }
+   ],
+   "terms": [
+    "load-balancer",
+    "replica",
+    "queue",
+    "worker",
+    "autoscaling",
+    "availability-zone",
+    "sso",
+    "soc-2",
+    "uptime",
+    "cache"
+   ],
+   "quiz": [
+    {
+     "q": "In month 3, Quillbay's contract engineer proposes two zones, autoscaling and a cache \"so we are ready\". Using this lesson's rule, what do you say?",
+     "choices": [
+      "Yes. It is cheaper to build it all now",
+      "Not yet. Peak load is 3 requests a second and nothing has forced it. What breaks if we wait?",
+      "Yes. A bank will require it",
+      "No. Those parts are never needed"
+     ],
+     "answer": 1,
+     "why": "Each part costs money and attention every month. With 5 firms the worry is whether anyone wants the product. The parts are right later, when 800 requests a second and a 99.95% target force them."
+    },
+    {
+     "q": "In the line chart, documents read each month grow 1,200 times while the team grows about 12 times. What makes that possible?",
+     "choices": [
+      "Each engineer works a hundred times harder",
+      "Customers take over the support work",
+      "The team adds machinery that shares load and catches failures, not people in step with customers",
+      "The AI model reads documents for free at scale"
+     ],
+     "answer": 2,
+     "why": "Queues, extra servers, autoscaling and monitoring do the work that would otherwise need people. The AI model still costs about 2.5 cents a document at scale."
+    },
+    {
+     "q": "Use the worked example. At scale Quillbay has 20,000 staff users at $40 and reads 3,600,000 documents at $0.025 each. About what share of revenue is the AI model bill?",
+     "choices": [
+      "About 2%",
+      "About 5%",
+      "About 25%",
+      "About 11%"
+     ],
+     "answer": 3,
+     "why": "Revenue is 20,000 times $40, which is $800,000. The AI bill is 3,600,000 times $0.025, which is $90,000. $90,000 over $800,000 is 11.25%."
+    },
+    {
+     "q": "Which of these is the same in month 3 and in year 4?",
+     "choices": [
+      "The price of a staff user: $40 a month",
+      "The number of app servers",
+      "The security proof customers ask for",
+      "The uptime target"
+     ],
+     "answer": 0,
+     "why": "The price, the size of a document and the path of a click hold at every size. Servers go from 1 to as many as 40, the proof from a short page to a SOC 2 Type II report, and the target from none to 99.95%."
+    }
+   ],
+   "practice": "Open the running example page from the menu and look at its three system drawings in order. On paper, list every box that is in the second drawing but not the first, and beside each write in your own words what you think forced it. Then answer for your own company: which size are you now, and which one number would push you to the next?",
+   "deeper": [
+    {
+     "label": "Figma: how the databases team lived to tell the scale",
+     "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
+     "x": "One real company's steps from a single database to many"
+    },
+    {
+     "label": "SaaS Capital: spending benchmarks for private B2B SaaS companies",
+     "url": "https://www.saas-capital.com/blog-posts/spending-benchmarks-for-private-b2b-saas-companies/",
+     "x": "What software companies spend on hosting and everything else, as a share of revenue"
+    }
+   ]
+  }
+ ]
+}

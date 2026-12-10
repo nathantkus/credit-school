@@ -1,0 +1,1956 @@
+{
+ "id": "s13",
+ "viz": {
+  "kind": "cycle",
+  "title": "Five habits that keep a product secure",
+  "cap": "The loop never finishes. What you learn from a test or an incident changes how you build",
+  "center": "A product buyers can trust",
+  "nodes": [
+   {
+    "h": "Close the usual holes",
+    "x": "Lesson 1: the OWASP Top 10"
+   },
+   {
+    "h": "Encrypt, guard keys",
+    "x": "Lesson 2: data, secrets, key management"
+   },
+   {
+    "h": "Watch suppliers",
+    "x": "Lesson 3: dependencies, patching, vendors"
+   },
+   {
+    "h": "Test it",
+    "x": "Lesson 4: scanners, penetration tests, reports"
+   },
+   {
+    "h": "Respond and learn",
+    "x": "Lesson 5: the first day of a breach"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s13-l1",
+   "big": "Web products fail in a small number of well-known ways. Frameworks close several holes by default. Access control is the one no framework can close for you, which is why it stays at the top.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A nonprofit called OWASP publishes the ten most serious kinds of flaw in web applications, the [[owasp-top-10|OWASP Top 10]]. Buyers, auditors and testers use it as a shared checklist. You do not need to find these flaws yourself. You need to recognize the names and know which ones your [[framework]], the ready-made base your product is built on, already prevents."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The ten, read line by line",
+     "cap": "Red rows are drawn out below. Module 12 covered A07 and the audit logs behind A09. The next two lessons cover A04 and A03",
+     "doc": "OWASP Top 10:2025",
+     "sub": "The ten risks in OWASP's order, in plain words",
+     "rows": [
+      {
+       "line": "A01",
+       "label": "Broken Access Control",
+       "note": "The checks on what a user may see or do are missing or wrong",
+       "tone": "d"
+      },
+      {
+       "line": "A02",
+       "label": "Security Misconfiguration",
+       "note": "A system is set up insecurely, such as storage left open",
+       "tone": "n"
+      },
+      {
+       "line": "A03",
+       "label": "Software Supply Chain Failures",
+       "note": "A weakness arrives through other people's code, build systems or updates",
+       "tone": "n"
+      },
+      {
+       "line": "A04",
+       "label": "Cryptographic Failures",
+       "note": "Encryption is weak or missing, so sensitive data is exposed",
+       "tone": "n"
+      },
+      {
+       "line": "A05",
+       "label": "Injection",
+       "note": "Input from an untrusted source is run as a command or code. Includes cross-site scripting",
+       "tone": "d"
+      },
+      {
+       "line": "A06",
+       "label": "Insecure Design",
+       "note": "Security was never part of the design",
+       "tone": "n"
+      },
+      {
+       "line": "A07",
+       "label": "Authentication Failures",
+       "note": "Weaknesses in checking who a user is",
+       "tone": "n"
+      },
+      {
+       "line": "A08",
+       "label": "Software or Data Integrity Failures",
+       "note": "Code or data is trusted without being verified",
+       "tone": "n"
+      },
+      {
+       "line": "A09",
+       "label": "Security Logging and Alerting Failures",
+       "note": "Events are not recorded or nobody is alerted, so attacks go unseen",
+       "tone": "n"
+      },
+      {
+       "line": "A10",
+       "label": "Mishandling of Exceptional Conditions",
+       "note": "Errors are handled badly, such as a check that lets everyone in when it breaks",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "What changed in the 2025 edition",
+     "x": "As of December 2026 the 2025 edition is current. It was built from data on more than 2.8 million applications. A10 is new. A03 widened from outdated components to the whole supply chain. Server-side request forgery, where a server is tricked into fetching an address of the attacker's choosing, was folded into A01."
+    },
+    {
+     "t": "h",
+     "x": "Injection: data that gets treated as a command"
+    },
+    {
+     "t": "p",
+     "x": "A program sends commands to its database, written in a language called [[sql|SQL]], with a customer's words placed inside them. [[injection|Injection]] happens when the program glues the two together as one piece of text. The database then cannot tell where the command ends and the customer's words begin."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Command and data, glued together or kept apart",
+     "cap": "Blue is the programmer's command. Green is what a user typed. The defense is the third row: the two never share one piece of text",
+     "rows": [
+      {
+       "h": "What the programmer meant",
+       "x": "One command with a name inside it",
+       "chips": [
+        {
+         "x": "Find clients named",
+         "tone": "b"
+        },
+        {
+         "x": "Rivera",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "Glued together, hostile input",
+       "x": "Part of what was typed is read as a second command",
+       "chips": [
+        {
+         "x": "Find clients named",
+         "tone": "b"
+        },
+        {
+         "x": "Rivera",
+         "tone": "a"
+        },
+        {
+         "x": "plus an extra command",
+         "tone": "bad"
+        }
+       ]
+      },
+      {
+       "h": "Kept apart, the same input",
+       "x": "The command goes with a blank. The typed text follows as a value and stays a value",
+       "chips": [
+        {
+         "x": "Find clients named [blank]",
+         "tone": "b"
+        },
+        {
+         "x": "Rivera plus an extra command",
+         "tone": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "MOVEit, 2023",
+     "x": "The flaw behind the MOVEit breach was an injection weakness in MOVEit Transfer, a file transfer product from Progress Software. An advisory from CISA, the US cybersecurity agency, says a ransomware group began exploiting it on May 27, 2023. Lesson 3 follows where it spread. This kind of hole is among the best known in software, and it was still open in a product many organizations relied on."
+    },
+    {
+     "t": "h",
+     "x": "Cross-site scripting: someone else's code in your page"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Text that comes back as code",
+     "cap": "Cross-site scripting (XSS) is injection aimed at the browser. The fix is in the last step: show what users typed as text, and never run it",
+     "actors": [
+      {
+       "id": "x",
+       "h": "Hostile user",
+       "tone": "d"
+      },
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      },
+      {
+       "id": "s",
+       "h": "Staff browser",
+       "tone": "n"
+      }
+     ],
+     "steps": [
+      {
+       "from": "x",
+       "to": "q",
+       "x": "Uploads a file whose name contains a snippet of code"
+      },
+      {
+       "from": "q",
+       "x": "Saves the name exactly as it arrived"
+      },
+      {
+       "from": "s",
+       "to": "q",
+       "x": "Opens the client's document list"
+      },
+      {
+       "from": "q",
+       "to": "s",
+       "x": "Sends the page with the file name inside it",
+       "dash": true
+      },
+      {
+       "from": "s",
+       "x": "Unsafe page: the browser runs the name as code, as the staff user"
+      },
+      {
+       "from": "s",
+       "x": "Safe page: the name is shown as plain text, odd symbols and all"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[xss|Cross-site scripting]] matters because the planted code runs inside a real user's [[session]]. It can read what that user can read and act as them. Any place your product shows text that someone else typed is a place to check: file names, comments, client names, messages."
+    },
+    {
+     "t": "h",
+     "x": "Broken access control: the check nobody wrote"
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "Two requests from one signed-in staff user",
+     "cap": "Example. Document 9918 belongs to this user's firm. Document 9917 belongs to another firm. The second answer is the right one",
+     "lang": "Server log",
+     "lines": [
+      {
+       "x": "GET /documents/9918   firm=alder-finch",
+       "note": "Asks for a document of their own firm"
+      },
+      {
+       "x": "  200 OK",
+       "note": "Allowed",
+       "tone": "a"
+      },
+      {
+       "x": "GET /documents/9917   firm=alder-finch",
+       "note": "Asks for a number that belongs to another firm",
+       "tone": "c"
+      },
+      {
+       "x": "  404 Not Found",
+       "note": "Correct. A product with the flaw answers 200 here",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "This is the missing [[authorization|authorization]] check from lesson 4 of the last module, and OWASP ranks it first. Nothing is broken in the usual sense. The login works and the encryption works. One question was never asked on one screen: does this record belong to this user?"
+    },
+    {
+     "t": "h",
+     "x": "What your framework does for you, and what it cannot"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Three holes and the tools that close them",
+     "cap": "A framework is the ready-made base a product is built on. It closes two of the three by default. The third depends on rules only your team knows",
+     "corner": "Hole",
+     "xs": [
+      "What the framework does by default",
+      "How teams reopen it",
+      "What to ask"
+     ],
+     "ys": [
+      "Injection",
+      "Cross-site scripting",
+      "Broken access control"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Sends commands and typed text to the database separately",
+        "tone": "a"
+       },
+       "Building a query by gluing text together for a special report",
+       "Do we ever build queries by hand? Where?"
+      ],
+      [
+       {
+        "x": "Shows everything users typed as plain text",
+        "tone": "a"
+       },
+       "Switching that off to display formatted text",
+       "Where do we show user text as raw page code?"
+      ],
+      [
+       {
+        "x": "Nothing. It cannot know which firm owns which record",
+        "tone": "bad"
+       },
+       "Forgetting the firm check on one new screen",
+       "Is the check in one shared place, with a test?"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions, then a scanner",
+     "x": "You will not review code. You can ask the three questions in the right-hand column and expect short, specific answers. Then ask which automated checks run on every change. Scanners are good at the first two rows. Access control flaws need tests your own team writes, and a human tester. Lesson 4 covers both."
+    }
+   ],
+   "terms": [
+    "owasp-top-10",
+    "injection",
+    "xss",
+    "authorization",
+    "framework",
+    "session",
+    "sql"
+   ],
+   "quiz": [
+    {
+     "q": "A tester reports: \"A signed-in client can open another client's documents by changing the number in the address.\" Which entry on the list is this?",
+     "choices": [
+      "A01 Broken Access Control",
+      "A05 Injection",
+      "A04 Cryptographic Failures",
+      "A09 Security Logging and Alerting Failures"
+     ],
+     "answer": 0,
+     "why": "The client is properly signed in and nothing was injected. The server handed over a record without checking that it belongs to the person asking. That is the first entry on the list."
+    },
+    {
+     "q": "An engineer wants to build one database query by gluing text together, because the framework's safe method is awkward for a custom report. What is your question?",
+     "choices": [
+      "Will the report run faster if it is built this way?",
+      "Is building reports mentioned anywhere on the OWASP list?",
+      "Can we encrypt the finished report before sending it?",
+      "Can any part of that text come from something a user typed or uploaded?"
+     ],
+     "answer": 3,
+     "why": "Injection needs untrusted input to reach a hand-built command. If any piece of the text can come from a user, a file name or another system, the safe method is required, however awkward."
+    },
+    {
+     "q": "Reading the matrix: why does a modern framework not prevent broken access control?",
+     "choices": [
+      "Frameworks ignore security",
+      "It cannot know your rule for who owns which record",
+      "Access control is the cloud provider's job",
+      "It does, as long as it is kept up to date"
+     ],
+     "answer": 1,
+     "why": "Keeping commands and data apart is the same in every product, so a framework can do it for everyone. Which firm owns which document is a rule of your business. Only your code can state it and only your tests can check it."
+    },
+    {
+     "q": "Quillbay shows each uploaded file's name on the staff screen. What makes that screen safe against cross-site scripting?",
+     "choices": [
+      "Limiting every file name to 50 characters or fewer",
+      "Requiring every client to log in before uploading",
+      "Displaying the name as plain text, so the browser never runs it",
+      "Encrypting each file as soon as it is uploaded"
+     ],
+     "answer": 2,
+     "why": "The attack needs the browser to treat typed text as code. Showing it as plain text removes that. A login does not help, because the hostile user is a real, signed-in client."
+    }
+   ],
+   "practice": "Ask your engineer to show you the automated test that signs in as one customer and tries to open another customer's record. If there is one, ask how many screens it covers. If there is none, that is the first security ticket to write.",
+   "deeper": [
+    {
+     "label": "OWASP Top 10:2025",
+     "url": "https://top10.owasp.org/2025",
+     "x": "Each of the ten risks has its own page with examples"
+    },
+    {
+     "label": "OWASP API Security Top 10, 2023 edition",
+     "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10",
+     "x": "The same idea for APIs. Three of the ten are missing permission checks"
+    },
+    {
+     "label": "Stanford CS 253, Web Security",
+     "url": "https://web.stanford.edu/class/cs253/",
+     "x": "A university course on web attacks and defenses, with public slides"
+    }
+   ]
+  },
+  {
+   "id": "s13-l2",
+   "big": "Encryption turns a data problem into a key problem. Data should be scrambled while it moves and while it sits. Then the real questions are where the keys live, who can use them and where data is readable anyway.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every security questionnaire asks about [[encryption]]: is data scrambled [[encryption-in-transit|in transit]], while it travels, and [[encryption-at-rest|at rest]], while it is stored? IBM's 2026 breach study, a vendor's yearly report, found that only 37% of breached organizations did both. The honest answer is a map, not a yes. Follow one of Sam Rivera's bank statements through Quillbay and mark where it is scrambled and where it is readable."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Where one document is encrypted",
+     "cap": "Example, Quillbay at 150 firms. Arrows marked [[tls|TLS]], the encryption behind HTTPS, are protected in transit. Blue boxes hold data encrypted at rest. In the app server and at the AI provider the document is readable, because something has to read it",
+     "zones": [
+      {
+       "h": "User's device",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud account",
+       "col": 2,
+       "row": 1,
+       "w": 2,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Another company",
+       "col": 2,
+       "row": 4,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "br",
+       "h": "Browser",
+       "x": "Readable on Sam's phone",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "kms",
+       "h": "Key service",
+       "x": "Holds the keys and logs each use",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "app",
+       "h": "App server and workers",
+       "x": "Readable in memory while in use",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Encrypted at rest",
+       "col": 3,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "fs",
+       "h": "File storage",
+       "x": "Encrypted at rest",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "bk",
+       "h": "Backups",
+       "x": "Encrypted at rest",
+       "col": 3,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "ai",
+       "h": "AI model provider",
+       "x": "Readable while the model reads it",
+       "col": 2,
+       "row": 4,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "br",
+       "to": "app",
+       "label": "TLS",
+       "both": true
+      },
+      {
+       "from": "app",
+       "to": "kms",
+       "label": "asks for key"
+      },
+      {
+       "from": "app",
+       "to": "db",
+       "label": "TLS"
+      },
+      {
+       "from": "app",
+       "to": "fs",
+       "label": "TLS"
+      },
+      {
+       "from": "fs",
+       "to": "bk",
+       "label": "copies"
+      },
+      {
+       "from": "app",
+       "to": "ai",
+       "label": "TLS"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "What each kind of encryption stops",
+     "cap": "Encryption at rest is necessary and easy to overrate. It does nothing against someone who signs in as a real user",
+     "corner": "Threat",
+     "xs": [
+      "In transit (TLS)",
+      "At rest"
+     ],
+     "ys": [
+      "Someone listening on the network",
+      "A stolen disk or backup copy",
+      "An attacker signed in as a real user",
+      "An attacker who has the data and the key"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Stops it",
+        "tone": "good"
+       },
+       "Not its job"
+      ],
+      [
+       "Not its job",
+       {
+        "x": "Stops it",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Does not stop it",
+        "tone": "bad"
+       },
+       {
+        "x": "Does not stop it",
+        "tone": "bad"
+       }
+      ],
+      [
+       "Not its job",
+       {
+        "x": "Does not stop it",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Required of financial firms, with one sharp detail",
+     "x": "The federal Safeguards Rule requires covered financial institutions to encrypt customer information in transit over external networks and at rest, or to use other controls approved in writing by the person in charge of security. For its breach notice duty, data counts as unencrypted if the key was also accessed by an unauthorized person. Encryption only counts while the key is somewhere the attacker did not reach."
+    },
+    {
+     "t": "h",
+     "x": "Keys, and who guards them"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Keys in layers",
+     "cap": "From the published description of a cloud key management service. Guard the top key and every layer under it is guarded",
+     "root": {
+      "h": "Root key",
+      "x": "Created and kept inside the key service, in certified hardware. It never leaves unencrypted",
+      "tone": "c",
+      "kids": [
+       {
+        "h": "Data key: database",
+        "x": "Locked by the root key",
+        "edge": "protects",
+        "tone": "b",
+        "kids": [
+         {
+          "h": "Client records",
+          "x": "Stored scrambled",
+          "tone": "n"
+         }
+        ]
+       },
+       {
+        "h": "Data key: file storage",
+        "x": "Locked by the root key",
+        "edge": "protects",
+        "tone": "b",
+        "kids": [
+         {
+          "h": "Uploaded documents",
+          "x": "Stored scrambled",
+          "tone": "n"
+         }
+        ]
+       },
+       {
+        "h": "Data key: backups",
+        "x": "Locked by the root key",
+        "edge": "protects",
+        "tone": "b",
+        "kids": [
+         {
+          "h": "Backup copies",
+          "x": "Stored scrambled",
+          "tone": "n"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "[[key-management|Key management]] is the set of answers to four questions. Where are keys kept? Who and what may use them? Is every use recorded? How are they replaced? A cloud key service answers the first and third for you. The second is a permission you set, so it sits on your side of the [[shared-responsibility|shared responsibility]] line."
+    },
+    {
+     "t": "h",
+     "x": "Hashing is not encryption"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three ways to protect a value",
+     "cap": "The test is whether you will ever need the original back. [[hashing|Hashing]] is for values nobody should ever read again",
+     "cols": [
+      {
+       "h": "Encryption",
+       "x": "Two-way, with a key",
+       "tone": "b",
+       "items": [
+        "Anyone holding the key can read it again",
+        "For data you must show later: documents, client records",
+        "The US government's standard cipher, or scrambling method, for stored data is AES, often with 256-bit keys"
+       ]
+      },
+      {
+       "h": "Hashing",
+       "x": "One-way, with no key",
+       "tone": "a",
+       "items": [
+        "Cannot be turned back into the original",
+        "For passwords, as in lesson 3 of the last module",
+        "Nobody, including you, can read the original"
+       ]
+      },
+      {
+       "h": "Tokenization",
+       "x": "A stand-in value",
+       "tone": "c",
+       "items": [
+        "Swaps a sensitive value for a random one from a table",
+        "The card industry uses it for card numbers",
+        "Systems that only need a reference never hold the real value"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Where secrets live"
+    },
+    {
+     "t": "p",
+     "x": "A [[secret]] is any value that grants access: a database password, the AI provider's [[api-key|API key]], an encryption key. The commonest leak is dull. Someone pastes one into the code, and the code is copied to every laptop and every tool that reads it."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The same key, in the wrong place and the right one",
+     "cap": "Example. In the second version the code holds only the name of the secret. The value stays in a locked store, and each fetch is recorded",
+     "lang": "Application code",
+     "lines": [
+      "# Wrong: the secret is written into the code",
+      {
+       "x": "AI_API_KEY = \"live-key-9f2c41a7...\"",
+       "note": "Now in every copy of the code, old versions included",
+       "tone": "d"
+      },
+      "",
+      "# Right: the code asks for it when it runs",
+      {
+       "x": "AI_API_KEY = secrets.get(\"ai-provider-key\")",
+       "note": "Only the name is in the code",
+       "tone": "a"
+      },
+      {
+       "x": "# The store checks who is asking and logs it",
+       "note": "Replacing the key needs no change to the code",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Tools that catch a pasted secret",
+     "x": "GitHub's secret scanning finds passwords and keys that were saved into code, and its push protection blocks an upload that contains one. As of December 2026 these are free for public repositories, the shared stores where code is kept, and need a paid product for private ones. Ask whether a check like this is switched on for your code. A secret that has leaked must be replaced, not only deleted."
+    },
+    {
+     "t": "h",
+     "x": "What post-quantum standards change"
+    },
+    {
+     "t": "p",
+     "x": "Much of the encryption that protects connections today rests on methods that a quantum computer, a kind of machine still being developed, could break. The urgency comes from a tactic called harvest now, decrypt later: an adversary collects encrypted data today and decrypts it once quantum computers mature. The replacement is [[post-quantum-cryptography|post-quantum cryptography]], and NIST, the US standards institute, says past changes of this kind took 10 to 20 years."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "The move to quantum-safe encryption",
+     "cap": "NIST dates, from its transition plan IR 8547, final October 2026. The two 2030 and 2031 deadlines apply to the US government's most sensitive systems",
+     "items": [
+      {
+       "when": "August 2024",
+       "h": "First three standards approved",
+       "x": "FIPS 203 for agreeing a secret key, FIPS 204 and 205 for digital signatures",
+       "tone": "a"
+      },
+      {
+       "when": "October 2026",
+       "h": "Transition plan made final",
+       "x": "NIST IR 8547 sets the timetable",
+       "tone": "b"
+      },
+      {
+       "when": "End of 2030",
+       "h": "New methods for agreeing keys",
+       "x": "Required on the most sensitive government systems",
+       "tone": "c"
+      },
+      {
+       "when": "After 2030",
+       "h": "Older methods deprecated",
+       "x": "RSA and elliptic-curve methods, which a quantum computer could break",
+       "tone": "c"
+      },
+      {
+       "when": "End of 2031",
+       "h": "New methods for signatures",
+       "x": "Required on the most sensitive government systems",
+       "tone": "c"
+      },
+      {
+       "when": "After 2035",
+       "h": "Older methods disallowed",
+       "x": "Under NIST's standards",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three answers to have ready",
+     "x": "For a buyer: we encrypt in transit with TLS 1.2 or 1.3 and at rest, the keys sit in a managed key service, and only these named roles can use them. For yourself: where is our data readable anyway, and who can reach those places? On quantum: you will not write cryptography. Ask your cloud and login vendors for their dates."
+    }
+   ],
+   "terms": [
+    "encryption",
+    "encryption-in-transit",
+    "encryption-at-rest",
+    "tls",
+    "key-management",
+    "hashing",
+    "secret",
+    "api-key",
+    "post-quantum-cryptography",
+    "shared-responsibility"
+   ],
+   "quiz": [
+    {
+     "q": "On the map, at which two places is Sam's bank statement readable even though Quillbay encrypts in transit and at rest?",
+     "choices": [
+      "In the database and in backups",
+      "On the network between browser and server",
+      "In file storage and the key service",
+      "In the app server's memory and at the AI provider"
+     ],
+     "answer": 3,
+     "why": "Something has to read the document to process it, so it is readable inside the app server and at the AI provider. Those are the places to protect with access limits and contracts. Stored copies and network hops are scrambled."
+    },
+    {
+     "q": "An attacker steals a staff password and signs in. The database is encrypted at rest. What does encryption at rest do here?",
+     "choices": [
+      "Nothing: the product decrypts data for any signed-in user",
+      "Blocks the attacker from reading client files",
+      "Alerts the security team",
+      "Slows the attacker down"
+     ],
+     "answer": 0,
+     "why": "Encryption at rest protects against a stolen disk or backup. A signed-in user reads data through the product, which decrypts it for them. The defenses here are a second factor, narrow permissions and an audit log."
+    },
+    {
+     "q": "A backup copy is stolen together with the key that encrypts it. How should Quillbay treat the data?",
+     "choices": [
+      "As safe, since it was encrypted",
+      "As safe if the key was long",
+      "As exposed: encryption without a safe key protects nothing",
+      "As safe once staff passwords are changed"
+     ],
+     "answer": 2,
+     "why": "Whoever holds both the data and the key can read it. The Safeguards Rule treats customer information as unencrypted when the key was also accessed. This is why keys live in a separate service with their own permissions."
+    },
+    {
+     "q": "An engineer finds the AI provider's API key written in a code file from last year. What is the right fix?",
+     "choices": [
+      "Delete the line from the file and save a new version",
+      "Replace the key with a new one, loaded from the secrets store",
+      "Move the file to a folder that only engineers can open",
+      "Encrypt the whole code repository with a strong key"
+     ],
+     "answer": 1,
+     "why": "The old key lives on in earlier versions of the code and on every machine that copied it. Deleting the line removes nothing from those. Only issuing a new key makes the leaked one useless."
+    }
+   ],
+   "practice": "Ask your engineer two questions and write down the answers. Where are our production secrets stored, and who can read them? If the key for our main database leaked today, how long would it take to replace, and has anyone ever practiced that?",
+   "deeper": [
+    {
+     "label": "AWS Key Management Service overview",
+     "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+     "x": "A clear description of what a key service holds and guards"
+    },
+    {
+     "label": "NIST IR 8547, the post-quantum transition plan",
+     "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+     "x": "The timetable behind the dates in this lesson"
+    },
+    {
+     "label": "GitHub security features",
+     "url": "https://docs.github.com/en/code-security/getting-started/github-security-features",
+     "x": "What secret scanning and push protection do, and on which plans"
+    }
+   ]
+  },
+  {
+   "id": "s13-l3",
+   "big": "Most of the code your product runs was written by strangers, and vendors hold keys to your data. A flaw in any of them is a flaw in you. The defense is a list, a scanner and fast updates.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's engineers wrote the part that makes Quillbay different. Under it sit a [[framework]], many [[library|libraries]], a [[ci-cd|build pipeline]] and a set of vendors. Most of that code is [[open-source|open source]]: free to use, and kept up by people who owe you nothing. Each [[dependency]] is trusted without being checked. An attack that arrives that way is a [[supply-chain-attack|supply chain attack]]."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Everything that ends up in production",
+     "cap": "Example. OWASP names three ways in: other people's code, the build system and the channel that delivers updates. Vendors with access are a fourth",
+     "zones": [
+      {
+       "h": "Written by others",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "c"
+      },
+      {
+       "h": "Quillbay",
+       "col": 2,
+       "row": 1,
+       "w": 2,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Vendors",
+       "col": 4,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "d"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "lib",
+       "h": "Libraries you chose",
+       "x": "A framework, a PDF reader, a login kit",
+       "col": 1,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "sub",
+       "h": "Libraries they bring",
+       "x": "Pulled in automatically. Nobody on the team picked them",
+       "col": 1,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "tool",
+       "h": "Build tools",
+       "x": "What turns code into a running product",
+       "col": 1,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "own",
+       "h": "Quillbay's own code",
+       "x": "The part the team wrote",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "pipe",
+       "h": "Build pipeline",
+       "x": "Assembles everything and ships it",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "prod",
+       "h": "Production",
+       "x": "Where client documents live",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "ven",
+       "h": "AI, email, cloud host",
+       "x": "Receive documents or act on your behalf",
+       "col": 4,
+       "row": 2,
+       "tone": "d"
+      }
+     ],
+     "edges": [
+      {
+       "from": "lib",
+       "to": "own",
+       "label": "used by"
+      },
+      {
+       "from": "lib",
+       "to": "sub",
+       "label": "bring"
+      },
+      {
+       "from": "sub",
+       "to": "pipe",
+       "label": "pulled in"
+      },
+      {
+       "from": "tool",
+       "to": "pipe",
+       "label": "runs in"
+      },
+      {
+       "from": "own",
+       "to": "pipe",
+       "label": "code"
+      },
+      {
+       "from": "pipe",
+       "to": "prod",
+       "label": "ships"
+      },
+      {
+       "from": "ven",
+       "to": "prod",
+       "label": "access",
+       "both": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Why this door is growing",
+     "cap": "Verizon Data Breach Investigations Report, published May 2026. The critical flaws counted are those on the Known Exploited Vulnerabilities list kept by CISA, the US cybersecurity agency. Fixing is getting slower while attacks on flaws grow",
+     "items": [
+      {
+       "v": 0.48,
+       "fmt": "pct0",
+       "label": "of breaches involved a third party",
+       "note": "Up 60% on the year before",
+       "tone": "d"
+      },
+      {
+       "v": 0.31,
+       "fmt": "pct0",
+       "label": "began with a software flaw",
+       "note": "The most common first step",
+       "tone": "d"
+      },
+      {
+       "v": 0.26,
+       "fmt": "pct0",
+       "label": "of the most critical known flaws were fully fixed",
+       "note": "Down from 38% the year before",
+       "tone": "c"
+      },
+      {
+       "v": "43 days",
+       "label": "median time to fully fix one",
+       "note": "Up from 32 days",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "One supplier, thousands of victims"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "MOVEit, 2023",
+     "cap": "Sources: CISA advisory AA23-158A for the dates. The count is a private tally by the security firm Emsisoft, as of June 28, 2024. There is no official count. The victims had done nothing unusual. They ran a popular product",
+     "items": [
+      {
+       "when": "May 27, 2023",
+       "h": "Exploitation begins",
+       "x": "A ransomware group starts using an injection flaw in the MOVEit Transfer file transfer product",
+       "tone": "d"
+      },
+      {
+       "when": "June 7, 2023",
+       "h": "CISA publishes an advisory",
+       "x": "It names the flaw and the group using it",
+       "tone": "c"
+      },
+      {
+       "when": "June 2024",
+       "h": "A year on, the tally",
+       "x": "Emsisoft counts 2,773 organizations and about 95.8 million people from public notices. Some people may be counted twice",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The pattern is one flaw in one widely used product, with every organization that ran it exposed at once. A bank reads this story from the other side. Quillbay is part of the bank's supply chain, which is why the bank's questionnaire asks how fast Quillbay fixes known flaws."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "LastPass, 2022: an unpatched flaw at home",
+     "x": "The UK's data regulator reported in December 2025 that the attacker got onto a senior employee's personal device through a known flaw in a third-party streaming service, then recorded a master password. A known flaw in software that nobody is tracking is a door, wherever that software runs."
+    },
+    {
+     "t": "h",
+     "x": "The routine that keeps you off that list"
+    },
+    {
+     "t": "p",
+     "x": "When a [[vulnerability]] in a library is published, a fixed version is usually published with it. From then on it is a race. A [[vulnerability-scan|scan]] of your own list of dependencies is cheap and can run every day. Acting on the result is the work."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "The patching loop",
+     "cap": "Patching means installing the fixed version of flawed software. The loop runs every day, mostly by machine. People are needed at one step: deciding what is urgent",
+     "center": "Known flaws",
+     "nodes": [
+      {
+       "h": "List",
+       "x": "Know every library and version in use"
+      },
+      {
+       "h": "Scan",
+       "x": "Match the list against newly published flaws"
+      },
+      {
+       "h": "Rank",
+       "x": "Flaws being exploited now go first"
+      },
+      {
+       "h": "Update",
+       "x": "Take the fixed version and run the tests"
+      },
+      {
+       "h": "Ship",
+       "x": "Through the normal pipeline, the same day if urgent"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "One alert, read line by line",
+     "cap": "Example. The two red lines decide the urgency. The last line is the clock a buyer will ask about",
+     "doc": "Dependency alert",
+     "sub": "Example of what a scanner sends the team",
+     "rows": [
+      {
+       "label": "Package",
+       "v": "example-pdf-pages 2.3.1",
+       "note": "A library Quillbay uses to split uploaded files",
+       "tone": "n"
+      },
+      {
+       "label": "Brought in by",
+       "v": "example-doc-reader",
+       "note": "Nobody chose it directly. Another library pulled it in",
+       "tone": "n"
+      },
+      {
+       "label": "Severity",
+       "v": "High",
+       "note": "The scanner's rating of how bad the flaw is",
+       "tone": "c"
+      },
+      {
+       "label": "Known to be exploited",
+       "v": "Yes",
+       "note": "On CISA's Known Exploited Vulnerabilities list. Fix these first",
+       "tone": "d"
+      },
+      {
+       "label": "Do we use the affected part?",
+       "v": "Yes",
+       "note": "The flaw is in file reading, which every upload passes through",
+       "tone": "d"
+      },
+      {
+       "label": "Fixed in",
+       "v": "2.3.4",
+       "note": "A small version step, usually quick to take",
+       "tone": "a"
+      },
+      {
+       "label": "Opened",
+       "v": "2 days ago",
+       "note": "How long the door has been known to be open",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What widely available tools already do",
+     "x": "As of December 2026 GitHub's Dependabot alerts tell a team when software it depends on has a known flaw, and are available on all GitHub plans. CISA tells small businesses to patch, to fix first the flaws on its Known Exploited Vulnerabilities list, and to turn on automatic updates where possible."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "You are the software they buy",
+     "x": "The federal Safeguards Rule requires covered financial institutions to adopt secure development practices for software they build, and to test the security of software they buy. Your product is on the second list."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Two numbers and one list",
+     "x": "Ask your engineer: how many open alerts rated high or critical do we have today, and how old is the oldest? Then set a rule you can say to a buyer, such as critical fixes within a set number of days. For vendors, keep one list: who they are, what data they touch, and how you would cut each one off."
+    }
+   ],
+   "terms": [
+    "dependency",
+    "library",
+    "framework",
+    "open-source",
+    "supply-chain-attack",
+    "vulnerability",
+    "vulnerability-scan",
+    "ci-cd"
+   ],
+   "quiz": [
+    {
+     "q": "Reading the example alert: which two lines make this one urgent?",
+     "choices": [
+      "The package name and the date the alert was opened",
+      "The severity rating and the version that fixes it",
+      "That it is being exploited, and that Quillbay uses the affected part",
+      "The library that brought it in and the package name"
+     ],
+     "answer": 2,
+     "why": "A flaw that attackers are using now, in code that every upload passes through, is a live door. Severity alone is the scanner's general rating and says nothing about whether your product is exposed."
+    },
+    {
+     "q": "An engineer says: \"We never chose that library, so it is not our problem.\" What is wrong with this?",
+     "choices": [
+      "Nothing: indirect libraries are their maker's job",
+      "It runs inside Quillbay's product with Quillbay's data, whoever chose it",
+      "Indirect libraries cannot have flaws",
+      "Only paid libraries need updating"
+     ],
+     "answer": 1,
+     "why": "Everything the pipeline assembles runs in production with full access to what the product can reach. Libraries brought in by other libraries are the ones nobody is watching, which is why a scanner lists them."
+    },
+    {
+     "q": "A bank's questionnaire asks: \"What is your target time to fix a critical vulnerability?\" Why does a bank care about a small vendor's patching?",
+     "choices": [
+      "Regulators set one patching deadline for all vendors",
+      "Banks want vendors to use fewer libraries",
+      "The question is a formality",
+      "A flaw in the vendor's product exposes the bank's data, as MOVEit showed"
+     ],
+     "answer": 3,
+     "why": "The organizations hit through MOVEit were exposed by a product they ran, not by their own code. A bank sees every vendor that touches its data as part of its own attack surface."
+    },
+    {
+     "q": "Which habit most reduces the damage if a vendor Quillbay uses is breached?",
+     "choices": [
+      "Giving each vendor the least access it needs, with a way to cut it off",
+      "Choosing only large, well-known vendors with famous customers",
+      "Reading each vendor's security blog every month",
+      "Asking each vendor to sign a longer contract"
+     ],
+     "answer": 0,
+     "why": "You cannot prevent a vendor's breach. You can limit what that vendor holds and reach the off switch quickly. Size is no protection: the breaches in this module hit large, well-known products."
+    }
+   ],
+   "practice": "Ask your engineer to open the dependency alerts for your main code repository. Write down three numbers: how many alerts are open, how many are rated high or critical, and the age in days of the oldest one.",
+   "deeper": [
+    {
+     "label": "CISA advisory on the MOVEit flaw",
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+     "x": "What the agency told MOVEit users in June 2023"
+    },
+    {
+     "label": "GitHub security features",
+     "url": "https://docs.github.com/en/code-security/getting-started/github-security-features",
+     "x": "Dependency alerts, secret scanning and code scanning, and what each plan includes"
+    },
+    {
+     "label": "OWASP Top 10:2025",
+     "url": "https://top10.owasp.org/2025",
+     "x": "Read the page for A03, Software Supply Chain Failures"
+    }
+   ]
+  },
+  {
+   "id": "s13-l4",
+   "big": "Security is tested four ways: people reading code, machines scanning it, hired attackers and paid strangers. Each finds what the others miss. Buyers want proof of the third, and proof that what it found was fixed.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "You cannot see security by looking at a product. A buyer cannot either. So both of you rely on tests and on the paper they produce. Four kinds matter, and they sit at different points on the path from an idea to a running product."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Where each test sits",
+     "cap": "Cheap automatic checks run on every change. Human attacks are rare and deep. A product needs both ends",
+     "nodes": [
+      {
+       "h": "Design",
+       "x": "Ask what could go wrong before building",
+       "tone": "n"
+      },
+      {
+       "h": "Each change",
+       "x": "Code review by a second engineer",
+       "tone": "a"
+      },
+      {
+       "h": "Each build",
+       "x": "Scanners for flawed libraries, pasted secrets and risky code",
+       "tone": "a"
+      },
+      {
+       "h": "Running product",
+       "x": "Vulnerability scans of servers and web pages",
+       "tone": "b"
+      },
+      {
+       "h": "Once a year",
+       "x": "Penetration test by an outside firm",
+       "tone": "c"
+      },
+      {
+       "h": "Always open",
+       "x": "A way for outsiders to report flaws, sometimes with a bounty",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The first boxes are everyday engineering. [[code-review|Code review]] means a second engineer reads every change before it ships, which module 16 covers. A [[vulnerability-scan|vulnerability scan]] is an automated check against lists of known weaknesses. The last two boxes bring in outsiders."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Machines, hired people, the crowd",
+     "cap": "A scanner finds known problems only. A person finds the missing check that no list describes",
+     "cols": [
+      {
+       "h": "Scanners",
+       "x": "Automated, on every change or every day",
+       "tone": "a",
+       "items": [
+        "Cheap, fast and never tired",
+        "Find known flaws, old libraries and pasted secrets",
+        "Miss flaws in your own rules, such as one firm seeing another's data",
+        "Produce noise that someone must sort"
+       ]
+      },
+      {
+       "h": "Penetration test",
+       "x": "Hired specialists, usually yearly",
+       "tone": "c",
+       "items": [
+        "Authorized attackers try to get around your defenses, from outside or inside",
+        "Finds access control flaws and chains of small weaknesses",
+        "A snapshot: true on the day it was done",
+        "Produces the report that buyers ask for"
+       ]
+      },
+      {
+       "h": "Bug bounty",
+       "x": "Outside researchers, all year",
+       "tone": "d",
+       "items": [
+        "Pays strangers who find and report flaws",
+        "Many eyes, unpredictable timing",
+        "Someone must read and answer every report",
+        "Usually comes after scanners and a penetration test"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What a bounty looks like at the top end",
+     "x": "As of December 2026 Microsoft's [[bug-bounty|bug bounty]] programs list top awards of up to $250,000 for some products and up to $100,000 for cloud products. A small company does not need prizes. It needs a published address where a researcher can report a flaw and get an answer."
+    },
+    {
+     "t": "h",
+     "x": "The report a buyer asks for"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A penetration test report, read line by line",
+     "cap": "Example report for Quillbay. A buyer reads four things: who tested, what was in scope, what was found, and whether it was fixed and tested again",
+     "doc": "Penetration test report",
+     "sub": "Example: the summary page and one finding",
+     "rows": [
+      {
+       "sec": "Summary"
+      },
+      {
+       "label": "Tester",
+       "v": "An independent security firm",
+       "note": "Not the team that built the product",
+       "tone": "n"
+      },
+      {
+       "label": "Dates",
+       "v": "March 2 to 13",
+       "note": "Buyers usually want one from the last 12 months",
+       "tone": "n"
+      },
+      {
+       "label": "Scope",
+       "v": "Web app, API, client portal",
+       "note": "Must cover the product the buyer is buying",
+       "tone": "c"
+      },
+      {
+       "label": "Method",
+       "v": "By hand, with accounts at two firms",
+       "note": "Two firms let the tester try to cross from one to the other",
+       "tone": "n"
+      },
+      {
+       "label": "Findings",
+       "v": "1 high, 4 medium, 6 low",
+       "note": "Findings are normal. What matters is what happened next",
+       "tone": "n"
+      },
+      {
+       "sec": "Finding 1"
+      },
+      {
+       "label": "Title",
+       "v": "Staff user can open another firm's document",
+       "note": "Broken access control, the first entry on the OWASP list",
+       "tone": "d"
+      },
+      {
+       "label": "Severity",
+       "v": "High",
+       "note": "Rated by how easy it is to use and how much it exposes",
+       "tone": "d"
+      },
+      {
+       "label": "Where",
+       "v": "Document download in the API",
+       "note": "One address in the API out of many had no firm check",
+       "tone": "n"
+      },
+      {
+       "label": "Fix advised",
+       "v": "Apply the firm check in one shared place",
+       "note": "A good tester says what to change, not only what broke",
+       "tone": "n"
+      },
+      {
+       "label": "Status",
+       "v": "Fixed and retested March 27",
+       "note": "The line a buyer looks for first",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Findings by severity in the example report",
+     "cap": "Example. Eleven findings. The single high finding decides how the report reads until it is fixed and retested",
+     "fmt": "num",
+     "totalLabel": "Findings",
+     "segs": [
+      {
+       "label": "High",
+       "v": 1,
+       "tone": "d"
+      },
+      {
+       "label": "Medium",
+       "v": 4,
+       "tone": "c"
+      },
+      {
+       "label": "Low",
+       "v": 6,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Buyers rarely get the full report, and you should be slow to send it: it is a map of your weak points. The usual document is a short summary letter from the testing firm, shared under a confidentiality agreement, with the count of findings and their status."
+    },
+    {
+     "t": "h",
+     "x": "What it costs"
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Penetration test price tiers",
+     "cap": "Vendor estimate from the testing firm Software Secured, read December 2026. The top tier's high end is quoted as $150,000 or more. Not a neutral survey. Another vendor, Secureframe, puts a test done alongside a SOC 2 security audit at about $15,000",
+     "fmt": "usd",
+     "xname": "Tier",
+     "labels": true,
+     "cats": [
+      "Mostly automated",
+      "Human-led web app test",
+      "Broad enterprise test"
+     ],
+     "series": [
+      {
+       "name": "Low end",
+       "tone": "a",
+       "vals": [
+        5000,
+        15000,
+        75000
+       ]
+      },
+      {
+       "name": "High end",
+       "tone": "b",
+       "vals": [
+        10000,
+        50000,
+        150000
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Why banks ask every year",
+     "x": "Where a covered financial institution has no effective continuous monitoring, the federal Safeguards Rule requires a [[penetration-test|penetration test]] every year and a vulnerability assessment at least every six months. The bank regulators' 2023 guidance on vendors names the results of vulnerability and penetration tests as information a bank can review. As of December 2026 that guidance is in force, and a replacement has been proposed."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Buy the test your buyer will read",
+     "x": "Before you hire a tester, ask your next large prospect what it will accept: scope, how recent, and what proof of fixes. Then book time to fix the findings and pay for the retest. A report full of open findings is worse than no report. Between tests, the scanners on the left of the first picture do the daily work."
+    }
+   ],
+   "terms": [
+    "penetration-test",
+    "vulnerability-scan",
+    "code-review",
+    "bug-bounty"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay runs scanners on every change and they report nothing. Can it tell a bank that one firm can never see another firm's files?",
+     "choices": [
+      "Yes: a clean scan covers every kind of flaw",
+      "No: scanners do not know Quillbay's rule about firms",
+      "Yes, provided the scanners are the paid versions",
+      "No: scanners only check passwords and login pages"
+     ],
+     "answer": 1,
+     "why": "A scanner compares code and libraries against lists of known problems. It does not know that documents belong to firms. That claim needs tests the team writes and a person who tries to cross from one firm to another."
+    },
+    {
+     "q": "Reading the example report: which line tells Dale Whitcombe at Harlow Regional Bank whether the serious problem still exists?",
+     "choices": [
+      "Method: by hand, with accounts at two firms",
+      "Dates: March 2 to 13",
+      "Tester: an independent security firm",
+      "Status: fixed and retested March 27"
+     ],
+     "answer": 3,
+     "why": "A high finding in a report is normal. An open one is a reason to stop a purchase. The status line, with a retest by the same firm, is the proof that the hole is closed."
+    },
+    {
+     "q": "A prospect asks for a penetration test report. Quillbay's last test was 20 months ago and covered only the marketing website. What is the problem?",
+     "choices": [
+      "It is too old, and its scope misses the product being bought",
+      "Nothing: any penetration test from any year counts",
+      "Only its age: the scope of a test does not matter",
+      "Only that the report lists too few findings"
+     ],
+     "answer": 0,
+     "why": "A buyer checks that the test is recent and that its scope is the product that will hold its data. A test of a marketing site says nothing about the app, the API or the portal."
+    },
+    {
+     "q": "Quillbay has $20,000 for security testing this year and no scanners running. Which order makes sense?",
+     "choices": [
+      "Open a bug bounty first, to get many eyes on the product",
+      "Spend it all on a broad enterprise test straight away",
+      "Turn on scanners now, then buy a human-led test of the product",
+      "Hold the money until a bank asks for a report"
+     ],
+     "answer": 2,
+     "why": "Scanners are cheap and remove the known problems, so the hired testers spend their days on what only people can find. On the vendor estimates in this lesson, a human-led web app test starts at about $15,000."
+    }
+   ],
+   "practice": "Write the one-paragraph brief you would send to a penetration testing firm: what the product is, which parts are in scope, how many kinds of user account the tester needs, and what document you need at the end to show a buyer.",
+   "deeper": [
+    {
+     "label": "FTC Safeguards Rule, 16 CFR Part 314",
+     "url": "https://www.ecfr.gov/current/title-16/part-314",
+     "x": "The definition of penetration testing and the yearly testing requirement"
+    },
+    {
+     "label": "OWASP Application Security Verification Standard",
+     "url": "https://asvs.owasp.org/",
+     "x": "A free checklist of security requirements to hand to developers or testers"
+    },
+    {
+     "label": "Interagency guidance on third-party relationships, 2023",
+     "url": "https://www.federalregister.gov/documents/2023/06/09/2023-12340/interagency-guidance-on-third-party-relationships-risk-management",
+     "x": "What bank regulators tell banks to look at in a vendor"
+    }
+   ]
+  },
+  {
+   "id": "s13-l5",
+   "big": "A breach is handled well or badly in its first day. Stop the spread, keep the evidence, find out what was touched, and start the notice clocks. All four are easier if you practiced before it happened.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Module 10 covered the [[incident]] where a system breaks. A [[data-breach|data breach]] adds three things an outage does not have: an opponent who may still be inside, evidence that the cleanup can destroy, and legal clocks that start when you find out. The prepared routine for handling one is called [[incident-response|incident response]]."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "The classic four phases",
+     "cap": "From the US standards institute NIST: its 2012 incident response guide, SP 800-61 revision 2. Much of the outcome is decided in the first box, before anything happens",
+     "nodes": [
+      {
+       "h": "Prepare",
+       "x": "A written plan, named roles, logs switched on, a practiced drill",
+       "tone": "a"
+      },
+      {
+       "h": "Detect and analyze",
+       "x": "Notice it, confirm it is real, size it",
+       "tone": "b"
+      },
+      {
+       "h": "Contain, remove, recover",
+       "x": "Stop the spread, remove the cause, restore service",
+       "tone": "c"
+      },
+      {
+       "h": "Learn",
+       "x": "Review what happened and fix the weaknesses found",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The current federal guide",
+     "x": "NIST replaced that guide in April 2025 with SP 800-61 revision 3. The new model treats preparation as continuous work and the response as three functions: detect, respond, recover. Lessons are to be shared as soon as they are learned, not saved for the end. NIST says an organization may still use whichever model suits it."
+    },
+    {
+     "t": "h",
+     "x": "The first day"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Quillbay's first day, as a drill would run it",
+     "cap": "Example scenario. At 2 a.m. an alert shows one staff account at one firm downloading far more files than usual",
+     "items": [
+      {
+       "when": "Hour 0",
+       "h": "Alert",
+       "x": "The on-call engineer confirms the downloads are real and not a scheduled report",
+       "tone": "d"
+      },
+      {
+       "when": "15 minutes",
+       "h": "Declare it",
+       "x": "One person leads and decides. One person keeps a written record of every action and its time",
+       "tone": "c"
+      },
+      {
+       "when": "30 minutes",
+       "h": "Contain",
+       "x": "Disable the account, end its sessions, replace any keys it could reach",
+       "tone": "a"
+      },
+      {
+       "when": "1 hour",
+       "h": "Preserve",
+       "x": "Copy the logs and take a copy of affected servers before changing anything else",
+       "tone": "b"
+      },
+      {
+       "when": "3 hours",
+       "h": "Scope",
+       "x": "From the audit log: which firm, which clients, which files, since when",
+       "tone": "b"
+      },
+      {
+       "when": "4 hours",
+       "h": "Call for help",
+       "x": "The lawyer and the cyber insurer. A policy may pay for legal advice and investigators",
+       "tone": "n"
+      },
+      {
+       "when": "Same day",
+       "h": "Tell the affected firm",
+       "x": "What is known, what is not yet known, what has been done, when the next update comes",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Containing it without destroying the evidence",
+     "cap": "The instinct is to wipe and rebuild at once. That removes the attacker and also the only record of what they did",
+     "cols": [
+      {
+       "h": "Do",
+       "x": "Stop the spread, keep the record",
+       "tone": "good",
+       "items": [
+        "Disable accounts and end their sessions",
+        "Replace keys and passwords the attacker could have seen",
+        "Cut an affected server off from the network",
+        "Copy logs to a place the attacker cannot reach",
+        "Write down each action with its time"
+       ]
+      },
+      {
+       "h": "Do not",
+       "x": "Common mistakes under stress",
+       "tone": "bad",
+       "items": [
+        "Delete or rebuild a server before it is copied",
+        "Let logs expire while you investigate",
+        "Plan the response in a system the attacker may be reading",
+        "Tell customers a cause or a count you have not confirmed",
+        "Fix it quietly and tell nobody"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The notice clocks"
+    },
+    {
+     "t": "p",
+     "x": "The duty to tell others is called [[breach-notification|breach notification]]. Laws and contracts each set their own clock. For a vendor to banks, the chain has four links."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Who tells whom when the customer is a bank",
+     "cap": "Example with Harlow Regional Bank. Quillbay's own clock comes from the bank service provider rule and its contract. The bank's clock starts once Quillbay speaks and the bank decides. A notification incident is the rule's term for one that materially disrupts the bank's operations or services, or is likely to",
+     "actors": [
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      },
+      {
+       "id": "b",
+       "h": "The bank",
+       "tone": "b"
+      },
+      {
+       "id": "r",
+       "h": "Bank's regulator",
+       "tone": "c"
+      },
+      {
+       "id": "pp",
+       "h": "People affected",
+       "tone": "n"
+      }
+     ],
+     "steps": [
+      {
+       "from": "q",
+       "x": "Confirms that the bank's data or service is affected"
+      },
+      {
+       "from": "q",
+       "to": "b",
+       "x": "Notifies the bank's named contact as soon as possible"
+      },
+      {
+       "from": "b",
+       "x": "Decides whether this is a notification incident"
+      },
+      {
+       "from": "b",
+       "to": "r",
+       "x": "Notifies its regulator within 36 hours of that decision"
+      },
+      {
+       "from": "q",
+       "to": "b",
+       "x": "Keeps sending facts: scope, cause, fixes"
+      },
+      {
+       "from": "b",
+       "to": "pp",
+       "x": "Individuals are told where state law requires it"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Notice clocks in outline",
+     "cap": "As of December 2026. An outline of what each rule says, not legal advice. Which ones apply depends on who your customers are and what was taken",
+     "items": [
+      {
+       "v": "As soon as possible",
+       "label": "Bank service provider to each affected bank",
+       "note": "When its service is disrupted for four hours or more",
+       "tone": "d"
+      },
+      {
+       "v": "36 hours",
+       "label": "A bank to its federal regulator",
+       "note": "After it determines a notification incident has occurred",
+       "tone": "d"
+      },
+      {
+       "v": "72 hours",
+       "label": "Europe's GDPR: the customer (controller) to its authority",
+       "note": "A vendor (processor) tells its customer without undue delay",
+       "tone": "c"
+      },
+      {
+       "v": "30 days",
+       "label": "Safeguards Rule: to the Federal Trade Commission",
+       "note": "Unencrypted information of 500 or more consumers",
+       "tone": "b"
+      },
+      {
+       "v": "60 days",
+       "label": "US health privacy rule (HIPAA): to affected individuals",
+       "note": "The outer limit, counted from discovery",
+       "tone": "b"
+      },
+      {
+       "v": "Varies",
+       "label": "State laws: to individuals",
+       "note": "Every state has its own definitions and deadlines",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Telling customers"
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "A first notice has five parts",
+     "x": "Say what happened and when you found out. Say which data and which customers are affected, as far as you know. Say what you have done. Say what the customer should do now. Say when the next update will come, and keep that promise. Leave out guesses about cause and blame."
+    },
+    {
+     "t": "h",
+     "x": "Practice before you need it"
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Pick a scenario",
+       "x": "CISA, the US cybersecurity agency, publishes more than 100 ready-made tabletop exercise packages, each with a scenario, discussion questions and a report template."
+      },
+      {
+       "h": "Put the real people in the room",
+       "x": "The chief executive, the lead engineer, whoever answers customers, and your lawyer if you can."
+      },
+      {
+       "h": "Talk it through for an hour",
+       "x": "Who decides? Who can disable an account at 2 a.m.? Where is the bank's contact name written down? Which clocks have started?"
+      },
+      {
+       "h": "Write down every gap",
+       "x": "Each one becomes a task with an owner. Review the plan after every drill and every real incident."
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Nine days",
+     "x": "At Change Healthcare in 2024, by its parent company's testimony to Congress, criminals first logged in on February 12 and deployed ransomware on February 21. Detection is a race against that gap. A [[tabletop-exercise|tabletop exercise]] is a guided discussion of a made-up scenario. CISA's guidance for small businesses has one held every quarter, with the chief executive taking part."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Four things to have written down today",
+     "x": "Who is the incident lead, and who is the backup? Where do logs live, and how long are they kept? Who is the named security contact at each large customer, and what does each contract say about notice? Who are the lawyer and the insurer, with phone numbers? Any missing answer is this week's task."
+    }
+   ],
+   "terms": [
+    "incident-response",
+    "incident",
+    "data-breach",
+    "breach-notification",
+    "tabletop-exercise"
+   ],
+   "quiz": [
+    {
+     "q": "An engineer finds a server that an attacker has been using. Her instinct is to delete it and build a clean one at once. What should happen first?",
+     "choices": [
+      "Delete it at once: speed matters more than anything",
+      "Email every customer before touching the server",
+      "Cut it off from the network and take a copy before anything else",
+      "Leave it running untouched until the next working day"
+     ],
+     "answer": 2,
+     "why": "Cutting the server off stops the spread. The copy keeps the evidence needed to learn what was taken, which decides who must be told. Deleting it first leaves you unable to answer the customer's first question."
+    },
+    {
+     "q": "Reading the notice picture: when does Harlow Regional Bank's 36-hour clock to its regulator start?",
+     "choices": [
+      "When the bank decides it is a notification incident",
+      "When Quillbay's on-call engineer first sees the alert",
+      "When the attacker first got into Quillbay's systems",
+      "When a news site first reports the incident"
+     ],
+     "answer": 0,
+     "why": "The rule counts from the bank's own determination. The bank can only make that decision once its vendor has told it what happened, which is why a provider must notify the bank as soon as possible."
+    },
+    {
+     "q": "Three hours into an incident Quillbay knows one firm is affected but not how the attacker got in. What should the first notice to that firm say about the cause?",
+     "choices": [
+      "The most likely guess, stated as fact",
+      "Nothing at all until the investigation ends",
+      "That the firm's own staff were probably at fault",
+      "That it is not yet known, with a time for the next update"
+     ],
+     "answer": 3,
+     "why": "An early notice with honest gaps keeps trust. A confident guess that turns out wrong has to be withdrawn in public. Silence until the end leaves the firm unable to protect its own clients."
+    },
+    {
+     "q": "Why does a tabletop exercise belong on a founder's calendar and not only the engineers'?",
+     "choices": [
+      "Founders are the ones who write the urgent code fixes",
+      "The hard calls are about customers, lawyers, money and what to say",
+      "A drill with founders replaces the need for a written plan",
+      "It counts as the yearly penetration test buyers ask for"
+     ],
+     "answer": 1,
+     "why": "Engineers contain and investigate. Deciding when to tell a bank, what to say, and whether to call the insurer falls to the founders. CISA's guidance has the chief executive take part for that reason."
+    }
+   ],
+   "practice": "Run a one-hour tabletop exercise with your co-founder and your engineer. Scenario: at 2 a.m. one customer account downloads every file it can reach. Walk through the first day hour by hour. Write down every question nobody could answer.",
+   "deeper": [
+    {
+     "label": "NIST SP 800-61 revision 3",
+     "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+     "x": "The current federal guide to incident response, April 2025"
+    },
+    {
+     "label": "CISA tabletop exercise packages",
+     "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages",
+     "x": "Ready-made scenarios with slides, questions and a report template"
+    },
+    {
+     "label": "Computer-security incident notification rule, 12 CFR Part 53",
+     "url": "https://www.ecfr.gov/current/title-12/part-53",
+     "x": "The 36-hour rule for banks and the duty of bank service providers"
+    }
+   ]
+  }
+ ]
+}

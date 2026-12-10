@@ -1,0 +1,1888 @@
+{
+ "id": "a17",
+ "viz": {
+  "kind": "flow",
+  "title": "From the law to the pack you hand a buyer",
+  "cap": "Five lessons: the map first, then the three areas that reach a vendor, then the documents that answer them",
+  "nodes": [
+   {
+    "h": "The map",
+    "x": "Lesson 1: the EU act, US federal moves and state laws",
+    "tone": "n"
+   },
+   {
+    "h": "Banking",
+    "x": "Lesson 2: what a bank's risk team asks, and the rule behind it",
+    "tone": "b"
+   },
+   {
+    "h": "Data and contracts",
+    "x": "Lesson 3: provider terms and the AI clauses buyers add",
+    "tone": "a"
+   },
+   {
+    "h": "Copyright",
+    "x": "Lesson 4: training disputes and who owns output",
+    "tone": "c"
+   },
+   {
+    "h": "The pack",
+    "x": "Lesson 5: the documents that prove you govern your AI",
+    "tone": "a"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a17-l1",
+   "big": "There is no single AI law. Europe has one act with risk tiers that switch on by date. The United States has executive orders, older laws and a patchwork of state laws. Start by asking which ones reach your product.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A bank's lawyer asks Quillbay one question: which AI laws apply to you? There is no short answer, because the rules come from three places that work in different ways. This lesson is the map. The next four lessons walk through the parts that touch a company selling AI software to banks."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three sources of AI rules",
+     "cap": "One law in Europe, many instruments in the United States",
+     "cols": [
+      {
+       "h": "European Union",
+       "x": "One act, staged by date",
+       "tone": "b",
+       "items": [
+        "The AI Act, Regulation 2024/1689",
+        "Sorts uses of AI by risk",
+        "Duties switch on in stages from 2025 to 2030",
+        "Reaches sellers based outside Europe"
+       ]
+      },
+      {
+       "h": "US federal",
+       "x": "Orders, agencies and older laws",
+       "tone": "a",
+       "items": [
+        "Executive orders set the direction",
+        "Agencies apply existing law, such as lending rules",
+        "Voluntary frameworks from NIST, the federal standards agency",
+        "Congress declined twice in 2025 to pause state AI laws"
+       ]
+      },
+      {
+       "h": "US states",
+       "x": "Each state writes its own",
+       "tone": "c",
+       "items": [
+        "Colorado: automated decisions about people",
+        "California: frontier developers, transparency, privacy",
+        "Texas, Utah, New York, Illinois: narrower laws",
+        "Often enforced by the state attorney general"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Europe: one act, four tiers"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "The EU AI Act sorts uses by risk",
+     "cap": "General-purpose models, the large models from the main labs, sit beside the tiers with their own duties on transparency and copyright and, for models with systemic risk, on safety and security",
+     "top": "Heaviest duties",
+     "bottom": "No duties",
+     "layers": [
+      {
+       "h": "Unacceptable risk: banned",
+       "x": "Nine practices, such as social scoring and emotion recognition at work and in schools",
+       "tone": "d"
+      },
+      {
+       "h": "High risk",
+       "x": "AI in eight listed areas, such as hiring, education and scoring a person's creditworthiness (fraud detection excepted), and AI built into regulated products",
+       "tone": "c"
+      },
+      {
+       "h": "Transparency risk",
+       "x": "Tell people when they are talking to a chatbot. Make AI-made content identifiable and label deepfakes",
+       "tone": "b"
+      },
+      {
+       "h": "Minimal risk",
+       "x": "Spam filters, video games and the like. No duties under the Act",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Two roles matter in the [[eu-ai-act|Act]]. The [[provider-and-deployer|provider]] builds a system and the deployer uses it in its own business. A [[high-risk-ai-system|high-risk]] provider must manage risk, keep logs, document the system and design it for human oversight. A deployer must follow the instructions, assign trained people to oversee it, keep its logs for at least six months and tell people when it helps decide about them."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "When each part of the EU AI Act applies",
+     "cap": "A July 2026 amendment, the Digital Omnibus, moved the high-risk dates later. Every row up to December 2, 2026 already applies",
+     "items": [
+      {
+       "when": "Aug 1, 2024",
+       "h": "The Act enters into force",
+       "x": "Its duties then switch on in stages",
+       "tone": "n"
+      },
+      {
+       "when": "Feb 2, 2025",
+       "h": "Bans apply",
+       "x": "The banned practices, and a duty to support staff knowledge of AI (AI literacy)",
+       "tone": "b"
+      },
+      {
+       "when": "Aug 2, 2025",
+       "h": "General-purpose model duties",
+       "x": "Transparency and copyright duties for the large models. Models already on the market have until August 2, 2027",
+       "tone": "b"
+      },
+      {
+       "when": "Jul 27, 2026",
+       "h": "The Digital Omnibus takes effect",
+       "x": "Regulation 2026/1744 amends the Act and delays the high-risk rules",
+       "tone": "c"
+      },
+      {
+       "when": "Aug 2, 2026",
+       "h": "Transparency rules apply",
+       "x": "Chatbot notice and AI-made content rules. The EU AI Office can now fine general-purpose model providers",
+       "tone": "b"
+      },
+      {
+       "when": "Dec 2, 2026",
+       "h": "New ban and content marking",
+       "x": "A ban on AI that makes non-consensual intimate images. Older generative systems must now mark their output",
+       "tone": "b"
+      },
+      {
+       "when": "Dec 2, 2027",
+       "h": "High-risk rules, listed areas",
+       "x": "Includes credit scoring of individuals. The original date was August 2, 2026",
+       "tone": "d"
+      },
+      {
+       "when": "Aug 2, 2028",
+       "h": "High-risk rules, regulated products",
+       "x": "AI built into regulated products. The original date was August 2, 2027",
+       "tone": "d"
+      },
+      {
+       "when": "Aug 2, 2030",
+       "h": "Public authorities",
+       "x": "High-risk systems used by public bodies must comply",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "The fines, at their upper limits",
+     "cap": "Each is the fixed sum or the share of worldwide yearly sales (turnover), whichever is higher. For small and medium companies, including startups, it is whichever is lower",
+     "items": [
+      {
+       "v": "EUR 35M or 7%",
+       "label": "Breaking a ban",
+       "tone": "d"
+      },
+      {
+       "v": "EUR 15M or 3%",
+       "label": "Most other duties",
+       "note": "Provider, deployer and transparency duties",
+       "tone": "c"
+      },
+      {
+       "v": "EUR 7.5M or 1%",
+       "label": "Misleading the authorities",
+       "note": "Wrong or misleading information",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A helper tool can fall outside high risk, on conditions",
+     "x": "A system in a listed area is not high risk if it does not materially influence the decision, for example because it only prepares material for a person's assessment. The provider must write down that reasoning before launch and register the system. The exemption never applies when the system profiles people, meaning it builds an assessment of an individual from their data. The Commission published draft guidelines on this on May 19, 2026. They are not binding."
+    },
+    {
+     "t": "h",
+     "x": "The United States: orders, agencies and states"
+    },
+    {
+     "t": "p",
+     "x": "One oddity first. Since an executive order of September 29, 2026, federal agencies write \"Super Intelligence\" or \"SI\" where they used to write \"AI\". It is the same technology under a new name, and the order does not touch state laws or private companies. So a late 2026 page from NIST or a bank regulator that says SI is about AI. This school keeps saying AI."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Federal moves, 2025 to 2026",
+     "cap": "Executive orders direct federal agencies. None of these is a law passed by Congress",
+     "items": [
+      {
+       "when": "Jan 23, 2025",
+       "h": "Order 14179",
+       "x": "Revokes the previous administration's AI order and asks for an action plan",
+       "tone": "n"
+      },
+      {
+       "when": "Jul 23, 2025",
+       "h": "America's AI Action Plan",
+       "x": "Three pillars: innovation, infrastructure, diplomacy and security. More than 90 policy actions",
+       "tone": "n"
+      },
+      {
+       "when": "Dec 11, 2025",
+       "h": "Order 14365",
+       "x": "Sets up a Justice Department task force whose only job is to challenge state AI laws in court",
+       "tone": "c"
+      },
+      {
+       "when": "Mar 20, 2026",
+       "h": "White House recommendations",
+       "x": "Asks Congress to override state AI laws that impose undue burdens. Not binding",
+       "tone": "n"
+      },
+      {
+       "when": "Jun 2, 2026",
+       "h": "Order 14409",
+       "x": "Hardens government and critical systems against AI-enabled cyber attacks. Names community banks among those to get defensive tools",
+       "tone": "b"
+      },
+      {
+       "when": "Sep 29, 2026",
+       "h": "Order 14434",
+       "x": "Federal documents switch from AI to Super Intelligence",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "State laws still apply as written",
+     "x": "As of December 2026, Order 14365 has not canceled any state law. It works through lawsuits, funding conditions and agency proceedings, and a mid-2026 review found no state AI law struck down on that ground. The Justice Department's first court move, in April 2026, was a request to join a lawsuit against Colorado's law."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Seven state rules, side by side",
+     "cap": "Read December 10, 2026. Colorado and California reach lending decisions directly",
+     "corner": "State rule",
+     "xs": [
+      "What it covers",
+      "Applies from",
+      "Good to know"
+     ],
+     "ys": [
+      "Colorado SB 26-189",
+      "California SB 53",
+      "California privacy rules",
+      "Texas HB 149",
+      "New York RAISE Act",
+      "Utah AI Policy Act",
+      "Illinois HB 3773"
+     ],
+     "cells": [
+      [
+       "Technology that materially influences a consequential decision about a person, lending included",
+       "January 1, 2027 for developer documentation",
+       {
+        "x": "A court order of April 27, 2026 suspends enforcement until a request to block the law is decided",
+        "tone": "c"
+       }
+      ],
+      [
+       "Large frontier developers publish a safety framework and report critical safety incidents",
+       "January 1, 2026",
+       "Only developers with over USD 500 million in yearly revenue"
+      ],
+      [
+       "Notice, opt-out and access when automated technology makes a significant decision, lending included",
+       "Rules in effect since January 1, 2026. These duties must be met by January 1, 2027",
+       "Data already under the federal bank privacy law is exempt. Other data is not"
+      ],
+      [
+       "Bans building or using AI with intent to incite self-harm or crime, infringe constitutional rights or unlawfully discriminate",
+       "January 1, 2026",
+       "A federally insured bank that follows banking law meets the anti-discrimination section"
+      ],
+      [
+       "Large frontier developers publish a framework and report critical incidents within 72 hours",
+       "January 1, 2027",
+       "Disclosures go to a new office inside the Department of Financial Services"
+      ],
+      [
+       "Disclose generative AI use when a person clearly asks. Licensed occupations disclose up front in high-risk interactions",
+       "In force. Its repeal date is July 1, 2027",
+       "High-risk interactions include those with financial data"
+      ],
+      [
+       "Employers may not use AI with a discriminatory effect in employment decisions, and must give notice",
+       "January 1, 2026",
+       "Detailed notice rules were proposed in May 2026, then temporarily withdrawn"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "What this map is, and is not",
+     "x": "These lessons say what each rule requires and from when, as read on December 10, 2026. They are teaching material, not legal advice. The dates move: the EU high-risk dates, the Colorado act and the US bank guidance all changed during 2026. Check the source before you rely on a date."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions place a product on the map",
+     "x": "Where are the people your output is about? Does the output materially influence a decision about a person, such as credit, a job or housing? Are you the builder of the system or its user? Quillbay reads documents and decides nothing about anyone, so its lawyer starts with transparency rules and customer contracts. A product that scores individual applicants starts with the high-risk rules. The Act's credit scoring entry speaks of individual people, not companies."
+    }
+   ],
+   "terms": [
+    "eu-ai-act",
+    "ai-risk-tier",
+    "high-risk-ai-system",
+    "general-purpose-ai-model",
+    "provider-and-deployer",
+    "superintelligence",
+    "frontier-safety-framework"
+   ],
+   "quiz": [
+    {
+     "q": "A lender in the EU plans to use an AI system that scores the creditworthiness of individual applicants. Reading the timeline, from when do the high-risk duties apply to it?",
+     "choices": [
+      "August 2, 2026, the date in the original Act",
+      "February 2, 2025, with the bans",
+      "December 2, 2027, after the 2026 amendment",
+      "August 2, 2030, with public authorities"
+     ],
+     "answer": 2,
+     "why": "Credit scoring of individuals is one of the listed high-risk areas, and the Digital Omnibus moved those rules from August 2, 2026 to December 2, 2027. Someone working from the original Act would give the earlier date."
+    },
+    {
+     "q": "In December 2026 you open a NIST page about a \"Super Intelligence Risk Management Framework\". What is it most likely about?",
+     "choices": [
+      "The same AI risk framework, under the federal government's new name for AI",
+      "A new framework only for AI that is smarter than people",
+      "A framework that replaces state AI laws",
+      "A rule that private companies must rename their AI products"
+     ],
+     "answer": 0,
+     "why": "Since the September 2026 executive order, federal documents write Super Intelligence where they wrote AI. The technology is the same, and the order does not address state laws or private companies."
+    },
+    {
+     "q": "Quillbay is based in the United States. It signs an accounting firm in Germany whose staff use the reader's output there. Can the EU AI Act reach Quillbay?",
+     "choices": [
+      "No, the Act covers only companies established in the EU",
+      "Only if Quillbay opens a European office",
+      "Only once Quillbay has more than 250 staff",
+      "Yes, it covers providers wherever they are based when the output is used in the EU"
+     ],
+     "answer": 3,
+     "why": "The Act applies to providers that place a system on the EU market wherever they are based, and when a system's output is used in the EU. Which tier applies is a separate question."
+    },
+    {
+     "q": "A founder says: \"The December 2025 executive order blocked state AI laws, so we can ignore Colorado.\" What is accurate as of December 2026?",
+     "choices": [
+      "Correct, state AI laws are suspended nationwide",
+      "The order cancels no state law. It works through lawsuits and funding conditions, and state laws apply as written unless a court says otherwise",
+      "Correct, but only for companies with federal contracts",
+      "The order replaced state laws with one federal standard"
+     ],
+     "answer": 1,
+     "why": "The order set up a task force to challenge state laws and tied some funding to them. It does not cancel a statute. Colorado's enforcement is paused by a court order in one case, which is a different thing from the law being gone."
+    }
+   ],
+   "practice": "Make a table with one row for each country or US state where your customers, or the people your product's output is about, are located. In a second column write yes or no: does the output materially influence a decision about a person? In a third, write the one rule from this lesson's figures that you would read first for that row.",
+   "deeper": [
+    {
+     "label": "EU AI Act implementation timeline",
+     "url": "https://artificialintelligenceact.eu/implementation-timeline/",
+     "x": "Every date, with the 2026 changes marked"
+    },
+    {
+     "label": "European Commission: the AI Act",
+     "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+     "x": "The official summary of tiers and dates"
+    },
+    {
+     "label": "IAPP US state AI legislation tracker",
+     "url": "https://iapp.org/resources/article/us-state-ai-governance-legislation-tracker/",
+     "x": "A chart of state AI bills that reach private companies"
+    }
+   ]
+  },
+  {
+   "id": "a17-l2",
+   "big": "A bank stays answerable for what a vendor's software does. So its risk team asks what your AI does, how you tested it, who checks it and where the data goes. Each question traces to a rule you can read.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Dale Whitcombe, the information security officer at Harlow Regional Bank, sends Quillbay a list of questions about its document reader. None is about the bank's own models. Why does a bank care how a vendor's AI works? Because its supervisors hold the bank answerable for work a vendor does in its name."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Who answers to whom",
+     "cap": "Pressure flows left to right. The bank cannot hand its responsibility to a vendor, so it hands on the questions",
+     "zones": [
+      {
+       "h": "Supervisors",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      },
+      {
+       "h": "The bank",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "Vendors",
+       "col": 3,
+       "row": 2,
+       "w": 2,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "reg",
+       "h": "Fed, OCC, FDIC",
+       "x": "The three federal bank supervisors. They examine the bank",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "cfpb",
+       "h": "CFPB",
+       "x": "The consumer finance agency. Writes Regulation B",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "bank",
+       "h": "The bank",
+       "x": "Answerable for all work done in its name",
+       "col": 2,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "risk",
+       "h": "Its risk team",
+       "x": "Checks each vendor before and after signing",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "vendor",
+       "h": "Quillbay",
+       "x": "The software vendor",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "prov",
+       "h": "Model provider",
+       "x": "Quillbay's own supplier",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "reg",
+       "to": "bank",
+       "label": "examines"
+      },
+      {
+       "from": "cfpb",
+       "to": "bank",
+       "label": "Reg B"
+      },
+      {
+       "from": "bank",
+       "to": "risk",
+       "label": "assigns"
+      },
+      {
+       "from": "risk",
+       "to": "vendor",
+       "label": "questions"
+      },
+      {
+       "from": "vendor",
+       "to": "prov",
+       "label": "client pages"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Five sets of rules stand behind the questions"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Who regulates what when a bank buys AI",
+     "cap": "Read December 10, 2026. Regulation B is a binding rule. The model risk guidance says it sets no enforceable standards, and the OCC framework is a resource for examiners",
+     "corner": "Rule set",
+     "xs": [
+      "From whom, since when",
+      "What it says",
+      "What a vendor feels"
+     ],
+     "ys": [
+      "Model risk guidance",
+      "OCC examiner framework",
+      "Third-party guidance",
+      "Regulation B",
+      "Information security guidelines"
+     ],
+     "cells": [
+      [
+       "Fed, OCC and FDIC. SR 26-2 and OCC Bulletin 2026-13, April 17, 2026. Replaced SR 11-7",
+       "Validate vendor models and keep checking their accuracy. Generative and agentic AI are outside its scope",
+       "Requests for design, data and test evidence, most of all from banks over USD 30 billion"
+      ],
+      [
+       "OCC. Bulletin 2026-54, November 4, 2026",
+       "Examiners weigh the consequences of failure, how much the system acts alone and how much human oversight remains",
+       "Questions about what your AI can do without a person"
+      ],
+      [
+       "Fed, OCC and FDIC. June 2023 (OCC Bulletin 2023-17). A replacement was proposed September 11, 2026",
+       "A life cycle: plan, check, contract, monitor, end. Not law in itself, but the bank stays responsible throughout",
+       "The security review, audit rights and questions about your own suppliers"
+      ],
+      [
+       "CFPB, under the Equal Credit Opportunity Act",
+       "Tell the applicant within 30 days and give the specific, principal reasons for a denial",
+       "If your output feeds a credit decision, the bank needs the real factors"
+      ],
+      [
+       "Bank regulators, under the Gramm-Leach-Bliley Act",
+       "Choose providers with care and bind them by contract to protect customer information. Monitor them where the risk calls for it",
+       "A written promise to safeguard customer data"
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Dates that changed the picture",
+     "cap": "Five of these eight fall in 2026. A slide that still cites SR 11-7 is out of date",
+     "items": [
+      {
+       "when": "Jun 2021",
+       "h": "Examiners' handbook names AI risks",
+       "x": "The FFIEC, the bank examiners' council, lists data breaches, human error, bias and lack of explainability. Written before generative AI",
+       "tone": "n"
+      },
+      {
+       "when": "Jun 2023",
+       "h": "Third-party guidance",
+       "x": "Interagency guidance on vendor relationships. Still in place",
+       "tone": "b"
+      },
+      {
+       "when": "May 12, 2025",
+       "h": "CFPB withdraws 67 guidance documents",
+       "x": "They include its circulars on AI and denial reasons. The duty in Regulation B to give specific reasons stays",
+       "tone": "n"
+      },
+      {
+       "when": "Feb 19, 2026",
+       "h": "Treasury resources",
+       "x": "A shared AI Lexicon and a Financial Services AI Risk Management Framework. Both voluntary",
+       "tone": "n"
+      },
+      {
+       "when": "Apr 17, 2026",
+       "h": "SR 11-7 is replaced",
+       "x": "New model risk guidance, SR 26-2. Generative and agentic AI are outside its scope",
+       "tone": "d"
+      },
+      {
+       "when": "Jul 21, 2026",
+       "h": "Regulation B amended",
+       "x": "The rule now says the Act allows no claims based on unequal effects alone. Treating applicants differently on a prohibited basis is still barred",
+       "tone": "c"
+      },
+      {
+       "when": "Sep 11, 2026",
+       "h": "New vendor guidance proposed",
+       "x": "Would replace the 2023 guidance once final. Comments close December 16, 2026",
+       "tone": "b"
+      },
+      {
+       "when": "Nov 4, 2026",
+       "h": "OCC examiner framework",
+       "x": "Tells examiners how to review a bank's use of AI, which it calls Super Intelligence",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Out of scope does not mean unexamined",
+     "x": "The April 2026 guidance says generative AI and agentic AI, the kind that takes actions by itself, are not within its scope, and that a bank's general risk management should set the controls for them. So the questions do not stop. They move into the vendor review, where the bank asks what the system can do alone and who checks it. The guidance also states that it sets no enforceable standards."
+    },
+    {
+     "t": "h",
+     "x": "Credit decisions carry a special duty"
+    },
+    {
+     "t": "p",
+     "x": "Regulation B requires a lender to tell an applicant its decision within 30 days and to give the specific, principal reasons for a denial. Saying the applicant missed an internal standard or score is not enough, and the reasons must describe the factors really used. The duty holds whatever tool shaped the decision. This is why [[explainability]] is a sales requirement in lending."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "From an AI summary to a denial letter",
+     "cap": "The tool never talks to the applicant. The lender must still be able to trace each reason to a real factor",
+     "actors": [
+      {
+       "id": "app",
+       "h": "Applicant",
+       "tone": "n"
+      },
+      {
+       "id": "len",
+       "h": "Lender",
+       "tone": "b"
+      },
+      {
+       "id": "tool",
+       "h": "AI tool",
+       "tone": "a"
+      }
+     ],
+     "steps": [
+      {
+       "from": "app",
+       "to": "len",
+       "x": "Applies for a loan and sends financial statements"
+      },
+      {
+       "from": "len",
+       "to": "tool",
+       "x": "Read these statements and pull out the figures"
+      },
+      {
+       "from": "tool",
+       "to": "len",
+       "x": "The figures, each linked to its source page",
+       "dash": true
+      },
+      {
+       "from": "len",
+       "x": "A banker weighs the figures and decides to decline"
+      },
+      {
+       "from": "len",
+       "to": "app",
+       "x": "The decision within 30 days, with the specific main reasons",
+       "dash": true
+      },
+      {
+       "from": "len",
+       "x": "Keeps the figures and sources that back each reason"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What the risk team asks, and why"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A bank's AI questions, with the rule behind each",
+     "cap": "Example questionnaire. The highlighted lines are the ones AI adds or sharpens",
+     "doc": "AI vendor questionnaire",
+     "sub": "Example: from Dale Whitcombe at Harlow Regional Bank to Quillbay",
+     "rows": [
+      {
+       "sec": "The system"
+      },
+      {
+       "line": "1",
+       "label": "How does it work, what was it built on, where does it fail?",
+       "note": "Model guidance: understand a vendor model's design, data and performance"
+      },
+      {
+       "line": "2",
+       "label": "Show your test results and how you track accuracy",
+       "note": "Model guidance: validate vendor products and keep monitoring them"
+      },
+      {
+       "line": "3",
+       "label": "Is it generative or agentic? What can it do without a person?",
+       "note": "OCC examiners weigh consequences, agency and human oversight",
+       "hl": true
+      },
+      {
+       "sec": "The company"
+      },
+      {
+       "line": "4",
+       "label": "Security program, incidents, resilience, insurance, finances",
+       "note": "Third-party guidance: the due diligence list"
+      },
+      {
+       "line": "5",
+       "label": "Who are your own suppliers, including the model provider?",
+       "note": "Third-party guidance: reliance on subcontractors",
+       "hl": true
+      },
+      {
+       "sec": "The contract"
+      },
+      {
+       "line": "6",
+       "label": "Audit rights, prompt breach notice, our data stays ours",
+       "note": "Third-party guidance: the contract list"
+      },
+      {
+       "line": "7",
+       "label": "A written promise to safeguard customer information",
+       "note": "The information security guidelines require this term"
+      },
+      {
+       "sec": "Credit and fairness"
+      },
+      {
+       "line": "8",
+       "label": "Does any output feed a credit decision? Can you show the factors?",
+       "note": "Regulation B: specific reasons that match the factors really used",
+       "hl": true
+      },
+      {
+       "line": "9",
+       "label": "How was it tested for bias, and can results be explained?",
+       "note": "The FFIEC handbook names bias and explainability as AI risks",
+       "hl": true
+      },
+      {
+       "sec": "Data"
+      },
+      {
+       "line": "10",
+       "label": "Does the provider train on our data? How long are prompts kept, and where?",
+       "note": "Provider terms, covered in the next lesson",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Say what the AI decides",
+       "x": "Write one paragraph on what each feature does and what it never does alone. For Quillbay: the reader fills a checklist, and staff confirm any field under 90% confidence."
+      },
+      {
+       "h": "Keep test evidence current",
+       "x": "Hold a dated report with the test set, the score and the known failures. Quillbay's bar is 97% of fields right on 400 labeled documents."
+      },
+      {
+       "h": "Draw the data path",
+       "x": "One diagram from upload to deletion that names every supplier, the model provider included."
+      },
+      {
+       "h": "Put the terms in your standard contract",
+       "x": "Audit rights, breach notice and a ban on using bank data for anything but the service. Then you do not negotiate them one bank at a time."
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Answer with evidence, not adjectives",
+     "x": "For every question, name the file you would send. If the honest answer is that there is no file, that is your next piece of work. And know the dividing line: once any output feeds a credit decision, the lender owes the applicant the real reasons, so it will ask you to show the factors behind each output."
+    }
+   ],
+   "terms": [
+    "model-risk-management",
+    "model-validation",
+    "ai-vendor-risk",
+    "third-party-risk-management",
+    "fair-lending",
+    "adverse-action-ai",
+    "explainability",
+    "algorithmic-bias",
+    "human-in-the-loop",
+    "subprocessor"
+   ],
+   "quiz": [
+    {
+     "q": "A bank's examiner notes that generative AI is outside the April 2026 model risk guidance. What should Quillbay expect from that bank's risk team?",
+     "choices": [
+      "No questions about the AI, since it is out of scope",
+      "Questions only about uptime and pricing",
+      "A request to remove the AI feature",
+      "The same questions, asked through the vendor review and the bank's general risk controls"
+     ],
+     "answer": 3,
+     "why": "The guidance says a bank's general risk management should set the controls for tools it does not cover, and the third-party guidance and the OCC framework still apply. Out of scope of one document is not out of sight."
+    },
+    {
+     "q": "A lender uses an AI tool to pull figures from an applicant's statements, then declines the loan. Which denial reason meets Regulation B?",
+     "choices": [
+      "\"You did not meet our internal standards\"",
+      "\"Income insufficient for the amount of credit requested\"",
+      "\"Our AI system scored your application below the cut-off\"",
+      "\"The decision was made by an automated system\""
+     ],
+     "answer": 1,
+     "why": "The rule asks for specific, principal reasons that describe the factors really used. Pointing at an internal standard, a score or the tool itself does not tell the applicant why."
+    },
+    {
+     "q": "Which question in the example questionnaire exists because the bank must know about Quillbay's reliance on other companies?",
+     "choices": [
+      "Line 5: who are your own suppliers, including the model provider?",
+      "Line 2: show your test results",
+      "Line 8: does any output feed a credit decision?",
+      "Line 9: how was it tested for bias?"
+     ],
+     "answer": 0,
+     "why": "The third-party guidance lists a vendor's reliance on subcontractors among the things a bank checks. For an AI product the supplier that matters most is the model provider."
+    },
+    {
+     "q": "In December 2026 a competitor's sales deck says its product is \"built to SR 11-7\". What does the timeline tell you?",
+     "choices": [
+      "SR 11-7 was strengthened in 2026 to cover generative AI",
+      "SR 11-7 applies only to credit unions",
+      "SR 11-7 was replaced on April 17, 2026, and the new guidance leaves generative and agentic AI outside its scope",
+      "SR 11-7 is a privacy law"
+     ],
+     "answer": 2,
+     "why": "The old model risk letter was replaced by SR 26-2. A vendor citing the old one has not read the current guidance, and the current one does not cover generative AI in any case."
+    }
+   ],
+   "practice": "Take the ten questions in the example questionnaire. Next to each, write the name of the one document you would send a bank today to answer it. Circle every question where you wrote nothing. That list is your preparation plan.",
+   "deeper": [
+    {
+     "label": "Federal Reserve SR 26-2: model risk management guidance",
+     "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm",
+     "x": "The April 2026 letter that replaced SR 11-7"
+    },
+    {
+     "label": "OCC Bulletin 2026-54: supervisory framework",
+     "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-54.html",
+     "x": "How examiners are told to review a bank's use of AI"
+    },
+    {
+     "label": "Regulation B, section 1002.9: notifications",
+     "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/",
+     "x": "The text on denial reasons, with the official commentary"
+    }
+   ]
+  },
+  {
+   "id": "a17-l3",
+   "big": "Your customer's data passes through you to a model provider. Three promises travel with it: what it may be used for, how long it is kept and where it is processed. You can promise only what your provider promised you.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Sam Rivera photographs a bank statement and uploads it. Within a minute a copy of that page has passed from the accounting firm's portal, through Quillbay, to a model provider. Privacy law and contracts exist so that each company in that chain is bound by the same promises as the one before it."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "One page, four parties",
+     "cap": "The role names come from Europe's privacy law, GDPR Article 28. US bank and state privacy rules use other words for the same chain",
+     "nodes": [
+      {
+       "h": "Sam Rivera",
+       "x": "The person the data is about",
+       "tone": "n"
+      },
+      {
+       "h": "Alder & Finch",
+       "x": "Controller: decides why the data is used",
+       "tone": "b"
+      },
+      {
+       "h": "Quillbay",
+       "x": "Processor: acts only on the firm's instructions",
+       "tone": "a"
+      },
+      {
+       "h": "Model provider",
+       "x": "Sub-processor: Quillbay's own vendor. Quillbay stays fully liable for it",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "What the chain rules require",
+     "x": "GDPR Article 28 requires a written contract, often called a [[dpa|data processing agreement]], under which the [[data-processor|processor]] acts only on documented instructions, keeps the data secure, gets authorization before adding a [[subprocessor|sub-processor]], deletes or returns the data at the end and allows audits. In the United States, Regulation P, a bank privacy rule, lets a bank share customer information with a service vendor without offering customers an opt-out, if a contract bars the vendor from any other use."
+    },
+    {
+     "t": "h",
+     "x": "Three terms to read in every provider contract"
+    },
+    {
+     "t": "p",
+     "x": "The Privacy and data handling lesson in the Reliability and safety in products module explains three terms: [[training-on-your-data|no training on your data]], [[zero-data-retention|zero data retention]] and [[data-residency|data residency]]. Each is narrower than its name. Here they matter as contract terms, because what your provider wrote is the limit of what you can sign."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "What five providers say about business data",
+     "cap": "Read on each provider's own pages, December 10, 2026. Terms differ by product and by model, so check the exact one you use",
+     "corner": "Provider",
+     "xs": [
+      "Training on your data",
+      "Kept by default",
+      "Zero retention"
+     ],
+     "ys": [
+      "Anthropic API",
+      "OpenAI API",
+      "Google Vertex AI",
+      "Microsoft Azure OpenAI",
+      "AWS Bedrock"
+     ],
+     "cells": [
+      [
+       "No, unless you send feedback or opt in",
+       "Deleted within 30 days. Content flagged for misuse up to 2 years",
+       {
+        "x": "Arranged through sales, eligible features only. The newest models require 30-day retention unless Anthropic agrees otherwise",
+        "tone": "c"
+       }
+      ],
+      [
+       "No by default",
+       "Abuse monitoring logs for up to 30 days",
+       "Needs approval. Not for stored files, batches or fine-tuning"
+      ],
+      [
+       "Not without your permission",
+       "Caching is on by default, deleted within 24 hours",
+       "You configure it. Grounding with Google Search stores data"
+      ],
+      [
+       "Not available to OpenAI. No training without permission",
+       "Flagged prompts can be stored for human review",
+       {
+        "x": "By approval. Microsoft says it will stop offering this for models released from November 1, 2026, from a date still to be announced",
+        "tone": "c"
+       }
+      ],
+      [
+       "Model providers cannot see your prompts",
+       "Set per account: none, default or AWS review",
+       {
+        "x": "The none mode, where the model allows it. Claude Fable models require AWS review, kept up to 30 days",
+        "tone": "c"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A model upgrade can change your data terms",
+     "x": "As of December 2026, the newest models from one lab require 30-day retention on its own API and on a cloud platform, where older models could run with none by arrangement. A promise of zero retention made to a bank last year may not survive an upgrade. Read the terms for the exact model each time you change models."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Free tiers follow different rules",
+     "x": "Google's Gemini API terms, effective March 23, 2026, treat unpaid and paid use differently. On unpaid use Google may use content to improve its products and human reviewers may read it. On paid use it does not, though it logs prompts for a limited time to detect abuse. The lesson holds at any provider: never test with real client documents on a free or personal account."
+    },
+    {
+     "t": "h",
+     "x": "The AI clauses buyers now add"
+    },
+    {
+     "t": "p",
+     "x": "Banks now attach a page of AI terms to their vendor contracts. Most lines restate what the guidance in the last lesson tells a bank to get from its vendors. Each line is only as good as the promise you hold from your own provider, so read the note beside it."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "An AI addendum, clause by clause",
+     "cap": "Example clauses. Wording varies by buyer. The highlighted lines depend on your provider's terms",
+     "doc": "AI addendum to a customer contract",
+     "sub": "What the buyer asks the vendor to promise",
+     "rows": [
+      {
+       "line": "1",
+       "label": "No training on customer data, by the vendor or its providers",
+       "note": "Check that your provider's business terms say the same",
+       "hl": true
+      },
+      {
+       "line": "2",
+       "label": "Prompts and outputs deleted within a stated number of days",
+       "note": "The number cannot be shorter than your provider's retention",
+       "hl": true
+      },
+      {
+       "line": "3",
+       "label": "Named sub-processors, with notice before any change",
+       "note": "Your model provider and cloud host go on the list"
+      },
+      {
+       "line": "4",
+       "label": "Processing stays in a named region",
+       "note": "Check the processing setting and the storage setting separately",
+       "hl": true
+      },
+      {
+       "line": "5",
+       "label": "A person reviews output before it affects a customer",
+       "note": "Matches what examiners ask about human oversight"
+      },
+      {
+       "line": "6",
+       "label": "Notice before the underlying model changes",
+       "note": "Lets the bank re-test. Plan your upgrades around the notice period"
+      },
+      {
+       "line": "7",
+       "label": "Test results and audit rights on request",
+       "note": "From the contract list in the third-party guidance"
+      },
+      {
+       "line": "8",
+       "label": "Prompt notice of any incident involving customer data",
+       "note": "Also on that list"
+      },
+      {
+       "line": "9",
+       "label": "The customer owns the output",
+       "note": "Your provider's terms must give the output to you first",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Lay the two promises side by side",
+     "cap": "Example. Two of the three lines do not match. Fix the contract or the configuration before you sign",
+     "cols": [
+      {
+       "h": "Promised to the bank",
+       "x": "In the draft addendum",
+       "tone": "b",
+       "items": [
+        "No training on bank data",
+        "Prompts deleted as soon as the answer returns",
+        "Processed in the United States only"
+       ]
+      },
+      {
+       "h": "Promised by the provider",
+       "x": "In its current terms for this model",
+       "tone": "c",
+       "items": [
+        "No training by default: a match",
+        "Deleted within 30 days: a gap",
+        "US-only processing is a setting that must be switched on: a gap until it is"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Promise downstream only what you hold upstream",
+     "x": "Keep one page per provider: product, training, retention, region, sub-processors and the date you last read the terms. Before you sign a customer's AI addendum, put it next to that page. Any line you cannot match is a line to change in the contract, in your configuration or in your choice of provider."
+    }
+   ],
+   "terms": [
+    "data-controller",
+    "data-processor",
+    "subprocessor",
+    "dpa",
+    "zero-data-retention",
+    "training-on-your-data",
+    "data-residency",
+    "retention",
+    "gdpr",
+    "model-provider"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay promised a bank that prompts are never stored. It now wants to move to a newer model whose terms require 30-day retention. What comes first?",
+     "choices": [
+      "Upgrade, since the provider is the same company",
+      "Upgrade and mention it at the next renewal",
+      "Settle the gap before upgrading: get the provider's approval for zero retention, or agree new terms with the bank",
+      "Nothing, because retention by a provider is not Quillbay's concern"
+     ],
+     "answer": 2,
+     "why": "Quillbay's promise to the bank is only as strong as the provider's promise to Quillbay. Under the chain rules Quillbay stays liable for its sub-processor, so the mismatch is Quillbay's to settle before it ships."
+    },
+    {
+     "q": "An engineer tries a new prompt on real client tax documents using a free tier of a model provider's API. Why is that a problem?",
+     "choices": [
+      "Free and unpaid tiers can allow the provider to use the content and let human reviewers read it",
+      "Free tiers are slower",
+      "Free tiers give less accurate answers",
+      "It is not a problem if the engineer deletes the chat"
+     ],
+     "answer": 0,
+     "why": "Business terms and unpaid terms differ. One provider's terms say unpaid content may be used to improve products and read by reviewers. Client data belongs only in the pipeline your contracts cover."
+    },
+    {
+     "q": "Reading the matrix: which platform lets you set a retention mode for the whole account and offers a mode named none?",
+     "choices": [
+      "OpenAI API",
+      "Google Vertex AI",
+      "Anthropic API",
+      "AWS Bedrock"
+     ],
+     "answer": 3,
+     "why": "Bedrock has a per-account setting with the modes none, default and AWS review. The others handle zero retention by approval or by configuration of individual features."
+    },
+    {
+     "q": "An accounting firm in the EU uses Quillbay, and Quillbay sends pages to a model provider. Under GDPR Article 28, who answers to the firm if the model provider mishandles the data?",
+     "choices": [
+      "Only the model provider",
+      "Quillbay, which stays fully liable for its sub-processor",
+      "Nobody, once the data has left Quillbay",
+      "The person who uploaded the file"
+     ],
+     "answer": 1,
+     "why": "A processor's own vendor is a sub-processor, and the first processor stays fully liable for it. That is why the choice of model provider is part of Quillbay's own compliance."
+    }
+   ],
+   "practice": "For each AI provider your company uses, fill one row: the product and plan, whether it trains on your data, how long prompts are kept, where they are processed, and the date you read the terms. Take each answer from the provider's own page, not from memory.",
+   "deeper": [
+    {
+     "label": "GDPR Article 28: processor",
+     "url": "https://gdpr-info.eu/art-28-gdpr/",
+     "x": "The text behind every data processing agreement"
+    },
+    {
+     "label": "Anthropic: API and data retention",
+     "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+     "x": "One provider's retention rules, model by model"
+    },
+    {
+     "label": "OpenAI: enterprise privacy",
+     "url": "https://openai.com/enterprise-privacy/",
+     "x": "Another provider's commitments on business data"
+    }
+   ]
+  },
+  {
+   "id": "a17-l4",
+   "big": "Two separate questions. May a model be trained on copyrighted work? Courts have ruled both ways, and no US appeals court has decided it for generative models. Who owns a model's output? In the US, protection needs a human author.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's reader runs on a model that was trained on a vast amount of other people's writing. A customer asks two things. Could a lawsuit over that training reach us? And do we own what the tool writes for us? They are different questions with different answers, and both are still moving through the courts."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Two questions, each with two parts",
+     "cap": "Keep input and output apart. Most confusion about AI and copyright comes from mixing them",
+     "root": {
+      "h": "Copyright and AI",
+      "tone": "n",
+      "kids": [
+       {
+        "h": "Input",
+        "x": "Training a model on protected work",
+        "tone": "b",
+        "kids": [
+         {
+          "h": "Was each copy lawfully obtained?",
+          "x": "One court treated pirated copies as a separate issue",
+          "tone": "b"
+         },
+         {
+          "h": "Is the use fair?",
+          "x": "Courts weigh the purpose and the harm to the original's market",
+          "tone": "b"
+         }
+        ]
+       },
+       {
+        "h": "Output",
+        "x": "What the model produces",
+        "tone": "c",
+        "kids": [
+         {
+          "h": "Does it reproduce someone's work?",
+          "x": "A Munich court held that memorized lyrics infringed",
+          "tone": "c"
+         },
+         {
+          "h": "Can anyone own it?",
+          "x": "US law requires a human author",
+          "tone": "c"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "The US training cases turn on [[fair-use|fair use]], a rule that lets someone use protected material without permission in some cases. A court decides it case by case. That is why two rulings on AI training can point in opposite directions and both be right on their facts."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Main rulings, June 2025 to November 2026",
+     "cap": "Green favored the AI developer, red-orange went against, gray is neither. Several are under appeal",
+     "items": [
+      {
+       "when": "Jun 23, 2025",
+       "h": "Bartz v. Anthropic",
+       "x": "Training on books was fair use. Building a library of pirated copies was a separate issue for trial",
+       "tone": "a"
+      },
+      {
+       "when": "Jun 2025",
+       "h": "Kadrey v. Meta",
+       "x": "Fair use, because the authors had not shown harm to their market",
+       "tone": "a"
+      },
+      {
+       "when": "Nov 11, 2025",
+       "h": "GEMA v. OpenAI, Munich",
+       "x": "Memorizing song lyrics in a model and reproducing them both infringed. Appeal pending",
+       "tone": "d"
+      },
+      {
+       "when": "Nov 2025",
+       "h": "Getty Images v Stability AI, London",
+       "x": "The model is not itself an infringing copy, because its weights, the numbers that make up the model, do not store the images. Appeal heard November 2026",
+       "tone": "a"
+      },
+      {
+       "when": "Mar 2, 2026",
+       "h": "Thaler v. Perlmutter",
+       "x": "The Supreme Court declines the case. A work needs a human author to be copyrighted",
+       "tone": "n"
+      },
+      {
+       "when": "Jul 20, 2026",
+       "h": "Bartz settlement approved",
+       "x": "Anthropic settles the case for USD 1.5 billion",
+       "tone": "d"
+      },
+      {
+       "when": "Jul 31, 2026",
+       "h": "Suno, Munich",
+       "x": "The court that decided the lyrics case rules against a music generator. Not final",
+       "tone": "d"
+      },
+      {
+       "when": "Sep 16, 2026",
+       "h": "Appeals court, coding tool case",
+       "x": "The Ninth Circuit rules a coding tool's outputs are not stripped copies under the Digital Millennium Copyright Act. Ordinary infringement is left open",
+       "tone": "a"
+      },
+      {
+       "when": "Nov 3, 2026",
+       "h": "Like Company v Google, EU court",
+       "x": "An adviser's non-binding opinion: training can fall under the EU text and data mining exception, which allows automated analysis, when its conditions are met",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Where things stand in December 2026",
+     "cap": "No column is empty, which is the point. The law is unsettled",
+     "cols": [
+      {
+       "h": "Leaning toward developers",
+       "tone": "a",
+       "items": [
+        "Training a language model on books: fair use, in two US trial court rulings",
+        "Model weights are not a copy of the training images (London)",
+        "A coding tool's output is not a stripped copy (Ninth Circuit)"
+       ]
+      },
+      {
+       "h": "Leaning against",
+       "tone": "d",
+       "items": [
+        "Pirated training copies: a USD 1.5 billion settlement",
+        "A music generator: a Munich ruling against it in July 2026 (not final)",
+        "Memorized lyrics in a model's output: infringement (Munich, not final)"
+       ]
+      },
+      {
+       "h": "Not yet decided",
+       "tone": "n",
+       "items": [
+        "Any US appeals ruling on training a generative model",
+        "The New York Times case against OpenAI and Microsoft",
+        "How much human contribution makes AI-assisted work protectable",
+        "The EU court's judgment"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Open cases to watch",
+     "x": "As of December 2026, the New York Times case is at the summary judgment stage, where a judge is asked to decide without a full trial, with written arguments running to December 18. In the Meta case the remaining claims are still at the evidence-gathering stage. In Europe, the AI Act puts copyright duties on providers of general-purpose models, and the Copyright chapter of the voluntary code of practice is one accepted way to show they are met."
+    },
+    {
+     "t": "h",
+     "x": "Who owns the output"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "From no human author to a human author",
+     "cap": "The US position. The Copyright Office has required applicants to disclose AI-generated material since March 16, 2023",
+     "nodes": [
+      {
+       "h": "Prompt only",
+       "x": "The Copyright Office says prompts alone are instructions that convey unprotectable ideas",
+       "tone": "d"
+      },
+      {
+       "h": "AI draft, human changes",
+       "x": "Unsettled. Courts have not said how much human contribution is enough",
+       "tone": "c"
+      },
+      {
+       "h": "Human work, AI help",
+       "x": "The human's own expression is what copyright protects. AI-made parts must be disclosed when registering",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What provider terms add",
+     "x": "Anthropic's Commercial Terms, effective June 17, 2025, say the customer owns its outputs. They also promise to defend paying customers against third-party intellectual property claims over outputs, with exclusions such as customer modifications and customer-supplied inputs. OpenAI says business customers own outputs where the law allows. A contract can pass you the provider's rights. It cannot create a copyright the law does not grant."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for your own product",
+     "x": "Whose material goes in: yours, your customer's or a stranger's? Does the output repeat someone's expression at length, or state facts and short summaries? Does your business depend on owning the output exclusively? Quillbay reads its customers' own documents and returns field values, so little of anyone else's expression goes in or comes out. What remains is the dispute over the provider's training, which Quillbay cannot settle, and the provider's defense clause, which it can read."
+    }
+   ],
+   "terms": [
+    "ai-copyright",
+    "fair-use",
+    "training-data",
+    "model-provider",
+    "general-purpose-ai-model",
+    "generative-ai",
+    "weight"
+   ],
+   "quiz": [
+    {
+     "q": "A competitor tells a bank: \"The courts have settled that training AI on copyrighted work is legal.\" Which reply is accurate for December 2026?",
+     "choices": [
+      "Correct, the Supreme Court ruled on it in March 2026",
+      "Wrong, every court has found training unlawful",
+      "Correct, but only in Europe",
+      "Courts have gone both ways on their facts, and no US appeals court has ruled on training a generative model"
+     ],
+     "answer": 3,
+     "why": "Two US trial courts found fair use on their facts, a Munich court found infringement, and no US appeals court has ruled on training a generative model. The Supreme Court's March 2026 action was about authorship, not training."
+    },
+    {
+     "q": "Your marketing lead makes an image from a single text prompt and wants to stop a rival from using it. What is the US position?",
+     "choices": [
+      "The image is protected because your company paid for the tool",
+      "Protection needs a human author, and the Copyright Office treats a prompt alone as an unprotectable idea",
+      "The model provider owns the copyright",
+      "The image is protected for one year"
+     ],
+     "answer": 1,
+     "why": "A work must have a human author, and prompts alone do not give the user enough control over the output to be its author. Paying for the tool gives you the provider's contract rights, not a copyright."
+    },
+    {
+     "q": "In the Bartz case, the judge treated two things differently. Which two?",
+     "choices": [
+      "Training on the books, and building a library from pirated copies",
+      "Fiction and non-fiction books",
+      "Training in the US and training abroad",
+      "Text models and image models"
+     ],
+     "answer": 0,
+     "why": "Training on books was held to be fair use, while the pirated library was set for trial and later settled for USD 1.5 billion. How the copies were obtained mattered as much as what was done with them."
+    },
+    {
+     "q": "Your provider's terms promise to defend you against intellectual property claims over outputs. In which case do the terms described here say the promise does not apply?",
+     "choices": [
+      "When the output is used inside a product",
+      "When the claim is brought in a state court",
+      "When the claim arises from your own changes to the output or from inputs you supplied",
+      "When the output is longer than one page"
+     ],
+     "answer": 2,
+     "why": "The defense clause carries exclusions, including customer modifications and customer-supplied inputs. A promise with exclusions is still worth having, but read where it stops."
+    }
+   ],
+   "practice": "Open your model provider's commercial terms. Find and copy out two sentences: the one that says who owns the output, and the one that promises to defend you against intellectual property claims. Under the second, list its exclusions in your own words.",
+   "deeper": [
+    {
+     "label": "US Copyright Office: copyright and AI",
+     "url": "https://www.copyright.gov/ai/",
+     "x": "The three-part report and the registration guidance"
+    },
+    {
+     "label": "AI Lawsuit Tracker",
+     "url": "https://ailawsuittracker.com/ai-copyright-lawsuits/",
+     "x": "Running status of the AI copyright cases"
+    },
+    {
+     "label": "Anthropic Commercial Terms",
+     "url": "https://www.anthropic.com/legal/commercial-terms",
+     "x": "An example of output ownership and defense clauses"
+    }
+   ]
+  },
+  {
+   "id": "a17-l5",
+   "big": "Governance is a short set of documents that show where you use AI, what could go wrong and who answers for it. Build them once around the four NIST functions and each buyer's questionnaire becomes a lookup.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The first security questionnaire Quillbay received had 180 questions, and it could not answer a third of them. The AI questions banks now add are the same problem again. The fix is the same too: write the answers down once, as a small pack of documents, before anyone asks. That pack is what people mean by [[ai-governance|AI governance]]."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "The four functions of the NIST AI Risk Management Framework",
+     "cap": "A voluntary framework that buyers and some state laws use as a reference point",
+     "center": "AI risk",
+     "nodes": [
+      {
+       "h": "Govern",
+       "x": "Policy, roles and who signs off"
+      },
+      {
+       "h": "Map",
+       "x": "List each AI use and who it affects"
+      },
+      {
+       "h": "Measure",
+       "x": "Test it and track the numbers"
+      },
+      {
+       "h": "Manage",
+       "x": "Act on risks, incidents and changes"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The framework is being revised",
+     "x": "As of December 2026: version 1.0 of the [[nist-ai-rmf|framework]] dates from January 26, 2023, and a generative AI profile was added on July 26, 2024. On December 9, 2026 NIST released a draft version 2.0, under the federal name Super Intelligence Risk Management Framework, for comment until February 8, 2027. The Treasury published a voluntary financial services version in February 2026. Texas law counts substantial compliance with the generative AI profile toward a defense."
+    },
+    {
+     "t": "h",
+     "x": "The pack"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "What is in the pack, and what each document proves",
+     "cap": "Example contents for a small company, grouped by NIST function. Short by design: most items are one page",
+     "doc": "Quillbay AI governance pack",
+     "sub": "Sent to a bank's risk team with the security report",
+     "rows": [
+      {
+       "sec": "Govern"
+      },
+      {
+       "label": "AI use policy",
+       "v": "2 pages",
+       "note": "Approved tools, what data may go into them, what a person must review"
+      },
+      {
+       "label": "Roles",
+       "v": "1 page",
+       "note": "A named owner for each AI feature and for the pack itself"
+      },
+      {
+       "sec": "Map"
+      },
+      {
+       "label": "Model inventory",
+       "v": "1 row per use",
+       "note": "Every model and AI feature, in the product and in the office",
+       "hl": true
+      },
+      {
+       "label": "Data flow and sub-processor list",
+       "v": "1 diagram",
+       "note": "From upload to deletion, naming the model provider"
+      },
+      {
+       "label": "Risk assessment",
+       "v": "1 page per use",
+       "note": "What could go wrong, how bad it would be, how it would be caught",
+       "hl": true
+      },
+      {
+       "sec": "Measure"
+      },
+      {
+       "label": "Evaluation report",
+       "v": "Dated",
+       "note": "Test set, score and known failures. Here: 97% of fields right on 400 documents"
+      },
+      {
+       "label": "Adversarial test notes",
+       "v": "Dated",
+       "note": "Attempts to make the feature misbehave, such as the injected invoice"
+      },
+      {
+       "sec": "Manage"
+      },
+      {
+       "label": "Human review procedure",
+       "v": "1 page",
+       "note": "Which outputs a person confirms. Here: any field under 90% confidence"
+      },
+      {
+       "label": "Change and incident log",
+       "v": "Running",
+       "note": "Model upgrades, prompt changes, failures and what was done about each"
+      },
+      {
+       "label": "Provider terms sheet",
+       "v": "1 page",
+       "note": "Training, retention and region for each provider, with the date read"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "One row of the model inventory",
+     "cap": "Example entry for the document reader. If you can fill these twelve lines for every AI use, most of the pack follows",
+     "lang": "Model inventory entry",
+     "lines": [
+      {
+       "x": "feature: Document reader",
+       "note": "One entry per AI use, including tools staff use",
+       "tone": "a"
+      },
+      "purpose: name each upload and extract its fields",
+      {
+       "x": "decides_alone: nothing",
+       "note": "The line a bank's risk team reads first",
+       "tone": "c"
+      },
+      "human_review: staff confirm any field under 90% confidence",
+      {
+       "x": "owner: Priya Nair, head of engineering",
+       "note": "A person, not a team"
+      },
+      "provider: model provider API, mid-tier model",
+      "data_in: client tax documents (personal data)",
+      {
+       "x": "provider_trains_on_it: no",
+       "note": "Copied from the provider terms sheet, with its date"
+      },
+      "provider_retention: 30 days",
+      {
+       "x": "quality_bar: 97% of fields right, 400-document test set",
+       "note": "With the date and result of the last run",
+       "tone": "b"
+      },
+      "risk_level: medium",
+      {
+       "x": "review: every model upgrade, and each quarter",
+       "note": "An inventory nobody revisits is out of date within months"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Rate each use, then write the rules"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "A simple risk grid",
+     "cap": "Example. It uses what OCC examiners are told to weigh: the consequences of failure, the agency handed to the system and the human oversight that remains",
+     "xlabel": "How much it acts alone",
+     "ylabel": "What a failure costs",
+     "xs": [
+      "A person checks every output",
+      "A person checks flagged output",
+      "Acts alone"
+     ],
+     "ys": [
+      "High: shapes a decision about a person",
+      "Medium: a wrong record",
+      "Low: a wrong draft"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Strong evidence and full logs",
+        "tone": "warn"
+       },
+       {
+        "x": "Hard to defend",
+        "tone": "bad"
+       },
+       {
+        "x": "Do not ship",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "Standard controls",
+        "tone": "good"
+       },
+       {
+        "x": "Quillbay's document reader: test set, confidence cut-off, review queue",
+        "tone": "warn"
+       },
+       {
+        "x": "Needs a strong case",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "Light controls",
+        "tone": "good"
+       },
+       {
+        "x": "Light controls",
+        "tone": "good"
+       },
+       {
+        "x": "A reminder email sent unreviewed: sample and monitor",
+        "tone": "warn"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "An AI use policy on one page",
+     "cap": "Example. The policy covers the tools staff use as well as the product",
+     "cols": [
+      {
+       "h": "Approved",
+       "tone": "a",
+       "items": [
+        "Company accounts on the approved AI tools",
+        "Public information and your own drafts",
+        "Customer data inside the product's own pipeline"
+       ]
+      },
+      {
+       "h": "Ask first",
+       "tone": "c",
+       "items": [
+        "A new AI tool or plug-in",
+        "Customer data in any tool outside the product",
+        "Any feature that acts without review"
+       ]
+      },
+      {
+       "h": "Never",
+       "tone": "d",
+       "items": [
+        "Customer documents in a personal or free account",
+        "Passwords or keys in a prompt",
+        "AI output sent to a customer as fact, unchecked"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "List every use",
+       "x": "Walk the product and the office. Each AI feature and each AI tool staff use gets one row in the [[model-inventory|model inventory]]."
+      },
+      {
+       "h": "Write the policy",
+       "x": "An [[ai-use-policy|AI use policy]] of two pages. If staff cannot remember it, it is too long."
+      },
+      {
+       "h": "Rate each row",
+       "x": "Place it on the grid and write what would catch a failure."
+      },
+      {
+       "h": "Attach the evidence",
+       "x": "The evaluation report, the review procedure and the provider terms sheet. Date every one."
+      },
+      {
+       "h": "Set the rhythm",
+       "x": "Review at every model upgrade and once a quarter, and log each review."
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Dates ahead that touch the pack",
+     "cap": "Read December 10, 2026. Each is a reason to have the documents in order before a buyer or a regulator asks",
+     "items": [
+      {
+       "when": "Dec 16, 2026",
+       "h": "Comments close on new vendor guidance",
+       "x": "The proposed replacement for the 2023 third-party guidance",
+       "tone": "n"
+      },
+      {
+       "when": "Jan 1, 2027",
+       "h": "Colorado developer documentation",
+       "x": "Enforcement is suspended by a court order until a request to block the law is decided",
+       "tone": "c"
+      },
+      {
+       "when": "Jan 1, 2027",
+       "h": "California automated decision duties",
+       "x": "Notice, opt-out and access for significant decisions, lending included",
+       "tone": "b"
+      },
+      {
+       "when": "Feb 8, 2027",
+       "h": "Comments close on the NIST draft",
+       "x": "Version 2.0 of the risk management framework",
+       "tone": "n"
+      },
+      {
+       "when": "Dec 2, 2027",
+       "h": "EU high-risk rules, listed areas",
+       "x": "Providers need risk management, logs and technical documentation",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Documentation is becoming a legal duty in places",
+     "x": "As of December 2026: Colorado's re-enacted law says that from January 1, 2027 developers of covered decision technology must give deployers documentation on intended uses, training data categories, known limits and instructions for human review, and keep records for three years. A court order has suspended enforcement until a request to block the law is decided. The EU's high-risk rules ask providers for similar documents from December 2, 2027."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Every sentence needs a file behind it",
+     "x": "A pack is evidence. For each claim in it, ask what you would open to prove it: a report, a log, a contract page. A buyer who finds one claim with nothing behind it will doubt the rest. Some buyers also ask about [[iso-42001|ISO/IEC 42001]], a standard a company can be certified against. The same documents are the starting point."
+    }
+   ],
+   "terms": [
+    "ai-governance",
+    "ai-use-policy",
+    "model-inventory",
+    "nist-ai-rmf",
+    "iso-42001",
+    "human-in-the-loop",
+    "eval",
+    "red-teaming",
+    "subprocessor"
+   ],
+   "quiz": [
+    {
+     "q": "A bank asks: \"List every place your company uses AI, in the product and internally, with an owner for each.\" Which document answers it?",
+     "choices": [
+      "The AI use policy",
+      "The evaluation report",
+      "The model inventory",
+      "The provider terms sheet"
+     ],
+     "answer": 2,
+     "why": "The inventory has one row per AI use with its purpose, owner, data and provider. The policy says what staff may do. It does not list what the company actually runs."
+    },
+    {
+     "q": "Quillbay plans a feature that sends reminder emails to clients with no staff review. Where does it sit on the example grid, and what follows?",
+     "choices": [
+      "Low cost of failure, acts alone: acceptable with sampling and monitoring",
+      "High cost of failure, acts alone: do not ship",
+      "Medium cost of failure, every output checked: standard controls",
+      "It is off the grid because email is not AI"
+     ],
+     "answer": 0,
+     "why": "A wrong reminder is a wrong draft, the lowest cost row, but nothing checks it before it goes. The grid allows that with sampling and monitoring. The same autonomy on a credit decision would land in the top right cell."
+    },
+    {
+     "q": "Quillbay moves the reader to a newer model. Which parts of the pack must be touched before the change ships?",
+     "choices": [
+      "None, the pack describes the company, not the model",
+      "Only the AI use policy",
+      "Only the roles page",
+      "The inventory row, the evaluation report, the provider terms sheet and the change log"
+     ],
+     "answer": 3,
+     "why": "A model change can alter accuracy and data terms, so the evaluation is re-run, the terms are re-read, the inventory row is updated and the change is logged. That is the Manage function at work."
+    },
+    {
+     "q": "Why organize the pack around the four NIST functions instead of around the first buyer's questionnaire?",
+     "choices": [
+      "Because NIST certifies companies that use it",
+      "Because buyers, the Treasury's financial services version and some state laws all use it as a reference, so one structure answers many askers",
+      "Because federal law requires every AI vendor to follow it",
+      "Because it is shorter than any questionnaire"
+     ],
+     "answer": 1,
+     "why": "The framework is voluntary. It is not a certificate and not a legal requirement. Its value is that many askers recognize it, so a pack built on it maps onto each new questionnaire with little rework."
+    }
+   ],
+   "practice": "Write the inventory entry for one AI feature or AI tool your company uses, with the twelve fields from the figure. Where you cannot fill a line, write who would know. Count the blanks: that number is how far you are from a pack.",
+   "deeper": [
+    {
+     "label": "NIST AI Risk Management Framework",
+     "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+     "x": "The framework, its profiles and the draft version 2.0"
+    },
+    {
+     "label": "Treasury: AI resources for the financial sector",
+     "url": "https://home.treasury.gov/news/press-releases/sb0401",
+     "x": "The AI Lexicon and the financial services framework"
+    },
+    {
+     "label": "Colorado SB 26-189",
+     "url": "https://leg.colorado.gov/bills/sb26-189",
+     "x": "The documentation duties that apply from 2027"
+    }
+   ]
+  }
+ ]
+}

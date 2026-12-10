@@ -63,7 +63,8 @@ export function evaluate(src, vars = {}) {
 }
 
 const group = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-export const FORMATS = ['usd', 'usd2', 'usdk', 'usdm', 'num', 'num1', 'num2', 'x', 'x1', 'pct', 'pct0', 'pct2', 'days', 'yrs', 'mos', 'text'];
+export const FORMATS = ['usd', 'usd2', 'usd3', 'usd4', 'usdk', 'usdm', 'num', 'num1', 'num2', 'compact', 'tok', 'x', 'x1', 'pct', 'pct0', 'pct2', 'pct3', 'days', 'yrs', 'mos', 'ms', 'sec', 'mins', 'hrs', 'gb', 'sig', 'sig1', 'sig2', 'sig3', 'text'];
+const compact = (a) => (a >= 1e12 ? group(a / 1e12, a >= 1e13 ? 0 : 1) + 'T' : a >= 1e9 ? group(a / 1e9, a >= 1e10 ? 0 : 1) + 'B' : a >= 1e6 ? group(a / 1e6, a >= 1e7 ? 0 : 1) + 'M' : a >= 1e4 ? group(a / 1e3, 0) + 'K' : a >= 1e3 ? group(a / 1e3, 1) + 'K' : group(a, a % 1 ? 1 : 0)).replace(/\.0(?=[KMBT]|$)/, '');
 
 export function fmt(v, kind = 'num') {
   if (kind === 'text') return String(v);
@@ -71,8 +72,22 @@ export function fmt(v, kind = 'num') {
   const n = Number(v); if (!Number.isFinite(n)) return 'n/a';
   const neg = n < 0; const a = Math.abs(n); const wrap = (s) => (neg ? `(${s})` : s);
   switch (kind) {
+    case 'sig': return (neg ? '-' : '') + group(a, a % 1 ? 2 : 0);
+    case 'sig1': return (neg ? '-' : '') + group(a, 1);
+    case 'sig2': return (neg ? '-' : '') + group(a, 2);
+    case 'sig3': return (neg ? '-' : '') + group(a, 3);
     case 'usd': return wrap('$' + group(Math.round(a)));
     case 'usd2': return wrap('$' + group(a, 2));
+    case 'usd3': return wrap('$' + group(a, 3));
+    case 'usd4': return wrap('$' + group(a, 4));
+    case 'compact': return wrap(compact(a));
+    case 'tok': return compact(a) + ' tokens';
+    case 'pct3': return (neg ? '-' : '') + group(a * 100, 3) + '%';
+    case 'ms': return group(a, a < 10 && a % 1 ? 1 : 0) + ' ms';
+    case 'sec': return group(a, a < 10 && a % 1 ? 1 : 0) + ' s';
+    case 'mins': return group(a, a < 10 && a % 1 ? 1 : 0) + ' min';
+    case 'hrs': return group(a, a < 10 && a % 1 ? 1 : 0) + (a === 1 ? ' hour' : ' hours');
+    case 'gb': return a >= 1000 ? group(a / 1000, a >= 1e4 ? 0 : 1) + ' TB' : group(a, a < 10 && a % 1 ? 1 : 0) + ' GB';
     case 'usdk': return wrap('$' + group(Math.round(a / 1000)) + 'K');
     case 'usdm': return wrap('$' + group(a / 1e6, 2) + 'M');
     case 'num1': return wrap(group(a, 1));

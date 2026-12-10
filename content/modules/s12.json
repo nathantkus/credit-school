@@ -1,0 +1,2077 @@
+{
+ "id": "s12",
+ "viz": {
+  "kind": "flow",
+  "title": "From how attackers get in to how people log in",
+  "cap": "Five lessons: the threat, the ideas, then identity in three steps",
+  "nodes": [
+   {
+    "h": "The attacker",
+    "x": "Lesson 1: what they want and the ways in",
+    "tone": "d"
+   },
+   {
+    "h": "The ideas",
+    "x": "Lesson 2: the few principles every defense rests on",
+    "tone": "n"
+   },
+   {
+    "h": "Who are you?",
+    "x": "Lesson 3: passwords, second factors, passkeys, sessions",
+    "tone": "a"
+   },
+   {
+    "h": "What may you do?",
+    "x": "Lesson 4: roles, tenants, admin access, audit logs",
+    "tone": "b"
+   },
+   {
+    "h": "One login",
+    "x": "Lesson 5: single sign-on for enterprise buyers",
+    "tone": "c"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s12-l1",
+   "big": "Attackers are mostly businesses looking for the cheapest way in. List what you hold, who wants it and every door that leads to it. Most breaches start at a handful of ordinary doors.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At its second size Quillbay holds tax returns, bank statements and pay records for 30,000 people. That makes it worth attacking, whatever its size. Security starts with four plain questions, asked in order. Engineers call the written answers a [[threat-model|threat model]]: a short picture of what could go wrong, drawn early, when fixes are cheapest."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Four questions of a threat model",
+     "cap": "Answer them left to right. The rest of this module and the next work on the fourth box",
+     "nodes": [
+      {
+       "h": "What do we hold?",
+       "x": "Assets: client documents, logins, the keys to our systems",
+       "tone": "a"
+      },
+      {
+       "h": "Who wants it?",
+       "x": "Threats: people or events that could cause harm",
+       "tone": "d"
+      },
+      {
+       "h": "How could they reach it?",
+       "x": "Attack surface: every door from outside to the asset",
+       "tone": "c"
+      },
+      {
+       "h": "What stops them?",
+       "x": "Defenses, layered so one failure is not the end",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Every door on one map"
+    },
+    {
+     "t": "p",
+     "x": "The [[attack-surface|attack surface]] is everything an attacker could try. Draw it as a map and follow the arrows that start at the attacker or at a supplier. Most founders think only of the login page. The map shows that staff laptops, the cloud account and suppliers are doors too. An attack that arrives through a supplier is a [[supply-chain-attack|supply chain attack]]."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Quillbay's attack surface at 150 firms",
+     "cap": "Example system. Five arrows are doors: stolen login, flaw, phishing, library and supplier access. All five lead, within a few steps, to the documents",
+     "zones": [
+      {
+       "h": "Outside",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's product",
+       "col": 2,
+       "row": 1,
+       "w": 2,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Quillbay the company",
+       "col": 2,
+       "row": 3,
+       "w": 2,
+       "hgt": 1,
+       "tone": "b"
+      },
+      {
+       "h": "Other companies",
+       "col": 4,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "u",
+       "h": "Users",
+       "x": "Staff and clients sign in",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "x",
+       "h": "Attacker",
+       "x": "Tries every door, mostly by machine",
+       "col": 1,
+       "row": 2,
+       "tone": "d"
+      },
+      {
+       "id": "web",
+       "h": "Login and portal",
+       "x": "Open to the whole internet",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "api",
+       "h": "API and uploads",
+       "x": "Where programs send files and requests",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "data",
+       "h": "Documents and database",
+       "x": "The asset: records of 30,000 clients",
+       "col": 3,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "cloud",
+       "h": "Cloud account",
+       "x": "The console that controls everything",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "staff",
+       "h": "Laptops and email",
+       "x": "Six people, each a way in",
+       "col": 2,
+       "row": 3,
+       "tone": "n"
+      },
+      {
+       "id": "repo",
+       "h": "Code and pipeline",
+       "x": "What ships to production",
+       "col": 3,
+       "row": 3,
+       "tone": "n"
+      },
+      {
+       "id": "sup",
+       "h": "Suppliers",
+       "x": "AI provider, email service, code libraries",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "u",
+       "to": "web",
+       "label": "sign in"
+      },
+      {
+       "from": "x",
+       "to": "web",
+       "label": "stolen login"
+      },
+      {
+       "from": "x",
+       "to": "api",
+       "label": "flaw"
+      },
+      {
+       "from": "x",
+       "to": "staff",
+       "label": "phishing"
+      },
+      {
+       "from": "web",
+       "to": "data"
+      },
+      {
+       "from": "api",
+       "to": "data",
+       "label": "files"
+      },
+      {
+       "from": "staff",
+       "to": "repo",
+       "label": "code"
+      },
+      {
+       "from": "repo",
+       "to": "cloud",
+       "label": "deploys"
+      },
+      {
+       "from": "cloud",
+       "to": "data",
+       "label": "controls"
+      },
+      {
+       "from": "sup",
+       "to": "cloud",
+       "label": "access"
+      },
+      {
+       "from": "sup",
+       "to": "repo",
+       "label": "library"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Who attacks a small company, and why"
+    },
+    {
+     "t": "p",
+     "x": "A small company is rarely chosen by name. It is found. Criminal groups run software that tries known flaws and stolen passwords against every address on the internet, then work on whatever opens. Being small does not hide you. It only means fewer people are watching the doors."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three kinds of trouble",
+     "cap": "Most attackers are not after you by name. They are after anyone with an open door",
+     "cols": [
+      {
+       "h": "Criminals after money",
+       "x": "Organized, patient, run like businesses",
+       "tone": "d",
+       "items": [
+        "Ransomware: lock or copy the data, then demand payment",
+        "Stolen logins, tried by machine against many sites",
+        "Fake payment requests sent by email",
+        "A known flaw, tried on everyone who has not yet fixed it"
+       ]
+      },
+      {
+       "h": "People going through you",
+       "x": "You are a door to your customers",
+       "tone": "c",
+       "items": [
+        "A vendor to banks holds what banks protect",
+        "One flaw in one supplier can reach all of its customers",
+        "A bank asks how you stop this before it buys"
+       ]
+      },
+      {
+       "h": "Insiders and accidents",
+       "x": "No villain needed",
+       "tone": "n",
+       "items": [
+        "A storage folder left open to the internet",
+        "A key pasted into code or chat",
+        "A leaver whose account still works",
+        "A cleanup script run on the wrong system"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The common ways in"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "The first step in a breach, Verizon's 2026 report",
+     "cap": "Verizon Data Breach Investigations Report, published May 2026: a yearly industry study, this edition covering more than 22,000 confirmed breaches. A software flaw now leads. Other first steps make up the rest",
+     "fmt": "pct0",
+     "items": [
+      {
+       "label": "An unfixed software flaw",
+       "v": 0.31,
+       "tone": "d"
+      },
+      {
+       "label": "Phishing",
+       "v": 0.16,
+       "tone": "c"
+      },
+      {
+       "label": "Stolen or misused logins",
+       "v": 0.13,
+       "tone": "c"
+      },
+      {
+       "label": "A made-up story, often by phone",
+       "v": 0.06,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Read the chart as a to-do list. A flaw is a known weakness in software, a [[vulnerability]], and the defense is installing the fix quickly. Verizon says flaws have passed stolen logins for the first time in the report's 19 years. The next two bars both attack a login: [[phishing]], a fake message that tricks someone into handing over a password, and logins already stolen."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "What sits behind those breaches",
+     "cap": "First four tiles: Verizon Data Breach Investigations Report 2026. Last two: IBM Cost of a Data Breach Report 2026, a vendor's yearly study, this edition of 602 breached organizations",
+     "items": [
+      {
+       "v": 0.48,
+       "fmt": "pct0",
+       "label": "involved a third party",
+       "note": "A supplier, vendor or software provider. Up 60% in a year",
+       "tone": "c"
+      },
+      {
+       "v": 0.62,
+       "fmt": "pct0",
+       "label": "involved a human element",
+       "note": "Someone tricked, mistaken or misusing access",
+       "tone": "b"
+      },
+      {
+       "v": 0.48,
+       "fmt": "pct0",
+       "label": "included ransomware",
+       "note": "Up from 44% the year before",
+       "tone": "d"
+      },
+      {
+       "v": 0.55,
+       "fmt": "pct0",
+       "label": "of small and medium business breaches involved a third party",
+       "note": "Higher than the figure for all organizations",
+       "tone": "c"
+      },
+      {
+       "v": "$4.99M",
+       "label": "average cost of a breach",
+       "note": "A record, 12% above the year before",
+       "tone": "n"
+      },
+      {
+       "v": "$6.3M",
+       "label": "average in financial services",
+       "note": "The sector your buyers are in",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Breach",
+      "Year",
+      "The door",
+      "The lesson"
+     ],
+     "rows": [
+      [
+       "MOVEit file transfer",
+       "2023",
+       "A flaw in a supplier's product",
+       "One supplier's bug reached thousands of organizations"
+      ],
+      [
+       "Snowflake customer accounts",
+       "2024",
+       "Old stolen passwords and no second factor",
+       "A password alone is not a lock"
+      ],
+      [
+       "LastPass",
+       "2022",
+       "A senior employee's personal device",
+       "Personal devices are part of the surface"
+      ],
+      [
+       "Okta support system",
+       "2023",
+       "A work password saved in a personal account",
+       "Support tools hold sensitive files too"
+      ],
+      [
+       "Change Healthcare",
+       "2024",
+       "One remote login page with no second factor",
+       "One forgotten door is enough"
+      ]
+     ],
+     "note": "Sources, in row order: an advisory from CISA, the US cybersecurity agency (June 2023), the security firm Mandiant (June 2024), the UK Information Commissioner's Office (December 2025), Okta's own report (November 2023), and testimony to Congress by UnitedHealth Group's chief executive (May 2024). \"Thousands\" for MOVEit rests on a private tally by the security firm Emsisoft, not an official count."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Nine days from one login to ransomware",
+     "x": "On February 12, 2024 criminals logged in to a Change Healthcare remote access page with stolen credentials. The page had no [[mfa|multi-factor login]], a second proof beyond the password. [[ransomware|Ransomware]] followed nine days later, on February 21. This account comes from the May 2024 testimony to Congress of the parent company's chief executive, who told the Senate Finance Committee that the company paid a $22 million ransom."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The numbers as of December 2026",
+     "x": "In Verizon's 2026 report, 69% of ransomware victims did not pay, and the median payment fell to $139,875. IBM's 2026 study of 602 organizations that had a [[data-breach|data breach]] found a malicious attack behind 55% of them, human error behind 23% and an IT failure behind 22%, as reported by the news site Network World. Nearly half had no attacker at all."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Count doors, not villains",
+     "x": "You cannot know who will attack. You can know your doors. Ask your engineer for this map of your own product, then ask of each arrow: what is the lock, and who checks that it is still locked? An arrow nobody can explain is the first job."
+    }
+   ],
+   "terms": [
+    "attack-surface",
+    "threat-model",
+    "vulnerability",
+    "phishing",
+    "ransomware",
+    "mfa",
+    "data-breach",
+    "supply-chain-attack"
+   ],
+   "quiz": [
+    {
+     "q": "Look at the chart of first steps. Quillbay can fund one piece of security work this month. Which one closes the single largest door?",
+     "choices": [
+      "A rule that every password must contain a symbol",
+      "Installing security updates within days of their release",
+      "A longer privacy policy",
+      "Hiding the address of the login page"
+     ],
+     "answer": 1,
+     "why": "An unfixed software flaw is the most common first step, at 31%. Fast updates close it. A symbol rule does little against stolen logins, and a hidden address is found by the same machines that scan everything."
+    },
+    {
+     "q": "An admin page from Quillbay's first year is still online. Nobody uses it. What is the best move?",
+     "choices": [
+      "Leave it, since nobody knows the address",
+      "Add it to next year's outside security test",
+      "Turn it off: an unused door is attack surface with no benefit",
+      "Put a stronger password on it"
+     ],
+     "answer": 2,
+     "why": "Everything reachable from outside is attack surface. Removing an unused door costs nothing and can never fail. A stronger password still leaves a door that must be watched and updated."
+    },
+    {
+     "q": "Ben says: \"We have 150 customers. Nobody would bother attacking us.\" Which reply fits the evidence?",
+     "choices": [
+      "Attackers find open doors by machine, and Quillbay holds records worth stealing",
+      "Right: attackers only go after companies whose names they know",
+      "Right, at least until Quillbay signs its first bank customer",
+      "Small companies hold too little to be worth a ransom demand"
+     ],
+     "answer": 0,
+     "why": "Most attacks are not aimed by name. Verizon counted more than 7,000 confirmed breaches at small and medium businesses in its 2026 report. What matters is an open door and data worth money."
+    },
+    {
+     "q": "On the attack surface map, which door does a perfect login page do nothing to close?",
+     "choices": [
+      "A stolen password tried at the portal",
+      "A client guessing another client's password",
+      "A staff member signing in from a cafe",
+      "A poisoned library arriving through the code pipeline"
+     ],
+     "answer": 3,
+     "why": "The library arrow enters through the suppliers and the pipeline and never touches the login page. The other three all pass through login, where a second factor would help."
+    }
+   ],
+   "practice": "Draw your own product's attack surface on one page. Put what you hold in the middle. Around it, draw every way in: login pages, the API, staff laptops and email, the cloud console, the code pipeline, and each supplier with access. Count the arrows. Circle any door that has only a password on it.",
+   "deeper": [
+    {
+     "label": "Verizon 2026 Data Breach Investigations Report, executive summary",
+     "url": "https://www.verizon.com/business/resources/executivebriefs/2026-dbir-executive-summary.pdf",
+     "x": "The yearly evidence on how breaches start, with a page for finance and one for small businesses"
+    },
+    {
+     "label": "CISA Cyber Guidance for Small Businesses",
+     "url": "https://www.cisa.gov/cyber-guidance-small-businesses",
+     "x": "A short list of actions for the chief executive, the security lead and the IT lead"
+    },
+    {
+     "label": "Security Engineering, by Ross Anderson",
+     "url": "https://www.cl.cam.ac.uk/~rja14/book.html",
+     "x": "The standard textbook on how real systems fail. The author's page offers the chapters to download"
+    }
+   ]
+  },
+  {
+   "id": "s12-l2",
+   "big": "Security has three goals: keep data private, keep it correct, keep it reachable. Four ideas serve them. Give the least access, stack several defenses, check every request, and know which locks are yours.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every security product, audit question and breach report comes back to the same short list of ideas. Learn the list once and you can place any proposal that an engineer or a buyer puts in front of you."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Three goals, shown on Quillbay",
+     "cap": "The definitions follow NIST, the US government's standards institute. A failure of any one of the three is a security failure, and that includes an outage",
+     "corner": "Goal",
+     "xs": [
+      "It means",
+      "A failure at Quillbay",
+      "A main defense"
+     ],
+     "ys": [
+      "Confidentiality",
+      "Integrity",
+      "Availability"
+     ],
+     "cells": [
+      [
+       "Only the right people can see it",
+       {
+        "x": "One firm opens another firm's client file",
+        "tone": "d"
+       },
+       "Access checks and encryption"
+      ],
+      [
+       "Nobody changes or destroys it improperly",
+       {
+        "x": "A checklist item is marked received when it was not",
+        "tone": "d"
+       },
+       "Permissions, a record of every change, backups"
+      ],
+      [
+       "It is there when needed",
+       {
+        "x": "The portal is down the day before the tax deadline",
+        "tone": "d"
+       },
+       "Spare capacity and tested recovery"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Least privilege: shrink what one stolen login can reach"
+    },
+    {
+     "t": "p",
+     "x": "[[least-privilege|Least privilege]] means each person and each program gets only the access its job needs. The reason is arithmetic. Assume any one account will be stolen some day, then count how many clients' records go with it."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Clients exposed by one stolen login, Quillbay at 150 firms",
+     "cap": "Worked from Quillbay's numbers: 30,000 clients across 150 firms is 200 a firm on average. The bottom bar is why standing all-access accounts are dangerous",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "A client's login",
+       "v": 1,
+       "note": "Their own documents only",
+       "tone": "a"
+      },
+      {
+       "label": "A staff login at one firm",
+       "v": 200,
+       "note": "That firm's clients",
+       "tone": "c"
+      },
+      {
+       "label": "A support account that opens any firm",
+       "v": 30000,
+       "note": "Every client of every firm",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Written into the rules your buyers follow",
+     "x": "The federal Safeguards Rule requires a covered financial institution, such as a mortgage lender or a tax preparer, to limit each authorized user's access to only the customer information that user needs for the job. Buyers under rules like this ask the same of their vendors: who at your company can open customer files, and why?"
+    },
+    {
+     "t": "h",
+     "x": "Defense in depth: no single lock is trusted"
+    },
+    {
+     "t": "p",
+     "x": "[[defense-in-depth|Defense in depth]] means stacking independent protections, so an attack missed by one layer is caught by another. No layer is expected to be perfect. The question to ask about any single defense is: what happens when this one fails?"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "Six layers between an attacker and one tax return",
+     "cap": "Each layer assumes the one above it has already failed",
+     "top": "The attacker starts here",
+     "bottom": "The data",
+     "layers": [
+      {
+       "h": "Second factor at login",
+       "x": "A stolen password alone does not get in",
+       "tone": "a"
+      },
+      {
+       "h": "Role check",
+       "x": "A client account cannot use staff screens",
+       "tone": "a"
+      },
+      {
+       "h": "Firm check on every request",
+       "x": "A staff account sees only its own firm",
+       "tone": "b"
+      },
+      {
+       "h": "Encryption of stored files",
+       "x": "A copied disk or backup is unreadable",
+       "tone": "b"
+      },
+      {
+       "h": "Audit log and alerts",
+       "x": "Unusual downloads are noticed and can be traced",
+       "tone": "c"
+      },
+      {
+       "h": "Backups out of reach",
+       "x": "Destroyed or locked data can be restored",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Snowflake customers, 2024: three layers missing at once",
+     "x": "An attacker logged in to customers' Snowflake data accounts with passwords stolen years earlier. About 165 organizations were warned they might be exposed. Mandiant, the security firm that investigated, reported in June 2024 that it found no evidence that Snowflake's own systems were breached. It named three gaps on the customers' side: no [[mfa|second login factor]], passwords never changed (some four years old), and no rule limiting where logins could come from."
+    },
+    {
+     "t": "h",
+     "x": "Zero trust and the shared line"
+    },
+    {
+     "t": "p",
+     "x": "[[zero-trust|Zero trust]] sounds like a product. It is a habit: stop trusting a request because it comes from inside the office or the private network. The second picture is the [[shared-responsibility|shared responsibility]] line from module 8: what the cloud provider secures and what stays with you."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two ways to decide whom to trust",
+     "cap": "Zero trust is NIST's term, from its 2020 guide SP 800-207. Where a request comes from proves nothing, so each request is checked",
+     "cols": [
+      {
+       "h": "Castle and moat",
+       "x": "The older model",
+       "tone": "n",
+       "items": [
+        "One strong wall around the office network",
+        "Inside the wall, everything is trusted",
+        "One stolen laptop or one tricked employee is inside",
+        "Fails once staff, servers and tools are all on the internet"
+       ]
+      },
+      {
+       "h": "Zero trust",
+       "x": "The current model",
+       "tone": "a",
+       "items": [
+        "No user or device is trusted because of where it sits",
+        "Each request proves who is asking before access is given",
+        "The device is checked as well as the person",
+        "Access is narrow and can be withdrawn at once"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The shared responsibility line in a cloud",
+     "cap": "From Amazon Web Services' published model. Module 8 drew this line. Security reviews ask about the right-hand column, because that part is yours",
+     "cols": [
+      {
+       "h": "The provider secures",
+       "x": "Security of the cloud",
+       "tone": "n",
+       "items": [
+        "Buildings",
+        "Hardware",
+        "Networking",
+        "The software that runs its services"
+       ]
+      },
+      {
+       "h": "Split",
+       "x": "Patching, which means installing fixes",
+       "tone": "c",
+       "items": [
+        "The provider patches its own infrastructure",
+        "You patch your own operating systems and applications"
+       ]
+      },
+      {
+       "h": "You secure",
+       "x": "Security in the cloud",
+       "tone": "a",
+       "items": [
+        "Your data",
+        "Who has access, and to what",
+        "Your application's settings"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "One question for any account",
+     "x": "For every person, program and vendor with access, ask: if this were stolen tonight, what could it reach, and what would stop it next? If the answers are \"everything\" and \"nothing\", you have found the work. Remember which side of the cloud line the account sits on. Permissions are always yours."
+    }
+   ],
+   "terms": [
+    "least-privilege",
+    "defense-in-depth",
+    "zero-trust",
+    "shared-responsibility",
+    "mfa"
+   ],
+   "quiz": [
+    {
+     "q": "A Quillbay engineer has a standing account that can open every firm's files \"in case support needs it\". Which idea does this break, and what is the fix?",
+     "choices": [
+      "Availability: add a second server so support is never blocked",
+      "Least privilege: grant access to one firm, for a short time, when a ticket needs it",
+      "Zero trust: move the engineer onto the office network instead",
+      "Integrity: take a backup of the account and its permissions"
+     ],
+     "answer": 1,
+     "why": "The account can reach all 30,000 clients while the job needs one firm at a time. Narrowing the access to the task is least privilege. Moving onto an office network is the castle model, the opposite of zero trust."
+    },
+    {
+     "q": "Reading the stack: an attacker has a staff member's password and has got past the second factor. Which layer now limits the damage to one firm?",
+     "choices": [
+      "Encryption of stored files",
+      "Backups out of reach",
+      "The firm check on every request",
+      "The role check"
+     ],
+     "answer": 2,
+     "why": "The role check passes, because it really is a staff account. The firm check holds that account to its own firm. Encryption of stored files does not stop a signed-in user, since the product decrypts for them."
+    },
+    {
+     "q": "Quillbay leaves a file storage folder readable by anyone, and client files are copied. The cloud provider's systems worked as designed. Whose failure is it under the shared responsibility model?",
+     "choices": [
+      "Quillbay's: access settings are on the customer's side of the line",
+      "The provider's: it stores the files",
+      "Nobody's: the data was encrypted in transit",
+      "Shared equally between the two"
+     ],
+     "answer": 0,
+     "why": "The provider secures its buildings, hardware and services. Who may read your data is a setting you control. The Snowflake thefts followed the same pattern: the gaps were on the customers' side."
+    },
+    {
+     "q": "The portal is unreachable for a day in tax season. No data was seen or changed. Is this a security failure?",
+     "choices": [
+      "No: security is about secrets",
+      "Only if a customer complains",
+      "Only if an attacker caused it",
+      "Yes: availability is one of the three goals"
+     ],
+     "answer": 3,
+     "why": "Confidentiality, integrity and availability are all security goals. Verizon's report defines an incident as an event that compromises any of the three. A buyer's questionnaire will ask about all three."
+    }
+   ],
+   "practice": "List every person and every outside tool that can open customer data in your product today. Next to each, write the job that needs it. Any line where you cannot name the job is access to remove this week.",
+   "deeper": [
+    {
+     "label": "NIST SP 800-207, Zero Trust Architecture",
+     "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+     "x": "The source of the term as buyers use it"
+    },
+    {
+     "label": "AWS shared responsibility model",
+     "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+     "x": "One page, with the diagram that security reviewers have in mind"
+    },
+    {
+     "label": "Mandiant on the Snowflake customer thefts",
+     "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion",
+     "x": "The three missing layers, in the investigators' own words"
+    }
+   ]
+  },
+  {
+   "id": "s12-l3",
+   "big": "Login answers one question: who is this? Passwords are the weakest proof, a second factor helps a great deal, and only proofs tied to the real site, such as passkeys, survive a fake login page.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "[[authentication|Authentication]] is proving who you are. Every other protection depends on it, because a product can only apply your permissions once it knows it is you. Start with the oldest proof, the password, and with what a well-built product keeps on file."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "What a product stores in place of your password",
+     "cap": "From the password storage guidance of OWASP, a nonprofit that publishes web security advice. A stolen database then holds fingerprints, not passwords",
+     "nodes": [
+      {
+       "h": "The password you type",
+       "x": "Sent over an encrypted connection and never saved",
+       "tone": "n"
+      },
+      {
+       "h": "Add a salt",
+       "x": "A random value, different for every user",
+       "tone": "c"
+      },
+      {
+       "h": "Slow one-way hash",
+       "x": "Scrambled slowly on purpose. It cannot be run backwards",
+       "tone": "b"
+      },
+      {
+       "h": "What is stored",
+       "x": "The salt and the fingerprint only",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[hashing|Hashing]] turns the password into a fingerprint that cannot be turned back. The [[salt]] means two people with the same password get different fingerprints, so a ready-made lookup table is useless. The slowness makes every guess cost the attacker more. Your question for an engineer is short: which algorithm hashes our passwords? OWASP's first choice is called Argon2id."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Password rules: old habit against current guidance",
+     "cap": "From the US standards institute NIST: SP 800-63B revision 4, final July 2025. Several rules still seen on sign-up pages are now ruled out",
+     "cols": [
+      {
+       "h": "Ruled out",
+       "x": "A service must not",
+       "tone": "d",
+       "items": [
+        "Demand a capital letter, a number and a symbol",
+        "Force a password change on a schedule",
+        "Use security questions or password hints"
+       ]
+      },
+      {
+       "h": "Required or advised",
+       "x": "A service must or should",
+       "tone": "a",
+       "items": [
+        "At least 15 characters when the password is the only proof",
+        "At least 8 when a second factor is also used",
+        "Check each new password against a list of common and breached ones",
+        "Allow password managers, autofill and pasting",
+        "Limit failed attempts",
+        "Force a change only on evidence of compromise"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "A second factor"
+    },
+    {
+     "t": "p",
+     "x": "[[mfa|Multi-factor authentication]] (MFA) asks for two different kinds of proof: something you know, something you have, or something you are. The kinds are not equal. CISA, the US cybersecurity agency, ranks them."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "Second factors, strongest at the top",
+     "cap": "CISA's ranking, October 2022. Everything below the top layer can be defeated by a convincing fake login page",
+     "top": "Strongest",
+     "bottom": "Weakest",
+     "layers": [
+      {
+       "h": "Passkeys, security keys, smart cards",
+       "x": "Phishing-resistant: the proof is tied to the real site",
+       "tone": "good"
+      },
+      {
+       "h": "App codes, or app prompts with number matching",
+       "x": "A fake page can still ask the user to type the code",
+       "tone": "a"
+      },
+      {
+       "h": "Tap to approve, with no number",
+       "x": "Attackers send prompts until a tired user taps yes",
+       "tone": "warn"
+      },
+      {
+       "h": "Text message or voice codes",
+       "x": "Also fall when a phone number is moved to the attacker's SIM card. CISA calls them a last resort",
+       "tone": "warn"
+      },
+      {
+       "h": "Password only",
+       "x": "Not on the ranking at all. One proof is not multi-factor",
+       "tone": "bad"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "What a second factor buys",
+     "x": "A research paper by Microsoft, published May 2023, studied its own business accounts and measured how far MFA cut the risk of account takeover. The 1,000 is an example",
+     "inputs": [
+      {
+       "id": "attacks",
+       "label": "Takeovers that would succeed with a password alone",
+       "v": 1000,
+       "fmt": "num",
+       "min": 100,
+       "max": 10000,
+       "step": 100,
+       "hint": "Example number"
+      },
+      {
+       "id": "cut",
+       "label": "Risk cut by MFA, all accounts",
+       "v": 0.9922,
+       "fmt": "pct2",
+       "hint": "Microsoft study, 2023"
+      },
+      {
+       "id": "cutLeaked",
+       "label": "Risk cut when the password had already leaked",
+       "v": 0.9856,
+       "fmt": "pct2",
+       "hint": "Microsoft study, 2023"
+      }
+     ],
+     "outs": [
+      {
+       "id": "left",
+       "label": "Takeovers that still succeed with MFA",
+       "f": "attacks * (1 - cut)",
+       "fmt": "num1",
+       "key": true,
+       "expect": 7.8
+      },
+      {
+       "id": "leftLeaked",
+       "label": "Still succeeding if every one of those passwords had already leaked",
+       "f": "attacks * (1 - cutLeaked)",
+       "fmt": "num1",
+       "expect": 14.4
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Why a typed code can be phished and a passkey cannot"
+    },
+    {
+     "t": "p",
+     "x": "[[phishing|Phishing]] is a message that leads you to a fake copy of a login page. A [[passkey]] is a secret key kept on your own device and unlocked by fingerprint, face or PIN. The next two pictures show the same trick against a typed code and against a passkey. In the first, a careful user still loses. In the second there is nothing to type."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A fake login page relays a typed code",
+     "cap": "The user did everything asked of them. The weakness is that a typed secret can be handed to anyone",
+     "actors": [
+      {
+       "id": "u",
+       "h": "User",
+       "tone": "n"
+      },
+      {
+       "id": "f",
+       "h": "Fake site",
+       "tone": "d"
+      },
+      {
+       "id": "r",
+       "h": "Real site",
+       "tone": "a"
+      }
+     ],
+     "steps": [
+      {
+       "from": "f",
+       "to": "u",
+       "x": "An email links to a page that looks like the real login"
+      },
+      {
+       "from": "u",
+       "to": "f",
+       "x": "Types the password, then the six-digit code"
+      },
+      {
+       "from": "f",
+       "to": "r",
+       "x": "Passes both on at once, as if it were the user"
+      },
+      {
+       "from": "r",
+       "to": "f",
+       "x": "Both correct. Here is a session",
+       "dash": true
+      },
+      {
+       "from": "f",
+       "x": "Now signed in as the user"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A passkey answers only the real site",
+     "cap": "The device, not the person, checks the site's name. There is no secret to type, so there is nothing to hand over",
+     "actors": [
+      {
+       "id": "u",
+       "h": "User's device",
+       "tone": "n"
+      },
+      {
+       "id": "r",
+       "h": "Real site",
+       "tone": "a"
+      },
+      {
+       "id": "f",
+       "h": "Fake site",
+       "tone": "d"
+      }
+     ],
+     "steps": [
+      {
+       "from": "u",
+       "to": "r",
+       "x": "Opens the real site and asks to sign in"
+      },
+      {
+       "from": "r",
+       "to": "u",
+       "x": "Sends a one-time challenge",
+       "dash": true
+      },
+      {
+       "from": "u",
+       "x": "Fingerprint or face unlocks the key, which signs the challenge"
+      },
+      {
+       "from": "u",
+       "to": "r",
+       "x": "Signed answer. The secret key never leaves the device"
+      },
+      {
+       "from": "f",
+       "to": "u",
+       "x": "A fake site asks for the same thing",
+       "dash": true
+      },
+      {
+       "from": "u",
+       "x": "No key exists for that site's name. Nothing is sent"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Passkeys as of December 2026",
+     "x": "The FIDO Alliance, the industry group behind passkeys, estimates that 5 billion are in use. Among services reporting to its Passkey Index, 36% of successful sign-ins used a passkey in 2026, up from 26% in 2025, and passkey sign-ins succeeded 93% of the time against 78% for traditional MFA. Synced passkeys copy across a user's devices. Device-bound ones, such as hardware security keys, never leave one device."
+    },
+    {
+     "t": "h",
+     "x": "After login: the session"
+    },
+    {
+     "t": "p",
+     "x": "Nobody logs in on every click. After one successful login the server hands the browser a [[session]] marker, usually in a [[cookie]], or hands a program an [[access-token|access token]]. Each later request shows it. It works like a wristband at an event: whoever holds it is you until it expires."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The wristband, read line by line",
+     "cap": "Example. Two things to ask about: how long it lasts, and whether the server can cancel it",
+     "lang": "HTTP response, then a later request",
+     "lines": [
+      "HTTP/2 200",
+      {
+       "x": "Set-Cookie: session=8f3a61c0...;",
+       "note": "The marker. Long and random, so it cannot be guessed",
+       "tone": "a"
+      },
+      {
+       "x": "  Secure; HttpOnly;",
+       "note": "Sent only over HTTPS, and hidden from scripts on the page",
+       "tone": "b"
+      },
+      {
+       "x": "  Max-Age=28800",
+       "note": "Expires after 8 hours, one working day",
+       "tone": "c"
+      },
+      "",
+      "GET /clients/418/checklist HTTP/2",
+      {
+       "x": "Cookie: session=8f3a61c0...",
+       "note": "Every later request shows it. No password, no second factor",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Okta, 2023: stolen wristbands",
+     "x": "Okta's own report of November 2023 says an attacker had access to its customer support system from September 28 to October 17, 2023. Files belonging to 134 customers were opened. Some held session tokens, and those were used to take over the live sessions of 5 customers. A stolen session skips the password and the second factor, which is why sessions need short lives and a way to cancel them."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for your own login",
+     "x": "Ask your engineer: can a customer require a second factor for all its users, and can they use passkeys? How long does a session last, and can we end every session for one user at once? Could anyone, including us, ever read a customer's password? The last answer must be no."
+    }
+   ],
+   "terms": [
+    "authentication",
+    "hashing",
+    "salt",
+    "mfa",
+    "passkey",
+    "phishing",
+    "session",
+    "cookie",
+    "access-token"
+   ],
+   "quiz": [
+    {
+     "q": "A bank asks which second factor Quillbay's staff use on the cloud console. Which answer is the only one that resists a fake login page?",
+     "choices": [
+      "A code sent by text message",
+      "A six-digit code from an authenticator app",
+      "A hardware security key or a passkey",
+      "A push prompt with a tap to approve"
+     ],
+     "answer": 2,
+     "why": "Only a proof tied to the real site's name is phishing-resistant. A code from an app is better than a text message, but a fake page can still ask the user to type it and pass it on."
+    },
+    {
+     "q": "An attacker copies Quillbay's database. Passwords were stored as salted, slow hashes. What does the attacker hold?",
+     "choices": [
+      "Every user's password in plain text",
+      "Fingerprints that must be guessed one password at a time, slowly",
+      "Nothing of any use, ever",
+      "The passwords, once the decryption key is found"
+     ],
+     "answer": 1,
+     "why": "A hash has no key and cannot be reversed, so there is nothing to decrypt. The attacker can only guess and compare, and the salt and the slow hash make each guess costly. Short, common passwords can still fall, which is why length matters."
+    },
+    {
+     "q": "A staff user at Alder & Finch typed her password and app code into a fake page an hour ago. Her password has now been changed. What else must happen?",
+     "choices": [
+      "Nothing more: the six-digit code expired within a minute",
+      "Switch her account from app codes to text message codes",
+      "Watch her account for a week to see whether anything odd appears",
+      "End all her live sessions, because a session already issued keeps working"
+     ],
+     "answer": 3,
+     "why": "The fake site used the password and code at once and received a session. Changing the password does not cancel that session. The server has to end it."
+    },
+    {
+     "q": "Your sign-up page forces a symbol and a new password every 90 days. A security reviewer objects. Why?",
+     "choices": [
+      "Current NIST guidance rules out both and asks for length instead",
+      "The rules are too weak: changes should be forced every 30 days",
+      "Symbols in a password stop password managers from working",
+      "Only banks and insurers are allowed to set password rules"
+     ],
+     "answer": 0,
+     "why": "NIST's 2025 guidance says services must not impose composition rules or scheduled changes. It asks for long passwords, a blocklist check, and a forced change only when there is evidence of compromise."
+    }
+   ],
+   "practice": "Sign in to the three tools that could hurt your company most if taken over: email, the cloud console and the code host. For each, write down which second factor is switched on and where it sits on the ranking. Move any that use text messages, or nothing, to a passkey or a security key this week.",
+   "deeper": [
+    {
+     "label": "NIST SP 800-63B revision 4",
+     "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+     "x": "The source text for current password and multi-factor rules"
+    },
+    {
+     "label": "CISA fact sheet on phishing-resistant MFA",
+     "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf",
+     "x": "The ranking in this lesson, with the reason for each step"
+    },
+    {
+     "label": "FIDO Alliance on passkeys",
+     "url": "https://fidoalliance.org/passkeys/",
+     "x": "How passkeys work and the difference between synced and device-bound ones"
+    }
+   ]
+  },
+  {
+   "id": "s12-l4",
+   "big": "Knowing who someone is does not say what they may do. Every request needs a second check: may this person touch this exact record? Missing that check sits at the top of the standard list of web security risks.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "[[authorization|Authorization]] is the decision that comes after [[authentication]], the login: what may this known person see and do? In a product that serves many firms it has two parts. What kind of user is this, and whose data is this?"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Who may do what in Quillbay",
+     "cap": "Roles down the side, what they can reach across the top. One table like this is the whole permission design",
+     "corner": "Role",
+     "xs": [
+      "One client's documents",
+      "All clients of the firm",
+      "Invite and remove staff",
+      "Another firm's data"
+     ],
+     "ys": [
+      "Client",
+      "Staff",
+      "Firm admin",
+      "Quillbay support"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Own only",
+        "tone": "a"
+       },
+       "No",
+       "No",
+       {
+        "x": "Never",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       "No",
+       {
+        "x": "Never",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Never",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "On approval",
+        "tone": "warn"
+       },
+       {
+        "x": "On approval",
+        "tone": "warn"
+       },
+       "No",
+       {
+        "x": "One firm at a time, logged",
+        "tone": "warn"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Granting permissions to roles, then giving each user a role, is called [[rbac|role-based access control]] (RBAC). It keeps access easy to review: you read four rows, not 31,200 users. The last column matters most. No customer role may ever cross from one firm, one [[tenant]], to another. Keeping them apart is called [[tenant-isolation|tenant isolation]]."
+    },
+    {
+     "t": "h",
+     "x": "The check that goes missing"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Two checks on every request",
+     "cap": "Step 2 is authentication. Steps 3 to 5 are authorization. A product that leaves the firm out of step 3 hands over any document whose number is asked for",
+     "actors": [
+      {
+       "id": "b",
+       "h": "Staff browser",
+       "tone": "n"
+      },
+      {
+       "id": "a",
+       "h": "App server",
+       "tone": "a"
+      },
+      {
+       "id": "d",
+       "h": "Database",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "b",
+       "to": "a",
+       "x": "Open document 9917, with my session cookie"
+      },
+      {
+       "from": "a",
+       "x": "Check 1: whose session? A staff user at Alder & Finch"
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "x": "Fetch document 9917 only if it belongs to Alder & Finch"
+      },
+      {
+       "from": "d",
+       "to": "a",
+       "x": "No such document for that firm",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "x": "Check 2 fails: the document is another firm's"
+      },
+      {
+       "from": "a",
+       "to": "b",
+       "x": "404 Not found. Nothing about the document leaks",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "The same table with and without the firm filter",
+     "cap": "Example rows. Every row carries its firm. The filter is one short condition, and leaving it off one query is the whole bug",
+     "rows": [
+      {
+       "h": "Documents table",
+       "x": "Three firms share it",
+       "chips": [
+        {
+         "x": "9915",
+         "sub": "Firm A",
+         "tone": "a"
+        },
+        {
+         "x": "9916",
+         "sub": "Firm B",
+         "tone": "c"
+        },
+        {
+         "x": "9917",
+         "sub": "Firm B",
+         "tone": "c"
+        },
+        {
+         "x": "9918",
+         "sub": "Firm A",
+         "tone": "a"
+        },
+        {
+         "x": "9919",
+         "sub": "Firm C",
+         "tone": "b"
+        },
+        {
+         "x": "9920",
+         "sub": "Firm A",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "Query with the firm filter",
+       "x": "A staff user at Firm A can reach only Firm A",
+       "chips": [
+        {
+         "x": "9915",
+         "sub": "Firm A",
+         "tone": "a"
+        },
+        {
+         "x": "9918",
+         "sub": "Firm A",
+         "tone": "a"
+        },
+        {
+         "x": "9920",
+         "sub": "Firm A",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "Query without it",
+       "x": "The same user can reach the red rows too",
+       "chips": [
+        {
+         "x": "9915",
+         "sub": "Firm A",
+         "tone": "a"
+        },
+        {
+         "x": "9916",
+         "sub": "Firm B",
+         "tone": "bad"
+        },
+        {
+         "x": "9917",
+         "sub": "Firm B",
+         "tone": "bad"
+        },
+        {
+         "x": "9918",
+         "sub": "Firm A",
+         "tone": "a"
+        },
+        {
+         "x": "9919",
+         "sub": "Firm C",
+         "tone": "bad"
+        },
+        {
+         "x": "9920",
+         "sub": "Firm A",
+         "tone": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A hidden button is not a lock",
+     "x": "Hiding a menu item from a role only changes the screen. Anyone can send a request without using your screens, so the check must run on the server, on every request."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Top of both lists",
+     "x": "As of December 2026 the current [[owasp-top-10|OWASP Top 10]], the standard list of the most serious web security risks, is the 2025 edition, and its first entry is Broken Access Control. A separate 2023 list for APIs, the entry points that programs call, starts the same way: an API hands over a record by its ID without checking that the caller owns it."
+    },
+    {
+     "t": "h",
+     "x": "Admin access and the record of it"
+    },
+    {
+     "t": "p",
+     "x": "The riskiest accounts are your own. An engineer or support person who can open any firm's data is the long bar from lesson 2. The usual fix is [[least-privilege|least privilege]] applied to yourselves: that power stays switched off until a specific job needs it."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "How support opens a customer's file",
+     "cap": "A common pattern. Nobody at the vendor holds standing access to customer data",
+     "nodes": [
+      {
+       "h": "A ticket",
+       "x": "The firm asks for help with one client's file",
+       "tone": "n"
+      },
+      {
+       "h": "A request",
+       "x": "The engineer asks for access to that firm and gives the ticket number",
+       "tone": "c"
+      },
+      {
+       "h": "Approval",
+       "x": "A second person approves",
+       "tone": "b"
+      },
+      {
+       "h": "A short window",
+       "x": "Access to one firm, ending by itself after an hour",
+       "tone": "a"
+      },
+      {
+       "h": "The record",
+       "x": "Every file opened is written to the audit log",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "Six lines of an audit log",
+     "cap": "Example. Who, what, which record, when and from where. A firm can export the lines about its own data",
+     "lang": "Audit log",
+     "lines": [
+      {
+       "x": "2026-03-09T14:02:11Z  user=priya.nair@quillbay.example",
+       "note": "Who and when, in one shared clock",
+       "tone": "a"
+      },
+      {
+       "x": "  action=support_access.granted  firm=alder-finch",
+       "note": "What happened, and to which firm",
+       "tone": "c"
+      },
+      {
+       "x": "  approved_by=maya.okafor  ticket=4471  expires=15:02Z",
+       "note": "Who approved, why, and when it ends",
+       "tone": "c"
+      },
+      "2026-03-09T14:03:40Z  user=priya.nair@quillbay.example",
+      {
+       "x": "  action=document.viewed  doc=9918  ip=198.51.100.24",
+       "note": "Each file opened is its own line",
+       "tone": "b"
+      },
+      {
+       "x": "2026-03-09T15:02:00Z  action=support_access.expired",
+       "note": "Ended by the system, not by memory",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Logging is written into the rules",
+     "x": "The federal Safeguards Rule requires covered financial institutions to monitor and log the activity of authorized users, and to detect unauthorized access to customer information. An [[audit-log|audit log]] is how you and your customer answer the question every incident starts with: who saw what?"
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for the test, not the promise",
+     "x": "Ask your engineer: where in the code is the firm check, and is it in one shared place or repeated in every query? Is there an automated test that signs in as Firm A and tries to open Firm B's records? A shared check with a test is the answer you want."
+    }
+   ],
+   "terms": [
+    "authorization",
+    "authentication",
+    "rbac",
+    "tenant",
+    "tenant-isolation",
+    "audit-log",
+    "owasp-top-10",
+    "least-privilege"
+   ],
+   "quiz": [
+    {
+     "q": "A tester signs in as a client and changes the number at the end of a document address. Another client's W-2 opens. Which check is missing?",
+     "choices": [
+      "Authentication: the tester was never properly logged in",
+      "Encryption at rest: the stored file was not scrambled",
+      "Authorization: the server never asked whether this user may open that record",
+      "Password rules: the other client's password was too short"
+     ],
+     "answer": 2,
+     "why": "The tester was logged in correctly, so authentication worked. The server fetched a record by its number without checking ownership. That is broken access control, the first entry on the OWASP list."
+    },
+    {
+     "q": "In the role table, which cell should a bank's reviewer study hardest?",
+     "choices": [
+      "Client, one client's documents",
+      "Quillbay support, another firm's data",
+      "Firm admin, invite and remove staff",
+      "Staff, all clients of the firm"
+     ],
+     "answer": 1,
+     "why": "A vendor's own staff reaching across customers is the widest access in the system. The reviewer wants to see that it needs approval, is limited to one firm and a short time, and is logged."
+    },
+    {
+     "q": "A firm says a staff member who left last month may have looked at client files before leaving. What lets Quillbay answer with facts?",
+     "choices": [
+      "The audit log, which lists every file that account opened",
+      "The password database, which shows when she last signed in",
+      "The role table, which shows what staff are allowed to open",
+      "The cloud bill, which shows how much data was downloaded"
+     ],
+     "answer": 0,
+     "why": "The role table says what the account could do. Only the audit log says what it did. Without one, the honest answer is \"we do not know\", which is the worst answer to give a customer."
+    },
+    {
+     "q": "Priya proposes one shared piece of code that adds the firm filter to every database query, so that no engineer writes it by hand. Why is that safer?",
+     "choices": [
+      "It makes every database query run noticeably faster",
+      "It removes the need for users to log in at all",
+      "It encrypts each firm's rows with a separate key",
+      "A check written once cannot be forgotten on query number 300"
+     ],
+     "answer": 3,
+     "why": "Broken access control is nearly always one forgotten check among hundreds of correct ones. Putting the check in one place that every query passes through removes the chance to forget."
+    }
+   ],
+   "practice": "Draw your product's role table: roles down the side, the five most sensitive actions across the top. Fill in every cell. Then ask your engineer which cells are enforced by code on the server and which only by hiding a button on the screen.",
+   "deeper": [
+    {
+     "label": "OWASP Top 10:2025",
+     "url": "https://top10.owasp.org/2025",
+     "x": "Read the page for A01, Broken Access Control"
+    },
+    {
+     "label": "OWASP API Security Top 10, 2023 edition",
+     "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10",
+     "x": "The first, third and fifth entries are all missing permission checks"
+    },
+    {
+     "label": "NIST on role-based access control",
+     "url": "https://csrc.nist.gov/projects/role-based-access-control",
+     "x": "Where the idea of roles came from and why it lowers the cost of managing access"
+    }
+   ]
+  },
+  {
+   "id": "s12-l5",
+   "big": "With single sign-on, your product stops checking passwords for a customer's staff. It trusts a signed statement from the customer's own login system. Large buyers require it because it puts access back in their hands.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Harlow Regional Bank uses a great many tools. Dale Whitcombe, its security officer, will not accept one more password that his team cannot see, cannot protect with the bank's own second factor, and cannot switch off the day someone leaves. [[sso|Single sign-on]] (SSO) is what he asks for."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "One login system, many products",
+     "cap": "Example. The bank's identity provider performs every login. Quillbay never sees a bank password",
+     "zones": [
+      {
+       "h": "Harlow Regional Bank",
+       "col": 1,
+       "row": 1,
+       "w": 2,
+       "hgt": 3,
+       "tone": "b"
+      },
+      {
+       "h": "Vendors",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "a"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "emp",
+       "h": "Bank employee",
+       "x": "Signs in once",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "idp",
+       "h": "Identity provider",
+       "x": "The bank's own login, with its second factor",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "hr",
+       "h": "HR system",
+       "x": "Says who works here",
+       "col": 2,
+       "row": 3,
+       "tone": "n"
+      },
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "x": "Trusts the signed statement",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "o1",
+       "h": "Email and files",
+       "x": "Same login",
+       "col": 3,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "o2",
+       "h": "Other vendor tools",
+       "x": "Same login",
+       "col": 3,
+       "row": 3,
+       "tone": "n"
+      }
+     ],
+     "edges": [
+      {
+       "from": "emp",
+       "to": "idp",
+       "label": "login"
+      },
+      {
+       "from": "hr",
+       "to": "idp",
+       "label": "who is staff"
+      },
+      {
+       "from": "idp",
+       "to": "q",
+       "label": "vouches"
+      },
+      {
+       "from": "idp",
+       "to": "o1",
+       "label": "vouches"
+      },
+      {
+       "from": "idp",
+       "to": "o2",
+       "label": "vouches"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The [[identity-provider|identity provider]] is the system that logs users in and vouches for them to other products. Two standards carry that statement to your product: [[saml|SAML]] and [[oidc|OpenID Connect]]. They do the same job with different messages, and a vendor selling to large firms usually supports both. A third, [[oauth|OAuth]], sits under the second and is about permission, not login."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A SAML login, step by step",
+     "cap": "SAML is the older standard, and one that large IT teams often ask for by name. The browser carries the signed statement, and Quillbay never sees a password",
+     "actors": [
+      {
+       "id": "u",
+       "h": "Browser",
+       "tone": "n"
+      },
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      },
+      {
+       "id": "i",
+       "h": "Identity provider",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "u",
+       "to": "q",
+       "x": "Opens Quillbay and types a work email address"
+      },
+      {
+       "from": "q",
+       "to": "u",
+       "x": "That address uses single sign-on. Go to the bank's login",
+       "dash": true
+      },
+      {
+       "from": "u",
+       "to": "i",
+       "x": "Asks to sign in for Quillbay"
+      },
+      {
+       "from": "i",
+       "x": "Checks password and second factor, by the bank's rules"
+      },
+      {
+       "from": "i",
+       "to": "u",
+       "x": "Signed statement: this is a named employee in the Tax group",
+       "dash": true
+      },
+      {
+       "from": "u",
+       "to": "q",
+       "x": "Hands over the signed statement"
+      },
+      {
+       "from": "q",
+       "x": "Checks the bank's signature on the statement, then starts a session"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "OpenID Connect, behind a \"Sign in with\" button",
+     "cap": "OpenID Connect (OIDC) is a login layer on top of OAuth. The ID token says who the user is. The access token, which is plain OAuth, says what the app may fetch",
+     "actors": [
+      {
+       "id": "u",
+       "h": "Browser",
+       "tone": "n"
+      },
+      {
+       "id": "a",
+       "h": "App",
+       "tone": "a"
+      },
+      {
+       "id": "p",
+       "h": "Login provider",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "u",
+       "to": "a",
+       "x": "Clicks \"Sign in with\" the provider"
+      },
+      {
+       "from": "a",
+       "to": "u",
+       "x": "Sends the browser to the provider",
+       "dash": true
+      },
+      {
+       "from": "u",
+       "to": "p",
+       "x": "Signs in there and agrees to share name and email"
+      },
+      {
+       "from": "p",
+       "to": "u",
+       "x": "Sends back a one-time code",
+       "dash": true
+      },
+      {
+       "from": "u",
+       "to": "a",
+       "x": "Passes the code along"
+      },
+      {
+       "from": "a",
+       "to": "p",
+       "x": "Swaps the code for tokens, proving it is the real app"
+      },
+      {
+       "from": "p",
+       "to": "a",
+       "x": "ID token: who this is. Access token: what the app may fetch",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Four standards, four jobs",
+     "cap": "Buyers use these names as shorthand. Each one answers a different question",
+     "cols": [
+      {
+       "h": "SAML",
+       "x": "Who is this? The older way",
+       "tone": "b",
+       "items": [
+        "The identity provider vouches, the product accepts",
+        "A signed statement carried by the browser",
+        "Common in large organizations"
+       ]
+      },
+      {
+       "h": "OpenID Connect",
+       "x": "Who is this? The newer way",
+       "tone": "a",
+       "items": [
+        "A signed ID token",
+        "Built on top of OAuth 2.0",
+        "Behind most \"Sign in with\" buttons"
+       ]
+      },
+      {
+       "h": "OAuth 2.0",
+       "x": "What may this app do?",
+       "tone": "c",
+       "items": [
+        "Limited access to an account, with no password shared",
+        "About permission, not login",
+        "Example: let Quillbay read one folder of a firm's cloud drive"
+       ]
+      },
+      {
+       "h": "SCIM",
+       "x": "Who should have an account?",
+       "tone": "d",
+       "items": [
+        "Creates, updates and removes users automatically",
+        "Driven by the customer's identity provider",
+        "Closes the gap when someone leaves"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The part buyers care about most: leavers"
+    },
+    {
+     "t": "p",
+     "x": "Single sign-on decides who can log in today. It does not by itself create accounts for new joiners or close them for leavers, which is called [[offboarding]]. The whole job is called provisioning, and when it is done by hand, accounts outlive the people who held them."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "The day an employee leaves the bank",
+     "cap": "Example times. With automatic provisioning the bank makes one change and every vendor account closes. Without it, each vendor has to be told",
+     "items": [
+      {
+       "when": "9:00",
+       "h": "HR marks the employee as left",
+       "x": "One change, in the bank's own system",
+       "tone": "n"
+      },
+      {
+       "when": "9:01",
+       "h": "The identity provider disables the login",
+       "x": "Single sign-on now refuses every product",
+       "tone": "b"
+      },
+      {
+       "when": "9:02",
+       "h": "A SCIM message reaches Quillbay",
+       "x": "The account is deactivated and its sessions end",
+       "tone": "a"
+      },
+      {
+       "when": "Without SCIM",
+       "h": "The Quillbay account lingers",
+       "x": "The account, its live sessions and any tokens stay until a person remembers to remove them",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Old logins that still worked",
+     "x": "In the 2024 Snowflake thefts, the security firm Mandiant found that some of the passwords the attacker used had been stolen four years earlier. They still worked because nobody had changed them or switched the accounts off. Automatic provisioning, through the standard called [[scim|SCIM]], exists so that removing a person in one place removes them everywhere."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The SSO tax",
+     "x": "Vendors often sell single sign-on only in a premium tier with a minimum number of users. The practice is known as the SSO tax. CISA, the US cybersecurity agency, describes single sign-on as part of basic security hygiene, and in June 2024 it asked software makers to include it in the basic product at no extra charge. Set your own pricing knowing that position."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Rent the plumbing, own the decisions",
+     "x": "Do not build SAML yourself. Login services and libraries speak SAML, OpenID Connect and SCIM for you, and module 17 covers buying over building. Your decisions are which plan includes single sign-on, whether a customer can force it for every user, and what happens to an account when SCIM says the person has gone."
+    }
+   ],
+   "terms": [
+    "sso",
+    "identity-provider",
+    "saml",
+    "oidc",
+    "oauth",
+    "scim",
+    "offboarding"
+   ],
+   "quiz": [
+    {
+     "q": "In the SAML picture, where is the bank employee's password checked?",
+     "choices": [
+      "At the bank's identity provider only",
+      "At Quillbay, which keeps a copy of it",
+      "In the browser, before anything is sent",
+      "At both places, for extra safety"
+     ],
+     "answer": 0,
+     "why": "The identity provider performs the login and sends a signed statement. Quillbay checks the signature and never receives the password. That is the point: the bank's own rules and second factor apply."
+    },
+    {
+     "q": "A prospect asks: \"Do you support SCIM?\" What are they really asking?",
+     "choices": [
+      "Whether client data is encrypted while it is stored",
+      "Whether you hold a current SOC 2 Type II report",
+      "Whether their identity provider can create and remove your accounts",
+      "Whether staff can sign in with a text message code"
+     ],
+     "answer": 2,
+     "why": "SCIM is the provisioning standard. The buyer wants a leaver's account in your product to close without anyone at either company having to remember."
+    },
+    {
+     "q": "Quillbay adds a button that lets a firm connect its cloud drive so Quillbay can read one folder. Which standard is this, and what must the user never be asked for?",
+     "choices": [
+      "SAML, and the user's email address",
+      "SCIM, and the folder name",
+      "OpenID Connect, and the firm's name",
+      "OAuth, and the password to the drive"
+     ],
+     "answer": 3,
+     "why": "OAuth grants limited access to an account without sharing the password. It is about what an app may do. A product that asks for the drive password itself has skipped the standard and taken full control of the account."
+    },
+    {
+     "q": "Harlow Regional Bank requires its own second factor on every tool. Suppose Quillbay offered only its own password login with an app code. What is the likely result?",
+     "choices": [
+      "The bank accepts, since an app code is a second factor",
+      "The deal stalls until Quillbay supports the bank's single sign-on",
+      "The bank asks Quillbay to send codes by text message",
+      "The bank shares its passwords with Quillbay"
+     ],
+     "answer": 1,
+     "why": "The bank wants its own login system to perform the login, with its own rules, and to cut off leavers in one place. A separate Quillbay password, however well protected, is outside the bank's control."
+    }
+   ],
+   "practice": "Open the admin settings of the identity system your own company uses for email. Find the list of apps connected through single sign-on. Then write down three tools your team still logs in to with a separate password. Those three are your own leaver gap.",
+   "deeper": [
+    {
+     "label": "CISA on why small businesses do not deploy single sign-on",
+     "url": "https://www.cisa.gov/news-events/news/why-smbs-dont-deploy-single-sign-sso",
+     "x": "The agency's case against the SSO tax, from June 2024"
+    },
+    {
+     "label": "OAuth 2.0, RFC 6749",
+     "url": "https://www.rfc-editor.org/rfc/rfc6749",
+     "x": "The first two pages define the four roles in plain terms"
+    },
+    {
+     "label": "SCIM protocol, RFC 7644",
+     "url": "https://www.rfc-editor.org/rfc/rfc7644",
+     "x": "The standard for creating and removing accounts in another system"
+    }
+   ]
+  }
+ ]
+}

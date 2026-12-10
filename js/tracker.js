@@ -14,6 +14,13 @@ function live(app, cls, build) {
   paint(); return host;
 }
 const allIds = (app) => app.S.lessons.map((l) => l.id);
+// Tracker and plan show one school at a time. These tabs switch it.
+const schoolTabs = (app) => app.h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'School' }, app.S.schools.map((s) => app.h('button', { class: 'tab', role: 'tab', type: 'button', 'aria-selected': String(s.id === app.S.school), onclick: () => app.switchSchool(s.id) }, s.name)));
+// Everyone across all three schools, one meter each.
+function overview(app) { const { h, S, store } = app; const ppl = app.people();
+  return h('div', { class: 'card overview' }, h('div', { class: 'ov-row ov-head' }, h('span'), S.schools.map((s) => h('b', { class: `t-${s.tone}` }, h('i', { class: 'sw' }), ' ' + s.name))),
+    ppl.map((p) => h('div', { class: 'ov-row' }, h('div', { class: 'row' }, h('div', { class: `avatar t-${p.tone}` }, initials(p.name)), h('b', null, p.name)), S.schools.map((s) => { const ids = s.lessons.map((l) => l.id); const d = store.doneCount(ids, p.data);
+      return h('div', { class: `t-${s.tone}` }, h('div', { class: 'row between small' }, h('span', { class: 'num' }, `${d} of ${ids.length}`), h('span', { class: 'muted num' }, pct(d, ids.length) + '%')), h('div', { class: 'meter' }, h('i', { style: { width: pct(d, ids.length) + '%' } }))); })))); }
 function quizAvg(app, who) { let s = 0, n = 0; for (const l of Object.values(who.lessons)) if (l.quiz && l.quiz.of) { s += l.quiz.score / l.quiz.of; n++; } return n ? Math.round((s / n) * 100) : null; }
 function minutesLeft(app, who) { return app.S.lessons.filter((l) => !app.store.isDone(l.id, who)).reduce((a, l) => a + (l.min || 10), 0); }
 
@@ -24,9 +31,9 @@ export function trackerPage(app) {
     const ppl = app.people(); const ids = allIds(app); const total = ids.length;
     const cards = ppl.map((p) => { const d = store.doneCount(ids, p.data); const q = quizAvg(app, p.data); const nx = app.nextLesson(p.data); const st = store.streak(p.data);
       return h('div', { class: `card stat t-${p.tone}` }, h('div', { class: 'row', style: { marginBottom: '14px' } }, h('div', { class: 'avatar' }, initials(p.name)), h('b', { style: { margin: 0, color: 'var(--ink)' } }, p.name + (p.me && p.name !== 'You' ? ' (you)' : ''))),
-        h('em', null, `${d} of ${total}`), h('b', null, `lessons done, ${pct(d, total)}% of the course`), h('div', { class: 'meter', style: { margin: '14px 0' } }, h('i', { style: { width: pct(d, total) + '%' } })),
+        h('em', null, `${d} of ${total}`), h('b', null, `lessons done, ${pct(d, total)}% of the ${S.sch.name} school`), h('div', { class: 'meter', style: { margin: '14px 0' } }, h('i', { style: { width: pct(d, total) + '%' } })),
         h('div', { class: 'small muted' }, st ? `${st} day streak` : 'No streak yet', q === null ? '' : `, quiz average ${q}%`, `, ${app.hrs(minutesLeft(app, p.data))} left`),
-        nx ? h('div', { class: 'small', style: { marginTop: '8px' } }, p.me ? h('a', { href: `#/l/${nx.id}` }, `Next: ${nx.title}`) : `On: ${nx.title}`) : h('div', { class: 'small', style: { marginTop: '8px' } }, 'Finished the course')); });
+        nx ? h('div', { class: 'small', style: { marginTop: '8px' } }, p.me ? h('a', { href: `#/l/${nx.id}` }, `Next: ${nx.title}`) : `On: ${nx.title}`) : h('div', { class: 'small', style: { marginTop: '8px' } }, 'Finished this school')); });
 
     // lessons finished, week by week
     const first = Math.min(...ppl.map((p) => Math.min(...Object.values(p.data.lessons).filter((l) => l.done).map((l) => l.done), Infinity)));
@@ -55,6 +62,8 @@ export function trackerPage(app) {
         h('div', { class: 'row' }, got.length ? got.map((p) => h('div', { class: `avatar t-${p.tone}`, title: p.name }, initials(p.name))) : h('span', { class: 'small muted num' }, `${mine} of ${upto.length}`))); });
 
     return [h('div', { class: 'page-head' }, h('h1', null, 'Tracker'), h('p', null, ppl.length > 1 ? 'Where everyone stands, lesson by lesson' : 'Where you stand, lesson by lesson. Turn on shared progress in Settings to see a teammate here too')),
+      h('section', { class: 'section' }, h('h2', null, 'All three schools'), overview(app)),
+      h('h2', { style: { marginBottom: '14px' } }, `${S.sch.name} school`), schoolTabs(app),
       h('div', { class: 'track-top' }, cards),
       h('section', { class: 'section' }, h('h2', null, 'Pace'), chart),
       h('section', { class: 'section' }, h('h2', null, 'Study days'), h('div', { class: 'grid g2' }, ppl.map(heat))),
@@ -87,7 +96,8 @@ export function planPage(app) {
   const rng = h('input', { type: 'range', min: 1, max: 30, step: 1, value: me.perWeek || 6, id: 'pace', style: { flex: '1', minWidth: '200px' } });
   rng.addEventListener('input', () => { out.textContent = rng.value; }); rng.addEventListener('change', () => store.setPace(rng.value));
   const preset = (n, label) => h('button', { class: 'btn btn-sm', type: 'button', onclick: () => { rng.value = n; out.textContent = n; store.setPace(n); } }, label);
-  return h('div', { class: 'page enter' }, h('div', { class: 'page-head' }, h('h1', null, 'Study plan'), h('p', null, 'Pick how many lessons you can finish in a week. The plan below moves with it, and with every lesson you finish.')),
+  return h('div', { class: 'page enter' }, h('div', { class: 'page-head' }, h('h1', null, 'Study plan'), h('p', null, 'Pick a school and how many lessons you can finish in a week. The plan below moves with it, and with every lesson you finish.')),
+    schoolTabs(app),
     h('div', { class: 'card', style: { marginBottom: '26px' } }, h('div', { class: 'field' }, h('label', { for: 'pace' }, 'Lessons a week'), h('div', { class: 'row' }, rng, out), h('div', { class: 'row', style: { marginTop: '6px' } }, preset(5, 'Steady: 5'), preset(10, 'Focused: 10'), preset(20, 'Sprint: 20')))),
     body,
     h('section', { class: 'section' }, h('h2', null, 'How to work a lesson'), h('ol', { class: 'steps' }, [['Read the big idea first', 'One or two sentences at the top carry the whole lesson. If you remember nothing else, remember that.'], ['Study each figure before the text under it', 'The figures are the lesson. Say out loud what each box or bar stands for.'], ['Change the numbers', 'Every worked example can be edited. Push one input until the result breaks, and note where it broke.'], ['Take the check', 'Wrong answers show why. A missed question is the fastest way to find a gap.'], ['Do the practice on paper', 'Each lesson ends with one task on the case file or on a real document. This is where it sticks.'], ['Teach it back', 'If two of you are learning, take turns explaining one lesson a week to the other without notes.']]

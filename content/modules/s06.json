@@ -1,0 +1,2344 @@
+{
+ "id": "s06",
+ "viz": {
+  "kind": "flow",
+  "title": "From one call to a system that survives failure",
+  "cap": "Five lessons: the contract, the ways to talk, then what to do when the other side is slow, limited or down",
+  "nodes": [
+   {
+    "h": "The contract",
+    "x": "Lesson 1: what an API promises",
+    "tone": "a"
+   },
+   {
+    "h": "Three ways to talk",
+    "x": "Lesson 2: ask, check back, be told",
+    "tone": "b"
+   },
+   {
+    "h": "Background work",
+    "x": "Lesson 3: queues, workers, retries",
+    "tone": "a"
+   },
+   {
+    "h": "Other companies",
+    "x": "Lesson 4: keys, limits, vendors on a bad day",
+    "tone": "c"
+   },
+   {
+    "h": "Failing halfway",
+    "x": "Lesson 5: making a retry safe",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s06-l1",
+   "big": "An API is a contract between programs: send this, in this shape, and you get that back. Once somebody builds on it, the contract is a promise you have to keep.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "When Sam Rivera's phone uploads a W-2 to Quillbay, no person reads the request. One program asks another. For that to work, both sides must agree in advance on exactly what to send and what comes back. That agreement is an [[api|application programming interface (API)]]. It works like a contract."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Who calls Quillbay's API, and whose APIs Quillbay calls",
+     "cap": "Example system. Every arrow is a contract. The arrows that cross a dashed line are promises between companies",
+     "zones": [
+      {
+       "h": "Quillbay's own screens",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      },
+      {
+       "h": "A customer's software",
+       "col": 1,
+       "row": 3,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      },
+      {
+       "h": "Quillbay's cloud account",
+       "col": 2,
+       "row": 1,
+       "w": 2,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Vendors",
+       "col": 4,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "web",
+       "h": "Web app",
+       "x": "Staff, in a browser",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "phone",
+       "h": "Phone app",
+       "x": "Clients uploading",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "pm",
+       "h": "A firm's practice software",
+       "x": "Built by another company",
+       "col": 1,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "api",
+       "h": "Quillbay's API",
+       "x": "One front door, on the app server",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Firms, clients, checklists",
+       "col": 3,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "fs",
+       "h": "File storage",
+       "x": "The uploaded documents",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "Workers",
+       "x": "Read each document",
+       "col": 3,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "mail",
+       "h": "Mail service's API",
+       "x": "Sends reminders",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "ai",
+       "h": "AI provider's API",
+       "x": "Reads the pages",
+       "col": 4,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "web",
+       "to": "api",
+       "label": "internal"
+      },
+      {
+       "from": "phone",
+       "to": "api",
+       "label": "internal"
+      },
+      {
+       "from": "pm",
+       "to": "api",
+       "label": "public"
+      },
+      {
+       "from": "api",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "api",
+       "to": "fs",
+       "label": "files"
+      },
+      {
+       "from": "api",
+       "to": "wk",
+       "label": "jobs"
+      },
+      {
+       "from": "wk",
+       "to": "mail",
+       "label": "API call"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "label": "API call"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What a call looks like"
+    },
+    {
+     "t": "p",
+     "x": "A call is an [[http|HTTP]] request, the standard message of the web, sent to one [[endpoint]]: one address that does one job. The data travels as [[json|JSON]] (JavaScript Object Notation), a plain text format of names and values. Here a firm's practice software, the program it runs its own office on, adds a document to Sam's file."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "Adding a document through Quillbay's public API",
+     "cap": "Example call. Five lines tell you who is asking, what for, and what happened",
+     "lang": "API call and reply",
+     "lines": [
+      {
+       "x": "POST /v1/clients/418/documents HTTP/2",
+       "note": "The endpoint. POST creates something. v1 is the version of the contract",
+       "tone": "a"
+      },
+      "Host: api.quillbay.example",
+      {
+       "x": "Authorization: Bearer qb_key_8Hc2...",
+       "note": "The API key: a password for a program. It says which firm's software is calling",
+       "tone": "c"
+      },
+      "Content-Type: application/json",
+      "",
+      {
+       "x": "{ \"type\": \"W-2\", \"tax_year\": 2025,",
+       "note": "The request body in JSON: names on the left, values on the right",
+       "tone": "b"
+      },
+      "  \"file_url\": \"https://files.example/w2.pdf\" }",
+      "",
+      {
+       "x": "HTTP/2 201",
+       "note": "The status code. 201 means created. A code starting with 4 would be a refusal",
+       "tone": "a"
+      },
+      {
+       "x": "{ \"id\": \"doc_9031\", \"status\": \"queued\" }",
+       "note": "The reply. The file is accepted and is waiting to be read",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Reading the reference"
+    },
+    {
+     "t": "p",
+     "x": "Every API comes with a reference: one page for each endpoint. You can read one without writing code. The same few things are on every page, and each answers a business question."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "One page of an API reference",
+     "cap": "Example page. Read down the notes: what goes in, what comes out, what can go wrong, how fast you may call",
+     "doc": "Quillbay API reference",
+     "sub": "Add a document to a client",
+     "rows": [
+      {
+       "sec": "The call"
+      },
+      {
+       "label": "Method and path",
+       "v": "POST /v1/clients/418/documents",
+       "note": "What it does, and to what. 418 is the id of the client"
+      },
+      {
+       "label": "Who may call",
+       "v": "A firm's API key",
+       "note": "A key reaches only its own firm's clients"
+      },
+      {
+       "sec": "What you send"
+      },
+      {
+       "label": "type",
+       "v": "required, text",
+       "note": "Leave out a required field and the call is refused with a 400"
+      },
+      {
+       "label": "tax_year",
+       "v": "required, number"
+      },
+      {
+       "label": "file_url",
+       "v": "required, link"
+      },
+      {
+       "sec": "What comes back"
+      },
+      {
+       "label": "201 Created",
+       "v": "id, status",
+       "note": "The promise. Callers build their own software around these names",
+       "hl": true
+      },
+      {
+       "label": "Errors",
+       "v": "400, 401, 404, 429",
+       "note": "Bad request, bad key, no such client, too many calls",
+       "tone": "d"
+      },
+      {
+       "sec": "Limits"
+      },
+      {
+       "label": "Rate limit",
+       "v": "100 calls a minute",
+       "note": "Example figure. A cap that protects Quillbay from one busy caller",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Versions"
+    },
+    {
+     "t": "p",
+     "x": "A contract can only change in ways that do not break the other side. Adding a new field is safe. Renaming or removing one breaks every caller that relied on it. So a breaking change goes into a new version, and the old version keeps running until callers have moved."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "How a public API changes without breaking anyone",
+     "cap": "Example timeline. The overlap is the cost: for a year, two versions must both work",
+     "items": [
+      {
+       "when": "Year 2",
+       "h": "Version 1 launches",
+       "x": "Three firms connect their practice software to it",
+       "tone": "a"
+      },
+      {
+       "when": "Year 3",
+       "h": "Version 2 launches beside it",
+       "x": "New field names. Version 1 still answers exactly as before",
+       "tone": "b"
+      },
+      {
+       "when": "Year 3",
+       "h": "Notice is given",
+       "x": "Version 1 will be switched off in 12 months. Each caller is told",
+       "tone": "c"
+      },
+      {
+       "when": "Year 3 to 4",
+       "h": "Both run",
+       "x": "Quillbay tests and fixes two versions while callers move one by one",
+       "tone": "c"
+      },
+      {
+       "when": "Year 4",
+       "h": "Version 1 is switched off",
+       "x": "Any caller that did not move now gets an error",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Vendors change their APIs on their own schedule",
+     "x": "As of December 2026, AI providers retire old models on published dates. OpenAI shut down four of its older models, including gpt-4, on October 23, 2026. A product built on a vendor's API needs someone who reads those notices and a plan to move."
+    },
+    {
+     "t": "h",
+     "x": "Internal and public"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The same API, two kinds of caller",
+     "cap": "The technology is identical. What differs is who breaks when you change it",
+     "cols": [
+      {
+       "h": "Internal",
+       "x": "Called only by Quillbay's own screens",
+       "tone": "a",
+       "items": [
+        "Quillbay controls both sides",
+        "Both sides can change together, any day",
+        "Light documentation is enough",
+        "A mistake breaks your own screens"
+       ]
+      },
+      {
+       "h": "Public",
+       "x": "Called by other companies' software",
+       "tone": "c",
+       "items": [
+        "You cannot see or change the caller",
+        "A change needs a new version and notice",
+        "The reference page is part of the product",
+        "A mistake breaks a customer's system"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Old versions are a security job too",
+     "x": "OWASP publishes a list of the ten top API security risks. Number nine in its 2023 edition is poor inventory: old versions and forgotten test endpoints that stay reachable. Every version you keep alive is one more thing to secure."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Treat a public endpoint as a promise",
+     "x": "Before anything becomes public, ask three questions. Who will build on this? What might we want to change in a year? How long must the old version live? Keep the public API small. Everything you publish is something you must keep working."
+    }
+   ],
+   "terms": [
+    "api",
+    "endpoint",
+    "json",
+    "api-key",
+    "http",
+    "status-code",
+    "rate-limit",
+    "request",
+    "response"
+   ],
+   "quiz": [
+    {
+     "q": "In the example call, the reply is 201 with the status \"queued\". What has happened to the W-2?",
+     "choices": [
+      "It was refused because the key was wrong",
+      "It was accepted and is waiting to be read",
+      "It has been read and ticked off the checklist",
+      "The server failed halfway"
+     ],
+     "answer": 1,
+     "why": "A 201 means the document was created, and \"queued\" says the reading has not happened yet. A wrong key would be a 401, and a server failure would be a code starting with 5."
+    },
+    {
+     "q": "Quillbay wants to rename the field tax_year to year in its public API. Three firms' software sends that field today. What is the safe way?",
+     "choices": [
+      "Rename it on a quiet weekend",
+      "Rename it and email the firms afterwards",
+      "Put the new name in a new version and keep the old version running for a notice period",
+      "Remove the field, since the year is printed on the form"
+     ],
+     "answer": 2,
+     "why": "A rename breaks every caller that sends the old name, and Quillbay cannot change those callers. A new version beside the old one lets each firm move when it is ready. A quiet weekend only changes when it breaks."
+    },
+    {
+     "q": "Which change can Quillbay make to its public API without a new version?",
+     "choices": [
+      "Add an optional field to the reply",
+      "Remove a field nobody seems to use",
+      "Change a number field to text",
+      "Move the endpoint to a new address"
+     ],
+     "answer": 0,
+     "why": "Callers ignore fields they do not know, so adding one is safe. The other three break any caller that relied on the old shape, and \"nobody seems to use it\" is a guess about software you cannot see."
+    },
+    {
+     "q": "An engineer says a screen change also needs a change to the internal API. What does \"internal\" tell you about the risk?",
+     "choices": [
+      "High: customers must be given notice",
+      "High: a new version is needed",
+      "None: internal APIs cannot break",
+      "Low: Quillbay owns both sides and can ship them together"
+     ],
+     "answer": 3,
+     "why": "The only callers are Quillbay's own screens, so both sides change in one release. It can still break, which is why it is tested. Notice and versions are for callers you do not control."
+    }
+   ],
+   "practice": "Pick a service your company already pays for, such as your payment or email service, and open its API reference. Find one endpoint. Write down its method and path, what it needs, what it returns, its error codes and its rate limit. Then note which version the page describes.",
+   "deeper": [
+    {
+     "label": "OWASP API Security Top 10 (2023)",
+     "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10",
+     "x": "The ten most common ways APIs go wrong, one line each"
+    },
+    {
+     "label": "MDN: How the web works",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+     "x": "A short page on clients, servers and requests"
+    }
+   ]
+  },
+  {
+   "id": "s06-l2",
+   "big": "A program can ask and wait, check back later, or be told when something happens. Choose by how long the work takes and who knows first that it is done.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay needs three things from other programs today, each through an application programming interface (API). The checklist for one client, which takes a fraction of a second. A document read by an AI model, which takes many seconds. News that a firm's monthly card payment went through, which could come at any hour. Each one fits a different way of talking."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three ways for one program to get an answer from another",
+     "cap": "Think of a coffee counter: stand and wait, keep walking back to ask, or leave your number and get a text",
+     "cols": [
+      {
+       "h": "Ask and wait",
+       "x": "A direct call",
+       "tone": "a",
+       "items": [
+        "You send a request and hold the line",
+        "The answer comes back in the same exchange",
+        "Simple, and right when the work is fast",
+        "If the other side is slow, you are stuck too"
+       ]
+      },
+      {
+       "h": "Check back",
+       "x": "Polling",
+       "tone": "b",
+       "items": [
+        "You start the work and get a ticket number",
+        "You ask again every few seconds: done yet?",
+        "Works with any API",
+        "Most of the checks are wasted trips"
+       ]
+      },
+      {
+       "h": "Be told",
+       "x": "A webhook",
+       "tone": "c",
+       "items": [
+        "You give the other side your address once",
+        "They call you the moment something happens",
+        "No wasted trips and no delay",
+        "You must be ready for a call at any time"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Two words sort these. Work is [[synchronous]] when the caller waits for it to finish before doing anything else. Work is [[asynchronous]] when the caller hands it over and carries on, and the result arrives later. Ask and wait is synchronous. The other two are ways to collect an asynchronous result."
+    },
+    {
+     "t": "h",
+     "x": "Check back"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Polling for a document that takes 8 seconds to read",
+     "cap": "Example timings. Three of the four checks brought back nothing",
+     "actors": [
+      {
+       "id": "b",
+       "h": "Sam's phone",
+       "tone": "n"
+      },
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      }
+     ],
+     "steps": [
+      {
+       "from": "b",
+       "to": "q",
+       "x": "Upload my W-2"
+      },
+      {
+       "from": "q",
+       "to": "b",
+       "x": "Accepted. Your ticket is doc_9031",
+       "dash": true
+      },
+      {
+       "from": "q",
+       "x": "Reading starts in the background"
+      },
+      {
+       "from": "b",
+       "to": "q",
+       "x": "After 2 seconds: is doc_9031 read yet?"
+      },
+      {
+       "from": "q",
+       "to": "b",
+       "x": "Not yet",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "to": "q",
+       "x": "After 4 seconds: is it read yet?"
+      },
+      {
+       "from": "q",
+       "to": "b",
+       "x": "Not yet",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "to": "q",
+       "x": "After 6 seconds: is it read yet?"
+      },
+      {
+       "from": "q",
+       "to": "b",
+       "x": "Not yet",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "to": "q",
+       "x": "After 8 seconds: is it read yet?"
+      },
+      {
+       "from": "q",
+       "to": "b",
+       "x": "Yes. A W-2 for 2025. Checklist item ticked",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "What polling costs in March",
+     "x": "Every check is a request the servers must answer. Example timings, with Quillbay's peak month at its second size",
+     "inputs": [
+      {
+       "id": "docs",
+       "label": "Documents read in the month",
+       "v": 720000,
+       "fmt": "num",
+       "min": 100000,
+       "max": 2000000,
+       "step": 10000
+      },
+      {
+       "id": "secs",
+       "label": "Seconds to read one document",
+       "v": 8,
+       "fmt": "num",
+       "min": 5,
+       "max": 60,
+       "step": 1,
+       "hint": "Example"
+      },
+      {
+       "id": "every",
+       "label": "Seconds between checks",
+       "v": 2,
+       "fmt": "num",
+       "min": 1,
+       "max": 30,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "checks",
+       "label": "Checks for each document",
+       "f": "ceil(secs / every)",
+       "fmt": "num",
+       "expect": 4
+      },
+      {
+       "id": "total",
+       "label": "Polling requests in the month",
+       "f": "docs * checks",
+       "fmt": "num",
+       "key": true,
+       "expect": 2880000
+      },
+      {
+       "label": "Checks that came back empty",
+       "f": "docs * (checks - 1)",
+       "fmt": "num",
+       "expect": 2160000
+      },
+      {
+       "label": "Longest wait before the phone notices, in seconds",
+       "f": "every",
+       "fmt": "num",
+       "expect": 2
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Check less often and fewer trips are wasted, but the screen is slower to update. Polling always trades one against the other."
+    },
+    {
+     "t": "h",
+     "x": "Be told"
+    },
+    {
+     "t": "p",
+     "x": "A [[webhook]] turns the call around. Quillbay gives its payment processor one web address. When a firm's card is charged, the processor sends a request to that address. The request is an ordinary API call. The only new thing is who starts it."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A webhook: the payment processor calls Quillbay",
+     "cap": "Example. Steps 1 and 2 happen once, at setup. The rest happens each time a payment settles",
+     "actors": [
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      },
+      {
+       "id": "pp",
+       "h": "Payment processor",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "q",
+       "to": "pp",
+       "x": "Setup: send payment news to quillbay.example/hooks/pay"
+      },
+      {
+       "from": "pp",
+       "to": "q",
+       "x": "Agreed. Here is a signing secret",
+       "dash": true
+      },
+      {
+       "from": "pp",
+       "x": "Days later: Alder & Finch's card is charged $480"
+      },
+      {
+       "from": "pp",
+       "to": "q",
+       "x": "Event evt_5521: invoice paid, $480"
+      },
+      {
+       "from": "q",
+       "x": "Check the signature. Have we handled evt_5521 before?"
+      },
+      {
+       "from": "q",
+       "x": "No. Mark the invoice paid"
+      },
+      {
+       "from": "q",
+       "to": "pp",
+       "x": "Reply with status 200: received",
+       "dash": true
+      },
+      {
+       "from": "pp",
+       "x": "No 200 within a few seconds? Send the event again later"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "What the processor sends",
+     "cap": "Example message. Quillbay did not ask for it, so it must check who sent it and whether it is new",
+     "lang": "Webhook request",
+     "lines": [
+      {
+       "x": "POST /hooks/pay HTTP/2",
+       "note": "The processor is the client this time. Quillbay is the server",
+       "tone": "a"
+      },
+      "Host: quillbay.example",
+      {
+       "x": "Pay-Signature: t=1773590400,v1=5f2a9c...",
+       "note": "Proof it came from the processor. Anyone can find a web address",
+       "tone": "c"
+      },
+      "Content-Type: application/json",
+      "",
+      "{",
+      {
+       "x": "  \"id\": \"evt_5521\",",
+       "note": "The event's own id. If it arrives twice, the second copy is ignored",
+       "tone": "d"
+      },
+      {
+       "x": "  \"type\": \"invoice.paid\",",
+       "note": "What happened. Quillbay runs different code for each type",
+       "tone": "b"
+      },
+      "  \"created\": \"2026-03-15T16:00:00Z\",",
+      {
+       "x": "  \"data\": { \"invoice\": \"inv_2031\", \"amount\": 48000 }",
+       "note": "The details. Money travels in cents: 48000 is $480.00",
+       "tone": "b"
+      },
+      "}"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A webhook can arrive twice, late or out of order",
+     "x": "The sender retries when it gets no answer, so the same event can land more than once. Events can also arrive hours late, or in the wrong order. Your side has to check the signature, remember which event ids it has handled, and check back now and then in case one never arrived."
+    },
+    {
+     "t": "h",
+     "x": "Which fits which job"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Choosing how to talk",
+     "cap": "Start at the top with one question: how long does the work take?",
+     "root": {
+      "h": "How long does the work take?",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "Under a second",
+        "h": "Ask and wait",
+        "x": "Show a checklist, save a note",
+        "tone": "a"
+       },
+       {
+        "edge": "Seconds to days",
+        "h": "Does the other side offer webhooks?",
+        "tone": "n",
+        "kids": [
+         {
+          "edge": "Yes",
+          "h": "Be told",
+          "x": "Payments and e-signatures. Add a slow poll as a safety net",
+          "tone": "c"
+         },
+         {
+          "edge": "No",
+          "h": "Check back",
+          "x": "Poll, with longer gaps as time passes",
+          "tone": "b"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "Most products use all three. Quillbay's screens ask and wait for a checklist. The phone checks back on a document that is being read. The payment processor tells Quillbay about money. The skill is matching each job to its pattern, not choosing one pattern for the whole product."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Slow on purpose, for half the price",
+     "x": "As of December 2026, Anthropic, OpenAI and Google all sell a batch option for their AI models: send many requests at once, accept that results may take up to 24 hours, and pay 50% less. Anthropic says most batches finish in under an hour. That is asynchronous work offered as a pricing choice."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask what the user is waiting for",
+     "x": "For any feature, ask: does the person need the result before they can do the next thing? If yes, it has to be fast enough to ask and wait. If no, take it off the screen's path, show \"working on it\", and decide who brings the news back."
+    }
+   ],
+   "terms": [
+    "synchronous",
+    "asynchronous",
+    "webhook",
+    "polling",
+    "api",
+    "payment-processor",
+    "batch-processing",
+    "retry"
+   ],
+   "quiz": [
+    {
+     "q": "In the polling figure the phone checks every 2 seconds and the read takes 8. Quillbay changes the gap to 4 seconds. What changes?",
+     "choices": [
+      "Half as many checks, and the screen can be up to 4 seconds late",
+      "The same number of checks, each one sooner",
+      "The document is read faster",
+      "The phone no longer needs a ticket number"
+     ],
+     "answer": 0,
+     "why": "Two checks cover 8 seconds where four did before, so the servers answer half as many requests. The price is that a finished read can sit unnoticed for up to 4 seconds. The gap has no effect on how long the read itself takes."
+    },
+    {
+     "q": "The payment processor's webhook for one invoice arrives twice. What should Quillbay's code do with the second copy?",
+     "choices": [
+      "Record a second payment",
+      "Reply with an error so the processor stops sending",
+      "See that the event id was already handled, do nothing, and reply 200",
+      "Email the firm to ask which one is real"
+     ],
+     "answer": 2,
+     "why": "The event id shows it is a repeat, so nothing should change. Replying 200 tells the processor it was received. An error reply is the tempting mistake: it makes the processor send the same event again."
+    },
+    {
+     "q": "Quillbay wants to know when a client signs an engagement letter in an e-signature service. That could take a minute or a week. The service offers webhooks. What fits best?",
+     "choices": [
+      "Ask and wait, holding the line for up to a week",
+      "A webhook, plus an occasional check back in case one is missed",
+      "Poll every second until it is signed",
+      "Have staff look in the other service each morning"
+     ],
+     "answer": 1,
+     "why": "Only the signature service knows the moment it happens, so it should carry the news. A slow check back covers a lost webhook. Polling every second for a week is hundreds of thousands of wasted requests."
+    },
+    {
+     "q": "A staff user clicks a client name and expects the checklist at once. Which way of talking fits?",
+     "choices": [
+      "A webhook to the browser",
+      "Polling every 5 seconds",
+      "A batch job overnight",
+      "Ask and wait: the work takes a fraction of a second and the user needs it to carry on"
+     ],
+     "answer": 3,
+     "why": "The work is fast and the person cannot continue without it, which is the case a direct call is made for. The other three add delay and moving parts to a job that needs neither."
+    }
+   ],
+   "practice": "Open the settings of a service you use that connects to other tools, such as your payment, calendar or form service, and find its webhooks page. List the events it can send. Pick one and write down what your product should do when it arrives, and what it should do if the same event arrived twice.",
+   "deeper": [
+    {
+     "label": "Anthropic: batch processing",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+     "x": "A real asynchronous API: submit, wait, collect"
+    }
+   ]
+  },
+  {
+   "id": "s06-l3",
+   "big": "Slow work does not belong inside a web request. Put it on a queue as a job, let workers do it at their own pace, and make every job safe to run twice.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At launch, Quillbay read each document inside the upload request. The phone sent a file and waited while the server sent the pages to the AI model and waited too. In a normal month of 3,000 documents nobody noticed. In month 3, its first March, 12,000 arrived, often a dozen at once from one client, and the site stopped answering."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "The March slowdown: slow work inside the request",
+     "cap": "Example timings. A server can hold only so many requests at once. Each read held one for 8 seconds, so a burst of uploads shut everyone else out",
+     "actors": [
+      {
+       "id": "sam",
+       "h": "Sam's phone",
+       "tone": "n"
+      },
+      {
+       "id": "st",
+       "h": "Staff browser",
+       "tone": "n"
+      },
+      {
+       "id": "app",
+       "h": "App server",
+       "tone": "a"
+      },
+      {
+       "id": "ai",
+       "h": "AI provider",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "sam",
+       "to": "app",
+       "x": "Upload a year of receipts: 12 files at once"
+      },
+      {
+       "from": "app",
+       "to": "ai",
+       "x": "Read the 4 pages of the first file"
+      },
+      {
+       "from": "app",
+       "x": "Each read holds a request slot for 8 seconds. Every slot fills"
+      },
+      {
+       "from": "st",
+       "to": "app",
+       "x": "Show me the checklist for client 418"
+      },
+      {
+       "from": "app",
+       "x": "No free slot. The checklist request waits behind the uploads"
+      },
+      {
+       "from": "ai",
+       "to": "app",
+       "x": "Here are the fields for the first file",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "to": "ai",
+       "x": "Read the next file in line"
+      },
+      {
+       "from": "app",
+       "to": "st",
+       "x": "After 30 seconds: error, timed out",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "to": "sam",
+       "x": "A minute later: all 12 files read",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The fix splits the work in two. The upload request does only the fast part: store the file and write down that it needs reading. That note is a [[background-job|job]], and it goes on a [[queue]], a waiting line for work. Separate programs called [[worker|workers]] take jobs off the line one at a time."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "After the fix: the slow work leaves the request path",
+     "cap": "Example system, as built the week of the slowdown. The upload returns in well under a second. The read takes as long as it takes",
+     "zones": [
+      {
+       "h": "The request path",
+       "col": 1,
+       "row": 1,
+       "w": 2,
+       "hgt": 1,
+       "tone": "a"
+      },
+      {
+       "h": "Background work",
+       "col": 2,
+       "row": 2,
+       "w": 2,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "Another company",
+       "col": 4,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "br",
+       "h": "Phone or browser",
+       "x": "Uploads and moves on",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "app",
+       "h": "App server",
+       "x": "Stores the file, adds a job, answers",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Job status, fields, checklist",
+       "col": 3,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "q",
+       "h": "Queue",
+       "x": "Jobs waiting their turn",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "Workers",
+       "x": "1 at first. Later 3, and 12 in March",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "dlq",
+       "h": "Dead-letter queue",
+       "x": "Jobs that failed every try",
+       "col": 2,
+       "row": 3,
+       "tone": "d"
+      },
+      {
+       "id": "ai",
+       "h": "AI provider",
+       "x": "Reads the pages",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "br",
+       "to": "app",
+       "label": "upload",
+       "both": true
+      },
+      {
+       "from": "app",
+       "to": "db",
+       "label": "status"
+      },
+      {
+       "from": "app",
+       "to": "q",
+       "label": "add job"
+      },
+      {
+       "from": "q",
+       "to": "wk",
+       "label": "next job"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "label": "pages",
+       "both": true
+      },
+      {
+       "from": "wk",
+       "to": "db",
+       "label": "results"
+      },
+      {
+       "from": "q",
+       "to": "dlq",
+       "label": "gave up",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Inside the queue at one moment",
+     "cap": "Example from a later year, with 3 workers. Each chip is one job: one document to read. Workers take from the front. One job has failed five times and been set aside",
+     "rows": [
+      {
+       "h": "Waiting",
+       "x": "First in, first out",
+       "chips": [
+        {
+         "x": "doc_9034",
+         "tone": "n"
+        },
+        {
+         "x": "doc_9035",
+         "tone": "n"
+        },
+        {
+         "x": "doc_9036",
+         "tone": "n"
+        },
+        {
+         "x": "doc_9037",
+         "tone": "n"
+        },
+        {
+         "x": "doc_9038",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Being read",
+       "x": "One job for each of 3 workers",
+       "chips": [
+        {
+         "x": "doc_9031",
+         "tone": "a",
+         "sub": "worker 1"
+        },
+        {
+         "x": "doc_9032",
+         "tone": "a",
+         "sub": "worker 2"
+        },
+        {
+         "x": "doc_9033",
+         "tone": "a",
+         "sub": "worker 3"
+        }
+       ]
+      },
+      {
+       "h": "Waiting to retry",
+       "x": "Failed once or more",
+       "chips": [
+        {
+         "x": "doc_9029",
+         "tone": "warn",
+         "sub": "try 3 in 5 min"
+        }
+       ]
+      },
+      {
+       "h": "Dead-letter queue",
+       "x": "Needs a person",
+       "chips": [
+        {
+         "x": "doc_8990",
+         "tone": "bad",
+         "sub": "failed 5 times"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Arrivals against workers"
+    },
+    {
+     "t": "p",
+     "x": "One rule governs every queue: if jobs arrive faster than workers finish them, the line grows without limit. So turn a month into jobs a minute, starting with the 12,000 documents of the first March."
+    },
+    {
+     "t": "calc",
+     "title": "A month as jobs a minute",
+     "x": "Starts at Quillbay's first March with its one worker. Assumes 22 working days of 8 hours. The read time is an example",
+     "inputs": [
+      {
+       "id": "docs",
+       "label": "Documents in the month",
+       "v": 12000,
+       "fmt": "num",
+       "min": 3000,
+       "max": 720000,
+       "step": 3000,
+       "hint": "12,000 in the first March. 720,000 in the March of month 18"
+      },
+      {
+       "id": "mins",
+       "label": "Working minutes in the month",
+       "v": 10560,
+       "fmt": "num",
+       "hint": "22 days of 8 hours"
+      },
+      {
+       "id": "secs",
+       "label": "Seconds to read one document",
+       "v": 8,
+       "fmt": "num",
+       "min": 1,
+       "max": 60,
+       "step": 1,
+       "hint": "Example"
+      },
+      {
+       "id": "workers",
+       "label": "Workers",
+       "v": 1,
+       "fmt": "num",
+       "min": 1,
+       "max": 20,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "arrive",
+       "label": "Documents arriving a minute, on average",
+       "f": "docs / mins",
+       "fmt": "num1",
+       "expect": 1.136
+      },
+      {
+       "id": "cap",
+       "label": "Documents the workers can finish a minute",
+       "f": "workers * 60 / secs",
+       "fmt": "num1",
+       "expect": 7.5
+      },
+      {
+       "label": "How busy the workers are",
+       "f": "arrive / cap",
+       "fmt": "pct0",
+       "key": true,
+       "expect": 0.1515,
+       "test": {
+        "op": "<=",
+        "v": 1,
+        "pass": "The workers keep up on average. The line empties between rushes",
+        "fail": "More arrives than the workers can finish. The line grows all month"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "One worker was plenty, on average. Now set 720,000 documents, the March of month 18: 68 arrive a minute, 3 workers finish 22, and 12 finish 90. Averages hide rushes. Below, set 5 arrivals a minute, 1 worker and 8 seconds a job: a busy hour of the first March, five times the average. Add a spike. The backlog, the line of waiting jobs, builds and then drains. Nothing fails."
+    },
+    {
+     "t": "widget",
+     "name": "queueSim"
+    },
+    {
+     "t": "h",
+     "x": "When a job fails"
+    },
+    {
+     "t": "p",
+     "x": "Jobs fail for dull reasons: the AI provider is busy, a network call drops, a file is damaged. A worker that fails puts the job back to be tried again. That is a [[retry]]. Good retries wait longer each time, so a struggling service is not hit harder."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "One job's retries, with a longer wait each time",
+     "cap": "Example schedule, shown as hours and minutes since the first try. After the last try a person is told",
+     "items": [
+      {
+       "when": "0:00",
+       "h": "Try 1 fails",
+       "x": "The AI provider answers: too busy",
+       "tone": "warn"
+      },
+      {
+       "when": "0:01",
+       "h": "Try 2 fails",
+       "x": "After a 1 minute wait",
+       "tone": "warn"
+      },
+      {
+       "when": "0:06",
+       "h": "Try 3 fails",
+       "x": "After a 5 minute wait",
+       "tone": "warn"
+      },
+      {
+       "when": "0:36",
+       "h": "Try 4 fails",
+       "x": "After a 30 minute wait",
+       "tone": "warn"
+      },
+      {
+       "when": "2:36",
+       "h": "Try 5 fails",
+       "x": "After a 2 hour wait",
+       "tone": "warn"
+      },
+      {
+       "when": "2:36",
+       "h": "Set aside",
+       "x": "Moved to the dead-letter queue. An alert goes to the team",
+       "tone": "bad"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Wait longer each time, and not in step",
+     "x": "OpenAI's guidance to programs that call its models is to retry with waits that grow each time, plus a small random extra so that callers do not all come back at the same instant. Engineers call this exponential backoff with jitter. Ask whether your retries do both."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A dead-letter queue is customer work that did not happen",
+     "x": "A [[dead-letter-queue|dead-letter queue]] is a side line for jobs that failed every try. It keeps one broken file from blocking the rest. Every job in it is a client whose document was never read. Someone must own it, and an alert must fire when it grows."
+    },
+    {
+     "t": "p",
+     "x": "Retries bring a new problem. A worker can finish a job and crash before it reports success. The queue hears nothing and hands the job to another worker, so the job runs twice. In practice a queue promises at least once, not exactly once. What you can build is a job that is safe to run twice, which engineers call [[idempotent]]."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "How a job gets done once, in effect",
+     "cap": "The queue supplies the first part. Your own code must supply the second",
+     "parts": [
+      {
+       "h": "At least once",
+       "x": "The queue retries until a worker confirms",
+       "tone": "b"
+      },
+      {
+       "op": "+",
+       "h": "Safe to repeat",
+       "x": "A second run changes nothing",
+       "tone": "a"
+      }
+     ],
+     "result": {
+      "h": "Once, in effect",
+      "x": "One read, one tick, one email"
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for any background job",
+     "x": "How long can the line get before a customer notices? What happens to a job that fails every retry, and who looks at it? If this job ran twice, what would the customer see? Get all three answers before the feature ships."
+    }
+   ],
+   "terms": [
+    "queue",
+    "background-job",
+    "worker",
+    "retry",
+    "dead-letter-queue",
+    "idempotent",
+    "alert",
+    "request"
+   ],
+   "quiz": [
+    {
+     "q": "In the picture after the fix, the AI provider has a bad hour and answers slowly. What does a client uploading a file notice?",
+     "choices": [
+      "The upload hangs until the provider recovers",
+      "The file is lost",
+      "Nothing at upload: the file is accepted at once and the read finishes later",
+      "They are asked to upload again"
+     ],
+     "answer": 2,
+     "why": "The upload request only stores the file and adds a job, so it does not wait on the AI provider. The jobs wait in the queue. A hanging upload is what happened before the fix, when the read was inside the request."
+    },
+    {
+     "q": "Quillbay's workers can finish 90 jobs a minute and 70 arrive. A ten minute spike triples arrivals to 210. What happens after the spike ends?",
+     "choices": [
+      "The backlog drains at 20 jobs a minute, so 1,200 waiting jobs take an hour to clear",
+      "The backlog keeps growing for ever",
+      "The backlog clears at once",
+      "The waiting jobs are dropped"
+     ],
+     "answer": 0,
+     "why": "During the spike 120 more jobs arrive each minute than get done, so 1,200 pile up. Afterwards the spare capacity is only 90 minus 70. A queue that runs close to its limit recovers slowly."
+    },
+    {
+     "q": "A job that emails a reminder to a client runs twice because the worker crashed just after sending. Which design would have stopped the second email?",
+     "choices": [
+      "A longer queue",
+      "A faster worker",
+      "More retries",
+      "Recording that reminder 77 was sent, and checking that record before sending"
+     ],
+     "answer": 3,
+     "why": "The queue will sometimes run a job twice, so the job itself has to notice it has already done its work. Speed, retries and queue length do not change what a second run does."
+    },
+    {
+     "q": "The dead-letter queue has held 40 jobs for two weeks and nobody knew. What is the real problem?",
+     "choices": [
+      "The queue is too small",
+      "No one owns it and no alert fires, so 40 clients' documents were never read",
+      "The retries wait too long",
+      "The workers are too slow"
+     ],
+     "answer": 1,
+     "why": "The dead-letter queue did its job by setting broken work aside. The failure is that nobody was told. Without an owner and an alert, it hides exactly the work that most needs a person."
+    }
+   ],
+   "practice": "Ask your engineer which work in your product runs as background jobs. For each kind, write down how many times it retries, where a job goes after the last failure, and who is told. Then ask to see that place today and count what is sitting in it.",
+   "deeper": [
+    {
+     "label": "OpenAI: rate limits and retries",
+     "url": "https://developers.openai.com/api/docs/guides/rate-limits",
+     "x": "A vendor explaining backoff to its own callers"
+    },
+    {
+     "label": "The System Design Primer",
+     "url": "https://github.com/donnemartin/system-design-primer",
+     "x": "Diagrams of queues, caches and replicas in larger systems"
+    }
+   ]
+  },
+  {
+   "id": "s06-l4",
+   "big": "Every vendor API is a promise someone else keeps. Know each one's key, its limits and its bad days, and decide in advance what your product does when it is slow or down.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay did not build its own AI model, mail servers, card payments or sign-in. It rents each one through an application programming interface (API). That is why six people can run it, and why those six depend on companies they do not control."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "What Quillbay rents through an API",
+     "cap": "Example system at the second size. Every arrow into the right column is a dependency Quillbay cannot repair itself",
+     "zones": [
+      {
+       "h": "Quillbay's own code",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Vendor APIs",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 4,
+       "tone": "c"
+      },
+      {
+       "h": "Rented underneath",
+       "col": 1,
+       "row": 4,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "app",
+       "h": "App servers",
+       "x": "Screens and the API",
+       "col": 1,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "wk",
+       "h": "Workers",
+       "x": "Background jobs",
+       "col": 1,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "cloud",
+       "h": "Cloud platform",
+       "x": "Servers, database, file storage, queue",
+       "col": 1,
+       "row": 4,
+       "tone": "c"
+      },
+      {
+       "id": "pay",
+       "h": "Payment processor",
+       "x": "Charges the firms' cards",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "login",
+       "h": "Sign-in service",
+       "x": "Logs staff and clients in",
+       "col": 2,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "ai",
+       "h": "AI provider",
+       "x": "Reads every document",
+       "col": 2,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "mail",
+       "h": "Mail service",
+       "x": "Reminders and password resets",
+       "col": 2,
+       "row": 4,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "app",
+       "to": "pay",
+       "label": "charges"
+      },
+      {
+       "from": "app",
+       "to": "login",
+       "label": "sign-in"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "label": "pages"
+      },
+      {
+       "from": "wk",
+       "to": "mail",
+       "label": "messages"
+      },
+      {
+       "from": "wk",
+       "to": "cloud",
+       "label": "runs on"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Keys and limits"
+    },
+    {
+     "t": "p",
+     "x": "A vendor knows it is Quillbay calling because each request carries an [[api-key|API key]], a long random string that works like a password for a program. Whoever holds it can spend Quillbay's money at that vendor. It is a [[secret]]: kept out of the code, and replaced if it may have leaked."
+    },
+    {
+     "t": "p",
+     "x": "Vendors also cap how fast you may call. That cap is a [[rate-limit|rate limit]]. AI providers count both requests and [[token|tokens]], the word pieces a model reads. Go over it and the vendor refuses the extra calls for a while."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "What hitting a rate limit looks like",
+     "cap": "Example exchange. The key goes in, a refusal comes out, and the vendor says how long to wait",
+     "lang": "API call to a vendor, refused",
+     "lines": [
+      {
+       "x": "POST /v1/generate HTTP/2",
+       "note": "A worker asks the AI provider to read a document"
+      },
+      "Host: api.ai-provider.example",
+      {
+       "x": "Authorization: Bearer key_prod_41Jx...",
+       "note": "The API key. Quillbay's bill and its limits are tied to it",
+       "tone": "c"
+      },
+      "",
+      {
+       "x": "HTTP/2 429",
+       "note": "Too many requests. Nothing is broken: Quillbay is over its cap",
+       "tone": "d"
+      },
+      {
+       "x": "retry-after: 20",
+       "note": "Wait 20 seconds before asking again",
+       "tone": "a"
+      },
+      "{ \"error\": \"rate_limit_exceeded\" }"
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Provider",
+      "Tier",
+      "Requests a minute",
+      "Tokens a minute"
+     ],
+     "rows": [
+      [
+       "Anthropic",
+       "Start, the entry tier",
+       "4,000",
+       "2,000,000 input"
+      ],
+      [
+       "OpenAI",
+       "Build, the first paid tier",
+       "5,000",
+       "1,000,000"
+      ]
+     ],
+     "note": "As of December 2026, for each provider's main models. Limits rise in tiers with what you spend. Check your tier before your busy season."
+    },
+    {
+     "t": "calc",
+     "title": "Does March fit under the limit?",
+     "x": "Quillbay's second size against an example limit: one provider's entry tier as of December 2026",
+     "inputs": [
+      {
+       "id": "docs",
+       "label": "Documents in the peak month",
+       "v": 720000,
+       "fmt": "num",
+       "min": 100000,
+       "max": 12000000,
+       "step": 10000
+      },
+      {
+       "id": "tok",
+       "label": "Input tokens for one document",
+       "v": 8000,
+       "fmt": "num"
+      },
+      {
+       "id": "limit",
+       "label": "Limit, input tokens a minute",
+       "v": 2000000,
+       "fmt": "num",
+       "min": 500000,
+       "max": 20000000,
+       "step": 500000
+      },
+      {
+       "id": "mins",
+       "label": "Working minutes in the month",
+       "v": 10560,
+       "fmt": "num",
+       "hint": "22 days of 8 hours"
+      },
+      {
+       "id": "peak",
+       "label": "Busiest minute, as a multiple of the average",
+       "v": 5,
+       "fmt": "num",
+       "min": 1,
+       "max": 10,
+       "step": 1,
+       "hint": "Quillbay's peak is about 5 times its average"
+      }
+     ],
+     "outs": [
+      {
+       "id": "avg",
+       "label": "Documents a minute, on average",
+       "f": "docs / mins",
+       "fmt": "num1",
+       "expect": 68.18
+      },
+      {
+       "id": "top",
+       "label": "Documents in the busiest minute",
+       "f": "avg * peak",
+       "fmt": "num",
+       "expect": 340.9
+      },
+      {
+       "id": "room",
+       "label": "Documents a minute the limit allows",
+       "f": "limit / tok",
+       "fmt": "num",
+       "expect": 250
+      },
+      {
+       "label": "Share of the limit used in the busiest minute",
+       "f": "top / room",
+       "fmt": "pct0",
+       "key": true,
+       "expect": 1.3636,
+       "test": {
+        "op": "<=",
+        "v": 1,
+        "pass": "The busiest minute fits under the limit",
+        "fail": "The busiest minute is over the limit. The queue must spread it out, or Quillbay needs a higher tier"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The average minute fits easily. The busiest minute does not. This is one more job for the queue: it holds the extra documents for a minute or two, so the workers never ask faster than the vendor allows."
+    },
+    {
+     "t": "h",
+     "x": "Bad days"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "If this vendor is down for an hour",
+     "cap": "Example plan for Quillbay. The right column is decided on a calm day, not during the outage",
+     "corner": "Vendor",
+     "xs": [
+      "What stops",
+      "What still works",
+      "The plan"
+     ],
+     "ys": [
+      "AI provider",
+      "Mail service",
+      "Payment processor",
+      "Sign-in service"
+     ],
+     "cells": [
+      [
+       "New documents are not read",
+       "Uploads, checklists, everything already read",
+       {
+        "x": "Jobs wait in the queue and run later",
+        "tone": "good"
+       }
+      ],
+      [
+       "Reminders and password reset emails",
+       "The whole app, for anyone signed in",
+       {
+        "x": "Emails wait in the queue and go out late",
+        "tone": "good"
+       }
+      ],
+      [
+       "New firms cannot pay. Renewals fail",
+       "Every existing account",
+       {
+        "x": "Retry the charge next day. Never lock a firm out over one failure",
+        "tone": "good"
+       }
+      ],
+      [
+       "Nobody new can sign in",
+       "People who are already signed in",
+       {
+        "x": "Hardest to soften. Choose this vendor on its uptime record",
+        "tone": "warn"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The tool behind most of these plans is a [[timeout]]: the longest your code will wait before giving up. Without one, a slow vendor freezes your product, because every request waits and the line behind it grows."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A slow vendor, handled",
+     "cap": "Example. The worker gives up after 60 seconds, the job goes back on the queue, and the client sees an honest message",
+     "actors": [
+      {
+       "id": "c",
+       "h": "Sam's phone",
+       "tone": "n"
+      },
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      },
+      {
+       "id": "ai",
+       "h": "AI provider",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "c",
+       "to": "q",
+       "x": "Upload a 1099"
+      },
+      {
+       "from": "q",
+       "to": "c",
+       "x": "Got it. Reading now",
+       "dash": true
+      },
+      {
+       "from": "q",
+       "to": "ai",
+       "x": "Read these pages"
+      },
+      {
+       "from": "q",
+       "x": "60 seconds pass with no answer: timeout"
+      },
+      {
+       "from": "q",
+       "x": "Put the job back. Try again in 5 minutes"
+      },
+      {
+       "from": "q",
+       "to": "c",
+       "x": "We have your file. Reading is delayed",
+       "dash": true
+      },
+      {
+       "from": "q",
+       "to": "ai",
+       "x": "5 minutes later: read these pages"
+      },
+      {
+       "from": "ai",
+       "to": "q",
+       "x": "Here are the fields",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A vendor's promise, and a vendor's bad day",
+     "x": "A vendor's written promise about uptime, the share of time its service works, is a [[sla|service level agreement (SLA)]]. As of December 2026, Amazon promises 99.99% a month for its rented servers across a region. Large vendors still have bad days: on November 18, 2025, Cloudflare's network began failing, and core traffic took about three hours to restore."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "What Amazon pays back when it misses its uptime promise",
+     "cap": "Share of the month's fee returned as a credit on the bill. It never pays for the business you lost. Source: Amazon EC2 agreement, last updated May 25, 2022",
+     "fmt": "pct0",
+     "items": [
+      {
+       "label": "Uptime under 99.99%",
+       "v": 0.1,
+       "tone": "c"
+      },
+      {
+       "label": "Uptime under 99.0%",
+       "v": 0.3,
+       "tone": "c"
+      },
+      {
+       "label": "Uptime under 95.0%",
+       "v": 1.0,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Four questions for every vendor",
+     "x": "What stops for our customers if it is down for a day? What does its agreement pay when it fails? Does our busiest month fit under its limits? What would leaving take? Put the answers in one table. Bank buyers ask about the vendors behind you, so the table gets used."
+    }
+   ],
+   "terms": [
+    "api-key",
+    "rate-limit",
+    "timeout",
+    "secret",
+    "sla",
+    "queue",
+    "dependency",
+    "retry",
+    "token"
+   ],
+   "quiz": [
+    {
+     "q": "A worker gets status 429 with \"retry-after: 20\" from the AI provider. What should happen next?",
+     "choices": [
+      "Call again at once until it works",
+      "Wait at least 20 seconds, then try again",
+      "Tell customers there is an outage",
+      "Switch the feature off"
+     ],
+     "answer": 1,
+     "why": "A 429 is the vendor saying \"slow down\", and it names the wait. Calling again at once keeps Quillbay over the cap and can extend the refusal. Nothing is broken, so there is no outage to report."
+    },
+    {
+     "q": "In the worked example the busiest minute needs 136% of the token limit. Which fix costs nothing?",
+     "choices": [
+      "Let the queue hold the extra documents for a minute or two so the workers stay under the limit",
+      "Add more workers",
+      "Shorten the timeout",
+      "Ask clients to upload more slowly"
+     ],
+     "answer": 0,
+     "why": "The average minute is far below the limit, so the work fits if it is spread out, and nobody is waiting on screen for a read. More workers ask faster and hit the limit harder."
+    },
+    {
+     "q": "Quillbay's mail service is down for an hour. Going by the plan table, what does a staff user who is already signed in notice?",
+     "choices": [
+      "The whole app is down",
+      "Documents stop being read",
+      "Nothing, except that reminders go out late",
+      "They are signed out"
+     ],
+     "answer": 2,
+     "why": "Only email depends on the mail service, and the plan is to hold emails in the queue. Reading documents depends on the AI provider, and staying signed in does not depend on either."
+    },
+    {
+     "q": "An engineer finds a vendor API key pasted into a chat channel a month ago. What is the right call?",
+     "choices": [
+      "Delete the message",
+      "Leave it, since the chat is private",
+      "Ask everyone in the channel to forget it",
+      "Replace the key with a new one at the vendor, then delete the message"
+     ],
+     "answer": 3,
+     "why": "Once a key has been somewhere it should not be, you cannot know who copied it. Only a new key makes the old one worthless. Deleting the message alone leaves a working key in unknown hands."
+    }
+   ],
+   "practice": "List every outside service your product calls through an API. For each one, write what your customers lose if it is down for a day, whether you have read its uptime agreement, and how its rate limit compares with your busiest month. Circle the one with no plan.",
+   "deeper": [
+    {
+     "label": "Anthropic: rate limits",
+     "url": "https://platform.claude.com/docs/en/api/rate-limits",
+     "x": "How one AI provider sets limits by tier"
+    },
+    {
+     "label": "Amazon EC2 service level agreement",
+     "url": "https://aws.amazon.com/compute/sla/",
+     "x": "A real uptime promise and what it pays"
+    },
+    {
+     "label": "Cloudflare's report on its November 18, 2025 outage",
+     "url": "https://blog.cloudflare.com/18-november-2025-outage/",
+     "x": "A large vendor's bad day, in its own words"
+    }
+   ]
+  },
+  {
+   "id": "s06-l5",
+   "big": "Connected systems rarely fail all at once. One step works and the next does not, or the answer is lost on the way back. Design every step so that doing it again is safe.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "On one computer, an operation either happens or it does not. Across several machines there is a third outcome: part of it happened. The file was stored but never read. The card was charged but the invoice still says unpaid. This is a [[partial-failure|partial failure]], and it is the normal way connected systems break."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Sam's W-2, stuck halfway",
+     "cap": "Example. Three steps worked and the fourth did not. Nothing crashed, and no error reached anyone's screen",
+     "nodes": [
+      {
+       "h": "File stored",
+       "x": "Safe in file storage",
+       "tone": "good"
+      },
+      {
+       "h": "Job queued",
+       "x": "A worker picked it up",
+       "tone": "good"
+      },
+      {
+       "h": "Document read",
+       "x": "The AI returned the fields",
+       "tone": "good"
+      },
+      {
+       "h": "Checklist ticked",
+       "x": "The database was restarting. The write failed",
+       "tone": "bad"
+      },
+      {
+       "h": "Accountant told",
+       "x": "Never reached",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "You cannot prevent this. What you can do is make every step record what it finished, and make every step safe to repeat. Then the job runs again from the top, and the steps already done change nothing."
+    },
+    {
+     "t": "h",
+     "x": "The lost answer"
+    },
+    {
+     "t": "p",
+     "x": "The hardest case is a [[timeout]], when the caller gives up waiting. Quillbay asks its payment processor to charge Alder & Finch $480 for 12 staff. No answer comes back. Three different things could have happened, and from Quillbay's side they look the same."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "No reply after 10 seconds: what really happened?",
+     "cap": "The caller cannot tell these apart. In only two of them is a plain retry harmless",
+     "root": {
+      "h": "Timeout",
+      "x": "Quillbay hears nothing",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "Case 1",
+        "h": "Never arrived",
+        "x": "The request was lost on the way. No charge",
+        "tone": "a"
+       },
+       {
+        "edge": "Case 2",
+        "h": "Arrived and failed",
+        "x": "The processor hit an error. No charge",
+        "tone": "a"
+       },
+       {
+        "edge": "Case 3",
+        "h": "Done, answer lost",
+        "x": "The card was charged $480. The reply never made it back",
+        "tone": "d"
+       }
+      ]
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Case 3 with a plain retry: the firm pays twice",
+     "cap": "Example. The second request looks like a second purchase, so the processor treats it as one",
+     "actors": [
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      },
+      {
+       "id": "pp",
+       "h": "Payment processor",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "q",
+       "to": "pp",
+       "x": "Charge Alder & Finch $480"
+      },
+      {
+       "from": "pp",
+       "x": "Card charged $480"
+      },
+      {
+       "from": "pp",
+       "x": "Sends \"success\". The reply is lost on the way"
+      },
+      {
+       "from": "q",
+       "x": "Hears nothing for 10 seconds: timeout"
+      },
+      {
+       "from": "q",
+       "to": "pp",
+       "x": "Retry: charge Alder & Finch $480"
+      },
+      {
+       "from": "pp",
+       "x": "Card charged $480 again"
+      },
+      {
+       "from": "pp",
+       "to": "q",
+       "x": "Success",
+       "dash": true
+      },
+      {
+       "from": "q",
+       "x": "Invoice marked paid once. The firm has paid $960"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Making the retry safe"
+    },
+    {
+     "t": "p",
+     "x": "The fix is a label. Quillbay attaches a unique key to the request and sends the same key on every retry. The processor remembers the keys it has seen. A second request with a known key gets the first result back, and nothing is done twice. An action that is safe to repeat is called [[idempotent]]."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "The same failure, with a key on the request",
+     "cap": "Example. One charge, however many times Quillbay asks",
+     "actors": [
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      },
+      {
+       "id": "pp",
+       "h": "Payment processor",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "q",
+       "to": "pp",
+       "x": "Charge $480, key inv_2031"
+      },
+      {
+       "from": "pp",
+       "x": "Card charged $480. Result saved under inv_2031"
+      },
+      {
+       "from": "pp",
+       "x": "Sends \"success\". The reply is lost on the way"
+      },
+      {
+       "from": "q",
+       "x": "Timeout"
+      },
+      {
+       "from": "q",
+       "to": "pp",
+       "x": "Retry: charge $480, key inv_2031"
+      },
+      {
+       "from": "pp",
+       "x": "Key seen before. Do not charge again"
+      },
+      {
+       "from": "pp",
+       "to": "q",
+       "x": "Success: the same answer as the first time",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Which actions are safe to repeat?",
+     "cap": "The left column is safe as it stands. The right column needs a key or a record before it can be retried",
+     "cols": [
+      {
+       "h": "Safe to repeat",
+       "x": "A second run changes nothing",
+       "tone": "good",
+       "items": [
+        "Set invoice 2031 to paid",
+        "Mark checklist item 7 as received",
+        "Store this file under this name",
+        "Set the client's email to this address"
+       ]
+      },
+      {
+       "h": "Not safe on their own",
+       "x": "A second run does it again",
+       "tone": "bad",
+       "items": [
+        "Charge the card $480",
+        "Send the reminder email",
+        "Add 1 to the document count",
+        "Create a new checklist item"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "When the other side keeps failing"
+    },
+    {
+     "t": "p",
+     "x": "Retries help with a brief fault. Against a service that is down they make things worse: every caller keeps hammering it while it tries to recover, and each caller wastes its own time waiting. A [[circuit-breaker|circuit breaker]] is code that notices repeated failures and stops calling for a while."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "A circuit breaker's three states",
+     "cap": "Named after the switch in a fuse box. If the test call works the breaker closes again. If not, it stays open",
+     "center": "Circuit breaker",
+     "nodes": [
+      {
+       "h": "Closed",
+       "x": "Calls pass. Failures are counted"
+      },
+      {
+       "h": "Open",
+       "x": "Calls are refused at once"
+      },
+      {
+       "h": "Half open",
+       "x": "One test call is let through"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A short fault with a long tail",
+     "x": "Amazon's own report on its cloud outage of October 2025 in Northern Virginia shows the pattern. The root fault, in the naming system of one database service, was repaired in under three hours. The failure had spread to other services that depend on that database, and starting new servers did not fully recover for about eleven more hours. Knock-on effects outlast their cause."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask the twice question",
+     "x": "For any step that moves money, sends a message or changes a customer's record, ask two things. What if this runs twice? What if it stops halfway? If the answer is \"that cannot happen\", it has not been designed yet. It will happen in your busiest week."
+    }
+   ],
+   "terms": [
+    "partial-failure",
+    "timeout",
+    "retry",
+    "idempotent",
+    "circuit-breaker",
+    "payment-processor",
+    "dependency"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's request to send a reminder email times out. What does Quillbay know?",
+     "choices": [
+      "The email was not sent",
+      "The email was sent",
+      "Nothing certain: it may or may not have been sent",
+      "The mail service is down"
+     ],
+     "answer": 2,
+     "why": "A timeout only says no answer arrived in time. The request may have been lost, may have failed, or may have worked with the reply lost. Assuming \"not sent\" and sending again is how clients get two reminders."
+    },
+    {
+     "q": "Which of these jobs can be retried safely with no extra design?",
+     "choices": [
+      "Set document 9031's status to read",
+      "Send the client a text message",
+      "Charge the monthly fee",
+      "Add 1 to the firm's upload count"
+     ],
+     "answer": 0,
+     "why": "Setting a status to a fixed value gives the same result however many times it runs. The other three do something new on each run, so they need a key or a record of what has been done."
+    },
+    {
+     "q": "A vendor has been failing for ten minutes. With no circuit breaker, each Quillbay worker waits 60 seconds on every call and then retries. What do customers see?",
+     "choices": [
+      "Only the vendor's feature is slow",
+      "Nothing at all",
+      "A clear error on the vendor's feature",
+      "Work piling up behind stuck workers, so unrelated jobs slow down too"
+     ],
+     "answer": 3,
+     "why": "Every worker spends its time waiting on a service that will not answer, so jobs that have nothing to do with the vendor queue behind them. A breaker would fail those calls at once and free the workers."
+    },
+    {
+     "q": "In the stuck W-2 figure, the job is run again from the top. What keeps the rerun from paying for a second AI read?",
+     "choices": [
+      "A longer timeout",
+      "Each step checks its own record of what is done and skips it",
+      "A circuit breaker",
+      "A bigger database"
+     ],
+     "answer": 1,
+     "why": "If the read step saved its result and checks for it first, the rerun finds the fields already there and goes straight to ticking the checklist. Timeouts and breakers decide when to stop calling, not what a repeat does."
+    }
+   ],
+   "practice": "Pick one action in your product that moves money or sends a message. Draw it as a row of steps. Under each step write what the customer sees if everything stops right after it, and what happens if that step runs twice. Take the worst answer to your engineer.",
+   "deeper": [
+    {
+     "label": "Amazon's summary of the October 2025 event",
+     "url": "https://aws.amazon.com/message/101925/",
+     "x": "How one fault spread through services that depended on it"
+    },
+    {
+     "label": "The Amazon Builders' Library",
+     "url": "https://builder.aws.com/learn/topics/builders-library",
+     "x": "Senior engineers on timeouts, retries and safe repeats"
+    },
+    {
+     "label": "Designing Data-Intensive Applications, 2nd edition",
+     "url": "https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html",
+     "x": "The standard book on what goes wrong between machines"
+    }
+   ]
+  }
+ ]
+}

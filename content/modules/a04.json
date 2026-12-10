@@ -1,0 +1,1734 @@
+{
+ "id": "a04",
+ "viz": {
+  "kind": "flow",
+  "title": "How anything becomes numbers a model can use",
+  "cap": "Four lessons. By the end, a sentence, a scanned page and a phone call are all the same thing: a line of vectors",
+  "nodes": [
+   {
+    "h": "Cut",
+    "x": "Lesson 1: text becomes tokens",
+    "tone": "a"
+   },
+   {
+    "h": "Place",
+    "x": "Lesson 2: tokens and passages become positions",
+    "tone": "b"
+   },
+   {
+    "h": "Compare",
+    "x": "Lesson 3: distance becomes a score you can sort by",
+    "tone": "c"
+   },
+   {
+    "h": "Widen",
+    "x": "Lesson 4: pictures, pages and sound join the line",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a04-l1",
+   "big": "A model never sees letters or words. A tokenizer cuts text into pieces called tokens and swaps each one for a number. Every limit, speed and price in AI is counted in those pieces.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Maya types a sentence into Quillbay's question box. Before the model does anything, a small program called a [[tokeniser]] cuts the sentence into pieces and replaces each piece with a number from a fixed list. The pieces are [[token|tokens]]. The model only ever works with the numbers."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One sentence, cut into seven tokens",
+     "cap": "An illustration: the cuts and the ids are examples. Each tokenizer keeps its own list, so the same word has a different number on each model",
+     "join": true,
+     "chips": [
+      {
+       "x": "The",
+       "tone": "n",
+       "sub": 1026
+      },
+      {
+       "x": " bank",
+       "tone": "a",
+       "sub": 8231
+      },
+      {
+       "x": " approved",
+       "tone": "b",
+       "sub": 12904
+      },
+      {
+       "x": " the",
+       "tone": "n",
+       "sub": 279
+      },
+      {
+       "x": " loan",
+       "tone": "c",
+       "sub": 5211
+      },
+      {
+       "x": " yesterday",
+       "tone": "d",
+       "sub": 14006
+      },
+      {
+       "x": ".",
+       "tone": "n",
+       "sub": 13
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Two things to notice. A common word is usually one token, with the space in front of it attached. And the number means nothing by itself: 5211 is only the row where this tokenizer keeps \" loan\". The fixed list of rows is the [[token-vocabulary|vocabulary]]."
+    },
+    {
+     "t": "h",
+     "x": "Why pieces, and not letters or words"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three ways to cut text",
+     "cap": "Tokens are the middle path. The 2017 Transformer used a list of about 37,000 pieces. Meta's Llama 3 in 2024 used 128,000",
+     "cols": [
+      {
+       "h": "Letters",
+       "tone": "n",
+       "x": "Cut at every character",
+       "items": [
+        "The list is tiny",
+        "Every text becomes a very long line",
+        "The model must rebuild each word from its spelling"
+       ]
+      },
+      {
+       "h": "Whole words",
+       "tone": "n",
+       "x": "Cut at every space",
+       "items": [
+        "The line is short",
+        "The list never ends: names, typos, new words",
+        "A word that is not on the list cannot be read"
+       ]
+      },
+      {
+       "h": "Pieces (tokens)",
+       "tone": "a",
+       "x": "Cut where it pays to",
+       "items": [
+        "A common word is one piece",
+        "A rare word is built from smaller pieces",
+        "One fixed list can spell any text"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Counting in tokens"
+    },
+    {
+     "t": "p",
+     "x": "Because the model works in tokens, everything about it is measured in tokens: [[context-window|how much it can read at once]], how much it may write, how fast it writes and [[token-pricing|what you pay]]. So the first estimate any AI feature needs is how many tokens your text comes to."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "The same 500-word page, counted four ways",
+     "cap": "As of December 2026, worked from each provider's own published figures. The highest count is 44% above the lowest",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "Gemini, low end of Google's range",
+       "v": 625,
+       "tone": "b",
+       "note": "80 words for every 100 tokens"
+      },
+      {
+       "label": "Claude, older tokenizer",
+       "v": 667,
+       "tone": "n",
+       "note": "About 1.33 tokens a word"
+      },
+      {
+       "label": "Gemini, high end of Google's range",
+       "v": 833,
+       "tone": "b",
+       "note": "60 words for every 100 tokens"
+      },
+      {
+       "label": "Claude, current tokenizer",
+       "v": 900,
+       "tone": "a",
+       "note": "About 1.8 tokens a word"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The ruler changed in 2026",
+     "x": "As of December 2026: Google says a Gemini token is about 4 characters, and 100 tokens are 60 to 80 English words. Anthropic says a million tokens is roughly 555,000 words on current Claude models, against about 750,000 on earlier ones. Its newer tokenizer, used from Claude 4.7 on, makes about 30% more tokens from the same text. A price per token only means something next to the tokenizer it belongs to."
+    },
+    {
+     "t": "calc",
+     "title": "Estimate the tokens in a document",
+     "x": "Pages, times words a page, times tokens a word",
+     "inputs": [
+      {
+       "id": "pages",
+       "label": "Pages",
+       "v": 4,
+       "fmt": "num",
+       "min": 1,
+       "max": 600,
+       "step": 1,
+       "hint": "A Quillbay document averages 4"
+      },
+      {
+       "id": "words",
+       "label": "Words a page",
+       "v": 500,
+       "fmt": "num",
+       "min": 100,
+       "max": 800,
+       "step": 50,
+       "hint": "The 500-word page of plain text from the chart above"
+      },
+      {
+       "id": "rate",
+       "label": "Tokens a word",
+       "v": 1.8,
+       "fmt": "num2",
+       "min": 1.2,
+       "max": 2,
+       "step": 0.05,
+       "hint": "1.8 on current Claude models, about 1.33 on older ones"
+      }
+     ],
+     "outs": [
+      {
+       "id": "tokens",
+       "label": "Tokens of text",
+       "f": "pages * words * rate",
+       "fmt": "num",
+       "key": true,
+       "expect": 3600
+      },
+      {
+       "label": "Pages of text like these that fill a window of 1,000,000 tokens",
+       "f": "1000000 / (words * rate)",
+       "fmt": "num",
+       "expect": 1111.1
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Quillbay's real figure is higher than this estimate: about 8,000 tokens for a four-page document, or 2,000 a page, because it also sends each page as a picture. Lesson 4 shows what a picture costs."
+    },
+    {
+     "t": "h",
+     "x": "Odd effects of cutting text this way"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Where the cuts fall in awkward places",
+     "cap": "Illustrative splits. Paste your own text into a provider's token counter to see the real ones",
+     "join": true,
+     "rows": [
+      {
+       "h": "A common word",
+       "chips": [
+        {
+         "x": " approved",
+         "tone": "a"
+        }
+       ],
+       "x": "1 token"
+      },
+      {
+       "h": "A rare name",
+       "chips": [
+        {
+         "x": " Qu",
+         "tone": "c"
+        },
+        {
+         "x": "ill",
+         "tone": "c"
+        },
+        {
+         "x": "bay",
+         "tone": "c"
+        }
+       ],
+       "x": "3 tokens. The model gets pieces, not eight letters"
+      },
+      {
+       "h": "A long number",
+       "chips": [
+        {
+         "x": " 1",
+         "tone": "d"
+        },
+        {
+         "x": ",",
+         "tone": "d"
+        },
+        {
+         "x": "284",
+         "tone": "d"
+        },
+        {
+         "x": ",",
+         "tone": "d"
+        },
+        {
+         "x": "500",
+         "tone": "d"
+        },
+        {
+         "x": ".",
+         "tone": "d"
+        },
+        {
+         "x": "00",
+         "tone": "d"
+        }
+       ],
+       "x": "7 tokens. The digits arrive in uneven chunks"
+      },
+      {
+       "h": "A German word",
+       "chips": [
+        {
+         "x": " Kredit",
+         "tone": "b"
+        },
+        {
+         "x": "gen",
+         "tone": "b"
+        },
+        {
+         "x": "ehm",
+         "tone": "b"
+        },
+        {
+         "x": "ig",
+         "tone": "b"
+        },
+        {
+         "x": "ung",
+         "tone": "b"
+        }
+       ],
+       "x": "5 tokens for one word that means loan approval"
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Spelling.** The model receives pieces, not letters, so counting or reversing the letters of a word is harder for it than it looks",
+      "**Numbers.** A long figure is several uneven chunks. That is one reason exact arithmetic belongs in ordinary code, not in the model",
+      "**Other languages.** Text outside English often takes more tokens for each word, so it costs more and fills the model's reading limit sooner"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Count, do not guess",
+     "x": "Token counts differ by vendor and by model, so one document is a different number of tokens on each. Anthropic offers a free token counting service that returns an estimate before you send anything. A sound habit is to run a sample of your real documents through the counter for every model you are weighing, and do the cost sums on those counts."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for the count in tokens",
+     "x": "For any AI feature, ask your engineer for three numbers: [[input-tokens|tokens in]], [[output-tokens|tokens out]], and on which model's tokenizer. Words and pages are units for people. Tokens are what the limit, the speed and the bill are counted in, and the exchange rate between the two is not the same from one model to the next."
+    }
+   ],
+   "terms": [
+    "token",
+    "tokeniser",
+    "token-vocabulary",
+    "input-tokens",
+    "output-tokens",
+    "token-pricing",
+    "context-window"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's instructions and a client's letters come to 10,000 English words. Using the figure for current Claude models, about how many tokens is that?",
+     "choices": [
+      "About 5,500",
+      "About 7,500",
+      "About 13,300",
+      "About 18,000"
+     ],
+     "answer": 3,
+     "why": "Current Claude models average about 1.8 tokens a word, so 10,000 words is about 18,000 tokens. 13,300 is the rate for the older tokenizer, and the two smaller numbers divide where they should multiply."
+    },
+    {
+     "q": "Priya moves a feature from an older Claude model to a current one. The same documents go through and the price per million tokens is unchanged, yet the bill rises by about 30%. What is the most likely cause?",
+     "choices": [
+      "Clients began uploading longer documents",
+      "The newer tokenizer cuts the same text into more tokens",
+      "The new model charges for spaces",
+      "The older model was reading only part of each page"
+     ],
+     "answer": 1,
+     "why": "Anthropic's tokenizer from Claude 4.7 on produces about 30% more tokens from the same text. Longer documents would raise the bill too, but the same documents went through. Nothing about them changed. The ruler did."
+    },
+    {
+     "q": "In the figure of awkward cuts, the name Quillbay arrives as three pieces. Why might a model miscount its letters?",
+     "choices": [
+      "It never met the name in training",
+      "Names are stored in a separate list",
+      "It receives three tokens, not eight letters",
+      "Capital letters are removed first"
+     ],
+     "answer": 2,
+     "why": "The model works on token numbers. Nothing in \" Qu\", \"ill\", \"bay\" hands it the letters one by one, so letter-level tasks are harder than they look. Seeing a name in training would not change how it is cut."
+    },
+    {
+     "q": "A German accounting firm asks whether Quillbay will cost the same to run on its documents as on English ones. What is the best first answer?",
+     "choices": [
+      "Probably somewhat more a page. We will count a sample of your documents in tokens to find out",
+      "Yes, a page is a page",
+      "No, German cannot be read by these models",
+      "It will cost less, because German words are longer"
+     ],
+     "answer": 0,
+     "why": "Cost follows tokens, and text outside English often takes more tokens for each word. The honest answer is a direction plus a measurement. Longer words do not mean fewer tokens: a long rare word is cut into many pieces."
+    }
+   ],
+   "practice": "Take one real page your product handles, such as a client email or a page of a report. Count its words. Multiply by 1.8 for a current Claude model and by 1.33 for an older one, and write both numbers down. Then ask your engineer to run the same page through the provider's token counter and compare the real count with your two estimates.",
+   "deeper": [
+    {
+     "label": "Google: how Gemini counts tokens",
+     "url": "https://aistudio.google.com/docs/tokens"
+    },
+    {
+     "label": "Anthropic: token counting",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+    }
+   ]
+  },
+  {
+   "id": "a04-l2",
+   "big": "An embedding turns a word or a passage into a position on a map with hundreds of directions. Things that mean similar things land close together, so software can work with meaning by measuring distance.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A [[token]] id is only a row number. The 5211 for \" loan\" says nothing about what a loan is. So the first thing a model does is swap each id for a long list of numbers, called a [[vector]], that it learned in training. That learned list is an [[embedding]]. Think of it as a map reference."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Three words as lists of numbers",
+     "cap": "Example values, first five shown. Loan and mortgage have similar lists. Banana does not",
+     "rows": [
+      {
+       "h": "loan",
+       "chips": [
+        {
+         "x": "0.81",
+         "tone": "a"
+        },
+        {
+         "x": "-0.22",
+         "tone": "a"
+        },
+        {
+         "x": "0.64",
+         "tone": "a"
+        },
+        {
+         "x": "0.07",
+         "tone": "a"
+        },
+        {
+         "x": "-0.51",
+         "tone": "a"
+        },
+        {
+         "x": "...",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "mortgage",
+       "chips": [
+        {
+         "x": "0.78",
+         "tone": "a"
+        },
+        {
+         "x": "-0.19",
+         "tone": "a"
+        },
+        {
+         "x": "0.70",
+         "tone": "a"
+        },
+        {
+         "x": "0.11",
+         "tone": "a"
+        },
+        {
+         "x": "-0.47",
+         "tone": "a"
+        },
+        {
+         "x": "...",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "banana",
+       "chips": [
+        {
+         "x": "-0.33",
+         "tone": "c"
+        },
+        {
+         "x": "0.72",
+         "tone": "c"
+        },
+        {
+         "x": "-0.08",
+         "tone": "c"
+        },
+        {
+         "x": "0.59",
+         "tone": "c"
+        },
+        {
+         "x": "0.26",
+         "tone": "c"
+        },
+        {
+         "x": "...",
+         "tone": "n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Nobody decided what each number stands for. Training nudged the lists until words used in similar ways ended up with similar lists. With two numbers you could plot every word on paper. With a thousand you cannot, but the idea holds: each word has a position, and distance means difference."
+    },
+    {
+     "t": "h",
+     "x": "Near means similar"
+    },
+    {
+     "t": "widget",
+     "name": "embeddingMap"
+    },
+    {
+     "t": "p",
+     "x": "Pick *bank* in the simulator, then change the sentence around it. Alone, it sits between money and the river. Inside a sentence it moves. That is what separates a modern model from an old fixed word list: the position depends on the words nearby. The next module shows the mechanism, called [[attention]]."
+    },
+    {
+     "t": "h",
+     "x": "Passages have positions too"
+    },
+    {
+     "t": "p",
+     "x": "The same idea works for a sentence, a page or a whole file. An [[embedding-model|embedding model]] reads the text and returns one list of numbers for all of it. Quillbay could place every uploaded document on a map this way."
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "Quillbay documents on a map of meaning",
+     "cap": "Drawn example, flattened to two directions. Nobody labeled the groups. A new upload lands among the statements, and that is evidence of what it is",
+     "bare": true,
+     "legend": [
+      {
+       "tone": "a",
+       "label": "Income forms"
+      },
+      {
+       "tone": "b",
+       "label": "Statements"
+      },
+      {
+       "tone": "c",
+       "label": "Receipts"
+      },
+      {
+       "tone": "d",
+       "label": "New upload"
+      }
+     ],
+     "points": [
+      {
+       "x": 14,
+       "y": 82,
+       "label": "W-2, 2025",
+       "tone": "a"
+      },
+      {
+       "x": 23,
+       "y": 72,
+       "label": "W-2, 2024",
+       "tone": "a"
+      },
+      {
+       "x": 10,
+       "y": 66,
+       "label": "W-2, second job",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 30,
+       "y": 58,
+       "label": "1099",
+       "tone": "a"
+      },
+      {
+       "x": 70,
+       "y": 80,
+       "label": "Bank statement, January",
+       "tone": "b"
+      },
+      {
+       "x": 82,
+       "y": 64,
+       "label": "Bank statement, February",
+       "tone": "b",
+       "quiet": true
+      },
+      {
+       "x": 64,
+       "y": 56,
+       "label": "Card statement",
+       "tone": "b"
+      },
+      {
+       "x": 40,
+       "y": 22,
+       "label": "Fuel receipt",
+       "tone": "c"
+      },
+      {
+       "x": 54,
+       "y": 12,
+       "label": "Restaurant receipt",
+       "tone": "c"
+      },
+      {
+       "x": 32,
+       "y": 8,
+       "label": "Hardware receipt",
+       "tone": "c",
+       "quiet": true
+      },
+      {
+       "x": 75,
+       "y": 69,
+       "label": "New upload",
+       "tone": "d",
+       "big": true
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Directions carry meaning"
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "The same step, three times",
+     "cap": "Drawn example. The move from a country to its currency points the same way each time. In real embeddings the pattern is rough, never exact",
+     "bare": true,
+     "legend": [
+      {
+       "tone": "b",
+       "label": "Country"
+      },
+      {
+       "tone": "a",
+       "label": "Its currency"
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "points": [
+      {
+       "x": 10,
+       "y": 68,
+       "label": "Japan",
+       "tone": "b"
+      },
+      {
+       "x": 34,
+       "y": 86,
+       "label": "yen",
+       "tone": "a"
+      },
+      {
+       "x": 42,
+       "y": 40,
+       "label": "Mexico",
+       "tone": "b"
+      },
+      {
+       "x": 66,
+       "y": 58,
+       "label": "peso",
+       "tone": "a"
+      },
+      {
+       "x": 18,
+       "y": 12,
+       "label": "India",
+       "tone": "b"
+      },
+      {
+       "x": 42,
+       "y": 30,
+       "label": "rupee",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "So a direction on the map can stand for an idea: country to currency, one to many, formal to casual. Hold on to that. The last lesson of the next module, on looking inside a model, builds on it."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "How long the list is in real products",
+     "cap": "As of December 2026. A longer list can hold finer shades of meaning and takes more room to store",
+     "items": [
+      {
+       "v": 512,
+       "fmt": "num",
+       "label": "The 2017 Transformer, base size",
+       "note": "Numbers for each token inside the model",
+       "tone": "n"
+      },
+      {
+       "v": 1024,
+       "fmt": "num",
+       "label": "Voyage voyage-4",
+       "note": "Numbers for each passage, by default",
+       "tone": "b"
+      },
+      {
+       "v": 1536,
+       "fmt": "num",
+       "label": "OpenAI text-embedding-3-small",
+       "note": "Numbers for each passage",
+       "tone": "a"
+      },
+      {
+       "v": 3072,
+       "fmt": "num",
+       "label": "OpenAI text-embedding-3-large",
+       "note": "Numbers for each passage",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Near means used alike, not agrees with",
+     "x": "Embeddings learn from how words are used. *Approved* and *declined* turn up in the same kinds of sentence, so they sit close together although they are opposites. A map of meaning is good at finding text on the same subject. It is poor at telling yes from no. Never let closeness alone settle something that matters."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Two things share the name",
+     "x": "Inside a language model, embeddings are a hidden first step you never see. The embeddings a product stores are a separate purchase: you send text to an embedding model and keep the list it returns. As of December 2026 OpenAI and Google sell embedding models. Anthropic does not offer one of its own and points developers to Voyage AI."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Say what near should mean",
+     "x": "An embedding is a compressed summary, and something is always lost. Before you use one, say in a sentence what two items being close should mean for your feature: same kind of document, same client, same question? Then look at twenty real pairs yourself. If the neighbors look wrong to you, they will look wrong to your customer."
+    }
+   ],
+   "terms": [
+    "embedding",
+    "vector",
+    "embedding-model",
+    "token",
+    "attention"
+   ],
+   "quiz": [
+    {
+     "q": "On the Quillbay map, the new upload lands inside the group of statements. What is the safest thing to conclude?",
+     "choices": [
+      "It is a bank statement, so tick the checklist item",
+      "It is probably a statement of some kind, which is evidence to confirm",
+      "The embedding model has failed",
+      "It is a copy of the January statement"
+     ],
+     "answer": 1,
+     "why": "Position is evidence about subject, not proof of identity. Landing in the group makes a statement likely. It does not say which statement, which month or whether it is a duplicate, so ticking the item on closeness alone goes too far."
+    },
+    {
+     "q": "Staff search Quillbay for \"client declined to sign\". The top result is a note that says \"client agreed to sign\". Why?",
+     "choices": [
+      "The search index is out of date",
+      "The note was written by the same person",
+      "Short notes always rank first",
+      "Opposites are used in the same kinds of sentence, so their embeddings sit close together"
+     ],
+     "answer": 3,
+     "why": "Embeddings place text by how it is used. \"Declined to sign\" and \"agreed to sign\" are about the same subject in nearly the same words, so they land close. Closeness finds the topic and cannot be trusted to tell yes from no."
+    },
+    {
+     "q": "In the simulator, \"bank\" moves when you change the sentence around it. What does that show?",
+     "choices": [
+      "A modern model places a word by its context, not from a fixed list",
+      "The map is redrawn at random each time",
+      "The word has no settled spelling",
+      "The simulator lost its saved positions"
+     ],
+     "answer": 0,
+     "why": "The same word gets a different position in \"deposit at the bank\" and \"sat on the river bank\". The surrounding words pull it toward one meaning. A fixed word list would give one position for both."
+    },
+    {
+     "q": "A vendor says its embeddings have 3,072 numbers and a rival's have 1,024, so its search is three times better. What is the best reply?",
+     "choices": [
+      "Agreed, more numbers always wins",
+      "Shorter is always better because it is cheaper to store",
+      "Length says how much detail can be held, not how good the map is. We will test both on our own documents",
+      "Embeddings from different vendors cannot be tested against each other"
+     ],
+     "answer": 2,
+     "why": "A longer list can carry finer distinctions, but whether the neighbors are the right ones for your documents is a separate question that only a test on your own data answers."
+    }
+   ],
+   "practice": "Open the map simulator in this lesson. Choose five words and, before you click each one, write down the three words you expect to be nearest. Then check. For each surprise, write one sentence on how those two words might be used in similar sentences.",
+   "deeper": [
+    {
+     "label": "OpenAI: embeddings guide",
+     "url": "https://developers.openai.com/api/docs/guides/embeddings"
+    },
+    {
+     "label": "3Blue1Brown: tokens and embeddings, animated",
+     "url": "https://www.3blue1brown.com/lessons/gpt"
+    }
+   ]
+  },
+  {
+   "id": "a04-l3",
+   "big": "Two embeddings are compared by the angle between them: 1 for the same direction, 0 for unrelated. Sort by that score and you have search, grouping, recommendations and duplicate spotting.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Lesson 2 gave every passage a position, its [[embedding]]. To use the map, a program needs one more thing: a single number that says how close two positions are, so it can sort by it. The usual score is [[cosine-similarity|cosine similarity]]."
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "Similarity is the angle, seen from the center",
+     "cap": "Drawn example in two directions. Each dashed line runs from the center to one embedding. A narrow angle to the question scores near 1. A right angle scores 0",
+     "bare": true,
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "points": [
+      {
+       "x": 0,
+       "y": 0,
+       "label": "Center",
+       "tone": "n"
+      },
+      {
+       "x": 8,
+       "y": 6,
+       "label": "The question",
+       "tone": "d",
+       "big": true
+      },
+      {
+       "x": 9.6,
+       "y": 2.8,
+       "label": "A, scores 0.94",
+       "tone": "a"
+      },
+      {
+       "x": 0,
+       "y": 10,
+       "label": "B, scores 0.60",
+       "tone": "b"
+      },
+      {
+       "x": -2.8,
+       "y": 9.6,
+       "label": "C, scores 0.35",
+       "tone": "c"
+      },
+      {
+       "x": 6,
+       "y": -8,
+       "label": "D, scores 0",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Only direction counts, not how long the line is. That suits text: a long report and a short note on the same subject point the same way."
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "Reading a similarity score",
+     "cap": "Example cut-offs. Every embedding model spreads its scores differently, so the lines have to be set by testing",
+     "min": -1,
+     "max": 1,
+     "fmt": "num2",
+     "zones": [
+      {
+       "to": 0,
+       "label": "Pointing apart",
+       "tone": "n"
+      },
+      {
+       "to": 0.5,
+       "label": "Little in common",
+       "tone": "n"
+      },
+      {
+       "to": 0.85,
+       "label": "Related",
+       "tone": "c"
+      },
+      {
+       "to": 1,
+       "label": "Near duplicate",
+       "tone": "a"
+      }
+     ],
+     "marks": [
+      {
+       "v": 0,
+       "label": "D"
+      },
+      {
+       "v": 0.35,
+       "label": "C"
+      },
+      {
+       "v": 0.6,
+       "label": "B"
+      },
+      {
+       "v": 0.94,
+       "label": "A"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Nearest neighbors"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "A question scored against six stored passages",
+     "cap": "Example scores for the question: did we get the September bank statement? Sort, then keep what clears the line",
+     "fmt": "num2",
+     "ref": {
+      "v": 0.75,
+      "label": "Keep above here"
+     },
+     "items": [
+      {
+       "label": "Bank statement, September",
+       "v": 0.91,
+       "tone": "a"
+      },
+      {
+       "label": "Bank statement, August",
+       "v": 0.88,
+       "tone": "a"
+      },
+      {
+       "label": "Card statement, September",
+       "v": 0.79,
+       "tone": "a"
+      },
+      {
+       "label": "Reminder email about statements",
+       "v": 0.66,
+       "tone": "n"
+      },
+      {
+       "label": "W-2",
+       "v": 0.31,
+       "tone": "n"
+      },
+      {
+       "label": "Fuel receipt",
+       "v": 0.12,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Embed the question, score it against every stored passage, sort, keep the top few. Those are its [[nearest-neighbours|nearest neighbors]], and a [[vector-search|vector search]] is nothing more than this. Look at the second bar. August scores almost as high as September. Similar is not the same as right."
+    },
+    {
+     "t": "h",
+     "x": "Four jobs, one operation"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What you can build once you can sort by closeness",
+     "cap": "The arithmetic is identical in all four. Only what is compared with what changes",
+     "cols": [
+      {
+       "h": "Search",
+       "tone": "a",
+       "x": "A question against every passage",
+       "items": [
+        "Keep the top few",
+        "At Quillbay: the staff question box"
+       ]
+      },
+      {
+       "h": "Grouping",
+       "tone": "b",
+       "x": "Every item against every other",
+       "items": [
+        "Items that sit together form a group, which is called [[clustering]]",
+        "Example: sort a mixed upload by kind of document"
+       ]
+      },
+      {
+       "h": "Recommendations",
+       "tone": "c",
+       "x": "One item against the catalog",
+       "items": [
+        "Show the nearest ones",
+        "Example: suggest checklist items that similar firms use"
+       ]
+      },
+      {
+       "h": "Duplicates",
+       "tone": "d",
+       "x": "A new item against stored ones",
+       "items": [
+        "Flag anything above a high line",
+        "Example: the same W-2 uploaded twice"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "What it costs to embed a month of documents",
+     "x": "Documents, times pages, times tokens of text a page, at a price for each million tokens. Only the text is embedded",
+     "inputs": [
+      {
+       "id": "docs",
+       "label": "Documents a month",
+       "v": 180000,
+       "fmt": "num",
+       "min": 3000,
+       "max": 3600000,
+       "step": 1000,
+       "hint": "Quillbay at its growing size"
+      },
+      {
+       "id": "pages",
+       "label": "Pages a document",
+       "v": 4,
+       "fmt": "num"
+      },
+      {
+       "id": "perPage",
+       "label": "Tokens of text a page",
+       "v": 800,
+       "fmt": "num",
+       "hint": "Text only, an assumption: what OpenAI's pages-per-dollar figure implies. Quillbay's 2,000 a page for reading also counts the page picture"
+      },
+      {
+       "id": "price",
+       "label": "Price for a million tokens",
+       "v": 0.02,
+       "fmt": "usd2",
+       "min": 0.02,
+       "max": 0.2,
+       "step": 0.01
+      }
+     ],
+     "outs": [
+      {
+       "id": "tokens",
+       "label": "Tokens embedded",
+       "f": "docs * pages * perPage",
+       "fmt": "compact",
+       "expect": 576000000
+      },
+      {
+       "label": "Cost for the month",
+       "f": "tokens / 1000000 * price",
+       "fmt": "usd2",
+       "key": true,
+       "expect": 11.52
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Embedding is the cheap part",
+     "x": "As of December 2026, an [[embedding-model|embedding model]] costs cents to run. OpenAI text-embedding-3-small is $0.02 for a million tokens and the large version $0.13. Voyage AI's voyage-4 family runs from $0.02 to $0.12, and Google's Gemini Embedding 2 is $0.20. Next to Quillbay's $5,400 a month for reading documents with a language model, embedding them costs almost nothing."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Meaning search is paired with keyword search",
+     "x": "Embeddings blur exact things: a month, an account number, a form name. So production search commonly runs meaning-based search and plain [[keyword-search|keyword search]] together and merges the two ranked lists, a pattern OpenAI's retrieval guide calls [[hybrid-search|hybrid search]]. Module 10 builds the whole pipeline."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "The line is a business decision",
+     "x": "A similarity score is not a probability and not a fact. Someone has to choose the line above which two things count as the same, and what happens to pairs that fall just under it. Set the line with real examples, decide who looks at the near misses, and test it again whenever the embedding model changes."
+    }
+   ],
+   "terms": [
+    "cosine-similarity",
+    "embedding",
+    "nearest-neighbours",
+    "vector-search",
+    "keyword-search",
+    "hybrid-search",
+    "embedding-model",
+    "clustering"
+   ],
+   "quiz": [
+    {
+     "q": "In the bar chart, staff asked for the September bank statement and the August one scored 0.88. What should the product do about that?",
+     "choices": [
+      "Raise the line to 0.90 and trust whatever clears it",
+      "Return only the single top result every time",
+      "Also match on the month itself, with a filter or a keyword search",
+      "Switch to a longer embedding"
+     ],
+     "answer": 2,
+     "why": "Two statements a month apart are almost the same text, so similarity cannot separate them reliably. An exact detail like a month is a job for a filter or keyword match beside the meaning search. Raising the line only moves the problem."
+    },
+    {
+     "q": "Quillbay wants to flag a W-2 that was uploaded twice. Two scans of one W-2 score 0.97. W-2s for two different clients at the same employer score 0.93. What follows?",
+     "choices": [
+      "A cut-off alone is risky here: compare key fields as well, or send high scores to a person",
+      "Set the line at 0.95 and delete anything above it",
+      "Embeddings cannot be used for duplicates at all",
+      "The embedding model is faulty"
+     ],
+     "answer": 0,
+     "why": "The two cases sit four hundredths apart, and a slightly worse scan could cross the line either way. Similarity is a good first filter. The decision needs something exact, such as the name and employer number, or a human look."
+    },
+    {
+     "q": "Priya replaces the embedding model with a newer one. What has to be redone?",
+     "choices": [
+      "Nothing: scores mean the same on every model",
+      "Only new uploads need the new model",
+      "The lines stay, but the prices must be checked",
+      "Every stored document is embedded again and the lines are tested again"
+     ],
+     "answer": 3,
+     "why": "Each embedding model draws its own map. Positions from two models cannot be compared with each other, and each spreads its scores differently, so the stored lists and the chosen lines both have to be redone."
+    },
+    {
+     "q": "The worked example puts a month of embedding at about $11.52 for Quillbay at its growing size. What should a founder take from that?",
+     "choices": [
+      "Embedding is the main AI cost to manage",
+      "The embedding step is rarely the cost to worry about. The model that reads the documents is",
+      "Embedding should be skipped to save money",
+      "The price shows embeddings are low quality"
+     ],
+     "answer": 1,
+     "why": "At cents for a million tokens, embedding 720,000 pages of text costs under $12 against a reading bill of $5,400 a month. Cost attention belongs on the language model calls. A low price says nothing about quality."
+    }
+   ],
+   "practice": "Choose ten pairs of real documents or messages from your own product: some you would call the same, some related, some unrelated. Write your label beside each pair. Then ask your engineer to embed them and send back the ten similarity scores. Mark where you would have to draw the line, and which pairs land on the wrong side of it.",
+   "deeper": [
+    {
+     "label": "OpenAI: embeddings guide",
+     "url": "https://developers.openai.com/api/docs/guides/embeddings"
+    },
+    {
+     "label": "Anthropic: contextual retrieval, with worked numbers",
+     "url": "https://www.anthropic.com/engineering/contextual-retrieval"
+    }
+   ]
+  },
+  {
+   "id": "a04-l4",
+   "big": "A picture is cut into a grid of small squares and a recording into short slices of time. Each piece becomes a vector in the same line of tokens as text, so every scanned page has a token cost.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Sam Rivera photographs a W-2 on the restaurant counter and uploads it. There is no text in that file, only colored dots. Yet Quillbay's model reads the wages off it. It can because the model takes pictures in the same way it takes words: as a line of pieces."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "The corner of a scanned W-2, cut into patches",
+     "cap": "Drawn example. Each square is 28 pixels on a side on Claude models. Green squares hold ink, gray ones are blank paper, and both cost the same. A 1,000 by 1,000 pixel image is 36 rows of 36: 1,296 tokens",
+     "join": true,
+     "rows": [
+      {
+       "h": "Row 1",
+       "chips": [
+        {
+         "x": "1",
+         "tone": "n"
+        },
+        {
+         "x": "2",
+         "tone": "a"
+        },
+        {
+         "x": "3",
+         "tone": "a"
+        },
+        {
+         "x": "4",
+         "tone": "a"
+        },
+        {
+         "x": "5",
+         "tone": "a"
+        },
+        {
+         "x": "6",
+         "tone": "n"
+        },
+        {
+         "x": "7",
+         "tone": "n"
+        },
+        {
+         "x": "8",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Row 2",
+       "chips": [
+        {
+         "x": "9",
+         "tone": "n"
+        },
+        {
+         "x": "10",
+         "tone": "a"
+        },
+        {
+         "x": "11",
+         "tone": "a"
+        },
+        {
+         "x": "12",
+         "tone": "n"
+        },
+        {
+         "x": "13",
+         "tone": "n"
+        },
+        {
+         "x": "14",
+         "tone": "a"
+        },
+        {
+         "x": "15",
+         "tone": "a"
+        },
+        {
+         "x": "16",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "Row 3",
+       "chips": [
+        {
+         "x": "17",
+         "tone": "n"
+        },
+        {
+         "x": "18",
+         "tone": "n"
+        },
+        {
+         "x": "19",
+         "tone": "n"
+        },
+        {
+         "x": "20",
+         "tone": "n"
+        },
+        {
+         "x": "21",
+         "tone": "n"
+        },
+        {
+         "x": "22",
+         "tone": "n"
+        },
+        {
+         "x": "23",
+         "tone": "n"
+        },
+        {
+         "x": "24",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Row 4",
+       "chips": [
+        {
+         "x": "25",
+         "tone": "n"
+        },
+        {
+         "x": "26",
+         "tone": "a"
+        },
+        {
+         "x": "27",
+         "tone": "a"
+        },
+        {
+         "x": "28",
+         "tone": "a"
+        },
+        {
+         "x": "29",
+         "tone": "a"
+        },
+        {
+         "x": "30",
+         "tone": "a"
+        },
+        {
+         "x": "31",
+         "tone": "n"
+        },
+        {
+         "x": "32",
+         "tone": "n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Each square is an [[image-patch|image patch]]. The model turns every patch into a [[vector]], the same kind of list a text token gets, and lines the patches up in reading order. From there the network treats them like any other tokens. A model that takes in more than text is a [[multimodal-model|multimodal model]]."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "How a scanned page reaches the model",
+     "cap": "Nothing on this path turns the page into text first. The model reads the picture",
+     "nodes": [
+      {
+       "h": "Scan or photo",
+       "x": "Pixels only",
+       "tone": "n"
+      },
+      {
+       "h": "Resize",
+       "x": "Shrunk to the provider's size cap",
+       "tone": "n"
+      },
+      {
+       "h": "Cut into patches",
+       "x": "A grid of small squares",
+       "tone": "c"
+      },
+      {
+       "h": "Patches become vectors",
+       "x": "One for each patch, in reading order",
+       "tone": "b"
+      },
+      {
+       "h": "One line of tokens",
+       "x": "The page, then your typed question",
+       "tone": "a"
+      },
+      {
+       "h": "Text out",
+       "x": "The fields, as ordinary tokens",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Text and picture, both",
+     "x": "When a PDF carries a [[text-layer|text layer]], Claude and OpenAI's models are sent the extracted text and an image of every page, so tables, stamps and charts are still seen. A scan has no text layer, so the picture is all there is. Module 14 compares this with classic optical character recognition ([[ocr|OCR]]), which turns pixels into characters first."
+    },
+    {
+     "t": "h",
+     "x": "Sound and video"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Cut across space, or cut along time",
+     "cap": "As of December 2026. The audio rate is Google's published figure for Gemini. Rates differ from one provider to the next",
+     "cols": [
+      {
+       "h": "A picture",
+       "tone": "c",
+       "x": "Cut across space into patches",
+       "items": [
+        "A grid of small squares",
+        "Lined up in reading order"
+       ]
+      },
+      {
+       "h": "A recording",
+       "tone": "b",
+       "x": "Cut along time into [[media-frame|frames]]",
+       "items": [
+        "Short slices of sound, each turned into tokens",
+        "Gemini counts audio at 32 tokens a second",
+        "A one-hour client call is about 115,200 tokens"
+       ]
+      },
+      {
+       "h": "A video",
+       "tone": "n",
+       "x": "Both at once",
+       "items": [
+        "A run of still pictures, each cut into patches",
+        "Plus the sound, cut into frames"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "What each family takes in, December 2026",
+     "cap": "From each lab's model pages as read in December 2026. All three put out text. OpenAI sells separate models for voice and for turning speech into text",
+     "corner": "Model family",
+     "xs": [
+      "Text",
+      "Images",
+      "Audio",
+      "Video"
+     ],
+     "ys": [
+      "Claude, the four current models",
+      "OpenAI GPT-6 family",
+      "Gemini 4"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "No",
+        "tone": "n"
+       },
+       {
+        "x": "No",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Separate models",
+        "tone": "n"
+       },
+       {
+        "x": "Not listed",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What a page costs"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Tokens for one PDF page",
+     "cap": "As of December 2026, from each provider's documents. Claude counts 1,500 to 3,000 tokens of text plus up to 1,568 for the page image",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "Gemini 4, low setting",
+       "v": 280,
+       "tone": "b"
+      },
+      {
+       "label": "Gemini 4, default setting",
+       "v": 560,
+       "tone": "b"
+      },
+      {
+       "label": "Gemini 4, high setting",
+       "v": 1120,
+       "tone": "b"
+      },
+      {
+       "label": "Claude, a light page, at most",
+       "v": 3068,
+       "tone": "a"
+      },
+      {
+       "label": "Claude, a dense page, at most",
+       "v": 4568,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Tokens and dollars for one file",
+     "x": "Starts at Quillbay's average document and its example price of $3 for a million input tokens",
+     "inputs": [
+      {
+       "id": "pages",
+       "label": "Pages",
+       "v": 4,
+       "fmt": "num",
+       "min": 1,
+       "max": 100,
+       "step": 1
+      },
+      {
+       "id": "perPage",
+       "label": "Tokens a page",
+       "v": 2000,
+       "fmt": "num",
+       "hint": "Quillbay's figure is about 2,000: the page picture plus any text"
+      },
+      {
+       "id": "price",
+       "label": "Price for a million input tokens",
+       "v": 3,
+       "fmt": "usd2"
+      }
+     ],
+     "outs": [
+      {
+       "id": "tokens",
+       "label": "Input tokens",
+       "f": "pages * perPage",
+       "fmt": "num",
+       "expect": 8000
+      },
+      {
+       "label": "Cost to read the file",
+       "f": "tokens / 1000000 * price",
+       "fmt": "usd3",
+       "key": true,
+       "expect": 0.024
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "A 30-page PDF",
+      "Input tokens",
+      "Cost to read it"
+     ],
+     "rows": [
+      [
+       "Claude Sonnet 5.5, light pages",
+       "92,040",
+       "$0.18"
+      ],
+      [
+       "Claude Sonnet 5.5, dense pages",
+       "137,040",
+       "$0.27"
+      ],
+      [
+       "Gemini 4 Hydrogen, default setting",
+       "16,800",
+       "$0.025"
+      ]
+     ],
+     "note": "As of December 2026, at $2 for a million input tokens on Claude Sonnet 5.5 and $1.50 on Gemini 4 Hydrogen. The Claude rows use the two per-page figures in the chart above, with the page image at its largest. To check a row, enter its pages, tokens a page and price in the calculator."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A picture can be misread",
+     "x": "Anthropic and OpenAI both warn that reading images can fail on rotated pages, poor scans and very small text, and that counts and positions come out only roughly right. Shrinking a page to save tokens makes small print smaller still. The right setting is the cheapest one that still reads your worst real document, and only a test will find it."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Pages are your unit of cost",
+     "x": "For a document product, cost follows pages times [[input-tokens|input tokens]] a page, not how much is written on them. A blank page image costs as much as a full one. Ask your engineer: which size setting do we send, do we send text, picture or both, and what did our ten longest files cost last month?"
+    }
+   ],
+   "terms": [
+    "image-patch",
+    "multimodal-model",
+    "vector",
+    "text-layer",
+    "ocr",
+    "media-frame",
+    "input-tokens"
+   ],
+   "quiz": [
+    {
+     "q": "A client uploads a 30-page scan in which 20 pages are blank backs. What does that do to the cost of reading it?",
+     "choices": [
+      "The blank pages are free, because nothing is written on them",
+      "A blank page costs about as much as a full one, because a page image is charged by its size. Dropping blank pages before sending is worth doing",
+      "The model refuses files with blank pages",
+      "Blank pages cost more because the model searches them longer"
+     ],
+     "answer": 1,
+     "why": "Image tokens are set by pixel size, not by content. A blank page is cut into the same grid of patches as a full one. Removing blank pages before the call is a real saving."
+    },
+    {
+     "q": "Reading the bar chart: Priya moves a Gemini 4 call from the default setting to the high setting so small print is easier to read. What changes?",
+     "choices": [
+      "Nothing, the setting only affects speed",
+      "Tokens a page fall from 560 to 280",
+      "The model stops reading the text layer",
+      "Tokens a page double from 560 to 1,120, and so does that part of the bill"
+     ],
+     "answer": 3,
+     "why": "The high setting spends 1,120 tokens a page against 560 at the default. More patches means finer detail and twice the input cost for those pages. Whether it is worth it depends on a test with real small print."
+    },
+    {
+     "q": "Ben wants a feature that summarizes recorded client calls, built on the Claude models current in December 2026. What is the first obstacle?",
+     "choices": [
+      "Those models do not take audio, so the call must be transcribed first or sent to a model that does",
+      "An hour of audio is too many tokens for any model",
+      "Audio cannot be turned into tokens",
+      "Summaries of calls are not allowed"
+     ],
+     "answer": 0,
+     "why": "The current Claude models take text and images only. Audio does become tokens on models built for it: Gemini counts it at 32 tokens a second, about 115,200 for an hour, which fits a large window easily."
+    },
+    {
+     "q": "Why can a model read a phone photo of a W-2 that has no text layer?",
+     "choices": [
+      "The phone adds hidden text to every photo",
+      "The provider retypes the page by hand",
+      "The picture is cut into patches that enter the model as tokens",
+      "The model recognizes the form from its file name"
+     ],
+     "answer": 2,
+     "why": "A multimodal model takes the image itself: a grid of patches, each turned into a vector and placed in the same line as text tokens. No text layer is needed."
+    }
+   ],
+   "practice": "Take one scanned or photographed file your product handles and note its page count. Work out its input tokens twice: at 560 tokens a page and at 3,068 a page. Then ask your engineer what the real input token count was for that file, which estimate was closer, and why.",
+   "deeper": [
+    {
+     "label": "Anthropic: vision, and how images are counted",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+    },
+    {
+     "label": "Anthropic: PDF support",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "label": "Google: document processing with Gemini",
+     "url": "https://aistudio.google.com/docs/document-processing"
+    }
+   ]
+  }
+ ]
+}

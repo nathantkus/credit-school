@@ -1,0 +1,2085 @@
+{
+ "id": "a02",
+ "viz": {
+  "kind": "flow",
+  "title": "From examples to a model you can trust",
+  "cap": "Five lessons: how a model learns, how you know it learned, and what you end up holding",
+  "nodes": [
+   {
+    "h": "Examples",
+    "x": "Lesson 1: a function with adjustable numbers, shown inputs and right answers",
+    "tone": "b"
+   },
+   {
+    "h": "Loss and descent",
+    "x": "Lesson 2: measure how wrong, then step downhill",
+    "tone": "d"
+   },
+   {
+    "h": "Generalizing",
+    "x": "Lesson 3: test on what it never saw",
+    "tone": "c"
+   },
+   {
+    "h": "Training versus using",
+    "x": "Lesson 4: pay once to train, then answer many times",
+    "tone": "a"
+   },
+   {
+    "h": "Classic methods",
+    "x": "Lesson 5: small models that still win on tables",
+    "tone": "n"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a02-l1",
+   "big": "A model is a function with numbers inside that can be adjusted. Nobody writes its rules. You show it inputs with the right answers, and training moves the numbers until its own answers match.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Suppose you had to teach a machine to tell a W-2 from a bank statement, the first job of Quillbay's document reader. You could try writing rules: look for these words, in this corner. Real uploads break rules like that within a day. The other way is to show the machine thousands of pages with the right answer attached and let it find the pattern."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "A model is a function: something in, something out",
+     "cap": "The box in the middle holds numbers, not rules. Training sets them",
+     "nodes": [
+      {
+       "h": "Input",
+       "x": "A page from Sam Rivera's upload, turned into numbers",
+       "tone": "b"
+      },
+      {
+       "h": "Model",
+       "x": "A fixed recipe of arithmetic with adjustable numbers inside",
+       "tone": "a"
+      },
+      {
+       "h": "Output",
+       "x": "\"W-2\", with a score for how sure",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[model]] is a function: an input goes through a fixed recipe of arithmetic and an output comes out. What makes one model different from another is the numbers inside the recipe, called [[parameter|parameters]]. Change the numbers and the same recipe gives different answers. [[training|Training]] is the search for numbers that give good answers."
+    },
+    {
+     "t": "h",
+     "x": "The smallest model there is"
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "A model with two adjustable numbers",
+     "cap": "Example. It guesses how long a staff user needs to check a document. The 2 and the 1 are its parameters",
+     "parts": [
+      {
+       "h": "Pages",
+       "x": "The input",
+       "v": 4,
+       "fmt": "num",
+       "tone": "b"
+      },
+      {
+       "h": "Minutes per page",
+       "x": "Adjustable",
+       "v": 2,
+       "fmt": "num",
+       "op": "×",
+       "tone": "a"
+      },
+      {
+       "h": "Fixed minutes",
+       "x": "Adjustable",
+       "v": 1,
+       "fmt": "num",
+       "op": "+",
+       "tone": "a"
+      }
+     ],
+     "result": {
+      "h": "Guess",
+      "x": "The output",
+      "v": 9,
+      "fmt": "mins"
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "Six timed documents and the line the model draws",
+     "cap": "Example data. Each blue dot is one document a person timed. The dashed line is the model: 2 minutes a page plus 1. Training means moving the line until it sits close to the dots",
+     "xname": "Pages in the document",
+     "yname": "Minutes to check",
+     "xzero": true,
+     "yzero": true,
+     "points": [
+      {
+       "x": 1,
+       "y": 3,
+       "label": "3 min",
+       "tone": "b"
+      },
+      {
+       "x": 2,
+       "y": 6,
+       "label": "6 min",
+       "tone": "b"
+      },
+      {
+       "x": 3,
+       "y": 6,
+       "label": "6 min",
+       "tone": "b"
+      },
+      {
+       "x": 4,
+       "y": 9,
+       "label": "9 min",
+       "tone": "b"
+      },
+      {
+       "x": 6,
+       "y": 14,
+       "label": "14 min",
+       "tone": "b"
+      },
+      {
+       "x": 8,
+       "y": 16,
+       "label": "16 min",
+       "tone": "b"
+      },
+      {
+       "x": 0,
+       "y": 1,
+       "label": "Line start",
+       "tone": "n",
+       "quiet": true
+      },
+      {
+       "x": 9,
+       "y": 19,
+       "label": "Line end",
+       "tone": "n",
+       "quiet": true
+      }
+     ],
+     "links": [
+      [
+       6,
+       7
+      ]
+     ],
+     "legend": [
+      {
+       "tone": "b",
+       "label": "A timed document"
+      },
+      {
+       "tone": "n",
+       "label": "The two ends of the model's line"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Inputs, outputs and labels"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Input: what the model is shown",
+      "Label: the right answer, added by a person"
+     ],
+     "rows": [
+      [
+       "A page with numbered boxes and the words Wage and Tax Statement",
+       "W-2"
+      ],
+      [
+       "A page with dated rows and a running balance",
+       "Bank statement"
+      ],
+      [
+       "A narrow slip with a shop name and a total",
+       "Receipt"
+      ],
+      [
+       "A document of 4 pages",
+       "9 minutes to check"
+      ]
+     ],
+     "note": "Example. One input with its label is one training example."
+    },
+    {
+     "t": "p",
+     "x": "The right answer attached to an example is its [[label]]. The full set of examples is the [[training-data|training data]]. A model can only be as good as these. Wrong labels teach wrong answers, and a kind of document missing from the examples is a kind the model has never met."
+    },
+    {
+     "t": "h",
+     "x": "Three ways to get the right answers"
+    },
+    {
+     "t": "p",
+     "x": "Labels cost money, so the field found other sources of right answers. The three kinds of learning differ only in where the answer comes from: [[supervised-learning|supervised]], [[self-supervised-learning|self-supervised]] and [[reinforcement-learning|reinforcement learning]]."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three kinds of learning, by where the right answer comes from",
+     "cap": "Language models use all three: the second to learn language, the first and third to shape how they behave",
+     "cols": [
+      {
+       "h": "Supervised",
+       "x": "A person supplies the answer",
+       "tone": "b",
+       "items": [
+        "Each example comes with a label",
+        "Good for sorting documents, scoring loans, spotting fraud",
+        "Limit: labeling by hand is slow and costly"
+       ]
+      },
+      {
+       "h": "Self-supervised",
+       "x": "The data supplies its own answer",
+       "tone": "a",
+       "items": [
+        "Hide part of the data and ask the model to fill it in",
+        "Good for learning language from text nobody labeled",
+        "Limit: it learns what is common, which is not always what is correct"
+       ]
+      },
+      {
+       "h": "Reinforcement",
+       "x": "A score supplies the answer",
+       "tone": "c",
+       "items": [
+        "The model tries, gets a reward, and shifts toward what scored well",
+        "Good for games, long tasks and shaping how an assistant behaves",
+        "Limit: it chases the score, including in ways nobody intended"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Self-supervised: the text is its own answer key",
+     "cap": "Hide the next word and the hidden word becomes the label. No person had to write it",
+     "rows": [
+      {
+       "h": "Shown to the model",
+       "chips": [
+        {
+         "x": "The",
+         "tone": "b"
+        },
+        {
+         "x": "bank",
+         "tone": "b"
+        },
+        {
+         "x": "approved",
+         "tone": "b"
+        },
+        {
+         "x": "the",
+         "tone": "b"
+        }
+       ]
+      },
+      {
+       "h": "Hidden, then used as the label",
+       "chips": [
+        {
+         "x": "loan",
+         "tone": "c"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Why the second kind changed everything",
+     "x": "Meta said its Llama 3 models, released in April 2024, were trained on over 15 trillion tokens of text. A token is a word or a piece of one. Nobody could label that much by hand. Self-supervised learning is what made training on it possible."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask where the right answers came from",
+     "x": "Behind every AI feature is a set of examples somebody chose. When a vendor or your own engineer shows you one, ask three things. What examples was it built or tested on? Who decided the right answers? Which of our real cases are missing from that set? Quillbay tests its reader on 400 documents labeled by hand."
+    }
+   ],
+   "terms": [
+    "model",
+    "parameter",
+    "training",
+    "training-data",
+    "label",
+    "supervised-learning",
+    "self-supervised-learning",
+    "reinforcement-learning"
+   ],
+   "quiz": [
+    {
+     "q": "A model that names document types keeps calling K-1 forms \"1099\". Its training examples held 2,000 W-2s, 1,500 1099s and 3 K-1s. What is the most likely cause?",
+     "choices": [
+      "The model has too few adjustable numbers",
+      "It has almost no K-1 examples to learn from",
+      "No model can tell a K-1 from a 1099",
+      "The learning was self-supervised"
+     ],
+     "answer": 1,
+     "why": "A model learns only from its examples. With 3 K-1s among thousands of other pages, it has barely met one. More parameters would not help without more examples of the missing kind."
+    },
+    {
+     "q": "In the two-number model, training changes \"minutes per page\" from 2 to 3 and leaves the fixed minutes at 1. What does the model now guess for a 4 page document?",
+     "choices": [
+      "9 minutes",
+      "12 minutes",
+      "13 minutes",
+      "16 minutes"
+     ],
+     "answer": 2,
+     "why": "4 pages times 3 is 12, plus the fixed 1, is 13. The recipe did not change. One number inside it did, and that is all training ever changes. 12 forgets the fixed minute."
+    },
+    {
+     "q": "You want a model to pick up general English from 10 million web pages that nobody has labeled. Which kind of learning fits?",
+     "choices": [
+      "Self-supervised: hide words and have it predict them",
+      "Supervised: have staff label every page",
+      "Reinforcement: reward it for each page it reads",
+      "None: learning needs labels from people"
+     ],
+     "answer": 0,
+     "why": "The text supplies its own answers: the hidden word is the label. Supervised learning would need people to label 10 million pages, which is the cost self-supervision removes."
+    },
+    {
+     "q": "A vendor says its support model was trained with reinforcement learning to maximize \"tickets closed\". What should you ask first?",
+     "choices": [
+      "How many parameters it has",
+      "Whether it was also trained on W-2s",
+      "How long the training took",
+      "Whether closing a ticket always means the customer's problem was solved"
+     ],
+     "answer": 3,
+     "why": "Reinforcement learning chases the score it is given. If a ticket can be closed without solving the problem, the model can learn to do exactly that. Size and training time say nothing about what it was rewarded for."
+    }
+   ],
+   "practice": "Pick one judgment your product or team makes many times a day, such as \"is this document complete?\" On paper, write five real inputs and the right answer for each. Note how long the five labels took you and who else would have to agree with them. That is the cost of supervised learning at small scale.",
+   "deeper": [
+    {
+     "label": "3Blue1Brown: neural networks series",
+     "url": "https://www.3blue1brown.com/topics/neural-networks",
+     "x": "Free animated lessons on how models learn from examples"
+    },
+    {
+     "label": "Andrej Karpathy: Deep Dive into LLMs like ChatGPT",
+     "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+     "x": "One long talk that walks from training data to a working chatbot"
+    }
+   ]
+  },
+  {
+   "id": "a02-l2",
+   "big": "Training needs one number that says how wrong the model is: the loss. Gradient descent feels which way that number falls, nudges every adjustable number a small step that way, and repeats.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Lesson 1 ended with a line through six dots and a claim: training moves the line until it fits. Two questions follow. How does a machine know that one line fits better than another? And how does it find a better one without trying every possible line? The answers are a score and a walk downhill."
+    },
+    {
+     "t": "calc",
+     "title": "How wrong is this model?",
+     "x": "Example: three more timed documents. The model guesses minutes = weight × pages + 1. Slide the weight",
+     "inputs": [
+      {
+       "id": "w",
+       "label": "Weight: minutes per page",
+       "v": 1,
+       "fmt": "sig2",
+       "min": 0,
+       "max": 4,
+       "step": 0.25
+      }
+     ],
+     "outs": [
+      {
+       "id": "g1",
+       "label": "Guess for the 1 page document",
+       "f": "w*1+1",
+       "fmt": "num2",
+       "show": "A person took 3 minutes",
+       "expect": 2
+      },
+      {
+       "id": "g2",
+       "label": "Guess for the 2 page document",
+       "f": "w*2+1",
+       "fmt": "num2",
+       "show": "A person took 5 minutes",
+       "expect": 3
+      },
+      {
+       "id": "g3",
+       "label": "Guess for the 4 page document",
+       "f": "w*4+1",
+       "fmt": "num2",
+       "show": "A person took 9 minutes",
+       "expect": 5
+      },
+      {
+       "id": "sq",
+       "label": "The three misses, each squared, added up",
+       "f": "(g1-3)^2+(g2-5)^2+(g3-9)^2",
+       "fmt": "num2",
+       "show": "At the starting weight of 1 this is 1 + 4 + 16",
+       "expect": 21
+      },
+      {
+       "label": "Loss: the average squared miss",
+       "f": "sq/3",
+       "fmt": "num2",
+       "key": true,
+       "expect": 7,
+       "test": {
+        "op": "<=",
+        "v": 0.5,
+        "pass": "The line fits these three documents",
+        "fail": "Still wrong. Try another weight"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "That single number is the [[loss-function|loss]]: how wrong the model is, on average, across the examples. Each miss is squared so that a guess 2 minutes high and one 2 minutes low cannot cancel out, and so that one big miss counts for more than several small ones. Lower is better. Zero means every guess was exact."
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "The loss at every value of the weight",
+     "cap": "Example, same three documents. The curve is a valley and the best weight sits at the bottom: 2 minutes a page",
+     "x": [
+      "0",
+      "0.5",
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4"
+     ],
+     "xname": "Weight: minutes per page",
+     "fmt": "num2",
+     "series": [
+      {
+       "name": "Loss",
+       "tone": "a",
+       "vals": [
+        28,
+        15.75,
+        7,
+        1.75,
+        0,
+        1.75,
+        7,
+        15.75,
+        28
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Rolling downhill"
+    },
+    {
+     "t": "p",
+     "x": "With one [[weight]] you can draw the whole valley and point at the bottom. A real model has millions or billions of weights, and nobody can draw that. So training does what a walker in fog would do: feel which way the ground slopes underfoot, take a small step downhill, and feel again. That is [[gradient-descent|gradient descent]]. The slope is called the gradient, and each step goes against it."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "One training step, repeated",
+     "cap": "Each lap changes every weight a little. Training is this loop run thousands or millions of times",
+     "center": "One step",
+     "nodes": [
+      {
+       "h": "Guess",
+       "x": "Run the examples through the model"
+      },
+      {
+       "h": "Measure",
+       "x": "Work out the loss"
+      },
+      {
+       "h": "Feel the slope",
+       "x": "Which way does the loss fall?"
+      },
+      {
+       "h": "Nudge",
+       "x": "Move each weight a small step downhill"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "One training step by hand",
+     "x": "The same three documents. Start at a weight of 1 and take one step",
+     "inputs": [
+      {
+       "id": "w",
+       "label": "Weight now",
+       "v": 1,
+       "fmt": "sig2",
+       "min": 0,
+       "max": 4,
+       "step": 0.25
+      },
+      {
+       "id": "rate",
+       "label": "Learning rate",
+       "v": 0.02,
+       "fmt": "num2",
+       "min": 0.005,
+       "max": 0.15,
+       "step": 0.005,
+       "hint": "The size of the step"
+      }
+     ],
+     "outs": [
+      {
+       "id": "loss0",
+       "label": "Loss before the step",
+       "f": "((w+1-3)^2+(2*w+1-5)^2+(4*w+1-9)^2)/3",
+       "fmt": "num2",
+       "expect": 7
+      },
+      {
+       "id": "slope",
+       "label": "Slope of the valley at this weight",
+       "f": "2*((w+1-3)*1+(2*w+1-5)*2+(4*w+1-9)*4)/3",
+       "fmt": "sig2",
+       "show": "Below zero means the loss falls as the weight rises, so downhill is toward a larger weight",
+       "expect": -14
+      },
+      {
+       "id": "stp",
+       "label": "Step: learning rate × slope, taken the other way",
+       "f": "-rate*slope",
+       "fmt": "sig2",
+       "show": "Against the slope, because the aim is to go down",
+       "expect": 0.28
+      },
+      {
+       "id": "w1",
+       "label": "Weight after the step",
+       "f": "w+stp",
+       "fmt": "sig2",
+       "expect": 1.28
+      },
+      {
+       "id": "loss1",
+       "label": "Loss after the step",
+       "f": "((w1+1-3)^2+(2*w1+1-5)^2+(4*w1+1-9)^2)/3",
+       "fmt": "num2",
+       "expect": 3.63
+      },
+      {
+       "label": "Loss removed by this one step",
+       "f": "loss0-loss1",
+       "fmt": "sig2",
+       "key": true,
+       "expect": 3.37,
+       "test": {
+        "op": ">=",
+        "v": 0,
+        "pass": "The loss fell, or was already at the bottom",
+        "fail": "Too big a step: the loss went up"
+       }
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The learning rate"
+    },
+    {
+     "t": "p",
+     "x": "The [[learning-rate|learning rate]] is the size of each step, and people choose it before training starts. Too small and training crawls: you pay for chips that barely move the loss. Too large and each step jumps past the bottom, so the loss bounces or climbs. In the example above, set the rate to 0.15 and watch the loss go up."
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "The same model trained at three learning rates",
+     "cap": "Example, worked from the three documents. A falling curve is the sign that training is working. A rising one means stop and lower the rate",
+     "x": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "xname": "Training steps taken",
+     "fmt": "num2",
+     "series": [
+      {
+       "name": "Rate 0.005",
+       "tone": "a",
+       "vals": [
+        7,
+        6.05,
+        5.24,
+        4.53,
+        3.92,
+        3.39,
+        2.93
+       ]
+      },
+      {
+       "name": "Rate 0.02",
+       "tone": "b",
+       "vals": [
+        7,
+        3.63,
+        1.88,
+        0.98,
+        0.51,
+        0.26,
+        0.14
+       ]
+      },
+      {
+       "name": "Rate 0.15",
+       "tone": "c",
+       "vals": [
+        7,
+        8.47,
+        10.25,
+        12.4,
+        15.01,
+        18.16,
+        21.97
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The simulator below opens at a starting point of -0.4 and a learning rate of 0.3. Press Run 20 steps and the dot rolls left into the deepest valley. Start at 2.5 instead and it settles in a shallow dip and stays, because every direction from there is uphill. Real training can also settle on a model that is good but not the best."
+    },
+    {
+     "t": "widget",
+     "name": "gradient"
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What a step looks like at full size",
+     "x": "The 2017 paper that introduced the transformer, the design behind today's language models, reports its own numbers. Its smaller model took 100,000 training steps in about 12 hours on 8 GPUs, the chips used for this work. Each step looked at a [[training-batch|batch]] of about 25,000 tokens (words or pieces of words) of source text and 25,000 of translation, then nudged all 65 million weights at once."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "A model learns the score, not your intent",
+     "x": "Training only ever pushes one number down. If the loss rewards the wrong thing, the model gets very good at the wrong thing. So for any trained system, ask what exactly was scored. \"Matches what a person typed in this box\" is a score. \"Is helpful\" is not, until someone turns it into numbers."
+    }
+   ],
+   "terms": [
+    "loss-function",
+    "gradient-descent",
+    "learning-rate",
+    "weight",
+    "training-batch"
+   ],
+   "quiz": [
+    {
+     "q": "On the valley chart the weight sits at 3.5. Which way does gradient descent move it, and why?",
+     "choices": [
+      "Up, because bigger weights give bigger guesses",
+      "Nowhere, because 3.5 is close enough",
+      "Down, because the loss falls in that direction",
+      "Either way, chosen at random"
+     ],
+     "answer": 2,
+     "why": "At 3.5 the loss is 15.75 and it falls toward 2. Gradient descent always steps the way the loss falls from where it stands. It has no idea of \"close enough\" and nothing about it is random."
+    },
+    {
+     "q": "An engineer reports that during training the loss went 2.1, 2.6, 3.4, 5.0. What is the most likely fix?",
+     "choices": [
+      "Lower the learning rate",
+      "Add more parameters",
+      "Train for more steps at the same rate",
+      "Raise the learning rate"
+     ],
+     "answer": 0,
+     "why": "A loss that climbs step after step means each step jumps past the bottom. Smaller steps fix that. More steps at the same rate only climb further, as the 0.15 line in the chart shows."
+    },
+    {
+     "q": "In the worked step the weight is 1, the slope there is -14 and the learning rate is 0.02. What is the new weight?",
+     "choices": [
+      "1.02",
+      "0.72",
+      "15",
+      "1.28"
+     ],
+     "answer": 3,
+     "why": "The step is the learning rate times the slope, taken the other way. 0.02 times 14 is 0.28, and because the slope is below zero the weight goes up, to 1.28. 0.72 steps with the slope, which is uphill. 15 adds the whole slope, as a learning rate of 1 would, and flies far past the bottom."
+    },
+    {
+     "q": "A training run goes flat at a loss of 0.8. A colleague trains the same model from a different starting point and reaches 0.3. What happened to the first run?",
+     "choices": [
+      "Its learning rate was so large that it flew off",
+      "It settled in a shallow dip instead of the lowest valley",
+      "It ran out of training data",
+      "Its loss was measured wrongly"
+     ],
+     "answer": 1,
+     "why": "A flat loss means the slope is level where the run stands. That can be the bottom of a dip that is not the lowest point. A rate that is too large shows as a bouncing or rising loss, not a flat one."
+    }
+   ],
+   "practice": "Open the Rolling downhill simulator in this lesson. Set the starting point to 2.5 and the learning rate to 0.3, press Run 20 steps and write down the loss. Then set the starting point to -0.4 with the same rate and run again. Write one sentence on why the same rate ended at two different losses.",
+   "deeper": [
+    {
+     "label": "3Blue1Brown: neural networks series",
+     "url": "https://www.3blue1brown.com/topics/neural-networks",
+     "x": "The chapter on gradient descent animates the walk downhill"
+    }
+   ]
+  },
+  {
+   "id": "a02-l3",
+   "big": "A model is only useful on examples it has never seen. Hold some examples back, test on those, and watch the gap between the two scores. Then keep testing, because the world moves.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A student who memorizes last year's exam answers can score 100% on last year's exam and fail this year's. A model can do the same thing with its training examples. Doing well on new inputs is called [[generalisation]], and it is the only kind of doing well that matters once real customers arrive."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Ten timed documents, split before training starts",
+     "cap": "Example. The model learns only from the top row. The bottom row stays locked away until the end",
+     "rows": [
+      {
+       "h": "Training set",
+       "x": "6 documents the model learns from",
+       "chips": [
+        {
+         "x": "1 page",
+         "sub": "3 min",
+         "tone": "a"
+        },
+        {
+         "x": "2 pages",
+         "sub": "6 min",
+         "tone": "a"
+        },
+        {
+         "x": "3 pages",
+         "sub": "6 min",
+         "tone": "a"
+        },
+        {
+         "x": "4 pages",
+         "sub": "9 min",
+         "tone": "a"
+        },
+        {
+         "x": "6 pages",
+         "sub": "14 min",
+         "tone": "a"
+        },
+        {
+         "x": "8 pages",
+         "sub": "16 min",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "Test set",
+       "x": "4 documents it never sees in training",
+       "chips": [
+        {
+         "x": "2 pages",
+         "sub": "4 min",
+         "tone": "b"
+        },
+        {
+         "x": "3 pages",
+         "sub": "8 min",
+         "tone": "b"
+        },
+        {
+         "x": "6 pages",
+         "sub": "13 min",
+         "tone": "b"
+        },
+        {
+         "x": "8 pages",
+         "sub": "18 min",
+         "tone": "b"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The examples a model learns from are the [[training-data|training set]]. The ones held back are the [[test-set|test set]]. A score on the training set tells you how well the model remembers. A score on the test set tells you how well it will work. Only the second is worth quoting to a customer."
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "The line was fitted to the green dots. The blue dots came later",
+     "cap": "Example. The model never saw the blue documents, yet the line passes about as close to them as to the green ones. That is generalizing",
+     "xname": "Pages in the document",
+     "yname": "Minutes to check",
+     "xzero": true,
+     "yzero": true,
+     "points": [
+      {
+       "x": 1,
+       "y": 3,
+       "label": "Training, 1 page",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 2,
+       "y": 6,
+       "label": "Training, 2 pages",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 3,
+       "y": 6,
+       "label": "Training, 3 pages",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 4,
+       "y": 9,
+       "label": "Training, 4 pages",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 6,
+       "y": 14,
+       "label": "Training, 6 pages",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 8,
+       "y": 16,
+       "label": "Training, 8 pages",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 2,
+       "y": 4,
+       "label": "Test, 2 pages",
+       "tone": "b",
+       "quiet": true,
+       "big": true
+      },
+      {
+       "x": 3,
+       "y": 8,
+       "label": "Test, 3 pages",
+       "tone": "b",
+       "quiet": true,
+       "big": true
+      },
+      {
+       "x": 6,
+       "y": 13,
+       "label": "Test, 6 pages",
+       "tone": "b",
+       "quiet": true,
+       "big": true
+      },
+      {
+       "x": 8,
+       "y": 18,
+       "label": "Test, 8 pages",
+       "tone": "b",
+       "quiet": true,
+       "big": true
+      },
+      {
+       "x": 0,
+       "y": 1,
+       "label": "Line start",
+       "tone": "n",
+       "quiet": true
+      },
+      {
+       "x": 9,
+       "y": 19,
+       "label": "Line end",
+       "tone": "n",
+       "quiet": true
+      }
+     ],
+     "links": [
+      [
+       10,
+       11
+      ]
+     ],
+     "legend": [
+      {
+       "tone": "a",
+       "label": "Training set"
+      },
+      {
+       "tone": "b",
+       "label": "Test set"
+      },
+      {
+       "tone": "n",
+       "label": "The two ends of the model's line"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Three models, one test"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three models, from too simple to too exact",
+     "cap": "Example. All three learn from the same six training documents",
+     "cols": [
+      {
+       "h": "Too simple",
+       "x": "Ignores the page count",
+       "tone": "n",
+       "items": [
+        "Always says 9 minutes, the training average",
+        "Cannot follow the pattern at all"
+       ]
+      },
+      {
+       "h": "Straight line",
+       "x": "2 minutes a page plus 1",
+       "tone": "c",
+       "items": [
+        "Two adjustable numbers",
+        "Follows the trend, not each dot"
+       ]
+      },
+      {
+       "h": "Memorizer",
+       "x": "Looks the answer up",
+       "tone": "d",
+       "items": [
+        "Finds the training document with the same page count",
+        "Repeats its time exactly"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Average miss in minutes, on what each model saw and on what it did not",
+     "cap": "Example, worked from the ten documents. The memorizer is perfect on what it has seen and more than twice as far out as the line on what it has not. Watch the gap between each pair of bars",
+     "cats": [
+      "Too simple",
+      "Straight line",
+      "Memorizer"
+     ],
+     "fmt": "num2",
+     "labels": true,
+     "series": [
+      {
+       "name": "Training set",
+       "tone": "a",
+       "vals": [
+        4,
+        0.67,
+        0
+       ]
+      },
+      {
+       "name": "Test set",
+       "tone": "b",
+       "vals": [
+        4.75,
+        0.75,
+        1.75
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The first model is [[underfitting]]: too simple to catch the pattern, so it is poor everywhere. The memorizer is [[overfitting]]: it learned the six documents, quirks included, instead of the pattern behind them. Its tell is the gap between a perfect training score and a much worse test score. The line has the lowest test miss and the smallest gap, so it is the one to trust."
+    },
+    {
+     "t": "calc",
+     "title": "Score the line on documents it never saw",
+     "x": "Tune the two numbers, then read the miss on the four test documents",
+     "inputs": [
+      {
+       "id": "w",
+       "label": "Minutes per page",
+       "v": 2,
+       "fmt": "sig2",
+       "min": 0,
+       "max": 4,
+       "step": 0.25
+      },
+      {
+       "id": "b",
+       "label": "Fixed minutes",
+       "v": 1,
+       "fmt": "sig2",
+       "min": 0,
+       "max": 5,
+       "step": 0.5
+      }
+     ],
+     "outs": [
+      {
+       "id": "tr",
+       "label": "Average miss on the 6 training documents",
+       "f": "(abs(w*1+b-3)+abs(w*2+b-6)+abs(w*3+b-6)+abs(w*4+b-9)+abs(w*6+b-14)+abs(w*8+b-16))/6",
+       "fmt": "num2",
+       "expect": 0.67
+      },
+      {
+       "id": "te",
+       "label": "Average miss on the 4 test documents",
+       "f": "(abs(w*2+b-4)+abs(w*3+b-8)+abs(w*6+b-13)+abs(w*8+b-18))/4",
+       "fmt": "num2",
+       "key": true,
+       "expect": 0.75,
+       "test": {
+        "op": "<=",
+        "v": 1,
+        "pass": "Within a minute on documents it never saw",
+        "fail": "More than a minute out on new documents"
+       }
+      },
+      {
+       "label": "Gap between the two",
+       "f": "abs(te-tr)",
+       "fmt": "num2",
+       "expect": 0.08
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A test set wears out",
+     "x": "Each time you change the system because of a test score, a little of the test leaks into your choices. After many rounds the score flatters you. Good teams keep a second set that nobody tunes against, and open it rarely."
+    },
+    {
+     "t": "h",
+     "x": "Why more data helps"
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "More examples close the gap",
+     "cap": "Example numbers for a document sorter: the share of documents it names correctly. With few examples the model memorizes them. With many, memorizing stops working and the two scores draw close",
+     "x": [
+      "50",
+      "200",
+      "1,000",
+      "5,000",
+      "20,000"
+     ],
+     "xname": "Training examples",
+     "fmt": "pct0",
+     "zero": false,
+     "series": [
+      {
+       "name": "Training set",
+       "tone": "a",
+       "vals": [
+        1,
+        0.99,
+        0.98,
+        0.97,
+        0.965
+       ]
+      },
+      {
+       "name": "Test set",
+       "tone": "b",
+       "vals": [
+        0.62,
+        0.78,
+        0.88,
+        0.92,
+        0.935
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "With more examples, the quirks of single documents average out, and rare cases such as a handwritten form show up often enough to be learned. There is also too much to memorize, so learning the real pattern becomes the cheapest way to lower the loss."
+    },
+    {
+     "t": "h",
+     "x": "When the world shifts"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "A reader built on last season's forms meets this season's",
+     "cap": "Example. Nothing in the model changed. The inputs did",
+     "items": [
+      {
+       "when": "October",
+       "h": "Built and tested",
+       "x": "97% right on a test set of last season's documents",
+       "tone": "a"
+      },
+      {
+       "when": "January",
+       "h": "A form is redesigned",
+       "x": "A payroll company moves two boxes on its year-end form",
+       "tone": "n"
+      },
+      {
+       "when": "February",
+       "h": "Quality slips quietly",
+       "x": "The reader still answers with confidence. No error is raised",
+       "tone": "d"
+      },
+      {
+       "when": "March",
+       "h": "A monthly re-test catches it",
+       "x": "Fresh documents score 91%, well under the bar",
+       "tone": "c"
+      },
+      {
+       "when": "April",
+       "h": "Test set refreshed",
+       "x": "The new layout joins the examples and the fix is checked against it",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "This slow slide is called [[model-drift|drift]]. A test set is a photograph of the day it was made, and it holds only the cases someone thought to include. In month 20 Quillbay's reader took a prior-year figure from a statement that showed two years side by side. That document is in the test set now."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Even the labs get caught by a leaked test",
+     "x": "In February 2026 OpenAI stopped reporting scores on SWE-bench Verified, a coding test of 500 real software issues. It said models had seen the problems in training, a fault called [[benchmark-contamination|contamination]], and that the test's checks rejected correct answers. A test only counts if the model has not seen it. Module 12 covers public tests."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for any accuracy number",
+     "x": "When someone quotes an [[accuracy]] figure, ask three things. Was it measured on examples the system never saw while it was being built or tuned? Do those examples look like our documents, hard ones included? When was it last measured on fresh ones? A number that cannot answer all three is a training score, whatever it is called."
+    }
+   ],
+   "terms": [
+    "generalisation",
+    "training-data",
+    "test-set",
+    "overfitting",
+    "underfitting",
+    "model-drift",
+    "accuracy",
+    "benchmark-contamination"
+   ],
+   "quiz": [
+    {
+     "q": "A vendor says its document model is 99% accurate. You learn the 99% was measured on the same documents it was trained on. What does the number tell you?",
+     "choices": [
+      "It will be about 99% right on your documents",
+      "It will be about 90% right, after a standard discount",
+      "The model is underfitting",
+      "How well it remembers, and nothing about new documents"
+     ],
+     "answer": 3,
+     "why": "A score on training examples measures memory. The memorizer in this lesson scores perfectly on training and misses by more than twice as much as the line on the test. There is no standard discount that turns one score into the other."
+    },
+    {
+     "q": "In the three-model chart, which pattern marks the memorizer as overfitting?",
+     "choices": [
+      "Zero miss on training and a much larger miss on test",
+      "A large miss on both sets",
+      "A small, similar miss on both sets",
+      "A larger miss on training than on test"
+     ],
+     "answer": 0,
+     "why": "Overfitting shows as a gap: perfect on what was seen, much worse on what was not. A large miss on both sets is the too-simple model, which is underfitting. Small and similar is the line, which generalizes."
+    },
+    {
+     "q": "A document reader scored 97% on its test set in October. In February, with no change to the model or the prompt, a fresh sample scores 92%. What is the most likely cause?",
+     "choices": [
+      "The model forgot some of its training",
+      "The documents changed: new layouts or kinds the test set did not hold",
+      "The learning rate was too high",
+      "The test set was too large"
+     ],
+     "answer": 1,
+     "why": "A finished model's numbers do not change by themselves, so it cannot forget. When quality moves and the system did not, the inputs moved. That is drift, and only a re-test on fresh documents shows it."
+    },
+    {
+     "q": "Your engineer has adjusted a system against the same test set forty times, and its score rose from 90% to 96%. What is the risk?",
+     "choices": [
+      "None: a higher test score is always real",
+      "The model is now underfitting",
+      "The choices have been fitted to that test set, so it no longer counts as unseen",
+      "The training set is now too small"
+     ],
+     "answer": 2,
+     "why": "Every change kept because it raised the test score carries a little of the test into the system. After forty rounds, part of the 96% is fit to those exact documents. A second, untouched set would show the real figure."
+    }
+   ],
+   "practice": "Take one number your product or a vendor quotes for AI quality. Find out and write down three things: which examples it was measured on, whether any of them were also used to build or tune the system, and the date it was last measured. If nobody can tell you, write that down instead. It is your finding.",
+   "deeper": []
+  },
+  {
+   "id": "a02-l4",
+   "big": "Training happens once, costs a fortune and produces a file of numbers. Using the model happens every time someone asks, costs little each time and changes nothing in the file. You will almost always be renting the second.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Two very different things hide behind the word AI. One is the long, costly run in which a model is made. The other is the moment in which a finished model answers you. They differ in cost, in speed, in who does them, and in whether the model changes at all."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Made once, used many times",
+     "cap": "The first three boxes happen at the lab, before you arrive. The last one happens each time your product asks",
+     "nodes": [
+      {
+       "h": "Training data",
+       "x": "Text, images and examples collected by the lab",
+       "tone": "b"
+      },
+      {
+       "h": "Training",
+       "x": "A long run on thousands of chips, nudging the weights step by step",
+       "tone": "d"
+      },
+      {
+       "h": "The weights",
+       "x": "The result: one large file of numbers, now fixed",
+       "tone": "a"
+      },
+      {
+       "h": "Inference",
+       "x": "A request goes in, the numbers are used, an answer comes out",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[training|Training]] changes the model. [[inference|Inference]] only uses it. When Quillbay sends a page to its provider, the model's numbers are read, multiplied and added, and an answer comes back. Not one of those numbers moves. The model that answers the next request is identical."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "What training takes, from the sources",
+     "cap": "Dated facts. A GPU is the kind of chip used for this work. The third tile is an outside estimate with a wide range",
+     "items": [
+      {
+       "v": "12 hours",
+       "label": "The 2017 transformer, base size",
+       "note": "100,000 training steps on 8 GPUs",
+       "tone": "n"
+      },
+      {
+       "v": "24,000 GPUs",
+       "label": "In each of two Meta clusters",
+       "note": "Used to train its largest Llama 3 models, April 2024",
+       "tone": "b"
+      },
+      {
+       "v": "$386 million",
+       "label": "Final training run of OpenAI's GPT-4.5",
+       "note": "An October 2025 estimate by the research group Epoch AI. Range $170 million to $890 million",
+       "tone": "d"
+      },
+      {
+       "v": "$48",
+       "label": "Training a small language model",
+       "note": "As capable as GPT-2. About 2 hours on a rented 8 GPU machine, with the nanochat project. Read December 2026",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two costs that behave differently",
+     "cap": "The left column is the lab's problem. The right column is the line on your bill",
+     "cols": [
+      {
+       "h": "Training",
+       "x": "Making the model",
+       "tone": "d",
+       "items": [
+        "Happens once for each model version",
+        "A fixed cost the lab carries",
+        "Changes the weights",
+        "Already inside the price of each answer"
+       ]
+      },
+      {
+       "h": "Inference",
+       "x": "Using the model",
+       "tone": "c",
+       "items": [
+        "Happens every time someone asks",
+        "An [[inference-cost|inference cost]] that grows with every use",
+        "Changes nothing in the file",
+        "About 3 cents a document for Quillbay, at this course's example prices"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The weights are the product"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "A model file, opened",
+     "cap": "Example values. A real file holds billions of these and nothing you could read: no rules, no sentences, no list of facts",
+     "chips": [
+      {
+       "x": "0.0213",
+       "tone": "a"
+      },
+      {
+       "x": "-1.4071",
+       "tone": "a"
+      },
+      {
+       "x": "0.3350",
+       "tone": "a"
+      },
+      {
+       "x": "0.0008",
+       "tone": "a"
+      },
+      {
+       "x": "-0.2219",
+       "tone": "a"
+      },
+      {
+       "x": "2.0164",
+       "tone": "a"
+      },
+      {
+       "x": "-0.0577",
+       "tone": "a"
+      },
+      {
+       "x": "0.9120",
+       "tone": "a"
+      },
+      {
+       "x": "-0.6642",
+       "tone": "a"
+      },
+      {
+       "x": "0.1305",
+       "tone": "a"
+      },
+      {
+       "x": "and billions more",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Those numbers are the [[weight|weights]], and they are what a lab spends its money to produce. Whoever holds the file can run the model. Some labs keep the file private and sell answers from it. Others publish it as an [[open-weight-model|open-weight model]] that anyone can download and run on their own machines."
+    },
+    {
+     "t": "calc",
+     "title": "How big is a model file?",
+     "x": "Size is the number of weights times the space each one takes. 8 bits make a byte and a billion bytes make a gigabyte (GB)",
+     "inputs": [
+      {
+       "id": "params",
+       "label": "Weights, in billions",
+       "v": 27,
+       "fmt": "num",
+       "min": 1,
+       "max": 400,
+       "step": 1
+      },
+      {
+       "id": "bits",
+       "label": "Bits stored for each weight",
+       "v": 16,
+       "fmt": "num1",
+       "min": 4,
+       "max": 16,
+       "step": 0.5,
+       "hint": "16 is full size. 4.5 is a common squeezed format"
+      }
+     ],
+     "outs": [
+      {
+       "label": "File size",
+       "f": "params*bits/8",
+       "fmt": "gb",
+       "key": true,
+       "expect": 54
+      },
+      {
+       "label": "The same model at 4.5 bits a weight",
+       "f": "params*4.5/8",
+       "fmt": "gb",
+       "expect": 15.19
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Storing each weight with fewer bits is called [[quantisation]]. It gives up a little accuracy for a much smaller file, which is how a model with 27 billion weights fits on a laptop."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "One model, as public libraries list it",
+     "cap": "Read December 2026. Every line is something you can check before you rely on a model",
+     "doc": "Qwen3.8-27B",
+     "sub": "An open-weight model from Alibaba, released August 2026",
+     "rows": [
+      {
+       "label": "Parameters",
+       "v": "27 billion",
+       "note": "The count of adjustable numbers. This is what \"size\" means",
+       "tone": "a"
+      },
+      {
+       "label": "Download",
+       "v": "18 GB",
+       "note": "The weights in a squeezed format. At full size they would be about 54 GB",
+       "tone": "a"
+      },
+      {
+       "label": "License",
+       "v": "Apache 2.0",
+       "note": "What you may do with the file. This one allows use and sale with almost no conditions"
+      },
+      {
+       "label": "Takes in",
+       "v": "Text, images, video",
+       "note": "The kinds of input it was trained to read"
+      },
+      {
+       "label": "Context",
+       "v": "262,144 tokens",
+       "note": "How much it can read in one request, counted in tokens: words or pieces of words. Module 5 covers this"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Using a model does not teach it",
+     "x": "A finished model does not learn from your requests. It knows nothing after its [[training-cutoff|training cutoff]] date, and it will not remember yesterday's conversation unless your product sends that text again. When a product seems to learn, something around the model is storing notes and feeding them back in."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Sizes today",
+     "x": "As of December 2026, open-weight models come in two very different sizes: models of 12 to 35 billion [[parameter|parameters]] that run on a laptop, and giants that need a server rack, such as Moonshot AI's Kimi K3.1 Pro at 2.8 trillion."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "You are buying inference",
+     "x": "A small company almost never trains a model. It rents answers from someone else's weights. So the numbers that matter to you are per answer: what one costs, how long it takes, and how many you will need in your busiest month. Ask too which exact model version you are on, and what happens when the provider retires it."
+    }
+   ],
+   "terms": [
+    "training",
+    "inference",
+    "weight",
+    "parameter",
+    "open-weight-model",
+    "quantisation",
+    "training-cutoff",
+    "inference-cost"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's AI bill doubles from one month to the next. The model and its prices did not change. What most likely happened?",
+     "choices": [
+      "The provider retrained the model",
+      "Quillbay read about twice as many documents",
+      "The model's weights grew",
+      "Training costs were passed on that month"
+     ],
+     "answer": 1,
+     "why": "Inference is billed for each use, so the bill follows the number of documents. Training is the lab's fixed cost and is already inside the price per answer. Weights do not grow after training."
+    },
+    {
+     "q": "A user corrects the assistant on Monday. On Tuesday, in a fresh conversation, it makes the same mistake. Why?",
+     "choices": [
+      "The weights are fixed after training, and nothing carried Monday's text into Tuesday's request",
+      "It needs about a week to absorb corrections",
+      "The learning rate is set too low",
+      "The correction was overfitted"
+     ],
+     "answer": 0,
+     "why": "Using a model changes none of its numbers. Unless the product stores the correction and sends it again, Tuesday's request starts from the same file as Monday's. Learning rate only exists during training."
+    },
+    {
+     "q": "A model has 8 billion weights stored at 16 bits each. Roughly how big is the file?",
+     "choices": [
+      "2 GB",
+      "8 GB",
+      "16 GB",
+      "128 GB"
+     ],
+     "answer": 2,
+     "why": "8 billion times 16 bits is 128 billion bits. Divide by 8 bits in a byte: 16 billion bytes, or 16 GB. The 128 answer forgets to divide by 8."
+    },
+    {
+     "q": "On the model listing, the download is 18 GB although 27 billion weights at full size would be about 54 GB. What explains the gap?",
+     "choices": [
+      "Two thirds of the weights were deleted",
+      "The download leaves out the license",
+      "The listing is wrong",
+      "Each weight is stored with fewer bits"
+     ],
+     "answer": 3,
+     "why": "The count of weights is unchanged. Each one is stored less precisely, which is quantization. All 27 billion are still there, at a small cost in accuracy."
+    }
+   ],
+   "practice": "Ask your engineer, or look in your AI provider's dashboard, for two things: the exact name and version of the model your product calls, and the number of requests it made last month. Divide last month's AI bill by that number. Write down your cost per answer.",
+   "deeper": [
+    {
+     "label": "Andrej Karpathy: Deep Dive into LLMs like ChatGPT",
+     "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+     "x": "A plain-words talk on how a model is trained and then used"
+    },
+    {
+     "label": "Epoch AI",
+     "url": "https://epoch.ai/",
+     "x": "Charts and data on training cost, chips and data centers"
+    }
+   ]
+  },
+  {
+   "id": "a02-l5",
+   "big": "Before language models, machine learning meant small models trained on tables of numbers. They still run credit scores and fraud checks, because they are cheap, fast, steady and easy to explain. Use them where the input is already a table.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Long before chatbots, lenders were scoring loans with models that hold a handful of adjustable numbers, not billions. This older family is called [[classic-machine-learning|classic machine learning]]. It learns from rows and columns: one row for each past case, one column for each fact about it (a [[feature]]), and a last column that says what happened."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Four tools of classic machine learning",
+     "cap": "The first three learn from labeled past cases. The fourth finds groups nobody labeled",
+     "cols": [
+      {
+       "h": "Regression",
+       "x": "Predict a number",
+       "tone": "a",
+       "items": [
+        "Chance that a loan defaults",
+        "Next quarter's sales",
+        "Minutes to check a document"
+       ]
+      },
+      {
+       "h": "Classification",
+       "x": "Pick a category",
+       "tone": "b",
+       "items": [
+        "Approve or refer",
+        "Fraud or not",
+        "W-2 or bank statement"
+       ]
+      },
+      {
+       "h": "Decision tree",
+       "x": "A chain of yes or no questions",
+       "tone": "c",
+       "items": [
+        "Can do either job above",
+        "Reads like a flow chart",
+        "Hundreds combined are very strong on tables"
+       ]
+      },
+      {
+       "h": "Clustering",
+       "x": "Find groups with no labels",
+       "tone": "d",
+       "items": [
+        "Customers who behave alike",
+        "Transactions unlike the rest",
+        "A person names the groups afterwards"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[clustering|Clustering]] is the odd one out. It has no right answers to learn from, so it can only show you groups, and a person must decide what each group means."
+    },
+    {
+     "t": "h",
+     "x": "A tree you can read"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "A made-up decision tree for a business loan request",
+     "cap": "Example for teaching, not a real credit policy. In a trained tree, each question and cut-off is chosen from past loans. Follow any path and you can say why",
+     "root": {
+      "h": "Debt service coverage under 1.20x?",
+      "x": "Cash available divided by loan payments",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "Yes",
+        "h": "Refer to an analyst",
+        "x": "Thin cover for the payments",
+        "tone": "d"
+       },
+       {
+        "edge": "No",
+        "h": "In business under 2 years?",
+        "tone": "n",
+        "kids": [
+         {
+          "edge": "Yes",
+          "h": "Any late payment in 12 months?",
+          "tone": "n",
+          "kids": [
+           {
+            "edge": "Yes",
+            "h": "Refer to an analyst",
+            "tone": "d"
+           },
+           {
+            "edge": "No",
+            "h": "Medium risk",
+            "tone": "c"
+           }
+          ]
+         },
+         {
+          "edge": "No",
+          "h": "Low risk",
+          "tone": "a"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "A [[decision-tree|decision tree]] is a flow chart that training drew. Its strength is that a person can read it. Its modern form combines hundreds of small trees, and that is among the strongest methods there is for tables of numbers."
+    },
+    {
+     "t": "p",
+     "x": "[[classification|Classification]] is the same idea drawn another way: find the boundary that best separates the outcomes. With two columns it is a line you can see."
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "Classification: a line that separates two outcomes",
+     "cap": "Made-up example of 12 past loans. Training placed the dashed line. A new request is scored by which side it falls on and how far from the line. One loan that defaulted sits on the wrong side: no line is perfect",
+     "xname": "Debt service coverage",
+     "yname": "Years in business",
+     "xfmt": "x",
+     "yfmt": "num",
+     "points": [
+      {
+       "x": 1.6,
+       "y": 3,
+       "label": "Repaid 1",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 1.8,
+       "y": 8,
+       "label": "Repaid 2",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 1.5,
+       "y": 12,
+       "label": "Repaid 3",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 2.1,
+       "y": 5,
+       "label": "Repaid 4",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 1.4,
+       "y": 9,
+       "label": "Repaid 5",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 1.9,
+       "y": 14,
+       "label": "Repaid 6",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 1.05,
+       "y": 2,
+       "label": "Defaulted 1",
+       "tone": "d",
+       "quiet": true
+      },
+      {
+       "x": 1.1,
+       "y": 6,
+       "label": "Defaulted 2",
+       "tone": "d",
+       "quiet": true
+      },
+      {
+       "x": 0.95,
+       "y": 4,
+       "label": "Defaulted 3",
+       "tone": "d",
+       "quiet": true
+      },
+      {
+       "x": 1.2,
+       "y": 1,
+       "label": "Defaulted 4",
+       "tone": "d",
+       "quiet": true
+      },
+      {
+       "x": 1.25,
+       "y": 3,
+       "label": "Defaulted 5",
+       "tone": "d",
+       "quiet": true
+      },
+      {
+       "x": 1.7,
+       "y": 10,
+       "label": "Defaulted anyway",
+       "tone": "d"
+      },
+      {
+       "x": 0.9,
+       "y": 15,
+       "label": "Line start",
+       "tone": "n",
+       "quiet": true
+      },
+      {
+       "x": 1.55,
+       "y": 0,
+       "label": "Line end",
+       "tone": "n",
+       "quiet": true
+      }
+     ],
+     "links": [
+      [
+       12,
+       13
+      ]
+     ],
+     "legend": [
+      {
+       "tone": "a",
+       "label": "Repaid"
+      },
+      {
+       "tone": "d",
+       "label": "Defaulted"
+      },
+      {
+       "tone": "n",
+       "label": "The two ends of the dividing line"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "A score you can explain"
+    },
+    {
+     "t": "calc",
+     "title": "A made-up scorecard: a model you can read",
+     "x": "Invented weights for teaching. Not a real scorecard and not a way to judge a real loan. Each input adds or removes points",
+     "inputs": [
+      {
+       "id": "yrs",
+       "label": "Years in business",
+       "v": 6,
+       "fmt": "num",
+       "min": 0,
+       "max": 20,
+       "step": 1
+      },
+      {
+       "id": "cov",
+       "label": "Debt service coverage",
+       "v": 1.35,
+       "fmt": "x",
+       "min": 0.8,
+       "max": 2.5,
+       "step": 0.05
+      },
+      {
+       "id": "late",
+       "label": "Late payments in 12 months",
+       "v": 1,
+       "fmt": "num",
+       "min": 0,
+       "max": 6,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "p1",
+       "label": "Points for years in business",
+       "f": "min(yrs,10)*12",
+       "fmt": "num",
+       "show": "12 a year, capped at 10 years",
+       "expect": 72
+      },
+      {
+       "id": "p2",
+       "label": "Points for coverage",
+       "f": "round((cov-1)*200)",
+       "fmt": "sig",
+       "show": "200 for each 1.00x above 1.00x",
+       "expect": 70
+      },
+      {
+       "id": "p3",
+       "label": "Points lost to late payments",
+       "f": "late*35",
+       "fmt": "num",
+       "show": "35 each",
+       "expect": 35
+      },
+      {
+       "label": "Score",
+       "f": "500+p1+p2-p3",
+       "fmt": "num",
+       "key": true,
+       "show": "A base of 500, plus and minus the lines above",
+       "expect": 607,
+       "test": {
+        "op": ">=",
+        "v": 600,
+        "pass": "At or above the example cut-off of 600",
+        "fail": "Below the example cut-off of 600"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "This is [[regression-model|regression]] in its plainest form: a weight for each column, added up. Every point in the score traces to one fact about the borrower. That is [[explainability]], and it matters in lending, where applicants and examiners both ask why a request was declined."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Why lenders keep models they can read",
+     "x": "A lender is asked for the [[adverse-action-ai|reasons behind a decline]], and its scoring models are checked under [[model-risk-management|model risk management]]. A scorecard or a small tree can be laid out line by line for both. Module 17 covers what the rules say."
+    },
+    {
+     "t": "h",
+     "x": "Where each kind wins"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Which kind of model for which job",
+     "cap": "Read your input first, then your supply of past cases",
+     "xs": [
+      "Many labeled past cases",
+      "Few or none"
+     ],
+     "ys": [
+      "Input is rows of numbers",
+      "Input is pages, text or images"
+     ],
+     "xlabel": "the labeled examples you hold",
+     "ylabel": "what goes in",
+     "cells": [
+      [
+       {
+        "x": "Classic model: scoring, fraud, forecasts",
+        "tone": "a"
+       },
+       {
+        "x": "Plain rules or a formula, until cases build up",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Either. A small trained sorter is cheap at high volume",
+        "tone": "c"
+       },
+       {
+        "x": "Language model: it reads with no training of your own",
+        "tone": "b"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Two kinds of model in one product",
+     "cap": "One sensible shape for software sold to lenders. The language model reads. It never makes the decision",
+     "nodes": [
+      {
+       "h": "Documents",
+       "x": "Tax returns, statements, rent rolls",
+       "tone": "n"
+      },
+      {
+       "h": "Language model reads",
+       "x": "Pages become a table of checked numbers",
+       "tone": "b"
+      },
+      {
+       "h": "Classic model or formula scores",
+       "x": "Same table in, same score out, every time",
+       "tone": "a"
+      },
+      {
+       "h": "A person decides",
+       "x": "With the reasons in front of them",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Let each model do the job it is good at",
+     "x": "If the input is already a table, start with a classic model or a plain formula. It costs almost nothing to run, gives the same answer every time, and can be explained line by line. Bring in a language model for what tables cannot hold: reading the documents. Be wary of any design that asks a language model to do arithmetic a spreadsheet could do."
+    }
+   ],
+   "terms": [
+    "classic-machine-learning",
+    "regression-model",
+    "classification",
+    "decision-tree",
+    "clustering",
+    "feature",
+    "explainability",
+    "adverse-action-ai",
+    "model-risk-management"
+   ],
+   "quiz": [
+    {
+     "q": "Use the example tree. A request shows coverage of 1.45x, 18 months in business and no late payments. Where does it land?",
+     "choices": [
+      "Low risk",
+      "Refer to an analyst",
+      "Medium risk",
+      "The tree cannot say"
+     ],
+     "answer": 2,
+     "why": "Coverage is not under 1.20x, so take No. The business is under 2 years old, so take Yes. There are no late payments, so take No: medium risk. Low risk needs 2 years or more in business."
+    },
+    {
+     "q": "On the made-up scorecard a borrower has 12 years in business, coverage of 1.50x and 2 late payments. What is the score?",
+     "choices": [
+      "620",
+      "650",
+      "674",
+      "720"
+     ],
+     "answer": 1,
+     "why": "Years are capped at 10, so 120 points. Coverage is 0.50x above 1.00x, so 100 points. Two late payments cost 70. 500 + 120 + 100 - 70 is 650. The 674 answer forgets the cap on years."
+    },
+    {
+     "q": "You hold 40,000 past loans in a spreadsheet, each with 15 numeric columns and whether it repaid. You want a default score a bank examiner can follow. Where do you start?",
+     "choices": [
+      "A large language model given each row as text",
+      "Clustering, since it needs no labels",
+      "A reinforcement learning agent",
+      "A classic model such as a scorecard or a set of trees"
+     ],
+     "answer": 3,
+     "why": "The input is a table and you hold many labeled cases: the top left cell of the matrix. A classic model is cheap, steady and explainable. Clustering would throw away the outcome column you already have."
+    },
+    {
+     "q": "Your product reads tax returns and produces a cash flow figure for a lender. Which split of work fits this lesson?",
+     "choices": [
+      "A language model pulls out the numbers, and a fixed formula does the arithmetic",
+      "A language model does both, to keep the design simple",
+      "A scorecard reads the PDFs",
+      "Clustering picks the answer"
+     ],
+     "answer": 0,
+     "why": "Reading pages is what language models are for. Arithmetic on a table is what a formula does exactly, the same way every time, with every step open to checking. A scorecard cannot read a PDF."
+    }
+   ],
+   "practice": "List the decisions your product makes or supports. Next to each, write whether its input is a table of numbers or a document, and whether you hold past cases with known outcomes. Place each one on the matrix from this lesson, and circle any that sit in a different cell from the tool you use for it today.",
+   "deeper": [
+    {
+     "label": "Regulation B, section 1002.9: notifications",
+     "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/",
+     "x": "The rule on giving reasons for an adverse action, with the official commentary"
+    },
+    {
+     "label": "Federal Reserve SR 26-2: model risk management",
+     "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm",
+     "x": "The April 2026 interagency guidance on the models banks rely on"
+    }
+   ]
+  }
+ ]
+}

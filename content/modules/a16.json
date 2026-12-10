@@ -1,0 +1,2218 @@
+{
+ "id": "a16",
+ "viz": {
+  "kind": "flow",
+  "title": "From the money to the moment",
+  "cap": "Five lessons on who builds what, who pays whom and what just changed",
+  "nodes": [
+   {
+    "h": "The stack and the money",
+    "x": "Lesson 1: who pays whom, and how much",
+    "tone": "d"
+   },
+   {
+    "h": "The labs",
+    "x": "Lesson 2: the line-up, the prices, how they differ",
+    "tone": "b"
+   },
+   {
+    "h": "Pricing",
+    "x": "Lesson 3: seats, usage and results",
+    "tone": "c"
+   },
+   {
+    "h": "Software work",
+    "x": "Lesson 4: the first job agents do at scale",
+    "tone": "a"
+   },
+   {
+    "h": "Two years",
+    "x": "Lesson 5: 2025 and 2026, and what each event changed",
+    "tone": "n"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a16-l1",
+   "big": "Money in AI flows down a stack: customers pay apps, apps pay labs, labs pay clouds, clouds pay chip makers. In 2026 far more is being spent at the bottom than is yet earned at the top.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every time Quillbay reads a document it spends about three cents on [[token|tokens]], the pieces of text a model reads and writes and bills by. Those cents are a lab's revenue. The lab spends them on rented computing. The cloud spends that on chips and buildings. Follow one payment down and you have the whole industry."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Who pays whom",
+     "cap": "Follow the arrows from left to right. Part of every payment on the left ends up on the right",
+     "zones": [
+      {
+       "h": "Buyers",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "n"
+      },
+      {
+       "h": "Apps",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Labs",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "b"
+      },
+      {
+       "h": "Clouds",
+       "col": 4,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "c"
+      },
+      {
+       "h": "Chips",
+       "col": 5,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "d"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "cust",
+       "h": "Businesses and people",
+       "x": "Pay by seat, by use or by result",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "asst",
+       "h": "Assistants",
+       "x": "ChatGPT, Claude, Gemini: the labs' own apps",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "prod",
+       "h": "Products on top",
+       "x": "Coding tools, support agents, Quillbay",
+       "col": 2,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "labs",
+       "h": "Model makers",
+       "x": "Anthropic, Google, Meta, OpenAI, xAI",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "cloud",
+       "h": "Clouds and data centers",
+       "x": "AWS, Azure, Google Cloud, Oracle",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "chips",
+       "h": "Chip makers",
+       "x": "Nvidia, Broadcom, AMD",
+       "col": 5,
+       "row": 2,
+       "tone": "d"
+      }
+     ],
+     "edges": [
+      {
+       "from": "cust",
+       "to": "asst",
+       "label": "plans"
+      },
+      {
+       "from": "cust",
+       "to": "prod",
+       "label": "seats, usage"
+      },
+      {
+       "from": "asst",
+       "to": "labs",
+       "label": "revenue"
+      },
+      {
+       "from": "prod",
+       "to": "labs",
+       "label": "tokens"
+      },
+      {
+       "from": "labs",
+       "to": "cloud",
+       "label": "compute"
+      },
+      {
+       "from": "cloud",
+       "to": "chips",
+       "label": "chip orders"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The surprise is the size of each layer today. As of late 2026 the bottom of the stack takes in far more money than the top. Clouds and labs are buying chips and building [[ai-data-centre|data centers]] ahead of demand, betting that revenue further up will catch up. That buying is capital spending: money spent on things that last. The few giant companies doing most of it are called [[hyperscaler|hyperscalers]]."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "The money at each layer, late 2026",
+     "cap": "As of December 2026. The first two tiles are the bottom of the stack, the last three the top. The tiles cover different periods and come from different kinds of source, so read each note",
+     "items": [
+      {
+       "v": "$115.8B",
+       "label": "Nvidia revenue in one quarter",
+       "note": "Quarter to October 2026. 93% from data centers, up 103% in a year",
+       "tone": "d"
+      },
+      {
+       "v": "$720B to $740B",
+       "label": "2026 capital spending by Amazon, Microsoft, Alphabet and Meta",
+       "note": "A full year, summed from the companies' own guidance",
+       "tone": "c"
+      },
+      {
+       "v": "About $81B",
+       "label": "Anthropic run-rate revenue",
+       "note": "A recent month multiplied up to a year. October 31, 2026, from its stock market prospectus",
+       "tone": "b"
+      },
+      {
+       "v": "Nearly $70B",
+       "label": "OpenAI run-rate revenue",
+       "note": "Late September 2026, as reported by the press. About $50B when counted the way Anthropic counts",
+       "tone": "b"
+      },
+      {
+       "v": "$176.8B",
+       "label": "Yearly rate of business spending on using AI",
+       "note": "Menlo Ventures estimate, September 2026. Menlo is an investor in Anthropic",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Capital spending by the four biggest builders",
+     "cap": "Billions of US dollars by calendar year. 2023 to 2025 are sums of quarterly figures in company filings. 2026 is company guidance, at the middle of each range. The four define capital spending differently, so compare growth, not small gaps",
+     "fmt": "num1",
+     "xname": "Year",
+     "cats": [
+      "2023",
+      "2024",
+      "2025",
+      "2026 guidance"
+     ],
+     "series": [
+      {
+       "name": "Amazon",
+       "tone": "a",
+       "vals": [
+        52.7,
+        83.0,
+        131.8,
+        220
+       ]
+      },
+      {
+       "name": "Microsoft",
+       "tone": "b",
+       "vals": [
+        41.2,
+        75.6,
+        118.0,
+        170
+       ]
+      },
+      {
+       "name": "Alphabet",
+       "tone": "c",
+       "vals": [
+        32.3,
+        52.5,
+        91.4,
+        200
+       ]
+      },
+      {
+       "name": "Meta",
+       "tone": "d",
+       "vals": [
+        28.1,
+        39.2,
+        72.2,
+        140
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Lab revenue is usually quoted as [[run-rate-revenue|run rate]]: the most recent month of sales multiplied up to a year. It is a speedometer reading, not money already earned. Anthropic's recognized revenue for the first nine months of 2026 was $33.2 billion, while its run rate at the end of October was about $81 billion."
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "Run-rate revenue of Anthropic and OpenAI",
+     "cap": "Billions of US dollars a year. Each gridline is ten times the one below. Every dot is a published figure, rounded, from a company statement or a press report. Dots in one column can be two months apart, and the labs count differently: compare shapes, not levels",
+     "log": true,
+     "fmt": "num",
+     "xname": "As of",
+     "x": [
+      "End 2023",
+      "End 2024",
+      "Mid 2025",
+      "End 2025",
+      "Summer 2026",
+      "Autumn 2026"
+     ],
+     "series": [
+      {
+       "name": "Anthropic",
+       "tone": "a",
+       "vals": [
+        null,
+        1,
+        5,
+        9,
+        65,
+        81
+       ]
+      },
+      {
+       "name": "OpenAI",
+       "tone": "b",
+       "vals": [
+        2,
+        6,
+        10,
+        20,
+        40,
+        70
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "One business, two numbers",
+     "x": "In autumn 2026 OpenAI's run rate was reported as nearly $70 billion by one outlet and about $50 billion by another. Both were fair. The lower figure counted sales made through cloud partners the way Anthropic counts them. Never compare two companies' run rates until you know the method."
+    },
+    {
+     "t": "h",
+     "x": "Who depends on whom"
+    },
+    {
+     "t": "p",
+     "x": "The layers are tied together by very large, very long contracts, and suppliers often invest in their own customers. That makes the stack strong while demand grows and exposed if it stalls."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Buyer",
+      "Supplier",
+      "What was agreed",
+      "When"
+     ],
+     "rows": [
+      [
+       "Anthropic",
+       "Amazon",
+       "Over $100 billion in ten years for up to 5 gigawatts. Amazon invests up to $25 billion",
+       "April 2026"
+      ],
+      [
+       "Anthropic",
+       "Google and Broadcom",
+       "Several gigawatts of Google's custom chips, starting in 2027",
+       "April 2026"
+      ],
+      [
+       "Anthropic",
+       "Microsoft and Nvidia",
+       "$30 billion of computing. Nvidia and Microsoft invest up to $10 billion and $5 billion",
+       "November 2025"
+      ],
+      [
+       "OpenAI",
+       "Amazon",
+       "$38 billion of computing, later raised by $100 billion. Amazon invests $50 billion in OpenAI",
+       "November 2025, February 2026"
+      ],
+      [
+       "OpenAI",
+       "Microsoft",
+       "$250 billion more of cloud services. Microsoft holds about 27% of OpenAI",
+       "October 2025"
+      ],
+      [
+       "OpenAI",
+       "Oracle",
+       "Up to 4.5 gigawatts of capacity, worth over $300 billion in five years",
+       "July 2025"
+      ]
+     ],
+     "note": "From company announcements, buyers in alphabetical order. A gigawatt is 1,000 megawatts of electric power, and data centers are sized by the power they draw. Epoch AI estimates that a data center with 1 gigawatt of computing equipment costs about $38 billion to build."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Anthropic's computing bill, first nine months of 2026",
+     "cap": "Billions of US dollars, from its stock market filing as read by Epoch AI. About a quarter of this lab's computing went on answering paying customers. The filing does not split the rest between research and training",
+     "fmt": "num1",
+     "totalLabel": "Total",
+     "segs": [
+      {
+       "label": "Serving paying customers",
+       "v": 4.8,
+       "tone": "a"
+      },
+      {
+       "label": "Research, training and everything else",
+       "v": 14.0,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The scale, in one paragraph",
+     "x": "As of December 2026: Nvidia reported $115.8 billion of revenue for the quarter that ended on October 25, 2026, of which $107.6 billion came from data centers. Amazon, Microsoft, Alphabet and Meta guide to $720 to $740 billion of capital spending for 2026, up from $413 billion in 2025. The International Energy Agency said in April 2026 that five technology companies together spent over $400 billion in 2025, more than the world invests in oil and gas production."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "What this means at the top of the stack",
+     "x": "Your token bill is small change in this picture, and that works in your favor: labs and clouds compete hard for usage, so the price of a given level of quality keeps falling. Three rules follow. Do not lock in long commitments at today's prices. Keep the option to change provider. And when anyone quotes revenue, ask whether it is run rate or earned, and how it was counted."
+    }
+   ],
+   "terms": [
+    "ai-stack",
+    "ai-chip",
+    "ai-data-centre",
+    "hyperscaler",
+    "ai-compute",
+    "frontier-lab",
+    "run-rate-revenue",
+    "provider-dependence",
+    "inference-cost",
+    "token"
+   ],
+   "quiz": [
+    {
+     "q": "Follow the arrows in the first picture. When Quillbay pays its token bill, which layer receives that money first?",
+     "choices": [
+      "The chip maker",
+      "The cloud",
+      "The lab whose model it calls",
+      "The data center builder"
+     ],
+     "answer": 2,
+     "why": "Quillbay is a product on top, and its arrow goes to the model maker. The lab then pays a cloud, and the cloud pays for chips. Quillbay's money reaches the chip maker only after two more hands."
+    },
+    {
+     "q": "A lab says its run-rate revenue is $81 billion. What does that number mean?",
+     "choices": [
+      "It earned $81 billion last year",
+      "Its most recent weeks of sales, multiplied up to a full year",
+      "It has $81 billion in the bank",
+      "Investors value it at $81 billion"
+     ],
+     "answer": 1,
+     "why": "Run rate is a speed reading: recent sales scaled to twelve months. The same lab's reported revenue for nine months of 2026 was $33.2 billion. Reading run rate as last year's earnings is the common mistake."
+    },
+    {
+     "q": "Two outlets report one lab's run rate as $70 billion and $50 billion in the same month. What is the most likely explanation?",
+     "choices": [
+      "One of them made it up",
+      "Revenue fell by $20 billion in a week",
+      "The currency changed",
+      "They counted sales through cloud partners differently"
+     ],
+     "answer": 3,
+     "why": "Run rate has no single definition. Counting sales made through cloud partners in full or only in part moves the figure a long way. Check the method before you compare any two companies."
+    },
+    {
+     "q": "The computing-bill picture shows $4.8 billion spent serving customers out of $18.8 billion. What does that tell you about where a lab's computing goes?",
+     "choices": [
+      "Most of it goes into research and training the next models",
+      "Serving customers is the main cost",
+      "The lab is wasting money",
+      "Tokens are sold below cost"
+     ],
+     "answer": 0,
+     "why": "About three quarters of the bill is not tied to today's customers. It pays for experiments and for training models that are not yet on sale. The picture says nothing about waste or about the price of tokens."
+    }
+   ],
+   "practice": "Take last month's AI bill for your product, or estimate it. Draw the five columns from the first picture and write your number on the arrow you pay. Then write, on each arrow to the right of it, the name of the company your money most likely reaches next, as far along as you can find out.",
+   "deeper": [
+    {
+     "label": "Hyperscaler capex tracker",
+     "url": "https://hyperscalerscapex.com/",
+     "x": "Quarterly capital spending for the big builders, with links to company filings"
+    },
+    {
+     "label": "Epoch AI: lab compute spending",
+     "url": "https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth",
+     "x": "What the labs spend on computing, from filings and estimates"
+    },
+    {
+     "label": "Menlo Ventures: 2026 State of Enterprise AI",
+     "url": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+     "x": "Estimates of what businesses spend on AI. Menlo is an investor in the sector"
+    }
+   ]
+  },
+  {
+   "id": "a16-l2",
+   "big": "Every big lab sells a ladder of models, from $8 per million tokens down to ten cents. The leaders are close and the names change every few months. List price is not the cost of your task.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This is the lesson most likely to be out of date when you read it, so every figure carries its date. What lasts is the shape: a few labs, each with three or four [[model-tier|tiers]], priced by the [[token]], the piece of text a model reads and writes, with a top tier that is overtaken every few months."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Lab",
+      "Model",
+      "Tier",
+      "Price in / out",
+      "Reads at once",
+      "Released"
+     ],
+     "rows": [
+      [
+       "Anthropic",
+       "Claude Fable 5.2",
+       "Top",
+       "$8 / $40",
+       "1M tokens",
+       "Nov 9, 2026"
+      ],
+      [
+       "Anthropic",
+       "Claude Opus 5.5",
+       "Main",
+       "$4 / $20",
+       "1M tokens",
+       "Sep 22, 2026"
+      ],
+      [
+       "Anthropic",
+       "Claude Sonnet 5.5",
+       "Mid",
+       "$2 / $10",
+       "1M tokens",
+       "Sep 28, 2026"
+      ],
+      [
+       "Anthropic",
+       "Claude Haiku 5.5",
+       "Small",
+       "$0.10 / $0.50",
+       "1M tokens",
+       "Oct 7, 2026"
+      ],
+      [
+       "DeepSeek",
+       "DeepSeek V4 Pro",
+       "Top, open-weight",
+       "$1.32 / $3.96 at peak hours",
+       "1M tokens",
+       "Aug 13, 2026"
+      ],
+      [
+       "Google",
+       "Gemini 4 Carbon",
+       "Top",
+       "$4 / $20",
+       "1.05M tokens",
+       "Nov 10, 2026"
+      ],
+      [
+       "Google",
+       "Gemini 4 Neon",
+       "Main",
+       "$3 / $15",
+       "1M tokens",
+       "Nov 18, 2026"
+      ],
+      [
+       "Google",
+       "Gemini 4 Hydrogen",
+       "Fast",
+       "$1.50 / $7.50",
+       "1M tokens",
+       "Nov 12, 2026"
+      ],
+      [
+       "Meta",
+       "Muse Wonder",
+       "Top",
+       "$4 / $20, as reported",
+       "Not stated",
+       "Oct 12, 2026"
+      ],
+      [
+       "OpenAI",
+       "GPT-6.2 Astra",
+       "Top",
+       "$8 / $40",
+       "1.05M tokens",
+       "Nov 17, 2026"
+      ],
+      [
+       "OpenAI",
+       "GPT-6.2 Sol",
+       "Main",
+       "$2 / $10",
+       "1.05M tokens",
+       "Nov 17, 2026"
+      ],
+      [
+       "OpenAI",
+       "GPT-6.1 Terra",
+       "Fast",
+       "$1 / $5",
+       "1.05M tokens",
+       "Oct 26, 2026"
+      ],
+      [
+       "OpenAI",
+       "GPT-6 Luna",
+       "Small",
+       "$0.10 / $0.50",
+       "1.05M tokens",
+       "Sep 22, 2026"
+      ],
+      [
+       "xAI",
+       "Grok 4.7",
+       "Top",
+       "$2 / $6",
+       "500K tokens",
+       "Sep 2026"
+      ]
+     ],
+     "note": "As of December 10, 2026. Labs are in alphabetical order, and tier names follow each lab's own ladder. List prices in US dollars per million tokens, input then output, from each lab's pricing page, except Muse Wonder, which is a press report. Reads at once is the context window, as each lab states it: 1M and 1.05M are the same size in practice. Claude Haiku 5.5, all four OpenAI models and Grok 4.7 cost more on very long prompts, and DeepSeek halves its price off-peak. Alibaba and Mistral also sell models. They are left out because the prices read for them were secondhand or disagreed."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "The ladder the largest labs sell",
+     "cap": "List prices per million tokens, input and output, as of December 2026. The top rung costs 80 times the bottom one",
+     "top": "Most capable, most expensive",
+     "bottom": "Cheapest and fastest",
+     "layers": [
+      {
+       "h": "Top tier",
+       "x": "Hardest reasoning and long agent tasks. $8 / $40 at Anthropic and OpenAI, $4 / $20 at Google and, as reported, Meta",
+       "tone": "n"
+      },
+      {
+       "h": "Main tier",
+       "x": "The default for most work. $2 to $4 in, $10 to $20 out",
+       "tone": "n"
+      },
+      {
+       "h": "Fast or mid tier",
+       "x": "Quicker and cheaper. $1 to $2 in, $5 to $10 out",
+       "tone": "n"
+      },
+      {
+       "h": "Small tier",
+       "x": "High-volume simple jobs. About $0.10 in, $0.50 out",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "What does the ladder mean in dollars? Take Quillbay at its growing size: 180,000 documents a month, each about 8,000 tokens in and 400 out. Its own bills are worked at example prices of $3 in and $15 out."
+    },
+    {
+     "t": "calc",
+     "title": "Quillbay's monthly reading bill on any rung",
+     "x": "Starts at Quillbay's example prices, $3 in and $15 out. Slide to $8 and $40 for a top tier, $2 and $10 for a mid tier, or $0.10 and $0.50 for a small one",
+     "inputs": [
+      {
+       "id": "inPrice",
+       "label": "Input price per million tokens",
+       "v": 3,
+       "fmt": "usd2",
+       "min": 0.1,
+       "max": 8,
+       "step": 0.1
+      },
+      {
+       "id": "outPrice",
+       "label": "Output price per million tokens",
+       "v": 15,
+       "fmt": "usd2",
+       "min": 0.5,
+       "max": 40,
+       "step": 0.5
+      },
+      {
+       "id": "docs",
+       "label": "Documents read a month",
+       "v": 180000,
+       "fmt": "num",
+       "min": 3000,
+       "max": 720000,
+       "step": 1000,
+       "hint": "180,000 in a normal month, 720,000 in March"
+      },
+      {
+       "id": "tokIn",
+       "label": "Tokens in per document",
+       "v": 8000,
+       "fmt": "tok"
+      },
+      {
+       "id": "tokOut",
+       "label": "Tokens out per document",
+       "v": 400,
+       "fmt": "tok"
+      }
+     ],
+     "outs": [
+      {
+       "id": "perDoc",
+       "label": "Cost to read one document",
+       "f": "(tokIn * inPrice + tokOut * outPrice) / 1000000",
+       "fmt": "usd3",
+       "expect": 0.03
+      },
+      {
+       "label": "Monthly bill",
+       "f": "perDoc * docs",
+       "fmt": "usd",
+       "key": true,
+       "expect": 5400
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "At its example prices Quillbay pays $0.03 a document, $5,400 a month. At December 2026 list prices the same work costs $14,400 a month on a top tier, $3,600 on a $2 / $10 tier and $180 on a small one. Which rung you can use is decided by your own accuracy tests, not by the price."
+    },
+    {
+     "t": "h",
+     "x": "Price against capability"
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "What a dollar buys, December 2026",
+     "cap": "Up is more capable, left is cheaper. The ten-cent models of late 2026 score above the top model of August 2025. Scores are Epoch AI's combined index. The leaders' error ranges overlap, and the newest score is from pre-launch testing",
+     "xname": "List price per million input tokens",
+     "yname": "Epoch Capabilities Index",
+     "xfmt": "usd2",
+     "yfmt": "num1",
+     "xzero": true,
+     "legend": [
+      {
+       "tone": "a",
+       "label": "Anthropic"
+      },
+      {
+       "tone": "b",
+       "label": "Google"
+      },
+      {
+       "tone": "c",
+       "label": "OpenAI"
+      },
+      {
+       "tone": "n",
+       "label": "The top model of August 2025"
+      }
+     ],
+     "points": [
+      {
+       "x": 8,
+       "y": 172.9,
+       "label": "Claude Fable 5.2",
+       "tone": "a"
+      },
+      {
+       "x": 8,
+       "y": 171.4,
+       "label": "GPT-6.2 Astra",
+       "tone": "c"
+      },
+      {
+       "x": 3,
+       "y": 171.6,
+       "label": "Gemini 4 Neon",
+       "tone": "b"
+      },
+      {
+       "x": 4,
+       "y": 168.9,
+       "label": "Gemini 4 Carbon",
+       "tone": "b"
+      },
+      {
+       "x": 0.1,
+       "y": 160.1,
+       "label": "Claude Haiku 5.5",
+       "tone": "a"
+      },
+      {
+       "x": 0.1,
+       "y": 156.4,
+       "label": "GPT-6 Luna",
+       "tone": "c"
+      },
+      {
+       "x": 1.25,
+       "y": 150.0,
+       "label": "GPT-5",
+       "tone": "n",
+       "note": "Released August 2025 at $1.25 in, $10 out"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Close on list price, far apart on the bill",
+     "cap": "Cost to run one task of the Artificial Analysis index at each model's highest effort setting, the dial for how long it thinks. Read on December 10, 2026",
+     "fmt": "usd2",
+     "items": [
+      {
+       "label": "Claude Fable 5.2",
+       "v": 26.54,
+       "note": "Index score 65. List price $8 / $40",
+       "tone": "a"
+      },
+      {
+       "label": "Gemini 4 Neon",
+       "v": 6.44,
+       "note": "Index score 62. List price $3 / $15",
+       "tone": "b"
+      },
+      {
+       "label": "GPT-6.2 Astra",
+       "v": 4.0,
+       "note": "Index score 62. List price $8 / $40",
+       "tone": "c"
+      },
+      {
+       "label": "GPT-6.2 Sol",
+       "v": 1.01,
+       "note": "Index score 57. List price $2 / $10",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Price per token is not cost per task",
+     "x": "Two models with the same list price can cost more than six times apart on the same task. A [[reasoning-model|reasoning model]] works through a problem in hidden notes first, and you pay for those notes as output tokens. Models differ widely in how many they use. Measure [[cost-per-task|cost per task]] on your own work."
+    },
+    {
+     "t": "h",
+     "x": "How the labs differ"
+    },
+    {
+     "t": "p",
+     "x": "Beyond price and score, the labs differ in what their models take in, where you can buy them, and whether you can ever hold the model file yourself. Those differences settle more product questions than a two-point lead on a chart."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Four kinds of supplier",
+     "cap": "As of December 2026. The first three columns are in alphabetical order, and their colors match the chart above and the grid below",
+     "cols": [
+      {
+       "h": "Anthropic",
+       "x": "Claude",
+       "tone": "a",
+       "items": [
+        "Four tiers, each reading 1 million tokens",
+        "Text and images in, text out. No audio or video",
+        "Sold direct and through Amazon, Google and Microsoft clouds",
+        "No downloadable models"
+       ]
+      },
+      {
+       "h": "Google",
+       "x": "Gemini",
+       "tone": "b",
+       "items": [
+        "Three Gemini 4 tiers, plus cheaper older models",
+        "Takes text, images, video, audio and documents",
+        "Designs its own chips. Powers Google Search answers",
+        "The open Gemma family for small models"
+       ]
+      },
+      {
+       "h": "OpenAI",
+       "x": "GPT",
+       "tone": "c",
+       "items": [
+        "Four tiers, each reading 1.05 million tokens",
+        "Text and images in. Separate models for voice and pictures",
+        "ChatGPT: 900 million weekly users as of February 2026",
+        "Two downloadable models, from August 2025"
+       ]
+      },
+      {
+       "h": "Open-weight labs",
+       "x": "DeepSeek, Meta, Mistral, Moonshot and others",
+       "tone": "d",
+       "items": [
+        "Publish the model file for anyone to run",
+        "Often $2 or less per million input tokens at large hosting companies. The same model can cost ten times more at one host than another",
+        "Best open model scores 47 on an index where the best closed model scores 65",
+        "Licenses vary. Read one before you build on it"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Who leads depends on the test",
+     "cap": "As of December 10, 2026. Green is Anthropic, blue Google, gold OpenAI, gray a tie between labs. Three labs each lead at least one row, and most of the gaps are inside the error ranges",
+     "xs": [
+      "First",
+      "Second",
+      "Third"
+     ],
+     "ys": [
+      "Epoch Capabilities Index",
+      "Artificial Analysis index",
+      "People's votes on chat answers",
+      "New puzzles (ARC-AGI-2)",
+      "Running a simulated business"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Claude Fable 5.2",
+        "tone": "a"
+       },
+       {
+        "x": "Gemini 4 Neon",
+        "tone": "b"
+       },
+       {
+        "x": "GPT-6.2 Astra",
+        "tone": "c"
+       }
+      ],
+      [
+       {
+        "x": "Claude Fable 5.2",
+        "tone": "a"
+       },
+       {
+        "x": "GPT-6.2 Astra and Gemini 4 Neon, tied",
+        "tone": "n"
+       },
+       {
+        "x": "Gemini 4 Carbon",
+        "tone": "b"
+       }
+      ],
+      [
+       {
+        "x": "Gemini 4 Carbon",
+        "tone": "b"
+       },
+       {
+        "x": "Gemini 4 Argon",
+        "tone": "b"
+       },
+       {
+        "x": "Gemini 4 Neon and Meta's Muse Wonder, tied",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "GPT-6.2 Astra",
+        "tone": "c"
+       },
+       {
+        "x": "GPT-6 Astra",
+        "tone": "c"
+       },
+       {
+        "x": "Gemini 4 Carbon and GPT-6.1 Sol, tied",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Gemini 4 Neon",
+        "tone": "b"
+       },
+       {
+        "x": "Gemini 4 Carbon",
+        "tone": "b"
+       },
+       {
+        "x": "GPT-6 Astra",
+        "tone": "c"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Fast in, fast out",
+     "x": "As of December 2026: Anthropic, Google and OpenAI released their current top models within nine days of each other, on November 9, 10 and 17. Two of those three launches came at a lower price than the model they replaced. Models also leave quickly. Google's Gemini 4 Argon became generally available on October 13 and cannot be picked in Google AI Studio after December 15."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Choose with your own tests, and stay movable",
+     "x": "Start on the cheapest rung and climb only until your own test set passes, or start at the top and step down until it fails. Keep the model name in one setting, not scattered through the code, so a switch takes a day. Run the comparison again each quarter. A leaderboard gives you a shortlist, never a decision."
+    }
+   ],
+   "terms": [
+    "model-tier",
+    "token-pricing",
+    "context-window",
+    "frontier-model",
+    "cost-per-task",
+    "reasoning-model",
+    "open-weight-model",
+    "closed-model",
+    "benchmark",
+    "model-deprecation"
+   ],
+   "quiz": [
+    {
+     "q": "On the price and capability chart, which statement is supported?",
+     "choices": [
+      "Price and capability rise together in a straight line",
+      "A ten-cent model of late 2026 scores above the top model of August 2025",
+      "The most expensive model is always the right choice",
+      "Cheap models score about half what top models do"
+     ],
+     "answer": 1,
+     "why": "The two small-tier points sit above the gray point for GPT-5, the flagship of sixteen months earlier. The chart is far from a straight line: an 80 times jump in price buys about a tenth more score."
+    },
+    {
+     "q": "Two models share a list price of $8 in and $40 out. One costs $4 to finish a benchmark task and the other more than $26. Why?",
+     "choices": [
+      "A billing error",
+      "One has a bigger context window",
+      "One spends far more tokens, including hidden thinking tokens, to finish the task",
+      "One is hosted in another country"
+     ],
+     "answer": 2,
+     "why": "Price per token is only half of the bill. The other half is how many tokens the model uses, and reasoning models differ a great deal in that. The same list price can hide very different costs per task."
+    },
+    {
+     "q": "Quillbay could move its reader from its $3 / $15 example prices to a $0.10 / $0.50 tier and cut the bill from $5,400 to $180 a month. What must be true before it does?",
+     "choices": [
+      "The small model must come from the same lab",
+      "The small model must top a leaderboard",
+      "Nothing. Cheaper is always better",
+      "The small model must still pass the 97% field accuracy bar on Quillbay's own 400-document test set"
+     ],
+     "answer": 3,
+     "why": "The saving is real only if quality holds on Quillbay's own documents. A leaderboard rank does not show that, and neither does the brand. The test set decides."
+    },
+    {
+     "q": "Using the last picture, which lab is the best as of December 2026?",
+     "choices": [
+      "It depends on the test: three labs each lead at least one row",
+      "Anthropic, on every test",
+      "OpenAI, on every test",
+      "Google, on every test"
+     ],
+     "answer": 0,
+     "why": "Anthropic leads the two combined indexes, Google leads the chat votes and the business simulation, and OpenAI leads the puzzle test. Asking who is best has no answer until you name the task."
+    }
+   ],
+   "practice": "Open the pricing page of the model provider your product uses. Find the row for your model and write down its tier, its input and output price, and how much it reads at once. Then find the row one tier cheaper and work out what last month's bill would have been on it.",
+   "deeper": [
+    {
+     "label": "Anthropic pricing",
+     "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "x": "Current Claude list prices"
+    },
+    {
+     "label": "OpenAI pricing",
+     "url": "https://developers.openai.com/api/docs/pricing",
+     "x": "Current GPT list prices"
+    },
+    {
+     "label": "Google Gemini pricing",
+     "url": "https://aistudio.google.com/docs/pricing",
+     "x": "Current Gemini list prices"
+    }
+   ]
+  },
+  {
+   "id": "a16-l3",
+   "big": "AI products are sold three ways: per seat, per use and per result. Because every answer costs money to produce, the price has to follow usage somehow, or your heaviest customers become your least profitable.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Classic software costs almost nothing to serve to one more user, so a flat price per seat worked for decades. An AI feature buys tokens, the pieces of text a model bills by, every time it runs. That one fact is reshaping how software is priced, including yours."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three ways to charge",
+     "cap": "Prices read from each vendor's own page on December 10, 2026. The seat count is Microsoft's own, from April 2026",
+     "cols": [
+      {
+       "h": "Per seat",
+       "x": "A fixed fee for each person",
+       "tone": "b",
+       "items": [
+        "Microsoft 365 Copilot: over 20 million paid seats",
+        "GitHub Copilot Business: $19 a seat each month",
+        "The buyer knows the bill in advance",
+        "The seller carries the cost of heavy users"
+       ]
+      },
+      {
+       "h": "Per use",
+       "x": "Pay for what is consumed",
+       "tone": "c",
+       "items": [
+        "Model makers: dollars per million tokens",
+        "Lovable, an app builder: credits charged by the size of the task",
+        "Cost and price move together",
+        "The buyer cannot predict the bill"
+       ]
+      },
+      {
+       "h": "Per result",
+       "x": "A fee each time the job is done",
+       "tone": "a",
+       "items": [
+        "Intercom's Fin support agent: $0.99 per outcome",
+        "Zendesk: $1.50 to $2.00 per automated resolution",
+        "The buyer pays only for value received",
+        "Both sides must agree what counts as done"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Why usage has to show up in the price"
+    },
+    {
+     "t": "p",
+     "x": "Quillbay charges $40 a month for each staff user. In a normal month one seat brings in about 150 client documents, which cost about $4.50 to read. In March, tax season, the same seat brings 600. The price has not moved. The cost has quadrupled."
+    },
+    {
+     "t": "calc",
+     "title": "One $40 seat, in a quiet month and in March",
+     "x": "Slide the documents from 150 to 600 and watch what is left of the $40",
+     "inputs": [
+      {
+       "id": "price",
+       "label": "Price per seat a month",
+       "v": 40,
+       "fmt": "usd"
+      },
+      {
+       "id": "docs",
+       "label": "Documents read per seat a month",
+       "v": 150,
+       "fmt": "num",
+       "min": 0,
+       "max": 800,
+       "step": 10,
+       "hint": "180,000 documents across 1,200 seats is 150. In March, 720,000 is 600"
+      },
+      {
+       "id": "perDoc",
+       "label": "AI cost to read one document",
+       "v": 0.03,
+       "fmt": "usd3",
+       "min": 0.001,
+       "max": 0.08,
+       "step": 0.001,
+       "hint": "8,000 tokens in at $3 a million and 400 out at $15 a million"
+      },
+      {
+       "id": "cloud",
+       "label": "Cloud cost per seat a month",
+       "v": 2,
+       "fmt": "usd2",
+       "hint": "A $2,400 cloud bill across 1,200 seats"
+      }
+     ],
+     "outs": [
+      {
+       "id": "ai",
+       "label": "AI cost per seat",
+       "f": "docs * perDoc",
+       "fmt": "usd2",
+       "expect": 4.5
+      },
+      {
+       "id": "left",
+       "label": "Left after AI and cloud costs",
+       "f": "price - ai - cloud",
+       "fmt": "usd2",
+       "expect": 33.5
+      },
+      {
+       "label": "Gross margin: the share of the price left",
+       "f": "left / price",
+       "fmt": "pct0",
+       "key": true,
+       "expect": 0.8375,
+       "test": {
+        "op": ">",
+        "v": 0.6,
+        "pass": "Above the 50% to 60% that is common for AI products",
+        "fail": "In or below the range common for AI products"
+       }
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "What is left of each dollar of revenue",
+     "cap": "Gross margin: the share of revenue left after the direct cost of serving the customer. Gray bars are the middle of a typical range, blue bars are company figures and green bars are the Quillbay example",
+     "fmt": "pct0",
+     "items": [
+      {
+       "label": "Classic software",
+       "v": 0.85,
+       "note": "Typical range 80% to 90%, per Bessemer Venture Partners",
+       "tone": "n"
+      },
+      {
+       "label": "Anthropic, first half of 2026",
+       "v": 0.85,
+       "note": "From its stock market filing, as summarized in the press",
+       "tone": "b"
+      },
+      {
+       "label": "Quillbay seat, normal month",
+       "v": 0.84,
+       "note": "Example",
+       "tone": "a"
+      },
+      {
+       "label": "Perplexity",
+       "v": 0.56,
+       "note": "About 56%, stated by its chief executive in November 2026",
+       "tone": "b"
+      },
+      {
+       "label": "AI companies",
+       "v": 0.55,
+       "note": "Typical range 50% to 60%, per Bessemer Venture Partners",
+       "tone": "n"
+      },
+      {
+       "label": "Quillbay seat, March",
+       "v": 0.5,
+       "note": "Example",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The safe default is a hybrid",
+     "x": "Bessemer Venture Partners' 2026 pricing playbook says AI-first companies are moving away from pure seat pricing. It calls [[hybrid-pricing|hybrid pricing]], a base fee plus a charge for usage or results, the safe default. Anthropic's own enterprise plan works this way: $20 a seat, plus all usage at token rates. In the first nine months of 2026, 79% of Anthropic's revenue was usage-based."
+    },
+    {
+     "t": "h",
+     "x": "Reading a per-result price"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A per-result pricing page, line by line",
+     "cap": "The two highlighted lines carry the deal: what is charged, and what happens when the agent fails",
+     "doc": "Fin AI agent pricing",
+     "sub": "Intercom, read from the vendor's page on December 10, 2026",
+     "fmt": "text",
+     "rows": [
+      {
+       "label": "Per outcome",
+       "v": "$0.99",
+       "note": "The headline: one fee each time the agent finishes a customer's request",
+       "hl": true,
+       "tone": "a"
+      },
+      {
+       "label": "Per voice outcome",
+       "v": "$1.99",
+       "note": "A different channel has its own, higher price"
+      },
+      {
+       "label": "Charged at most",
+       "v": "Once per conversation",
+       "note": "Caps the bill and stops double counting"
+      },
+      {
+       "label": "Agent fails, or customer asks for a person",
+       "v": "$0",
+       "note": "The definition of done, written in the buyer's favor. The vendor carries the risk of failure",
+       "hl": true,
+       "tone": "a"
+      },
+      {
+       "label": "Helpdesk seat",
+       "v": "$19 a month",
+       "note": "A seat fee is still underneath. The plan is a hybrid"
+      },
+      {
+       "label": "Assistant for human staff",
+       "v": "$29 to $35 each",
+       "note": "AI that helps a person is sold per seat. AI that works alone is sold per result"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "The pattern inside almost every AI plan",
+     "cap": "Seen across assistant, coding and app-building plans in December 2026",
+     "nodes": [
+      {
+       "h": "Base fee",
+       "x": "A flat monthly price per seat or per company",
+       "tone": "b"
+      },
+      {
+       "h": "Included allowance",
+       "x": "A set amount of usage: credits, messages or tasks",
+       "tone": "b"
+      },
+      {
+       "h": "Overage",
+       "x": "Heavy use spills into credits or tokens at a listed rate",
+       "tone": "c"
+      },
+      {
+       "h": "Enterprise terms",
+       "x": "A seat fee plus usage at token rates, or a negotiated commitment",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What buyers now expect"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A bill they can forecast. In a 2025 survey of 100 technology chiefs by the investor a16z, most preferred paying by usage and resisted per-result pricing, because results are hard to define and to credit to the AI",
+      "Proof of value at renewal. Bessemer warns that 2026 renewals are closely examined, because many 2025 trials were bought with little attention to price",
+      "A written definition of the unit: what counts as a document, a resolution, an active seat",
+      "Controls of their own: a usage cap, an alert before it is reached, a monthly report they can check"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Price on a unit your customer already counts",
+     "x": "For Quillbay that is a document or a client, never a token. Know your cost per unit before you quote. Keep a base fee so revenue is steady, include a fair allowance, and meter above it so a heavy month pays for itself. If you charge per result, put the definition of the result in the contract."
+    }
+   ],
+   "terms": [
+    "seat-pricing",
+    "usage-based-pricing",
+    "outcome-pricing",
+    "hybrid-pricing",
+    "ai-gross-margin",
+    "inference-cost",
+    "cost-per-task",
+    "subscription",
+    "token-pricing"
+   ],
+   "quiz": [
+    {
+     "q": "Using the worked example, what happens to the gross margin on one Quillbay seat when documents per seat go from 150 to 600?",
+     "choices": [
+      "It stays at 84%",
+      "It falls from about 84% to 50%",
+      "It rises, because volume is good",
+      "It falls to zero"
+     ],
+     "answer": 1,
+     "why": "At 600 documents the AI cost is $18. Take that and $2 of cloud cost from $40 and $20 is left, which is 50%. Volume is only good news when the price moves with it."
+    },
+    {
+     "q": "Which change best protects Quillbay from the March squeeze without surprising its customers?",
+     "choices": [
+      "Raise the seat price to $160 for everyone",
+      "Stop reading documents in March",
+      "Keep the $40 seat, include a document allowance, and charge a small fee per document above it",
+      "Move every customer to pure per-token billing"
+     ],
+     "answer": 2,
+     "why": "A base fee with an allowance keeps the bill predictable for a normal month, and the overage makes a heavy month pay for itself. Pure token billing matches cost but gives accounting firms a bill they cannot forecast."
+    },
+    {
+     "q": "A buyer on per-result pricing disputes an invoice: the vendor counted as resolved some conversations that the customer later reopened. What was missing?",
+     "choices": [
+      "A lower price",
+      "A longer contract",
+      "A seat license",
+      "A written definition of what counts as a result"
+     ],
+     "answer": 3,
+     "why": "Per-result pricing only works when both sides agree, in writing, what done means and what happens on failure. The Fin page does this in one line. Price and contract length do not settle a counting dispute."
+    },
+    {
+     "q": "A bank's technology chief says she will pay by usage but not per result. According to the survey in this lesson, what is the most likely reason?",
+     "choices": [
+      "Results are hard to define and to credit to the AI",
+      "Usage is always cheaper",
+      "Per-result pricing is not allowed in banking",
+      "She does not trust the vendor"
+     ],
+     "answer": 0,
+     "why": "The surveyed technology chiefs resisted per-result pricing because outcomes are hard to pin down and attribute. Usage is easier to measure and audit, even when it is harder to forecast."
+    }
+   ],
+   "practice": "Work out your own numbers for one customer: what they pay a month, how many units of AI work they set off, and the AI cost of one unit. Put them into the worked example in this lesson. Then double the usage and decide whether you would still want that customer at the same price.",
+   "deeper": [
+    {
+     "label": "Bessemer: the AI pricing and monetization playbook",
+     "url": "https://www.bvp.com/atlas/the-ai-pricing-and-monetization-playbook",
+     "x": "How AI companies price, and why margins differ from classic software"
+    },
+    {
+     "label": "a16z: how 100 enterprise technology chiefs buy AI",
+     "url": "https://a16z.com/ai-enterprise-2025/",
+     "x": "What buyers prefer, from a 2025 survey"
+    },
+    {
+     "label": "Intercom Fin pricing",
+     "url": "https://fin.ai/pricing",
+     "x": "A live example of per-result pricing"
+    }
+   ]
+  },
+  {
+   "id": "a16-l4",
+   "big": "Writing code is the first job AI agents do at scale. Engineers now specify, review and run several agents where they once typed every line. The gains are real and uneven, and review has become the bottleneck.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Software was the first profession to hand a large share of its daily work to AI. That makes it the best preview of what may happen to other kinds of work, and it changes how your own engineers spend their day now."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Coding agents in numbers, late 2026",
+     "cap": "A mix of company figures, press reports and one investor's estimates. Read each note",
+     "items": [
+      {
+       "v": "$34.0B",
+       "label": "Yearly rate of business spending on AI coding tools",
+       "note": "Menlo Ventures estimate, September 2026, up 7.7 times in a year. Menlo is an investor in Anthropic",
+       "tone": "a"
+      },
+      {
+       "v": "70%",
+       "label": "Share of that spending going to two products",
+       "note": "Claude Code and OpenAI's Codex, by the same estimate",
+       "tone": "a"
+      },
+      {
+       "v": "Over $4B",
+       "label": "Yearly revenue rate of the coding tool Cursor",
+       "note": "Early June 2026, reported from one unnamed source",
+       "tone": "b"
+      },
+      {
+       "v": "Nearly 140,000",
+       "label": "Organizations using GitHub Copilot",
+       "note": "Stated by Microsoft, April 2026",
+       "tone": "b"
+      },
+      {
+       "v": "Over 60,000",
+       "label": "Open-source projects with an AGENTS.md file",
+       "note": "A plain text file of instructions for coding agents",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What a coding agent does"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "One change, from request to release",
+     "cap": "The agent types, runs and repairs. People still decide what to build and whether the result is good enough",
+     "actors": [
+      {
+       "id": "e",
+       "h": "Engineer",
+       "tone": "a"
+      },
+      {
+       "id": "g",
+       "h": "Coding agent",
+       "tone": "b"
+      },
+      {
+       "id": "t",
+       "h": "Tests",
+       "tone": "c"
+      },
+      {
+       "id": "r",
+       "h": "Reviewer",
+       "tone": "n"
+      }
+     ],
+     "steps": [
+      {
+       "from": "e",
+       "to": "g",
+       "x": "The task in plain words, and what done looks like"
+      },
+      {
+       "from": "g",
+       "x": "Reads the project's code and its instructions file"
+      },
+      {
+       "from": "g",
+       "x": "Edits the files"
+      },
+      {
+       "from": "g",
+       "to": "t",
+       "x": "Run the test suite"
+      },
+      {
+       "from": "t",
+       "to": "g",
+       "x": "Two tests fail",
+       "dash": true
+      },
+      {
+       "from": "g",
+       "x": "Fixes the cause and runs them again"
+      },
+      {
+       "from": "g",
+       "to": "r",
+       "x": "A proposed change, with a summary of what and why"
+      },
+      {
+       "from": "r",
+       "x": "Reads the change and asks for one fix"
+      },
+      {
+       "from": "r",
+       "to": "e",
+       "x": "Approved and released",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[coding-agent|coding agent]] works in a loop: read, change, run, check, repeat. The proposed change it hands over, called a [[pull-request|pull request]], is reviewed like any other. Once approved it is merged: it becomes part of the product. What moved is where the human hours go."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "An engineering team, before and now",
+     "cap": "The right column describes teams that have adopted coding agents, as of December 2026",
+     "cols": [
+      {
+       "h": "Before",
+       "tone": "n",
+       "items": [
+        "An engineer writes and tests each change",
+        "One task at a time",
+        "The speed limit is how fast people can write",
+        "A design mistake shows up slowly"
+       ]
+      },
+      {
+       "h": "Now",
+       "tone": "a",
+       "items": [
+        "An engineer writes the task and the checks, then reviews the result",
+        "Several agents work at once, some in the background or overnight",
+        "The speed limit is how fast people can review and test",
+        "AI tools are a budget line: commonly $20 to $200 a person each month, plus usage"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Tool",
+      "Entry plan",
+      "Heavy-use plans",
+      "When you go over"
+     ],
+     "rows": [
+      [
+       "Claude Code, Anthropic",
+       "$20",
+       "$100 and $200",
+       "Limits reset every 5 hours and weekly. Higher plans include API credits"
+      ],
+      [
+       "Codex in ChatGPT, OpenAI",
+       "$20",
+       "$100, $200 and $500",
+       "Limits per 5 hours and per week, then paid credits"
+      ],
+      [
+       "Devin, Cognition",
+       "$20",
+       "$200",
+       "Extra usage at token prices"
+      ],
+      [
+       "GitHub Copilot, Microsoft",
+       "$10",
+       "$39 and $100",
+       "Credits worth one cent each"
+      ],
+      [
+       "Grok Build, formerly Cursor, SpaceX",
+       "$8",
+       "$30, $100 and $200",
+       "A weekly pool. Other labs' models are billed at list price"
+      ]
+     ],
+     "note": "US dollars a month for one person, from each product's own page on December 10, 2026, in alphabetical order. The pattern is the same everywhere: a flat fee buys an allowance, and heavy use spills into credits or tokens."
+    },
+    {
+     "t": "h",
+     "x": "Does it make teams faster?"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Study",
+      "What it found",
+      "Caution"
+     ],
+     "rows": [
+      [
+       "Stanford AI Index 2026, a review of studies",
+       "Productivity gains of 26% in software development and 14% to 15% in customer support",
+       "Smaller gains on tasks that need deeper reasoning"
+      ],
+      [
+       "METR trial, early 2025",
+       "Experienced open-source developers took about 19% longer with AI tools",
+       "The tools of early 2025"
+      ],
+      [
+       "METR follow-up, from August 2025",
+       "18% faster for returning developers, 4% faster for new ones",
+       "The ranges include zero. METR calls the estimate unreliable and probably low"
+      ],
+      [
+       "Anthropic study, December 2026",
+       "Social scientists with Claude Code started 14% more projects",
+       "They published no more papers"
+      ]
+     ],
+     "note": "The studies disagree because the tasks, the tools and the people differ. None of them measured your team."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Started is not shipped",
+     "x": "More code written and more projects begun do not by themselves mean more value delivered. Every change an agent writes still has to be read, tested and owned by a person who answers for it."
+    },
+    {
+     "t": "h",
+     "x": "Companies built around AI from the start"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Young AI-first companies: latest yearly revenue rate",
+     "cap": "US dollars. A recent month multiplied up to a year. Mixed dates and sources, so read it for scale, not as a ranking",
+     "fmt": "compact",
+     "items": [
+      {
+       "label": "Cursor",
+       "v": 4000000000,
+       "note": "Early June 2026, press report. Bought by SpaceX for $60 billion in stock",
+       "tone": "b"
+      },
+      {
+       "label": "Perplexity",
+       "v": 1000000000,
+       "note": "November 2026, stated by its chief executive",
+       "tone": "b"
+      },
+      {
+       "label": "Cognition",
+       "v": 900000000,
+       "note": "Nearly this, September 2026, company figure",
+       "tone": "b"
+      },
+      {
+       "label": "Replit",
+       "v": 525000000,
+       "note": "April 2026, an outside estimate",
+       "tone": "b"
+      },
+      {
+       "label": "Lovable",
+       "v": 500000000,
+       "note": "June 2026, press report",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "These companies ran on rented models from their first day. Cognition, which makes the coding agent Devin, says its yearly revenue rate went from $37 million to $492 million in twelve months. Growth like that is new. So is the exposure: each depends on labs that sell competing products, and Cursor agreed in June 2026 to be bought by SpaceX and now sells as Grok Build."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Two figures to hold loosely",
+     "x": "As of December 2026: Anthropic says over 90% of the changes merged into its core codebase are written by Claude with human guidance. That is one lab's statement about itself, not an industry average. The Stanford AI Index 2026 reports that employment of software developers aged 22 to 25 fell nearly 20% from 2024."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for your head of engineering",
+     "x": "What share of our merged changes did an agent write, and who reviewed them? Are our tests good enough to catch an agent's mistake before a customer does? What do we spend per engineer on AI tools, and what did it buy? Put the money into clear task descriptions, tests and review. Count what ships, not what gets started."
+    }
+   ],
+   "terms": [
+    "coding-agent",
+    "agent",
+    "agent-loop",
+    "pull-request",
+    "code-review",
+    "automated-test",
+    "coding-assistant",
+    "run-rate-revenue"
+   ],
+   "quiz": [
+    {
+     "q": "In the request-to-release picture, where does a person still make the decision?",
+     "choices": [
+      "Nowhere: the agent releases its own work",
+      "When choosing which files to edit",
+      "When running the tests",
+      "When reviewing and approving the proposed change"
+     ],
+     "answer": 3,
+     "why": "The agent chooses the files, makes the edits and runs the tests. The reviewer reads the result and decides whether it ships. Take that step away and nobody answers for the change."
+    },
+    {
+     "q": "One trial found developers 19% slower with AI tools. A review of studies found a 26% gain. What is the sound conclusion for Priya's team at Quillbay?",
+     "choices": [
+      "Gains depend on the task, the tools and the people, so measure them on our own work",
+      "AI tools do not work",
+      "Every team gets 26%",
+      "The studies cancel out, so ignore them all"
+     ],
+     "answer": 0,
+     "why": "Both results can be true for different developers, tasks and tool generations. The only number that settles it for Quillbay is one measured on Quillbay's own work."
+    },
+    {
+     "q": "An engineer on a $20 plan runs agents all day and hits the limit by mid-morning. Going by the price table, what happens next on most plans?",
+     "choices": [
+      "The tool is free after the limit",
+      "Usage spills into credits or a higher plan, so the real cost per engineer rises",
+      "The engineer is locked out for a month",
+      "The price per token falls"
+     ],
+     "answer": 1,
+     "why": "Every plan in the table is a flat fee for an allowance. Past it you buy credits, pay token prices or move to a $100 or $200 plan. Budget for the heavy users, not the entry price."
+    },
+    {
+     "q": "After adopting agents, Quillbay's engineers open twice as many changes a week, but releases to customers have not sped up. Where is the bottleneck most likely to be?",
+     "choices": [
+      "Typing speed",
+      "The model's context window",
+      "Review and testing of the agents' work",
+      "The cloud bill"
+     ],
+     "answer": 2,
+     "why": "Agents removed the writing limit and moved the queue to the next step. If changes pile up waiting to be read and tested, more agent output only makes the pile bigger."
+    }
+   ],
+   "practice": "Ask your lead engineer three things and write down the answers: which coding agent the team uses and on which plan, what it cost per engineer last month including overage, and what share of last week's merged changes an agent wrote. If nobody knows the last number, that is the finding.",
+   "deeper": [
+    {
+     "label": "METR: developer productivity update",
+     "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+     "x": "The trials on whether AI tools speed up experienced developers, with their limits"
+    },
+    {
+     "label": "AGENTS.md",
+     "url": "https://agents.md/",
+     "x": "The plain instructions file that coding agents read"
+    },
+    {
+     "label": "Stanford AI Index 2026: economy",
+     "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
+     "x": "Adoption, productivity studies and jobs data"
+    }
+   ]
+  },
+  {
+   "id": "a16-l5",
+   "big": "In two years AI went from a chat box to agents that work for hours, from private labs to listed companies, and to the largest building program in technology. Three trends held throughout.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A list of releases teaches little. What teaches is what each event changed: what became possible, what became cheaper, or who came to depend on whom. Here are the two years in that form. Colors mark the theme: blue for models, orange for money and computing, gold for measurement and standards, gray for rules, green for open models."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "2025: agents arrive and the build-out begins",
+     "cap": "Each entry says what happened, then what it changed",
+     "items": [
+      {
+       "when": "January 20",
+       "h": "DeepSeek R1",
+       "x": "An open-weight reasoning model from China at $0.55 / $2.19 per million tokens. Strong reasoning no longer has to be closed or costly",
+       "tone": "a"
+      },
+      {
+       "when": "January 21",
+       "h": "Stargate",
+       "x": "OpenAI, SoftBank, Oracle and MGX plan $500 billion of US AI infrastructure. Computing power becomes the headline",
+       "tone": "d"
+      },
+      {
+       "when": "February to May",
+       "h": "Coding agents",
+       "x": "Claude Code previews in February and opens to all in May. OpenAI previews Codex. Software becomes the first job done by agents",
+       "tone": "b"
+      },
+      {
+       "when": "August 2",
+       "h": "First rules for model makers",
+       "x": "The European Union's AI Act starts to apply to general-purpose models. The makers, not only the users, now carry duties",
+       "tone": "n"
+      },
+      {
+       "when": "August 5 to 7",
+       "h": "GPT-5",
+       "x": "OpenAI launches GPT-5 at $1.25 / $10 and releases two open-weight models. A new flagship priced far below the $15 / $75 top tier of the day",
+       "tone": "b"
+      },
+      {
+       "when": "September 25",
+       "h": "A test made of real work",
+       "x": "OpenAI publishes GDPval: 1,320 tasks from 44 occupations, judged against professionals. Measurement moves from puzzles to jobs",
+       "tone": "c"
+      },
+      {
+       "when": "September to November",
+       "h": "Suppliers fund their customers",
+       "x": "Nvidia and OpenAI sign a letter of intent. Microsoft ends with about 27% of OpenAI. Nvidia and Microsoft agree to invest in Anthropic. Money now flows both ways",
+       "tone": "d"
+      },
+      {
+       "when": "November 18 to 24",
+       "h": "The top tier gets cheaper",
+       "x": "Google launches Gemini 3 Pro. Anthropic launches Claude Opus 4.5 at $5 / $25, a third of the earlier Opus price",
+       "tone": "b"
+      },
+      {
+       "when": "December 9",
+       "h": "Shared plumbing for agents",
+       "x": "Anthropic, Block and OpenAI found the Agentic AI Foundation and give it the Model Context Protocol. Rivals agree on how agents connect to tools",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Three threads run through 2025. Agents moved from demonstrations to daily tools. The price of a top-tier model fell by two thirds in a single launch. And labs, clouds and chip makers began signing contracts measured in gigawatts of power and hundreds of billions of dollars."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "2026: scale, new entrants and the stock market",
+     "cap": "As of December 10, 2026",
+     "items": [
+      {
+       "when": "February 23",
+       "h": "A famous test is retired",
+       "x": "OpenAI stops reporting the coding test SWE-bench Verified, eighteen months after launching it: models had seen its problems. Public scores now have a shelf life",
+       "tone": "c"
+      },
+      {
+       "when": "February to May",
+       "h": "Funding in the tens of billions",
+       "x": "Anthropic raises $30 billion, then $65 billion at a $965 billion valuation. OpenAI closes $122 billion at $852 billion. This money pays for the computing contracts",
+       "tone": "d"
+      },
+      {
+       "when": "April 7 to 8",
+       "h": "A new model family, and a model held back",
+       "x": "Meta announces Muse, from its new lab. Anthropic limits Claude Mythos Preview to invited cyber defenders: capability now shapes who gets access",
+       "tone": "b"
+      },
+      {
+       "when": "April 27",
+       "h": "OpenAI on any cloud",
+       "x": "Microsoft's license to OpenAI's models stops being exclusive. Buyers can reach the leading models through more than one cloud",
+       "tone": "d"
+      },
+      {
+       "when": "June 9 to 16",
+       "h": "A tier above the top, and a merger",
+       "x": "Anthropic adds Claude Fable above Opus. SpaceX, merged with xAI, lists its shares and agrees to buy the coding tool Cursor for $60 billion in stock",
+       "tone": "b"
+      },
+      {
+       "when": "August 2",
+       "h": "The EU AI Act applies in general",
+       "x": "With exceptions. The rules for high-risk uses such as hiring were moved to December 2027, which gives builders of those uses more time",
+       "tone": "n"
+      },
+      {
+       "when": "September 3 to 22",
+       "h": "GPT-6 and Opus 5.5",
+       "x": "OpenAI launches GPT-6 Astra at $10 / $50. Anthropic launches Claude Opus 5.5 at $4 / $20, down from $5 / $25. The main tier gets cheaper again",
+       "tone": "b"
+      },
+      {
+       "when": "November 9 to 19",
+       "h": "Three launches and a listing",
+       "x": "Fable 5.2, Gemini 4 and GPT-6.2 arrive within nine days. Anthropic lists on Nasdaq at $83 a share, raising about $81 billion",
+       "tone": "d"
+      },
+      {
+       "when": "November 20",
+       "h": "Tasks the length of a working week",
+       "x": "METR reports the best models finishing 40-hour tasks half the time, with very wide error ranges. Agents are now measured in working weeks",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "2026 added scale. Meta joined the labs at the top tier, two companies that own frontier labs listed on the stock market, and open-weight models from China and Europe kept arriving at low prices. Measurement struggled to keep up: a widely quoted coding test was retired within two years of its launch."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Date in 2026",
+      "What happened",
+      "What it changed"
+     ],
+     "rows": [
+      [
+       "July 9",
+       "Meta opens its Model API with Muse Spark 1.1",
+       "Meta's models can now be bought by the token, like the other labs'"
+      ],
+      [
+       "August 19",
+       "Anthropic's computer use tools leave beta, with a browser tool",
+       "Operating a screen moves from experiment to supported feature"
+      ],
+      [
+       "October 12",
+       "Meta releases Muse Wonder at $4 / $20, as reported",
+       "Another lab prices a model at the top tier"
+      ],
+      [
+       "October 26",
+       "Anthropic files its public share prospectus",
+       "Public accounts of a frontier lab: revenue, losses and computing bills"
+      ],
+      [
+       "November 16",
+       "Alibaba announces Qwen4-Max and keeps its weights closed, as reported",
+       "A leading open-weight lab holds back its flagship"
+      ],
+      [
+       "November 17",
+       "Nvidia reports $115.8 billion of revenue for one quarter",
+       "The chip layer is still growing: up 103% in a year"
+      ],
+      [
+       "December 4",
+       "ARC Prize 2026 ends: 91.3% on ARC-AGI-2 and 72.6% on ARC-AGI-3",
+       "Even puzzles meant to be new to the model are filling up"
+      ]
+     ],
+     "note": "More dates from the second half of 2026. As reported means a press report, not the company's own page."
+    },
+    {
+     "t": "h",
+     "x": "What two years added up to"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "The start of 2025 against the end of 2026",
+     "cap": "From company statements, press reports and METR data. Each row uses one source for both columns where one exists. The first row is METR's pooled series, the one drawn in the chart below",
+     "xs": [
+      "Start of 2025",
+      "End of 2026"
+     ],
+     "ys": [
+      "Longest task finished half the time",
+      "Top-tier list price, in / out",
+      "ChatGPT weekly users",
+      "OpenAI run-rate revenue",
+      "Anthropic run-rate revenue",
+      "Capital spending, four biggest builders"
+     ],
+     "cells": [
+      [
+       "About 35 minutes",
+       {
+        "x": "About 40 hours",
+        "tone": "a"
+       }
+      ],
+      [
+       "$15 / $75 for the Claude Opus tier",
+       {
+        "x": "$8 / $40 at two labs, $4 / $20 at two others",
+        "tone": "a"
+       }
+      ],
+      [
+       "About 400 million, as reported",
+       {
+        "x": "900 million, stated in February 2026",
+        "tone": "a"
+       }
+      ],
+      [
+       "About $6 billion",
+       {
+        "x": "Nearly $70 billion, as reported in September 2026",
+        "tone": "a"
+       }
+      ],
+      [
+       "About $1 billion",
+       {
+        "x": "About $81 billion in October 2026",
+        "tone": "a"
+       }
+      ],
+      [
+       "$250 billion in all of 2024",
+       {
+        "x": "$720 to $740 billion guided for 2026",
+        "tone": "a"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "The length of task the best model completes half the time",
+     "cap": "METR's pooled series, older tasks plus harder new ones, from its November 2026 report: the length of task, in hours of skilled human work, that a model completes half the time. Each gridline is ten times the one below. Dots are record-setting releases. Error range on the last dot: 13 to 2,645 hours",
+     "log": true,
+     "fmt": "hrs",
+     "xname": "Model release",
+     "x": [
+      "May 2024",
+      "Dec 2024",
+      "Aug 2025",
+      "Nov 2025",
+      "Feb 2026",
+      "Apr 2026",
+      "Jun 2026",
+      "Jul 2026",
+      "Sep 2026"
+     ],
+     "series": [
+      {
+       "name": "Task length",
+       "tone": "a",
+       "vals": [
+        0.12,
+        0.59,
+        3.0,
+        4.6,
+        6.4,
+        11.1,
+        15.6,
+        19.9,
+        40.3
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Read across the rows and three trends stand out. Capability rose fast: the longest task grew about seventy times. A fixed level of quality got far cheaper: the flagship of August 2025 is now outscored by models that cost ten cents per million tokens. And money moved down the stack, into chips and buildings, faster than revenue rose at the top."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "For a builder: what changed and what did not",
+     "cap": "The left column is why your plans should change. The right column is why your habits should not",
+     "cols": [
+      {
+       "h": "Changed",
+       "tone": "a",
+       "items": [
+        "Agents can be given hours of work, not single questions",
+        "The small tier of late 2026 outscores the flagship of mid 2025",
+        "Claude and OpenAI's models can each be bought through more than one cloud",
+        "Model names turn over in months, so retirement dates are part of planning"
+       ]
+      },
+      {
+       "h": "Did not change",
+       "tone": "n",
+       "items": [
+        "Models still make fluent mistakes and still need checking",
+        "Half-the-time success is not dependable success",
+        "Judgment with no clear check remains the weak spot",
+        "Your own test set is still the only score that counts for your product"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Three unfinished threads",
+     "x": "As of December 2026: OpenAI has filed confidentially to list its shares, and its finance chief has reportedly told staff to expect a listing in 2027. The European Union's rules for high-risk uses of AI are due on December 2, 2027. And METR notes that a simple straight-line reading of its trend would put the half-the-time figure at 200 hours in July 2027, while warning that its top measurements are uncertain."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for the next release",
+     "x": "The events will keep coming. For each one, ask the same three things. Does it change what we can build? Does it change what it costs? Does it change who we depend on, or what a bank will ask us? Most news fails all three. The few items that pass deserve a test on your own cases within the week."
+    }
+   ],
+   "terms": [
+    "agent",
+    "coding-agent",
+    "open-weight-model",
+    "benchmark",
+    "benchmark-saturation",
+    "task-time-horizon",
+    "mcp",
+    "eu-ai-act",
+    "frontier-lab",
+    "run-rate-revenue"
+   ],
+   "quiz": [
+    {
+     "q": "On the matrix, the longest task finished half the time went from about 35 minutes to about 40 hours. Roughly how many times longer is that?",
+     "choices": [
+      "About 7 times",
+      "About 70 times",
+      "About 700 times",
+      "About 7,000 times"
+     ],
+     "answer": 1,
+     "why": "40 hours is 2,400 minutes, and 2,400 divided by 35 is about 70. On the chart that is nearly two gridlines, each worth ten times."
+    },
+    {
+     "q": "In November 2025 the top Claude tier fell from $15 / $75 to $5 / $25. What is the right response from a company whose AI feature was too expensive at the old price?",
+     "choices": [
+      "Nothing: prices will rise again",
+      "Wait for the price to reach zero",
+      "Redo the cost arithmetic: the feature may now be worth shipping",
+      "Start building its own model"
+     ],
+     "answer": 2,
+     "why": "A two-thirds price cut changes what it costs, which is one of the three questions that make news worth acting on. A feature that lost money at the old price may earn it at the new one."
+    },
+    {
+     "q": "A benchmark you rely on to choose models is retired because models had seen its problems. What does this lesson suggest you rely on instead?",
+     "choices": [
+      "The next most famous benchmark",
+      "The lab's own launch charts",
+      "The number of users a model has",
+      "Your own test set, built from your own cases"
+     ],
+     "answer": 3,
+     "why": "Public tests wear out, and each replacement will too. A test set built from your own documents cannot leak into training and measures the task you care about."
+    },
+    {
+     "q": "Which event from these two years most directly reduced the risk of depending on one cloud for a model?",
+     "choices": [
+      "Microsoft's license to OpenAI's models ceasing to be exclusive in April 2026",
+      "The Stargate announcement",
+      "The retirement of SWE-bench Verified",
+      "The publication of GDPval"
+     ],
+     "answer": 0,
+     "why": "Once the license stopped being exclusive, OpenAI could serve its products on any cloud, so a buyer is no longer tied to one. The other three events concern building capacity and measuring models."
+    }
+   ],
+   "practice": "Pick the three events from the two timelines that touched your own product or plans most. For each, write one line on what it changed for you: what you could build, what it cost, or who you depend on. Then write the date you first noticed each one. The gaps show how well your weekly routine is working.",
+   "deeper": [
+    {
+     "label": "METR: Q4 2026 capability update",
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "x": "The long-task trend and its cautions"
+    },
+    {
+     "label": "Stanford AI Index",
+     "url": "https://hai.stanford.edu/ai-index",
+     "x": "The yearly reference report, for the longer view"
+    },
+    {
+     "label": "European Commission: the AI Act",
+     "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+     "x": "The official page with the dates on which each part applies"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2539 @@
+{
+ "id": "s19",
+ "viz": {
+  "kind": "flow",
+  "title": "One system, drawn four times",
+  "cap": "Each lesson starts from the drawing the last one ended with",
+  "nodes": [
+   {
+    "h": "Draw it small",
+    "x": "Lesson 1: the smallest system that works for 5 firms",
+    "tone": "a"
+   },
+   {
+    "h": "Grow it",
+    "x": "Lesson 2: what runs out at 150 firms, then at 2,500",
+    "tone": "b"
+   },
+   {
+    "h": "Make it trusted",
+    "x": "Lesson 3: the seven answers a bank's security officer needs",
+    "tone": "c"
+   },
+   {
+    "h": "Explain it",
+    "x": "Lesson 4: one system, told to three listeners",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s19-l1",
+   "big": "The smallest system that works has one of each part and nothing you cannot explain. Every box must earn its place, and every missing box must be missing on purpose.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This module has no new ideas. It asks you to use the ones you have. You will design Quillbay four times, and each time you draw first and read second. Start at month 3. Quillbay launched in January, so this is its first March. Five accounting firms have signed, and two founders and one contract engineer must run whatever you draw."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "The brief: Quillbay at month 3",
+     "cap": "Design for these numbers, not for the company you hope to be",
+     "items": [
+      {
+       "v": 40,
+       "fmt": "num",
+       "label": "Staff users, who pay",
+       "note": "5 firms, $1,600 a month",
+       "tone": "a"
+      },
+      {
+       "v": 600,
+       "fmt": "num",
+       "label": "Client users",
+       "note": "About 60 active on a given day",
+       "tone": "n"
+      },
+      {
+       "v": 3000,
+       "fmt": "num",
+       "label": "Documents read in a normal month",
+       "note": "12,000 in March",
+       "tone": "c"
+      },
+      {
+       "v": 3,
+       "fmt": "num",
+       "label": "Requests a second at the peak",
+       "note": "Under 1 in a normal working hour",
+       "tone": "n"
+      },
+      {
+       "v": 9,
+       "fmt": "gb",
+       "label": "Files stored",
+       "note": "3 GB more each month",
+       "tone": "b"
+      },
+      {
+       "v": 3,
+       "fmt": "num",
+       "label": "People to run it",
+       "note": "2 founders, 1 contract engineer",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Draw it first"
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "List what the users do",
+       "x": "A firm sends a checklist. A client uploads a file. Quillbay reads it and ticks the item. An accountant sees what is still missing."
+      },
+      {
+       "h": "Give each action a box",
+       "x": "Something must show the screens, run the rules, remember the checklists, keep the files, read the documents and send the reminders."
+      },
+      {
+       "h": "Draw the ownership lines",
+       "x": "Put a dashed outline around what runs on the user's device, what runs in Quillbay's account and what another company runs."
+      },
+      {
+       "h": "Mark the slow step",
+       "x": "One action takes seconds, not milliseconds. Decide where it runs so that nobody sits waiting for it."
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "The smallest system that works",
+     "cap": "Example system. Seven boxes, three owners. Compare it with your drawing before you read on",
+     "zones": [
+      {
+       "h": "The user's device",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud account",
+       "col": 2,
+       "row": 1,
+       "w": 2,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Other companies",
+       "col": 4,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "br",
+       "h": "Browser",
+       "x": "Shows the screens",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "app",
+       "h": "App server",
+       "x": "Runs Quillbay's code",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Firms, clients, checklists",
+       "col": 3,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "fs",
+       "h": "File storage",
+       "x": "The uploaded documents",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "Background worker",
+       "x": "Reads documents off to the side",
+       "col": 3,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "mail",
+       "h": "Email service",
+       "x": "Sends reminders",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "ai",
+       "h": "AI model provider",
+       "x": "Reads each document",
+       "col": 4,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "br",
+       "to": "app",
+       "label": "HTTPS",
+       "both": true
+      },
+      {
+       "from": "app",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "app",
+       "to": "fs",
+       "label": "files"
+      },
+      {
+       "from": "app",
+       "to": "wk",
+       "label": "jobs"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "label": "pages"
+      },
+      {
+       "from": "wk",
+       "to": "mail",
+       "label": "messages"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "If your drawing has fewer boxes, check the slow step. At launch Quillbay read each document inside the upload request. In the first week of March, requests piled up and the site timed out. The [[worker|background worker]], added that week, is the one grown-up part this design cannot skip. If your drawing has more boxes, the next figures ask you to defend each one."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "One upload through the seven boxes",
+     "cap": "Sam's phone has its answer at step 4. The slow reading happens afterwards, off to the side",
+     "actors": [
+      {
+       "id": "br",
+       "h": "Sam's phone",
+       "tone": "n"
+      },
+      {
+       "id": "app",
+       "h": "App server",
+       "tone": "a"
+      },
+      {
+       "id": "st",
+       "h": "Storage and database",
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "Worker",
+       "tone": "a"
+      },
+      {
+       "id": "ai",
+       "h": "AI provider",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "br",
+       "to": "app",
+       "x": "Upload: a photo of a W-2 for this year"
+      },
+      {
+       "from": "app",
+       "to": "st",
+       "x": "Save the file, add a row, add a job"
+      },
+      {
+       "from": "st",
+       "to": "app",
+       "x": "Saved",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "to": "br",
+       "x": "Received. We are reading it now",
+       "dash": true
+      },
+      {
+       "from": "wk",
+       "to": "st",
+       "x": "Take the next job from the queue, fetch the file"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "x": "Four page images and the instructions"
+      },
+      {
+       "from": "ai",
+       "to": "wk",
+       "x": "Type: W-2. Fields: employer, year, wages",
+       "dash": true
+      },
+      {
+       "from": "wk",
+       "x": "Check the year, the name and the totals"
+      },
+      {
+       "from": "wk",
+       "to": "st",
+       "x": "Tick the checklist item"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Every box earns its place"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Why each box is there",
+     "cap": "If you cannot fill in the middle column for a box, the box should not be in the drawing",
+     "corner": "Box",
+     "xs": [
+      "Its job",
+      "Without it",
+      "Where you met it"
+     ],
+     "ys": [
+      "App server",
+      "Database",
+      "File storage",
+      "Background worker",
+      "AI model provider",
+      "Email service"
+     ],
+     "cells": [
+      [
+       "Runs the rules and checks who may see what",
+       "There is no product",
+       "How software works"
+      ],
+      [
+       "Holds firms, clients and checklists",
+       "Nothing is remembered between clicks",
+       "Databases"
+      ],
+      [
+       "Keeps every uploaded document",
+       "Files fill the server's disk and die with it",
+       "Files, caches and search"
+      ],
+      [
+       "Reads documents away from the request",
+       {
+        "x": "Uploads time out in March",
+        "tone": "bad"
+       },
+       "APIs and how systems talk"
+      ],
+      [
+       "Names each document and pulls out its fields",
+       "Staff type every number by hand",
+       "The AI school"
+      ],
+      [
+       "Sends reminders that reach the inbox",
+       "Reminders land in spam",
+       "Product, data and money"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What it costs"
+    },
+    {
+     "t": "calc",
+     "title": "The monthly bill at the first size",
+     "x": "Example prices for one small rented part of each kind, plus the AI reading. Slide the documents up to 12,000 for March",
+     "inputs": [
+      {
+       "id": "app",
+       "label": "App server",
+       "v": 25,
+       "fmt": "usd"
+      },
+      {
+       "id": "worker",
+       "label": "Background worker",
+       "v": 25,
+       "fmt": "usd"
+      },
+      {
+       "id": "db",
+       "label": "Managed database",
+       "v": 55,
+       "fmt": "usd"
+      },
+      {
+       "id": "gb",
+       "label": "Files stored",
+       "v": 9,
+       "fmt": "gb",
+       "min": 1,
+       "max": 200,
+       "step": 1
+      },
+      {
+       "id": "gbPrice",
+       "label": "Storage price for each GB",
+       "v": 0.023,
+       "fmt": "usd3"
+      },
+      {
+       "id": "other",
+       "label": "Email service, the platform's plan fee and a domain name",
+       "v": 45,
+       "fmt": "usd"
+      },
+      {
+       "id": "docs",
+       "label": "Documents read in the month",
+       "v": 3000,
+       "fmt": "num",
+       "min": 1000,
+       "max": 12000,
+       "step": 1000
+      },
+      {
+       "id": "docPrice",
+       "label": "AI cost to read one document",
+       "v": 0.03,
+       "fmt": "usd2"
+      }
+     ],
+     "outs": [
+      {
+       "id": "cloud",
+       "label": "Cloud bill",
+       "f": "app + worker + db + gb * gbPrice + other",
+       "fmt": "usd",
+       "expect": 150.207
+      },
+      {
+       "id": "ai",
+       "label": "AI model bill",
+       "f": "docs * docPrice",
+       "fmt": "usd",
+       "expect": 90
+      },
+      {
+       "id": "total",
+       "label": "Everything, each month",
+       "f": "cloud + ai",
+       "fmt": "usd",
+       "key": true,
+       "expect": 240.207
+      },
+      {
+       "label": "Share of $1,600 revenue",
+       "f": "total / 1600",
+       "fmt": "pct0",
+       "expect": 0.1501,
+       "test": {
+        "op": "<=",
+        "v": 0.35,
+        "pass": "The bill fits inside what 40 paying users bring in",
+        "fail": "The bill is eating the revenue. Find the line that did it"
+       }
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "What small rented parts cost",
+     "x": "As of December 2026, small-team platforms list a 2 GB app server at about $25 a month and a 4 GB managed [[postgres|Postgres]] database at about $55 (Render's list prices, as one example). Storing 1 GB of files costs about 2 cents a month (Amazon S3 lists $0.023). At this size the servers barely move. The AI reading is the line that follows usage."
+    },
+    {
+     "t": "h",
+     "x": "What was left out on purpose"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three lists for a first system",
+     "cap": "The middle list is not neglect. Each item waits for a trigger, and the next lesson pulls them one by one",
+     "cols": [
+      {
+       "h": "In the design",
+       "x": "One of each, all rented",
+       "tone": "a",
+       "items": [
+        "One app server",
+        "One managed database",
+        "One file bucket",
+        "One background worker",
+        "The AI provider, called directly",
+        "A mail service"
+       ]
+      },
+      {
+       "h": "Left out on purpose",
+       "x": "Each waits for its trigger",
+       "tone": "n",
+       "items": [
+        "A second server and a load balancer",
+        "A copy of the database for reads",
+        "A cache and a delivery network",
+        "A search service",
+        "Single sign-on",
+        "An on-call rotation",
+        "A written uptime target"
+       ]
+      },
+      {
+       "h": "Cheap now, costly later",
+       "x": "Never leave these out",
+       "tone": "d",
+       "items": [
+        "Daily backups and one tested restore",
+        "A tenant id on every row",
+        "HTTPS on every page",
+        "Passwords and keys kept out of the code",
+        "A second login step on the cloud account"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A very large site on very few servers",
+     "x": "On February 9, 2016, Stack Overflow served 209 million requests in one day from 11 web servers and 4 database servers, by its own engineer's count. One program, a [[relational-database|relational database]] and a [[cache]] carried it. Quillbay at month 3 serves fewer than 10,000 requests a day. One of each is plenty."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for the trigger, not the feature",
+     "x": "When an engineer proposes a new box, ask two things. What breaks today without it? What number will tell us it is time? A box with no answer to either is a bill you pay every month and one more part that can fail. The Architecture module called this choosing boring technology."
+    }
+   ],
+   "terms": [
+    "architecture",
+    "server",
+    "database",
+    "object-storage",
+    "background-job",
+    "worker",
+    "managed-service",
+    "tenant",
+    "backup",
+    "single-point-of-failure"
+   ],
+   "quiz": [
+    {
+     "q": "Ben wants a cache (a store of ready answers) in the first design, \"so we are ready for growth\". The peak is 3 requests a second. What is the best reply?",
+     "choices": [
+      "Add it now, because caches are cheap",
+      "Wait: nothing is slow yet, and a cache brings stale answers to chase",
+      "Add two, in case one fails",
+      "Use the cache in place of the database"
+     ],
+     "answer": 1,
+     "why": "Nothing in the brief is slow, so the cache has no problem to solve, and it adds a new way to show old data. \"Cheap\" ignores the cost of one more part to run and debug."
+    },
+    {
+     "q": "In the upload sequence, Sam's phone shows \"Received\" before the AI provider has seen the file. Why is that the right design?",
+     "choices": [
+      "The AI provider is not trusted with the file",
+      "It hides errors from the client",
+      "The file is safely saved either way, and slow reading can no longer make the request time out",
+      "It makes each reading cheaper"
+     ],
+     "answer": 2,
+     "why": "The request does only the fast, certain work. The slow, uncertain work runs afterwards in the worker. That is the fix for the March slowdown. The price per document does not change."
+    },
+    {
+     "q": "In March the first-size Quillbay reads 12,000 documents, not 3,000. Use the worked example. Which line of the bill changes most?",
+     "choices": [
+      "The app server, which needs four times the power",
+      "The database, which holds four times the rows",
+      "File storage, which fills up",
+      "The AI model bill, from $90 to $360"
+     ],
+     "answer": 3,
+     "why": "Every document read costs about 3 cents, so the AI line follows usage exactly. One small server still handles 3 requests a second, and 12 GB of extra files costs well under a dollar."
+    },
+    {
+     "q": "Which of these is the most expensive to add after 150 firms have signed, and so belongs in the very first design?",
+     "choices": [
+      "A tenant id on every row of customer data",
+      "A search service",
+      "A content delivery network",
+      "An on-call rotation"
+     ],
+     "answer": 0,
+     "why": "The tenant id is part of the shape of the data, so adding it later means touching every table and every query while customers are live. The other three bolt on beside a running system."
+    }
+   ],
+   "practice": "On one sheet of paper, draw the smallest system that could run your own product for its first five customers. Use dashed outlines for your account, the user's device and each outside company. Under the drawing write two lists: what you left out on purpose, and the number that would make you add each one.",
+   "deeper": [
+    {
+     "label": "Stack Overflow: the architecture, 2016 edition",
+     "url": "https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/"
+    },
+    {
+     "label": "The System Design Primer",
+     "url": "https://github.com/donnemartin/system-design-primer"
+    }
+   ]
+  },
+  {
+   "id": "s19-l2",
+   "big": "A system does not break everywhere at once. At each size one part runs out first. Find it with arithmetic, fix that part, and leave the rest alone until its own number arrives.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay goes from 5 firms to 150 in fifteen months, then to 2,500 by year 4. Take your first drawing and, before you read on, circle the box you expect to fail first at each jump. Then check your guess against the numbers."
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "Peak requests a second at the three sizes",
+     "cap": "A log scale: each gridline is ten times the one below. The load grows about 16 times at each jump",
+     "log": true,
+     "fmt": "num",
+     "x": [
+      "Month 3",
+      "Month 18",
+      "Year 4"
+     ],
+     "series": [
+      {
+       "name": "Peak requests a second",
+       "tone": "a",
+       "vals": [
+        3,
+        50,
+        800
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What runs out first"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "The part that runs out at each jump",
+     "cap": "Read down a column: these are the bad days waiting at that size. Red marks the ones that hurt first",
+     "corner": "Part",
+     "xs": [
+      "5 firms to 150",
+      "150 firms to 2,500"
+     ],
+     "ys": [
+      "Reading documents",
+      "App servers",
+      "Database",
+      "Files and screens",
+      "People and process"
+     ],
+     "cells": [
+      [
+       {
+        "x": "One worker cannot keep up: 180,000 documents a month, 720,000 in March",
+        "tone": "warn"
+       },
+       {
+        "x": "12 million documents in March need up to 200 workers",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "One server, so every restart is an outage",
+        "tone": "warn"
+       },
+       {
+        "x": "Two servers cannot carry 800 requests a second",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "One wrong script deleted a live table",
+        "tone": "bad"
+       },
+       {
+        "x": "Reads swamp the primary, and one big firm slows the rest",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "Fine. Storage grows without anyone touching it",
+        "tone": "good"
+       },
+       {
+        "x": "Far-off users wait, and staff cannot find text in 80 TB",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Releases by hand, and nobody watching for errors",
+        "tone": "warn"
+       },
+       {
+        "x": "Nobody owns the alert at 3 in the morning",
+        "tone": "warn"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "The changes, in the order Quillbay made them",
+     "cap": "Each change answers one measured problem. Nothing was added because it might be needed one day",
+     "items": [
+      {
+       "when": "Month 3",
+       "h": "Reading leaves the request",
+       "x": "The March slowdown: documents read inside the web request made the site time out. A background worker and a job queue fixed it that week",
+       "tone": "a"
+      },
+      {
+       "when": "Month 9",
+       "h": "The backup is tested for real",
+       "x": "A script meant for staging deletes a live table. Point-in-time recovery brings it back in 50 minutes, with 4 minutes of data lost",
+       "tone": "b"
+      },
+      {
+       "when": "Month 14",
+       "h": "Proof starts to matter",
+       "x": "A security questionnaire of 180 questions starts the SOC 2 project",
+       "tone": "c"
+      },
+      {
+       "when": "Month 18",
+       "h": "Two of what must not stop",
+       "x": "2 app servers behind a load balancer, a read replica, 3 workers (12 in March), error tracking, a pipeline that ships about 5 times a day",
+       "tone": "a"
+      },
+      {
+       "when": "Year 4",
+       "h": "Built to lose a part",
+       "x": "Two zones, 6 to 40 servers that scale themselves, 20 to 200 workers, an on-call rotation",
+       "tone": "a"
+      },
+      {
+       "when": "Year 4",
+       "h": "Help for the database",
+       "x": "A cache, 2 replicas, a search service, a delivery network, and the 30 largest firms on databases of their own",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Month 18: two of what must not stop",
+     "cap": "Example system. File storage and email are unchanged and left off. Count what is new since the first drawing",
+     "zones": [
+      {
+       "h": "Users",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud account",
+       "col": 2,
+       "row": 1,
+       "w": 3,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Other companies",
+       "col": 5,
+       "row": 3,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "br",
+       "h": "Browsers",
+       "x": "1,200 staff, 30,000 clients",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "x": "Shares requests out",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "a1",
+       "h": "App server 1",
+       "x": "Same code",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "a2",
+       "h": "App server 2",
+       "x": "Same code",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "q",
+       "h": "Job queue",
+       "x": "Documents waiting",
+       "col": 3,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Primary, backed up daily",
+       "col": 4,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "rep",
+       "h": "Read replica",
+       "x": "A live copy",
+       "col": 4,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "Workers",
+       "x": "3, and 12 in March",
+       "col": 4,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "ai",
+       "h": "AI model provider",
+       "x": "Reads each document",
+       "col": 5,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "br",
+       "to": "lb",
+       "label": "HTTPS",
+       "both": true
+      },
+      {
+       "from": "lb",
+       "to": "a1"
+      },
+      {
+       "from": "lb",
+       "to": "a2"
+      },
+      {
+       "from": "a1",
+       "to": "db",
+       "label": "writes"
+      },
+      {
+       "from": "a2",
+       "to": "rep",
+       "label": "reads"
+      },
+      {
+       "from": "db",
+       "to": "rep",
+       "label": "copies",
+       "dash": true
+      },
+      {
+       "from": "a2",
+       "to": "q",
+       "label": "jobs"
+      },
+      {
+       "from": "q",
+       "to": "wk"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "label": "pages"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The arithmetic behind the boxes"
+    },
+    {
+     "t": "p",
+     "x": "You met this sum in the Scaling module. Users become requests a day. A day becomes requests a second. The peak is about five times the average, and each server is asked for only part of what it can do. Work the second size, then type in the third."
+    },
+    {
+     "t": "calc",
+     "title": "From users to app servers",
+     "x": "Starts at the second size. For the third, enter 20,000 staff and 600,000 clients. Skip the first size: its peak of 3 a second is far below what one server carries",
+     "inputs": [
+      {
+       "id": "staff",
+       "label": "Staff users",
+       "v": 1200,
+       "fmt": "num"
+      },
+      {
+       "id": "clients",
+       "label": "Client users",
+       "v": 30000,
+       "fmt": "num"
+      },
+      {
+       "id": "perStaff",
+       "label": "Requests from a staff user each day",
+       "v": 200,
+       "fmt": "num"
+      },
+      {
+       "id": "perClient",
+       "label": "Requests from an active client each day",
+       "v": 10,
+       "fmt": "num"
+      },
+      {
+       "id": "active",
+       "label": "Share of clients active on a day",
+       "v": 0.1,
+       "fmt": "pct0"
+      },
+      {
+       "id": "peak",
+       "label": "Peak, as a multiple of the average",
+       "v": 5,
+       "fmt": "num"
+      },
+      {
+       "id": "perServer",
+       "label": "Requests one server handles a second",
+       "v": 60,
+       "fmt": "num",
+       "hint": "Example figure. Yours comes from a load test"
+      },
+      {
+       "id": "headroom",
+       "label": "Share of each server kept free",
+       "v": 0.3,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 0.6,
+       "step": 0.05
+      }
+     ],
+     "outs": [
+      {
+       "id": "day",
+       "label": "Requests in a working day",
+       "f": "staff * perStaff + clients * active * perClient",
+       "fmt": "num",
+       "expect": 270000
+      },
+      {
+       "id": "avg",
+       "label": "Average a second over 8 working hours",
+       "f": "day / 28800",
+       "fmt": "num1",
+       "expect": 9.375
+      },
+      {
+       "id": "top",
+       "label": "Peak requests a second",
+       "f": "avg * peak",
+       "fmt": "num1",
+       "expect": 46.875
+      },
+      {
+       "id": "safe",
+       "label": "Requests a second one server is asked for",
+       "f": "perServer * (1 - headroom)",
+       "fmt": "num",
+       "expect": 42
+      },
+      {
+       "id": "need",
+       "label": "Servers the peak needs",
+       "f": "ceil(top / safe)",
+       "fmt": "num",
+       "expect": 2
+      },
+      {
+       "label": "Servers to run, never fewer than 2",
+       "f": "max(2, need)",
+       "fmt": "num",
+       "key": true,
+       "expect": 2
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The simulator below does the same sum from one busy hour and draws the servers. It opens with a load close to the second size: a peak near 52 requests a second, carried by 2 servers."
+    },
+    {
+     "t": "widget",
+     "name": "capacity"
+    },
+    {
+     "t": "calc",
+     "title": "Workers for the March rush",
+     "x": "A queue lets workers read day and night, so compare a whole month of arrivals with a whole month of reading. Try 3 workers",
+     "inputs": [
+      {
+       "id": "docs",
+       "label": "Documents arriving in the month",
+       "v": 720000,
+       "fmt": "num"
+      },
+      {
+       "id": "workers",
+       "label": "Workers",
+       "v": 12,
+       "fmt": "num",
+       "min": 1,
+       "max": 20,
+       "step": 1
+      },
+      {
+       "id": "perHour",
+       "label": "Documents one worker reads an hour",
+       "v": 120,
+       "fmt": "num",
+       "hint": "Example: 30 seconds each"
+      }
+     ],
+     "outs": [
+      {
+       "id": "cap",
+       "label": "Documents the workers can read in a month",
+       "f": "workers * perHour * 730",
+       "fmt": "num",
+       "expect": 1051200
+      },
+      {
+       "label": "Share of the month the workers are busy",
+       "f": "docs / cap",
+       "fmt": "pct0",
+       "key": true,
+       "expect": 0.6849,
+       "test": {
+        "op": "<=",
+        "v": 0.8,
+        "pass": "The workers keep up, with room for a busy day",
+        "fail": "More arrives than gets read, so the backlog grows all month"
+       }
+      },
+      {
+       "label": "Documents still unread at month end",
+       "f": "max(0, docs - cap)",
+       "fmt": "num",
+       "expect": 0
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "From the second size to the third"
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Measure first",
+       "x": "Dashboards show which part is full. Here it is the database and the backlog in the queue, not the app servers."
+      },
+      {
+       "h": "Make servers disposable",
+       "x": "Keep nothing on an app server between requests. Then [[autoscaling]] can add and remove them: 6 at night, up to 40 in March."
+      },
+      {
+       "h": "Take reads off the primary",
+       "x": "A cache holds repeated answers and a second [[replica]] serves reports. Writes still go to one primary."
+      },
+      {
+       "h": "Move the heaviest tenants",
+       "x": "The 30 largest firms get databases of their own, so one firm's busy day stops slowing 2,470 others."
+      },
+      {
+       "h": "Spread across two zones",
+       "x": "Every box in the middle now exists in two buildings, the zones from The cloud module. The uptime target rises from 99.9% to 99.95%."
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Year 4: built to lose a part and keep running",
+     "cap": "Example system. Find the four boxes that are new since month 18, and name the problem each one answers",
+     "zones": [
+      {
+       "h": "Users",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud, two zones",
+       "col": 2,
+       "row": 1,
+       "w": 3,
+       "hgt": 4,
+       "tone": "a"
+      },
+      {
+       "h": "Other companies",
+       "col": 5,
+       "row": 1,
+       "w": 1,
+       "hgt": 4,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "br",
+       "h": "Browsers",
+       "x": "20,000 staff, 600,000 clients",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "cdn",
+       "h": "Delivery network",
+       "x": "Serves screens from nearby",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "x": "Shares requests out",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "app",
+       "h": "App servers",
+       "x": "6 to 40",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "cache",
+       "h": "Cache",
+       "x": "Answers kept ready",
+       "col": 3,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "q",
+       "h": "Job queue",
+       "x": "Documents waiting",
+       "col": 3,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "search",
+       "h": "Search service",
+       "x": "Finds text in files",
+       "col": 3,
+       "row": 4,
+       "tone": "b"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Primary and 2 replicas",
+       "col": 4,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "fs",
+       "h": "File storage",
+       "x": "80 TB of documents",
+       "col": 4,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "Workers",
+       "x": "20 to 200",
+       "col": 4,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "sso",
+       "h": "Sign-in provider",
+       "x": "Large firms' own logins",
+       "col": 5,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "ai",
+       "h": "AI model provider",
+       "x": "Reads each document",
+       "col": 5,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "br",
+       "to": "cdn"
+      },
+      {
+       "from": "br",
+       "to": "lb",
+       "label": "HTTPS",
+       "both": true
+      },
+      {
+       "from": "lb",
+       "to": "app"
+      },
+      {
+       "from": "app",
+       "to": "cache"
+      },
+      {
+       "from": "app",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "app",
+       "to": "fs",
+       "label": "files"
+      },
+      {
+       "from": "app",
+       "to": "q",
+       "label": "jobs"
+      },
+      {
+       "from": "q",
+       "to": "wk"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "label": "pages"
+      },
+      {
+       "from": "app",
+       "to": "search"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "More servers move the problem to the database",
+     "x": "App servers multiply easily. The database does not. Each server holds open connections to the one primary, and a database accepts only so many. Forty servers can use up that limit while each sits nearly idle. This is why the Scaling module called the database the hard part."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Figma's database stack grew almost 100 times in four years",
+     "x": "In 2020 Figma ran on a single Postgres database on the largest machine its cloud offered. By the end of 2022 it had added caching, read replicas and about a dozen databases split by subject. Its first table split across machines shipped in September 2023 after about nine months of work. The order is the same as Quillbay's, and each step bought years."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "One change for one number",
+     "x": "For any proposed change, ask which number it moves and what that number is today. \"The peak is 47 requests a second and one server safely carries 42\" earns a second server. \"We might need it\" does not. Then ask what the change adds in new parts that can fail."
+    }
+   ],
+   "terms": [
+    "bottleneck",
+    "load",
+    "capacity-planning",
+    "horizontal-scaling",
+    "load-balancer",
+    "replica",
+    "queue",
+    "autoscaling",
+    "availability-zone",
+    "stateless"
+   ],
+   "quiz": [
+    {
+     "q": "At the third size the peak is about 800 requests a second and one server safely carries 42, so the peak needs 20 servers. Autoscaling is set to run between 6 and 40. What does the ceiling of 40 buy?",
+     "choices": [
+      "Nothing, since 20 is all the peak needs",
+      "Room for a peak twice as high as planned before anyone has to act",
+      "A lower bill in March",
+      "Faster database queries"
+     ],
+     "answer": 1,
+     "why": "The plan is a forecast, and a ceiling at twice the forecast means a surprise does not become an outage. It costs nothing until used. It does not help the database, which is a separate limit."
+    },
+    {
+     "q": "In a normal month 3 workers keep up with 180,000 documents. In March 720,000 arrive and nobody adds workers. What does an accountant notice?",
+     "choices": [
+      "Every page of the site times out",
+      "Uploads are refused",
+      "Uploads still work, but documents wait longer each day to be read",
+      "Nothing changes"
+     ],
+     "answer": 2,
+     "why": "The queue protects the site: uploads are saved and return at once. But 3 workers can read about 263,000 documents in a month, so the backlog grows daily. Before the queue, the same rush took the whole site down."
+    },
+    {
+     "q": "Suppose a load test showed that one server could safely carry the whole peak at 150 firms. Priya would still want a second server and a load balancer. What is her strongest reason?",
+     "choices": [
+      "With one server, every restart or failure is an outage, and a 99.9% target allows about 43 minutes a month",
+      "Two servers make each request twice as fast",
+      "A load balancer encrypts the data",
+      "The database requires it"
+     ],
+     "answer": 0,
+     "why": "The second server is there to survive the loss of the first, not to carry load. A second server does not make a single request faster."
+    },
+    {
+     "q": "After Quillbay scales to 40 app servers in March, pages get slower. Each app server is only 20% busy. Where do you look first?",
+     "choices": [
+      "The delivery network",
+      "The AI model provider",
+      "The users' browsers",
+      "The database: more servers mean more connections and queries on one primary"
+     ],
+     "answer": 3,
+     "why": "Idle app servers and slow pages mean the wait is somewhere they all depend on. Forty servers share one primary database. The AI provider is called by workers, not by page requests."
+    }
+   ],
+   "practice": "Take last month's real numbers for your product: active users, requests or page loads, and the busiest hour. Redo the worked example with them. Write down how many servers the arithmetic says you need, how many you run, and which part of your system you believe would run out first if usage grew ten times.",
+   "deeper": [
+    {
+     "label": "How Figma's databases team lived to tell the scale",
+     "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/"
+    },
+    {
+     "label": "Sharding Postgres at Notion",
+     "url": "https://www.notion.com/blog/sharding-postgres-at-notion"
+    }
+   ]
+  },
+  {
+   "id": "s19-l3",
+   "big": "Enterprise-ready is not one feature. It is seven answers, each with a place on the diagram and a piece of proof. A buyer's security officer signs when both can be seen.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Year 4. The tax group at Harlow Regional Bank wants Quillbay, and the decision sits with Dale Whitcombe, the bank's information security officer. He will not ask what the product does. He will ask where his bank's data sits, who can reach it and what happens on a bad day. Before you read on, mark on your year 4 drawing where you would answer him."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Where the answers sit on the system",
+     "cap": "Example system. Six of the seven sit on a box or an arrow. The seventh, SOC 2 evidence, is the record these boxes leave behind",
+     "zones": [
+      {
+       "h": "Harlow Regional Bank",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud, two zones",
+       "col": 2,
+       "row": 1,
+       "w": 3,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "A separate account",
+       "col": 5,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "Other companies",
+       "col": 5,
+       "row": 3,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "idp",
+       "h": "Bank's identity provider",
+       "x": "Logs staff in, with a second step",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "br",
+       "h": "Staff browser",
+       "x": "Harlow's tax group",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "sso",
+       "h": "Sign-in service",
+       "x": "Trusts the bank's login",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "x": "HTTPS ends here",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "kms",
+       "h": "Key service",
+       "x": "Guards the encryption keys",
+       "col": 2,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "log",
+       "h": "Audit log",
+       "x": "Who did what, and when",
+       "col": 3,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "app",
+       "h": "App servers",
+       "x": "Check role and tenant on every request",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "fs",
+       "h": "File storage",
+       "x": "Every file encrypted",
+       "col": 3,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "own",
+       "h": "Harlow's database",
+       "x": "Its own, encrypted",
+       "col": 4,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "shared",
+       "h": "Shared database",
+       "x": "Tenant id on every row",
+       "col": 4,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "Workers",
+       "x": "Read the documents",
+       "col": 4,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "bk",
+       "h": "Backups",
+       "x": "Copies, with a tested restore",
+       "col": 5,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "ai",
+       "h": "AI model provider",
+       "x": "Named in the contract",
+       "col": 5,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "br",
+       "to": "idp",
+       "label": "log in"
+      },
+      {
+       "from": "idp",
+       "to": "sso",
+       "label": "vouches"
+      },
+      {
+       "from": "br",
+       "to": "lb",
+       "label": "HTTPS",
+       "both": true
+      },
+      {
+       "from": "sso",
+       "to": "app"
+      },
+      {
+       "from": "lb",
+       "to": "app"
+      },
+      {
+       "from": "app",
+       "to": "log",
+       "label": "events"
+      },
+      {
+       "from": "app",
+       "to": "own"
+      },
+      {
+       "from": "app",
+       "to": "shared",
+       "label": "queries"
+      },
+      {
+       "from": "app",
+       "to": "fs",
+       "label": "files"
+      },
+      {
+       "from": "kms",
+       "to": "fs",
+       "label": "keys",
+       "dash": true
+      },
+      {
+       "from": "app",
+       "to": "wk"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "label": "pages"
+      },
+      {
+       "from": "own",
+       "to": "bk",
+       "label": "copies",
+       "dash": true
+      },
+      {
+       "from": "shared",
+       "to": "bk",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "What Dale asks, where it sits, what proves it",
+     "cap": "Seven rows, and each one ends in something you can hand over",
+     "corner": "He asks about",
+     "xs": [
+      "Where it sits",
+      "What proves it",
+      "Where you met it"
+     ],
+     "ys": [
+      "Single sign-on",
+      "Tenant isolation",
+      "Audit logs",
+      "Encryption",
+      "Backups",
+      "SOC 2 evidence",
+      "Continuity plan"
+     ],
+     "cells": [
+      [
+       "Between the bank's identity provider and the sign-in service",
+       "A test login, and a leaver losing access the same day",
+       "Security basics"
+      ],
+      [
+       "A tenant id on every row, or a database of its own",
+       "Access tests in the penetration test report",
+       "Architecture"
+      ],
+      [
+       "Written by the app servers on every sensitive action",
+       "An export of the bank's own entries",
+       "Security basics"
+      ],
+      [
+       "On every arrow and every store, with keys in a key service",
+       "The settings, as tested in the SOC 2 report",
+       "How the internet works, Securing the product"
+      ],
+      [
+       "Copies of both databases, held in a separate account",
+       "The date and result of the last restore drill",
+       "Databases"
+      ],
+      [
+       "Collected from the pipeline, the logins and the monitors",
+       "The Type II report, covering this service",
+       "Compliance and regulated buyers"
+      ],
+      [
+       "Across the two zones and the backup copies",
+       "The written plan and the date of its last test",
+       "Reliability"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Keeping the bank's data apart"
+    },
+    {
+     "t": "p",
+     "x": "The Architecture module gave you the ways to keep customers apart. Quillbay runs two at once: shared tables for most firms, and a database of its own for each of the 30 largest. The first is cheap to run. The second is the answer a bank finds easiest to accept, and for Quillbay it is a setting, not a project."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two ways Quillbay keeps tenants apart",
+     "cap": "Quillbay runs both. Harlow would join the right-hand column",
+     "cols": [
+      {
+       "h": "Shared tables",
+       "x": "2,470 firms",
+       "tone": "a",
+       "items": [
+        "A tenant id on every row",
+        "Lowest cost for each firm",
+        "One schema change covers everyone",
+        "A busy firm can slow the others",
+        "Restoring one firm alone is hard",
+        "Safety rests on every query filtering by tenant"
+       ]
+      },
+      {
+       "h": "A database of its own",
+       "x": "The 30 largest firms",
+       "tone": "b",
+       "items": [
+        "Nothing shared where the data is stored",
+        "One firm is easy to restore or export",
+        "One firm's load stays its own",
+        "Higher cost for each firm",
+        "More databases to patch and watch",
+        "Each schema change runs once per database"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "One entry in the audit log, read slowly",
+     "cap": "Every sensitive action writes one of these. Entries can be added but never edited",
+     "lang": "Audit log entry",
+     "lines": [
+      "{",
+      {
+       "x": "  \"time\": \"14 Mar 15:02:11 UTC\",",
+       "note": "When, on one clock for every customer"
+      },
+      {
+       "x": "  \"tenant\": \"harlow-regional\",",
+       "note": "Which customer. The same id that fences the data",
+       "tone": "b"
+      },
+      {
+       "x": "  \"actor\": \"preparer-17@harlow.example\",",
+       "note": "Who, as named by the bank's own login",
+       "tone": "c"
+      },
+      "  \"role\": \"preparer\",",
+      {
+       "x": "  \"action\": \"document.download\",",
+       "note": "What they did",
+       "tone": "a"
+      },
+      {
+       "x": "  \"target\": \"client 8841, W-2\",",
+       "note": "To what"
+      },
+      {
+       "x": "  \"result\": \"allowed\",",
+       "note": "Refusals are logged too. They show someone trying",
+       "tone": "d"
+      },
+      "  \"ip\": \"198.51.100.24\"",
+      "}"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The bad day, written down"
+    },
+    {
+     "t": "p",
+     "x": "Dale's bank must keep working if Quillbay cannot. So he reads the [[bcp|continuity plan]]: a short document that names each thing that could fail, what the design does about it and how long recovery takes. The Reliability module named its two promises: the [[rto|recovery time]] and the [[rpo|recovery point]]."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The continuity plan on one page",
+     "cap": "The highlighted rows are the two promises. Every other row is a failure with a box on the diagram that answers it",
+     "doc": "Quillbay continuity plan, summary page",
+     "sub": "Example page",
+     "rows": [
+      {
+       "sec": "What we promise"
+      },
+      {
+       "label": "Uptime target",
+       "v": "99.95%",
+       "note": "About 22 minutes of downtime allowed in a month"
+      },
+      {
+       "label": "Most data we accept losing",
+       "v": "5 minutes",
+       "note": "The recovery point. Set by how often database changes are saved",
+       "hl": true,
+       "tone": "b"
+      },
+      {
+       "label": "Longest time to restore",
+       "v": "1 hour",
+       "note": "The recovery time. The real restore in month 9 took 50 minutes and lost 4 minutes of data",
+       "hl": true,
+       "tone": "b"
+      },
+      {
+       "sec": "What can fail, and the answer"
+      },
+      {
+       "label": "One app server or worker",
+       "v": "No downtime",
+       "note": "Autoscaling replaces it. The load balancer stops sending it requests"
+      },
+      {
+       "label": "A whole zone",
+       "v": "Minutes",
+       "note": "The second zone carries the load. A replica becomes the primary"
+      },
+      {
+       "label": "A deleted or damaged database",
+       "v": "Under 1 hour",
+       "note": "Point-in-time recovery, from copies held in a separate account"
+      },
+      {
+       "label": "The AI model provider",
+       "v": "Reading pauses",
+       "note": "Uploads still work. Documents wait in the queue until it returns"
+      },
+      {
+       "label": "The whole region",
+       "v": "Hours",
+       "note": "Rebuild elsewhere from the backup copies. Stated plainly, not hidden",
+       "tone": "d"
+      },
+      {
+       "sec": "Proof"
+      },
+      {
+       "label": "Last restore drill",
+       "v": "This quarter",
+       "note": "A backup nobody has restored is a hope, not a backup"
+      },
+      {
+       "label": "Who answers at night",
+       "v": "A rotation",
+       "note": "With runbooks, so recovery does not depend on one person"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Would the month 9 outage fit the target today",
+     "x": "One real outage against what the uptime target allows in a 30 day month",
+     "inputs": [
+      {
+       "id": "target",
+       "label": "Uptime target",
+       "v": 0.9995,
+       "fmt": "pct2",
+       "min": 0.99,
+       "max": 0.9999,
+       "step": 0.0001
+      },
+      {
+       "id": "outage",
+       "label": "Length of one outage",
+       "v": 50,
+       "fmt": "mins",
+       "min": 1,
+       "max": 240,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "allowed",
+       "label": "Downtime allowed in the month",
+       "f": "(1 - target) * 30 * 24 * 60",
+       "fmt": "mins",
+       "expect": 21.6
+      },
+      {
+       "label": "Share of the month's allowance this outage uses",
+       "f": "outage / allowed",
+       "fmt": "pct0",
+       "key": true,
+       "expect": 2.3148,
+       "test": {
+        "op": "<=",
+        "v": 1,
+        "pass": "Inside the target",
+        "fail": "One outage like this breaks the promise for the month"
+       }
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "A vendor to a bank has its own clock",
+     "x": "Under a joint rule of the US bank regulators, in effect since April 2022, a company that provides services to a bank must tell the bank's named contact as soon as possible when an incident has materially disrupted those services, or is likely to, for four or more hours. The bank itself must notify its regulator within 36 hours of deciding that an incident is serious enough to count. Put the contact's name in the [[runbook]]. This is teaching material, not legal advice."
+    },
+    {
+     "t": "h",
+     "x": "Proof that collects itself"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Where SOC 2 evidence already lives",
+     "cap": "The auditor samples these records across the whole period. A team that works this way every day has little to prepare",
+     "rows": [
+      {
+       "h": "Delivery pipeline",
+       "x": "Shipping software",
+       "chips": [
+        {
+         "x": "Who approved each change",
+         "tone": "a"
+        },
+        {
+         "x": "Tests passed",
+         "tone": "a"
+        },
+        {
+         "x": "What shipped, and when",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "Identity provider",
+       "x": "Company IT",
+       "chips": [
+        {
+         "x": "Who has access to what",
+         "tone": "c"
+        },
+        {
+         "x": "Second login step on",
+         "tone": "c"
+        },
+        {
+         "x": "Leavers removed",
+         "tone": "c"
+        }
+       ]
+      },
+      {
+       "h": "Backups",
+       "x": "Databases",
+       "chips": [
+        {
+         "x": "Backup ran",
+         "tone": "b"
+        },
+        {
+         "x": "Restore drill result",
+         "tone": "b"
+        }
+       ]
+      },
+      {
+       "h": "Monitoring",
+       "x": "Reliability",
+       "chips": [
+        {
+         "x": "Alerts raised",
+         "tone": "d"
+        },
+        {
+         "x": "Incident reviews",
+         "tone": "d"
+        }
+       ]
+      },
+      {
+       "h": "People",
+       "x": "Company IT",
+       "chips": [
+        {
+         "x": "Training done",
+         "tone": "n"
+        },
+        {
+         "x": "Policies signed",
+         "tone": "n"
+        },
+        {
+         "x": "Laptops encrypted",
+         "tone": "n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Dale's list comes from his regulators",
+     "x": "As of December 2026, US banks follow joint guidance on third-party relationships issued in June 2023. It says a bank may review a vendor's SOC reports, whether their scope covers the service being bought, and its penetration test results. It says a bank should assess the vendor's ability to keep operating through a disruption and its reliance on subcontractors. A replacement was proposed in September 2026 and is not final."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Design the answer before the question arrives",
+     "x": "Each of the seven is cheap to design in and slow to bolt on. Ask your engineer today: where is the tenant boundary enforced, what do we log, where are the keys, and when did we last restore a backup? If any answer is \"I would have to check\", that is your next project, well before a bank asks."
+    }
+   ],
+   "terms": [
+    "sso",
+    "identity-provider",
+    "tenant-isolation",
+    "audit-log",
+    "encryption-at-rest",
+    "key-management",
+    "soc-2-type-2",
+    "bcp",
+    "rto",
+    "rpo"
+   ],
+   "quiz": [
+    {
+     "q": "A preparer leaves Harlow Regional Bank on Friday. With single sign-on in place, what has to happen for that person to lose access to Quillbay?",
+     "choices": [
+      "Quillbay's support team deletes the account by hand",
+      "The person must be asked to change their password",
+      "The bank disables the person in its own identity provider, and the Quillbay login stops working",
+      "Quillbay changes its encryption keys"
+     ],
+     "answer": 2,
+     "why": "With single sign-on, Quillbay trusts the bank's login. When the bank switches a person off, every connected product follows. A hand-deleted account depends on someone remembering to ask."
+    },
+    {
+     "q": "In the audit log entry, which field lets Quillbay hand Dale his bank's records and nobody else's?",
+     "choices": [
+      "tenant",
+      "result",
+      "ip",
+      "action"
+     ],
+     "answer": 0,
+     "why": "The tenant id marks which customer every entry belongs to, so an export can be cut along the same line that fences the data. The other fields describe one event, not whose it is."
+    },
+    {
+     "q": "The uptime target is 99.95%, about 22 minutes a month. A database restore takes 50 minutes. What follows?",
+     "choices": [
+      "Restores must be forbidden",
+      "The target is still met if the restore runs at night",
+      "Nothing, because a restore does not count as downtime",
+      "One such event breaks the promise for the month, so the plan must say so and the restore must be practiced until it is faster"
+     ],
+     "answer": 3,
+     "why": "The worked example shows 50 minutes is more than twice the monthly allowance. An honest plan states it, and drills shorten it. Downtime at night is still downtime to the customer who is working then."
+    },
+    {
+     "q": "Dale asks: \"If a bug in one query exposed another customer's rows, could the attacker read our documents?\" Which design choice gives Quillbay the strongest answer?",
+     "choices": [
+      "A longer password rule",
+      "Harlow's data in a database of its own, with its own access",
+      "More app servers",
+      "A faster restore"
+     ],
+     "answer": 1,
+     "why": "With shared tables, safety rests on every query filtering by tenant. A separate database removes the shared place where one missing filter could leak. Passwords, servers and restores do not change who shares a table."
+    }
+   ],
+   "practice": "Take your own product's diagram and the seven rows of this lesson's table. For each row write where the control sits and what you could hand a buyer today as proof. Leave a blank where you have nothing. Then ask your engineer when a backup was last restored, and write down the date.",
+   "deeper": [
+    {
+     "label": "Multi-tenant SaaS database tenancy patterns (Microsoft)",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/saas-tenancy-app-design-patterns"
+    },
+    {
+     "label": "Interagency guidance on third-party relationships (2023)",
+     "url": "https://www.federalregister.gov/documents/2023/06/09/2023-12340/interagency-guidance-on-third-party-relationships-risk-management"
+    },
+    {
+     "label": "The incident notification rule for banks and their service providers",
+     "url": "https://www.ecfr.gov/current/title-12/part-53"
+    }
+   ]
+  },
+  {
+   "id": "s19-l4",
+   "big": "One system, three listeners. The security officer needs to hear where the data goes, the investor what it costs to grow, the new engineer where to start. The facts stay the same. The order changes.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In one week Maya has three meetings about the same system. Dale Whitcombe wants to know if it is safe to buy. An investor wants to know if it is worth funding. A new engineer starts on Monday and wants to know where anything is. Before you read on, write the first sentence you would say to each."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What each listener is really asking",
+     "cap": "Lead with the answer to the question at the top of the column",
+     "cols": [
+      {
+       "h": "Security officer",
+       "x": "Can this hurt my bank?",
+       "tone": "c",
+       "items": [
+        "Where our data sits and who can reach it",
+        "Which other companies touch it",
+        "What happens on a bad day",
+        "Proof from someone independent"
+       ]
+      },
+      {
+       "h": "Investor",
+       "x": "Will it grow, and at what cost?",
+       "tone": "a",
+       "items": [
+        "What one more customer costs to serve",
+        "What breaks next, and the plan for it",
+        "How fast and how safely the team ships",
+        "What hangs on one person or one vendor"
+       ]
+      },
+      {
+       "h": "New engineer",
+       "x": "Where do I start?",
+       "tone": "b",
+       "items": [
+        "The path of one request",
+        "How to run it and ship a change",
+        "What must never be broken",
+        "Who to ask, and what is written down"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "For the security officer: follow the data"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Where one client document goes",
+     "cap": "Example system for a security review: owners as outlines, data as arrows. Subprocessors are other companies that handle the bank's data for Quillbay",
+     "zones": [
+      {
+       "h": "The bank's client",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      },
+      {
+       "h": "Harlow Regional Bank",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud",
+       "col": 2,
+       "row": 1,
+       "w": 2,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Subprocessors",
+       "col": 4,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "ph",
+       "h": "Client's phone",
+       "x": "Uploads a W-2",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "st",
+       "h": "Bank staff",
+       "x": "See the checklist and the fields",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "app",
+       "h": "App servers",
+       "x": "Check the login and the tenant",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Fields and checklist",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "fs",
+       "h": "File storage",
+       "x": "The file, encrypted",
+       "col": 3,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "Workers",
+       "x": "Send pages out, check what returns",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "mail",
+       "h": "Email service",
+       "x": "Reminder text, no documents",
+       "col": 4,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "ai",
+       "h": "AI model provider",
+       "x": "Sees the page images",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "ph",
+       "to": "app",
+       "label": "HTTPS"
+      },
+      {
+       "from": "st",
+       "to": "app",
+       "both": true
+      },
+      {
+       "from": "app",
+       "to": "fs",
+       "label": "file"
+      },
+      {
+       "from": "app",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "fs",
+       "to": "wk",
+       "label": "file"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "label": "pages",
+       "both": true
+      },
+      {
+       "from": "wk",
+       "to": "db",
+       "label": "fields"
+      },
+      {
+       "from": "wk",
+       "to": "mail"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Dale reads this drawing for its outlines. Every arrow that crosses one is a question: is it encrypted, who is on the other side, what may they keep? Then he wants the seven answers from the last lesson, and the truth about the worst days. A vendor who can describe the deleted table and what changed afterwards is easier to trust than one with nothing to report."
+    },
+    {
+     "t": "h",
+     "x": "One fact, three sentences"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "The same five facts, told three ways",
+     "cap": "Read across a row. Nothing is hidden from anyone. Each listener gets the part they can act on",
+     "corner": "The fact",
+     "xs": [
+      "Security officer",
+      "Investor",
+      "New engineer"
+     ],
+     "ys": [
+      "One Postgres primary",
+      "The AI model provider",
+      "A tenant id on every row",
+      "Small, frequent releases",
+      "The deleted table"
+     ],
+     "cells": [
+      [
+       "Encrypted, backed up, restore tested",
+       "Proven technology that engineers already know",
+       "All writes go here. Never run an untested script on it"
+      ],
+      [
+       "A subprocessor, named in the contract",
+       "$90,000 a month, nearly twice the cloud bill",
+       "Called only by workers, with timeouts and retries"
+      ],
+      [
+       "Your data is fenced on every query",
+       "One system serves 2,500 firms cheaply",
+       "Every new table needs the column, and tests check it"
+      ],
+      [
+       "Every change is reviewed and recorded",
+       "Small changes, fast fixes",
+       "Your first change ships this week"
+      ],
+      [
+       "50 minutes down, 4 minutes of data lost, cause fixed",
+       "A team that has tested its recovery for real",
+       "Why scripts are rehearsed on staging first"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "For the investor: the cost of growing"
+    },
+    {
+     "t": "p",
+     "x": "An investor's [[technical-due-diligence|technical due diligence]], the review you met in Leading engineering as a non-engineer, presses on one question: what does one more customer cost to serve?"
+    },
+    {
+     "t": "calc",
+     "title": "What one staff user costs to serve",
+     "x": "Year 4 figures from the running example. Slide the AI bill to see what a price change would do",
+     "inputs": [
+      {
+       "id": "users",
+       "label": "Paying staff users",
+       "v": 20000,
+       "fmt": "num"
+      },
+      {
+       "id": "price",
+       "label": "Price for each user a month",
+       "v": 40,
+       "fmt": "usd"
+      },
+      {
+       "id": "cloud",
+       "label": "Cloud bill a month",
+       "v": 48000,
+       "fmt": "usd"
+      },
+      {
+       "id": "ai",
+       "label": "AI model bill a month",
+       "v": 90000,
+       "fmt": "usd",
+       "min": 30000,
+       "max": 300000,
+       "step": 5000
+      }
+     ],
+     "outs": [
+      {
+       "id": "rev",
+       "label": "Revenue a month",
+       "f": "users * price",
+       "fmt": "usd",
+       "expect": 800000
+      },
+      {
+       "label": "Cloud bill as a share of revenue",
+       "f": "cloud / rev",
+       "fmt": "pct2",
+       "expect": 0.06
+      },
+      {
+       "label": "AI bill as a share of revenue",
+       "f": "ai / rev",
+       "fmt": "pct2",
+       "expect": 0.1125
+      },
+      {
+       "id": "serve",
+       "label": "The two bills for one user a month",
+       "f": "(cloud + ai) / users",
+       "fmt": "usd2",
+       "expect": 6.9
+      },
+      {
+       "label": "Left from each $40 after both bills",
+       "f": "price - serve",
+       "fmt": "usd2",
+       "key": true,
+       "expect": 33.1
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The simulator below opens on Quillbay's month at the second size: cloud lines of $2,400, AI model calls of $5,400, $7,800 in all. That is $52 for each of 150 customer firms, or $6.50 for each staff user, since a firm averages 8. Slide the documents read to 720K, the March rush, and the AI line alone reaches $21,600, nine times the cloud lines."
+    },
+    {
+     "t": "widget",
+     "name": "cloudBill"
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "How Quillbay compares",
+     "x": "As of June 2026, a SaaS Capital survey of more than 1,000 private business software companies found median hosting spend of 5% of yearly recurring revenue. Quillbay's year 4 cloud bill is 6% of revenue, close to that median. Its AI bill of about 11% comes on top, and it rises with every document read."
+    },
+    {
+     "t": "h",
+     "x": "For the new engineer: the first week"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "A first week that ends with a shipped change",
+     "cap": "The Quality module's test: is a new engineer productive within a week. Day 3 is the delivery loop from How software gets built",
+     "nodes": [
+      {
+       "h": "Day 1: the map",
+       "x": "The one-page diagram, the readme, accounts through single sign-on",
+       "tone": "n"
+      },
+      {
+       "h": "Day 2: run it",
+       "x": "The whole app on a laptop, with made-up test data",
+       "tone": "b"
+      },
+      {
+       "h": "Day 3: ship",
+       "x": "One small change through review, the pipeline and staging to production",
+       "tone": "a"
+      },
+      {
+       "h": "Day 4: the bad days",
+       "x": "Read the incident reviews and the runbooks. Sit beside the person on call",
+       "tone": "d"
+      },
+      {
+       "h": "Day 5: own something",
+       "x": "A first real ticket, and a named person to ask",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "The one-page test",
+     "x": "Ask your engineer for three things: a one-page diagram with ownership outlines, five numbers (users, peak requests a second, the uptime target and the two bills), and the three worst days with what changed after each. If these exist, all three meetings are easy. If they do not, writing them is the most useful afternoon of the quarter."
+    }
+   ],
+   "terms": [
+    "architecture",
+    "subprocessor",
+    "tenant",
+    "unit-cost",
+    "technical-due-diligence",
+    "runbook",
+    "staging",
+    "postmortem",
+    "on-call"
+   ],
+   "quiz": [
+    {
+     "q": "Dale asks whether any other company sees his bank's documents. Which answer serves Quillbay best?",
+     "choices": [
+      "No, everything stays with us",
+      "Yes: page images go to our AI model provider, a named subprocessor under contract, over an encrypted connection. Here is the full list",
+      "That is confidential",
+      "Only our own engineers"
+     ],
+     "answer": 1,
+     "why": "The drawing shows pages crossing to the AI provider, so \"no\" is false and he will find out. A complete list of subprocessors is what his own guidance tells him to ask for."
+    },
+    {
+     "q": "An investor asks what will limit Quillbay's margin as it grows. From the worked example, which line do you point to?",
+     "choices": [
+      "The cloud bill, 6% of revenue",
+      "File storage, which grows every month",
+      "The on-call rotation",
+      "The AI model bill: about 11% of revenue, and it rises with every document read"
+     ],
+     "answer": 3,
+     "why": "The AI bill is nearly twice the cloud bill and is paid per document, so it grows with use and not with the number of servers. The cloud bill sits near the median for software companies."
+    },
+    {
+     "q": "A new engineer asks why every script must be rehearsed on staging before it touches production. Which answer teaches the most?",
+     "choices": [
+      "Show the review of the month 9 deleted table: what happened, what it cost and what changed",
+      "Because it is the rule",
+      "Because production is slower",
+      "Because the auditor checks it"
+     ],
+     "answer": 0,
+     "why": "A rule with its story attached is remembered and applied to cases the rule did not foresee. \"It is the rule\" and \"the auditor checks\" are true, but they teach obedience, not judgment."
+    },
+    {
+     "q": "Which sentence about the database belongs in the investor meeting rather than the security review?",
+     "choices": [
+      "It is encrypted at rest and the keys sit in a key service",
+      "Its backups are held in a separate account",
+      "It is the most widely used database among developers, so engineers who know it are easy to find",
+      "Every access to it is logged"
+     ],
+     "answer": 2,
+     "why": "The investor is weighing whether the team can grow and whether the technology is a risk. The other three are controls, which is what a security officer came to hear."
+    }
+   ],
+   "practice": "Write three short descriptions of your own system, five sentences each: one for a customer's security officer, one for an investor and one for an engineer who starts on Monday. Use the same facts in all three. Read each aloud to someone who is not an engineer, and fix any sentence they cannot repeat back.",
+   "deeper": [
+    {
+     "label": "Spending benchmarks for private B2B SaaS companies (SaaS Capital, 2026)",
+     "url": "https://www.saas-capital.com/blog-posts/spending-benchmarks-for-private-b2b-saas-companies/"
+    },
+    {
+     "label": "Postmortem culture: learning from failure (Google SRE book)",
+     "url": "https://sre.google/sre-book/postmortem-culture/"
+    }
+   ]
+  }
+ ]
+}

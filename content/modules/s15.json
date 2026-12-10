@@ -1,0 +1,2584 @@
+{
+ "id": "s15",
+ "viz": {
+  "kind": "flow",
+  "title": "From your own habits to a bank's signature",
+  "cap": "The first four lessons are the vocabulary. The last two are the sale",
+  "nodes": [
+   {
+    "h": "Why it exists",
+    "x": "Lesson 1: trust at a distance, controls and evidence",
+    "tone": "n"
+   },
+   {
+    "h": "SOC 2",
+    "x": "Lesson 2: the report US buyers ask for",
+    "tone": "a"
+   },
+   {
+    "h": "Other frameworks",
+    "x": "Lesson 3: who asks for which",
+    "tone": "b"
+   },
+   {
+    "h": "Privacy law",
+    "x": "Lesson 4: whose data, whose duty",
+    "tone": "c"
+   },
+   {
+    "h": "The bank's side",
+    "x": "Lesson 5: how a bank must check you",
+    "tone": "d"
+   },
+   {
+    "h": "The review",
+    "x": "Lesson 6: the questionnaire, start to finish",
+    "tone": "a"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s15-l1",
+   "big": "A buyer cannot inspect your company, so it relies on someone who has. Compliance is the system for that: you commit to controls, keep evidence that they happened, and an independent auditor checks and reports.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At month 14 a 40 person accounting firm sent Quillbay a [[security-questionnaire|security questionnaire]]: a spreadsheet of 180 questions. Quillbay could not answer a third of them. The firm was not being difficult. It was about to hand its clients' tax documents to a company it had never seen, and it had no way to look inside."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Trust at a distance",
+     "cap": "The buyer never sees inside the vendor. It reads the opinion of someone who did",
+     "zones": [
+      {
+       "h": "The buyer",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      },
+      {
+       "h": "Independent",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "The vendor",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "a"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "buy",
+       "h": "Buyer's reviewer",
+       "x": "Cannot visit or read the code",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "aud",
+       "h": "Auditor",
+       "x": "An outside firm that is let inside",
+       "col": 2,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "rep",
+       "h": "The report",
+       "x": "What was promised, what was tested, what was found",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "ven",
+       "h": "Quillbay",
+       "x": "Its people, systems and habits",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "ev",
+       "h": "Evidence",
+       "x": "Records that each control really happened",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      }
+     ],
+     "edges": [
+      {
+       "from": "ven",
+       "to": "ev",
+       "label": "keeps"
+      },
+      {
+       "from": "aud",
+       "to": "ven",
+       "label": "inspects"
+      },
+      {
+       "from": "aud",
+       "to": "ev",
+       "label": "samples"
+      },
+      {
+       "from": "aud",
+       "to": "rep",
+       "label": "writes"
+      },
+      {
+       "from": "rep",
+       "to": "buy",
+       "label": "read by"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Three different things get called compliance, and they bind you in different ways. Mixing them up is how founders overspend on a badge nobody asked for, or miss a duty that was in the contract all along."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three sources of rules",
+     "cap": "A framework is chosen. A law applies whether you chose it or not. A contract is whatever you signed",
+     "cols": [
+      {
+       "h": "Framework",
+       "x": "A published set of requirements you opt into",
+       "tone": "a",
+       "items": [
+        "Examples: SOC 2, ISO 27001, the NIST Cybersecurity Framework",
+        "Written by a profession or a standards body",
+        "Checked by an auditor you hire, or by nobody",
+        "Miss it and you lose deals, not a court case"
+       ]
+      },
+      {
+       "h": "Law or regulation",
+       "x": "Applies because of what you do or whose data you hold",
+       "tone": "d",
+       "items": [
+        "Examples: GDPR, state breach notice laws, the Safeguards Rule",
+        "Written by a legislature or a regulator",
+        "Enforced by a regulator or the courts",
+        "Miss it and fines or orders can follow"
+       ]
+      },
+      {
+       "h": "Contract",
+       "x": "Promises to one customer",
+       "tone": "c",
+       "items": [
+        "Examples: a data processing agreement, a security addendum",
+        "Written by the two parties, usually the larger one",
+        "Enforced by the customer",
+        "Often how a law on your customer reaches you"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Controls and evidence"
+    },
+    {
+     "t": "p",
+     "x": "The unit of all three is the [[control|control]]: one specific safeguard you commit to. A control with no record behind it does not count. The auditor's question is never whether you do something. It is how you can show that you did, every time, over the whole period."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "One control, as the auditor sees it",
+     "cap": "Example. Every control in a report can be read as these six lines. The fourth is the one young companies lack",
+     "doc": "Control worksheet",
+     "sub": "Example: removing access",
+     "rows": [
+      {
+       "line": "1",
+       "label": "Risk: a former employee can still reach customer data"
+      },
+      {
+       "line": "2",
+       "label": "Control: access is removed within one business day of leaving",
+       "note": "Specific enough to test: what, and by when",
+       "tone": "a"
+      },
+      {
+       "line": "3",
+       "label": "Owner: head of engineering"
+      },
+      {
+       "line": "4",
+       "label": "Evidence: payroll's leaver list and the identity provider's account log",
+       "note": "Records made at the time, not written up for the audit",
+       "tone": "c"
+      },
+      {
+       "line": "5",
+       "label": "Test: pick leavers from the period and compare the two dates",
+       "note": "A sample, not every case",
+       "tone": "b"
+      },
+      {
+       "line": "6",
+       "label": "Result: 4 leavers tested, 1 closed after six days",
+       "v": "Exception",
+       "note": "It will be printed in the report for buyers to read",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What an auditor does"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "An audit, as an exchange",
+     "cap": "The vendor hires and pays the auditor, but the auditor signs the opinion in its own name. The buyer reads that opinion, not the vendor's word",
+     "actors": [
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      },
+      {
+       "id": "au",
+       "h": "Auditor",
+       "tone": "b"
+      },
+      {
+       "id": "bu",
+       "h": "Buyer",
+       "tone": "n"
+      }
+     ],
+     "steps": [
+      {
+       "from": "q",
+       "to": "au",
+       "x": "Here is our system and the controls we commit to"
+      },
+      {
+       "from": "au",
+       "to": "q",
+       "x": "Send evidence for each control, for this period"
+      },
+      {
+       "from": "q",
+       "to": "au",
+       "x": "Logs, tickets, screenshots, policies",
+       "dash": true
+      },
+      {
+       "from": "au",
+       "x": "Sample the records. Interview people. Note exceptions"
+      },
+      {
+       "from": "au",
+       "to": "q",
+       "x": "Draft report, with two exceptions"
+      },
+      {
+       "from": "q",
+       "to": "au",
+       "x": "Our written response to each exception",
+       "dash": true
+      },
+      {
+       "from": "au",
+       "to": "q",
+       "x": "Signed report with the auditor's opinion"
+      },
+      {
+       "from": "q",
+       "to": "bu",
+       "x": "The report, under a confidentiality agreement"
+      },
+      {
+       "from": "bu",
+       "x": "Read the scope, the opinion and the exceptions"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "An audit does not make a company secure. It makes its habits visible. A [[compliance-framework|compliance framework]] such as [[soc-2|SOC 2]] gives buyer and vendor a shared list to check against, so those 180 questions can be answered once, by a neutral party, and reused with every buyer."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Why buyers check vendors harder each year",
+     "x": "Verizon's 2026 breach report found a third party, such as a supplier or software provider, involved in 48% of breaches, a 60% increase on the year before. Among small and medium businesses the share was 55%. Every one of those third parties was somebody's vendor."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Sort every demand into three piles",
+     "x": "When a buyer asks for something, ask which pile it is in. A law: find out exactly what it requires, and of whom. A contract term: negotiable until signed and binding after. A framework: ask which buyers want it and what deals it unlocks. Then ask the question under all three: what would we show as evidence?"
+    }
+   ],
+   "terms": [
+    "compliance-framework",
+    "control",
+    "soc-2",
+    "security-questionnaire"
+   ],
+   "quiz": [
+    {
+     "q": "Which of these binds Quillbay even if it never signs anything and never hires an auditor?",
+     "choices": [
+      "SOC 2",
+      "A state breach notice law",
+      "A customer's security addendum",
+      "The NIST Cybersecurity Framework"
+     ],
+     "answer": 1,
+     "why": "A law applies because of what you do and whose data you hold. SOC 2 and the NIST framework are opted into, and an addendum binds only once it is signed."
+    },
+    {
+     "q": "In the control worksheet, 1 of 4 sampled leavers was closed after six days. What happens next?",
+     "choices": [
+      "The audit fails and no report is issued",
+      "The control is deleted from the report",
+      "The auditor prints the exception and Quillbay writes a response to it",
+      "Nothing, because samples stay private"
+     ],
+     "answer": 2,
+     "why": "An exception is reported, not hidden, and one exception does not sink a report. The buyer will read both the exception and what the company did about it."
+    },
+    {
+     "q": "Quillbay has a policy that all code changes are reviewed. The auditor asks for evidence. Which is the strongest?",
+     "choices": [
+      "The policy document itself",
+      "An email from Priya confirming it",
+      "A screenshot of one reviewed change",
+      "The repository's record of an approval on each sampled change in the period"
+     ],
+     "answer": 3,
+     "why": "Evidence is a record made at the time, for every sampled case across the period. A policy says what should happen, and one screenshot shows one day."
+    },
+    {
+     "q": "On the trust picture, whose name is on the opinion the buyer reads?",
+     "choices": [
+      "The auditor's",
+      "Quillbay's",
+      "The buyer's",
+      "The cloud provider's"
+     ],
+     "answer": 0,
+     "why": "The value of the report is that an independent party signs it. If the opinion were Quillbay's own, it would be one more claim the buyer could not check."
+    }
+   ],
+   "practice": "Pick one promise your company already makes to customers, such as removing access when staff leave. Write it as a control in the six lines of the worksheet: risk, control, owner, evidence, test, result. Then go and find the evidence for the last time it happened.",
+   "deeper": [
+    {
+     "label": "AICPA: the SOC suite of services",
+     "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services"
+    },
+    {
+     "label": "Verizon 2026 Data Breach Investigations Report, executive summary",
+     "url": "https://www.verizon.com/business/resources/executivebriefs/2026-dbir-executive-summary.pdf"
+    }
+   ]
+  },
+  {
+   "id": "s15-l2",
+   "big": "SOC 2 is an accountant's report on your controls. Type I says they were designed well on one day. Type II says they worked for months. Buyers read the scope, the opinion and the exceptions.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "[[soc-2|SOC 2]] is the proof US business buyers commonly ask for. SOC stands for System and Organization Controls: reports that certified public accountants issue on the controls of a company that provides services to others. It is a long report with an opinion in it, not a certificate, and the buyer is expected to read it."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "The five categories a SOC 2 report can cover",
+     "cap": "Security is in every report. The company chooses which others to add, so a buyer checks the list",
+     "rows": [
+      {
+       "h": "Always in",
+       "chips": [
+        {
+         "x": "Security",
+         "tone": "a"
+        }
+       ],
+       "x": "Protection against unauthorized access"
+      },
+      {
+       "h": "Added by choice",
+       "chips": [
+        {
+         "x": "Availability",
+         "tone": "b"
+        },
+        {
+         "x": "Confidentiality",
+         "tone": "b"
+        },
+        {
+         "x": "Processing integrity",
+         "tone": "c"
+        },
+        {
+         "x": "Privacy",
+         "tone": "c"
+        }
+       ],
+       "x": "Staying up, keeping secrets, complete and correct work, personal data"
+      },
+      {
+       "h": "Quillbay's first report",
+       "chips": [
+        {
+         "x": "Security",
+         "tone": "a"
+        },
+        {
+         "x": "Availability",
+         "tone": "b"
+        },
+        {
+         "x": "Confidentiality",
+         "tone": "b"
+        }
+       ],
+       "x": "Example scope: the three its buyers asked about"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "These five are the [[trust-services-criteria|trust services criteria]]. Each added category brings more [[control|controls]], more evidence and more cost, so companies pick the ones their buyers name. A report also comes in two types, [[soc-2-type-1|Type I]] and [[soc-2-type-2|Type II]]."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Type I and Type II",
+     "cap": "A Type I is a photograph. A Type II is a film. Banks and large companies usually want the film. The time ranges are from one vendor's guide, read December 2026",
+     "cols": [
+      {
+       "h": "Type I",
+       "x": "Designed well, on one date",
+       "tone": "c",
+       "items": [
+        "Asks whether controls are suitably designed at a point in time",
+        "Needs no history of records",
+        "Drata's guide gives 1 to 3 months",
+        "Some buyers accept it for a first deal"
+       ]
+      },
+      {
+       "h": "Type II",
+       "x": "Worked, over a period",
+       "tone": "a",
+       "items": [
+        "Tests whether controls operated over a period, typically 3 to 12 months",
+        "Needs records for every control across the whole period",
+        "Drata's guide gives 6 to 12 months",
+        "Renewed every year. The one a bank usually asks for"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Time and cost for a startup"
+    },
+    {
+     "t": "p",
+     "x": "How long and how much depend on how ready you are. The figures below are ranges published by companies that sell compliance software, read in December 2026, and they disagree with each other."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Quillbay's road to a report",
+     "cap": "Example schedule, built from the fixed points of Quillbay's story and the ranges in the vendor guides",
+     "items": [
+      {
+       "when": "Month 14",
+       "h": "The 180 questions arrive",
+       "x": "A third cannot be answered. The project starts",
+       "tone": "d"
+      },
+      {
+       "when": "Months 14 to 17",
+       "h": "Get ready",
+       "x": "Write policies, close gaps, start collecting evidence. Vanta's guide says preparation usually takes 1 to 5 months",
+       "tone": "n"
+      },
+      {
+       "when": "Month 18",
+       "h": "Type I report",
+       "x": "Controls judged well designed on one date. Enough for the next deals",
+       "tone": "c"
+      },
+      {
+       "when": "The next 6 to 12 months",
+       "h": "The observation period",
+       "x": "Run every control and keep the records. Nothing can be backfilled. The length is Drata's range for a Type II",
+       "tone": "n"
+      },
+      {
+       "when": "After that",
+       "h": "Type II report, then one every year",
+       "x": "What Harlow Regional Bank will ask for",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "The auditor's fee for a Type II, by three vendor guides",
+     "cap": "Low and high ends of each published range, read December 2026. Drata's range is for a small to midsize company. Vanta gives one range for the audit fee, not split by type. Secureframe's figures are approximate. All three companies sell compliance software",
+     "fmt": "usd",
+     "xname": "Source",
+     "cats": [
+      "Drata",
+      "Vanta",
+      "Secureframe"
+     ],
+     "series": [
+      {
+       "name": "Low end",
+       "tone": "a",
+       "vals": [
+        12000,
+        10000,
+        7000
+       ]
+      },
+      {
+       "name": "High end",
+       "tone": "b",
+       "vals": [
+        20000,
+        50000,
+        100000
+       ]
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Source",
+      "What it prices",
+      "Published figure"
+     ],
+     "rows": [
+      [
+       "Drata",
+       "Auditor's fee for a Type I, small to midsize company",
+       "$7,500 to $15,000"
+      ],
+      [
+       "Drata",
+       "Auditor's fee for a Type II, small to midsize company",
+       "$12,000 to $20,000"
+      ],
+      [
+       "Drata",
+       "Total first-year cost, small startup",
+       "About $25,000, or about $28,000 at 25 employees"
+      ],
+      [
+       "Drata",
+       "Yearly upkeep after the first report",
+       "$15,000 to $40,000"
+      ],
+      [
+       "Vanta",
+       "Audit fee",
+       "$10,000 to $50,000"
+      ],
+      [
+       "Vanta",
+       "All-in cost of a first SOC 2",
+       "$10,000 to $80,000 or more"
+      ],
+      [
+       "Secureframe",
+       "Audit alone, Type I",
+       "About $5,000 to $20,000"
+      ],
+      [
+       "Secureframe",
+       "Audit alone, Type II",
+       "About $7,000 to $100,000"
+      ],
+      [
+       "Secureframe",
+       "Readiness assessment",
+       "About $15,000"
+      ],
+      [
+       "Secureframe",
+       "Penetration test done alongside the audit",
+       "About $15,000"
+      ],
+      [
+       "Astra Security",
+       "Web application penetration test",
+       "$5,000 to $50,000"
+      ],
+      [
+       "Software Secured",
+       "Human-led web application penetration test",
+       "$15,000 to $50,000"
+      ]
+     ],
+     "note": "As of December 2026, as each company's own guide states it. Drata, Vanta and Secureframe sell compliance software. Astra Security and Software Secured are security testing vendors. No neutral survey was found, so every row is a seller's estimate, not a price."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The sources disagree, so plan with a range",
+     "x": "As of December 2026 there is no single price for a SOC 2. The three guides disagree widely, and all three come from companies that sell compliance software. A [[penetration-test|penetration test]], which buyers often ask for alongside, is priced by its sellers just as loosely. Use the table to set a range, then get your own quotes."
+    },
+    {
+     "t": "calc",
+     "title": "Is the report worth it?",
+     "x": "Weigh one year's cost against the customers who will not sign without it",
+     "inputs": [
+      {
+       "id": "cost",
+       "label": "First-year cost of SOC 2",
+       "v": 25000,
+       "fmt": "usd",
+       "min": 10000,
+       "max": 80000,
+       "step": 5000,
+       "hint": "Drata's figure for a small startup. Vanta's range runs from $10,000 to $80,000 or more"
+      },
+      {
+       "id": "seats",
+       "label": "Staff users at the firm that asked",
+       "v": 40,
+       "fmt": "num",
+       "min": 5,
+       "max": 200,
+       "step": 5
+      },
+      {
+       "id": "price",
+       "label": "Price per staff user per month",
+       "v": 40,
+       "fmt": "usd"
+      },
+      {
+       "id": "rev",
+       "label": "Revenue a month",
+       "v": 48000,
+       "fmt": "usd",
+       "hint": "Quillbay at month 18"
+      }
+     ],
+     "outs": [
+      {
+       "id": "deal",
+       "label": "That one customer is worth, per year",
+       "f": "seats * price * 12",
+       "fmt": "usd",
+       "expect": 19200
+      },
+      {
+       "label": "Customers of that size to cover the cost",
+       "f": "cost / deal",
+       "fmt": "num1",
+       "key": true,
+       "expect": 1.302
+      },
+      {
+       "label": "Cost as a share of a year's revenue",
+       "f": "cost / (rev * 12)",
+       "fmt": "pct",
+       "expect": 0.0434
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What the report contains"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "A SOC 2 report, front to back",
+     "cap": "A typical layout. A buyer who reads only the cover has read nothing. The opinion says whether to trust it, and the long table says what went wrong",
+     "top": "First page",
+     "bottom": "Last page",
+     "layers": [
+      {
+       "h": "The auditor's opinion",
+       "x": "A few pages. Clean, or qualified with the problems stated",
+       "tone": "a"
+      },
+      {
+       "h": "Management's assertion",
+       "x": "The company's own signed statement that the description is true",
+       "tone": "n"
+      },
+      {
+       "h": "System description",
+       "x": "What the service is, its boundaries, people and data, and the other companies it relies on",
+       "tone": "b"
+      },
+      {
+       "h": "Controls, tests and results",
+       "x": "The long table: each control, how it was tested, and any exceptions",
+       "tone": "d"
+      },
+      {
+       "h": "Other information",
+       "x": "Optional. Often the company's response to each exception",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "One page of the results table",
+     "cap": "Example page from a Type II. A buyer scans the status column for anything that is not a clean result",
+     "doc": "Controls, tests and results",
+     "sub": "Example, a period of 12 months",
+     "rows": [
+      {
+       "sec": "Access"
+      },
+      {
+       "line": "A1",
+       "label": "A second proof is required for all staff accounts",
+       "v": "No exceptions"
+      },
+      {
+       "line": "A2",
+       "label": "Access is removed within one business day of leaving",
+       "v": "Exception",
+       "note": "1 of 4 leavers was closed after six days. Read the company's response",
+       "tone": "d"
+      },
+      {
+       "line": "A3",
+       "label": "Admin rights are reviewed every quarter",
+       "v": "No exceptions"
+      },
+      {
+       "sec": "Change"
+      },
+      {
+       "line": "C1",
+       "label": "Every code change is reviewed before release",
+       "v": "No exceptions",
+       "note": "Tested on a sample of changes from across the period",
+       "tone": "b"
+      },
+      {
+       "sec": "Recovery"
+      },
+      {
+       "line": "R1",
+       "label": "A backup is restored in a test every quarter",
+       "v": "Exception",
+       "note": "One quarter's test was not recorded. No record counts as not done",
+       "tone": "d"
+      },
+      {
+       "sec": "Relied on, not tested here"
+      },
+      {
+       "line": "S1",
+       "label": "The cloud provider's data center controls",
+       "v": "Carved out",
+       "note": "Covered by the cloud provider's own report, not this one",
+       "tone": "c"
+      },
+      {
+       "line": "U1",
+       "label": "The customer keeps its own user list current",
+       "v": "Your job",
+       "note": "A control the report expects the customer to run",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A buyer reads four things, in this order. Does the scope cover the product being bought? What period does it cover, and how long ago did it end? Is the opinion clean? What are the exceptions, and did the company respond sensibly? A report with a few explained exceptions is normal. A report on the wrong product tells the buyer nothing."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Evidence tools",
+     "x": "Drata, Vanta and Secureframe each sell software that gathers audit evidence for you. Each also publishes one of the cost guides used above, so read their numbers as a seller's."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Start the clock before you need the report",
+     "x": "A Type II cannot be hurried, because its value is months of records. So decide by the deals in front of you. If buyers are asking, start the Type I now and let the observation period run behind it. And treat an exception as ordinary business: what a reader wants to see is that you found it, fixed it and said so."
+    }
+   ],
+   "terms": [
+    "soc-2",
+    "soc-2-type-1",
+    "soc-2-type-2",
+    "trust-services-criteria",
+    "control",
+    "penetration-test"
+   ],
+   "quiz": [
+    {
+     "q": "A vendor sends a bank its SOC 2 Type II. The system description covers the vendor's older product, not the one the bank is buying. What should the bank's reviewer conclude?",
+     "choices": [
+      "Fine, because the company passed",
+      "The report says little about the product being bought",
+      "A Type II always covers every product",
+      "The opinion must be qualified"
+     ],
+     "answer": 1,
+     "why": "A report speaks only for the system it describes. The bank regulators' guidance has a bank consider whether a report's scope covers the service being bought. A clean opinion on a different product is not evidence about this one."
+    },
+    {
+     "q": "Quillbay holds a Type I dated month 18. A buyer asks whether its backups were actually tested during the last year. Can the Type I answer that?",
+     "choices": [
+      "No. A Type I judges design on one date, not what happened over a year",
+      "Yes. Every SOC 2 covers twelve months",
+      "Yes, if availability is in scope",
+      "Only if a large firm did the audit"
+     ],
+     "answer": 0,
+     "why": "Type I is the photograph: were the controls suitably designed on that date? Whether they operated over time is what a Type II tests. Scope and the auditor's size do not change that."
+    },
+    {
+     "q": "On the results page, which line tells the buyer it has a job of its own to do?",
+     "choices": [
+      "A2, access removal",
+      "R1, the backup test",
+      "U1, the customer keeps its own user list current",
+      "S1, the cloud provider carve-out"
+     ],
+     "answer": 2,
+     "why": "U1 is a control the report assumes the customer runs. If the buyer does not remove its own leavers from Quillbay, the report's assurance does not cover that gap. S1 points to another company's report."
+    },
+    {
+     "q": "Using the calculator's starting numbers, about how many customers the size of the firm that asked would cover a $25,000 first year?",
+     "choices": [
+      "About 13",
+      "About 5",
+      "About 20",
+      "Fewer than 2"
+     ],
+     "answer": 3,
+     "why": "40 staff users at $40 a month is $19,200 a year. $25,000 divided by $19,200 is about 1.3. Two such customers that would not sign without the report pay for it."
+    }
+   ],
+   "practice": "Ask one of your own vendors, such as your cloud provider or payroll service, for its SOC 2 report, or find its trust page. Look for four things: the categories in scope, the period covered, the wording of the opinion, and the number of exceptions. Note how long each took to find.",
+   "deeper": [
+    {
+     "label": "AICPA: the SOC suite of services",
+     "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services"
+    },
+    {
+     "label": "Drata: how much a SOC 2 audit costs (vendor guide)",
+     "url": "https://drata.com/grc-central/soc-2/how-much-does-a-soc-2-audit-cost"
+    },
+    {
+     "label": "Vanta: SOC 2 audit cost (vendor guide)",
+     "url": "https://www.vanta.com/collection/soc-2/soc-2-audit-cost"
+    }
+   ]
+  },
+  {
+   "id": "s15-l3",
+   "big": "Each framework answers a different buyer's question. Few apply to you at once, and most of the work overlaps. Build one set of controls and evidence, then map it to whichever name the buyer uses.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "After [[soc-2|SOC 2]], buyers will name other standards. One is a certificate, one is a free self-assessment guide, one is the card industry's rulebook, one is a health law and one is a government approval. You do not collect them. You find out which ones your buyers and your data bring into play."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Six names, sorted",
+     "cap": "Read across: who raises it, what you hold at the end, and whether anyone outside checks",
+     "corner": "Name",
+     "xs": [
+      "Who raises it",
+      "What you end up with",
+      "Who checks"
+     ],
+     "ys": [
+      "SOC 2",
+      "ISO 27001",
+      "NIST Cybersecurity Framework",
+      "PCI DSS",
+      "HIPAA",
+      "FedRAMP"
+     ],
+     "cells": [
+      [
+       {
+        "x": "US business buyers and banks",
+        "tone": "a"
+       },
+       {
+        "x": "An auditor's report",
+        "tone": "a"
+       },
+       {
+        "x": "An accounting firm",
+        "tone": "a"
+       }
+      ],
+      [
+       "International buyers. US bank guidance also lets a bank review it",
+       "A certificate",
+       "An independent certifier"
+      ],
+      [
+       "Bank security teams, as a shared language",
+       "A self-assessment",
+       "Nobody"
+      ],
+      [
+       "Anyone whose card data you touch",
+       "A compliance report",
+       "The card industry's process"
+      ],
+      [
+       "Healthcare customers",
+       "A signed contract with each one",
+       "Your customer, by contract. The rule binds the vendor too"
+      ],
+      [
+       "US federal agencies",
+       "An authorization at Low, Moderate or High",
+       "The federal program"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[iso-27001|ISO 27001]] is the international standard, certified by an independent body. Its 2022 edition lists 93 controls in 4 groups. The [[nist-csf|NIST Cybersecurity Framework]] certifies nothing: the Federal Trade Commission calls it free, voluntary and flexible. US bank regulators point banks to it, among other tools, for self-assessment now that their own tool is retired. So a bank's security team may speak in its six words."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "The six functions of the NIST Cybersecurity Framework 2.0",
+     "cap": "Released February 26, 2024. Govern is the new one, and it sits over the other five. A bank's questions are often grouped under these words",
+     "center": "Govern: who decides and who answers for it",
+     "nodes": [
+      {
+       "h": "Identify",
+       "x": "Know your systems, data and risks"
+      },
+      {
+       "h": "Protect",
+       "x": "Access rules, encryption, training"
+      },
+      {
+       "h": "Detect",
+       "x": "Notice that something is wrong"
+      },
+      {
+       "h": "Respond",
+       "x": "Contain it and tell who must know"
+      },
+      {
+       "h": "Recover",
+       "x": "Restore service and learn from it"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The three that depend on your data"
+    },
+    {
+     "t": "p",
+     "x": "[[pci-dss|PCI DSS]] applies to any organization that stores, processes or transmits payment card data. [[hipaa|HIPAA]] reaches a vendor through a written contract with a health organization, and gives the health organization 60 calendar days at most to tell people about a breach. [[fedramp|FedRAMP]] is the approval for cloud services sold to federal agencies, at three levels: Low, Moderate and High."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Does it apply to Quillbay?",
+     "cap": "Three of the six switch on only when a certain kind of data or buyer appears. Example answers for Quillbay",
+     "root": {
+      "h": "What data do you hold, and for whom?",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "Card numbers",
+        "h": "PCI DSS",
+        "x": "Anyone who stores, processes or transmits card data",
+        "tone": "c",
+        "kids": [
+         {
+          "edge": "Quillbay",
+          "h": "Mostly avoided",
+          "x": "A payment processor takes the card details",
+          "tone": "good"
+         }
+        ]
+       },
+       {
+        "edge": "Patient health data",
+        "h": "HIPAA",
+        "x": "A vendor handling it for a health organization signs a contract first",
+        "tone": "b",
+        "kids": [
+         {
+          "edge": "Quillbay",
+          "h": "Not today",
+          "x": "Its customers are accounting firms",
+          "tone": "n"
+         }
+        ]
+       },
+       {
+        "edge": "Federal agency buyers",
+        "h": "FedRAMP",
+        "x": "The government-wide approval for cloud services",
+        "tone": "d",
+        "kids": [
+         {
+          "edge": "Quillbay",
+          "h": "Only if it sells to agencies",
+          "tone": "n"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Versions and dates, as of December 2026",
+     "cap": "Frameworks are revised. When a buyer names one, ask which version",
+     "items": [
+      {
+       "when": "2022",
+       "h": "ISO 27001:2022",
+       "x": "Replaced the 2013 edition. The control list went from 114 to 93",
+       "tone": "n"
+      },
+      {
+       "when": "Feb 26, 2024",
+       "h": "NIST Cybersecurity Framework 2.0",
+       "x": "Adds Govern. Aimed at every sector, not only critical infrastructure",
+       "tone": "b"
+      },
+      {
+       "when": "Jun 11, 2024",
+       "h": "PCI DSS 4.0.1",
+       "x": "Version 4.0 was retired on December 31, 2024",
+       "tone": "c"
+      },
+      {
+       "when": "Jan 6, 2025",
+       "h": "HIPAA Security Rule overhaul proposed",
+       "x": "Still not final",
+       "tone": "n"
+      },
+      {
+       "when": "Mar 31, 2025",
+       "h": "PCI DSS future-dated requirements become mandatory",
+       "tone": "c"
+      },
+      {
+       "when": "Aug 31, 2025",
+       "h": "Bank regulators retire their own assessment tool",
+       "x": "They point banks to the NIST framework and other tools, and require none of them",
+       "tone": "b"
+      },
+      {
+       "when": "Dec 23, 2027",
+       "h": "FedRAMP's law expires unless renewed",
+       "x": "Its site lists 571 certified offerings",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "How they overlap"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Do the work once, map it many times",
+     "cap": "The left side is the real work. The right side is paperwork that points at it",
+     "nodes": [
+      {
+       "id": "c",
+       "h": "Your controls",
+       "x": "Second proof, access reviews, backups, encryption, incident plan",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "e",
+       "h": "Your evidence",
+       "x": "Logs and records, gathered all year",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "s",
+       "h": "SOC 2 report",
+       "col": 3,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "i",
+       "h": "ISO 27001 certificate",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "q",
+       "h": "Questionnaires and self-assessments",
+       "x": "The NIST framework, a bank's own list",
+       "col": 3,
+       "row": 3,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "c",
+       "to": "e",
+       "label": "produce"
+      },
+      {
+       "from": "e",
+       "to": "s"
+      },
+      {
+       "from": "e",
+       "to": "i",
+       "label": "maps to"
+      },
+      {
+       "from": "e",
+       "to": "q"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Much of an ISO 27001 project repeats SOC 2 work: the same access rules, the same logs, the same incident plan, checked by a different kind of examiner."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "One audit, accepted twice",
+     "x": "The Cloud Security Alliance keeps a public registry of cloud vendors called STAR. Either an ISO 27001 certificate or a SOC 2 report is an accepted audit route to its Level 2. That is overlap in practice: one body of evidence, recognized under a second name."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Wait to be asked, then ask which version",
+     "x": "Do not buy a framework because a competitor lists it. Keep a tally of what real prospects request. When one name appears in several live deals, price it against those deals. Until then, answer with what you have: a SOC 2 report covers much of what an ISO or NIST question is reaching for, and you can say so line by line."
+    }
+   ],
+   "terms": [
+    "iso-27001",
+    "nist-csf",
+    "pci-dss",
+    "hipaa",
+    "fedramp",
+    "soc-2"
+   ],
+   "quiz": [
+    {
+     "q": "A German accounting network wants to buy Quillbay and asks for \"your certificate\". Which standard are they most likely thinking of?",
+     "choices": [
+      "FedRAMP",
+      "PCI DSS",
+      "ISO 27001",
+      "HIPAA"
+     ],
+     "answer": 2,
+     "why": "ISO 27001 is the international standard that ends in a certificate, and buyers outside the United States often ask for it. FedRAMP is for US federal agencies, and the other two depend on card or health data."
+    },
+    {
+     "q": "Harlow Regional Bank's questionnaire is grouped under Govern, Identify, Protect, Detect, Respond and Recover. What does that tell you?",
+     "choices": [
+      "The bank requires a NIST certificate",
+      "The bank organizes its questions by the NIST Cybersecurity Framework, which nobody certifies",
+      "Quillbay needs FedRAMP",
+      "The bank follows ISO 27001"
+     ],
+     "answer": 1,
+     "why": "Those are the six functions of the NIST framework. It is a self-assessment guide with no certificate, so there is nothing to buy. Quillbay answers by mapping what it already does to those six words."
+    },
+    {
+     "q": "Quillbay adds a feature that stores clients' card numbers so firms can bill them. Which rulebook switches on?",
+     "choices": [
+      "PCI DSS",
+      "HIPAA",
+      "The NIST Cybersecurity Framework",
+      "None, if SOC 2 is in place"
+     ],
+     "answer": 0,
+     "why": "PCI DSS applies to anyone who stores, processes or transmits card data, whatever other reports they hold. That is why many software companies leave card details to a payment processor."
+    },
+    {
+     "q": "Reading the overlap picture, what is reused when Quillbay adds ISO 27001 after SOC 2?",
+     "choices": [
+      "Nothing",
+      "Only the auditor",
+      "The SOC 2 report itself",
+      "Most of the controls and the evidence behind them"
+     ],
+     "answer": 3,
+     "why": "The controls and evidence on the left of the picture feed every output on the right. The new work is the mapping and a different examiner, not a second security program."
+    }
+   ],
+   "practice": "Go through your last ten sales conversations or lost deals. Tally every framework, law or report a buyer named. Rank them by how many deals each one touched. That ranked list, not a competitor's wall of badges, is your compliance plan.",
+   "deeper": [
+    {
+     "label": "NIST Cybersecurity Framework 2.0: Small Business Quick-Start Guide",
+     "url": "https://www.nist.gov/publications/nist-cybersecurity-framework-20-small-business-quick-start-guide"
+    },
+    {
+     "label": "Cloud Security Alliance: the STAR registry",
+     "url": "https://cloudsecurityalliance.org/star"
+    },
+    {
+     "label": "PCI Security Standards Council: PCI DSS",
+     "url": "https://www.pcisecuritystandards.org/standards/pci-dss/"
+    }
+   ]
+  },
+  {
+   "id": "s15-l4",
+   "big": "Privacy law follows the data, not the company. Your customer decides why personal data is used and carries the main duty. You handle it on their instructions, under a contract, and so does every company you pass it to.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every file Sam Rivera uploads to Quillbay is about a real person: wages, a tax number, a home address. Privacy law calls that [[personal-data|personal data]] and attaches duties to whoever holds it. The first skill is seeing how much of what you store counts."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One uploaded W-2, field by field",
+     "cap": "Example. Both the EU and California define personal data broadly: anything that relates to, or could be linked with, an identifiable person",
+     "rows": [
+      {
+       "h": "Identifies the person",
+       "chips": [
+        {
+         "x": "Name",
+         "tone": "d"
+        },
+        {
+         "x": "Tax number",
+         "tone": "d"
+        },
+        {
+         "x": "Home address",
+         "tone": "d"
+        }
+       ]
+      },
+      {
+       "h": "About the person",
+       "chips": [
+        {
+         "x": "Wages",
+         "tone": "c"
+        },
+        {
+         "x": "Tax withheld",
+         "tone": "c"
+        },
+        {
+         "x": "Employer",
+         "tone": "c"
+        },
+        {
+         "x": "Retirement plan",
+         "tone": "c"
+        }
+       ]
+      },
+      {
+       "h": "Around the upload",
+       "chips": [
+        {
+         "x": "Email",
+         "tone": "b"
+        },
+        {
+         "x": "Phone number",
+         "tone": "b"
+        },
+        {
+         "x": "Upload time",
+         "tone": "b"
+        },
+        {
+         "x": "Device",
+         "tone": "b"
+        }
+       ]
+      },
+      {
+       "h": "Not personal on its own",
+       "chips": [
+        {
+         "x": "Form type",
+         "tone": "n"
+        },
+        {
+         "x": "Tax year",
+         "tone": "n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Controller and processor"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Whose data, whose duty",
+     "cap": "The contracts follow the data down the chain. Quillbay answers to the firm for everything to its right",
+     "zones": [
+      {
+       "h": "The person",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "n"
+      },
+      {
+       "h": "Controller",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Processor",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "b"
+      },
+      {
+       "h": "Subprocessors",
+       "col": 4,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "sam",
+       "h": "Sam Rivera",
+       "x": "The person the data is about",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "firm",
+       "h": "Alder & Finch",
+       "x": "Decides why and how the data is used",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "qb",
+       "h": "Quillbay",
+       "x": "Handles it only on the firm's instructions",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "cloud",
+       "h": "Cloud provider",
+       "x": "Stores the files",
+       "col": 4,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "ai",
+       "h": "AI model provider",
+       "x": "Reads each page",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "mail",
+       "h": "Email service",
+       "x": "Sends reminders",
+       "col": 4,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "sam",
+       "to": "firm",
+       "label": "documents"
+      },
+      {
+       "from": "firm",
+       "to": "qb",
+       "label": "agreement"
+      },
+      {
+       "from": "qb",
+       "to": "cloud"
+      },
+      {
+       "from": "qb",
+       "to": "ai",
+       "label": "agreement"
+      },
+      {
+       "from": "qb",
+       "to": "mail"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The [[data-controller|controller]] decides the purposes and means of processing. The [[data-processor|processor]] acts on the controller's behalf. California's law uses the words business and service provider, and the business answers consumers' requests. Each company Quillbay passes data to is a [[subprocessor|subprocessor]]. Under the EU's law, Quillbay stays fully liable to the firm for what they do with it."
+    },
+    {
+     "t": "h",
+     "x": "Two laws in outline"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The EU law, the California law, and the state breach laws",
+     "cap": "As of December 2026. An outline for orientation, not legal advice",
+     "cols": [
+      {
+       "h": "GDPR",
+       "x": "European Union",
+       "tone": "b",
+       "items": [
+        "Reaches a company anywhere that offers goods or services to people in the EU, or monitors their behavior there",
+        "Controller and processor, with a required contract between them",
+        "Breach: the controller tells its authority within 72 hours where feasible",
+        "Top fines: up to 20 million euros or 4% of worldwide annual turnover, whichever is higher"
+       ]
+      },
+      {
+       "h": "CCPA",
+       "x": "California",
+       "tone": "c",
+       "items": [
+        "Covers a for-profit business that does business in California and meets any one of three tests",
+        "Revenue test: $26.625 million or more a year (the figure from January 1, 2025)",
+        "Data test: personal information of 100,000 or more residents or households",
+        "Sale test: half or more of revenue from selling or sharing personal information",
+        "Rights to know, delete, correct, opt out of sale or sharing, and limit sensitive uses",
+        "Data handled under the Gramm-Leach-Bliley Act is exempt, except from the breach lawsuit section. The exemption is for the data, not the company"
+       ]
+      },
+      {
+       "h": "State breach notice laws",
+       "x": "Every US state",
+       "tone": "n",
+       "items": [
+        "All 50 states, the District of Columbia, Guam, Puerto Rico and the Virgin Islands have one",
+        "Each requires notice to people whose personal information was breached",
+        "Each has its own definitions and deadlines"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The General Data Protection Regulation ([[gdpr|GDPR]]) reaches outside the EU, as the first column shows. Quillbay, selling to US accounting firms, may never meet that test. A US firm with clients who live in the EU is the case to take to a lawyer before assuming."
+    },
+    {
+     "t": "h",
+     "x": "The data processing agreement"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A data processing agreement, clause by clause",
+     "cap": "Lines 1 to 7 are terms the GDPR requires in every contract between a controller and a processor. Line 8 is the processor's own duty under the GDPR, which contracts usually repeat. Business customers expect yours ready to sign",
+     "doc": "Data processing agreement",
+     "sub": "Alder & Finch as controller, Quillbay as processor",
+     "rows": [
+      {
+       "line": "1",
+       "label": "Process personal data only on the controller's documented instructions",
+       "note": "No purposes of your own",
+       "tone": "d"
+      },
+      {
+       "line": "2",
+       "label": "Keep the data confidential and secure"
+      },
+      {
+       "line": "3",
+       "label": "Get written permission before using another processor",
+       "note": "Why you publish a subprocessor list and give notice before adding to it",
+       "tone": "c"
+      },
+      {
+       "line": "4",
+       "label": "Help the controller answer individuals' requests",
+       "note": "Someone asks to see or delete their data. You must be able to find it",
+       "tone": "b"
+      },
+      {
+       "line": "5",
+       "label": "Move data outside the EU only on documented instructions",
+       "note": "Know the region every subprocessor stores and processes in",
+       "tone": "b"
+      },
+      {
+       "line": "6",
+       "label": "Delete or return all personal data when the service ends",
+       "note": "At the customer's choice",
+       "tone": "n"
+      },
+      {
+       "line": "7",
+       "label": "Allow audits",
+       "note": "Often met by sharing an independent audit report",
+       "tone": "n"
+      },
+      {
+       "line": "8",
+       "label": "Tell the controller of a breach without undue delay",
+       "note": "Contracts often turn this into a number of hours",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[dpa|data processing agreement]] (DPA) is that contract. The AI model provider sits in the chain as a subprocessor, so its terms become your customers' business. The AI school's lesson on privacy, data and contracts goes through them."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "What the AI providers' terms say",
+     "x": "As of December 2026, Anthropic, OpenAI, Google Cloud and Microsoft each say they do not train models on business customers' prompts and outputs by default. Keeping is a separate matter: Anthropic deletes API inputs and outputs within 30 days by default, and OpenAI keeps abuse monitoring logs for up to 30 days. Check the terms for the exact product you use."
+    },
+    {
+     "t": "h",
+     "x": "Breach clocks"
+    },
+    {
+     "t": "p",
+     "x": "Every privacy rule ends with a deadline for telling someone about a breach. They differ in who must be told and how fast. The module on securing the product walked through the response itself. Here, compare the clocks."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Days each rule allows, once a breach is known",
+     "cap": "As of December 2026. The processor's own clock is shorter than all four: tell your customer without undue delay, so that they can meet theirs",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "Bank to its federal regulator",
+       "v": 1.5,
+       "fmt": "num1",
+       "note": "36 hours after it determines a notification incident",
+       "tone": "d"
+      },
+      {
+       "label": "GDPR: controller to its authority",
+       "v": 3,
+       "note": "72 hours after becoming aware, where feasible",
+       "tone": "b"
+      },
+      {
+       "label": "Safeguards Rule: to the FTC",
+       "v": 30,
+       "note": "Unencrypted data on 500 or more consumers",
+       "tone": "c"
+      },
+      {
+       "label": "HIPAA: to the people affected",
+       "v": 60,
+       "note": "No later than 60 calendar days after discovery",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "What the rules say about your own speed",
+     "x": "Under the GDPR a processor must tell the controller of a breach without undue delay. US bank rules say a bank's service provider must tell the bank as soon as possible when an incident materially disrupts its service to the bank, or is likely to, for four hours or more. Your customer cannot meet its own [[breach-notification|notice duty]] until it hears from you, so its contract will ask you to be fast."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Draw the chain before you sign",
+     "x": "For every new feature or vendor, redraw the chain picture. Who is the controller? What personal data moves? Which new company touches it, in which region, and under what contract? If you cannot name every box to the right of you, you cannot honestly sign the agreement your customer sends."
+    }
+   ],
+   "terms": [
+    "personal-data",
+    "data-controller",
+    "data-processor",
+    "subprocessor",
+    "dpa",
+    "gdpr",
+    "breach-notification"
+   ],
+   "quiz": [
+    {
+     "q": "A client of Alder & Finch emails Quillbay directly and demands that all her documents be deleted. Given the roles in the chain, what should Quillbay do?",
+     "choices": [
+      "Delete them at once",
+      "Refuse, because the data belongs to Quillbay",
+      "Pass the request to Alder & Finch and help the firm carry it out",
+      "Ask the AI model provider to decide"
+     ],
+     "answer": 2,
+     "why": "The firm is the controller and decides what happens to its clients' data. The processor's duty is to help the controller answer such requests. Deleting on its own would be acting without instructions."
+    },
+    {
+     "q": "Quillbay wants to add a second AI model provider next month. Which clause of the agreement matters first?",
+     "choices": [
+      "Clause 3: written permission before using another processor",
+      "Clause 6: delete or return",
+      "Clause 7: audits",
+      "Clause 2: confidentiality"
+     ],
+     "answer": 0,
+     "why": "A new company that will receive customer data is a new subprocessor. The agreement requires the controller's permission before it starts, which is why vendors give advance notice of changes to their list."
+    },
+    {
+     "q": "Quillbay finds a breach on Monday morning and tells its bank customer on Thursday. No rule gives Quillbay a number of hours. Why is that still a problem?",
+     "choices": [
+      "It is not a problem",
+      "The bank had 30 days in any case",
+      "HIPAA applies to Quillbay",
+      "The bank's own duties may run in hours, and it cannot act until it knows"
+     ],
+     "answer": 3,
+     "why": "The vendor's duty is to be fast: without undue delay, or as soon as possible. The bank's shortest clock on the chart is 36 hours from when it determines an incident, and three days of silence leave it unable to judge."
+    },
+    {
+     "q": "On the W-2 picture, which field is not personal data on its own?",
+     "choices": [
+      "Wages",
+      "The tax year",
+      "Home address",
+      "The upload device"
+     ],
+     "answer": 1,
+     "why": "A tax year says nothing about any one person. Wages and an address relate to an identifiable person, and a device identifier can be linked back to one."
+    }
+   ],
+   "practice": "Draw your own data chain: the people the data is about, your customer, you, and every company you pass data to. Under each subprocessor write what it receives, which region it runs in and whether you hold a signed agreement with it. Compare the picture with the subprocessor list on your website.",
+   "deeper": [
+    {
+     "label": "GDPR Article 28: what a processor contract must say",
+     "url": "https://gdpr-info.eu/art-28-gdpr/"
+    },
+    {
+     "label": "California Attorney General: the CCPA",
+     "url": "https://oag.ca.gov/privacy/ccpa"
+    },
+    {
+     "label": "NCSL: state security breach notification laws",
+     "url": "https://www.ncsl.org/technology-and-communication/security-breach-notification-laws"
+    }
+   ]
+  },
+  {
+   "id": "s15-l5",
+   "big": "A bank stays responsible to its regulators for everything a vendor does for it. So it must check you before signing, write its duties into your contract, and keep checking. Your sale runs through that process.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "At year 4 the tax group at Harlow Regional Bank wants Quillbay. The people who want it cannot approve it. The file goes to Dale Whitcombe, the bank's information security officer, whose job is to be able to show an examiner why this vendor was safe to use. That process has a name: [[third-party-risk-management|third-party risk management]]."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Who answers to whom",
+     "cap": "Examiners inspect the bank. The bank inspects you. You inspect your own suppliers. The duty passes down by contract and never passes away",
+     "zones": [
+      {
+       "h": "Regulators",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      },
+      {
+       "h": "The bank",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "You",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Your suppliers",
+       "col": 4,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "reg",
+       "h": "Federal examiners",
+       "x": "OCC, Federal Reserve or FDIC",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "biz",
+       "h": "Tax group",
+       "x": "Wants the product",
+       "col": 2,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "dale",
+       "h": "Dale Whitcombe",
+       "x": "Information security officer. Must approve the vendor",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "qb",
+       "h": "Quillbay",
+       "x": "The vendor under review",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "cloud",
+       "h": "Cloud provider",
+       "col": 4,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "ai",
+       "h": "AI model provider",
+       "x": "A subcontractor in the bank's eyes",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "reg",
+       "to": "dale",
+       "label": "examines"
+      },
+      {
+       "from": "biz",
+       "to": "dale",
+       "label": "sponsors"
+      },
+      {
+       "from": "dale",
+       "to": "qb",
+       "label": "reviews"
+      },
+      {
+       "from": "qb",
+       "to": "cloud",
+       "label": "oversees"
+      },
+      {
+       "from": "qb",
+       "to": "ai",
+       "label": "oversees"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Dale's rulebook is joint guidance issued on June 6, 2023 by three bank regulators: the Office of the Comptroller of the Currency (OCC), the Federal Reserve and the Federal Deposit Insurance Corporation (FDIC). It does not have the force of law. It reminds banks that they stay responsible for safe and lawful operation whether work is done in-house or by a vendor, and it describes five stages."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "The five stages, and what Quillbay sees at each",
+     "cap": "The five stages are from the 2023 interagency guidance. The right-hand notes are examples of what a vendor sees. Stages four and five are written into the contract signed at stage three",
+     "nodes": [
+      {
+       "h": "Planning",
+       "x": "The bank decides how risky this use is before it calls you",
+       "tone": "n"
+      },
+      {
+       "h": "Due diligence and selection",
+       "x": "The request list and the questionnaire arrive",
+       "tone": "b"
+      },
+      {
+       "h": "Contract negotiation",
+       "x": "Audit rights, breach notice, limits on data use, business continuity",
+       "tone": "c"
+      },
+      {
+       "h": "Ongoing monitoring",
+       "x": "For example, a fresh report and a review each year",
+       "tone": "a"
+      },
+      {
+       "h": "Termination",
+       "x": "Data returned or deleted, service handed over",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The guidance may be replaced",
+     "x": "As of December 10, 2026 the June 2023 guidance is still in force. On September 11, 2026 the bank regulators and the credit union regulator proposed new guidance, built on broad principles, that would replace it, with comments open until December 16, 2026. Ask a bank prospect which version its vendor policy follows."
+    },
+    {
+     "t": "h",
+     "x": "The due diligence packet"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Harlow Regional Bank's request list",
+     "cap": "Example list. Each line traces to a due diligence topic in the regulators' guidance. Highlighted lines carry the reason a bank asks",
+     "doc": "Vendor due diligence request",
+     "sub": "From Dale Whitcombe to Quillbay, example",
+     "rows": [
+      {
+       "sec": "Security"
+      },
+      {
+       "line": "1",
+       "label": "Most recent [[soc-2-type-2|SOC 2 Type II]] report",
+       "v": "Ready",
+       "note": "He checks that its scope covers the product the bank is buying",
+       "tone": "a"
+      },
+      {
+       "line": "2",
+       "label": "Summary of the latest [[penetration-test|penetration test]], with fixes",
+       "v": "Ready"
+      },
+      {
+       "line": "3",
+       "label": "Information security policies",
+       "v": "Ready"
+      },
+      {
+       "sec": "Resilience"
+      },
+      {
+       "line": "4",
+       "label": "Business continuity and disaster recovery plans, with the last test",
+       "v": "Ready",
+       "note": "Can you keep operating through a disruption, and recover?",
+       "tone": "b"
+      },
+      {
+       "line": "5",
+       "label": "Incident response plan and incident history",
+       "v": "Ready"
+      },
+      {
+       "sec": "The company"
+      },
+      {
+       "line": "6",
+       "label": "Financial statements",
+       "v": "First time asked",
+       "note": "A vendor that runs out of money is an operating risk to the bank",
+       "tone": "c"
+      },
+      {
+       "line": "7",
+       "label": "Certificate of insurance, including cyber cover",
+       "v": "First time asked"
+      },
+      {
+       "line": "8",
+       "label": "Key people and their experience",
+       "v": "Ready"
+      },
+      {
+       "sec": "Who else touches the data"
+      },
+      {
+       "line": "9",
+       "label": "Subcontractors, where they are, and how you oversee them",
+       "v": "Ready",
+       "note": "Your cloud and AI model providers. Where the data sits counts",
+       "tone": "d"
+      },
+      {
+       "line": "10",
+       "label": "Legal and regulatory compliance, including privacy",
+       "v": "Ready"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The guidance lists 14 [[vendor-due-diligence|due diligence]] topics, from information security to financial condition, insurance and reliance on subcontractors, which is the bank's word for your [[subprocessor|subprocessors]]. A product that holds customer tax documents gets the long version. The contract then carries terms the guidance names, including that your work for the bank is subject to regulatory examination and oversight."
+    },
+    {
+     "t": "h",
+     "x": "Two rulebooks behind the questions"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Who must oversee their vendors, and under which rule",
+     "cap": "Different regulators, the same three duties: choose carefully, bind by contract, keep watching",
+     "cols": [
+      {
+       "h": "Banks",
+       "x": "Interagency information security guidelines",
+       "tone": "b",
+       "items": [
+        "Use due diligence in choosing service providers",
+        "Require them by contract to protect customer information",
+        "Monitor them where the risk calls for it, by reviewing audits and test results",
+        "The rule Harlow Regional Bank is under"
+       ]
+      },
+      {
+       "h": "Non-bank financial companies",
+       "x": "The FTC's Safeguards Rule",
+       "tone": "c",
+       "items": [
+        "Covers mortgage lenders, finance companies, collection agencies and tax preparers",
+        "Choose providers able to keep safeguards, require them by contract, reassess from time to time",
+        "Also requires encryption, a second login proof, logging and a written security program",
+        "Overhauled in December 2021. Since May 13, 2024, a breach of unencrypted data on 500 or more consumers is reported to the FTC within 30 days"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Read the right-hand column again. The Federal Trade Commission (FTC) names tax preparers, and preparing tax returns is what many accounting firms do. Under the [[glba-safeguards-rule|Safeguards Rule]] a service provider is anyone who receives, maintains, processes or can access customer information through services to a covered institution. So the 180 questions at month 14 may well have had a rule behind them too."
+    },
+    {
+     "t": "h",
+     "x": "The incident notice clock"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "An outage at Quillbay, on the bank's clock",
+     "cap": "From the computer-security incident notification rule, in effect since April 1, 2022. The vendor's duty is to be fast. The 36 hours belong to the bank",
+     "actors": [
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      },
+      {
+       "id": "hb",
+       "h": "Harlow Bank",
+       "tone": "b"
+      },
+      {
+       "id": "r",
+       "h": "Bank's regulator",
+       "tone": "n"
+      }
+     ],
+     "steps": [
+      {
+       "from": "q",
+       "x": "Incident: service to the bank is down, likely for four hours or more"
+      },
+      {
+       "from": "q",
+       "to": "hb",
+       "x": "Notify the bank's named contact as soon as possible"
+      },
+      {
+       "from": "hb",
+       "x": "Decide: has this materially disrupted our operations or customers?"
+      },
+      {
+       "from": "hb",
+       "x": "If yes, it is a notification incident and 36 hours begin"
+      },
+      {
+       "from": "hb",
+       "to": "r",
+       "x": "Notify the primary federal regulator within 36 hours"
+      },
+      {
+       "from": "q",
+       "to": "hb",
+       "x": "Updates until service is restored. Good practice, not part of the rule",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "If the bank has not named a contact, the rule sends the notice to its chief executive and chief information officer. Ask for the contact's name during contract talks."
+    },
+    {
+     "t": "table",
+     "head": [
+      "For an AI product, the bank also asks",
+      "The reason behind it"
+     ],
+     "rows": [
+      [
+       "How the product works, what data it was built on, where it fails",
+       "The April 2026 model risk guidance says a bank should understand a vendor model's design, data and performance"
+      ],
+      [
+       "What it can do without a person, and who reviews its output",
+       "Generative AI sits outside that guidance, and OCC examiners weigh consequences, agency handed over and human oversight"
+      ],
+      [
+       "Whether the AI provider trains on bank data, how long it keeps prompts, where it runs",
+       "The third-party guidance lists limits on a vendor's use of bank and customer data as a contract term"
+      ],
+      [
+       "Whether any output feeds a credit decision",
+       "Regulation B requires specific reasons for a denial that match the factors really used"
+      ]
+     ],
+     "note": "As of December 2026. The model risk guidance (SR 26-2) replaced SR 11-7 on April 17, 2026. It says it sets no enforceable standards and is most relevant to banks with more than $30 billion in assets. The AI school covers each row in its lesson on AI in banking."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Sell to Dale, not only to the sponsor",
+     "x": "The tax group buys the product. Dale buys the evidence. Ask in the first meeting who runs vendor risk and what their list looks like, then send the packet before it is requested. Read every contract term as a promise you must keep on your worst day, starting with how fast you will call."
+    }
+   ],
+   "terms": [
+    "third-party-risk-management",
+    "glba-safeguards-rule",
+    "vendor-due-diligence",
+    "soc-2-type-2",
+    "penetration-test",
+    "subprocessor"
+   ],
+   "quiz": [
+    {
+     "q": "The tax group at Harlow loves the demo and says the deal is done. Dale has not seen anything yet. What is the real state of the sale?",
+     "choices": [
+      "Closed",
+      "At stage two of five at most: due diligence has not started",
+      "Waiting only on price",
+      "Blocked by the regulator"
+     ],
+     "answer": 1,
+     "why": "The sponsor can want the product but cannot approve the vendor. Due diligence and contract negotiation are still ahead, and both run through Dale. The regulator examines the bank, not the deal."
+    },
+    {
+     "q": "Quillbay's service to the bank goes down at 9:00 and the engineers expect a fix by mid-afternoon. When should Quillbay tell the bank?",
+     "choices": [
+      "Within 36 hours",
+      "After the fix, with a full report",
+      "Within 30 days",
+      "As soon as possible, because the outage is likely to pass four hours"
+     ],
+     "answer": 3,
+     "why": "The rule for a bank service provider is as soon as possible when service is disrupted, or likely to be, for four hours or more. The 36 hours are the bank's clock toward its regulator, and 30 days is an FTC deadline for a different event."
+    },
+    {
+     "q": "On the request list, why does a bank ask a software vendor for financial statements?",
+     "choices": [
+      "A vendor that fails financially disrupts the bank's operations",
+      "To set the price",
+      "To check the vendor's taxes",
+      "Out of habit"
+     ],
+     "answer": 0,
+     "why": "Financial condition is one of the 14 due diligence topics. A bank that depends on a product needs to know the company behind it will still be there, and how it would get its data out if not."
+    },
+    {
+     "q": "Which line of the request list covers Quillbay's AI model provider?",
+     "choices": [
+      "Line 2, the penetration test",
+      "Line 7, insurance",
+      "Line 9, subcontractors",
+      "Line 6, financial statements"
+     ],
+     "answer": 2,
+     "why": "To the bank, every company Quillbay passes bank data to is a subcontractor it must understand: who they are, where they are, and how Quillbay oversees them."
+    }
+   ],
+   "practice": "Build the packet before anyone asks. Make one folder holding the ten items on the request list. For each, write ready, partly or missing. For anything missing, write what it would take: a document to write, a test to run, insurance to buy. Take the folder to your next bank meeting.",
+   "deeper": [
+    {
+     "label": "Interagency guidance on third-party relationships (June 2023)",
+     "url": "https://www.federalregister.gov/documents/2023/06/09/2023-12340/interagency-guidance-on-third-party-relationships-risk-management"
+    },
+    {
+     "label": "FTC: the Safeguards Rule, what your business needs to know",
+     "url": "https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know"
+    },
+    {
+     "label": "The computer-security incident notification rule (12 CFR Part 53)",
+     "url": "https://www.ecfr.gov/current/title-12/part-53"
+    }
+   ]
+  },
+  {
+   "id": "s15-l6",
+   "big": "A security review is a slow conversation between your evidence and one careful reader. You shorten it by answering before you are asked: a trust page, a ready packet and a library of answers kept current.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay has been through this twice. At month 14 a 40 person firm sent 180 questions and a third had no answer. At year 4 Harlow Regional Bank, running its [[third-party-risk-management|vendor risk process]], sent a longer list, and Quillbay returned it inside two weeks. The product had grown, but what changed the review was that the answers already existed."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "The first questionnaire, month 14",
+     "cap": "180 questions from a 40 person firm. The 60 gaps became the to-do list for the SOC 2 project",
+     "fmt": "num",
+     "totalLabel": "Questions",
+     "segs": [
+      {
+       "label": "Answered",
+       "v": 120,
+       "tone": "a"
+      },
+      {
+       "label": "Could not answer",
+       "v": 60,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What arrives"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A page of the questionnaire, with Quillbay's month 14 answers",
+     "cap": "Example page, in the yes or no style of the standard questionnaires. A no is survivable. A blank, or a yes you cannot prove, is not",
+     "doc": "Vendor security questionnaire",
+     "sub": "Example page",
+     "rows": [
+      {
+       "sec": "Access"
+      },
+      {
+       "line": "AC-1",
+       "label": "Is a second login proof enforced for all staff?",
+       "v": "Yes"
+      },
+      {
+       "line": "AC-2",
+       "label": "Is access removed within one business day of leaving?",
+       "v": "Yes",
+       "note": "True in practice, but there was no record to prove it",
+       "tone": "c"
+      },
+      {
+       "line": "AC-3",
+       "label": "Do you support single sign-on for customers?",
+       "v": "No",
+       "note": "Answered with a planned date. An honest no",
+       "tone": "c"
+      },
+      {
+       "sec": "Assurance"
+      },
+      {
+       "line": "AU-1",
+       "label": "Do you hold a SOC 2 or ISO 27001 report?",
+       "v": "No",
+       "note": "The gap that started the SOC 2 project",
+       "tone": "d"
+      },
+      {
+       "line": "AU-2",
+       "label": "Was a penetration test done in the last 12 months?",
+       "v": "No",
+       "tone": "d",
+       "hl": true
+      },
+      {
+       "sec": "Resilience and suppliers"
+      },
+      {
+       "line": "BC-1",
+       "label": "Is a backup restored in a test at least once a year?",
+       "v": "Blank",
+       "note": "Nobody knew. A blank reads worse than a no",
+       "tone": "d"
+      },
+      {
+       "line": "SP-1",
+       "label": "List every subcontractor with access to our data",
+       "v": "Partial",
+       "note": "The first draft left off the AI model provider",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Two standard questionnaires",
+     "x": "A [[security-questionnaire|security questionnaire]] often comes from a standard. The SIG, from Shared Assessments, has a short Lite version and a fuller Core version and needs a paid license. The CAIQ, from the Cloud Security Alliance, is a set of yes or no questions built on its Cloud Controls Matrix, which in version 4.1 has 197 control objectives. A vendor can publish a completed CAIQ in the Alliance's public STAR registry."
+    },
+    {
+     "t": "h",
+     "x": "The review, week by week"
+    },
+    {
+     "t": "p",
+     "x": "A bank's review takes weeks even when nothing is wrong, because the reader has many vendors and one signature to protect. The schedule below is an example, not a standard."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Harlow Regional Bank reviews Quillbay",
+     "cap": "Example schedule at year 4. Most of the calendar is waiting. The weeks you control are the ones when the file is on your side of the table",
+     "items": [
+      {
+       "when": "Week 0",
+       "h": "Sponsor and intake",
+       "x": "The tax group asks. Dale rates the risk: customer tax documents, so the full review",
+       "tone": "n"
+      },
+      {
+       "when": "Week 1",
+       "h": "The list arrives",
+       "x": "A questionnaire and the request list. Ben owns the reply",
+       "tone": "b"
+      },
+      {
+       "when": "Weeks 1 to 2",
+       "h": "Quillbay answers",
+       "x": "Most answers come from the library. Priya and Maya fill the rest",
+       "tone": "a"
+      },
+      {
+       "when": "Weeks 3 to 5",
+       "h": "Dale reads",
+       "x": "The SOC 2 report first, then the answers. Follow-up questions come back",
+       "tone": "b"
+      },
+      {
+       "when": "Week 6",
+       "h": "The call",
+       "x": "Priya walks through the system, the exceptions and where the AI sends data",
+       "tone": "a"
+      },
+      {
+       "when": "Weeks 7 to 9",
+       "h": "Contract",
+       "x": "Security terms, notice times, audit rights, limits on data use",
+       "tone": "c"
+      },
+      {
+       "when": "Week 10",
+       "h": "Approved, with one condition",
+       "x": "A fix promised by a date. Then a review every year",
+       "tone": "good"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Dale's read of the SOC 2 report",
+     "cap": "Example. A reviewer does not read front to back. He goes to six places and writes a note at each",
+     "doc": "Quillbay SOC 2 Type II report",
+     "sub": "As marked up by the bank's reviewer, example",
+     "rows": [
+      {
+       "sec": "Section 1: the auditor's opinion"
+      },
+      {
+       "line": "1",
+       "label": "The opinion",
+       "v": "Clean",
+       "note": "First stop. A qualified opinion would have meant a long call",
+       "tone": "a"
+      },
+      {
+       "sec": "Section 3: the system description"
+      },
+      {
+       "line": "2",
+       "label": "What is in scope",
+       "v": "Matches",
+       "note": "It covers the document portal and the AI reader the bank is buying",
+       "tone": "a"
+      },
+      {
+       "line": "3",
+       "label": "The period covered",
+       "v": "Ended 5 months ago",
+       "note": "He asks Quillbay to confirm in writing that nothing has changed since",
+       "tone": "c"
+      },
+      {
+       "line": "4",
+       "label": "Other companies relied on",
+       "v": "2 named",
+       "note": "Cloud and AI model providers. He asks for their reports or terms too",
+       "tone": "c"
+      },
+      {
+       "line": "5",
+       "label": "Controls the customer must run",
+       "v": "4 listed",
+       "note": "The bank's own to-do list: its user list, its sign-on settings",
+       "tone": "b"
+      },
+      {
+       "sec": "Section 4: controls, tests and results"
+      },
+      {
+       "line": "6",
+       "label": "Exceptions",
+       "v": "2",
+       "note": "Each has a cause, a fix and a date. That is what he wanted to see",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What kills a deal"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three kinds of gap",
+     "cap": "Examples of common patterns, not a list from any rule. A reviewer can accept a gap that comes with a plan. A surprise is much harder to accept",
+     "cols": [
+      {
+       "h": "Often stops the deal",
+       "tone": "d",
+       "items": [
+        "No second login proof, or customer data not encrypted",
+        "No independent report, or one that does not cover the product",
+        "Refusing audit rights or regulatory examination terms",
+        "A subcontractor you did not disclose",
+        "An answer that turns out to be untrue"
+       ]
+      },
+      {
+       "h": "Often slows the deal",
+       "tone": "c",
+       "items": [
+        "Exceptions with no written response",
+        "No penetration test this year",
+        "No single sign-on yet",
+        "Slow or scattered replies"
+       ]
+      },
+      {
+       "h": "Fine when explained",
+       "tone": "a",
+       "items": [
+        "A small team, with duties clearly assigned",
+        "A Type I while the Type II period runs",
+        "A no that comes with a date"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Reviewers differ, and no rule lists these. A common pattern, though: missing basics and surprises tend to end reviews, while honest gaps with dates tend only to slow them."
+    },
+    {
+     "t": "h",
+     "x": "Shortening the cycle"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "A trust page, top to bottom",
+     "cap": "An example layout. Each layer answers questions before they are sent. The top is public, and the bottom is shared on request",
+     "top": "Open to anyone",
+     "bottom": "Under a confidentiality agreement",
+     "layers": [
+      {
+       "h": "Security overview",
+       "x": "How data is encrypted, who can reach it, how logins work",
+       "tone": "a"
+      },
+      {
+       "h": "[[subprocessor|Subprocessor]] list",
+       "x": "Every company that touches customer data, what for and where",
+       "tone": "c"
+      },
+      {
+       "h": "Uptime and incidents",
+       "x": "A link to the status page and its history",
+       "tone": "b"
+      },
+      {
+       "h": "Reports held",
+       "x": "Which reports and tests exist, and their dates",
+       "tone": "a"
+      },
+      {
+       "h": "The full packet",
+       "x": "[[soc-2-type-2|SOC 2 Type II]] report, [[penetration-test|penetration test]] summary, policies, a completed questionnaire",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "One person owns each review, usually whoever owns the sale, and routes the questions: systems to the head of engineering, legal terms to a lawyer, finance and insurance to the chief executive. Every new answer goes into a shared library, so the next questionnaire starts mostly filled in. A [[trust-page|trust page]] is that library's public face."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three rules for every review",
+     "x": "Never write a yes you cannot show. Answer a no with a date. And measure the cycle: days from list received to list returned is a number you control, and it can decide which quarter a deal closes in. After each review, add the new questions to the library and the new gaps to the roadmap."
+    }
+   ],
+   "terms": [
+    "security-questionnaire",
+    "trust-page",
+    "soc-2-type-2",
+    "subprocessor",
+    "penetration-test",
+    "third-party-risk-management"
+   ],
+   "quiz": [
+    {
+     "q": "On the month 14 page, which answer does the most damage with a reviewer?",
+     "choices": [
+      "AC-3: no single sign-on, with a planned date",
+      "AC-1: yes to a second login proof",
+      "BC-1: left blank",
+      "AC-2: yes to access removal"
+     ],
+     "answer": 2,
+     "why": "A blank tells the reviewer the company does not know its own state, which is worse than a known gap. A no with a date is something a reviewer can plan around."
+    },
+    {
+     "q": "Dale sees that the SOC 2 period ended five months ago. What is he checking when he writes a note there?",
+     "choices": [
+      "Whether the auditor is still in business",
+      "That the controls have not changed since the tested period ended",
+      "Whether the price is current",
+      "How many exceptions there were"
+     ],
+     "answer": 1,
+     "why": "The report speaks for the period it tested. Five months later, the reviewer needs something covering the gap between then and now. Exceptions are a different stop in his reading."
+    },
+    {
+     "q": "A salesperson wants to answer yes to \"backups are tested yearly\" because a test is planned for next month. What is the right answer today?",
+     "choices": [
+      "Yes",
+      "Leave it blank",
+      "Yes, with no comment",
+      "No, with the date of the planned test"
+     ],
+     "answer": 3,
+     "why": "An untrue yes is in the column that often stops deals, and it will surface in the contract or the next audit. A no with a date is in the column that is fine when explained."
+    },
+    {
+     "q": "Where on the timeline can Quillbay most directly shorten the review?",
+     "choices": [
+      "Weeks 1 to 2, by returning the list fast from a ready library",
+      "Weeks 3 to 5, while Dale reads",
+      "Week 0, the bank's intake",
+      "Weeks 7 to 9, by refusing contract changes"
+     ],
+     "answer": 0,
+     "why": "The file is on Quillbay's side of the table only while it is answering. A ready library and packet cut that stretch to days, and a clear trust page shortens Dale's reading too. Refusing terms lengthens the contract stage."
+    }
+   ],
+   "practice": "Start the answer library today. Take the last questionnaire you received, or the example page in this lesson, and put every question and your best current answer into one shared sheet with three more columns: evidence, owner, last checked. Mark every blank and every yes you could not prove.",
+   "deeper": [
+    {
+     "label": "Cloud Security Alliance: Cloud Controls Matrix and CAIQ",
+     "url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix"
+    },
+    {
+     "label": "Cloud Security Alliance: the STAR registry",
+     "url": "https://cloudsecurityalliance.org/star"
+    },
+    {
+     "label": "Interagency guidance on third-party relationships (June 2023)",
+     "url": "https://www.federalregister.gov/documents/2023/06/09/2023-12340/interagency-guidance-on-third-party-relationships-risk-management"
+    }
+   ]
+  }
+ ]
+}

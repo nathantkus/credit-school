@@ -1,0 +1,1712 @@
+{
+ "id": "a01",
+ "viz": {
+  "kind": "flow",
+  "title": "From the word to a weekly habit",
+  "cap": "Five lessons that give you the map every later module fills in",
+  "nodes": [
+   {
+    "h": "The words",
+    "x": "Lesson 1: what people mean by AI",
+    "tone": "n"
+   },
+   {
+    "h": "The history",
+    "x": "Lesson 2: seventy years, three turning points",
+    "tone": "c"
+   },
+   {
+    "h": "The abilities",
+    "x": "Lesson 3: what models can and cannot do now",
+    "tone": "a"
+   },
+   {
+    "h": "The makers",
+    "x": "Lesson 4: the stack, the labs, open and closed",
+    "tone": "b"
+   },
+   {
+    "h": "The habit",
+    "x": "Lesson 5: keeping up in thirty minutes a week",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a01-l1",
+   "big": "AI is a wide word with smaller words nested inside it. Today's headlines are about the smallest one: large language models, which learned from examples instead of following rules that a person wrote.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A bank says its fraud checks use AI. Your phone unlocks with AI. A chat assistant drafts a memo with AI. These are three very different machines sharing one word. Before anything else in this school, you need a map of what the word covers, so you can tell which kind someone means."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "Five words, each one inside the word above it",
+     "cap": "Read down: every layer is a smaller part of the layer above. Today's news is about the bottom two",
+     "top": "Widest meaning",
+     "bottom": "Narrowest meaning",
+     "layers": [
+      {
+       "h": "Artificial intelligence (AI)",
+       "x": "Any software that does a task we thought needed a human mind: reading, seeing, planning, deciding",
+       "tone": "n"
+      },
+      {
+       "h": "Machine learning",
+       "x": "AI that finds its own patterns in examples, instead of following rules a person wrote",
+       "tone": "b"
+      },
+      {
+       "h": "Deep learning",
+       "x": "Machine learning done with a neural network: many layers of simple units, loosely modeled on brain cells",
+       "tone": "a"
+      },
+      {
+       "h": "Generative AI",
+       "x": "Deep learning that produces new text, images, sound or code, not only a score or a category",
+       "tone": "c"
+      },
+      {
+       "h": "Large language models (LLMs)",
+       "x": "Generative AI trained on a very large amount of text. The engines inside ChatGPT, Claude and Gemini",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The line that matters most is the first one down: rules against learning. In a [[rule-based-system|rule-based system]] a person types every rule. In [[machine-learning|machine learning]] a person supplies examples with the right answers, and a process called [[training]] adjusts the numbers inside the program, millions or billions of them, until it gets those examples right. What comes out is called a [[model]]."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two ways to make software name a tax document",
+     "cap": "Quillbay is the made-up company this school uses as its example: an app that reads tax documents for accounting firms. It has [a page of its own](#/p/company). Most real products use both ways: learning for the messy part, rules for the checks",
+     "cols": [
+      {
+       "h": "Written rules",
+       "x": "A person types each rule",
+       "tone": "n",
+       "items": [
+        "If the page says Form W-2, call it a W-2 wage form",
+        "Does exactly what it was told, every time",
+        "Easy to explain to an auditor",
+        "Fails on a case nobody thought of: a blurry photo, a new layout"
+       ]
+      },
+      {
+       "h": "Learned from examples",
+       "x": "A model is trained on documents with the right answer attached",
+       "tone": "a",
+       "items": [
+        "Shown thousands of documents with the right name on each",
+        "Copes with blurry, rotated and unfamiliar pages",
+        "Hard to say exactly why it gave one answer",
+        "Can be wrong in a fluent, confident way"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Which word fits this product?"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Three questions place any AI product on the map",
+     "cap": "Follow the answers down. A product can use more than one branch at once",
+     "root": {
+      "h": "Did a person write every rule?",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "Yes",
+        "h": "Rule-based system",
+        "x": "A tax calculator, a chess program that searches moves",
+        "tone": "n"
+       },
+       {
+        "edge": "No, it learned",
+        "h": "Is the model a deep neural network?",
+        "tone": "b",
+        "kids": [
+         {
+          "edge": "No",
+          "h": "Classic machine learning",
+          "x": "A credit score, a spam filter, a fraud score",
+          "tone": "b"
+         },
+         {
+          "edge": "Yes",
+          "h": "Does it produce new content?",
+          "tone": "a",
+          "kids": [
+           {
+            "edge": "No",
+            "h": "Deep learning",
+            "x": "Face unlock, speech to text, reading a scanned check",
+            "tone": "a"
+           },
+           {
+            "edge": "Yes",
+            "h": "Generative AI",
+            "x": "Image and voice makers. If its material is text, a large language model",
+            "tone": "c"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "What a language model does"
+    },
+    {
+     "t": "p",
+     "x": "A large language model (LLM) does one small thing a very large number of times. It looks at the text so far and predicts the next piece. The pieces are called [[token|tokens]]: short words or parts of words. Writing a whole paragraph is that one step, repeated."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Predict the next piece, add it, repeat",
+     "cap": "The odds are made up for the picture. The model picks one piece, adds it to the text and predicts again",
+     "rows": [
+      {
+       "h": "The text so far",
+       "chips": [
+        {
+         "x": "The",
+         "tone": "n"
+        },
+        {
+         "x": " bank",
+         "tone": "n"
+        },
+        {
+         "x": " approved",
+         "tone": "n"
+        },
+        {
+         "x": " the",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Likely next pieces",
+       "chips": [
+        {
+         "x": " loan",
+         "sub": "61%",
+         "tone": "d"
+        },
+        {
+         "x": " request",
+         "sub": "17%",
+         "tone": "c"
+        },
+        {
+         "x": " merger",
+         "sub": "6%",
+         "tone": "c"
+        },
+        {
+         "x": " budget",
+         "sub": "4%",
+         "tone": "c"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What is old and what is new"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "One word, two very different machines",
+     "cap": "The left column is decades old and still in wide use. The right column is what changed",
+     "cols": [
+      {
+       "h": "One model, one job",
+       "x": "Most AI in use before 2022",
+       "tone": "b",
+       "items": [
+        "Built for a single task: score fraud, rank search results",
+        "Trained on the owner's own labeled data",
+        "Gives back a number or a label",
+        "Needs a specialist team to build"
+       ]
+      },
+      {
+       "h": "One model, many jobs",
+       "x": "Large language models",
+       "tone": "d",
+       "items": [
+        "The same model drafts, summarizes, reads documents and writes code",
+        "Told what to do in plain language",
+        "Rented from the company that made it, paid for by use",
+        "Gives back text, which can be wrong and still read well"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Old idea, new scale",
+     "x": "Machine learning and neural networks are decades old. What is new is one general model, trained once at great cost, that can be pointed at almost any task with words."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Where the word points today",
+     "x": "As of December 2026, a headline that says AI nearly always means large language models. ChatGPT opened to the public on November 30, 2022. By February 2026 OpenAI said 900 million people used it each week, and Google said its Gemini app passed 1 billion monthly users in October 2026."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask which part learned",
+     "x": "When a vendor, an engineer or a customer says AI, ask two things. Which part is a learned model, and which part is written rules? And what examples did the model learn from? The answers tell you how it can fail, how to test it and how to explain it to a bank."
+    }
+   ],
+   "terms": [
+    "ai",
+    "rule-based-system",
+    "machine-learning",
+    "deep-learning",
+    "generative-ai",
+    "llm",
+    "model",
+    "training",
+    "neural-network",
+    "token"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's document reader checks that the wage boxes on a W-2 add up to the total. Priya, Quillbay's engineer, wrote that check as one line of code. Which word fits the check?",
+     "choices": [
+      "Generative AI",
+      "Deep learning",
+      "A rule-based system",
+      "A large language model"
+     ],
+     "answer": 2,
+     "why": "A person wrote the rule, so it is rule-based, even though it sits inside an AI product. The model that reads the page is the learned part. Most products mix the two."
+    },
+    {
+     "q": "A bank's fraud score was trained on ten years of past card payments and gives back a number from 0 to 100. Where does it sit on the map?",
+     "choices": [
+      "Machine learning, but not generative AI",
+      "A large language model",
+      "A rule-based system",
+      "Generative AI"
+     ],
+     "answer": 0,
+     "why": "It learned from examples, so it is machine learning. It returns a score and makes no new content, so it is not generative. Nobody typed its rules, which rules out a rule-based system."
+    },
+    {
+     "q": "Reading the stack of five words, which statement is true?",
+     "choices": [
+      "All machine learning is deep learning",
+      "Generative AI and machine learning are separate fields",
+      "Every AI system learns from examples",
+      "Every large language model is machine learning, but most machine learning is not a language model"
+     ],
+     "answer": 3,
+     "why": "Each layer sits inside the one above it, so a language model is also generative AI, deep learning and machine learning. The reverse does not hold: a credit score is machine learning and nothing below it."
+    },
+    {
+     "q": "A vendor tells Harlow Regional Bank that its product uses AI to approve documents. Which question tells the bank most about how the product can fail?",
+     "choices": [
+      "How many customers use it?",
+      "Which part is a learned model, which part is written rules, and what was the model trained on?",
+      "Is the AI the newest version?",
+      "Does it run in the cloud?"
+     ],
+     "answer": 1,
+     "why": "Rules fail on cases nobody wrote a rule for. Learned models fail on inputs unlike their examples, and can be wrong fluently. Knowing which part is which tells you what to test. Popularity and version numbers do not."
+    }
+   ],
+   "practice": "Write down five things you used this week that someone calls AI: a map route, a spam filter, a chat assistant, a phone camera, a bank alert. Walk each one through the three questions in the tree and note where it lands. Mark any you cannot place and work out what you would need to know.",
+   "deeper": [
+    {
+     "label": "3Blue1Brown: neural networks",
+     "url": "https://www.3blue1brown.com/topics/neural-networks",
+     "x": "The clearest visual explanation of how neural networks work. Free"
+    },
+    {
+     "label": "Andrej Karpathy: Deep Dive into LLMs like ChatGPT",
+     "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+     "x": "One long talk from training data to a working chatbot, in plain words"
+    }
+   ]
+  },
+  {
+   "id": "a01-l2",
+   "big": "AI is seventy years old. Three things made today's version: huge amounts of data, chips fast enough to learn from it, and a 2017 design called the transformer. Since 2022, progress is counted in months.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The idea of a thinking machine is older than the personal computer. For most of its history AI promised more than it delivered, and twice the money dried up in stretches people call [[ai-winter|AI winters]]. Then, within about ten years, three ingredients came together."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "From a question to a product, 1950 to 2022",
+     "cap": "The three gold entries are the turning points. Everything before them was preparation",
+     "items": [
+      {
+       "when": "1950",
+       "h": "Can machines think?",
+       "x": "Alan Turing asks the question and proposes a test: can a machine pass for a person in conversation",
+       "tone": "n"
+      },
+      {
+       "when": "1956",
+       "h": "The field gets its name",
+       "x": "A summer workshop at Dartmouth College gathers researchers under a new name: artificial intelligence",
+       "tone": "n"
+      },
+      {
+       "when": "1960s to 1980s",
+       "h": "The age of rules",
+       "x": "Programs follow rules typed in by experts. They work in narrow areas and break outside them",
+       "tone": "n"
+      },
+      {
+       "when": "1997",
+       "h": "A machine wins at chess",
+       "x": "IBM's Deep Blue beats the world chess champion, Garry Kasparov, in a match. It wins by searching ahead through possible moves, and can only play chess",
+       "tone": "n"
+      },
+      {
+       "when": "2012",
+       "h": "Learning beats rules at seeing",
+       "x": "A deep neural network, trained on graphics chips first built for video games, wins the ImageNet picture-naming contest by a wide margin. The field turns to deep learning",
+       "tone": "c"
+      },
+      {
+       "when": "June 2017",
+       "h": "The transformer",
+       "x": "Eight researchers publish a new network design. The first one has 65 million adjustable numbers and trains in 12 hours on 8 chips",
+       "tone": "c"
+      },
+      {
+       "when": "2020",
+       "h": "Bigger works better",
+       "x": "GPT-3 uses the same design with 175 billion adjustable numbers, about 2,700 times the first transformer",
+       "tone": "n"
+      },
+      {
+       "when": "November 30, 2022",
+       "h": "ChatGPT",
+       "x": "OpenAI puts a language model behind a free chat box. AI becomes something anyone can try",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Each turning point changed what people believed. 2012 showed that a network that learns from examples could beat hand-written rules, once it had enough examples and fast enough chips. 2017 supplied a design that keeps improving as it grows. 2022 turned a research result into a product used by hundreds of millions of people."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Three ingredients, all needed at once",
+     "cap": "Take one away and the other two were not enough. Neural networks existed for decades without the data or the chips",
+     "parts": [
+      {
+       "h": "Data",
+       "x": "The public internet: text, code and images to learn from",
+       "tone": "b"
+      },
+      {
+       "op": "+",
+       "h": "Compute",
+       "x": "Graphics chips that do the arithmetic of learning in parallel",
+       "tone": "c"
+      },
+      {
+       "op": "+",
+       "h": "The transformer",
+       "x": "A design that reads all the words at once, so training spreads across many chips",
+       "tone": "a"
+      }
+     ],
+     "result": {
+      "h": "Large language models",
+      "x": "Bigger model, more data, more chips: better results, year after year"
+     }
+    },
+    {
+     "t": "p",
+     "x": "Compute is the field's word for computing power. The chips are graphics processing units (GPUs), first built for video games. A [[transformer]] suits them because it looks at every word of a passage at once instead of one after another, so the work can be split across thousands of chips. Adding more keeps paying off, a pattern known as [[scaling-laws|scaling laws]]."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The same design, nine years apart",
+     "cap": "Sources: the 2017 paper, the sizes makers publish for downloadable models, and Epoch AI estimates, as of December 2026",
+     "cols": [
+      {
+       "h": "2017: the first transformer",
+       "tone": "n",
+       "items": [
+        "65 million adjustable numbers",
+        "Trained on 8 graphics chips",
+        "Training took about 12 hours",
+        "One job: translating between languages"
+       ]
+      },
+      {
+       "h": "2026: the largest models",
+       "tone": "d",
+       "items": [
+        "The largest models with a published size have 1 to 2.8 trillion adjustable numbers",
+        "The two largest AI data centers each run over 1,000 megawatts of computers, by Epoch AI's estimate",
+        "Computing used for training has grown about 5 times a year since 2020, by Epoch AI's estimate",
+        "One model drafts, reads, writes code and operates a computer"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Since 2022: months, not decades"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Each step added a new kind of ability",
+     "cap": "Dates are when each ability first reached the public. Other labs followed each step, often within months. The last entry is a measurement, not a release",
+     "items": [
+      {
+       "when": "March 2023",
+       "h": "Reads images",
+       "x": "OpenAI's GPT-4 takes pictures as well as text. Anthropic opens its assistant Claude to the public the same day",
+       "tone": "b"
+      },
+      {
+       "when": "December 2023",
+       "h": "Models come in sizes",
+       "x": "Google announces Gemini 1.0 in three sizes: Ultra, Pro and Nano. A large model for hard work, smaller ones for speed and low cost",
+       "tone": "b"
+      },
+      {
+       "when": "September 2024",
+       "h": "Thinks before answering",
+       "x": "OpenAI's o1-preview is the first of its reasoning models, which work through a problem in private notes before they reply",
+       "tone": "a"
+      },
+      {
+       "when": "October 2024",
+       "h": "Operates a computer",
+       "x": "Anthropic's computer use lets a model work a screen through screenshots, clicks and typing",
+       "tone": "a"
+      },
+      {
+       "when": "February to May 2025",
+       "h": "Writes software on its own",
+       "x": "Claude Code and OpenAI's Codex take a task in words, then edit files and run tests without step-by-step help",
+       "tone": "d"
+      },
+      {
+       "when": "November 2026",
+       "h": "Works for days",
+       "x": "The testing group METR reports the best models finishing, half the time, tasks that take a skilled person about 40 hours, with very wide error ranges",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "One number tracks this pace better than any list. METR, an independent testing group, measures the longest task a model can finish on its own, stated as the time the same task takes a skilled person. It calls this the [[task-time-horizon|task time horizon]]."
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "The length of task the best model completes half the time",
+     "cap": "METR's Time Horizon 1.1 series: the length of task, in minutes of skilled human work, that a model completes half the time. Each gridline is ten times the one below. Dots are record-setting releases. Error range on the last dot: 317 to 3,634 minutes",
+     "log": true,
+     "fmt": "mins",
+     "xname": "Model release",
+     "x": [
+      "Mar 2023",
+      "May 2024",
+      "Sep 2024",
+      "Feb 2025",
+      "Aug 2025",
+      "Feb 2026"
+     ],
+     "series": [
+      {
+       "name": "Task length",
+       "tone": "a",
+       "vals": [
+        4.0,
+        7.0,
+        20.3,
+        60.4,
+        203.0,
+        718.8
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A straight line on this chart is not steady growth",
+     "x": "On a chart with this kind of scale, a straight line means the value multiplies by the same amount in each period. From 4 minutes to 719 minutes, which is 12 hours, is about 180 times in three years."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The pace as measured",
+     "x": "As of December 2026, METR says the task length the best models can handle doubles about every 110 days, with a range of roughly two to five months. In 2019 the figure was about 3 seconds. Its November 2026 report adds a harder set of tasks and puts the best measured models near 40 hours. That figure is from a different series than the chart above, and METR says plainly that it is very uncertain."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Plan for the next model, not this one",
+     "x": "Whatever model your product uses today will be replaced within months by one that is better and often cheaper. Before you spend a quarter building around a weakness, ask whether the next model will remove it. Put effort where a better model makes your product better: your data, your checks, your customer's workflow. Researchers call the wider pattern the [[bitter-lesson|bitter lesson]]."
+    }
+   ],
+   "terms": [
+    "ai-winter",
+    "deep-learning",
+    "neural-network",
+    "transformer",
+    "gpu",
+    "ai-compute",
+    "scaling-laws",
+    "reasoning-model",
+    "task-time-horizon",
+    "bitter-lesson"
+   ],
+   "quiz": [
+    {
+     "q": "In the chart, the best model went from 4 minutes in March 2023 to about 719 minutes in February 2026. Roughly how many times longer is that?",
+     "choices": [
+      "About 3 times",
+      "About 20 times",
+      "About 180 times",
+      "About 7,000 times"
+     ],
+     "answer": 2,
+     "why": "719 divided by 4 is about 180. On this chart each gridline is ten times the one below, and the line climbs a little more than two gridlines, which is a little more than a hundred times. A reader who sees a gentle slope and guesses 3 times has missed the scale."
+    },
+    {
+     "q": "Neural networks were tried decades before 2012 and mostly set aside. The 2012 result used the same basic idea. What had changed?",
+     "choices": [
+      "Far more example data and much faster chips",
+      "A law required it",
+      "Programmers wrote better rules",
+      "Computers learned to understand language"
+     ],
+     "answer": 0,
+     "why": "The idea was old. What arrived was enough examples to learn from and graphics chips fast enough to do the learning. Better rules is the opposite of what happened: learning replaced hand-written rules."
+    },
+    {
+     "q": "Of the three ingredients, which one did the 2017 paper supply?",
+     "choices": [
+      "The data",
+      "The chips",
+      "The chat box",
+      "A network design that keeps improving as it is made bigger"
+     ],
+     "answer": 3,
+     "why": "The transformer is a design. The data came from the internet and the chips from the graphics industry. The chat box came five years later and was a product decision, not a research result."
+    },
+    {
+     "q": "Quillbay's reader sometimes misreads handwritten totals. Priya proposes three months of work on a special handwriting step. Given the pace in this lesson, what should Maya ask first?",
+     "choices": [
+      "Can we hire more engineers?",
+      "Has a newer model already fixed this, and how would we test that this week?",
+      "Should we stop accepting handwriting?",
+      "Can we patent the step?"
+     ],
+     "answer": 1,
+     "why": "With capability doubling in months, a weakness in the current model may already be gone in the next one. Testing a newer model on the failing cases takes days. Three months of custom work is only worth it if that test fails."
+    }
+   ],
+   "practice": "Draw a line across a page and mark 1956, 2012, 2017 and 2022. Under each, write one sentence from memory on what changed. Then add two marks of your own: the month you first used a chat assistant for real work, and the month your own product shipped its most recent AI feature.",
+   "deeper": [
+    {
+     "label": "METR: Q4 2026 capability update",
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "x": "The source of the task length numbers, with its own cautions"
+    },
+    {
+     "label": "Attention Is All You Need (2017)",
+     "url": "https://arxiv.org/abs/1706.03762",
+     "x": "The transformer paper. Read the first page for the idea, skip the math"
+    },
+    {
+     "label": "Stanford AI Index",
+     "url": "https://hai.stanford.edu/ai-index",
+     "x": "The yearly reference report on the state of the field"
+    }
+   ]
+  },
+  {
+   "id": "a01-l3",
+   "big": "As of December 2026 the best models read and write at expert level, write much of the code in some teams and work alone for hours. They are unreliable on long tasks and weak where judgment has no clear check.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "What models can do changes every few months, so this lesson is a snapshot with a date on it. Read it for the shape, not the scores: which kinds of work are solid, which are new, and which still fail. For the latest names and numbers, see [AI right now](#/p/ai-now)."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "What the best models can do, December 2026",
+     "cap": "Green: dependable enough to build on, with checks. Amber: works in places, test it on your own case",
+     "xs": [
+      "Takes it in",
+      "Produces it",
+      "Where it stands"
+     ],
+     "ys": [
+      "Text",
+      "Code",
+      "Images",
+      "Audio and voice",
+      "Video",
+      "Using a computer",
+      "Long tasks"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes. Over half a million words at once",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "The strongest area. Expert-level reading and drafting",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Yes. Whole projects",
+        "tone": "good"
+       },
+       {
+        "x": "Yes, and it runs and tests what it wrote",
+        "tone": "good"
+       },
+       {
+        "x": "The most mature use. Models carry out multi-hour coding tasks on their own",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Yes. Photos, scans, charts, screenshots",
+        "tone": "good"
+       },
+       {
+        "x": "Through separate image models",
+        "tone": "warn"
+       },
+       {
+        "x": "Reading is strong. Making pictures is a different product",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Some model families only",
+        "tone": "warn"
+       },
+       {
+        "x": "Through separate voice models",
+        "tone": "warn"
+       },
+       {
+        "x": "Live voice works. Check each model: not all of them hear audio",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Some model families only",
+        "tone": "warn"
+       },
+       {
+        "x": "Short clips, from separate models",
+        "tone": "warn"
+       },
+       {
+        "x": "Early. Clips of seconds, not minutes",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Yes. Screenshots of the screen",
+        "tone": "good"
+       },
+       {
+        "x": "Yes. Clicks and keystrokes",
+        "tone": "good"
+       },
+       {
+        "x": "Passed the human score on short tasks in early 2026. On tasks of an hour or more, marked all-or-nothing, the best score Epoch AI records is 31%",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Yes. A goal in plain words",
+        "tone": "good"
+       },
+       {
+        "x": "Hours of work with no person involved",
+        "tone": "good"
+       },
+       {
+        "x": "About 40 hours at a coin-flip success rate. Far shorter if it must be right four times in five",
+        "tone": "warn"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Notice how much greener the first column is than the last. Models take in far more than they can dependably do. A model that accepts more than text is called [[multimodal-model|multimodal]], and the inputs differ from lab to lab. A model that chooses its own steps until a job is done is called an [[agent]]."
+    },
+    {
+     "t": "h",
+     "x": "Measured progress"
+    },
+    {
+     "t": "p",
+     "x": "How does anyone know this? Through [[benchmark|benchmarks]]: public tests that many models sit. One score means little. The movement over time means a lot."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Five public tests: first score and latest score",
+     "cap": "Compare the two bars inside a pair, never one test with another: each test has its own tasks and scoring. Names, dates and sources are in the table below",
+     "fmt": "pct0",
+     "xname": "Test",
+     "cats": [
+      "Office work",
+      "New puzzles",
+      "Using a computer",
+      "Hard math",
+      "Expert exam"
+     ],
+     "series": [
+      {
+       "name": "First score on record",
+       "tone": "a",
+       "vals": [
+        0.123,
+        0.065,
+        0.149,
+        0.007,
+        0.08
+       ]
+      },
+      {
+       "name": "Latest score on record",
+       "tone": "b",
+       "vals": [
+        0.849,
+        0.958,
+        0.721,
+        0.951,
+        0.548
+       ]
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Test",
+      "What it asks",
+      "First",
+      "Latest"
+     ],
+     "rows": [
+      [
+       "GDPval (office work)",
+       "Real work tasks from 44 occupations, judged blind against a professional's version",
+       "12%, late 2024",
+       "85%, April 2026"
+      ],
+      [
+       "ARC-AGI-2 (new puzzles)",
+       "Abstract puzzles meant to be new to the model",
+       "7%, April 2025",
+       "96%, November 2026"
+      ],
+      [
+       "OSWorld (using a computer)",
+       "Tasks done by operating a computer. People score 72%",
+       "15%, October 2024",
+       "72%, February 2026"
+      ],
+      [
+       "FrontierMath, tiers 1 to 3",
+       "Hard math problems, one step below its research-level top tier",
+       "1%, April 2024",
+       "95%, November 2026"
+      ],
+      [
+       "Humanity's Last Exam",
+       "Very hard exam questions, answered without tools",
+       "8%, December 2024",
+       "55%, September 2026"
+      ]
+     ],
+     "note": "As of December 2026. Dates are the release dates of the models that scored. Scores are from Epoch AI's data, except the latest GDPval score (OpenAI) and the first OSWorld score (Anthropic). Each is the share of tasks done right, except GDPval, which counts how often the model's work wins or ties against the professional's. The OSWorld pair is the original test, since replaced by harder versions."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Tests wear out",
+     "x": "When the best models all score near the top, a test stops telling them apart. That is [[benchmark-saturation|saturation]]. A well-known coding test, SWE-bench Verified, opened in August 2024, when the model of the day scored 33%. OpenAI stopped reporting it in February 2026, partly because models had seen its problems during training. Treat any single headline score with care."
+    },
+    {
+     "t": "h",
+     "x": "The catch: half the time is not most of the time"
+    },
+    {
+     "t": "p",
+     "x": "The headline figure for long tasks is the length a model finishes half the time. Ask for four successes in five and the length drops sharply. For any work that runs with nobody watching, the second number is the one to plan around."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "The same models, held to two standards",
+     "cap": "Task length in hours of skilled human work, from METR's Time Horizon 1.1 series. Models released August 2025 to February 2026. Error ranges are wide: the half-the-time figure for Claude Opus 4.6 could be anywhere from 5 to 61 hours",
+     "fmt": "hrs",
+     "xname": "Model",
+     "cats": [
+      "GPT-5",
+      "Claude Opus 4.5",
+      "GPT-5.2",
+      "Claude Opus 4.6"
+     ],
+     "series": [
+      {
+       "name": "Succeeds half the time",
+       "tone": "a",
+       "vals": [
+        3.4,
+        4.9,
+        5.9,
+        12.0
+       ]
+      },
+      {
+       "name": "Succeeds four times in five",
+       "tone": "b",
+       "vals": [
+        0.6,
+        0.8,
+        1.1,
+        1.2
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Where they still fail"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Strong now, weak still",
+     "cap": "As of December 2026. The right column is where products most need a person or a check",
+     "cols": [
+      {
+       "h": "Dependable with checks",
+       "tone": "a",
+       "items": [
+        "Reading, summarizing and drafting text",
+        "Writing and fixing code where tests can check the result",
+        "Pulling fields out of documents and images",
+        "Any task with a clear right answer and fast feedback"
+       ]
+      },
+      {
+       "h": "Still weak",
+       "tone": "d",
+       "items": [
+        "Judgment calls with no clear check. METR finds agents judge worse than human experts there",
+        "Getting a long task right every time, not half the time",
+        "Explaining themselves. A model's written reasoning is not a full record of what it did",
+        "Grading other AI work. AI judges score it higher than people do",
+        "Anything that happened after their training data ends, the training cutoff, unless they are given a search tool",
+        "Physical work. Robots are still mostly pilots and demonstrations"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The long-task numbers, with their error bars",
+     "x": "As of December 2026, METR's latest report, dated November 20, covers models released up to September 2026 and adds a harder set of tasks than the chart above uses. It puts the best two, GPT-6 Astra and Claude Opus 5.5, at about 40 and 39 hours on the half-the-time standard, with error ranges of 13 to 2,645 hours and 12 to 1,253 hours. On the new, harder tasks alone, GPT-6 Astra's four-in-five figure is about 5.4 hours."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions before you hand a task to a model",
+     "x": "Can the result be checked, by a test, a total or a second source? How long is the task, and what success rate do you need? What does one wrong answer cost? Models earn their place fastest where the answer can be checked and a person reviews the exceptions. Then test on your own documents: a public score only tells you where to look. The uneven shape of all this has a name, the [[jagged-frontier|jagged frontier]]."
+    }
+   ],
+   "terms": [
+    "benchmark",
+    "benchmark-saturation",
+    "multimodal-model",
+    "computer-use",
+    "coding-agent",
+    "task-time-horizon",
+    "jagged-frontier",
+    "training-cutoff",
+    "agent"
+   ],
+   "quiz": [
+    {
+     "q": "A customer wants your product to work from recorded phone calls. Using the map, what do you check first?",
+     "choices": [
+      "Nothing: every model hears audio",
+      "Whether the model family you use takes audio in, or whether you need a speech-to-text step first",
+      "Whether the model can make video",
+      "Whether the calls are shorter than 40 hours"
+     ],
+     "answer": 1,
+     "why": "The audio row is amber in the first column: only some model families take audio directly. If yours does not, you add a step that turns speech into text. Assuming every model hears audio is the tempting mistake."
+    },
+    {
+     "q": "A model finishes 12-hour tasks half the time and 1-hour tasks four times in five. You want it to run a 3-hour job overnight with nobody watching, and a failure is costly. What is the sound plan?",
+     "choices": [
+      "Run it: 3 hours is well under 12",
+      "Wait for a model with a 40-hour figure",
+      "Break the job into steps of under an hour, with a check after each",
+      "Run it twice and keep the first answer"
+     ],
+     "answer": 2,
+     "why": "The 12-hour figure is a coin flip. At the four-in-five standard this model is good for about an hour, so a 3-hour job will often fail. Short steps with a check between them keep each piece inside what the model does dependably."
+    },
+    {
+     "q": "Five top models are tied at 98.5% on a puzzle test. What does that tell you about which one to choose?",
+     "choices": [
+      "Nothing. The test is used up and no longer separates them",
+      "They are equally good at your task",
+      "Pick the newest one",
+      "Puzzle skill predicts document skill"
+     ],
+     "answer": 0,
+     "why": "A saturated test cannot rank the models that have maxed it out, and it says nothing about your own task. Equal scores on one test do not mean equal results on your documents."
+    },
+    {
+     "q": "Which of these Quillbay jobs is the weakest fit for a model working alone?",
+     "choices": [
+      "Pulling the wage figure from a W-2",
+      "Checking that a statement's lines add up to its total",
+      "Drafting a reminder about three missing documents",
+      "Deciding whether a client's unusual explanation for a missing form is believable"
+     ],
+     "answer": 3,
+     "why": "The first three have a clear right answer or a cheap check. The last is a judgment call with no test to confirm it, which is exactly where models are still weaker than experienced people."
+    }
+   ],
+   "practice": "Pick one task from your own product or your own week. Write three lines: how its result can be checked, how long it takes a skilled person, and what one wrong answer costs. Then place it on the map: which row is it in, and is that row green or amber?",
+   "deeper": [
+    {
+     "label": "Epoch AI: benchmarks hub",
+     "url": "https://epoch.ai/benchmarks",
+     "x": "Scores over time for the tests in this lesson, with data files"
+    },
+    {
+     "label": "METR: Q4 2026 capability update",
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "x": "Long-task measurements and where models still fall short"
+    },
+    {
+     "label": "ARC Prize leaderboard",
+     "url": "https://arcprize.org/leaderboard",
+     "x": "A live example of a test filling up"
+    }
+   ]
+  },
+  {
+   "id": "a01-l4",
+   "big": "AI is built in layers: chips, data centers, clouds, labs, models, apps. A handful of labs make the models. Most companies, yours included, sit at the top and rent everything underneath.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "When Quillbay's reader looks at a W-2, the work is not done on Quillbay's own servers. A request leaves for another company, runs on chips in a third company's building, and an answer comes back. To judge any AI product, including your own, you need to know who owns each layer under it."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "One document, three companies",
+     "cap": "The lab's API (application programming interface) is the doorway one program uses to ask another for work",
+     "actors": [
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      },
+      {
+       "id": "l",
+       "h": "The lab's API",
+       "tone": "b"
+      },
+      {
+       "id": "d",
+       "h": "Cloud data center",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "q",
+       "to": "l",
+       "x": "Four page images and a question: what document is this?"
+      },
+      {
+       "from": "l",
+       "to": "d",
+       "x": "Run the model on these 8,000 tokens"
+      },
+      {
+       "from": "d",
+       "x": "AI chips in the building do the arithmetic"
+      },
+      {
+       "from": "d",
+       "to": "l",
+       "x": "400 tokens of answer",
+       "dash": true
+      },
+      {
+       "from": "l",
+       "to": "q",
+       "x": "A W-2, with these fields. Charged by the token",
+       "dash": true
+      },
+      {
+       "from": "q",
+       "x": "Check the fields and tick the client's checklist"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "The AI stack, top to bottom",
+     "cap": "As of December 2026. Money flows down: each layer pays the one below it",
+     "top": "What people touch",
+     "bottom": "What it all runs on",
+     "layers": [
+      {
+       "h": "Apps",
+       "x": "ChatGPT, Claude, the Gemini app, coding tools, and products like Quillbay that call a model",
+       "tone": "a"
+      },
+      {
+       "h": "Models",
+       "x": "The trained files: Claude, DeepSeek, Gemini, GPT, Grok, Mistral, Muse, Qwen and others",
+       "tone": "b"
+      },
+      {
+       "h": "Labs",
+       "x": "The companies that train them: Alibaba, Anthropic, DeepSeek, Google DeepMind, Meta, Mistral, OpenAI, xAI",
+       "tone": "b"
+      },
+      {
+       "h": "Clouds",
+       "x": "Rent out the computing: Amazon Web Services, Microsoft Azure, Google Cloud, Oracle",
+       "tone": "c"
+      },
+      {
+       "h": "Data centers",
+       "x": "Buildings full of chips, with power and cooling. Sized by the electricity they draw",
+       "tone": "c"
+      },
+      {
+       "h": "Chips",
+       "x": "Mostly Nvidia's graphics chips, plus custom chips from Google, Amazon, Microsoft and Meta",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Some companies span several layers. Google designs chips, runs a cloud, trains Gemini and ships apps. Amazon and Microsoft run clouds, design chips and own stakes in labs. The [[frontier-lab|frontier labs]], the few that train the most capable models, are few for a reason: one lab's bill for [[ai-compute|computing power]] now runs to billions of dollars a quarter."
+    },
+    {
+     "t": "h",
+     "x": "The labs"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Lab",
+      "Models",
+      "Known for",
+      "Can you download the model?"
+     ],
+     "rows": [
+      [
+       "Alibaba, China",
+       "Qwen",
+       "Small open models that run on a laptop",
+       "Small models yes. Newest flagship no, as reported"
+      ],
+      [
+       "Anthropic",
+       "Claude",
+       "Claude Code, a widely used coding tool. Most of its revenue is billed by usage",
+       "No"
+      ],
+      [
+       "DeepSeek, China",
+       "DeepSeek",
+       "Open models at low prices",
+       "Yes. Its top model is under the permissive MIT license"
+      ],
+      [
+       "Google DeepMind",
+       "Gemini",
+       "Models that take text, images, audio and video. Built into Google Search",
+       "No. Its smaller Gemma family is open"
+      ],
+      [
+       "Meta",
+       "Muse",
+       "The newest entrant at the top tier, in 2026. Its apps reach 3.64 billion people a day",
+       "Muse Spark Open yes, under Meta's own license. For its top model, not stated"
+      ],
+      [
+       "Mistral, France",
+       "Mistral",
+       "Publishes the weights of its flagship model",
+       "Yes, under its own license"
+      ],
+      [
+       "OpenAI",
+       "GPT",
+       "ChatGPT: 900 million weekly users as of February 2026",
+       "No, apart from two open models from August 2025"
+      ],
+      [
+       "xAI, inside SpaceX",
+       "Grok",
+       "Merged into SpaceX in 2026, which also bought the coding tool Cursor",
+       "None listed"
+      ]
+     ],
+     "note": "As of December 2026, in alphabetical order. Each lab's current models and prices are in the module called The industry."
+    },
+    {
+     "t": "h",
+     "x": "Open or closed"
+    },
+    {
+     "t": "p",
+     "x": "A [[closed-model|closed model]] stays on the lab's machines and you reach it over the internet. An [[open-weight-model|open-weight model]] is a file you can download and run yourself, or rent from any hosting company. The weights are the model's numbers. Open does not always mean free to use any way you like: each model comes with a license."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two ways to get a model",
+     "cap": "Most products start on the left. Banks and other regulated buyers sometimes ask about the right",
+     "cols": [
+      {
+       "h": "Closed: rent access",
+       "tone": "b",
+       "items": [
+        "You send requests to the lab or to a partner cloud",
+        "As of December 2026 the highest-scoring models are all closed",
+        "Nothing to run yourself. Billed by the token",
+        "The lab can change the price or retire the model"
+       ]
+      },
+      {
+       "h": "Open-weight: take the file",
+       "tone": "a",
+       "items": [
+        "You download the model and run it on your own machines, or rent it from a host",
+        "Your data need not leave your own network",
+        "You carry the chips, the setup and the upkeep",
+        "Licenses differ. Some limit reselling the model as a service"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Best closed and best open models on one index",
+     "cap": "Artificial Analysis Intelligence Index, an independent score that combines nine tests, read on December 10, 2026. The index was rebuilt in October 2026, so this gap cannot be compared with older ones",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "Claude Fable 5.2",
+       "v": 65,
+       "note": "Closed",
+       "tone": "b"
+      },
+      {
+       "label": "GPT-6.2 Astra",
+       "v": 62,
+       "note": "Closed",
+       "tone": "b"
+      },
+      {
+       "label": "Gemini 4 Neon",
+       "v": 62,
+       "note": "Closed",
+       "tone": "b"
+      },
+      {
+       "label": "Kimi K3.1 Pro",
+       "v": 47,
+       "note": "Open-weight, from Moonshot AI in China",
+       "tone": "a"
+      },
+      {
+       "label": "Amazon Ergo",
+       "v": 38,
+       "note": "Open-weight",
+       "tone": "a"
+      },
+      {
+       "label": "Tencent Hy4",
+       "v": 35,
+       "note": "Open-weight",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Nobody leads on everything",
+     "x": "As of December 2026, no single lab is ahead across the board. On Epoch AI's combined index the top five models come from three labs and sit within four points of each other, with overlapping error ranges. On a board built from people's votes, the top eight are within 25 points. The name in first place changed several times during 2026."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Know what is under you",
+     "x": "You build at the top of the stack and rent the rest. That is the right place for a small company, and it comes with [[provider-dependence|provider dependence]]. For your own product, and for any AI vendor you buy from, be able to answer four things. Whose model is it? Where does it run? What does the contract say about our data? What happens the day that model is retired or repriced?"
+    }
+   ],
+   "terms": [
+    "ai-stack",
+    "frontier-lab",
+    "model-provider",
+    "closed-model",
+    "open-weight-model",
+    "ai-chip",
+    "ai-data-centre",
+    "hyperscaler",
+    "api",
+    "provider-dependence"
+   ],
+   "quiz": [
+    {
+     "q": "In the three-company picture, which layers of the stack does Quillbay itself own?",
+     "choices": [
+      "Apps and models",
+      "Apps only",
+      "Apps, models and clouds",
+      "All of them, because it pays for them"
+     ],
+     "answer": 1,
+     "why": "Quillbay wrote the app. The model belongs to the lab, and the chips and buildings to a cloud. Paying for a layer is renting it, not owning it, and the owner sets the price and the terms."
+    },
+    {
+     "q": "Harlow Regional Bank says no customer document may leave the bank's own network. Which kind of model makes that possible?",
+     "choices": [
+      "A closed model called over the internet",
+      "Any model, as long as the request is encrypted",
+      "An open-weight model run on machines inside the bank's network",
+      "The newest top-tier model"
+     ],
+     "answer": 2,
+     "why": "Only a model you hold as a file can run entirely inside a network you control. Encryption protects the request on its way, but the document still arrives on another company's machines."
+    },
+    {
+     "q": "On the index chart the best closed model scores 65 and the best open-weight model scores 47. What is a fair reading?",
+     "choices": [
+      "Open models are useless",
+      "Open models will catch up next year",
+      "The gap is exact and permanent",
+      "On this index and this date, the best downloadable model trails the best hosted ones. Whether that matters depends on your task"
+     ],
+     "answer": 3,
+     "why": "The chart is one index on one date, and the index itself was rebuilt in October 2026. It supports no forecast. A model that trails on a general index can still be good enough for a narrow job such as naming documents."
+    },
+    {
+     "q": "A startup plans to download an open-weight model that has a custom license and sell access to it as a hosted service. What must it do first?",
+     "choices": [
+      "Read the license: some require a separate commercial deal for exactly that",
+      "Nothing. Open means free for any use",
+      "Rename the model",
+      "Ask a cloud company for permission"
+     ],
+     "answer": 0,
+     "why": "Open weights are not the same as open source. The usual custom condition lets you run the model inside your own product but asks for a commercial license if you resell it as a hosted service. Mistral's license says so directly."
+    }
+   ],
+   "practice": "Take one AI product your company uses or sells. Draw the six layers of the stack and write a name on each: the app, the model, the lab, the cloud, and as far down as you can find out. Circle every layer where you could not find the name, then look it up or ask the vendor.",
+   "deeper": [
+    {
+     "label": "Artificial Analysis: model leaderboard",
+     "url": "https://artificialanalysis.ai/leaderboards/models",
+     "x": "Live rankings of closed and open models by capability, speed and price"
+    },
+    {
+     "label": "Epoch AI",
+     "url": "https://epoch.ai/",
+     "x": "Charts and data on models, chips and data centers"
+    }
+   ]
+  },
+  {
+   "id": "a01-l5",
+   "big": "You cannot read everything about AI and you do not need to. Read the makers' own pages, check their claims against independent measurers, and test what matters on your own cases. Thirty minutes a week is enough.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In November 2026 three labs released new top models within nine days. Each came with charts showing it ahead. A founder who chased every post that month got nothing built. A founder who ignored them all missed two price cuts. You need a filter."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "Where to look, in order of trust",
+     "cap": "Start at the top. Use the bottom layer only as a pointer to one of the layers above it",
+     "top": "Trust most",
+     "bottom": "Trust least",
+     "layers": [
+      {
+       "h": "The maker's own pages",
+       "x": "Release notes, pricing pages, model documentation, company filings. Exactly what shipped, on what date, at what price",
+       "tone": "a"
+      },
+      {
+       "h": "Independent measurers",
+       "x": "METR, Epoch AI, Artificial Analysis, the Stanford AI Index. They test or count without selling a model",
+       "tone": "b"
+      },
+      {
+       "h": "Hands-on writers",
+       "x": "People who try each release and show their work: Simon Willison's weblog, Import AI, The Batch, Latent Space",
+       "tone": "c"
+      },
+      {
+       "h": "Headlines and social posts",
+       "x": "Fast and loud. Never the fact itself",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The top layer is the [[primary-source|primary source]]: the page written by whoever did the thing. It leans toward its author, and it is still the only place where dates, prices and terms are exact. The layers below it tell you how far to believe the claims."
+    },
+    {
+     "t": "h",
+     "x": "How to read a model release"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "One release, read line by line",
+     "cap": "Every lab's release carries these same lines. Read the facts first, treat the claims as claims, and never skip the small print",
+     "doc": "Claude Fable 5.2 release",
+     "sub": "Anthropic, November 9, 2026",
+     "fmt": "text",
+     "rows": [
+      {
+       "sec": "The facts"
+      },
+      {
+       "label": "Name and tier",
+       "v": "Fable 5.2, top tier",
+       "note": "Where it sits on the lab's ladder. A top-tier release rarely changes a product built on a cheaper tier"
+      },
+      {
+       "label": "Price per million tokens",
+       "v": "$8 in, $40 out",
+       "note": "Down from $10 and $50. A price change always deserves five minutes of arithmetic",
+       "hl": true,
+       "tone": "a"
+      },
+      {
+       "label": "Context window",
+       "v": "1 million tokens",
+       "note": "How much it can read at once: over half a million words"
+      },
+      {
+       "label": "Takes in, puts out",
+       "v": "Text and images in, text out",
+       "note": "Check this against what your product feeds it"
+      },
+      {
+       "label": "Knowledge cutoff",
+       "v": "June 2026",
+       "note": "It knows nothing after this date unless it is given a search tool"
+      },
+      {
+       "sec": "The claims"
+      },
+      {
+       "label": "Test scores",
+       "v": "49.1% on a coding test",
+       "note": "The lab chose which tests to show and ran them itself. Wait for an outside measurer",
+       "tone": "warn"
+      },
+      {
+       "label": "Demonstration",
+       "v": "Eight days of nonstop work",
+       "note": "One experiment by the maker, repeated by nobody. Interesting, not evidence",
+       "tone": "warn"
+      },
+      {
+       "sec": "The small print"
+      },
+      {
+       "label": "Safety testing",
+       "v": "Outside testers before release",
+       "note": "Here the UK AI Security Institute and METR. Filters block some cyber and biology requests"
+      },
+      {
+       "label": "Who can use it",
+       "v": "Everyone",
+       "note": "A twin model without those filters goes only to organizations the lab has verified"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Release",
+      "Date",
+      "Price in / out",
+      "Reads at once"
+     ],
+     "rows": [
+      [
+       "Claude Fable 5.2, Anthropic",
+       "November 9, 2026",
+       "$8 / $40",
+       "1 million tokens"
+      ],
+      [
+       "Gemini 4 Carbon, Google",
+       "November 10, 2026",
+       "$4 / $20",
+       "1.05 million tokens"
+      ],
+      [
+       "GPT-6.2 Astra, OpenAI",
+       "November 17, 2026",
+       "$8 / $40",
+       "1.05 million tokens"
+      ]
+     ],
+     "note": "The same four lines pulled from three top-tier releases in one month, in date order. List prices in US dollars per million tokens. The GPT-6.2 Astra price is for requests of up to 272,000 input tokens."
+    },
+    {
+     "t": "h",
+     "x": "Signal or noise"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Two questions sort any piece of AI news",
+     "cap": "Most news lands in the right-hand column. Your time belongs in the left",
+     "xs": [
+      "Changes what you can build, or what it costs",
+      "Changes neither"
+     ],
+     "ys": [
+      "A plain fact, or measured by an outsider",
+      "Claimed by the maker or a commentator"
+     ],
+     "xlabel": "Does it matter to your product?",
+     "ylabel": "Who says so?",
+     "cells": [
+      [
+       {
+        "x": "Act. A price cut on your tier, a retirement date, a new kind of input, an independent result on work like yours",
+        "tone": "good"
+       },
+       {
+        "x": "Note it and move on. Leaders trading places inside the margin of error",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Test it yourself this week, on your own cases",
+        "tone": "warn"
+       },
+       {
+        "x": "Skip. Demo videos, predictions, funding rumors",
+        "tone": "n"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Most AI news fails both questions. A model taking first place on a leaderboard by a few points, when the top eight sit within 25 points of each other, changes nothing you would build."
+    },
+    {
+     "t": "h",
+     "x": "Thirty minutes a week"
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "A weekly routine in four parts",
+     "cap": "An example split. The last ten minutes are the ones that change decisions",
+     "fmt": "mins",
+     "totalLabel": "Each week",
+     "segs": [
+      {
+       "label": "Release notes and pricing page of the lab you build on",
+       "v": 5,
+       "tone": "a"
+      },
+      {
+       "label": "One hands-on writer",
+       "v": 10,
+       "tone": "c"
+      },
+      {
+       "label": "One data site",
+       "v": 5,
+       "tone": "b"
+      },
+      {
+       "label": "Run one new thing against your own saved cases",
+       "v": 10,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The routine has one rule: end by doing, not by reading. Keep a small folder of your own hard cases, ten real documents or questions, and run anything interesting against them."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Retirement dates are in the notes too",
+     "x": "As of December 2026: Google's Gemini 4 Argon became generally available on October 13, 2026, and can no longer be picked in Google AI Studio after December 15. OpenAI's release notes give December 23, 2026 as the day two GPT-5.6 models leave ChatGPT. A model you adopt in the autumn can be on its way out by winter."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for every piece of AI news",
+     "x": "Does it change what we can build? Does it change what it costs us? Does it change our risk, such as a retirement date or new contract terms? If all three answers are no, it can wait. If any is yes, spend this week's ten test minutes on it, then write one line in a shared note so the decision is not made twice."
+    }
+   ],
+   "terms": [
+    "primary-source",
+    "benchmark",
+    "system-card",
+    "model-tier",
+    "token-pricing",
+    "context-window",
+    "training-cutoff",
+    "model-deprecation",
+    "test-case"
+   ],
+   "quiz": [
+    {
+     "q": "A release post says the new model scores 49% on a coding test, ahead of two rivals. What is the best next step?",
+     "choices": [
+      "Switch your product to it today",
+      "Look for the same test run by an independent measurer, and try the model on your own cases",
+      "Ignore it: lab posts are always false",
+      "Wait a year"
+     ],
+     "answer": 1,
+     "why": "The score is a maker's claim on a test the maker chose. It may well be true, and it still says little about your task. An outside measurement and ten minutes on your own cases turn a claim into something you can act on."
+    },
+    {
+     "q": "A headline says a model takes first place on a chat leaderboard by 6 points. The top eight models sit within 25 points of each other. Where does this land on the two-question grid?",
+     "choices": [
+      "Act now",
+      "Test it this week",
+      "Note it and move on",
+      "Call your provider"
+     ],
+     "answer": 2,
+     "why": "It is measured by an outsider, but a 6-point move inside a 25-point pack is within the noise and changes nothing you can build or what it costs. That is the top right box."
+    },
+    {
+     "q": "Your provider's release notes list a retirement date, eight weeks away, for the model Quillbay's reader runs on. What kind of news is this?",
+     "choices": [
+      "Noise: it is not a new model",
+      "A maker's claim that needs checking",
+      "Marketing",
+      "A plain fact that changes your risk: plan and test the move now"
+     ],
+     "answer": 3,
+     "why": "A retirement date is a primary-source fact with a deadline. It lands in the top left box. Treating it as noise because nothing new launched is how products break on a known date."
+    },
+    {
+     "q": "You have 30 minutes and four possible uses for them. Which one should you protect?",
+     "choices": [
+      "Running one new release against your own saved hard cases",
+      "Scrolling a social feed for opinions",
+      "Watching a launch video",
+      "Reading predictions about next year"
+     ],
+     "answer": 0,
+     "why": "Only a test on your own cases tells you whether something matters to your product. The other three are the bottom layer of the trust stack and the bottom right of the grid."
+    }
+   ],
+   "practice": "Set the routine up once. Bookmark the release notes and the pricing page of the model provider your product uses, one writer from this lesson and one data site. Put a 30-minute block in your calendar at the same time each week. Save ten real hard cases from your product in one folder to test against.",
+   "deeper": [
+    {
+     "label": "Simon Willison's Weblog",
+     "url": "https://simonwillison.net/",
+     "x": "Daily hands-on notes on every notable model release, by an independent engineer"
+    },
+    {
+     "label": "Epoch AI",
+     "url": "https://epoch.ai/",
+     "x": "Free charts and data to check claims against"
+    },
+    {
+     "label": "The Batch",
+     "url": "https://www.deeplearning.ai/the-batch/",
+     "x": "A weekly news summary with a short note on why each story matters"
+    }
+   ]
+  }
+ ]
+}

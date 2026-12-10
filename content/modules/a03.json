@@ -1,0 +1,1446 @@
+{
+ "id": "a03",
+ "viz": {
+  "kind": "stack",
+  "title": "Neural networks, from one unit up",
+  "cap": "Four lessons. Each one builds on the one above it",
+  "top": "Smallest part",
+  "bottom": "Whole families of models",
+  "layers": [
+   {
+    "h": "One neuron",
+    "x": "Lesson 1: a weighted sum, a bias and a simple rule",
+    "tone": "b"
+   },
+   {
+    "h": "Layers",
+    "x": "Lesson 2: neurons stacked so that features build on features",
+    "tone": "a"
+   },
+   {
+    "h": "Learning",
+    "x": "Lesson 3: blame passed backwards, on chips built for the work",
+    "tone": "d"
+   },
+   {
+    "h": "Kinds of network",
+    "x": "Lesson 4: four designs, and why the transformer took over",
+    "tone": "c"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a03-l1",
+   "big": "A neuron multiplies each input by a weight, adds them up with a bias, and passes the total through a simple rule. That is one tiny decision. A neural network is a very large number of them.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The word neuron sounds like biology. It is arithmetic you could do on the back of an envelope. Once you can work one neuron by hand, nothing inside a [[neural-network|neural network]] is a different kind of thing. There is only far more of it."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "What one neuron does",
+     "cap": "Five boxes, always the same. Only the numbers differ from one neuron to the next",
+     "nodes": [
+      {
+       "h": "Inputs",
+       "x": "A few numbers arrive",
+       "tone": "b"
+      },
+      {
+       "h": "Weigh",
+       "x": "Multiply each by its own weight",
+       "tone": "a"
+      },
+      {
+       "h": "Add",
+       "x": "Sum the results and add the bias",
+       "tone": "a"
+      },
+      {
+       "h": "Activate",
+       "x": "Pass the sum through one simple rule",
+       "tone": "c"
+      },
+      {
+       "h": "Output",
+       "x": "One number leaves",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[neuron]] holds one [[weight]] for each input and one extra number, the [[bias-term|bias]]. The weights say how much each input counts. The bias is a starting lean, for or against. The rule at the end is the [[activation-function|activation function]]."
+    },
+    {
+     "t": "h",
+     "x": "A neuron that spots a W-2"
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "The W-2 neuron reads a real W-2",
+     "cap": "Example weights. Each input is 1 if that clue is on the page and 0 if not. The sum is above zero, so the neuron fires",
+     "parts": [
+      {
+       "h": "Title words",
+       "x": "Found: 1 × 2.0",
+       "v": 2,
+       "tone": "a",
+       "fmt": "sig1"
+      },
+      {
+       "h": "Grid of boxes",
+       "x": "Found: 1 × 1.5",
+       "v": 1.5,
+       "op": "+",
+       "tone": "a",
+       "fmt": "sig1"
+      },
+      {
+       "h": "Running balance",
+       "x": "Not found: 0 × -3.0",
+       "v": 0,
+       "op": "+",
+       "tone": "d",
+       "fmt": "sig1"
+      },
+      {
+       "h": "Bias",
+       "x": "Added every time",
+       "v": -2.5,
+       "op": "+",
+       "tone": "n",
+       "fmt": "sig1"
+      }
+     ],
+     "result": {
+      "h": "Weighted sum",
+      "x": "Above zero, so it fires",
+      "v": 1,
+      "fmt": "sig1"
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "What the three weights say",
+     "cap": "Example. A weight above zero is evidence for. A weight below zero is evidence against, drawn to the left. The length is how much the clue counts",
+     "fmt": "sig1",
+     "items": [
+      {
+       "label": "Title words: Wage and Tax Statement",
+       "v": 2,
+       "tone": "a"
+      },
+      {
+       "label": "A grid of numbered boxes",
+       "v": 1.5,
+       "tone": "a"
+      },
+      {
+       "label": "A running daily balance",
+       "v": -3,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Nobody typed these weights. Training found them, by the nudging of the last module. A large weight means the clue matters a lot to this neuron. A weight near zero means the neuron ignores it. The bias of -2.5 sets the bar: no single clue is enough, so the neuron needs two before it fires."
+    },
+    {
+     "t": "calc",
+     "title": "Change the page and the bar",
+     "x": "Set each clue to 1 if it is on the page and 0 if not. Then move the bias",
+     "inputs": [
+      {
+       "id": "a",
+       "label": "Title words found",
+       "v": 1,
+       "fmt": "num",
+       "min": 0,
+       "max": 1,
+       "step": 1
+      },
+      {
+       "id": "b",
+       "label": "Grid of boxes found",
+       "v": 1,
+       "fmt": "num",
+       "min": 0,
+       "max": 1,
+       "step": 1
+      },
+      {
+       "id": "c",
+       "label": "Running balance found",
+       "v": 0,
+       "fmt": "num",
+       "min": 0,
+       "max": 1,
+       "step": 1
+      },
+      {
+       "id": "bias",
+       "label": "Bias",
+       "v": -2.5,
+       "fmt": "sig1",
+       "min": -4,
+       "max": 0,
+       "step": 0.5,
+       "hint": "Closer to zero makes the neuron easier to fire"
+      }
+     ],
+     "outs": [
+      {
+       "id": "ev",
+       "label": "Evidence: each clue times its weight",
+       "f": "2*a+1.5*b-3*c",
+       "fmt": "sig1",
+       "show": "The weights are 2.0, 1.5 and -3.0",
+       "expect": 3.5
+      },
+      {
+       "id": "s",
+       "label": "Weighted sum: evidence plus bias",
+       "f": "ev+bias",
+       "fmt": "sig1",
+       "show": "Zero or more, and the step rule fires",
+       "expect": 1
+      },
+      {
+       "label": "Output of the step rule",
+       "f": "if(s>=0,1,0)",
+       "fmt": "num",
+       "key": true,
+       "expect": 1,
+       "test": {
+        "op": ">=",
+        "v": 1,
+        "pass": "Fires: this looks like a W-2",
+        "fail": "Stays off: not a W-2"
+       }
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The rule at the end"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Rule",
+      "What it does to the sum",
+      "Sum of -2",
+      "Sum of 0.8",
+      "Sum of 2.5"
+     ],
+     "rows": [
+      [
+       "Step",
+       "0 below zero, 1 from zero up",
+       "0",
+       "1",
+       "1"
+      ],
+      [
+       "ReLU (rectified linear unit)",
+       "0 below zero, the sum itself above",
+       "0",
+       "0.8",
+       "2.5"
+      ],
+      [
+       "Sigmoid",
+       "Squeezes any sum to between 0 and 1",
+       "0.12",
+       "0.69",
+       "0.92"
+      ]
+     ],
+     "note": "Sigmoid values are rounded. The W-2 neuron above uses the step rule."
+    },
+    {
+     "t": "p",
+     "x": "Without this rule, stacking neurons would gain nothing: sums of sums are still only sums. The bend in the rule is what lets many neurons together follow patterns that are not straight lines."
+    },
+    {
+     "t": "p",
+     "x": "The simulator below has three inputs, a weight for each, a bias, and a choice of step, ReLU or sigmoid. Its inputs can sit anywhere from 0 to 1, not only off or on. It opens at a weighted sum of 0.8, the middle column of the table. Switch the rule and watch the same sum come out three ways."
+    },
+    {
+     "t": "widget",
+     "name": "neuron"
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "From 4 numbers to billions",
+     "x": "The W-2 neuron has 4 adjustable numbers, or [[parameter|parameters]]. The 2017 research model that introduced the transformer, the design behind today's language models, had 65 million. GPT-3, in 2020, had 175 billion, about 2,700 times as many. Each is an adjustable number of the same kind you just worked by hand."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "One neuron explains itself. A billion do not",
+     "x": "You could read the W-2 neuron and say why it fired. Nobody can do that for a network with billions of weights, where no single number means anything you could name. So do not ask a vendor which rule made a decision. Ask what the system was tested on and how often it was right."
+    }
+   ],
+   "terms": [
+    "neuron",
+    "weight",
+    "bias-term",
+    "activation-function",
+    "neural-network",
+    "parameter"
+   ],
+   "quiz": [
+    {
+     "q": "The W-2 neuron sees a page with a grid of numbered boxes, no title words and no running balance. With weights of 2.0, 1.5 and -3.0 and a bias of -2.5, what does the step rule output?",
+     "choices": [
+      "1, because a grid was found",
+      "0, because the sum is -1.0",
+      "1.5",
+      "-1.0"
+     ],
+     "answer": 1,
+     "why": "Only the grid clue is on: 1.5 plus the bias of -2.5 is -1.0. The step rule gives 0 for any sum below zero. One clue is not enough for this neuron, which is what the bias was set to ensure."
+    },
+    {
+     "q": "A different neuron fires on almost every page it sees, whatever is on the page. Which number is the first suspect?",
+     "choices": [
+      "A weight of exactly zero",
+      "The activation rule",
+      "A large bias above zero",
+      "The number of inputs"
+     ],
+     "answer": 2,
+     "why": "The bias is added every time, whatever the inputs. A large bias above zero pushes the sum over the line before any evidence arrives. A weight of zero only makes the neuron ignore one input."
+    },
+    {
+     "q": "A weight of -3.0 sits on the input \"running balance found\". What has training learned?",
+     "choices": [
+      "A running balance is strong evidence that the page is not a W-2",
+      "Running balances are rare",
+      "That input is broken",
+      "A running balance is strong evidence for a W-2"
+     ],
+     "answer": 0,
+     "why": "The sign says for or against, and the size says how much. Below zero and large means strong evidence against. Whether running balances are rare is a fact about the data, not something one weight records."
+    },
+    {
+     "q": "A neuron's weighted sum is -2. According to the table, which rule lets a small signal through instead of a flat zero?",
+     "choices": [
+      "Step",
+      "ReLU",
+      "None of the three",
+      "Sigmoid"
+     ],
+     "answer": 3,
+     "why": "Sigmoid turns -2 into about 0.12. Step and ReLU both give 0 for any sum below zero, so they pass nothing on."
+    }
+   ],
+   "practice": "On paper, design a neuron that decides \"is this page a bank statement?\" Pick three clues you could check on a page, give each a weight between -3 and 3, and choose a bias. Work the sum by hand for a real bank statement and for a W-2. Adjust the numbers until it fires on one and not on the other.",
+   "deeper": [
+    {
+     "label": "3Blue1Brown: neural networks series",
+     "url": "https://www.3blue1brown.com/topics/neural-networks",
+     "x": "The clearest animated explanation of neurons, layers and learning"
+    }
+   ]
+  },
+  {
+   "id": "a03-l2",
+   "big": "One neuron makes one simple cut. Stack neurons in layers and each layer builds on the one before: strokes become letters, letters become words, words become a document type. Depth is what lets a network learn hard patterns.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The W-2 neuron in the last lesson was handed three tidy clues, such as \"grid of boxes found\". A scanned page offers no such thing. It is a few million dots of ink. Something has to turn dots into clues, and in a [[neural-network|neural network]] that something is more neurons."
+    },
+    {
+     "t": "viz",
+     "kind": "net",
+     "title": "A small network: 4 inputs, two hidden layers, 3 outputs",
+     "cap": "Every line is one weight. Each dot adds up everything arriving from the left, applies its rule and passes one number to the right",
+     "layers": [
+      {
+       "h": "Input",
+       "x": "4 numbers",
+       "n": 4,
+       "tone": "b"
+      },
+      {
+       "h": "Hidden 1",
+       "x": "5 neurons",
+       "n": 5,
+       "tone": "a"
+      },
+      {
+       "h": "Hidden 2",
+       "x": "5 neurons",
+       "n": 5,
+       "tone": "a"
+      },
+      {
+       "h": "Output",
+       "x": "3 scores",
+       "n": 3,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[neural-layer|layer]] is a row of [[neuron|neurons]] that all read the same inputs. The layers between input and output are called hidden layers, because nobody looks at their numbers directly. The output layer here gives three scores, one for each answer the network can choose: say W-2, bank statement and receipt."
+    },
+    {
+     "t": "h",
+     "x": "Features from features"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "What each layer of a page reader responds to",
+     "cap": "A simplified picture. No one designs these steps. Training finds them because they lower the loss",
+     "top": "The page goes in",
+     "bottom": "The answer comes out",
+     "layers": [
+      {
+       "h": "Input",
+       "x": "Dots of ink, each one a number",
+       "tone": "n"
+      },
+      {
+       "h": "Early layers",
+       "x": "Edges, strokes, corners",
+       "tone": "b"
+      },
+      {
+       "h": "Middle layers",
+       "x": "Letters, digits, ruled lines",
+       "tone": "b"
+      },
+      {
+       "h": "Later layers",
+       "x": "Words, boxes, tables, the layout of a form",
+       "tone": "a"
+      },
+      {
+       "h": "Output",
+       "x": "W-2, bank statement or receipt",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Each layer works on the outputs of the layer before, so it can detect patterns made of patterns. A pattern a network has learned to detect is called a [[feature]]. Having many layers is what the \"deep\" in [[deep-learning|deep learning]] means."
+    },
+    {
+     "t": "h",
+     "x": "Counting parameters"
+    },
+    {
+     "t": "calc",
+     "title": "Count the adjustable numbers",
+     "x": "Each neuron holds one weight for every input it reads, plus one bias. Change the layer sizes",
+     "inputs": [
+      {
+       "id": "n0",
+       "label": "Inputs",
+       "v": 4,
+       "fmt": "num",
+       "min": 1,
+       "max": 64,
+       "step": 1
+      },
+      {
+       "id": "n1",
+       "label": "Neurons in hidden layer 1",
+       "v": 5,
+       "fmt": "num",
+       "min": 1,
+       "max": 64,
+       "step": 1
+      },
+      {
+       "id": "n2",
+       "label": "Neurons in hidden layer 2",
+       "v": 5,
+       "fmt": "num",
+       "min": 1,
+       "max": 64,
+       "step": 1
+      },
+      {
+       "id": "n3",
+       "label": "Outputs",
+       "v": 3,
+       "fmt": "num",
+       "min": 1,
+       "max": 64,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "a1",
+       "label": "Hidden layer 1",
+       "f": "n0*n1+n1",
+       "fmt": "num",
+       "show": "At the start: 4 × 5 weights plus 5 biases",
+       "expect": 25
+      },
+      {
+       "id": "a2",
+       "label": "Hidden layer 2",
+       "f": "n1*n2+n2",
+       "fmt": "num",
+       "show": "At the start: 5 × 5 weights plus 5 biases",
+       "expect": 30
+      },
+      {
+       "id": "a3",
+       "label": "Output layer",
+       "f": "n2*n3+n3",
+       "fmt": "num",
+       "show": "At the start: 5 × 3 weights plus 3 biases",
+       "expect": 18
+      },
+      {
+       "label": "Parameters in the whole network",
+       "f": "a1+a2+a3",
+       "fmt": "num",
+       "key": true,
+       "expect": 73
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "The same count, at four sizes",
+     "cap": "Dated facts for the last three. A [[parameter]] count is how the size of a model is quoted",
+     "items": [
+      {
+       "v": "73",
+       "label": "The network above",
+       "note": "Worked by hand",
+       "tone": "n"
+      },
+      {
+       "v": "65 million",
+       "label": "The 2017 transformer, base size",
+       "note": "6 layers, each 512 wide",
+       "tone": "b"
+      },
+      {
+       "v": "175 billion",
+       "label": "GPT-3, 2020",
+       "note": "About 2,700 times the 2017 model",
+       "tone": "a"
+      },
+      {
+       "v": "2.8 trillion",
+       "label": "Kimi K3.1 Pro, as of December 2026",
+       "note": "Total parameters. An open-weight model from Moonshot AI",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Deeper or wider"
+    },
+    {
+     "t": "viz",
+     "kind": "net",
+     "title": "Another shape for the same job: one wide hidden layer",
+     "cap": "4 inputs, 8 neurons, 3 outputs: 67 parameters, close to the 73 above. Wider adds more detectors at one level. Deeper adds more levels",
+     "layers": [
+      {
+       "h": "Input",
+       "x": "4 numbers",
+       "n": 4,
+       "tone": "b"
+      },
+      {
+       "h": "Hidden",
+       "x": "8 neurons",
+       "n": 8,
+       "tone": "a"
+      },
+      {
+       "h": "Output",
+       "x": "3 scores",
+       "n": 3,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Width is how many neurons sit in a layer. Depth is how many layers there are. A wide, shallow network can spot many simple patterns but has to learn each one from scratch. A deep one reuses what earlier layers found, so it reaches complicated patterns with far fewer numbers. That is why the field went deep."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What doubling the width costs",
+     "x": "The 2017 transformer paper built two sizes. The base model had 6 layers, each 512 wide, and 65 million parameters. The big one was 1,024 wide and had 213 million. Twice the width, more than three times the numbers, because every neuron in a layer connects to every neuron in the next."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Parameter count is a size, not a grade",
+     "x": "More parameters mean more room to learn, a bigger file, more memory and a higher cost for every answer. They do not promise better results on your task. When someone quotes a model's size, ask for its measured quality on work like yours and its price per answer. Buy the smallest model that clears your bar."
+    }
+   ],
+   "terms": [
+    "neural-network",
+    "neural-layer",
+    "neuron",
+    "feature",
+    "deep-learning",
+    "parameter"
+   ],
+   "quiz": [
+    {
+     "q": "A network has 10 inputs, one hidden layer of 20 neurons and 2 outputs. How many parameters does it have?",
+     "choices": [
+      "240",
+      "262",
+      "32",
+      "400"
+     ],
+     "answer": 1,
+     "why": "The hidden layer has 10 times 20 weights plus 20 biases: 220. The output layer has 20 times 2 weights plus 2 biases: 42. Together 262. The 240 answer counts the weights and forgets the biases."
+    },
+    {
+     "q": "Two networks have about the same number of parameters. One has 2 very wide layers, the other 12 narrower ones. For reading scanned forms, which is the better first bet, and why?",
+     "choices": [
+      "The wide one, since it sees more of the page at once",
+      "Neither can read forms",
+      "The deep one, since later layers build on what earlier layers found",
+      "They are identical, since the counts match"
+     ],
+     "answer": 2,
+     "why": "A form is patterns made of patterns: strokes, then digits, then boxes, then a layout. Depth lets each level reuse the one below. The same count of numbers arranged in two wide layers has only two levels to work with."
+    },
+    {
+     "q": "In the layered picture of a page reader, where would a detector for \"the digit 7\" most likely sit?",
+     "choices": [
+      "In the input",
+      "In the middle layers, built from strokes and edges",
+      "In the output layer",
+      "Nowhere: digits are kept in a lookup table"
+     ],
+     "answer": 1,
+     "why": "The input is raw dots. Early layers find strokes and edges, and middle layers combine those into letters and digits. The output layer only holds the final choices, such as W-2 or receipt."
+    },
+    {
+     "q": "A vendor's new model has four times the parameters of its old one. Which claim can you safely make?",
+     "choices": [
+      "It will be four times as accurate",
+      "It will cost the same to run",
+      "It needs less memory",
+      "It has more room to learn and will likely cost more per answer. Quality on your task still has to be measured"
+     ],
+     "answer": 3,
+     "why": "Size sets capacity, memory and running cost. It does not set quality on a given job. Only a test on your own kind of work tells you whether the bigger model is worth its price."
+    }
+   ],
+   "practice": "Draw a network on paper with 3 inputs, one hidden layer of 4 neurons and 2 outputs. Draw every connecting line. Count the lines, add one bias for each neuron in the hidden and output layers, and check your total against the worked example in this lesson. You should get 26.",
+   "deeper": [
+    {
+     "label": "3Blue1Brown: neural networks series",
+     "url": "https://www.3blue1brown.com/topics/neural-networks",
+     "x": "The first chapter draws a layered network reading handwritten digits"
+    }
+   ]
+  },
+  {
+   "id": "a03-l3",
+   "big": "A network learns by guessing, measuring the miss, and passing blame backwards through its layers so every weight knows which way to move. Doing that for millions of weights and examples is why training needs GPUs.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In the last module, [[gradient-descent|gradient descent]] rolled one weight downhill. A network has millions, in layers. When its answer is wrong, the [[loss-function|loss]] is high, but which weights were at fault, and by how much? Testing them one at a time would take longer than anyone has. The method that answers for all of them in one sweep is called [[backpropagation]]."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "One training step: forward for the guess, backward for the blame",
+     "cap": "Solid arrows carry signals forward. Dashed arrows carry blame back. Each layer adjusts its own weights as the blame passes through",
+     "actors": [
+      {
+       "id": "i",
+       "h": "Input",
+       "tone": "b"
+      },
+      {
+       "id": "h",
+       "h": "Hidden layers",
+       "tone": "a"
+      },
+      {
+       "id": "o",
+       "h": "Output layer",
+       "tone": "a"
+      },
+      {
+       "id": "l",
+       "h": "Loss",
+       "tone": "d"
+      }
+     ],
+     "steps": [
+      {
+       "from": "i",
+       "to": "h",
+       "x": "A page, as numbers"
+      },
+      {
+       "from": "h",
+       "to": "o",
+       "x": "The features the hidden neurons found"
+      },
+      {
+       "from": "o",
+       "to": "l",
+       "x": "Guess: 70% bank statement, 30% W-2"
+      },
+      {
+       "from": "l",
+       "x": "The label says W-2. The loss is high"
+      },
+      {
+       "from": "l",
+       "to": "o",
+       "x": "Blame: W-2 score too low, bank statement too high",
+       "dash": true
+      },
+      {
+       "from": "o",
+       "x": "Nudge my weights in proportion to the signal each carried"
+      },
+      {
+       "from": "o",
+       "to": "h",
+       "x": "Blame for each hidden neuron, sized by its weight",
+       "dash": true
+      },
+      {
+       "from": "h",
+       "x": "Nudge my weights the same way, and pass blame further back"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Blame is shared by a simple rule. A weight that carried a strong signal into a wrong answer takes a large share. A weight that carried almost nothing takes almost none. Each layer then passes blame back to the layer before it, which is how one backward sweep prices every weight in the network."
+    },
+    {
+     "t": "calc",
+     "title": "Share the blame by hand",
+     "x": "One output neuron, two incoming signals, a target of 1.0. Both weights start at 0.5",
+     "inputs": [
+      {
+       "id": "s1",
+       "label": "Signal from hidden neuron 1",
+       "v": 0.8,
+       "fmt": "num2",
+       "min": 0,
+       "max": 1,
+       "step": 0.1
+      },
+      {
+       "id": "s2",
+       "label": "Signal from hidden neuron 2",
+       "v": 0.2,
+       "fmt": "num2",
+       "min": 0,
+       "max": 1,
+       "step": 0.1
+      },
+      {
+       "id": "rate",
+       "label": "Learning rate",
+       "v": 0.5,
+       "fmt": "num2",
+       "min": 0.1,
+       "max": 1,
+       "step": 0.1
+      }
+     ],
+     "outs": [
+      {
+       "id": "out",
+       "label": "Output now",
+       "f": "0.5*s1+0.5*s2",
+       "fmt": "num2",
+       "show": "Each signal times its weight of 0.5, added",
+       "expect": 0.5
+      },
+      {
+       "id": "miss",
+       "label": "Shortfall against the target of 1.0",
+       "f": "1-out",
+       "fmt": "num2",
+       "expect": 0.5
+      },
+      {
+       "id": "b1",
+       "label": "Blame on weight 1",
+       "f": "miss*s1",
+       "fmt": "sig2",
+       "show": "Shortfall × the signal it carried",
+       "expect": 0.4
+      },
+      {
+       "id": "b2",
+       "label": "Blame on weight 2",
+       "f": "miss*s2",
+       "fmt": "sig2",
+       "show": "Shortfall × the signal it carried",
+       "expect": 0.1
+      },
+      {
+       "id": "w1",
+       "label": "Weight 1 after the nudge",
+       "f": "0.5+rate*b1",
+       "fmt": "sig2",
+       "show": "0.5 plus learning rate × blame",
+       "expect": 0.7
+      },
+      {
+       "id": "w2",
+       "label": "Weight 2 after the nudge",
+       "f": "0.5+rate*b2",
+       "fmt": "sig2",
+       "expect": 0.55
+      },
+      {
+       "id": "out2",
+       "label": "Output after the step",
+       "f": "w1*s1+w2*s2",
+       "fmt": "num2",
+       "expect": 0.67
+      },
+      {
+       "label": "Shortfall closed by this one step",
+       "f": "out2-out",
+       "fmt": "num2",
+       "key": true,
+       "expect": 0.17,
+       "test": {
+        "op": ">",
+        "v": 0,
+        "pass": "Closer to the target",
+        "fail": "No closer to the target"
+       }
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Batches and epochs"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "A training set, cut into batches",
+     "cap": "Example: 1,600 labeled documents in batches of 32. One batch gives one step. One pass through all 50 batches is one epoch",
+     "rows": [
+      {
+       "h": "Epoch 1",
+       "x": "50 batches, so 50 steps",
+       "chips": [
+        {
+         "x": "Step 1",
+         "sub": "32 docs",
+         "tone": "b"
+        },
+        {
+         "x": "Step 2",
+         "sub": "32 docs",
+         "tone": "b"
+        },
+        {
+         "x": "Step 3",
+         "sub": "32 docs",
+         "tone": "b"
+        },
+        {
+         "x": "and so on",
+         "tone": "n"
+        },
+        {
+         "x": "Step 50",
+         "sub": "32 docs",
+         "tone": "b"
+        }
+       ]
+      },
+      {
+       "h": "Epoch 2",
+       "x": "The same documents, shuffled into new batches",
+       "chips": [
+        {
+         "x": "Step 51",
+         "sub": "32 docs",
+         "tone": "a"
+        },
+        {
+         "x": "Step 52",
+         "sub": "32 docs",
+         "tone": "a"
+        },
+        {
+         "x": "and so on",
+         "tone": "n"
+        },
+        {
+         "x": "Step 100",
+         "sub": "32 docs",
+         "tone": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "How many steps is a training run?",
+     "cap": "Example. Ten passes through 1,600 documents is 500 nudges to every weight",
+     "parts": [
+      {
+       "h": "Examples",
+       "x": "Labeled documents",
+       "v": 1600,
+       "fmt": "num",
+       "tone": "b"
+      },
+      {
+       "h": "Batch size",
+       "x": "Examples for each step",
+       "v": 32,
+       "fmt": "num",
+       "op": "÷",
+       "tone": "b"
+      },
+      {
+       "h": "Epochs",
+       "x": "Passes through the data",
+       "v": 10,
+       "fmt": "num",
+       "op": "×",
+       "tone": "a"
+      }
+     ],
+     "result": {
+      "h": "Training steps",
+      "v": 500,
+      "fmt": "num"
+     }
+    },
+    {
+     "t": "p",
+     "x": "A [[training-batch|batch]] is the group of examples the network looks at before each nudge. Averaging the blame over a batch gives a steadier direction than any one example would. An [[epoch]] is one full pass through the training data. More passes are not always better: after too many, a network starts to memorize its examples, the overfitting of the last module."
+    },
+    {
+     "t": "h",
+     "x": "Why it takes GPUs"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two kinds of chip, two kinds of work",
+     "cap": "Training is the right-hand kind of work: one small sum, repeated for every weight and every example in the batch",
+     "cols": [
+      {
+       "h": "CPU",
+       "x": "Central processing unit, the chip in every laptop and server",
+       "tone": "n",
+       "items": [
+        "A few very capable workers",
+        "Good at long, varied tasks done one after another",
+        "Runs your app, your database, your spreadsheet"
+       ]
+      },
+      {
+       "h": "GPU",
+       "x": "Graphics processing unit",
+       "tone": "a",
+       "items": [
+        "Thousands of simple workers side by side",
+        "Good at one small sum repeated a huge number of times",
+        "Built for video games, and a natural fit for neural networks"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A training step is nothing but multiply and add: the same small sum for every weight and every example in the batch, and none of those sums has to wait for another. A [[gpu|graphics processing unit]] (GPU) does thousands of them at once. An ordinary processor does a few at a time, each very fast, which is the wrong trade for this work."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "GPUs in real training and in real buildings",
+     "cap": "Dated facts from the sources. They show the direction, not a like-for-like trend",
+     "items": [
+      {
+       "v": "8",
+       "label": "GPUs for the 2017 transformer",
+       "note": "12 hours for the base model, 3.5 days for the big one",
+       "tone": "n"
+      },
+      {
+       "v": "24,000",
+       "label": "GPUs in each of two Meta clusters",
+       "note": "Used to train the largest Llama 3 models, 2024",
+       "tone": "b"
+      },
+      {
+       "v": "220,000",
+       "label": "GPUs at one site, Colossus 1 in Memphis",
+       "note": "More than this many. Anthropic agreed in May 2026 to use all of it",
+       "tone": "a"
+      },
+      {
+       "v": "72",
+       "label": "GPUs in one Nvidia rack",
+       "note": "A rack is one cabinet in a data center. This one is the GB200 NVL72, announced in March 2024",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Who makes the chips",
+     "x": "As of December 2026, the newest generation from the chip maker Nvidia is called Vera Rubin and is shipping. It follows Blackwell, announced in 2024, and Blackwell Ultra, in 2025. Stanford's AI Index 2026 says Nvidia supplies over 60% of the world's AI computing capacity. Google, Amazon, Microsoft and Meta also design [[ai-chip|AI chips]] of their own. Module 6 covers compute and its cost."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Chips are why labs are few and answers have a price",
+     "x": "Training a large network takes more GPUs than almost any company can gather, which is why a handful of labs make the big models and everyone else rents them. Running a model needs the same chips, answer by answer. So expect a price for each answer and limits at busy times, and never plan a product that depends on training a large network yourself."
+    }
+   ],
+   "terms": [
+    "backpropagation",
+    "gradient-descent",
+    "loss-function",
+    "training-batch",
+    "epoch",
+    "gpu",
+    "ai-chip"
+   ],
+   "quiz": [
+    {
+     "q": "In the blame example both weights are 0.5, signal 1 is 0.8 and signal 2 is 0.2. Why does weight 1 move four times as far as weight 2?",
+     "choices": [
+      "It is the first weight in the layer",
+      "It carried four times the signal into the wrong answer",
+      "Its learning rate is higher",
+      "It started out larger"
+     ],
+     "answer": 1,
+     "why": "Blame is the shortfall times the signal each weight carried. 0.8 is four times 0.2, so weight 1 takes four times the blame and four times the nudge. Both weights started equal and share one learning rate."
+    },
+    {
+     "q": "A training set has 6,400 examples. The batch size is 64 and training runs for 5 epochs. How many training steps is that?",
+     "choices": [
+      "100",
+      "320",
+      "500",
+      "32,000"
+     ],
+     "answer": 2,
+     "why": "6,400 divided by 64 is 100 steps in one epoch. Five epochs is 500 steps. 100 is one epoch only, and 32,000 multiplies where it should divide."
+    },
+    {
+     "q": "An engineer says a training run would take 3 weeks on the CPUs you already rent and about a day on GPUs. What explains most of the gap?",
+     "choices": [
+      "GPUs do the same small sum thousands of times at once, and training is exactly that",
+      "GPUs run hotter",
+      "CPUs cannot multiply decimals",
+      "GPUs skip the backward sweep"
+     ],
+     "answer": 0,
+     "why": "Training is one small multiply-and-add repeated for every weight and every example, and the sums do not depend on each other. That is the work a GPU was built for. Nothing is skipped: the backward sweep runs on the GPU too."
+    },
+    {
+     "q": "Read the sequence figure. In what order does one training step happen?",
+     "choices": [
+      "Blame backward, guess forward, measure the loss",
+      "Measure the loss, nudge, guess",
+      "Nudge the weights, then guess",
+      "Guess forward, measure the loss, pass blame backward, nudge"
+     ],
+     "answer": 3,
+     "why": "There is no blame until there is a guess to compare with the label. The signals go forward, the loss is measured, and only then does blame travel back so each layer can nudge its weights."
+    }
+   ],
+   "practice": "Ask your engineer, or read your AI provider's documentation, to answer one question: on whose chips, and in which cloud region, do the models we call run? Write the answer down, together with what the provider says about limits on requests at busy times.",
+   "deeper": [
+    {
+     "label": "3Blue1Brown: neural networks series",
+     "url": "https://www.3blue1brown.com/topics/neural-networks",
+     "x": "Two chapters animate backpropagation without assuming any math"
+    },
+    {
+     "label": "Epoch AI",
+     "url": "https://epoch.ai/",
+     "x": "Data on chips, training compute and data centers"
+    }
+   ]
+  },
+  {
+   "id": "a03-l4",
+   "big": "Networks come in designs built for different inputs: convolutional for images, recurrent for sequences, diffusion for making pictures. The transformer took over because it reads everything at once, trains well on huge data and suits many kinds of input.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every network so far has been the plain kind: each neuron wired to every neuron in the next layer. That wastes the structure real inputs have. Neighboring dots in a picture belong together, and a sentence has an order. Four designs built around such structure are worth knowing by name."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Four designs and what each was built for",
+     "cap": "All four are made of the same neurons and trained the same way. They differ in how the neurons are wired",
+     "cols": [
+      {
+       "h": "Convolutional",
+       "x": "Built for images",
+       "tone": "b",
+       "items": [
+        "Slides small pattern detectors across the picture",
+        "Finds an edge or a shape wherever it sits",
+        "At home in photos and scans"
+       ]
+      },
+      {
+       "h": "Recurrent",
+       "x": "Built for sequences",
+       "tone": "n",
+       "items": [
+        "Reads one word at a time",
+        "Carries a running memory forward",
+        "Loses the start of long passages"
+       ]
+      },
+      {
+       "h": "Transformer",
+       "x": "Built for translation, now used almost everywhere",
+       "tone": "a",
+       "items": [
+        "Reads all the pieces of a text at once",
+        "Lets each piece look at every other",
+        "The design behind today's large language models"
+       ]
+      },
+      {
+       "h": "Diffusion",
+       "x": "Built to make images",
+       "tone": "c",
+       "items": [
+        "Starts from random noise",
+        "Removes the noise step by step",
+        "Behind many image and video generators"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[convolutional-network|convolutional network]] reuses one small detector across the whole picture, so it needs far fewer weights and spots a signature wherever it sits on the page. A [[recurrent-network|recurrent network]] reads text in order, updating a memory as it goes."
+    },
+    {
+     "t": "h",
+     "x": "One at a time, or all at once"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "How two designs read the same sentence",
+     "cap": "The small number is the step in which each word is read: six steps in a row against one. Work done in a single step can be spread across many chips",
+     "rows": [
+      {
+       "h": "Recurrent",
+       "x": "Each step waits for the one before",
+       "chips": [
+        {
+         "x": "The",
+         "sub": 1,
+         "tone": "n"
+        },
+        {
+         "x": "bank",
+         "sub": 2,
+         "tone": "n"
+        },
+        {
+         "x": "approved",
+         "sub": 3,
+         "tone": "n"
+        },
+        {
+         "x": "the",
+         "sub": 4,
+         "tone": "n"
+        },
+        {
+         "x": "loan",
+         "sub": 5,
+         "tone": "n"
+        },
+        {
+         "x": "today",
+         "sub": 6,
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Transformer",
+       "x": "Every word is read together and can look at every other",
+       "chips": [
+        {
+         "x": "The",
+         "sub": 1,
+         "tone": "a"
+        },
+        {
+         "x": "bank",
+         "sub": 1,
+         "tone": "a"
+        },
+        {
+         "x": "approved",
+         "sub": 1,
+         "tone": "a"
+        },
+        {
+         "x": "the",
+         "sub": 1,
+         "tone": "a"
+        },
+        {
+         "x": "loan",
+         "sub": 1,
+         "tone": "a"
+        },
+        {
+         "x": "today",
+         "sub": 1,
+         "tone": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "That difference decided the contest. Work that must be done in order cannot be shared out across thousands of [[gpu|GPUs]], the chips of the last lesson. Work done all at once can. The [[transformer]] also lets every word draw directly on every other, however far apart, through a mechanism called [[attention]], which Module 5 opens up."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "Why one design took over",
+     "cap": "Each turn of the loop made the next one worth paying for",
+     "center": "The transformer",
+     "nodes": [
+      {
+       "h": "Trains in parallel",
+       "x": "All the text at once, across many chips"
+      },
+      {
+       "h": "Uses more data",
+       "x": "So it can learn from far more text"
+      },
+      {
+       "h": "Improves with size",
+       "x": "Bigger models kept getting better"
+      },
+      {
+       "h": "Draws investment",
+       "x": "Results paid for more chips and data"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The paper that started it",
+     "x": "\"Attention Is All You Need\", posted on June 12, 2017 by Vaswani and seven co-authors, introduced the transformer as a network built on attention alone. It was a translation model. Its base version trained in about 12 hours on 8 GPUs, on about 4.5 million pairs of English and German sentences."
+    },
+    {
+     "t": "h",
+     "x": "Making pictures from noise"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "How a diffusion model draws",
+     "cap": "It was trained by adding noise to real pictures and learning to undo it. To make a new picture it runs the undoing from pure noise, guided by the request",
+     "nodes": [
+      {
+       "h": "Pure noise",
+       "x": "A frame of random dots",
+       "tone": "n"
+      },
+      {
+       "h": "Remove a little",
+       "x": "Guess which noise to take away, guided by the written request",
+       "tone": "c"
+      },
+      {
+       "h": "Repeat",
+       "x": "Many small steps, each a little clearer",
+       "tone": "c"
+      },
+      {
+       "h": "Picture",
+       "x": "An image that matches the request",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[diffusion-model|diffusion model]] does not write a picture dot by dot. It sharpens the whole frame a little at a time. The designs can also be combined: the network that does the cleaning up inside a diffusion model can itself be a transformer."
+    },
+    {
+     "t": "h",
+     "x": "What a model list looks like today"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Lab",
+      "Model",
+      "What it is for"
+     ],
+     "rows": [
+      [
+       "OpenAI",
+       "GPT-6.2 Astra",
+       "Text and images in, text out"
+      ],
+      [
+       "OpenAI",
+       "GPT-Image-2.6",
+       "Making images"
+      ],
+      [
+       "OpenAI",
+       "GPT-Transcribe",
+       "Speech in, text out"
+      ],
+      [
+       "Google",
+       "Gemini 4 Carbon",
+       "Text, images, video, audio and documents in, text out"
+      ],
+      [
+       "Google",
+       "Nano Banana 3",
+       "Making images"
+      ],
+      [
+       "Google",
+       "Lyria 3.5",
+       "Making music"
+      ],
+      [
+       "Google",
+       "Genie 4",
+       "Making interactive worlds"
+      ]
+     ],
+     "note": "As of December 2026, from each lab's own model list. Labs sell separate models for different media. The first question to ask of any model on a list is what goes in and what comes out."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "You choose inputs and outputs, not designs",
+     "x": "You will not pick a network design. Your provider already did. What you pick is a model whose inputs and outputs fit the job: pages in and fields out for Quillbay's reader, text in and a picture out for a marketing tool. If a salesperson leans on the name of a design, ask instead for results on documents like yours."
+    }
+   ],
+   "terms": [
+    "convolutional-network",
+    "recurrent-network",
+    "transformer",
+    "attention",
+    "diffusion-model",
+    "gpu"
+   ],
+   "quiz": [
+    {
+     "q": "In the picture of two designs reading a six-word sentence, why can the transformer's work be spread across many GPUs while the recurrent network's cannot?",
+     "choices": [
+      "The transformer has fewer weights",
+      "Each recurrent step waits for the one before, and the transformer's reading does not",
+      "Recurrent networks cannot run on GPUs at all",
+      "The transformer reads fewer words"
+     ],
+     "answer": 1,
+     "why": "Work that must happen in order cannot be shared out, however many chips you own. The transformer reads all six words in one step, so that step can be split across chips. Both designs read every word."
+    },
+    {
+     "q": "A recurrent model summarizing a 40 page agreement gets the last pages right and garbles the parties named on page 1. Which known weakness is this?",
+     "choices": [
+      "Its running memory fades over long passages",
+      "It slid its detectors past page 1",
+      "It started from noise",
+      "Its learning rate was too high"
+     ],
+     "answer": 0,
+     "why": "A recurrent network carries one running memory forward, and early details wash out of it by the end of a long text. Sliding detectors belong to convolutional networks and noise to diffusion models."
+    },
+    {
+     "q": "You need a system that finds a signature block wherever it appears on a scanned page. Which design was built for exactly that kind of job?",
+     "choices": [
+      "Recurrent",
+      "Diffusion",
+      "Convolutional",
+      "None of the four"
+     ],
+     "answer": 2,
+     "why": "A convolutional network slides the same small detector across the whole image, so it finds a shape wherever it sits. A recurrent network reads sequences, and a diffusion model makes pictures instead of finding things in them."
+    },
+    {
+     "q": "A vendor's deck says its image generator \"uses diffusion\". What does that tell you about how a picture is produced?",
+     "choices": [
+      "It is fetched from a library of stock photos",
+      "It is written one dot at a time from the top left",
+      "It is drawn by a recurrent network",
+      "It starts as random noise that is cleaned up step by step toward the request"
+     ],
+     "answer": 3,
+     "why": "Diffusion means starting from noise and removing it in many small steps, guided by the request. The whole frame sharpens together. Nothing is fetched from a library."
+    }
+   ],
+   "practice": "Open the model list of the AI provider your product uses. For three models on it, write down what each takes in and what it puts out: text, images, audio or video. Mark the one your product calls today and one you had not heard of before.",
+   "deeper": [
+    {
+     "label": "3Blue1Brown: Transformers, the tech behind LLMs",
+     "url": "https://www.3blue1brown.com/lessons/gpt",
+     "x": "An animated walk through tokens, attention and the final prediction step"
+    },
+    {
+     "label": "Attention Is All You Need",
+     "url": "https://arxiv.org/abs/1706.03762",
+     "x": "The 2017 paper. The summary at the top is readable without the math"
+    }
+   ]
+  }
+ ]
+}

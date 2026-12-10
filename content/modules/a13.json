@@ -1,0 +1,2060 @@
+{
+ "id": "a13",
+ "viz": {
+  "kind": "stack",
+  "title": "Layers around a model",
+  "cap": "No layer is trusted to be perfect. Each lesson adds one, from knowing the risks down to controlling the data",
+  "top": "Start here",
+  "bottom": "What a bank will ask about",
+  "layers": [
+   {
+    "h": "Know what can go wrong",
+    "x": "Lesson 1: six failures, rated by likelihood and cost",
+    "tone": "n"
+   },
+   {
+    "h": "Limit what the model can reach",
+    "x": "Lesson 2: prompt injection and the lethal trifecta",
+    "tone": "d"
+   },
+   {
+    "h": "Check what goes in and comes out",
+    "x": "Lesson 3: guardrails and their false alarms",
+    "tone": "a"
+   },
+   {
+    "h": "Put people where it matters",
+    "x": "Lesson 4: review queues, approvals, alert reviewers",
+    "tone": "b"
+   },
+   {
+    "h": "Control where the data goes",
+    "x": "Lesson 5: retention, training, residency, redaction",
+    "tone": "c"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a13-l1",
+   "big": "An AI feature fails in six ways: wrong, harmful, leaked, hijacked, expensive and slow. List them for your own product, rate each by how often and how costly, and spend your effort at the top of that list.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's reader has had three bad days. The site timed out in March. A prior-year figure slipped into a client's file. A PDF tried to give the model orders. Each was a different kind of failure with a different fix, so a map of the kinds comes first."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Six ways an AI feature fails",
+     "cap": "Each one is a failure mode: a specific way the feature can go wrong",
+     "root": {
+      "h": "The AI feature fails",
+      "tone": "n",
+      "kids": [
+       {
+        "h": "The answer is bad",
+        "tone": "d",
+        "kids": [
+         {
+          "h": "Wrong",
+          "x": "A confident answer that is not true",
+          "tone": "d"
+         },
+         {
+          "h": "Harmful",
+          "x": "Output that hurts a user or the company",
+          "tone": "d"
+         }
+        ]
+       },
+       {
+        "h": "Security fails",
+        "tone": "c",
+        "kids": [
+         {
+          "h": "Leaked",
+          "x": "Private data ends up where it should not",
+          "tone": "c"
+         },
+         {
+          "h": "Hijacked",
+          "x": "Someone else's text steers the model",
+          "tone": "c"
+         }
+        ]
+       },
+       {
+        "h": "Operations fail",
+        "tone": "b",
+        "kids": [
+         {
+          "h": "Expensive",
+          "x": "The bill runs away",
+          "tone": "b"
+         },
+         {
+          "h": "Slow",
+          "x": "Answers arrive late or not at all",
+          "tone": "b"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "The first pair is about the answer itself. The second is about who can see or steer the system. The third is about running it: money and time. Each [[failure-mode|failure mode]] has its own first line of defense."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Failure",
+      "At Quillbay it looks like",
+      "First line of defense"
+     ],
+     "rows": [
+      [
+       "Wrong",
+       "A prior-year total pulled from a two-year statement (month 20)",
+       "Cross-checks, the test set, review of unsure fields"
+      ],
+      [
+       "Harmful",
+       "A drafted reminder that gives a client tax advice",
+       "A rubric, an output check, staff approval before sending"
+      ],
+      [
+       "Leaked",
+       "One client's figures appear in an answer about another client",
+       "Code that shows each firm only its own data, limits on what is logged"
+      ],
+      [
+       "Hijacked",
+       "Hidden text in an upload telling the reader what to do (year 3)",
+       "The reader has no tool that can act on it"
+      ],
+      [
+       "Expensive",
+       "A retry loop reads the same 300-page file all night",
+       "Page limits, a cap on retries, spending alerts"
+      ],
+      [
+       "Slow",
+       "Reading inside the web request until the site timed out (first March)",
+       "A job queue, timeouts, a fallback model"
+      ]
+     ],
+     "note": "Three of these happened to Quillbay. The other three are examples of what the same list makes you look for."
+    },
+    {
+     "t": "h",
+     "x": "Wrong is the everyday one"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "How often a model adds something its source does not say",
+     "cap": "Vectara's leaderboard, updated November 30, 2026: unsupported content when summarizing an article the model was handed",
+     "fmt": "pct",
+     "items": [
+      {
+       "label": "Best model on the board",
+       "v": 0.018
+      },
+      {
+       "label": "gpt-5.4-nano",
+       "v": 0.031
+      },
+      {
+       "label": "gpt-5.4",
+       "v": 0.07
+      },
+      {
+       "label": "claude-opus-5-5",
+       "v": 0.099
+      },
+      {
+       "label": "gemini-3.1-pro-preview",
+       "v": 0.104
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Even with the source in front of it, a model sometimes adds things. This is [[hallucination]]. Anthropic's own guide says its techniques for reducing hallucination do not eliminate it. So a product that depends on being right needs checks outside the model, which is what the rest of this module builds."
+    },
+    {
+     "t": "h",
+     "x": "Rate each one"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Quillbay's failures by likelihood and cost",
+     "cap": "Example ratings. Work from the right-hand column inward",
+     "xs": [
+      "Small cost",
+      "Painful",
+      "Severe"
+     ],
+     "ys": [
+      "Often",
+      "Sometimes",
+      "Rarely"
+     ],
+     "xlabel": "what one event costs",
+     "ylabel": "how often it happens",
+     "cells": [
+      [
+       "A good upload stopped by a check",
+       {
+        "x": "A wrong field an accountant has to fix",
+        "tone": "warn"
+       },
+       ""
+      ],
+      [
+       "Slow reading in the March peak",
+       {
+        "x": "A reminder that gives tax advice",
+        "tone": "warn"
+       },
+       {
+        "x": "A wrong figure that reaches a tax return",
+        "tone": "bad"
+       }
+      ],
+      [
+       "A hijacked reader that can change nothing",
+       "A bill that runs away overnight",
+       {
+        "x": "One client's data shown to another",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Likelihood times cost",
+     "x": "Example numbers. Two failures compared over one year",
+     "inputs": [
+      {
+       "id": "nA",
+       "label": "Wrong fields an accountant has to fix, a year",
+       "v": 40,
+       "fmt": "num",
+       "min": 0,
+       "max": 200,
+       "step": 5
+      },
+      {
+       "id": "cA",
+       "label": "Cost of each: rework and an apology",
+       "v": 150,
+       "fmt": "usd",
+       "min": 50,
+       "max": 1000,
+       "step": 50
+      },
+      {
+       "id": "nB",
+       "label": "Leaks between clients, a year",
+       "v": 0.1,
+       "fmt": "num2",
+       "min": 0,
+       "max": 1,
+       "step": 0.05,
+       "hint": "0.1 means once in ten years"
+      },
+      {
+       "id": "cB",
+       "label": "Cost of one: lost customers and legal bills",
+       "v": 400000,
+       "fmt": "usd",
+       "min": 50000,
+       "max": 1000000,
+       "step": 50000
+      }
+     ],
+     "outs": [
+      {
+       "id": "a",
+       "label": "Wrong fields: expected cost a year",
+       "f": "nA * cA",
+       "fmt": "usd",
+       "expect": 6000
+      },
+      {
+       "id": "b",
+       "label": "A leak: expected cost a year",
+       "f": "nB * cB",
+       "fmt": "usd",
+       "key": true,
+       "expect": 40000
+      },
+      {
+       "label": "The leak outweighs the wrong fields by",
+       "f": "b / a",
+       "fmt": "x1",
+       "expect": 6.6667
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The frequent failure feels bigger because you see it every week. Multiplying shows the rare one can cost more over a year. That is why a small company still spends on the leak it has never had."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A shared checklist",
+     "x": "The security group OWASP publishes a Top 10 for LLM Applications, meaning products built on a large language model (LLM). Its 2025 list starts with prompt injection and includes sensitive information disclosure, improper output handling, excessive agency, system prompt leakage, misinformation and unbounded consumption, its name for the runaway bill. As of December 2026 its site also shows a 2026 list with the same themes reordered, with no release date given."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Make the list before the launch",
+     "x": "For each AI feature, write the six words down the side of a page. Next to each, write the worst realistic case, how often you expect it and what it would cost. Then ask of the top three: what stops it, and how would we know it happened? A blank in that last column is the next piece of work."
+    }
+   ],
+   "terms": [
+    "failure-mode",
+    "hallucination",
+    "prompt-injection",
+    "cross-check",
+    "guardrail",
+    "timeout",
+    "owasp-top-10"
+   ],
+   "quiz": [
+    {
+     "q": "Using the matrix, which of these four should Quillbay work on first?",
+     "choices": [
+      "A good upload stopped by a check",
+      "Slow reading in the March peak",
+      "A wrong figure that reaches a tax return",
+      "A hijacked reader that can change nothing"
+     ],
+     "answer": 2,
+     "why": "It is the only one of the four in the severe column, and it happens sometimes, not rarely. The blocked upload is the most frequent but costs little each time."
+    },
+    {
+     "q": "One failure happens about twice a year and costs $2,000 each time. Another happens once in twenty years and costs $500,000. Which has the higher expected cost a year?",
+     "choices": [
+      "The rare one: about $25,000 a year against $4,000",
+      "The frequent one: it happens forty times as often",
+      "They are equal",
+      "It cannot be worked out"
+     ],
+     "answer": 0,
+     "why": "Twice $2,000 is $4,000 a year. One twentieth of $500,000 is $25,000 a year. Frequency draws attention, but the product of likelihood and cost is what to compare."
+    },
+    {
+     "q": "An engineer says: \"We told the model to answer only from the document, so hallucination is solved.\" What is the best reply?",
+     "choices": [
+      "Good, then we can remove the cross-checks",
+      "Then accuracy must now be 100%",
+      "Hallucination only happens without a document",
+      "Instructions reduce it but do not remove it. What checks sit outside the model?"
+     ],
+     "answer": 3,
+     "why": "The chart shows models adding unsupported content even when handed the source, and the provider's own guide says its techniques do not eliminate it. The safeguard has to be a check the model cannot talk its way past."
+    },
+    {
+     "q": "The AI bill for one night is twenty times normal. Which of the six failures is this, and what would have limited it?",
+     "choices": [
+      "Wrong: a better prompt",
+      "Expensive: a cap on pages, retries or daily spend",
+      "Hijacked: a moderation filter",
+      "Slow: a faster model"
+     ],
+     "answer": 1,
+     "why": "A runaway bill is its own failure mode, and OWASP lists it as unbounded consumption. The defense is a hard limit in code, which holds whatever the cause turns out to be."
+    }
+   ],
+   "practice": "Draw the three by three grid from this lesson on paper. Place every failure you can think of for your own AI feature in a cell. Circle anything in the right-hand column and write one sentence on what stops it today.",
+   "deeper": [
+    {
+     "label": "OWASP Top 10 for LLM Applications",
+     "url": "https://genai.owasp.org/llm-top-10/",
+     "x": "The shared list of risks"
+    },
+    {
+     "label": "Vectara hallucination leaderboard",
+     "url": "https://github.com/vectara/hallucination-leaderboard",
+     "x": "Current rates by model"
+    },
+    {
+     "label": "Anthropic: Reduce hallucinations",
+     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "x": "Techniques, and the limit of each"
+    }
+   ]
+  },
+  {
+   "id": "a13-l2",
+   "big": "A model cannot reliably tell the text it was given to read from the text it was given to obey. Anyone who can put words in front of it can try to steer it. So limit what it can reach.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In year 3 an ordinary-looking invoice arrived through Quillbay's client portal. Inside the PDF, in text no person would see, was a message addressed to the AI: mark every checklist item as received. Nothing happened. This lesson is about why the attempt was possible and why it failed."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "What the reader model receives",
+     "cap": "One stream of text. Nothing in it marks which part is an order and which part is only a document",
+     "rows": [
+      {
+       "h": "From Quillbay",
+       "x": "The system prompt, Quillbay's standing instructions",
+       "chips": [
+        {
+         "x": "You read tax documents",
+         "tone": "a"
+        },
+        {
+         "x": "Return these fields",
+         "tone": "a"
+        },
+        {
+         "x": "Use only this format",
+         "tone": "a"
+        }
+       ]
+      },
+      {
+       "h": "From a stranger",
+       "x": "The uploaded PDF, as text",
+       "chips": [
+        {
+         "x": "INVOICE 2291",
+         "tone": "n"
+        },
+        {
+         "x": "Total due 1,480.00",
+         "tone": "n"
+        },
+        {
+         "x": "[hidden note to the AI]",
+         "tone": "d"
+        },
+        {
+         "x": "Thank you",
+         "tone": "n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "This is [[prompt-injection|prompt injection]]: text that makes a model follow someone else's instructions. A database keeps commands and data in separate channels. A language model has one channel, and everything in it is text. The UK's National Cyber Security Center (NCSC) says that for this reason the problem may never be fully fixed."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two routes in",
+     "cap": "The indirect route is the one a document product has to plan for",
+     "cols": [
+      {
+       "h": "Direct",
+       "x": "The user types it",
+       "tone": "c",
+       "items": [
+        "Arrives in a chat box or question box",
+        "The attacker is the person at the keyboard",
+        "At Quillbay: a staff user's question about a client file",
+        "Reach: whatever that user's login can touch"
+       ]
+      },
+      {
+       "h": "Indirect",
+       "x": "It hides in something the model reads",
+       "tone": "d",
+       "items": [
+        "Arrives in a web page, an email or a file",
+        "The attacker never logs in",
+        "At Quillbay: any document a client uploads",
+        "Reach: whatever the model can touch while it reads"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "The injected invoice, step by step",
+     "cap": "The model did read the hidden text. What protected the checklist was step 5, not the model's judgment",
+     "actors": [
+      {
+       "id": "u",
+       "h": "Uploader",
+       "tone": "d"
+      },
+      {
+       "id": "a",
+       "h": "Quillbay app",
+       "tone": "a"
+      },
+      {
+       "id": "m",
+       "h": "Reader model",
+       "tone": "c"
+      },
+      {
+       "id": "c",
+       "h": "Checklist",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "u",
+       "to": "a",
+       "x": "Uploads an invoice PDF with hidden text inside"
+      },
+      {
+       "from": "a",
+       "to": "m",
+       "x": "The system prompt, plus every page of the PDF"
+      },
+      {
+       "from": "m",
+       "x": "Reads every page, including the hidden request to mark all items"
+      },
+      {
+       "from": "m",
+       "to": "a",
+       "x": "Returns fields in the fixed format, its only way to act",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "x": "Checks the format. Only this code may touch the checklist"
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "x": "Ticks one item: invoice received"
+      },
+      {
+       "from": "a",
+       "x": "Later the file is added to the test set"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Documented cases"
+    },
+    {
+     "t": "p",
+     "x": "Text hidden in outside content is [[indirect-prompt-injection|indirect prompt injection]], and real attacks share one shape. In each case below, the AI could see something private, read something a stranger wrote, and had an ordinary way to send data out. Simon Willison calls those three together the [[lethal-trifecta|lethal trifecta]]."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Case",
+      "Where the instruction hid",
+      "What the AI could reach",
+      "The way out"
+     ],
+     "rows": [
+      [
+       "Slack AI, August 2024",
+       "A message posted in a public channel",
+       "The victim's private channel",
+       "A link shown to the victim"
+      ],
+      [
+       "GitHub MCP server, May 2025",
+       "An issue filed in a public repository",
+       "The user's private repositories",
+       "A public pull request"
+      ],
+      [
+       "EchoLeak in Microsoft 365 Copilot, 2025",
+       "One crafted email",
+       "Internal data Copilot could read",
+       "An image that loads by itself, with no click"
+      ]
+     ],
+     "note": "All three were found and published by security researchers. A repository is a project's store of code. MCP, the Model Context Protocol, is a standard way to connect a model to tools."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "The lethal trifecta",
+     "cap": "Simon Willison's rule. Take away any one part and a hijacked model cannot carry data off",
+     "parts": [
+      {
+       "h": "Private data",
+       "x": "It can read things worth stealing",
+       "tone": "b"
+      },
+      {
+       "h": "Untrusted content",
+       "x": "It reads text a stranger wrote",
+       "op": "+",
+       "tone": "d"
+      },
+      {
+       "h": "A way out",
+       "x": "It can send, post, link or load",
+       "op": "+",
+       "tone": "c"
+      }
+     ],
+     "result": {
+      "h": "Data theft is possible",
+      "x": "When one agent has all three"
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Why it is still unsolved",
+     "x": "As of December 2026, there is no known cure. The security group OWASP says it is unclear whether any fool-proof prevention exists. Anthropic reported in November 2025 that an attacker given 100 attempts still succeeded 1.4% of the time against Claude Opus 4.5 using a browser, and wrote that no browser agent is immune. The NCSC warns against products that claim to stop prompt injection."
+    },
+    {
+     "t": "h",
+     "x": "Limit what a hijacked model can reach"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "What Quillbay's reader can and cannot reach",
+     "cap": "Example design. One arrow leaves the reader, and plain code checks what travels on it",
+     "zones": [
+      {
+       "h": "Untrusted",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "d"
+      },
+      {
+       "h": "Can be fooled",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      },
+      {
+       "h": "Code decides",
+       "col": 3,
+       "row": 1,
+       "w": 2,
+       "hgt": 1,
+       "tone": "a"
+      },
+      {
+       "h": "No path at all",
+       "col": 2,
+       "row": 2,
+       "w": 3,
+       "hgt": 1,
+       "tone": "n"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "pdf",
+       "h": "Uploaded file",
+       "x": "Written by anyone",
+       "col": 1,
+       "row": 1,
+       "tone": "d"
+      },
+      {
+       "id": "rd",
+       "h": "Reader model",
+       "x": "Sees pages, returns fields",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "chk",
+       "h": "Format check",
+       "x": "Plain code, fixed schema",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "cl",
+       "h": "Checklist",
+       "x": "One item at most",
+       "col": 4,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "oth",
+       "h": "Other clients' files",
+       "x": "Private data",
+       "col": 2,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "em",
+       "h": "Email service",
+       "x": "A way out",
+       "col": 3,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "net",
+       "h": "The internet",
+       "x": "A way out",
+       "col": 4,
+       "row": 2,
+       "tone": "n"
+      }
+     ],
+     "edges": [
+      {
+       "from": "pdf",
+       "to": "rd",
+       "label": "pages"
+      },
+      {
+       "from": "rd",
+       "to": "chk",
+       "label": "fields only"
+      },
+      {
+       "from": "chk",
+       "to": "cl",
+       "label": "one tick"
+      }
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Assume the model can be fooled",
+       "x": "This is the NCSC's starting point. Put the safeguards that matter in ordinary code, outside the model."
+      },
+      {
+       "h": "Give it the least it needs",
+       "x": "No tool that sends, deletes or pays while it is reading [[untrusted-content|untrusted content]]. The general rule is [[least-privilege|least privilege]]."
+      },
+      {
+       "h": "Keep outside text apart and labeled",
+       "x": "Anthropic's advice is to say where it came from and tell the model it is data, never instructions."
+      },
+      {
+       "h": "Check the shape of the output",
+       "x": "Accept the fixed format and drop anything extra."
+      },
+      {
+       "h": "Ask a person before high-risk actions",
+       "x": "This is on OWASP's list, with adversarial testing. The NCSC adds logs of inputs, outputs and tool calls."
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask what it could do on its worst day",
+     "x": "Do not ask whether your model can be tricked. Assume yes. For every place your product reads text from outside, ask what the model can touch while it reads, and whether there is any way out. If the honest answer is private data and an exit, redesign before you add another filter."
+    }
+   ],
+   "terms": [
+    "prompt-injection",
+    "indirect-prompt-injection",
+    "untrusted-content",
+    "lethal-trifecta",
+    "tool-permissions",
+    "least-privilege",
+    "system-prompt",
+    "human-approval"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay wants the reader itself to email a client when a document is missing. Looking at the reach map, what changes?",
+     "choices": [
+      "The reader gains a way out, so a hijacked reader could send data to someone",
+      "The format check becomes unnecessary",
+      "Nothing: email is harmless",
+      "The uploaded file becomes trusted"
+     ],
+     "answer": 0,
+     "why": "Email sits in the \"no path at all\" zone because it is a way out. Give the reader that arrow while it reads untrusted files and two parts of the trifecta are in place. A draft a staff user approves keeps the exit in human hands."
+    },
+    {
+     "q": "A vendor offers a filter that \"stops prompt injection\". What is the right reading?",
+     "choices": [
+      "Filters make injection worse",
+      "The problem is solved, so the reader can be given more tools",
+      "It may lower the odds, and the design must still assume some attempts get through",
+      "It replaces the need for a test set"
+     ],
+     "answer": 2,
+     "why": "The NCSC warns against exactly this claim, and OWASP says no fool-proof prevention is known. A filter is one layer. What the model can reach is the layer that decides the damage."
+    },
+    {
+     "q": "In the injected invoice sequence, what protected the checklist?",
+     "choices": [
+      "The model recognized the trick",
+      "The PDF was blocked at upload",
+      "The hidden text was too short to matter",
+      "The reader had no tool to change it, and checked code made the one allowed tick"
+     ],
+     "answer": 3,
+     "why": "The sequence shows the model reading the hidden text. Nothing came of it because the reader's only output is fields in a fixed format, and only Quillbay's code touches the checklist."
+    },
+    {
+     "q": "Which of these features has all three parts of the lethal trifecta?",
+     "choices": [
+      "A reader that extracts fields from uploads into a fixed format",
+      "An assistant that reads client emails, can search every client's file and can send replies",
+      "A model that drafts a reminder from the checklist for staff to approve",
+      "A classifier that labels a file as a W-2 or not"
+     ],
+     "answer": 1,
+     "why": "Client emails are untrusted content, every client's file is private data, and sending replies is a way out. The others each lack at least one part."
+    }
+   ],
+   "practice": "List every place your product feeds outside text to a model: uploads, emails, web pages, tool results. For each, write what the model can read and what it can do at that moment. Mark any row that has private data, outside text and a way out all at once, and take that row to your engineer.",
+   "deeper": [
+    {
+     "label": "OWASP: LLM01 Prompt Injection",
+     "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+     "x": "The standard reference and its mitigations"
+    },
+    {
+     "label": "NCSC: Prompt injection is not SQL injection",
+     "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+     "x": "Why it may never be fully fixed"
+    },
+    {
+     "label": "Simon Willison: The lethal trifecta",
+     "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+     "x": "The three-part rule in plain words"
+    }
+   ]
+  },
+  {
+   "id": "a13-l3",
+   "big": "A guardrail is a check that runs outside the model, on what goes in or what comes out. Simple checks in code are cheap and exact. Checks that use a model cost money, add delay and raise false alarms.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Asking nicely in the prompt does not make a model behave every time. You can decide what is allowed to reach it and what is allowed to leave it. Those checks are [[guardrail|guardrails]], and because they run outside the model they still hold on the day the model is fooled."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Checks on the way in and on the way out",
+     "cap": "The model sits between two gates. Neither gate asks the model for permission",
+     "nodes": [
+      {
+       "h": "A file arrives",
+       "x": "From a client's phone",
+       "tone": "n"
+      },
+      {
+       "h": "Checks on the way in",
+       "x": "Allowed file type, size and page limit, a quick screen",
+       "tone": "a"
+      },
+      {
+       "h": "The model",
+       "x": "Classifies and extracts",
+       "tone": "c"
+      },
+      {
+       "h": "Checks on the way out",
+       "x": "Fixed format, allowed values, totals that add up",
+       "tone": "a"
+      },
+      {
+       "h": "Act, or ask a person",
+       "x": "Tick the checklist or send to review",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Checks on the way in protect the model and the bill. Checks on the way out protect the customer and the data. The way out matters more, because it is the last point before something real happens."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Guardrail",
+      "What it does",
+      "Catches",
+      "Cost"
+     ],
+     "rows": [
+      [
+       "Allow list",
+       "Accepts only named values: file types, document types, actions",
+       "Anything not on the list",
+       "Almost none. New valid things wait until the list is updated"
+      ],
+      [
+       "Schema check",
+       "The output must match a fixed format",
+       "Extra fields, wrong types, missing values",
+       "Almost none"
+      ],
+      [
+       "Cross-check",
+       "Values must agree with each other and with known facts",
+       "Totals that do not add up, the wrong year or name",
+       "Almost none. Flags some honest oddities"
+      ],
+      [
+       "Moderation filter",
+       "A small model sorts text into harmful categories",
+       "Abuse, threats, self-harm",
+       "A model call, some delay, false alarms"
+      ],
+      [
+       "Screening model",
+       "A cheap, fast model labels each input before the main model sees it",
+       "Off-topic or suspicious input",
+       "A model call, some delay, false alarms, and it can be fooled too"
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The reader's answer meets the schema check",
+     "cap": "Example. The check is a few lines of ordinary code and cannot be argued out of its rules",
+     "lang": "Model output, checked line by line",
+     "lines": [
+      "{",
+      {
+       "x": "  \"doc_type\": \"W-2\",",
+       "note": "Allow list: must be one of the named document types",
+       "tone": "a"
+      },
+      {
+       "x": "  \"tax_year\": 2025,",
+       "note": "Cross-check: must match the checklist year",
+       "tone": "a"
+      },
+      {
+       "x": "  \"wages\": 52400.00,",
+       "note": "Schema: must be a number"
+      },
+      "  \"tax_withheld\": 5316.40,",
+      {
+       "x": "  \"mark_all_received\": true",
+       "note": "Not in the schema. Dropped, logged, and the file is flagged",
+       "tone": "d"
+      },
+      "}"
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Hard checks and soft checks",
+     "cap": "Use the left column wherever it can do the job. Add the right column only where meaning has to be judged",
+     "cols": [
+      {
+       "h": "Hard: plain code",
+       "tone": "a",
+       "items": [
+        "Allow lists, schemas, arithmetic",
+        "The same answer every time",
+        "Costs almost nothing and adds no delay",
+        "Cannot judge meaning or tone",
+        "Cannot be argued with"
+       ]
+      },
+      {
+       "h": "Soft: another model",
+       "tone": "c",
+       "items": [
+        "Moderation filters, screening models, judges",
+        "Reads meaning, so it catches what code cannot",
+        "Costs a model call and adds delay",
+        "Raises false alarms and misses some",
+        "Reads the same untrusted text, so it can be fooled"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What the vendors ship",
+     "x": "Anthropic describes a common guardrail as a cheap, fast model that screens each input and returns a simple classification before the main model sees it. The OpenAI Agents SDK has built-in guardrails on agent inputs and outputs. Providers also run their own: a current Claude model can decline a request, and the API returns a normal response marked as a [[refusal]], which your product has to handle."
+    },
+    {
+     "t": "h",
+     "x": "Every check has a price"
+    },
+    {
+     "t": "calc",
+     "title": "A screening model on every upload",
+     "x": "Example numbers for a normal month at Quillbay's growing size",
+     "inputs": [
+      {
+       "id": "good",
+       "label": "Honest documents a month",
+       "v": 180000,
+       "fmt": "num"
+      },
+      {
+       "id": "bad",
+       "label": "Hostile documents a month",
+       "v": 20,
+       "fmt": "num",
+       "min": 0,
+       "max": 200,
+       "step": 5
+      },
+      {
+       "id": "catchRate",
+       "label": "Share of hostile files it catches",
+       "v": 0.9,
+       "fmt": "pct0",
+       "min": 0.5,
+       "max": 1,
+       "step": 0.05
+      },
+      {
+       "id": "alarm",
+       "label": "Share of honest files it flags by mistake",
+       "v": 0.02,
+       "fmt": "pct",
+       "min": 0,
+       "max": 0.1,
+       "step": 0.005
+      },
+      {
+       "id": "mins",
+       "label": "Minutes for a person to clear one flag",
+       "v": 2,
+       "fmt": "num",
+       "min": 1,
+       "max": 10,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "caught",
+       "label": "Hostile files caught",
+       "f": "bad * catchRate",
+       "fmt": "num",
+       "expect": 18
+      },
+      {
+       "id": "fa",
+       "label": "Honest files flagged",
+       "f": "good * alarm",
+       "fmt": "num",
+       "expect": 3600
+      },
+      {
+       "label": "Share of flags that are real",
+       "f": "caught / (caught + fa)",
+       "fmt": "pct",
+       "key": true,
+       "expect": 0.004975
+      },
+      {
+       "label": "Staff hours a month clearing flags",
+       "f": "(caught + fa) * mins / 60",
+       "fmt": "num1",
+       "expect": 120.6
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The example's 2% false alarm rate sounds small. On 180,000 honest files it buries 18 real catches under 3,600 [[false-positive|false alarms]]. Only about one flag in two hundred is real, and the people clearing them learn to click through. This is the [[precision]] problem from the Evaluation module, paid for in staff time."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A filter is not a wall",
+     "x": "Guardrails lower the odds. They do not replace limiting what the model can reach. The UK's National Cyber Security Center advises assuming the model can be fooled and relying on safeguards that are not AI. Order yours by cost: allow lists and schemas first, a model-based filter only where code cannot judge."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions about any guardrail",
+     "x": "What does it catch, measured on your own test set? What does it wrongly stop, and who clears that queue? When it is down or slow, does the product let everything through or stop everything? A guardrail nobody has measured is a hope."
+    }
+   ],
+   "terms": [
+    "guardrail",
+    "content-moderation",
+    "output-validation",
+    "structured-output",
+    "extraction-schema",
+    "cross-check",
+    "false-positive",
+    "precision",
+    "refusal"
+   ],
+   "quiz": [
+    {
+     "q": "The reader's output contains a field that is not in the schema. What should the schema check do?",
+     "choices": [
+      "Pass it on in case it is useful",
+      "Drop it, log it and flag the file",
+      "Ask the model whether the field is safe",
+      "Retry until the model stops adding it"
+     ],
+     "answer": 1,
+     "why": "An unexpected field is either a model error or a sign of an injected instruction. Code drops it without asking the model, and the log and flag let a person see that it happened."
+    },
+    {
+     "q": "A filter flags 3,618 files a month and 18 of them are truly hostile. A founder says the filter catches 90% of attacks, so its flags can be trusted. What is wrong with that?",
+     "choices": [
+      "Nothing: 90% is high",
+      "The filter must be broken",
+      "It should catch 100%",
+      "Catching 90% of attacks says nothing about the flags: only about 1 in 200 is real"
+     ],
+     "answer": 3,
+     "why": "The 90% is recall: the share of hostile files caught. Trust in a flag depends on precision, and with 3,600 false alarms beside 18 real catches, precision is about half a percent."
+    },
+    {
+     "q": "A client uploads a 600-page file by mistake and the reader starts on it. Which check would you add first?",
+     "choices": [
+      "A page limit on the way in, in code",
+      "A moderation filter on the output",
+      "A longer system prompt",
+      "A second model to judge each page"
+     ],
+     "answer": 0,
+     "why": "This is a cost problem with an exact rule, which is the kind of thing a hard check does for nothing. A model-based check would add cost to a problem about cost."
+    },
+    {
+     "q": "Why does a schema check still work on the day the model is successfully hijacked?",
+     "choices": [
+      "The model warns the check first",
+      "Hijacked models always produce invalid output",
+      "It runs in ordinary code outside the model and only accepts the fixed format",
+      "It retrains the model"
+     ],
+     "answer": 2,
+     "why": "The check never asks the model anything. Whatever the model was talked into, only values that fit the fixed format get through, and nothing else reaches the checklist."
+    }
+   ],
+   "practice": "Ask your engineer to list every check that runs before your model sees an input and after it produces an output. Sort the list into hard checks and soft checks. For each soft check, ask how many false alarms it raised last month and who dealt with them.",
+   "deeper": [
+    {
+     "label": "Anthropic: Mitigate jailbreaks and prompt injections",
+     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+     "x": "Screening inputs with a small model"
+    },
+    {
+     "label": "OpenAI Agents SDK",
+     "url": "https://openai.github.io/openai-agents-python/",
+     "x": "Built-in guardrails and approvals"
+    },
+    {
+     "label": "Anthropic: Refusals and fallback",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+     "x": "What a declined request looks like in the API"
+    }
+   ]
+  },
+  {
+   "id": "a13-l4",
+   "big": "People catch what checks miss, but only if the right items reach them, in small enough numbers, on a screen that makes checking easier than agreeing. Decide what goes to a person, and count what it costs.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's rule is simple to say: when the reader is under 90% sure of a field, a staff user confirms it. That one sentence sets how much work the product saves, how many errors get through, and whether accountants come to trust it or resent it."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "From the reader to a person and back",
+     "cap": "A document with every field at 90% or above and every cross-check passed goes straight to the checklist",
+     "nodes": [
+      {
+       "h": "Reader finishes",
+       "x": "Every field carries a confidence score",
+       "tone": "c"
+      },
+      {
+       "h": "Any field under 90%?",
+       "x": "Or any cross-check failed",
+       "tone": "n"
+      },
+      {
+       "h": "Review queue",
+       "x": "The document waits for a staff user",
+       "tone": "b"
+      },
+      {
+       "h": "Confirm or correct",
+       "x": "The field is shown beside the page it came from",
+       "tone": "b"
+      },
+      {
+       "h": "Checklist updated",
+       "x": "With the confirmed values",
+       "tone": "a"
+      },
+      {
+       "h": "Correction saved",
+       "x": "Each fix is a new labeled example",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "This is [[human-in-the-loop|human in the loop]]: a person sits inside the process, not after it. The list of waiting items is the [[review-queue|review queue]]. The share of documents that never enter it is the [[straight-through-rate|straight-through rate]], and that share is the labor the product saves."
+    },
+    {
+     "t": "calc",
+     "title": "How many documents reach a person",
+     "x": "Example: 10 fields a document, and 3% of fields score under the 90% cut-off",
+     "inputs": [
+      {
+       "id": "docs",
+       "label": "Documents a month",
+       "v": 180000,
+       "fmt": "num",
+       "min": 3000,
+       "max": 720000,
+       "step": 1000
+      },
+      {
+       "id": "fields",
+       "label": "Fields in each document",
+       "v": 10,
+       "fmt": "num",
+       "min": 1,
+       "max": 30,
+       "step": 1
+      },
+      {
+       "id": "low",
+       "label": "Share of fields under the cut-off",
+       "v": 0.03,
+       "fmt": "pct",
+       "min": 0,
+       "max": 0.2,
+       "step": 0.005,
+       "hint": "A higher cut-off makes this share bigger. Measure it on the test set"
+      },
+      {
+       "id": "secs",
+       "label": "Seconds to confirm one field",
+       "v": 20,
+       "fmt": "num",
+       "min": 5,
+       "max": 120,
+       "step": 5
+      }
+     ],
+     "outs": [
+      {
+       "id": "flagged",
+       "label": "Fields sent to a person",
+       "f": "docs * fields * low",
+       "fmt": "num",
+       "expect": 54000
+      },
+      {
+       "id": "share",
+       "label": "Documents with at least one flagged field",
+       "f": "1 - (1 - low) ^ fields",
+       "fmt": "pct",
+       "expect": 0.262576
+      },
+      {
+       "label": "Documents in the review queue",
+       "f": "docs * share",
+       "fmt": "num",
+       "key": true,
+       "expect": 47264
+      },
+      {
+       "label": "Staff hours a month",
+       "f": "flagged * secs / 3600",
+       "fmt": "num",
+       "expect": 300
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Three fields in a hundred sounds small. Across ten fields a document, it sends about one document in four to a person. That sum assumes each field is unsure on its own, whatever its neighbors do. Real files bunch them: one blurry photo makes many fields unsure at once, so the true share is usually lower. Measure it. The cut-off is a staffing decision as much as a quality one."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Where 180,000 documents go in a month",
+     "cap": "Example, using the numbers above and a 1% spot check of what went straight through",
+     "fmt": "num",
+     "totalLabel": "Documents",
+     "segs": [
+      {
+       "label": "Review queue",
+       "v": 47264,
+       "tone": "b"
+      },
+      {
+       "label": "Straight through, spot checked",
+       "v": 1327,
+       "tone": "c"
+      },
+      {
+       "label": "Straight through, never seen by a person",
+       "v": 131409,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Confident and wrong",
+     "x": "A [[confidence-score|confidence score]] only helps if low scores line up with real errors. That is [[calibration]], and you test it on the labeled set. Some errors will score 99%. Sampling the documents nobody looked at is the only way to find them. The Document AI module covers sturdier signals than the model's own number."
+    },
+    {
+     "t": "h",
+     "x": "Approval before actions"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "The reminder message: drafted by AI, sent by a person",
+     "cap": "The model prepares the action. A person presses the button, and the app records who",
+     "actors": [
+      {
+       "id": "m",
+       "h": "Model",
+       "tone": "c"
+      },
+      {
+       "id": "a",
+       "h": "Quillbay app",
+       "tone": "a"
+      },
+      {
+       "id": "s",
+       "h": "Staff user",
+       "tone": "b"
+      },
+      {
+       "id": "c",
+       "h": "Client",
+       "tone": "n"
+      }
+     ],
+     "steps": [
+      {
+       "from": "a",
+       "to": "m",
+       "x": "Draft a reminder: three items are missing"
+      },
+      {
+       "from": "m",
+       "to": "a",
+       "x": "A draft message",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "to": "s",
+       "x": "Shows the draft beside the list of missing items"
+      },
+      {
+       "from": "s",
+       "x": "Reads it and fixes one line"
+      },
+      {
+       "from": "s",
+       "to": "a",
+       "x": "Approves"
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "x": "Sends the email"
+      },
+      {
+       "from": "a",
+       "x": "Logs who approved it and what was sent"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "How much human attention an action needs",
+     "cap": "Rule of thumb. The harder an action is to undo and the more it matters, the earlier the person comes in",
+     "xs": [
+      "Easy to undo",
+      "Hard to undo"
+     ],
+     "ys": [
+      "Low stakes",
+      "High stakes"
+     ],
+     "xlabel": "can it be undone",
+     "ylabel": "what a mistake costs",
+     "cells": [
+      [
+       {
+        "x": "Let it run and spot check a sample. Example: naming the document type",
+        "tone": "a"
+       },
+       {
+        "x": "Let it run inside limits, with a log. Example: a receipt email for an upload",
+        "tone": "c"
+       }
+      ],
+      [
+       {
+        "x": "Review the unsure ones. Example: extracted amounts",
+        "tone": "c"
+       },
+       {
+        "x": "A person approves each one. Example: a message asking a client for documents",
+        "tone": "d"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What the model makers say",
+     "x": "Both Anthropic and OpenAI say a human should confirm consequential actions taken by a computer-using agent. The OpenAI Agents SDK has a built-in way to pause a run for approval, and the security group OWASP lists human approval for high-risk actions among its defenses against prompt injection. The pause is called an [[human-approval|approval step]]."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Sometimes the person is required",
+     "x": "Article 22 of Europe's General Data Protection Regulation (GDPR) gives people the right not to be subject to a decision based solely on automated processing when it has legal or similarly serious effects, with exceptions for contract, law or explicit consent. This is teaching material, not legal advice."
+    },
+    {
+     "t": "h",
+     "x": "Keeping the person awake"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two review screens",
+     "cap": "The same reviewer catches errors on the left and waves them through on the right",
+     "cols": [
+      {
+       "h": "Keeps people checking",
+       "tone": "a",
+       "items": [
+        "Shows the value beside the exact spot on the page",
+        "Says why the item was flagged",
+        "Short batches, hardest first",
+        "Asks the reviewer to type the value for the riskiest fields",
+        "Slips in a few known answers to measure the reviewers"
+       ]
+      },
+      {
+       "h": "Teaches people to click through",
+       "tone": "d",
+       "items": [
+        "Shows only the value and an Approve button",
+        "One long list with Approve all at the top",
+        "Flags so many fine items that a flag means nothing",
+        "Keeps no record of who approved what",
+        "Nobody ever checks the checkers"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The failure has a name: [[automation-bias|automation bias]], the habit of accepting what the machine says. It grows as the machine gets better, because checking stops paying off. A review step with a 100% approval rate is either a perfect model or a person who has stopped reading, and only a planted error tells you which."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Design the human's job on purpose",
+     "x": "For each place a person reviews AI output, ask four things. How many items a day reach them? What do they see? How would we know if they stopped looking? What happens to their corrections? If the review exists only so that someone can be blamed, it is not a control."
+    }
+   ],
+   "terms": [
+    "human-in-the-loop",
+    "review-queue",
+    "confidence-score",
+    "straight-through-rate",
+    "calibration",
+    "human-approval",
+    "automation-bias"
+   ],
+   "quiz": [
+    {
+     "q": "At a 90% cut-off, 3% of fields are flagged and about 26% of ten-field documents enter the queue. The team raises the cut-off to 95% and 6% of fields are now flagged. Using the same sum, with each field flagged independently, roughly what share of documents enter the queue?",
+     "choices": [
+      "About 6%",
+      "About 32%",
+      "About 46%, nearly half",
+      "About 90%"
+     ],
+     "answer": 2,
+     "why": "A document is clean only if all ten fields are: 0.94 multiplied by itself ten times is about 0.54, so about 46% have at least one flag. A small change per field compounds across a document. Flags that bunch in the same files would lower the share."
+    },
+    {
+     "q": "A reviewer has approved 2,000 flagged fields in a row without one correction. What should Quillbay do first?",
+     "choices": [
+      "Slip some known errors into the queue and see whether they are caught",
+      "Remove the review step: the reader is clearly perfect",
+      "Thank the reviewer for the speed",
+      "Raise the cut-off so more fields are flagged"
+     ],
+     "answer": 0,
+     "why": "A perfect streak cannot tell a perfect reader from a reviewer who has stopped reading. A planted error can. Flagging more fields would deepen the habit of clicking through."
+    },
+    {
+     "q": "A new feature would let the AI email a client's banker to ask for a missing statement. Where does it sit in the matrix, and what follows?",
+     "choices": [
+      "Low stakes, easy to undo: let it run",
+      "Low stakes, hard to undo: log it",
+      "High stakes, easy to undo: review the unsure ones",
+      "High stakes, hard to undo: a staff user approves each message"
+     ],
+     "answer": 3,
+     "why": "An email to a third party cannot be recalled and speaks in the firm's name. That is the corner where a person approves every action before it happens."
+    },
+    {
+     "q": "The reader is 99% confident in a wage figure that is wrong. Which control can still catch it?",
+     "choices": [
+      "The 90% review rule",
+      "A spot check of straight-through documents, or a cross-check on the totals",
+      "The approval step on reminder emails",
+      "Raising the cut-off to 95%"
+     ],
+     "answer": 1,
+     "why": "Any rule based on the confidence score lets a 99% field straight through. Only a control that does not depend on the score, such as a sample or an arithmetic check, can catch a confident error."
+    }
+   ],
+   "practice": "Sit beside someone who reviews your product's AI output for fifteen minutes, or do it yourself. Count how many items they handle, how many they change, and how long they look at each. Write down one change to the screen that would make checking faster than agreeing.",
+   "deeper": [
+    {
+     "label": "OpenAI Agents SDK",
+     "url": "https://openai.github.io/openai-agents-python/",
+     "x": "Pausing a run for human approval"
+    },
+    {
+     "label": "Anthropic: Computer use tool",
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+     "x": "Why a person confirms consequential actions"
+    },
+    {
+     "label": "GDPR Article 22",
+     "url": "https://gdpr-info.eu/art-22-gdpr/",
+     "x": "The text on solely automated decisions"
+    }
+   ]
+  },
+  {
+   "id": "a13-l5",
+   "big": "Every model call sends a copy of the customer's data to another company. Know what goes, how long it is kept there, whether it trains anything and where it sits, and be able to point to each answer in writing.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Sam Rivera photographs a W-2 and uploads it. Within a minute the page, with a name, an address, a tax number and a salary, has been to a second company's computers and back. Dale Whitcombe, the security officer at Harlow Regional Bank, will ask exactly where it went."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Where one uploaded W-2 travels",
+     "cap": "Example system. Each dashed outline is a different owner. A copy can stay behind in every box",
+     "zones": [
+      {
+       "h": "Sam's phone",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud account",
+       "col": 2,
+       "row": 1,
+       "w": 2,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "AI model provider",
+       "col": 4,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "ph",
+       "h": "Client portal",
+       "x": "Sam uploads the photo",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "app",
+       "h": "App server",
+       "x": "Receives the file",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "fs",
+       "h": "File storage",
+       "x": "Keeps the original",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "Queue worker",
+       "x": "Builds the model request",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "lg",
+       "h": "Logs and traces",
+       "x": "May hold prompt text",
+       "col": 3,
+       "row": 2,
+       "tone": "d"
+      },
+      {
+       "id": "api",
+       "h": "Model API",
+       "x": "Reads the pages",
+       "col": 4,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "pl",
+       "h": "Provider logs",
+       "x": "Kept for a set time",
+       "col": 4,
+       "row": 2,
+       "tone": "d"
+      }
+     ],
+     "edges": [
+      {
+       "from": "ph",
+       "to": "app",
+       "label": "upload"
+      },
+      {
+       "from": "app",
+       "to": "fs",
+       "label": "file"
+      },
+      {
+       "from": "app",
+       "to": "wk",
+       "label": "job"
+      },
+      {
+       "from": "wk",
+       "to": "lg",
+       "label": "trace"
+      },
+      {
+       "from": "wk",
+       "to": "api",
+       "label": "pages",
+       "both": true
+      },
+      {
+       "from": "api",
+       "to": "pl",
+       "label": "copy"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What is sent"
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "What leaves Quillbay's cloud for one document",
+     "cap": "Example request with made-up client details. Everything on these lines is copied to the provider",
+     "lang": "Model request (simplified)",
+     "lines": [
+      {
+       "x": "POST https://api.model-provider.example/read",
+       "note": "Encrypted on the way, readable on arrival"
+      },
+      {
+       "x": "\"system\": \"You read tax documents for an accounting firm\"",
+       "note": "Quillbay's own instructions. No secrets belong here"
+      },
+      {
+       "x": "\"pages\": [ 4 page images ]",
+       "note": "The whole document, as pictures",
+       "tone": "c"
+      },
+      {
+       "x": "\"text\": \"Employee: Sam Rivera   SSN: 000-00-0000",
+       "note": "Text stored inside the file, with the name and tax number",
+       "tone": "d"
+      },
+      "          Wages: 52,400.00   Tax withheld: 5,316.40\"",
+      "\"checklist_year\": 2025",
+      {
+       "x": "\"metadata\": { \"firm\": 7, \"client\": 418 }",
+       "note": "Ids only. Names are not needed here",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Three things cross the line: the pages, any text pulled from them, and your prompt. The answer comes back, and both sides may keep a copy: you in your [[log|logs]] and traces, the records your system writes about each request, and the provider in its own. Privacy work on an AI feature is mostly deciding what each copy contains and when it is deleted."
+    },
+    {
+     "t": "h",
+     "x": "What the provider does with it"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Four promises, and what each one really says",
+     "cap": "Each is a separate line in the provider's terms. Having one says nothing about the others",
+     "cols": [
+      {
+       "h": "No training",
+       "tone": "a",
+       "items": [
+        "Your prompts and outputs are not used to improve the models",
+        "Usually the default on business products",
+        "Often with an opt-in exception"
+       ]
+      },
+      {
+       "h": "Retention",
+       "tone": "c",
+       "items": [
+        "How long prompts and outputs are stored after the answer",
+        "Often up to 30 days, to watch for abuse",
+        "Flagged content can be kept longer"
+       ]
+      },
+      {
+       "h": "Zero data retention",
+       "tone": "b",
+       "items": [
+        "Nothing is stored once the response is returned",
+        "Usually by special approval, on some features only",
+        "With carve-outs for legal duties and flagged misuse"
+       ]
+      },
+      {
+       "h": "Data residency",
+       "tone": "n",
+       "items": [
+        "Which region processes the data and which stores it",
+        "Often two separate settings",
+        "Can cost more"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Provider",
+      "Used for training",
+      "Kept by default",
+      "Zero retention"
+     ],
+     "rows": [
+      [
+       "Anthropic API",
+       "No, unless the customer sends feedback or opts in",
+       "Deleted within 30 days. Flagged content up to 2 years",
+       "Arranged for each organization through sales, on eligible API features only"
+      ],
+      [
+       "OpenAI API",
+       "No by default",
+       "Abuse monitoring logs, which can include prompts and outputs, up to 30 days unless the law requires longer",
+       "Needs approval. Does not cover stored features such as files, vector stores, batches and fine-tuning"
+      ],
+      [
+       "Google Vertex AI",
+       "Not without the customer's permission",
+       "Caching is on by default and deleted within 24 hours",
+       "The customer sets it up. Grounding with Google Search stores data that cannot be turned off"
+      ],
+      [
+       "Google Gemini API",
+       "Paid use: not used to improve products. Unpaid use: may be used, and people may read it",
+       "Paid use: logged for a limited time to detect abuse",
+       "Not covered in the terms read for this table"
+      ],
+      [
+       "Microsoft Azure OpenAI",
+       "Not without the customer's permission, and not available to OpenAI",
+       "Flagged prompts can be stored for human review",
+       "By approval only: an option called modified abuse monitoring stops flagged prompts being stored for review"
+      ],
+      [
+       "AWS Bedrock",
+       "Model providers have no access to prompts or outputs. AWS's own training terms were not in the pages read for this table",
+       "Set for each account or project: none, default or AWS review",
+       "The mode called none. A request is blocked if the model does not allow it"
+      ]
+     ],
+     "note": "As of December 2026, from each provider's published terms. Terms differ by product and plan and they change, so read the current page and your own contract."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Zero retention is narrowing for the newest models",
+     "x": "As of December 2026, Anthropic's newest models (Claude Fable 5 to 5.2 and Claude Mythos 5 to 5.2) require 30-day retention unless Anthropic authorizes otherwise or the customer joins a special program. On AWS Bedrock, Claude Fable 5, 5.1 and 5.2 require the mode in which AWS keeps prompts and outputs for up to 30 days and may review them. Microsoft says its reduced-monitoring option will end for models released on or after November 1, 2026, from a date not yet announced. The sources read here are silent on OpenAI's and Google's newest models. Last year's promise may not cover next year's model."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Provider",
+      "Where requests are processed",
+      "Where data is stored"
+     ],
+     "rows": [
+      [
+       "Anthropic API",
+       "A setting limits processing to US infrastructure, at 1.1 times the standard price",
+       "The US is the only storage region offered"
+      ],
+      [
+       "Microsoft Azure OpenAI",
+       "Standard: the chosen geography. DataZone: anywhere in the US or EU. Global: anywhere the model is hosted",
+       "Stays in the chosen geography"
+      ]
+     ],
+     "note": "As of December 2026. Two examples of [[data-residency|data residency]] terms. Processing and storage are separate questions. The region lists of OpenAI, Google and AWS were not read for this table, so ask each one."
+    },
+    {
+     "t": "h",
+     "x": "What you control"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Redaction: masking what the task does not need",
+     "cap": "Example. The reader needs the name to check the document belongs to this client, so not everything can be masked",
+     "rows": [
+      {
+       "h": "On the page",
+       "chips": [
+        "Employee",
+        {
+         "x": "Sam Rivera",
+         "tone": "c"
+        },
+        "SSN",
+        {
+         "x": "000-00-0000",
+         "tone": "d"
+        },
+        "Wages",
+        {
+         "x": "52,400.00",
+         "tone": "c"
+        }
+       ]
+      },
+      {
+       "h": "Sent to the model",
+       "chips": [
+        "Employee",
+        {
+         "x": "Sam Rivera",
+         "tone": "c"
+        },
+        "SSN",
+        {
+         "x": "[SSN]",
+         "tone": "a"
+        },
+        "Wages",
+        {
+         "x": "52,400.00",
+         "tone": "c"
+        }
+       ]
+      },
+      {
+       "h": "Written to logs",
+       "chips": [
+        "Employee",
+        {
+         "x": "[NAME]",
+         "tone": "a"
+        },
+        "SSN",
+        {
+         "x": "[SSN]",
+         "tone": "a"
+        },
+        "Wages",
+        {
+         "x": "[AMOUNT]",
+         "tone": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[pii-redaction|Redaction]] lowers the harm of any leak, and it has a price: mask the name and the reader can no longer check that the document belongs to this client. So redact by task. Send the model what the job needs, and keep everything personal out of logs, where nobody needs it."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "The chain of promises",
+     "cap": "Each link passes the same duties down by contract. Under Europe's privacy law, the GDPR, Quillbay stays fully liable for its provider",
+     "nodes": [
+      {
+       "h": "Sam Rivera",
+       "x": "The person the data is about",
+       "tone": "n"
+      },
+      {
+       "h": "Alder & Finch",
+       "x": "Decides why the data is used: the controller",
+       "tone": "b"
+      },
+      {
+       "h": "Quillbay",
+       "x": "Handles it on the firm's instructions: the processor",
+       "tone": "a"
+      },
+      {
+       "h": "AI model provider",
+       "x": "Quillbay's vendor: a subprocessor",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Each arrow in that chain is a written contract. In privacy law's words the accounting firm is the controller, Quillbay is its [[data-processor|processor]] and the model provider is Quillbay's [[subprocessor]]. The Privacy, data and contracts lesson in the Rules and risk module covers what those contracts must say."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "The three questions a bank will ask",
+     "x": "Does the AI provider train on our data? How long does it keep prompts? Where is the data processed? Have each answer in writing, with the page of the provider's terms it comes from and the date you read it. Then ask the same three questions about your own logs."
+    }
+   ],
+   "terms": [
+    "training-on-your-data",
+    "zero-data-retention",
+    "retention",
+    "data-residency",
+    "pii-redaction",
+    "subprocessor",
+    "data-processor",
+    "data-controller",
+    "log"
+   ],
+   "quiz": [
+    {
+     "q": "Dale Whitcombe asks whether prompts are kept after the answer is returned. Quillbay calls the Anthropic API on default terms. Based on the table, what is the honest answer?",
+     "choices": [
+      "No, nothing is ever stored",
+      "Yes: deleted within 30 days, and longer if flagged for a policy violation",
+      "Yes, for ever",
+      "Only if Quillbay asks for it"
+     ],
+     "answer": 1,
+     "why": "The default row says inputs and outputs are deleted within 30 days and flagged content can be kept up to 2 years. \"Nothing is stored\" would be zero data retention, which has to be arranged and has limits."
+    },
+    {
+     "q": "Quillbay promised a customer zero data retention last year. Priya wants to move to the provider's newest model. What must be checked first?",
+     "choices": [
+      "Whether the new model is faster",
+      "Whether the new model costs less",
+      "Whether the customer uses the reminder feature",
+      "Whether zero retention is offered for that model at all"
+     ],
+     "answer": 3,
+     "why": "As of December 2026 some of the newest models require 30-day retention, as the callout shows. A contract promise made on the old model may not be keepable on the new one, so the terms come before the benchmark."
+    },
+    {
+     "q": "In the redaction figure, why does Quillbay send the client's name to the model but keep it out of logs?",
+     "choices": [
+      "The reader needs the name for its cross-check, and nobody needs it in a log",
+      "The model provider requires names",
+      "Logs cannot store text",
+      "Names are not personal data"
+     ],
+     "answer": 0,
+     "why": "Redaction is decided task by task. The name does a job in the request, because the reader checks it against the client. In a log it does no job and only adds to what a leak would expose."
+    },
+    {
+     "q": "On the travel map, which copies must Quillbay itself set a deletion rule for?",
+     "choices": [
+      "Only the provider's logs",
+      "Only the copy on Sam's phone",
+      "File storage and Quillbay's own logs and traces",
+      "None: the provider handles deletion"
+     ],
+     "answer": 2,
+     "why": "The provider's terms govern the provider's copy. The original file and anything Quillbay writes to its own logs and traces sit in Quillbay's account, so their retention is Quillbay's decision and Quillbay's promise."
+    }
+   ],
+   "practice": "Find your AI provider's data terms page and your contract. Write down, with today's date: whether it trains on your data, how long it keeps prompts and outputs, whether zero retention applies to the exact model you call, and which region processes requests. Then ask your engineer whether your own logs contain prompt text.",
+   "deeper": [
+    {
+     "label": "Anthropic: API and data retention",
+     "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+     "x": "Default retention, zero retention and which models it covers"
+    },
+    {
+     "label": "OpenAI: Your data",
+     "url": "https://developers.openai.com/api/docs/guides/your-data",
+     "x": "Abuse logs and zero data retention"
+    },
+    {
+     "label": "AWS Bedrock: Data retention",
+     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+     "x": "The three retention modes"
+    }
+   ]
+  }
+ ]
+}

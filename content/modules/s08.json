@@ -1,0 +1,2130 @@
+{
+ "id": "s08",
+ "viz": {
+  "kind": "flow",
+  "title": "From renting a machine to reading the bill",
+  "cap": "Five lessons: what you rent, how your code runs on it, what else you rent, who can reach it, and what it costs",
+  "nodes": [
+   {
+    "h": "What it is",
+    "x": "Lesson 1: renting, regions and zones, who secures what",
+    "tone": "a"
+   },
+   {
+    "h": "How code runs",
+    "x": "Lesson 2: machines, containers, functions, platforms",
+    "tone": "b"
+   },
+   {
+    "h": "Rented parts",
+    "x": "Lesson 3: database, storage, email and login as services",
+    "tone": "b"
+   },
+   {
+    "h": "The network",
+    "x": "Lesson 4: what the internet can reach and what it cannot",
+    "tone": "c"
+   },
+   {
+    "h": "The bill",
+    "x": "Lesson 5: four meters, one page, cost per customer",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s08-l1",
+   "big": "The cloud is other companies' computers, rented by the hour. You choose where they sit and what runs on them. The provider secures the building and the hardware. What you put on top is yours to secure.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay has never bought a server. On day one its engineer typed a card number into a web page and had a running machine minutes later. That is the [[cloud]]: computers and services in someone else's building, rented over the internet and billed by use. The older way is [[on-premises]]: machines you own, in a room you run."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Owning the machines against renting them",
+     "cap": "Renting trades a higher price per hour for speed and nothing paid up front",
+     "cols": [
+      {
+       "h": "Own",
+       "x": "You buy servers and run the room they sit in",
+       "tone": "n",
+       "items": [
+        "Paid for before the first customer arrives",
+        "Weeks to order and install more",
+        "You handle power, cooling, repairs and spares",
+        "Cheap per hour once the machines are full and busy"
+       ]
+      },
+      {
+       "h": "Rent",
+       "x": "You rent slices of a provider's machines",
+       "tone": "a",
+       "items": [
+        "Paid by the hour or by use, stopped any time",
+        "More capacity in minutes",
+        "The provider handles the building and the hardware",
+        "Dearer per hour. You are paying for flexibility"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A company that went back to owning",
+     "x": "37signals, which makes Basecamp and HEY, spent about $3.2 million on cloud in 2022. It moved seven applications onto its own servers. By October 2024 its cloud bill was $1.3 million a year, after buying about $700,000 of servers. Its load was steady and it had the skills in house. That is a late choice, not a starting point."
+    },
+    {
+     "t": "h",
+     "x": "Regions and zones"
+    },
+    {
+     "t": "p",
+     "x": "A provider's computers sit in named places. A [[region]] is a geographic area, such as Northern Virginia or Frankfurt. Inside each region are several [[availability-zone|availability zones]]: separate data centers with their own power and network. You pick the region. That sets how far requests travel and where customer data physically sits, which is called [[data-residency|data residency]]."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "One region, three zones, Quillbay in two of them",
+     "cap": "Quillbay at scale. If zone A loses power, zone B keeps serving",
+     "zones": [
+      {
+       "h": "Zone A",
+       "col": 1,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Zone B",
+       "col": 2,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "Zone C",
+       "col": 3,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "u",
+       "h": "Users",
+       "col": 2,
+       "row": 1,
+       "x": "Staff and clients",
+       "tone": "n"
+      },
+      {
+       "id": "a1",
+       "h": "App servers",
+       "col": 1,
+       "row": 2,
+       "x": "Half of them",
+       "tone": "a"
+      },
+      {
+       "id": "d1",
+       "h": "Database",
+       "col": 1,
+       "row": 3,
+       "x": "The main copy",
+       "tone": "a"
+      },
+      {
+       "id": "a2",
+       "h": "App servers",
+       "col": 2,
+       "row": 2,
+       "x": "The other half",
+       "tone": "b"
+      },
+      {
+       "id": "d2",
+       "h": "Database copy",
+       "col": 2,
+       "row": 3,
+       "x": "Ready to take over",
+       "tone": "b"
+      },
+      {
+       "id": "c",
+       "h": "Not used yet",
+       "col": 3,
+       "row": 2,
+       "x": "Same region, separate buildings",
+       "tone": "n"
+      }
+     ],
+     "edges": [
+      {
+       "from": "u",
+       "to": "a1",
+       "label": "requests"
+      },
+      {
+       "from": "u",
+       "to": "a2",
+       "label": "requests"
+      },
+      {
+       "from": "a1",
+       "to": "d1",
+       "label": "queries"
+      },
+      {
+       "from": "a2",
+       "to": "d1",
+       "label": "queries"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "copies"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "How big one provider's map is",
+     "cap": "Amazon Web Services' own figures, read December 10, 2026. The other large providers also sell by region and zone. Their counts differ",
+     "items": [
+      {
+       "v": 39,
+       "fmt": "num",
+       "label": "Regions",
+       "note": "2 more announced"
+      },
+      {
+       "v": 124,
+       "fmt": "num",
+       "label": "Availability zones",
+       "note": "7 more announced"
+      },
+      {
+       "v": "3 or more",
+       "label": "Zones in every region",
+       "note": "Each physically separate"
+      },
+      {
+       "v": "60 miles",
+       "label": "Greatest distance between zones",
+       "note": "About 100 km: close enough to copy data live"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Two zones are not two regions",
+     "x": "A second zone covers one building failing, not a fault across the whole region. In October 2025 a fault in AWS's Northern Virginia region lasted about 14.5 hours. Nothing is copied to another region unless you set that up."
+    },
+    {
+     "t": "h",
+     "x": "Who rents out computers"
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Share of worldwide cloud infrastructure spending, third quarter of 2026",
+     "cap": "Synergy Research Group data published by TechInsights, October 30, 2026. Three companies hold 61%",
+     "fmt": "pct0",
+     "segs": [
+      {
+       "label": "Amazon",
+       "v": 0.26,
+       "tone": "a"
+      },
+      {
+       "label": "Microsoft",
+       "v": 0.19,
+       "tone": "b"
+      },
+      {
+       "label": "Google",
+       "v": 0.16,
+       "tone": "c"
+      },
+      {
+       "label": "Everyone else",
+       "v": 0.39,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The big three are Amazon Web Services (AWS), Microsoft Azure and Google Cloud. Each sells a long catalog of building blocks and leaves the assembly to you. A second group sells the blocks already assembled for a small team: Render, Fly.io, Railway, Vercel, Supabase and AWS's own Lightsail are examples. Quillbay started on one."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "As of December 2026",
+     "x": "A year before the chart, in the third quarter of 2025, the shares were Amazon 29%, Microsoft 20% and Google 13%. Spending in the third quarter of 2026 was an estimated $167.7 billion, up 55% in a year. The same note lists fast-growing newer providers it calls neoclouds, such as CoreWeave and Nebius. Prices in this module are mostly AWS list prices, because those were the ones checked. That is not a recommendation."
+    },
+    {
+     "t": "h",
+     "x": "Who is responsible for what"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "The shared responsibility line",
+     "cap": "The gold layer moves. The more managed the service you rent, the higher the provider's share reaches",
+     "top": "Yours to secure",
+     "bottom": "The provider's to secure",
+     "layers": [
+      {
+       "h": "Your data and who may see it",
+       "x": "Customer files, logins, access permissions",
+       "tone": "a"
+      },
+      {
+       "h": "Your code and your settings",
+       "x": "What is open to the internet, what is encrypted",
+       "tone": "a"
+      },
+      {
+       "h": "Operating system and its updates",
+       "x": "Yours on a plain rented machine. The provider's on a managed service",
+       "tone": "c"
+      },
+      {
+       "h": "Network, storage and hardware",
+       "x": "The provider's machines and cables",
+       "tone": "n"
+      },
+      {
+       "h": "Buildings, power and guards",
+       "x": "The provider's data centers",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "This split is the [[shared-responsibility|shared responsibility model]]. AWS's wording is that it secures the cloud itself and the customer secures what is in it."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three answers to have ready",
+     "x": "Which region holds our customers' data, and why that one? How many zones do we run in, and what happens if one goes dark? Which layers are ours to secure? A bank's security reviewer will ask all three."
+    }
+   ],
+   "terms": [
+    "cloud",
+    "on-premises",
+    "region",
+    "availability-zone",
+    "data-residency",
+    "shared-responsibility",
+    "managed-service",
+    "paas"
+   ],
+   "quiz": [
+    {
+     "q": "A bank asks Quillbay where its clients' documents are physically stored. Which single choice decides the answer?",
+     "choices": [
+      "The region Quillbay picked",
+      "The number of zones it runs in",
+      "The size of its servers",
+      "Which of the big three it rents from"
+     ],
+     "answer": 0,
+     "why": "The region is the geographic area that holds the machines and the data. Zones are separate buildings inside that same area, so adding zones changes resilience and not location."
+    },
+    {
+     "q": "Quillbay runs in two zones of one region. Which event would that setup not ride through on its own?",
+     "choices": [
+      "A power cut in one data center",
+      "One app server crashing",
+      "A fault that covers the whole region",
+      "A failed disk in zone A"
+     ],
+     "answer": 2,
+     "why": "Two zones cover the loss of one building. A region-wide fault, like the one in Northern Virginia in October 2025, takes both zones with it. The other three are local failures that the second zone absorbs."
+    },
+    {
+     "q": "A storage bucket full of client tax files is found readable by anyone on the internet. Under the shared responsibility model, whose failure is it?",
+     "choices": [
+      "The provider's, because it runs the storage service",
+      "Nobody's, if the disks were encrypted",
+      "Both, in equal parts",
+      "Quillbay's, because access settings are the customer's layer"
+     ],
+     "answer": 3,
+     "why": "Who may see the data is the top layer of the stack and always the customer's. The provider kept the service running and the building safe, which is its part. Encryption on disk does not help when the door is open."
+    },
+    {
+     "q": "A company has steady load all year, its own operations team and a cloud bill in the millions. What does the 37signals story suggest?",
+     "choices": [
+      "Renting is always cheaper at any size",
+      "Owning can be cheaper for steady load when the skills are in house",
+      "It should move to a second cloud provider",
+      "It should stop using zones"
+     ],
+     "answer": 1,
+     "why": "Cloud rental is priced for flexibility. A company that no longer needs the flexibility and can run hardware may save by owning. For a small team with changing load, the same sums point the other way."
+    }
+   ],
+   "practice": "Ask your engineer, or look in your provider's console: which provider, which region, and how many zones does your product run in? Write the three answers down. Then draw the five-layer stack and mark who installs operating system updates for your app servers and for your database.",
+   "deeper": [
+    {
+     "label": "AWS global infrastructure",
+     "url": "https://aws.amazon.com/about-aws/global-infrastructure/",
+     "x": "The provider's own map of regions and zones"
+    },
+    {
+     "label": "AWS shared responsibility model",
+     "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+     "x": "AWS's own statement of who secures what"
+    },
+    {
+     "label": "We have left the cloud, 37signals",
+     "url": "https://world.hey.com/dhh/we-have-left-the-cloud-251760fb",
+     "x": "One company's account of moving back to its own servers"
+    }
+   ]
+  },
+  {
+   "id": "s08-l2",
+   "big": "There are four common ways to run code in the cloud: a rented machine, a container, a function, or an app platform. Each step hands more chores to the provider and takes away some control.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's code has to run somewhere. The choice is less about technology than about chores: who installs updates, who restarts a crashed program at 3 am, who adds capacity in March. The four options differ mainly in how many of those chores stay with you."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Four ways to run the same code",
+     "cap": "The middle two are often both called serverless: there are servers, but you never see them",
+     "cols": [
+      {
+       "h": "Virtual machine",
+       "x": "A rented computer that is a slice of a bigger one",
+       "tone": "n",
+       "items": [
+        "A whole operating system to yourself",
+        "Billed by the hour, busy or idle",
+        "Full control, every chore"
+       ]
+      },
+      {
+       "h": "Container",
+       "x": "Your program sealed in a box with what it needs",
+       "tone": "b",
+       "items": [
+        "Runs the same on a laptop and in production",
+        "A container service starts and restarts the boxes",
+        "Billed by the hour or by use"
+       ]
+      },
+      {
+       "h": "Function",
+       "x": "One small piece of code that runs when called",
+       "tone": "c",
+       "items": [
+        "Nothing runs, and nothing is billed, between calls",
+        "Grows from zero to many calls by itself",
+        "Limits on run time and memory"
+       ]
+      },
+      {
+       "h": "App platform",
+       "x": "Hand over the code, get a running app",
+       "tone": "a",
+       "items": [
+        "Builds, deploys and restarts for you",
+        "Priced by the size of service or by use",
+        "Fewer settings, less to learn"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[virtual-machine|virtual machine]] gives the most control. A [[container]] is lighter, because many containers share one operating system. Functions are the purest form of [[serverless]]. An app platform, also called [[paas|platform as a service]], is where Quillbay began."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "One physical server, sliced twice",
+     "cap": "A container is lighter than a virtual machine because it does not carry an operating system of its own",
+     "top": "Your code",
+     "bottom": "The provider's hardware",
+     "layers": [
+      {
+       "h": "Your program",
+       "x": "Quillbay's code and its libraries",
+       "tone": "a"
+      },
+      {
+       "h": "Container",
+       "x": "A sealed box around the program. Many share one operating system",
+       "tone": "b"
+      },
+      {
+       "h": "Virtual machine",
+       "x": "A slice of the server with a full operating system of its own",
+       "tone": "n"
+      },
+      {
+       "h": "Physical server",
+       "x": "One real computer in the provider's data center, shared by many customers",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Who does the chores"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "The chores, option by option",
+     "cap": "Read down a column. Each step to the right hands a chore to the provider",
+     "corner": "Chore",
+     "xs": [
+      "Virtual machine",
+      "Managed containers",
+      "Functions",
+      "App platform"
+     ],
+     "ys": [
+      "Write the code",
+      "Install what the code needs to run",
+      "Update the operating system",
+      "Restart after a crash",
+      "Add capacity when busy",
+      "Run the hardware"
+     ],
+     "cells": [
+      [
+       {
+        "x": "You",
+        "tone": "a"
+       },
+       {
+        "x": "You",
+        "tone": "a"
+       },
+       {
+        "x": "You",
+        "tone": "a"
+       },
+       {
+        "x": "You",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "You",
+        "tone": "a"
+       },
+       {
+        "x": "You",
+        "tone": "a"
+       },
+       "Provider",
+       "Provider"
+      ],
+      [
+       {
+        "x": "You",
+        "tone": "a"
+       },
+       "Provider",
+       "Provider",
+       "Provider"
+      ],
+      [
+       {
+        "x": "You",
+        "tone": "a"
+       },
+       "Provider",
+       "Provider",
+       "Provider"
+      ],
+      [
+       {
+        "x": "You",
+        "tone": "a"
+       },
+       "Provider, by your rules",
+       "Provider",
+       "Provider, by your rules"
+      ],
+      [
+       "Provider",
+       "Provider",
+       "Provider",
+       "Provider"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What each costs"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "A machine with 4 GB of memory for one month, five ways",
+     "cap": "List prices read December 10, 2026. Gray bars are plain machines you look after. Green bars run your code for you. Not like for like: processor power and what is included differ",
+     "fmt": "usd2",
+     "items": [
+      {
+       "label": "AWS Lightsail server",
+       "v": 24,
+       "tone": "n",
+       "note": "Fixed price with disk and some transfer included"
+      },
+      {
+       "label": "AWS EC2 t3.medium",
+       "v": 30.37,
+       "tone": "n",
+       "note": "Hourly rate times 730 hours. Disk and transfer are extra"
+      },
+      {
+       "label": "Fly.io performance-2x",
+       "v": 66,
+       "tone": "a"
+      },
+      {
+       "label": "Railway, 4 GB and 2 processors",
+       "v": 80,
+       "tone": "a",
+       "note": "Usage rates: $10 per GB of memory and $20 per processor"
+      },
+      {
+       "label": "Render web service",
+       "v": 85,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The green bars cost more than twice the gray ones. The gap is the price of the chores in the matrix. Functions are priced differently again: by the call, and by the GB-second, which is one GB of memory held for one second."
+    },
+    {
+     "t": "calc",
+     "title": "What a function costs",
+     "x": "AWS Lambda list price, December 2026: $0.20 per million calls plus $0.0000166667 per GB-second of run time, before the free allowance",
+     "inputs": [
+      {
+       "id": "calls",
+       "label": "Calls a month (millions)",
+       "v": 1,
+       "fmt": "num1",
+       "min": 0.5,
+       "max": 200,
+       "step": 0.5
+      },
+      {
+       "id": "ms",
+       "label": "Run time of one call",
+       "v": 200,
+       "fmt": "ms",
+       "min": 50,
+       "max": 3000,
+       "step": 50
+      },
+      {
+       "id": "mem",
+       "label": "Memory (GB)",
+       "v": 0.5,
+       "fmt": "num2",
+       "min": 0.25,
+       "max": 4,
+       "step": 0.25
+      }
+     ],
+     "outs": [
+      {
+       "id": "gbs",
+       "label": "GB-seconds used",
+       "f": "calls * 1000000 * ms / 1000 * mem",
+       "fmt": "num",
+       "expect": 100000
+      },
+      {
+       "id": "run",
+       "label": "Charge for run time",
+       "f": "gbs * 0.0000166667",
+       "fmt": "usd2",
+       "expect": 1.67
+      },
+      {
+       "id": "req",
+       "label": "Charge for calls",
+       "f": "calls * 0.20",
+       "fmt": "usd2",
+       "expect": 0.2
+      },
+      {
+       "label": "Total for the month",
+       "f": "run + req",
+       "fmt": "usd2",
+       "key": true,
+       "expect": 1.87,
+       "test": {
+        "op": "<=",
+        "v": 15.18,
+        "pass": "Less than a small machine left on all month ($15.18)",
+        "fail": "More than a small machine left on all month ($15.18)"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The bill follows use exactly. No calls, no bill. Ten times the calls, ten times the bill. At about 8 million calls of this size, the function passes the $15.18 of a small always-on machine. Functions suit work that comes in bursts with quiet gaps between."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "One team that moved back",
+     "x": "A Prime Video team built a video quality monitor from serverless parts. It hit a hard limit at around 5% of the expected load. The team packed the parts into one process on a container service, which removed the charges for passing work between steps. The title of its March 2023 article reports costs cut by 90%. It was one tool, not all of Prime Video."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "As of December 2026",
+     "x": "The dearest thing on the menu is a machine with a graphics chip, a [[gpu|GPU]], for AI work. AWS lists a g6.xlarge, with one NVIDIA L4 chip, at $0.8048 an hour. That is about $587.50 a month if it is never switched off. A large GPU machine on the same list, the p5.48xlarge, is $55.04 an hour, about $40,179 a month."
+    },
+    {
+     "t": "h",
+     "x": "Choosing for a small team"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Which one for a small team",
+     "cap": "Start at the most managed option that fits. Move down only when a real limit forces it",
+     "root": {
+      "h": "What are you running?",
+      "kids": [
+       {
+        "edge": "One web app, one database",
+        "h": "App platform or managed containers",
+        "x": "No machines to update. Quillbay's first two sizes",
+        "tone": "a",
+        "kids": [
+         {
+          "edge": "Plus work in bursts",
+          "h": "Add functions",
+          "x": "A nightly export, a file conversion",
+          "tone": "c"
+         }
+        ]
+       },
+       {
+        "edge": "Special hardware or deep control",
+        "h": "Virtual machines",
+        "x": "A graphics chip for AI work, unusual software",
+        "tone": "n"
+       },
+       {
+        "edge": "Many services, a platform team",
+        "h": "A container orchestrator",
+        "x": "Module 9, lesson 4",
+        "tone": "b"
+       }
+      ]
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Count the chores before the hourly rate",
+     "x": "For each option, ask who installs updates, who is woken when it crashes, and who adds capacity for the peak. If the answer is one of your four engineers, price that time before you compare hourly rates. A cheaper machine that takes a day a month to look after is not cheaper."
+    }
+   ],
+   "terms": [
+    "virtual-machine",
+    "container",
+    "serverless",
+    "paas",
+    "operating-system",
+    "autoscaling",
+    "cloud",
+    "gpu"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay moves its app from a virtual machine to an app platform. Reading the chores matrix, which chore still belongs to Quillbay?",
+     "choices": [
+      "Updating the operating system",
+      "Restarting after a crash",
+      "Writing and fixing the app's code",
+      "Running the hardware"
+     ],
+     "answer": 2,
+     "why": "Every column says You in the first row: the code is always yours. The platform takes over updates and restarts, and the provider ran the hardware all along."
+    },
+    {
+     "q": "A report runs once a night for two minutes and nothing else uses that code. Which way of running it wastes the least money?",
+     "choices": [
+      "A function, billed only while it runs",
+      "A virtual machine left on all month",
+      "A second app platform service",
+      "A machine with a graphics chip"
+     ],
+     "answer": 0,
+     "why": "A function costs nothing between calls, and this job is idle for all but two minutes a day. A machine left on is billed for every idle hour."
+    },
+    {
+     "q": "In the worked example, calls rise from 1 million to 10 million a month and nothing else changes. What happens to the function's bill?",
+     "choices": [
+      "It stays the same",
+      "It rises about ten times",
+      "It doubles",
+      "It falls, because of volume"
+     ],
+     "answer": 1,
+     "why": "Both charges are multiplied by the number of calls, so the bill is ten times larger, about $18.67. That is now more than the $15.18 of a small machine left on all month."
+    },
+    {
+     "q": "A four-person team with one web app wants to run its own virtual machines to save about $50 a month over an app platform. What should the founders ask first?",
+     "choices": [
+      "Which provider has the most regions",
+      "Whether containers are faster than functions",
+      "How many customers are on the app today",
+      "How many engineer hours a month the updates, restarts and scaling will take"
+     ],
+     "answer": 3,
+     "why": "The $50 is the price of chores someone must now do by hand. A few hours of an engineer's month costs more than the saving, so the time has to be counted before the hourly rate."
+    }
+   ],
+   "practice": "Ask your engineer which of the four options your product runs on today. Then copy the chores matrix for your own setup: in each row write the name of the person or the vendor who does that chore. Circle any row where the answer is one named person with no backup.",
+   "deeper": [
+    {
+     "label": "AWS Lambda pricing",
+     "url": "https://aws.amazon.com/lambda/pricing/",
+     "x": "The per-call price list behind the worked example"
+    },
+    {
+     "label": "Kubernetes overview",
+     "url": "https://kubernetes.io/docs/concepts/overview/",
+     "x": "Where the difference between containers and virtual machines is drawn"
+    }
+   ]
+  },
+  {
+   "id": "s08-l3",
+   "big": "Most of a modern product is rented parts. A managed service is a database, a queue or a login system that a vendor runs for you. You pay more than the bare machine costs and hand over the upkeep.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's engineers wrote the part that makes Quillbay different: the checklists, the document reader, the screens. Almost everything else is rented. A [[managed-service|managed service]] is a building block that a vendor installs, updates, backs up and repairs for you. Module 7 covered when to buy. This lesson shows what is on the shelf and what the price buys."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "What Quillbay wrote and what it rents",
+     "cap": "Example system at the growing size. Two boxes are Quillbay's own code. Eight are rented",
+     "zones": [
+      {
+       "h": "Rented from other vendors",
+       "col": 1,
+       "row": 1,
+       "w": 4,
+       "hgt": 1,
+       "tone": "c"
+      },
+      {
+       "h": "Code Quillbay wrote",
+       "col": 2,
+       "row": 2,
+       "w": 2,
+       "hgt": 1,
+       "tone": "a"
+      },
+      {
+       "h": "Rented from the cloud",
+       "col": 1,
+       "row": 3,
+       "w": 4,
+       "hgt": 1,
+       "tone": "b"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "login",
+       "h": "Login service",
+       "col": 1,
+       "row": 1,
+       "x": "Passwords and sign-in",
+       "tone": "c"
+      },
+      {
+       "id": "mail",
+       "h": "Email service",
+       "col": 2,
+       "row": 1,
+       "x": "Reminders to clients",
+       "tone": "c"
+      },
+      {
+       "id": "err",
+       "h": "Error tracking",
+       "col": 3,
+       "row": 1,
+       "x": "Collects crashes",
+       "tone": "c"
+      },
+      {
+       "id": "ai",
+       "h": "AI model provider",
+       "col": 4,
+       "row": 1,
+       "x": "Reads each document",
+       "tone": "c"
+      },
+      {
+       "id": "app",
+       "h": "App servers",
+       "col": 2,
+       "row": 2,
+       "x": "Two copies of the app",
+       "tone": "a"
+      },
+      {
+       "id": "wk",
+       "h": "Queue workers",
+       "col": 3,
+       "row": 2,
+       "x": "Read documents in the background",
+       "tone": "a"
+      },
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "col": 1,
+       "row": 3,
+       "x": "Spreads requests",
+       "tone": "b"
+      },
+      {
+       "id": "db",
+       "h": "Managed Postgres",
+       "col": 2,
+       "row": 3,
+       "x": "Records, replica, backups",
+       "tone": "b"
+      },
+      {
+       "id": "qu",
+       "h": "Queue",
+       "col": 3,
+       "row": 3,
+       "x": "Jobs waiting for a worker",
+       "tone": "b"
+      },
+      {
+       "id": "fs",
+       "h": "Object storage",
+       "col": 4,
+       "row": 3,
+       "x": "1.5 TB of uploaded files",
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "lb",
+       "to": "app",
+       "label": "requests"
+      },
+      {
+       "from": "app",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "app",
+       "to": "login",
+       "label": "sign-in"
+      },
+      {
+       "from": "app",
+       "to": "mail",
+       "label": "messages"
+      },
+      {
+       "from": "app",
+       "to": "qu",
+       "label": "adds jobs"
+      },
+      {
+       "from": "qu",
+       "to": "wk",
+       "label": "jobs"
+      },
+      {
+       "from": "wk",
+       "to": "err",
+       "label": "errors"
+      },
+      {
+       "from": "wk",
+       "to": "ai",
+       "label": "pages"
+      },
+      {
+       "from": "wk",
+       "to": "fs",
+       "label": "files"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What managed buys"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "One database, two ways",
+     "cap": "AWS list prices, US East, read December 10, 2026. The same size of machine costs about twice as much managed",
+     "cols": [
+      {
+       "h": "Run it yourself",
+       "x": "A rented machine, about $59.57 a month",
+       "tone": "n",
+       "items": [
+        "You install and tune Postgres",
+        "You apply every update",
+        "You script the backups and test them",
+        "You build the standby copy and the switch to it",
+        "You get the call when it stops"
+       ]
+      },
+      {
+       "h": "Managed Postgres",
+       "x": "The same size, about $122.64 a month",
+       "tone": "a",
+       "items": [
+        "Running in minutes",
+        "Updates applied by the vendor",
+        "Backups built in, restorable to a chosen minute",
+        "A standby in a second zone for about double again",
+        "The vendor's engineers get the call first"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Is double worth it?",
+     "x": "The two prices are AWS list prices from December 2026. The hours and the hourly cost are examples: put in your own",
+     "inputs": [
+      {
+       "id": "managed",
+       "label": "Managed database a month",
+       "v": 122.64,
+       "fmt": "usd2"
+      },
+      {
+       "id": "own",
+       "label": "Bare machine a month",
+       "v": 59.57,
+       "fmt": "usd2"
+      },
+      {
+       "id": "hours",
+       "label": "Engineer hours a month to run it yourself",
+       "v": 6,
+       "fmt": "num",
+       "min": 0,
+       "max": 40,
+       "step": 1,
+       "hint": "Example"
+      },
+      {
+       "id": "rate",
+       "label": "Cost of one engineer hour",
+       "v": 90,
+       "fmt": "usd",
+       "min": 40,
+       "max": 200,
+       "step": 5,
+       "hint": "Example"
+      }
+     ],
+     "outs": [
+      {
+       "id": "extra",
+       "label": "Extra paid for managed",
+       "f": "managed - own",
+       "fmt": "usd2",
+       "expect": 63.07
+      },
+      {
+       "id": "labor",
+       "label": "Cost of the hours",
+       "f": "hours * rate",
+       "fmt": "usd",
+       "expect": 540
+      },
+      {
+       "label": "What managed saves a month",
+       "f": "labor - extra",
+       "fmt": "usd2",
+       "key": true,
+       "expect": 476.93,
+       "test": {
+        "op": ">",
+        "v": 0,
+        "pass": "Managed is cheaper once time is counted",
+        "fail": "Running it yourself is cheaper on these numbers"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Slide the hours down. Running it yourself only wins when it takes well under one hour a month, and that leaves out the night the disk fills up. The vendor also puts a number on its promise."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "What the vendor commits to in writing",
+     "cap": "AWS published figures, read December 10, 2026. Module 10 covers what such a commitment is worth",
+     "items": [
+      {
+       "v": 0.995,
+       "fmt": "pct",
+       "label": "One managed database",
+       "note": "Monthly uptime commitment, single zone"
+      },
+      {
+       "v": 0.9995,
+       "fmt": "pct2",
+       "label": "With a standby in a second zone",
+       "note": "Monthly uptime commitment"
+      },
+      {
+       "v": "11 nines",
+       "label": "Object storage durability",
+       "note": "Designed so that a stored file is almost never lost"
+      },
+      {
+       "v": 0.999,
+       "fmt": "pct",
+       "label": "Object storage availability",
+       "note": "The commitment to reach your files"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "As of December 2026",
+     "x": "On AWS's list, a managed database with a standby in a second zone costs about twice the single-zone price at every size checked: $246.01 a month against $122.64 for the size in the example. Uptime is bought one copy at a time."
+    },
+    {
+     "t": "h",
+     "x": "The shelf"
+    },
+    {
+     "t": "p",
+     "x": "A typical business software product rents about nine kinds of service. Four usually sit in the cloud account beside your code: database, file storage, queue and cache. The rest are other companies you reach over the internet. The table gives one or two examples of each with a list price, so you can see the order of size."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Job",
+      "Rented as",
+      "Example list prices"
+     ],
+     "rows": [
+      [
+       "Business records",
+       "Managed [[postgres|Postgres]]",
+       "AWS small size about $47 a month. Render 4 GB $55. Supabase Pro from $25"
+      ],
+      [
+       "Uploaded files",
+       "[[object-storage|Object storage]]",
+       "AWS S3 $0.023 per GB a month. Cloudflare R2 $0.0185"
+      ],
+      [
+       "Work done in the background",
+       "[[queue|Queue]]",
+       "By use or by machine size"
+      ],
+      [
+       "Fast repeat reads",
+       "[[cache|Cache]]",
+       "By machine size"
+      ],
+      [
+       "Email to users",
+       "Email service",
+       "Postmark $15 for 10,000 emails. Resend $20 for 50,000"
+      ],
+      [
+       "Sign-in",
+       "Login service",
+       "Clerk free to 50,000 users, then from $25 a month. Auth0 free to 25,000"
+      ],
+      [
+       "Company sign-on for large customers",
+       "Single sign-on service",
+       "WorkOS $125 for each customer connection, for the first 15"
+      ],
+      [
+       "Catching errors",
+       "Error tracking",
+       "Sentry free to 5,000 errors a month, then from $29"
+      ],
+      [
+       "Taking payment",
+       "Payment processor",
+       "Stripe 2.9% plus $0.30 for each card payment"
+      ]
+     ],
+     "note": "List prices read December 10, 2026, before discounts. The vendors are common examples, not a ranking or a recommendation."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Managed is not the same as handled",
+     "x": "The vendor keeps the service running. You still decide who can reach it, what is stored in it, how long backups are kept, and whether a restore has ever been tried. A managed database with a weak password is still your breach. And each rented service is one more company your customers' data passes through, a [[subprocessor]] that a bank will ask you to list."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Rent what is the same for everyone",
+     "x": "Ask of each box on your diagram: would a customer ever choose us because we run this ourselves? For a database, a queue, email or login the answer is almost always no. Rent those. Spend your engineers on the two or three boxes that are the product."
+    }
+   ],
+   "terms": [
+    "managed-service",
+    "postgres",
+    "object-storage",
+    "queue",
+    "cache",
+    "backup",
+    "point-in-time-recovery",
+    "subprocessor",
+    "build-vs-buy",
+    "sla"
+   ],
+   "quiz": [
+    {
+     "q": "On the Quillbay map, which box would you expect the founders to have paid engineers to write?",
+     "choices": [
+      "Managed Postgres",
+      "Queue workers that read documents",
+      "Email service",
+      "Login service"
+     ],
+     "answer": 1,
+     "why": "The workers hold the document reading logic, which is the product. The other three do the same job for every company, so they sit in the rented zones."
+    },
+    {
+     "q": "In the worked example the managed database costs $63.07 more a month, and an engineer hour costs $90. When does running it yourself come out cheaper?",
+     "choices": [
+      "Whenever the database is small",
+      "Once there are more than ten customers",
+      "Only if it takes less than about 40 minutes of engineer time a month",
+      "Never, on any numbers"
+     ],
+     "answer": 2,
+     "why": "$63.07 buys about 0.7 of an hour at $90, roughly 40 minutes. Updates, backups and one failure a year take far more than that. The size of the database and the number of customers do not enter the sum."
+    },
+    {
+     "q": "A bad script deletes Quillbay's managed database and the team finds that no restore has ever been tested. Who owns that gap?",
+     "choices": [
+      "Quillbay: testing a restore is the customer's job",
+      "The vendor: backups are part of the service",
+      "The cloud region",
+      "The engineer's laptop maker"
+     ],
+     "answer": 0,
+     "why": "The vendor takes the backups. Deciding how long to keep them and proving that a restore works stays with the customer. A managed service moves the upkeep, not the responsibility for your data."
+    },
+    {
+     "q": "A founder wants to build Quillbay's own email sending system to save $15 a month. What is the best reply?",
+     "choices": [
+      "Agreed, email is simple",
+      "Build it, then sell it to other firms",
+      "Move email to the database",
+      "Rent it: email is the same for everyone and the saving is tiny next to the engineering time"
+     ],
+     "answer": 3,
+     "why": "No customer picks Quillbay for how it sends email, and getting mail delivered reliably is real work. At the example rate, $15 a month is ten minutes of an engineer's time."
+    }
+   ],
+   "practice": "List every outside service your product depends on: database, storage, email, login, error tracking, payments, AI. Beside each write the vendor, the monthly cost, and what your product does if that vendor is down for an hour. Keep the list. It is also the start of the vendor list a bank will ask for.",
+   "deeper": [
+    {
+     "label": "Amazon RDS for PostgreSQL pricing",
+     "url": "https://aws.amazon.com/rds/postgresql/pricing/",
+     "x": "The managed database prices used in this lesson"
+    },
+    {
+     "label": "AWS shared responsibility model",
+     "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+     "x": "What stays yours on a managed service"
+    }
+   ]
+  },
+  {
+   "id": "s08-l4",
+   "big": "Your cloud network is a fenced yard with one gate. Only the load balancer faces the internet. App servers and the database sit behind it, and firewall rules say exactly who may talk to whom.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Anything with a public address can be reached, and tried, by anyone on the internet. So the first rule of cloud networks is to give a public address to as few things as possible. Quillbay gives it to one. Everything else lives in a [[vpc|private network]]: a fenced-off space inside the cloud where machines can talk to each other and outsiders cannot reach in."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "One gate, everything else behind the fence",
+     "cap": "Quillbay at its growing size. A stranger can knock on the load balancer and on nothing else: the other boxes have no public address",
+     "zones": [
+      {
+       "h": "The internet",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      },
+      {
+       "h": "Public subnet",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      },
+      {
+       "h": "Private subnet",
+       "col": 3,
+       "row": 1,
+       "w": 2,
+       "hgt": 2,
+       "tone": "a"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "u",
+       "h": "A user's browser",
+       "col": 1,
+       "row": 1,
+       "x": "Staff or client",
+       "tone": "n"
+      },
+      {
+       "id": "x",
+       "h": "Anyone else",
+       "col": 1,
+       "row": 2,
+       "x": "Scanners and attackers",
+       "tone": "d"
+      },
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "col": 2,
+       "row": 1,
+       "x": "The only public address",
+       "tone": "c"
+      },
+      {
+       "id": "a1",
+       "h": "App server 1",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "a2",
+       "h": "App server 2",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "col": 4,
+       "row": 1,
+       "x": "Private address only",
+       "tone": "b"
+      },
+      {
+       "id": "wk",
+       "h": "Queue workers",
+       "col": 4,
+       "row": 2,
+       "x": "Private address only",
+       "tone": "a"
+      }
+     ],
+     "edges": [
+      {
+       "from": "u",
+       "to": "lb",
+       "label": "HTTPS"
+      },
+      {
+       "from": "x",
+       "to": "lb",
+       "label": "HTTPS"
+      },
+      {
+       "from": "lb",
+       "to": "a1",
+       "label": "requests"
+      },
+      {
+       "from": "lb",
+       "to": "a2",
+       "label": "requests"
+      },
+      {
+       "from": "a1",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "a2",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "wk",
+       "to": "db",
+       "label": "queries"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The fenced space is cut into sections called [[subnet|subnets]]. A public subnet holds the few things the internet may reach. A private subnet holds the rest. The [[load-balancer|load balancer]] is the gate: it takes every incoming request and hands it to an app server that is working."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "The load balancer skips a sick server",
+     "cap": "The check repeats every few seconds. One server can crash, or be swapped during a deploy, and users do not notice",
+     "actors": [
+      {
+       "id": "u",
+       "h": "Browser",
+       "tone": "n"
+      },
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "tone": "c"
+      },
+      {
+       "id": "a1",
+       "h": "App server 1",
+       "tone": "a"
+      },
+      {
+       "id": "a2",
+       "h": "App server 2",
+       "tone": "d"
+      }
+     ],
+     "steps": [
+      {
+       "from": "lb",
+       "x": "Health check: are you well?",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "x": "Yes",
+       "to": "lb",
+       "dash": true
+      },
+      {
+       "from": "lb",
+       "x": "Health check: are you well?",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "x": "Crashed. No answer"
+      },
+      {
+       "from": "lb",
+       "x": "Mark server 2 as out. Send it nothing"
+      },
+      {
+       "from": "u",
+       "x": "Request: open the checklist",
+       "to": "lb"
+      },
+      {
+       "from": "lb",
+       "x": "Pass it to server 1",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "x": "Response",
+       "to": "lb",
+       "dash": true
+      },
+      {
+       "from": "lb",
+       "x": "Response. The user never saw the crash",
+       "to": "u",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Firewall rules"
+    },
+    {
+     "t": "p",
+     "x": "A [[firewall]] is a list of rules: who may connect to what, on which numbered door, called a port. Anything not on the list is refused. Each layer below accepts traffic only from the layer in front of it."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "Quillbay's rules, and the one line that causes breaches",
+     "cap": "You do not need to write these. You need to ask whether any line besides the first says anyone",
+     "lang": "Firewall rules (example)",
+     "lines": [
+      "# to               port   from",
+      {
+       "x": "load-balancer     443    0.0.0.0/0",
+       "note": "0.0.0.0/0 means anyone on the internet. Right for the gate. Port 443 is HTTPS",
+       "tone": "c"
+      },
+      {
+       "x": "app-servers       8080   load-balancer",
+       "note": "Only the gate may talk to the app",
+       "tone": "a"
+      },
+      {
+       "x": "database          5432   app-servers",
+       "note": "Only the app may talk to the database",
+       "tone": "a"
+      },
+      "database          5432   queue-workers",
+      "",
+      {
+       "x": "database          5432   0.0.0.0/0",
+       "note": "The mistake: the database open to the whole internet, often added for a quick test",
+       "tone": "bad"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Who can reach what",
+     "cap": "Example policy. A signed link is a web address that opens one file for a short time. A bank's reviewer reads the right-hand column most closely",
+     "corner": "Can it be reached",
+     "xs": [
+      "From the internet",
+      "From the app servers",
+      "From an engineer's laptop"
+     ],
+     "ys": [
+      "Load balancer",
+      "App servers",
+      "Database",
+      "File storage"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes",
+        "tone": "c"
+       },
+       "Not needed",
+       "Yes, like any user"
+      ],
+      [
+       {
+        "x": "No",
+        "tone": "good"
+       },
+       "Yes",
+       "Only by an approved, logged route"
+      ],
+      [
+       {
+        "x": "No",
+        "tone": "good"
+       },
+       "Yes",
+       "Only by an approved, logged route"
+      ],
+      [
+       {
+        "x": "Only with a signed link",
+        "tone": "c"
+       },
+       "Yes",
+       "Only by an approved, logged route"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The rules are yours, not the provider's",
+     "x": "AWS's shared responsibility page says that on a plain rented machine the customer manages the firewall rules, which AWS calls security groups. The provider supplies the fence and the gate. Which doors are open is your configuration, and a wrong line is your breach."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "As of December 2026",
+     "x": "An AWS Application Load Balancer lists at $0.0225 an hour, about $16.43 a month, plus a charge for the traffic it handles. A Lightsail load balancer is a flat $18 a month. The gate is one of the cheapest parts of the system."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for the list of public addresses",
+     "x": "Ask your engineer: what in our account has a public address, and why? A good answer is short: the load balancer, and perhaps a file download address. Then ask how an engineer reaches the database to fix something, and whether that route is logged. Both answers go straight into a [[security-questionnaire|security questionnaire]]."
+    }
+   ],
+   "terms": [
+    "vpc",
+    "subnet",
+    "load-balancer",
+    "firewall",
+    "https",
+    "signed-url",
+    "shared-responsibility",
+    "attack-surface",
+    "security-questionnaire"
+   ],
+   "quiz": [
+    {
+     "q": "Reading the firewall list, which single line should stop the meeting?",
+     "choices": [
+      "load-balancer 443 from 0.0.0.0/0",
+      "app-servers 8080 from load-balancer",
+      "database 5432 from 0.0.0.0/0",
+      "database 5432 from app-servers"
+     ],
+     "answer": 2,
+     "why": "0.0.0.0/0 means anyone. That is right for the load balancer, whose job is to face the internet, and wrong for the database, which should accept connections only from Quillbay's own servers."
+    },
+    {
+     "q": "One of Quillbay's two app servers crashes at 2 pm and users notice nothing. Which part made that possible?",
+     "choices": [
+      "The load balancer's health check",
+      "The firewall",
+      "The private subnet",
+      "The database replica"
+     ],
+     "answer": 0,
+     "why": "The health check found the dead server and the load balancer stopped sending it requests. The firewall and subnets decide who may connect. They do not reroute traffic."
+    },
+    {
+     "q": "An engineer says: I gave the database a public address so I can connect from home. It has a strong password. What is the best reply?",
+     "choices": [
+      "Fine, as long as the password is long",
+      "Fine, but change the password monthly",
+      "Move the database to another region",
+      "Remove the public address and use an approved, logged route into the private network"
+     ],
+     "answer": 3,
+     "why": "A public address lets anyone on the internet try the door, and the password becomes the only defense. Keeping the database unreachable removes the door. The long password is the tempting answer and it protects against one kind of attack only."
+    },
+    {
+     "q": "On the map, which boxes can a stranger on the internet send a request to?",
+     "choices": [
+      "The load balancer and the app servers",
+      "Only the load balancer",
+      "Every box, but the firewall slows them down",
+      "None of them"
+     ],
+     "answer": 1,
+     "why": "Only the load balancer sits in the public subnet with a public address. App servers, workers and the database have private addresses that do not exist as far as the internet is concerned."
+    }
+   ],
+   "practice": "Draw three boxes in a row: internet, public subnet, private subnet. Ask your engineer to place every server, database and storage bucket in one of them, and to name anything that has a public address. Circle each of those and write the reason beside it.",
+   "deeper": [
+    {
+     "label": "AWS shared responsibility model",
+     "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+     "x": "Where the firewall rules are named as the customer's job"
+    },
+    {
+     "label": "Elastic Load Balancing pricing",
+     "url": "https://aws.amazon.com/elasticloadbalancing/pricing/",
+     "x": "What the gate costs"
+    }
+   ]
+  },
+  {
+   "id": "s08-l5",
+   "big": "A cloud bill is a few prices multiplied by a few quantities: machine hours, gigabytes stored, gigabytes sent out, and services by size or by call. Read it by line, find the biggest line, then divide by customers.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's cloud bill grew from $150 a month with its first customers to $2,400 at 150 firms. Nobody chose $2,400. It is the sum of a dozen small decisions, each billed by a meter that never stops. You do not need to know every price. You need to know the four meters and be able to read the page."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The four meters",
+     "cap": "AWS list prices, US East, read December 10, 2026. Other providers use the same four meters at different rates",
+     "cols": [
+      {
+       "h": "Compute",
+       "x": "Machines that run code",
+       "tone": "a",
+       "items": [
+        "By the hour, busy or idle",
+        "A bigger machine has a higher rate",
+        "Example: 2 processors and 8 GB, about $73.58 a month"
+       ]
+      },
+      {
+       "h": "Storage",
+       "x": "Files and disks at rest",
+       "tone": "b",
+       "items": [
+        "By the GB kept for a month",
+        "Example: $0.023 per GB, so 1 TB is about $23"
+       ]
+      },
+      {
+       "h": "Data transfer",
+       "x": "Data leaving the provider",
+       "tone": "c",
+       "items": [
+        "By the GB sent out to the internet",
+        "Data coming in is free",
+        "Example: first 100 GB free, then $0.09 per GB"
+       ]
+      },
+      {
+       "h": "Managed services",
+       "x": "Databases, load balancers, functions",
+       "tone": "d",
+       "items": [
+        "By size per hour, or by the call",
+        "Example: a managed database with 2 processors and 8 GB, about $122.64 a month"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Reading a bill"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A month of Quillbay's cloud spending, line by line",
+     "cap": "The quantity on each line is a decision someone made. The rate is the provider's. Lines marked example are not list prices",
+     "doc": "Quillbay cloud bill, a normal month at the growing size",
+     "sub": "Example bill. Lines 1 to 12 are list prices read December 10, 2026, times Quillbay's quantities. Lines 13 to 15 are example amounts with no price list behind them. The AI model bill is separate",
+     "fmt": "usd2",
+     "rows": [
+      {
+       "sec": "Compute: AWS list prices, US East, a month of 730 hours"
+      },
+      {
+       "line": "1",
+       "label": "App servers, 2 at $147.17",
+       "v": 294.34,
+       "note": "On all month, though traffic is low at night"
+      },
+      {
+       "line": "2",
+       "label": "Queue workers, 3 at $147.17",
+       "v": 441.51,
+       "note": "The largest line on the bill. In March there are 12 workers, four times this",
+       "tone": "d"
+      },
+      {
+       "line": "3",
+       "label": "Staging app server and worker, 2 at $73.58",
+       "v": 147.16,
+       "note": "A test copy, billed every hour including weekends",
+       "tone": "c"
+      },
+      {
+       "line": "4",
+       "label": "Load balancers, 2 at $16.43",
+       "v": 32.86,
+       "note": "The hourly base rate. The charge for traffic handled is extra and sits in line 15"
+      },
+      {
+       "sec": "Database: managed Postgres in one zone, AWS list prices"
+      },
+      {
+       "line": "5",
+       "label": "Main database, 2 processors and 8 GB",
+       "v": 122.64
+      },
+      {
+       "line": "6",
+       "label": "Read replica, same size",
+       "v": 122.64,
+       "note": "A second full machine, priced here at the same rate. Copies cost what originals cost"
+      },
+      {
+       "line": "7",
+       "label": "Staging database, small",
+       "v": 47.45
+      },
+      {
+       "sec": "Storage and data transfer: AWS list prices"
+      },
+      {
+       "line": "8",
+       "label": "Files stored, 1,500 GB at $0.023",
+       "v": 34.5,
+       "note": "Every document ever uploaded costs less than the staging database",
+       "tone": "b"
+      },
+      {
+       "line": "9",
+       "label": "Data sent out, 500 GB, 400 billed at $0.09",
+       "v": 36.0,
+       "note": "The first 100 GB is free. Sending a third of the volume costs more than storing all of it",
+       "tone": "b"
+      },
+      {
+       "sec": "Other vendors: list prices of three example vendors"
+      },
+      {
+       "line": "10",
+       "label": "Email service, 60,000 messages",
+       "v": 105.0,
+       "note": "Postmark list price: $15 for the first 10,000, then $1.80 for each 1,000"
+      },
+      {
+       "line": "11",
+       "label": "Error tracking",
+       "v": 89.0,
+       "note": "Sentry Business plan list price"
+      },
+      {
+       "line": "12",
+       "label": "Login service",
+       "v": 25.0,
+       "note": "Clerk Pro plan list price, before any charge for extra users"
+      },
+      {
+       "sec": "Everything else: example amounts, not list prices"
+      },
+      {
+       "line": "13",
+       "label": "Example: database disks and backups",
+       "v": 285.0,
+       "note": "Example amount. Disk and backup rates were not among the prices checked"
+      },
+      {
+       "line": "14",
+       "label": "Example: logs, metrics and alerts",
+       "v": 390.0,
+       "note": "Example amount. Grows with traffic and with how much the code writes down",
+       "tone": "d"
+      },
+      {
+       "line": "15",
+       "label": "Example: network gateways, pipeline runs, small items",
+       "v": 226.9,
+       "note": "Example amount, set so the bill adds to Quillbay's $2,400"
+      },
+      {
+       "label": "Total for the month",
+       "v": 2400.0,
+       "hl": true,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Three things stand out. Storage, the thing people worry about, is the smallest section. Machines that sit idle at night are billed like busy ones. And lines that never appear on an architecture drawing, such as disks, backups and logs, can be a large share. Here they are example amounts, set at more than a third of the total. Ask what is in that last section of your own bill."
+    },
+    {
+     "t": "h",
+     "x": "The usual surprises"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "One terabyte: keeping it against sending it",
+     "cap": "List prices read December 10, 2026, before free allowances on storage. On AWS, sending 1 TB out once costs more than three times a month of storing it. R2 charges nothing to send. Check both meters, not one",
+     "fmt": "usd2",
+     "items": [
+      {
+       "label": "Store 1 TB for a month, AWS S3",
+       "v": 23,
+       "tone": "b"
+      },
+      {
+       "label": "Send 1 TB out to users, AWS",
+       "v": 81,
+       "tone": "c",
+       "note": "900 GB billed after the free 100 GB"
+      },
+      {
+       "label": "Store 1 TB for a month, Cloudflare R2",
+       "v": 18.5,
+       "tone": "b"
+      },
+      {
+       "label": "Send 1 TB out to users, Cloudflare R2",
+       "v": 0,
+       "tone": "c",
+       "note": "R2 does not charge for data sent out"
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "Machines left on: a test server, an old experiment, or a graphics chip machine at about $587.50 a month if never switched off",
+      "Data sent out, called [[egress]]: downloads, exports, backups copied to another provider",
+      "Copies: a replica or a standby in a second zone costs as much as the original",
+      "Logs: every line the code writes down is stored and billed",
+      "The peak: Quillbay runs 12 workers in March against 3 in a normal month",
+      "Seats: some platforms charge for each developer as well as for each machine"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The simulator below opens on the same Quillbay month. Six cloud lines add to $2,400. AI model calls add $5,400, so the total is $7,800, or $52 for each of 150 customers. Its cloud lines are broader than the fifteen above and use round example prices, so they do not match line for line. Change a quantity and watch which line takes over."
+    },
+    {
+     "t": "widget",
+     "name": "cloudBill"
+    },
+    {
+     "t": "h",
+     "x": "Cost per customer"
+    },
+    {
+     "t": "calc",
+     "title": "What it costs Quillbay to serve one firm",
+     "x": "The growing size in a normal month. All four inputs are from the Quillbay example",
+     "inputs": [
+      {
+       "id": "cloud",
+       "label": "Cloud bill a month",
+       "v": 2400,
+       "fmt": "usd",
+       "min": 500,
+       "max": 10000,
+       "step": 100
+      },
+      {
+       "id": "ai",
+       "label": "AI model bill a month",
+       "v": 5400,
+       "fmt": "usd",
+       "min": 0,
+       "max": 20000,
+       "step": 100
+      },
+      {
+       "id": "firms",
+       "label": "Paying firms",
+       "v": 150,
+       "fmt": "num",
+       "min": 10,
+       "max": 500,
+       "step": 10
+      },
+      {
+       "id": "revenue",
+       "label": "Revenue a month",
+       "v": 48000,
+       "fmt": "usd",
+       "min": 5000,
+       "max": 150000,
+       "step": 1000
+      }
+     ],
+     "outs": [
+      {
+       "id": "cpf",
+       "label": "Cloud cost for each firm",
+       "f": "cloud / firms",
+       "fmt": "usd2",
+       "expect": 16
+      },
+      {
+       "id": "all",
+       "label": "Cloud and AI cost for each firm",
+       "f": "(cloud + ai) / firms",
+       "fmt": "usd2",
+       "key": true,
+       "expect": 52
+      },
+      {
+       "id": "rpf",
+       "label": "Revenue from each firm",
+       "f": "revenue / firms",
+       "fmt": "usd2",
+       "expect": 320
+      },
+      {
+       "label": "Left from each firm after cloud and AI",
+       "f": "rpf - all",
+       "fmt": "usd2",
+       "expect": 268
+      },
+      {
+       "label": "Cloud and AI as a share of revenue",
+       "f": "(cloud + ai) / revenue",
+       "fmt": "pct",
+       "expect": 0.1625
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Cloud bill as a share of revenue at Quillbay's three sizes",
+     "cap": "Quillbay example: $150 of $1,600, $2,400 of $48,000 and $48,000 of $800,000. The line is the median hosting spend in SaaS Capital's 2026 survey of more than 1,000 private business software companies",
+     "fmt": "pct0",
+     "cats": [
+      "First customers",
+      "Growing",
+      "At scale"
+     ],
+     "series": [
+      {
+       "name": "Cloud bill as a share of revenue",
+       "tone": "a",
+       "vals": [
+        0.09375,
+        0.05,
+        0.06
+       ]
+      }
+     ],
+     "ref": {
+      "v": 0.05,
+      "label": "Survey median"
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "As of December 2026",
+     "x": "Rules of thumb from an independent price table: one processor is about $30 a month at list price and about $20 with a [[commitment-discount|one-year commitment]]. A GB of memory is about $2.50, a GB of file storage about $0.02, and a GB sent out about $0.10. Committing ahead is the usual first discount once load is steady."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Two numbers to ask for every month",
+     "x": "Ask for the cost to serve one customer and for the biggest line on the bill. The first is your [[unit-cost|cost per customer]]. If it falls as you grow, the system is healthy. If it rises, find the line that is growing faster than customers. For Quillbay that line is not on the cloud bill: the AI model bill is more than twice as large."
+    }
+   ],
+   "terms": [
+    "egress",
+    "unit-cost",
+    "commitment-discount",
+    "cloud",
+    "managed-service",
+    "object-storage",
+    "staging",
+    "replica",
+    "virtual-machine",
+    "load-balancer"
+   ],
+   "quiz": [
+    {
+     "q": "On Quillbay's example bill, where would you look first to cut cost?",
+     "choices": [
+      "File storage, because 1,500 GB is a lot of files",
+      "The load balancers",
+      "Compute and the everything else lines, which together are about three quarters of the bill",
+      "The login service"
+     ],
+     "answer": 2,
+     "why": "Compute is $915.87 and the last section is $901.90, about 76% of $2,400 between them. Storage sounds large and costs $34.50. Always look at the size of the line before the size of the thing."
+    },
+    {
+     "q": "A large customer asks for a nightly copy of all its files to be sent to its own systems. Which meter moves most?",
+     "choices": [
+      "Data transfer out",
+      "Storage",
+      "Compute hours",
+      "The login service"
+     ],
+     "answer": 0,
+     "why": "Sending data out of the provider is billed by the GB, at about four times the monthly storage rate on the bill above. Storage does not change, because the files are already stored."
+    },
+    {
+     "q": "Quillbay's cloud bill rises from $2,400 to $3,000 while paying firms rise from 150 to 200. What happened to cloud cost for each firm?",
+     "choices": [
+      "It rose from $16 to $20",
+      "It stayed at $16",
+      "It cannot be worked out",
+      "It fell from $16 to $15"
+     ],
+     "answer": 3,
+     "why": "$3,000 divided by 200 is $15, down from $2,400 divided by 150, which is $16. The total went up and the business got healthier. That is why the total alone tells you little."
+    },
+    {
+     "q": "The staging servers cost $147.16 a month and are used only in working hours. What question does the bill prompt?",
+     "choices": [
+      "Whether staging should move to a bigger machine",
+      "Whether they can be switched off at night and at weekends, since each hour is billed either way",
+      "Whether staging needs a second zone",
+      "Whether to delete staging"
+     ],
+     "answer": 1,
+     "why": "Compute is billed by the hour whether or not anyone is using it. A machine used 40 hours of a 168 hour week is idle for three quarters of what you pay for. Deleting staging would save the money and lose the safety."
+    }
+   ],
+   "practice": "Get last month's bill from your cloud provider or platform. Sort the lines from largest to smallest and write down the top five, each with its meter: hours, GB stored, GB sent out, or calls. Then divide the total by your number of paying customers and keep that figure where you will see it next month.",
+   "deeper": [
+    {
+     "label": "SaaS Capital spending benchmarks",
+     "url": "https://www.saas-capital.com/blog-posts/spending-benchmarks-for-private-b2b-saas-companies/",
+     "x": "Hosting and other costs as a share of revenue"
+    },
+    {
+     "label": "Amazon EC2 on-demand pricing",
+     "url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+     "x": "The compute price list the example bill uses"
+    },
+    {
+     "label": "Napkin math",
+     "url": "https://github.com/sirupsen/napkin-math",
+     "x": "Round numbers for estimating cost and speed"
+    }
+   ]
+  }
+ ]
+}

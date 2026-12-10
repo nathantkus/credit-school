@@ -1,0 +1,404 @@
+{
+  "x": "This is a reading list, not a course plan. It is sorted for a founder who does not write code: what to open first, how the models work, how products are built on them, which rules apply, and where to keep up. Every link was opened on December 10, 2026. Where that page did not confirm a price, none is given here, so open the link before you pay.",
+  "groups": [
+    {
+      "name": "Start here",
+      "x": "Six things to watch or read first, in this order. None of them asks for math or code.",
+      "items": [
+        {
+          "name": "3Blue1Brown: Neural networks",
+          "by": "Grant Sanderson, video series",
+          "x": "Animated lessons on how neural networks and transformers work, the designs behind today's language models. It is the clearest visual explanation there is. Watch it first if you learn best from pictures.",
+          "cost": "Free",
+          "url": "https://www.3blue1brown.com/topics/neural-networks"
+        },
+        {
+          "name": "Deep Dive into LLMs like ChatGPT",
+          "by": "Andrej Karpathy, one long talk on YouTube",
+          "x": "One talk that walks from training data to a working chatbot in plain words. It gives you the whole picture in a single sitting, so every later lesson has a place to go.",
+          "cost": "Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI"
+        },
+        {
+          "name": "Claude Academy",
+          "by": "Anthropic, self-paced online courses",
+          "x": "Short courses on working well with AI. \"AI Fluency: Framework and foundations\" is 14 lessons and about 4 hours, and \"AI capabilities and limitations\" is 13 lessons and about 3.5 hours. Take these two if you want a structured course instead of videos.",
+          "cost": "Free",
+          "url": "https://academy.claude.com/"
+        },
+        {
+          "name": "One Useful Thing",
+          "by": "Ethan Mollick, Wharton, essays",
+          "x": "Practical essays on using AI at work, written for non-engineers. It is the closest item on this list to your own seat: someone working out what the tools change in a job, post by post.",
+          "url": "https://www.oneusefulthing.org/"
+        },
+        {
+          "name": "Co-Intelligence: Living and Working with AI",
+          "by": "Ethan Mollick, book, published April 2, 2024",
+          "x": "A short book on how to think about working beside AI. The way of thinking holds up. The models it uses as examples are dated, because it came out in April 2024.",
+          "cost": "$30.00 hardcover",
+          "url": "https://www.penguinrandomhouse.com/books/741805/co-intelligence-by-ethan-mollick/"
+        },
+        {
+          "name": "OpenAI Academy",
+          "by": "OpenAI, courses and live events",
+          "x": "Courses and live events for knowledge workers, builders and leaders. Use it beside Claude Academy to hear a second vendor explain the same ideas in its own words.",
+          "url": "https://academy.openai.com/"
+        }
+      ]
+    },
+    {
+      "name": "How models work",
+      "x": "For when you want to know what happens between your prompt and the answer. The first two need no code. The rest are for readers who write code.",
+      "items": [
+        {
+          "name": "3Blue1Brown: Deep Learning, chapters 5 to 7",
+          "by": "Grant Sanderson, video lessons",
+          "x": "Three video chapters that explain transformers, the design behind today's language models. They are the best visual explanation of how a language model turns your words into its next word. Watch them after the first item in Start here.",
+          "cost": "No paywall when checked",
+          "url": "https://www.3blue1brown.com/lessons/gpt"
+        },
+        {
+          "name": "Tracing the thoughts of a large language model",
+          "by": "Anthropic, research article, March 27, 2025",
+          "x": "A readable summary of what is known about what happens inside a model. Read it before a customer asks whether anyone understands how these systems reach an answer.",
+          "cost": "Free",
+          "url": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+        },
+        {
+          "name": "Neural Networks: Zero to Hero",
+          "by": "Andrej Karpathy, 8 videos",
+          "x": "A video course that builds a GPT in code from an empty file, the standard way to really understand the mechanics. It needs solid Python and introductory math, so it is one for your engineers, or for you once you can read code.",
+          "url": "https://karpathy.ai/zero-to-hero.html"
+        },
+        {
+          "name": "Build a Large Language Model (From Scratch)",
+          "by": "Sebastian Raschka, Manning, book, published September 2024",
+          "x": "A step-by-step coding book that builds a language model piece by piece. It suits someone who prefers a book to videos and is willing to type the code.",
+          "cost": "Ebook $35.74 (list $54.99), print $38.99 (list $59.99)",
+          "url": "https://www.manning.com/books/build-a-large-language-model-from-scratch"
+        },
+        {
+          "name": "Practical Deep Learning for Coders",
+          "by": "Jeremy Howard, fast.ai, 9 lessons of about 90 minutes",
+          "x": "A hands-on course in deep learning, the method used to train these models. It asks for about a year of coding and high-school math, so it is for the reader who already programs.",
+          "cost": "Free",
+          "url": "https://course.fast.ai/"
+        },
+        {
+          "name": "Hugging Face Learn",
+          "by": "Hugging Face, 13 online courses",
+          "x": "Courses that include LLMs, Agents, Context and Robotics. It is the place to learn the tools for open models, the ones you can download and run yourself.",
+          "url": "https://huggingface.co/learn"
+        },
+        {
+          "name": "Stanford CS336: Language Modeling from Scratch",
+          "by": "Tatsunori Hashimoto and Percy Liang, Stanford, university course, Spring 2026 edition",
+          "x": "A full university course on building a language model. The lectures are on a public YouTube playlist and the assignments are on public GitHub. It is the deepest item on this list.",
+          "url": "https://cs336.stanford.edu/"
+        }
+      ]
+    },
+    {
+      "name": "Building with models",
+      "x": "How a product is built on top of a model: prompts, agents, retrieval and testing. The articles and vendor pages come first because they are short and free. The courses and the book at the end are for the person who owns your AI feature.",
+      "items": [
+        {
+          "name": "Building effective agents",
+          "by": "Erik Schluntz and Barry Zhang, Anthropic, article, December 19, 2024",
+          "x": "The standard short guide to the difference between a workflow, where code fixes the order of steps, and an agent, where the model decides the steps. It names six patterns and recommends the simplest solution possible, with more complexity only when needed. Read it before anyone proposes an agent for your product.",
+          "cost": "Free",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents"
+        },
+        {
+          "name": "Claude prompting best practices",
+          "by": "Anthropic, documentation page",
+          "x": "One page covering clarity, examples, tags, long documents and thinking. It is a fast way to get better results from a model you already pay for.",
+          "cost": "Free",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "name": "Using GPT-6.2",
+          "by": "OpenAI, prompt guide in its documentation",
+          "x": "OpenAI's own guide to prompting its current models. Read it beside Anthropic's page to see which advice the vendors share and which belongs to one of them.",
+          "cost": "Free",
+          "url": "https://developers.openai.com/api/docs/guides/prompt-guidance"
+        },
+        {
+          "name": "Prompt design strategies",
+          "by": "Google, documentation page",
+          "x": "Google's rules on examples, the order of context and breaking a task into parts. It is the third vendor's view, and the one to read if you test Gemini models.",
+          "cost": "Free",
+          "url": "https://aistudio.google.com/docs/prompting-strategies"
+        },
+        {
+          "name": "Effective context engineering for AI agents",
+          "by": "Anthropic, article, September 29, 2025",
+          "x": "Explains attention budget, compaction, notes and sub-agents, the ways to manage what a model has in view during a long task. It matters once your product runs work longer than one question and one answer.",
+          "cost": "Free",
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+        },
+        {
+          "name": "Demystifying evals for AI agents",
+          "by": "Anthropic, article, January 9, 2026",
+          "x": "A practical vocabulary and a starting plan for evals, the tests you run on your own AI feature. It says to start with 20 to 50 simple tasks drawn from real failures. A bank will ask for test results, and this is how you start producing them.",
+          "cost": "Free",
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+        },
+        {
+          "name": "Evals FAQ",
+          "by": "Hamel Husain and Shreya Shankar, long article",
+          "x": "The most practical long read on error analysis and on using a model as a judge. Its core advice is to read and label real outputs, and to name the kinds of failure, before you write any metric.",
+          "cost": "Free",
+          "url": "https://hamel.dev/blog/posts/evals-faq/"
+        },
+        {
+          "name": "Evaluation best practices",
+          "by": "OpenAI, documentation page",
+          "x": "OpenAI's steps for testing an AI feature: define the objective, collect a dataset, define metrics, run and compare, then keep evaluating. Compare it with the Anthropic article above.",
+          "cost": "Free",
+          "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+        },
+        {
+          "name": "Contextual Retrieval",
+          "by": "Anthropic, article, September 19, 2024",
+          "x": "The clearest worked numbers on embeddings, keyword search and reranking, the methods a product uses to find the right passage before the model answers. Read it if your product answers questions from a customer's documents.",
+          "cost": "Free",
+          "url": "https://www.anthropic.com/engineering/contextual-retrieval"
+        },
+        {
+          "name": "Anthropic developer documentation",
+          "by": "Anthropic, documentation",
+          "x": "Clear current write-ups of thinking, effort, memory and compaction. The link opens the page on effort, the setting for how hard a model works on a task.",
+          "cost": "Free",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/effort"
+        },
+        {
+          "name": "Anthropic courses on GitHub",
+          "by": "Anthropic, five notebook courses",
+          "x": "Five courses to take in order: API fundamentals, a prompt engineering tutorial, real world prompting, prompt evaluations and tool use. They run as notebooks, which are pages of code you execute step by step, so they suit someone comfortable running code.",
+          "cost": "No course fee, you pay for your own API usage",
+          "url": "https://github.com/anthropics/courses"
+        },
+        {
+          "name": "DeepLearning.AI short courses",
+          "by": "Andrew Ng and partners, 111 short courses",
+          "x": "Short courses on current topics such as context engineering. Pick one when you need a single topic fast. The page did not state a price when checked, though the newest course had free enrollment.",
+          "url": "https://www.deeplearning.ai/short-courses/"
+        },
+        {
+          "name": "AI Engineering",
+          "by": "Chip Huyen, O'Reilly, book, 2025",
+          "x": "A book on building real products on top of models, covering evaluation and application patterns. It is the fullest single text on this list for the person who owns your AI feature.",
+          "cost": "Paid, price not shown",
+          "url": "https://huyenchip.com/books/"
+        },
+        {
+          "name": "AI Evals For Engineers & PMs",
+          "by": "Hamel Husain and Shreya Shankar, live course on Maven, 8 weeks at 3 to 5 hours a week",
+          "x": "A live course on testing AI products, from the authors of the Evals FAQ above. The next start is January 30, 2027. Read the free FAQ first, then decide whether you need the course.",
+          "cost": "$4,500",
+          "url": "https://maven.com/parlance-labs/evals"
+        }
+      ]
+    },
+    {
+      "name": "Rules and safety",
+      "x": "The sources behind the questions a bank will ask you, then security, then the wider safety and copyright picture. These are the official pages and the trackers that follow them. None of this is legal advice.",
+      "items": [
+        {
+          "name": "Federal Reserve SR letters",
+          "by": "Federal Reserve, list of supervisory letters",
+          "x": "Every active supervisory letter, including the guidance on model risk and on third-party risk. Your bank customers' rules start here, so read the source when a bank cites one.",
+          "url": "https://www.federalreserve.gov/supervisionreg/srletters/srletters.htm"
+        },
+        {
+          "name": "OCC bank information technology issuances",
+          "by": "Office of the Comptroller of the Currency, list of bulletins",
+          "x": "OCC bulletins and interagency statements on IT, cybersecurity and vendors, back to 1998. Use it to find the bulletin a bank's reviewer has in mind.",
+          "url": "https://www.occ.treas.gov/topics/supervision-and-examination/bank-operations/bit/bit-issuances.html"
+        },
+        {
+          "name": "NIST AI Risk Management Framework",
+          "by": "National Institute of Standards and Technology, web page",
+          "x": "The voluntary US framework, its profiles and the draft version 2.0 with its comment deadline. It is organized around four functions: Govern, Map, Measure and Manage. The Treasury's voluntary framework for the financial sector adapts it.",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "name": "US State AI Governance Legislation Tracker",
+          "by": "IAPP, chart and map",
+          "x": "A chart and map of state AI bills that reach private companies. It was last updated April 28, 2026 when checked, so confirm anything recent against the state's own site.",
+          "url": "https://iapp.org/resources/article/us-state-ai-governance-legislation-tracker/"
+        },
+        {
+          "name": "EU AI Act explorer and timeline",
+          "by": "Future of Life Institute, website",
+          "x": "The full text of the Act with the 2026 changes marked, and every date. Open it when you need to know whether a duty applies yet.",
+          "url": "https://artificialintelligenceact.eu/implementation-timeline/"
+        },
+        {
+          "name": "European Commission AI Act page",
+          "by": "European Commission, web page",
+          "x": "The official summary, the dates, and links to the guidelines and the code of practice. Use it to confirm anything you read elsewhere about the Act.",
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+        },
+        {
+          "name": "LLM01:2025 Prompt Injection",
+          "by": "OWASP, reference page",
+          "x": "The standard reference for the main security risk in AI products and the ways to reduce it. Prompt injection is text that makes a model follow an attacker's instructions, typed in directly or hidden in a web page, email or file the model reads. Send this to whoever builds your AI feature.",
+          "cost": "Free",
+          "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+        },
+        {
+          "name": "OWASP GenAI Security Project",
+          "by": "OWASP, Top 10 lists",
+          "x": "The Top 10 lists of risks for applications built on language models and on agents, with a detail page for each risk. Use the lists as a checklist when you review your own product's defenses.",
+          "url": "https://genai.owasp.org/llm-top-10/"
+        },
+        {
+          "name": "The lethal trifecta",
+          "by": "Simon Willison, article, June 16, 2025",
+          "x": "A plain-language account of when an agent can leak data: it has access to private data, it reads content an attacker can control, and it has a way to send information out. Use the three as a quick test of any agent feature you plan.",
+          "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+        },
+        {
+          "name": "International AI Safety Report",
+          "by": "International expert panel led by Yoshua Bengio, yearly report",
+          "x": "The yearly review of the evidence on AI risk, with shorter updates between editions. The 2026 edition was written by more than 100 experts. Read it for a careful statement of what the evidence shows so far.",
+          "url": "https://internationalaisafetyreport.org/"
+        },
+        {
+          "name": "UK AI Security Institute research",
+          "by": "UK AI Security Institute, a government research body",
+          "x": "Test results on the most capable models from a government lab. Read it as a check on the labs' own claims, from a body that does not sell a model.",
+          "url": "https://www.aisi.gov.uk/frontier-ai-trends-report"
+        },
+        {
+          "name": "NIST CAISI",
+          "by": "Center for AI Standards and Innovation at NIST, web page",
+          "x": "The US government body that tests commercial AI systems, with its model evaluations and its draft guidance on testing. Read it beside the UK institute above.",
+          "url": "https://www.nist.gov/caisi"
+        },
+        {
+          "name": "Anthropic RSP updates",
+          "by": "Anthropic, change log",
+          "x": "A dated change log of one lab's safety policy and its risk reports. It is a useful model of what a lab publishes about its own safety work.",
+          "url": "https://www.anthropic.com/rsp-updates"
+        },
+        {
+          "name": "US Copyright Office AI page",
+          "by": "US Copyright Office, web page",
+          "x": "The Office's three-part report, its registration guidance and its court filings. Start here for questions about copyright in AI-made work and in training data.",
+          "url": "https://www.copyright.gov/ai/"
+        },
+        {
+          "name": "AI Lawsuit Tracker",
+          "by": "AI Lawsuit Tracker, website",
+          "x": "The running status of the AI copyright cases. It was updated on December 8, 2026 when checked, so use it to see where a case stands before you repeat a headline.",
+          "url": "https://ailawsuittracker.com/ai-copyright-lawsuits/"
+        }
+      ]
+    },
+    {
+      "name": "Stay current",
+      "x": "Pick one or two and read them every week. The first three cover most of what changes. The rest go deeper on business, building or research.",
+      "items": [
+        {
+          "name": "Simon Willison's Weblog",
+          "by": "Simon Willison, blog",
+          "x": "Daily hands-on notes on every notable model release, coding agents and AI security, by an independent engineer. If you follow one source to know what shipped this week and whether it works, follow this one.",
+          "cost": "Free, optional $10 a month briefing",
+          "url": "https://simonwillison.net/"
+        },
+        {
+          "name": "Import AI",
+          "by": "Jack Clark, weekly newsletter",
+          "x": "A weekly digest of research papers with policy context, written by a co-founder of Anthropic. Read it for where research and regulation are heading, and keep in mind where the author works.",
+          "cost": "Free",
+          "url": "https://importai.substack.com/"
+        },
+        {
+          "name": "The Batch",
+          "by": "DeepLearning.AI, Andrew Ng, weekly newsletter",
+          "x": "A weekly news summary with a short note on why each story matters. It is the quickest way to keep up without reading the papers.",
+          "cost": "Free",
+          "url": "https://www.deeplearning.ai/the-batch/"
+        },
+        {
+          "name": "Latent Space",
+          "by": "The Latent Space team, newsletter and podcast",
+          "x": "A newsletter and podcast for people building products on models. Read it to hear what other product teams are trying.",
+          "cost": "Free, with paid plans",
+          "url": "https://www.latent.space/"
+        },
+        {
+          "name": "Stratechery",
+          "by": "Ben Thompson, newsletter",
+          "x": "Business strategy analysis of the AI industry. It covers who makes money, and why, more than how the models work.",
+          "cost": "Paid, price not shown, some free articles",
+          "url": "https://stratechery.com/"
+        },
+        {
+          "name": "Dwarkesh Podcast",
+          "by": "Dwarkesh Patel, podcast",
+          "x": "Long interviews with lab leaders and researchers. Listen to hear the people building the models explain what they expect, in their own words.",
+          "url": "https://www.dwarkesh.com/"
+        },
+        {
+          "name": "Anthropic research",
+          "by": "Anthropic, research pages",
+          "x": "Studies on memory, on how models work inside and on how people use AI. Read it for the research behind the product news.",
+          "cost": "Free",
+          "url": "https://www.anthropic.com/research"
+        },
+        {
+          "name": "Google DeepMind blog",
+          "by": "Google DeepMind, blog",
+          "x": "First-hand announcements from Google's AI lab, such as Genie 4 and AlphaGenome 2. Read it as one lab's own account of its work.",
+          "cost": "Free",
+          "url": "https://deepmind.google/blog/"
+        },
+        {
+          "name": "Don't Worry About the Vase",
+          "by": "Zvi Mowshowitz, weekly newsletter",
+          "x": "Very long weekly round-ups for readers who want everything. Skim the headings, and read the parts that touch your product.",
+          "cost": "Free",
+          "url": "https://thezvi.substack.com/"
+        }
+      ]
+    },
+    {
+      "name": "Data to check claims against",
+      "x": "When someone quotes a number about AI, these four are where to check it. The AI right now page of this school draws on all of them.",
+      "items": [
+        {
+          "name": "Artificial Analysis",
+          "by": "Artificial Analysis, independent benchmarker, live rankings",
+          "x": "Live rankings of models by intelligence, speed and price. Open it when you choose a model, or when a vendor says its model is the best.",
+          "cost": "Free",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        },
+        {
+          "name": "Epoch AI",
+          "by": "Epoch AI, research institute, data and newsletter",
+          "x": "Charts and data on models, chips and data centers. It collects test scores from many sources in one place, so you can see a trend and not just one result.",
+          "cost": "Free",
+          "url": "https://epoch.ai/"
+        },
+        {
+          "name": "METR: Q4 2026 capability update",
+          "by": "METR, independent evaluator, report of November 20, 2026",
+          "x": "The source of the time horizon numbers, which say how long a task a model can finish. Read the report itself, because it states how wide the error bars are.",
+          "cost": "Free",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+        },
+        {
+          "name": "Stanford AI Index",
+          "by": "Stanford HAI, yearly report, 2026 edition",
+          "x": "The yearly reference report on the field. Use it for a long view, and check its date before you quote a figure from it.",
+          "url": "https://hai.stanford.edu/ai-index"
+        }
+      ]
+    }
+  ]
+}

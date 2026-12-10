@@ -5,14 +5,18 @@ import { renderViz } from './viz.js';
 import * as store from './store.js';
 
 const J = async (path, fallback) => { try { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { if (fallback !== undefined) return fallback; throw e; } };
-const S = { cur: null, glossary: [], caseFile: {}, mods: {}, lessons: [], byLesson: {}, byModule: {}, extra: {} };
+// Three schools share one shell. S.cur and S.lessons always mean the school on screen, so every page below works on whichever one is open.
+const S = { brand: 'School', schools: [], school: 'credit', glossary: [], gloss: {}, caseFile: {}, mods: {}, all: [], byLesson: {}, byModule: {}, extra: {},
+  get sch() { return this.schools.find((s) => s.id === this.school) || this.schools[0]; }, get cur() { return this.sch.cur; }, get lessons() { return this.sch.lessons; } };
+const schoolOf = (m) => S.schools.find((s) => s.id === m.school) || S.sch;
+function setSchool(id) { if (!S.schools.some((s) => s.id === id) || S.school === id) return; S.school = id; store.setSchool(id); paintNav(); }
 const view = () => document.getElementById('view');
 const go = (hash) => { location.hash = hash; };
-const trackOf = (m) => S.cur.tracks.find((t) => t.id === m.track) || { tone: 'n', name: '' };
+const trackOf = (m) => schoolOf(m).cur.tracks.find((t) => t.id === m.track) || { tone: 'n', name: '' };
 const lessonIds = (m) => m.lessons.map((l) => l.id);
 const minutes = (m) => m.lessons.reduce((a, l) => a + (l.min || 10), 0);
 const hrs = (min) => (min >= 90 ? `${(min / 60).toFixed(1).replace('.0', '')} hours` : `${min} minutes`);
-export const app = { S, h, rich, fmt, renderViz, store, people, nextLesson, lessonIds, minutes, trackOf, hrs };
+export const app = { S, h, rich, fmt, renderViz, store, people, nextLesson, lessonIds, minutes, trackOf, hrs, switchSchool: (id) => { setSchool(id); route(); } };
 
 function people() {
   const me = store.getMe(); const out = [{ key: 'me', name: me.name || 'You', data: me, tone: 'a', me: true }];
@@ -21,24 +25,32 @@ function people() {
 }
 function nextLesson(who = store.getMe()) { return S.lessons.find((l) => !store.isDone(l.id, who)) || null; }
 
-async function loadModule(id) { if (!(id in S.mods)) { const f = await J(`content/modules/${id}.json`, null); S.mods[id] = f; } return S.mods[id]; }
+async function loadModule(id) { if (!(id in S.mods)) { const f = await J(`content/modules/${id}.json`, null); S.mods[id] = f; if (f && Array.isArray(f.glossary)) for (const g of f.glossary) if (!S.gloss[g.id]) S.gloss[g.id] = g; } return S.mods[id]; }
 async function loadExtra(name, fb) { if (!(name in S.extra)) S.extra[name] = await J(`content/${name}.json`, fb); return S.extra[name]; }
 
 // ---------- shell ----------
-const NAV = [['#/', 'Map'], ['#/tracker', 'Tracker'], ['#/plan', 'Study plan'], null, ['#/case', 'Case file'], ['#/tools', 'Calculators'], ['#/atlas', 'Loan types'], ['#/docs', 'Documents'], ['#/glossary', 'Glossary'], ['#/resources', 'Courses and books'], null, ['#/settings', 'Settings']];
+const NAV_TOP = [['#/', 'Map'], ['#/tracker', 'Tracker'], ['#/plan', 'Study plan'], null];
+const NAV_END = [null, ['#/settings', 'Settings']];
+const schoolTabs = () => h('div', { class: 'schools', role: 'tablist', 'aria-label': 'School' }, S.schools.map((s) => h('a', { class: `school t-${s.tone}`, role: 'tab', href: `#/s/${s.id}`, 'data-school': s.id }, s.name)));
+function paintNav() {
+  const nav = document.querySelector('.nav'); if (!nav) return;
+  nav.replaceChildren(...[...NAV_TOP, ...(S.sch.nav || []), ...NAV_END].map((n) => (n ? h('a', { href: n[0] }, n[1]) : h('div', { class: 'nav-gap' }))));
+  document.querySelectorAll('.school').forEach((a) => a.setAttribute('aria-selected', String(a.dataset.school === S.school)));
+}
 function shell() {
-  const nav = h('nav', { class: 'nav', 'aria-label': 'Main' }, NAV.map((n) => (n ? h('a', { href: n[0] }, n[1]) : h('div', { class: 'nav-gap' }))));
-  const side = h('aside', { class: 'side', id: 'side' }, h('a', { class: 'brand', href: '#/' }, h('i'), 'Credit School'), nav,
+  const nav = h('nav', { class: 'nav', 'aria-label': 'Main' });
+  const side = h('aside', { class: 'side', id: 'side' }, h('a', { class: 'brand', href: '#/' }, h('i'), S.brand), schoolTabs(), nav,
     h('div', { class: 'side-foot' }, h('div', { class: 'syncline', id: 'syncline' }), h('button', { class: 'btn btn-sm', type: 'button', id: 'themebtn', onclick: () => { const dark = document.documentElement.dataset.theme === 'dark'; store.setTheme(dark ? 'light' : 'dark'); } }, 'Switch theme')));
   const close = () => { side.classList.remove('open'); const s = document.querySelector('.scrim'); if (s) s.remove(); };
-  const top = h('header', { class: 'topbar' }, h('a', { class: 'brand', href: '#/' }, h('i'), 'Credit School'), h('button', { class: 'btn btn-sm', type: 'button', 'aria-controls': 'side', onclick: () => { side.classList.add('open'); document.body.append(h('button', { class: 'scrim', 'aria-label': 'Close menu', onclick: close })); } }, 'Menu'));
+  const top = h('header', { class: 'topbar' }, h('a', { class: 'brand', href: '#/' }, h('i'), S.brand), h('button', { class: 'btn btn-sm', type: 'button', 'aria-controls': 'side', onclick: () => { side.classList.add('open'); document.body.append(h('button', { class: 'scrim', 'aria-label': 'Close menu', onclick: close })); } }, 'Menu'), schoolTabs());
   side.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
   document.getElementById('app').replaceChildren(h('a', { class: 'skip', href: '#view' }, 'Skip to content'), h('div', { class: 'shell' }, side, h('div', null, top, h('main', { id: 'view', tabindex: '-1' }))));
+  paintNav();
 }
 function paintChrome() {
   const hash = location.hash || '#/'; const top = '#/' + (hash.split('/')[1] || '');
-  const map = { '#/m': '#/', '#/l': '#/', '#/join': '#/settings' };
-  document.querySelectorAll('.nav a').forEach((a) => { const on = a.getAttribute('href') === (map[top] || top); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const map = { '#/m': '#/', '#/l': '#/', '#/join': '#/settings', '#/s': '#/' }; const want = top === '#/p' ? hash.split('/').slice(0, 3).join('/') : map[top] || top;
+  document.querySelectorAll('.nav a').forEach((a) => { const on = a.getAttribute('href') === want; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const sy = store.getSync(); const el = document.getElementById('syncline'); if (!el) return;
   el.textContent = sy.token ? (sy.error ? 'Sync problem: ' + sy.error : sy.last ? `Synced as ${sy.login} at ${new Date(sy.last).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : 'Connecting') : 'Progress is saved on this device only';
 }
@@ -59,7 +71,11 @@ function routeRows(mods, per) {
 }
 function home() {
   const me = store.getMe(); const nx = nextLesson(); const total = S.lessons.length; const done = store.doneCount(S.lessons.map((l) => l.id));
-  const cont = h('div', { class: 'card card-pad-lg continue' }, h('div', null, h('h2', null, nx ? (done ? 'Pick up where you left off' : 'Start with how a bank thinks') : 'You finished every lesson'),
+  const sc = S.sch; const fill = (t) => String(t || '').replace('{m}', S.cur.modules.length).replace('{l}', total);
+  if (!total) return h('div', { class: 'page enter' }, h('div', { class: 'page-head' }, h('h1', null, sc.headline || sc.name)), h('div', { class: 'empty' }, 'This school is still being written'));
+  const strip = h('div', { class: 'school-strip' }, S.schools.map((x) => { const ids = x.lessons.map((l) => l.id); const d = store.doneCount(ids);
+    return h('a', { class: `card school-card t-${x.tone}${x.id === S.school ? ' on' : ''}`, href: `#/s/${x.id}` }, h('div', { class: 'row between' }, h('b', null, x.name), h('span', { class: 'small muted num' }, `${d} of ${ids.length}`)), h('div', { class: 'meter' }, h('i', { style: { width: pct(d, ids.length) + '%' } })), h('span', { class: 'small muted' }, x.tag || '')); }));
+  const cont = h('div', { class: 'card card-pad-lg continue' }, h('div', null, h('h2', null, nx ? (done ? 'Pick up where you left off' : sc.start || 'Start here') : 'You finished every lesson'),
     h('p', { style: { marginTop: '10px' } }, nx ? `${S.byLesson[nx.id].title}: ${nx.title}` : 'Go back through the capstones, or redo any quiz from the tracker')),
     nx ? h('a', { class: 'btn btn-primary', href: `#/l/${nx.id}` }, done ? 'Continue' : 'Start lesson 1') : h('a', { class: 'btn btn-primary', href: '#/tracker' }, 'Open tracker'));
   const teamCard = h('div', { class: 'card team-mini' }, h('div', { class: 'row between' }, h('h3', null, 'Progress'), h('a', { class: 'small', href: '#/tracker' }, 'Tracker')),
@@ -70,8 +86,8 @@ function home() {
     routeHost.replaceChildren(...S.cur.phases.map((ph) => { const mods = ph.modules.map((id) => S.byModule[id]);
       return h('section', { class: 'phase' }, h('div', { class: 'phase-head' }, h('h2', null, ph.name), h('p', null, ph.x)), h('div', { class: 'route' }, routeRows(mods, per))); })); };
   const ro = new ResizeObserver(paint); ro.observe(routeHost);
-  return h('div', { class: 'page enter' }, h('div', { class: 'page-head' }, h('h1', null, me.name ? `${me.name.split(' ')[0]}, here is the whole road` : 'The whole road to underwriting a loan'),
-    h('p', null, `${S.cur.modules.length} modules and ${total} short lessons, from how a bank makes money to writing a full credit memo. Every lesson has a picture, a worked example and a check.`)),
+  return h('div', { class: 'page enter' }, strip, h('div', { class: 'page-head' }, h('h1', null, sc.headline),
+    h('p', null, fill(sc.blurb))),
     h('div', { class: 'home-top' }, cont, teamCard), h('div', { class: 'row', style: { marginBottom: '26px' } }, S.cur.tracks.map((t) => h('span', { class: `chip tone t-${t.tone}` }, h('i', { class: 'sw' }), t.name))), routeHost);
 }
 
@@ -112,7 +128,7 @@ function calcBlock(b) {
   const root = h('section', { class: 'calc enter' }, h('div', { class: 'calc-head' }, h('div', null, h('b', { html: rich(b.title || 'Worked example') }), b.x ? h('div', { class: 'small muted', html: rich(b.x) }) : null), h('div', { class: 'row' }, h('span', null, 'Change any number'), reset)), h('div', { class: 'calc-body' }, h('div', { class: 'calc-in' }, ins), outHost));
   paint(); return root;
 }
-const CALLOUT = { key: ['a', 'Key idea'], watch: ['d', 'Watch for'], job: ['b', 'On the job'], rule: ['c', 'Rule of thumb'], law: ['n', 'What the rules say'] };
+const CALLOUT = { key: ['a', 'Key idea'], watch: ['d', 'Watch for'], job: ['b', 'On the job'], rule: ['c', 'Rule of thumb'], law: ['n', 'What the rules say'], real: ['b', 'How real companies do it'], now: ['c', 'Where things stand now'], think: ['a', 'How to think about it'] };
 function block(b) {
   switch (b.t) {
     case 'p': return R('p', null, b.x);
@@ -128,8 +144,9 @@ function block(b) {
     default: return h('div', { class: 'empty' }, `Unknown block "${b.t}"`);
   }
 }
+async function allWidgets() { const out = {}; for (const f of ['./widgets.js', './widgets-tech.js']) { try { Object.assign(out, (await import(f)).WIDGETS); } catch (err) { console.warn(f, err); } } return out; }
 async function mountWidget(host, name) {
-  try { const mod = await import('./widgets.js'); const w = mod.WIDGETS[name]; if (!w) throw new Error('missing'); host.replaceChildren(); w.mount(host, app); }
+  try { const w = (await allWidgets())[name]; if (!w) throw new Error('missing'); host.replaceChildren(); w.mount(host, app); }
   catch { host.replaceChildren(h('div', { class: 'empty' }, 'This calculator is not available yet')); }
 }
 
@@ -163,10 +180,10 @@ async function lessonPage(id) {
 // ---------- reference pages ----------
 function glossaryPage() {
   const list = h('div', { class: 'gloss' }); const inp = h('input', { class: 'input', type: 'search', id: 'gs', 'aria-label': 'Search the glossary' });
-  const paint = () => { const q = inp.value.trim().toLowerCase(); const hit = S.glossary.filter((g) => !q || g.term.toLowerCase().includes(q) || (g.aka || '').toLowerCase().includes(q) || g.def.toLowerCase().includes(q));
+  const paint = () => { const q = inp.value.trim().toLowerCase(); const hit = S.sch.glossary.filter((g) => !q || g.term.toLowerCase().includes(q) || (g.aka || '').toLowerCase().includes(q) || g.def.toLowerCase().includes(q));
     list.replaceChildren(...(hit.length ? hit.map((g) => h('div', { class: 'card', id: 'g-' + g.id }, h('b', null, g.term), g.aka ? h('div', { class: 'aka' }, g.aka) : null, h('p', { html: rich(g.def) }))) : [h('div', { class: 'empty' }, 'No word matches that search')])); };
   inp.addEventListener('input', paint); paint();
-  return h('div', { class: 'page enter' }, h('div', { class: 'page-head' }, h('h1', null, 'Glossary'), h('p', null, `${S.glossary.length} words a credit file uses, in plain language. Dotted words in any lesson open the same definitions.`)), h('div', { class: 'field search' }, h('label', { for: 'gs' }, 'Search'), inp), list);
+  return h('div', { class: 'page enter' }, h('div', { class: 'page-head' }, h('h1', null, 'Glossary'), h('p', null, `${S.sch.glossary.length} ${S.sch.glossX || 'words'}, in plain language. Dotted words in any lesson open the same definitions.`)), h('div', { class: 'field search' }, h('label', { for: 'gs' }, 'Search'), inp), list);
 }
 function kvList(o, keys) { return h('dl', { class: 'kv' }, keys.filter(([k]) => o[k]).map(([k, label]) => [h('dt', null, label), h('dd', null, Array.isArray(o[k]) ? h('ul', { style: { margin: 0, paddingLeft: '1.1em' } }, o[k].map((x) => R('li', null, x))) : R('span', null, o[k]))])); }
 async function atlasPage(id) {
@@ -190,16 +207,21 @@ async function docsPage(id) {
     groups.map((g) => h('section', { class: 'section' }, h('h2', null, g), h('div', { class: 'cards' }, data.filter((a) => a.group === g).map((a) => h('a', { class: 'card', href: `#/docs/${a.id}` }, h('h3', null, a.name), h('p', null, a.x)))))));
 }
 async function resourcesPage() {
-  const data = await loadExtra('resources', null); if (!data) return emptyPage('Courses and books', 'This list is still being put together');
+  const data = await loadExtra(S.sch.resources || 'resources', null); if (!data) return emptyPage('Courses and books', 'This list is still being put together');
   return h('div', { class: 'page enter' }, h('div', { class: 'page-head' }, h('h1', null, 'Courses and books'), h('p', null, data.x)),
     data.groups.map((g) => h('section', { class: 'section' }, h('h2', null, g.name), g.x ? h('p', { class: 'muted', style: { maxWidth: '70ch' } }, g.x) : null, h('div', { class: 'res' }, g.items.map((it) => h('div', { class: 'card res-row' }, h('div', null, h('b', null, it.name), h('div', { class: 'small muted' }, it.by)), R('p', null, it.x), h('div', { class: 'row' }, it.cost ? h('span', { class: 'chip' }, it.cost) : null, it.url ? h('a', { class: 'btn btn-sm', href: it.url, target: '_blank', rel: 'noopener' }, 'Open') : null)))))));
 }
 async function toolsPage(id) {
-  let W = {}; try { W = (await import('./widgets.js')).WIDGETS; } catch { /* none yet */ }
-  const names = Object.keys(W); if (!names.length) return emptyPage('Calculators', 'The calculators are still being built');
-  const cur = W[id] ? id : names[0]; const host = h('div', { class: 'widget' }); W[cur].mount(host, app);
-  return h('div', { class: 'page enter' }, h('div', { class: 'page-head' }, h('h1', null, 'Calculators'), h('p', null, 'The working tools of an underwriter. Change any number and watch the result move.')),
+  const W = await allWidgets(); const sc = S.sch; const name = sc.toolsName || 'Calculators';
+  const names = Object.keys(W).filter((n) => (W[n].school || 'credit') === sc.id); if (!names.length) return emptyPage(name, 'These are still being built');
+  const cur = names.includes(id) ? id : names[0]; const host = h('div', { class: 'widget' }); W[cur].mount(host, app);
+  return h('div', { class: 'page enter' }, h('div', { class: 'page-head' }, h('h1', null, name), h('p', null, sc.toolsX || 'Change any number and watch the result move.')),
     h('div', { class: 'tabs', role: 'tablist' }, names.map((n) => h('button', { class: 'tab', role: 'tab', type: 'button', 'aria-selected': String(n === cur), onclick: () => go(`#/tools/${n}`) }, W[n].title))), h('p', { class: 'muted', style: { maxWidth: '70ch' } }, W[cur].x || ''), host);
+}
+// A reference page written as lesson blocks: content/pages/<id>.json holds { title, x, blocks }.
+async function blockPage(id) {
+  if (!/^[a-z0-9-]+$/.test(id || '')) return notFound(); const p = await loadExtra('pages/' + id, null); if (!p) return notFound();
+  return h('article', { class: 'lesson enter' }, h('h1', null, p.title), p.x ? R('p', 'big', p.x) : null, p.blocks.map(block), p.asOf ? h('p', { class: 'small muted', style: { marginTop: '26px' } }, p.asOf) : null);
 }
 const emptyPage = (title, msg) => h('div', { class: 'page enter' }, h('div', { class: 'page-head' }, h('h1', null, title)), h('div', { class: 'empty' }, msg));
 const notFound = () => emptyPage('Nothing here', 'That page does not exist. Use the map to find your place');
@@ -208,9 +230,14 @@ const notFound = () => emptyPage('Nothing here', 'That page does not exist. Use 
 async function route() {
   const parts = (location.hash || '#/').replace(/^#\//, '').split('/'); const [a, b] = parts; let page;
   try {
-    if (!a) page = home();
+    if (a === 'm' && S.byModule[b]) setSchool(S.byModule[b].school);
+    if (a === 'l' && S.byLesson[b]) setSchool(S.byLesson[b].school);
+    if (['atlas', 'docs', 'case'].includes(a)) setSchool('credit');
+    if (a === 's') { setSchool(b); history.replaceState(null, '', '#/'); page = home(); }
+    else if (!a) page = home();
     else if (a === 'm') page = await modulePage(b);
     else if (a === 'l') page = await lessonPage(b);
+    else if (a === 'p') page = await blockPage(b);
     else if (a === 'glossary') page = glossaryPage();
     else if (a === 'atlas') page = await atlasPage(b);
     else if (a === 'docs') page = await docsPage(b);
@@ -221,15 +248,18 @@ async function route() {
     else page = notFound();
   } catch (err) { console.error(err); page = emptyPage('Something went wrong', 'This page could not be loaded: ' + err.message); }
   view().replaceChildren(page); paintChrome(); window.scrollTo(0, 0);
-  const t = page.querySelector('h1'); document.title = (t ? t.textContent + ' | ' : '') + 'Credit School';
+  const t = page.querySelector('h1'); document.title = (t ? t.textContent + ' | ' : '') + S.brand;
 }
 
 async function boot() {
   store.applyTheme(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => store.applyTheme());
+  try { const cfg = await J('content/schools.json'); S.brand = cfg.brand; const none = { tracks: [], phases: [], modules: [], milestones: [] };
+    [S.schools, S.caseFile] = await Promise.all([Promise.all(cfg.schools.map(async (s) => { const [cur, glossary] = await Promise.all([J(s.curriculum, s.id === 'credit' ? undefined : none), J(s.glossary, [])]); return { ...s, cur, glossary, lessons: [] }; })), J('content/case.json', {})]); }
+  catch (err) { shell(); view().replaceChildren(emptyPage('The course could not load', 'Check your connection and reload. (' + err.message + ')')); return; }
+  for (const sc of S.schools) { sc.glossary.forEach((g) => { S.glossary.push(g); if (!S.gloss[g.id]) S.gloss[g.id] = g; });
+    sc.cur.modules.forEach((m, i) => { m.n = i + 1; m.school = sc.id; S.byModule[m.id] = m; m.lessons.forEach((l) => { S.byLesson[l.id] = m; const x = { ...l, module: m.id }; sc.lessons.push(x); S.all.push(x); }); }); }
+  const saved = store.getSchool(); S.school = S.schools.some((s) => s.id === saved) ? saved : S.schools[0].id;
   shell(); view().append(h('div', { class: 'page' }, h('div', { class: 'skel', style: { height: '160px', marginBottom: '18px' } }), h('div', { class: 'skel', style: { height: '320px' } })));
-  try { [S.cur, S.glossary, S.caseFile] = await Promise.all([J('content/curriculum.json'), J('content/glossary.json', []), J('content/case.json', {})]); }
-  catch (err) { view().replaceChildren(emptyPage('The course could not load', 'Check your connection and reload. (' + err.message + ')')); return; }
-  S.gloss = Object.fromEntries(S.glossary.map((g) => [g.id, g])); S.cur.modules.forEach((m, i) => { m.n = i + 1; S.byModule[m.id] = m; m.lessons.forEach((l) => { S.byLesson[l.id] = m; S.lessons.push({ ...l, module: m.id }); }); });
   setContext({ caseFile: S.caseFile, glossary: S.gloss }); initTips(); initTerms();
   addEventListener('hashchange', route); store.onChange(paintChrome); await route(); store.startSync();
 }

@@ -1,0 +1,2511 @@
+{
+ "id": "s17",
+ "viz": {
+  "kind": "flow",
+  "title": "The business machinery around the code",
+  "cap": "Three lessons on running the product as a business, then two on what it is built from",
+  "nodes": [
+   {
+    "h": "Know",
+    "x": "Lesson 1: events, funnels and cohorts show what users do",
+    "tone": "a"
+   },
+   {
+    "h": "Test",
+    "x": "Lesson 2: experiments and flags turn a guess into evidence",
+    "tone": "b"
+   },
+   {
+    "h": "Charge",
+    "x": "Lesson 3: plans, seats, invoices and entitlements",
+    "tone": "c"
+   },
+   {
+    "h": "Buy",
+    "x": "Lesson 4: rent the parts that are not your product",
+    "tone": "n"
+   },
+   {
+    "h": "Licenses",
+    "x": "Lesson 5: the terms on the code you did not write",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s17-l1",
+   "big": "You cannot watch your users, so the product writes down what they do as events. Counted in order, events make a funnel. Followed over time, they make cohorts. Record the least you need, because behavior is personal data.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Alder & Finch tells Maya that clients \"never finish\" their checklists. Is that every firm or one? Where do clients stop? Nobody at Quillbay can stand behind Sam Rivera while he photographs receipts. The product has to keep its own notes."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "One event, as the product records it",
+     "cap": "An event is one line in a very long diary. Nothing from inside the document is in it",
+     "lang": "Analytics event",
+     "lines": [
+      "{",
+      {
+       "x": "  \"event\": \"document_uploaded\",",
+       "note": "What happened. A short fixed name your team chose",
+       "tone": "a"
+      },
+      {
+       "x": "  \"time\": \"2026-02-03T14:12:09Z\",",
+       "note": "When, to the second"
+      },
+      {
+       "x": "  \"user_id\": \"c_81204\",",
+       "note": "Who, as an id. No name and no email",
+       "tone": "c"
+      },
+      {
+       "x": "  \"firm_id\": \"f_0147\",",
+       "note": "Which customer, so counts can be grouped by firm"
+      },
+      "  \"role\": \"client\",",
+      {
+       "x": "  \"props\": {",
+       "note": "Properties: details you will want to split by later",
+       "tone": "b"
+      },
+      "    \"doc_type\": \"W-2\",",
+      "    \"pages\": 4,",
+      "    \"device\": \"phone\"",
+      "  }",
+      "}"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "An [[analytics-event|event]] is one record that a user did one thing. A [[product-analytics|product analytics]] tool stores millions of them and answers questions by counting. Two counts answer most questions. A [[funnel]] shows how many users reach each step toward a goal. A [[cohort]] table follows groups of users over time."
+    },
+    {
+     "t": "h",
+     "x": "The funnel: where people stop"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "1,000 invited clients, five steps",
+     "cap": "Example numbers for one month of invitations. Read one step at a time, each bar against the one above it. The weakest step is the one to fix first",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "Invited by the firm",
+       "v": 1000,
+       "tone": "n"
+      },
+      {
+       "label": "Opened the invitation",
+       "v": 820,
+       "note": "82% of those invited",
+       "tone": "n"
+      },
+      {
+       "label": "Set up a login",
+       "v": 700,
+       "note": "85% of the step before",
+       "tone": "n"
+      },
+      {
+       "label": "Uploaded a first document",
+       "v": 430,
+       "note": "61% of the step before: the weakest. Look at the upload screen, not the email",
+       "tone": "d"
+      },
+      {
+       "label": "Finished the checklist",
+       "v": 340,
+       "note": "79% of the step before",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cohorts: who stays"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Staff users still active, by the month their firm joined",
+     "cap": "Example numbers. Read down the Month 1 column: firms that joined in November kept more of their staff",
+     "corner": "Joined in",
+     "xlabel": "months since the firm joined",
+     "ylabel": "the month the firm joined",
+     "xs": [
+      "Month 0",
+      "Month 1",
+      "Month 2",
+      "Month 3"
+     ],
+     "ys": [
+      "September",
+      "October",
+      "November",
+      "December"
+     ],
+     "cells": [
+      [
+       "100%",
+       {
+        "x": "70%",
+        "tone": "c"
+       },
+       "62%",
+       "60%"
+      ],
+      [
+       "100%",
+       {
+        "x": "72%",
+        "tone": "c"
+       },
+       "63%",
+       ""
+      ],
+      [
+       "100%",
+       {
+        "x": "84%",
+        "tone": "a"
+       },
+       "",
+       ""
+      ],
+      [
+       "100%",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A cohort is a group that started together. The share still active is [[user-retention|retention]], and the share lost is [[churn]]. Quillbay rewrote its setup guide in November. A rising total would hide whether that worked. The table shows it in one column."
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "Two shapes a retention curve can take",
+     "cap": "Example curves. One goes flat: a core of users keeps getting value. The other keeps falling: nobody stays",
+     "x": [
+      "Month 0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "xname": "Months since joining",
+     "fmt": "pct0",
+     "zero": true,
+     "series": [
+      {
+       "name": "Flattens",
+       "tone": "a",
+       "vals": [
+        1,
+        0.72,
+        0.64,
+        0.61,
+        0.6,
+        0.6,
+        0.59
+       ]
+      },
+      {
+       "name": "Keeps falling",
+       "tone": "b",
+       "vals": [
+        1,
+        0.7,
+        0.52,
+        0.4,
+        0.3,
+        0.22,
+        0.16
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "Use the product's own rhythm",
+     "x": "Staff open Quillbay every working week, so monthly retention fits them. Sam uploads once a year, in tax season. A monthly count would call him lost every April. For clients, count who comes back next season."
+    },
+    {
+     "t": "h",
+     "x": "Where privacy sets the limit"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What Quillbay sends to its analytics tool",
+     "cap": "The tool needs to know that something happened, not what the document said. The third column is the one teams forget",
+     "cols": [
+      {
+       "h": "Send",
+       "x": "Enough to count and to group",
+       "tone": "a",
+       "items": [
+        "An id for the user and the firm",
+        "The event name and the time",
+        "Document type and page count",
+        "Device and screen name"
+       ]
+      },
+      {
+       "h": "Keep out",
+       "x": "Personal or confidential",
+       "tone": "d",
+       "items": [
+        "Names, emails and tax numbers",
+        "Anything read from a document",
+        "Text typed into the question box",
+        "File names, which often carry a client's name"
+       ]
+      },
+      {
+       "h": "Mask first",
+       "x": "Session recordings",
+       "tone": "c",
+       "items": [
+        "A [[session-recording|session recording]] replays one user's screen",
+        "It can capture a tax form as it is shown",
+        "Mask every screen that shows a document or a tax number"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Under the General Data Protection Regulation (GDPR), the European privacy law, [[personal-data|personal data]] is any information relating to an identified or identifiable living person. A user id with a trail of actions can fit. The analytics vendor also becomes a [[subprocessor]], one more company handling customer data, and a bank will ask about it."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "One tool's list price",
+     "x": "As of December 2026, PostHog, one widely used product analytics tool, lists 1 million events a month free, then from $0.00005 an event, and 5,000 session recordings free."
+    },
+    {
+     "t": "h",
+     "x": "A tracking plan on one page"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "The plan, in the order you write it",
+     "cap": "Example for Quillbay. The third box is where privacy is decided, before a single event is recorded",
+     "nodes": [
+      {
+       "h": "Name the moment of value",
+       "x": "For Quillbay: a document read and ticked off the checklist",
+       "tone": "n"
+      },
+      {
+       "h": "List the steps toward it",
+       "x": "Five to eight events with fixed names. That list is your funnel",
+       "tone": "n"
+      },
+      {
+       "h": "Choose ids and properties",
+       "x": "Ids, not names. Strike anything personal or copied from a document",
+       "tone": "d"
+      },
+      {
+       "h": "Read it monthly",
+       "x": "One funnel and one cohort table, split by firm. Fix the weakest step",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask what the number would change",
+     "x": "Before a number goes on a dashboard, ask what decision it could change. A total that only rises, like sign-ups, changes none. A funnel step or a cohort row can be bad in a way you can act on."
+    }
+   ],
+   "terms": [
+    "analytics-event",
+    "product-analytics",
+    "funnel",
+    "cohort",
+    "user-retention",
+    "churn",
+    "personal-data",
+    "session-recording",
+    "subprocessor"
+   ],
+   "quiz": [
+    {
+     "q": "In the funnel of 1,000 invited clients, which step should Quillbay work on first?",
+     "choices": [
+      "Sending more invitations, because everything starts there",
+      "The invitation email, because 180 clients never opened it",
+      "The first upload, because only 61% of clients with a login get that far",
+      "The end of the checklist, because it has the fewest people"
+     ],
+     "answer": 2,
+     "why": "Compare each step with the one before it: 82%, 85%, 61%, 79%. The first upload loses the largest share. The email lost 180 people, which sounds large, but it passes 82% of them on."
+    },
+    {
+     "q": "Total active staff users rose every month from September to December. Maya says the product is getting better at keeping people. What do you check?",
+     "choices": [
+      "The cohort table: whether newer cohorts keep a larger share after one month",
+      "Total sign-ups over the same months",
+      "The number of events recorded each day",
+      "Whether the top of the funnel grew"
+     ],
+     "answer": 0,
+     "why": "A total rises whenever new firms join faster than old users leave, even if every cohort leaks. Only a comparison of cohorts at the same age shows whether keeping people improved."
+    },
+    {
+     "q": "An engineer proposes turning on session recordings on every screen to see why clients struggle to upload. What is the first question to ask?",
+     "choices": [
+      "How much each recording costs",
+      "Which screens can show a document or a tax number, and are they masked?",
+      "Whether recordings slow the page",
+      "How long recordings are kept"
+     ],
+     "answer": 1,
+     "why": "A recording of a screen that shows a tax form copies personal data to another company. Cost and speed matter less than what leaves the building. How long recordings are kept is a good second question."
+    },
+    {
+     "q": "Sam Rivera uploaded his documents in March and has not logged in since. It is July, and a monthly report counts him as churned. What is the best reading?",
+     "choices": [
+      "Sam disliked the product",
+      "The firm should invite him again now",
+      "Client retention is collapsing",
+      "The measure does not fit a once-a-year user. Check whether he returns next season"
+     ],
+     "answer": 3,
+     "why": "Retention has to be measured on the product's own rhythm. A tax client is expected to be silent for most of the year, so a monthly count says nothing about him."
+    }
+   ],
+   "practice": "Write down the one action in your own product that means a user got value. List the five events that lead to it. For each, write the id and two properties you would record, then cross out anything that names a person or copies content.",
+   "deeper": [
+    {
+     "label": "PostHog pricing",
+     "url": "https://posthog.com/pricing",
+     "x": "How one product analytics tool prices events, recordings and flags"
+    },
+    {
+     "label": "GDPR Article 4, definitions",
+     "url": "https://gdpr-info.eu/art-4-gdpr/",
+     "x": "The definition of personal data in the regulation's own words"
+    }
+   ]
+  },
+  {
+   "id": "s17-l2",
+   "big": "An A/B test gives two versions to random groups and counts which does better. It only works with enough users to beat chance. With too few, release behind a flag to a small group, watch, and decide by judgment.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The [[funnel]] in the last lesson showed clients stalling at the first upload. Ben blames the invitation email, which opens a login page, and wants the link to open the phone's camera. Priya expects no difference. Both are guessing. An [[ab-test|A/B test]] replaces the argument with a count."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "One test: which invitation gets a first upload",
+     "cap": "Example numbers. Chance decides who gets which email, so the two groups differ in nothing else",
+     "root": {
+      "h": "2,200 clients invited over two weeks",
+      "x": "Each one is assigned at random",
+      "tone": "n",
+      "kids": [
+       {
+        "h": "A: the current email",
+        "edge": "half",
+        "x": "1,100 clients. The link opens a login page",
+        "tone": "n",
+        "kids": [
+         {
+          "h": "572 uploaded within 7 days",
+          "x": "52%",
+          "tone": "n"
+         }
+        ]
+       },
+       {
+        "h": "B: the new email",
+        "edge": "half",
+        "x": "1,100 clients. The link opens the camera",
+        "tone": "b",
+        "kids": [
+         {
+          "h": "638 uploaded within 7 days",
+          "x": "58%",
+          "tone": "b"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "B looks 6 points better. But send the same email to both groups and they still will not match exactly. That wobble shrinks as the groups grow, but slowly."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "How far apart two identical groups can land by luck",
+     "cap": "The gap that luck alone stays under 19 times in 20, worked out from the 52% rate, in percentage points. The marked line is the 6 point gap Quillbay saw",
+     "fmt": "pct",
+     "ref": {
+      "v": 0.06,
+      "label": "The gap Quillbay saw"
+     },
+     "items": [
+      {
+       "label": "100 clients in each group",
+       "v": 0.138,
+       "note": "A 6 point gap is well inside the noise",
+       "tone": "d"
+      },
+      {
+       "label": "1,100 clients in each group",
+       "v": 0.042,
+       "note": "A 6 point gap is bigger than the noise",
+       "tone": "a"
+      },
+      {
+       "label": "10,000 clients in each group",
+       "v": 0.014,
+       "note": "Even a 2 point gap would show",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Four times the users for half the noise",
+     "x": "Ten times the users cuts the wobble by about three, not by ten. Small improvements need very large groups. Big ones show up fast."
+    },
+    {
+     "t": "calc",
+     "title": "How long would this test take: a rule of thumb",
+     "x": "A rule of thumb, not exact statistics: 16 times the rate, times one minus the rate, divided by the gap squared. It gives a group size that catches a gap of that size most of the time. Round the answer",
+     "inputs": [
+      {
+       "id": "base",
+       "label": "Rate today",
+       "v": 0.52,
+       "fmt": "pct0",
+       "min": 0.05,
+       "max": 0.95,
+       "step": 0.01
+      },
+      {
+       "id": "gap",
+       "label": "Smallest gap worth acting on, in points",
+       "v": 0.06,
+       "fmt": "pct0",
+       "min": 0.01,
+       "max": 0.2,
+       "step": 0.01
+      },
+      {
+       "id": "weekly",
+       "label": "Users entering the test each week",
+       "v": 1100,
+       "fmt": "num",
+       "min": 50,
+       "max": 20000,
+       "step": 50
+      }
+     ],
+     "outs": [
+      {
+       "id": "each",
+       "label": "Users needed in each group, by the rule of thumb",
+       "f": "16 * base * (1 - base) / gap^2",
+       "fmt": "num",
+       "expect": 1109.33
+      },
+      {
+       "id": "total",
+       "label": "Users needed in both groups",
+       "f": "each * 2",
+       "fmt": "num",
+       "expect": 2218.67
+      },
+      {
+       "label": "Weeks to run",
+       "f": "total / weekly",
+       "fmt": "num1",
+       "key": true,
+       "expect": 2.017,
+       "test": {
+        "op": "<=",
+        "v": 8,
+        "pass": "Short enough to run",
+        "fail": "Too slow. Decide another way"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The number of users in each group is the [[sample-size|sample size]], and it decides where Quillbay can experiment at all. Its 30,000 clients fill a test like this one in two weeks. A staff screen is different: a 2 point gap needs about 10,000 people in each group, and Quillbay has 1,200 staff users."
+    },
+    {
+     "t": "h",
+     "x": "Flags: a few first, then everyone"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One flag, turned up over a week",
+     "cap": "Example rollout. After the test firm, each chip is a tenth of Quillbay's firms. The switch can go back to off in seconds, with no new release",
+     "rows": [
+      {
+       "h": "Day 1",
+       "x": "Quillbay's own test firm only",
+       "chips": [
+        {
+         "x": "test firm",
+         "tone": "a"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Day 2",
+       "x": "A tenth of firms. Watch the error numbers",
+       "chips": [
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Day 4",
+       "x": "Half of firms",
+       "chips": [
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        },
+        {
+         "x": "off",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Day 7",
+       "x": "Everyone",
+       "chips": [
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        },
+        {
+         "x": "on",
+         "tone": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[feature-flag|feature flag]] is a switch that turns a feature on for chosen customers without shipping new code. Turning it up in steps while watching the error numbers is a [[canary|canary release]]. The same switch runs an A/B test: on for a random half, off for the rest."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Four jobs for one switch",
+     "x": "Pete Hodgson's article on Martin Fowler's site sorts flags into four kinds: release, experiment, ops (a switch for whoever runs the system) and permission (on for chosen customers). The shipping module showed what skipping the small group cost in the CrowdStrike update of July 19, 2024."
+    },
+    {
+     "t": "h",
+     "x": "When not to test"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Test it, flag it or just decide",
+     "cap": "Find the change in the grid before anyone builds a test",
+     "corner": "If it goes wrong",
+     "xlabel": "can enough users see it within a few weeks?",
+     "ylabel": "what a mistake would cost",
+     "xs": [
+      "Yes, thousands of users",
+      "No, too few users"
+     ],
+     "ys": [
+      "Easy to undo",
+      "Hard to undo, or risky"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Run an A/B test. Example: the invitation email",
+        "tone": "a"
+       },
+       {
+        "x": "Flag it on for a few firms, watch, and ask them",
+        "tone": "b"
+       }
+      ],
+      [
+       {
+        "x": "Test on a small share behind a flag, with a stop rule",
+        "tone": "c"
+       },
+       {
+        "x": "Decide by judgment and write down why. Example: prices, security",
+        "tone": "d"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Three times a test is the wrong tool",
+     "x": "When something is plainly broken, fix it. When you would ship either way, skip the test. And never let an experiment give one group weaker security or privacy than another."
+    },
+    {
+     "t": "h",
+     "x": "Four lines to write before a test starts"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The invitation test, written down before it started",
+     "cap": "Example. The first four lines were fixed before any email went out. The last three were filled in at the end, and the decision follows from them",
+     "doc": "Test plan",
+     "sub": "Invitation email, A against B. Example",
+     "rows": [
+      {
+       "sec": "Written before the test"
+      },
+      {
+       "label": "The one number",
+       "v": "First upload within 7 days",
+       "note": "Which event counts as success, and within how many days",
+       "tone": "a"
+      },
+      {
+       "label": "Smallest gap that matters",
+       "v": "6 points",
+       "note": "Below it you would not bother. This sets the group size",
+       "tone": "a"
+      },
+      {
+       "label": "Group size and end date",
+       "v": "1,100 in each group, counted on day 21",
+       "note": "Fixed in advance. Stopping the day B pulls ahead is how luck gets shipped",
+       "tone": "c"
+      },
+      {
+       "label": "Decision for each result",
+       "v": "B wins: ship it. Otherwise keep A",
+       "note": "What you do if B wins, loses, or lands inside the noise",
+       "tone": "a"
+      },
+      {
+       "sec": "Filled in on day 21"
+      },
+      {
+       "label": "Result",
+       "v": "A 52%, B 58%",
+       "note": "A gap of 6 points, with 1,100 clients in each group"
+      },
+      {
+       "label": "Noise at this size",
+       "v": "About 4 points",
+       "note": "From the bar chart: the gap luck alone stays under 19 times in 20",
+       "tone": "n"
+      },
+      {
+       "label": "Decision",
+       "v": "Ship B",
+       "note": "The gap is outside the noise. The true gain may still be smaller or larger than 6 points",
+       "hl": true,
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for the noise before the result",
+     "x": "When someone shows you a test result, ask how many users were in each group and how big a gap chance alone would produce. If nobody can answer, you are hearing a story, not a finding."
+    }
+   ],
+   "terms": [
+    "ab-test",
+    "sample-size",
+    "feature-flag",
+    "canary",
+    "funnel"
+   ],
+   "quiz": [
+    {
+     "q": "A test with 100 clients in each group shows B ahead by 6 points. What do you conclude?",
+     "choices": [
+      "B is better, so ship it",
+      "Nothing yet: two identical groups of 100 can differ by about 14 points by luck",
+      "A is better, because small tests reverse",
+      "The test was not random"
+     ],
+     "answer": 1,
+     "why": "The bar chart puts the luck-only gap at about 14 points for groups of 100. A 6 point lead sits well inside that. The same lead with 1,100 in each group is outside it."
+    },
+    {
+     "q": "At the growing size, Ben wants to A/B test a new layout of the staff dashboard, hoping for a 2 point gain in weekly use. What is the best advice?",
+     "choices": [
+      "Run it for two weeks and read the result",
+      "Run it on half the staff users for a month",
+      "Test it on clients first",
+      "The test cannot finish with 1,200 staff users. Flag it on for a few firms and talk to them"
+     ],
+     "answer": 3,
+     "why": "A 2 point gap needs about 10,000 users in each group, and there are 1,200 staff users in all. Running it anyway produces a number that means nothing. Few users and an easy undo is the flag-and-ask corner of the grid."
+    },
+    {
+     "q": "Halfway through a planned four-week test, B is ahead and an engineer suggests stopping to ship it. Why wait?",
+     "choices": [
+      "Early leads are often luck, and a fixed end date keeps chance from choosing the stopping point",
+      "The flag cannot be changed mid-test",
+      "Group A deserves equal time",
+      "Four weeks is the legal minimum"
+     ],
+     "answer": 0,
+     "why": "If you stop whenever one side is ahead, you will often stop on a lucky streak. Fixing the end date before the test starts is the simple defense."
+    },
+    {
+     "q": "A new version of the document reader is ready. Which release fits the flag picture?",
+     "choices": [
+      "On for every firm on Monday morning",
+      "On for the largest firms first, because they matter most",
+      "On for Quillbay's test firm, then a tenth of firms, then more, watching errors at each step",
+      "Off until the next tax season"
+     ],
+     "answer": 2,
+     "why": "A canary release widens in steps and can be switched off in seconds. Starting with the largest firms puts the most documents at risk on day one."
+    }
+   ],
+   "practice": "Pick one change your team is arguing about. Write the four lines: the one number, the smallest gap that matters, the end date, and the decision for each result. Then put your real weekly users into the worked example and see how many weeks the test would take.",
+   "deeper": [
+    {
+     "label": "Feature Toggles, by Pete Hodgson",
+     "url": "https://martinfowler.com/articles/feature-toggles.html",
+     "x": "The four kinds of flag and how teams keep them under control"
+    },
+    {
+     "label": "Canary Release, by Danilo Sato",
+     "url": "https://martinfowler.com/bliki/CanaryRelease.html",
+     "x": "A short definition of releasing to a small group first"
+    }
+   ]
+  },
+  {
+   "id": "s17-l3",
+   "big": "Billing is three records that must agree: what the customer bought, what they have paid, and what the product lets them do. A payment processor handles the money. Your product keeps its own entitlements in step.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Alder & Finch has 12 staff on Quillbay at $40 each. In April a thirteenth accountant joins the firm. That one new login touches the price, the next invoice, the card charge and what the product allows. A [[subscription]], a plan with a recurring fee, looks simple from outside. Underneath, three systems have to stay in step."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Who holds what when a firm pays",
+     "cap": "Example system. The card number lives only with the processor. Quillbay keeps a copy of the plan, never of the card",
+     "zones": [
+      {
+       "h": "The firm",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay",
+       "col": 2,
+       "row": 1,
+       "w": 2,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Payment processor",
+       "col": 4,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "c"
+      },
+      {
+       "h": "Banks",
+       "col": 5,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "adm",
+       "h": "Firm admin",
+       "x": "Picks the plan, adds staff",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "stf",
+       "h": "Staff user",
+       "x": "Uses the product",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "bill",
+       "h": "Billing code",
+       "x": "Sends changes, receives news",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "app",
+       "h": "App",
+       "x": "Checks before every action",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "ent",
+       "h": "Entitlements",
+       "x": "Plan, seats, status",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "sub",
+       "h": "Subscription",
+       "x": "Price, seats, renewal date",
+       "col": 4,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "inv",
+       "h": "Invoices and card",
+       "x": "What was charged, to which card",
+       "col": 4,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "bank",
+       "h": "Card network",
+       "x": "Moves the money",
+       "col": 5,
+       "row": 2,
+       "tone": "n"
+      }
+     ],
+     "edges": [
+      {
+       "from": "adm",
+       "to": "bill",
+       "label": "plan change"
+      },
+      {
+       "from": "stf",
+       "to": "app",
+       "label": "request"
+      },
+      {
+       "from": "app",
+       "to": "ent",
+       "label": "allowed?"
+      },
+      {
+       "from": "bill",
+       "to": "ent",
+       "label": "updates"
+      },
+      {
+       "from": "bill",
+       "to": "sub",
+       "label": "webhooks",
+       "both": true
+      },
+      {
+       "from": "sub",
+       "to": "inv",
+       "label": "bills"
+      },
+      {
+       "from": "inv",
+       "to": "bank",
+       "label": "charge"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The [[payment-processor|payment processor]] is a company that charges cards and bank accounts for you. The card industry's rules, the Payment Card Industry Data Security Standard ([[pci-dss|PCI DSS]]), apply to anyone who stores, processes or transmits card data. So the card number is typed on the processor's page and never touches Quillbay's servers."
+    },
+    {
+     "t": "h",
+     "x": "One payment, step by step"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A first payment, then a renewal that fails",
+     "cap": "The webhook is the moment Quillbay learns what happened. Miss it, and the product and the money disagree",
+     "actors": [
+      {
+       "id": "adm",
+       "h": "Firm admin",
+       "tone": "n"
+      },
+      {
+       "id": "q",
+       "h": "Quillbay",
+       "tone": "a"
+      },
+      {
+       "id": "pp",
+       "h": "Payment processor",
+       "tone": "c"
+      },
+      {
+       "id": "bk",
+       "h": "Card network",
+       "tone": "n"
+      }
+     ],
+     "steps": [
+      {
+       "from": "adm",
+       "to": "q",
+       "x": "Start the plan with 12 seats"
+      },
+      {
+       "from": "q",
+       "to": "pp",
+       "x": "Create a checkout: 12 seats at $40 a month"
+      },
+      {
+       "from": "adm",
+       "to": "pp",
+       "x": "Types the card number on the processor's page"
+      },
+      {
+       "from": "pp",
+       "to": "bk",
+       "x": "Charge $480"
+      },
+      {
+       "from": "bk",
+       "to": "pp",
+       "x": "Approved",
+       "dash": true
+      },
+      {
+       "from": "pp",
+       "to": "q",
+       "x": "Webhook: invoice paid, subscription active"
+      },
+      {
+       "from": "q",
+       "x": "Record 12 seats, active, paid through March 31"
+      },
+      {
+       "from": "pp",
+       "to": "bk",
+       "x": "April 1: charge $480 again, without being asked"
+      },
+      {
+       "from": "bk",
+       "to": "pp",
+       "x": "Declined: the card has expired",
+       "dash": true
+      },
+      {
+       "from": "pp",
+       "to": "q",
+       "x": "Webhook: payment failed"
+      },
+      {
+       "from": "q",
+       "to": "adm",
+       "x": "Email: please update your card. Access stays on for now"
+      },
+      {
+       "from": "pp",
+       "x": "Try the card again in a few days"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Two details save a lot of pain. A [[webhook]], a message the processor sends your server when something happens, can arrive twice or late, so handling it must be [[idempotent]]: safe to repeat. And a failed card should start reminders and retries, called [[dunning]], not an instant lockout in the middle of tax season."
+    },
+    {
+     "t": "h",
+     "x": "Seats or usage"
+    },
+    {
+     "t": "calc",
+     "title": "Monthly revenue from seats",
+     "x": "Quillbay at its growing size. Move the firms to 5 or to 2,500 to see the other two sizes",
+     "inputs": [
+      {
+       "id": "firms",
+       "label": "Firms",
+       "v": 150,
+       "fmt": "num",
+       "min": 5,
+       "max": 2500,
+       "step": 5
+      },
+      {
+       "id": "seats",
+       "label": "Staff seats per firm, on average",
+       "v": 8,
+       "fmt": "num",
+       "min": 1,
+       "max": 40,
+       "step": 1
+      },
+      {
+       "id": "price",
+       "label": "Price per seat a month",
+       "v": 40,
+       "fmt": "usd",
+       "min": 10,
+       "max": 100,
+       "step": 5
+      }
+     ],
+     "outs": [
+      {
+       "id": "paid",
+       "label": "Paying seats",
+       "f": "firms * seats",
+       "fmt": "num",
+       "expect": 1200
+      },
+      {
+       "id": "mrr",
+       "label": "Revenue a month",
+       "f": "paid * price",
+       "fmt": "usd",
+       "key": true,
+       "expect": 48000
+      },
+      {
+       "label": "Revenue a year",
+       "f": "mrr * 12",
+       "fmt": "usd",
+       "expect": 576000
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "The same half year priced two ways",
+     "cap": "Seats are Quillbay's real price. The per-document price of $0.20 is an example. Usage follows the March peak and seats ignore it",
+     "cats": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun"
+     ],
+     "fmt": "usd",
+     "xname": "Month, at the growing size",
+     "series": [
+      {
+       "name": "Per seat at $40",
+       "tone": "a",
+       "vals": [
+        48000,
+        48000,
+        48000,
+        48000,
+        48000,
+        48000
+       ]
+      },
+      {
+       "name": "Per document at $0.20 (example)",
+       "tone": "b",
+       "vals": [
+        36000,
+        36000,
+        144000,
+        36000,
+        36000,
+        36000
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[seat]] price charges for each staff user. The bill is easy to predict, and it ignores how much work the product does. [[usage-based-pricing|Usage pricing]] charges per document, so revenue follows your costs. Quillbay's AI bill is $5,400 in a normal month and about $21,600 in March, while seat revenue stays flat. Many products mix the two: seats plus a usage allowance."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The May invoice, line by line",
+     "cap": "Find the proration line: a part-month charge that something has to work out for every mid-month change",
+     "doc": "Invoice, May 1",
+     "sub": "Alder & Finch CPAs. Example",
+     "fmt": "usd2",
+     "rows": [
+      {
+       "sec": "What is being billed"
+      },
+      {
+       "label": "Billing period",
+       "v": "May 1 to May 31",
+       "note": "A subscription charges ahead, at the start of each period"
+      },
+      {
+       "label": "Team plan, 13 seats at $40.00",
+       "v": 520,
+       "note": "The thirteenth seat is now part of the regular charge"
+      },
+      {
+       "label": "1 seat added April 16, 15 of 30 days",
+       "v": 20,
+       "note": "[[proration|Proration]]: paying for the part of April the new seat was used",
+       "tone": "c"
+      },
+      {
+       "label": "Tax",
+       "v": 0,
+       "note": "Depends on where the customer is. A question for your accountant",
+       "tone": "n"
+      },
+      {
+       "label": "Total due",
+       "v": 540,
+       "hl": true
+      },
+      {
+       "sec": "What happened to it"
+      },
+      {
+       "label": "Status",
+       "v": "Paid May 1",
+       "note": "Draft, open, paid, past due or void. Support and finance both read this line",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Entitlements: what the product checks"
+    },
+    {
+     "t": "p",
+     "x": "An [[entitlement]] is the product's own record of what a customer may do. Kept apart from the billing data, it turns a new plan or a sales exception into an edit to one record, not a hunt through the code. Billing updates it whenever a payment succeeds, a payment fails or a seat is added."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "What Quillbay's app reads before it lets a user in",
+     "cap": "The app asks its own database, not the processor, so it still works when the processor is slow",
+     "lang": "Entitlement record",
+     "lines": [
+      "firm: alder-finch",
+      {
+       "x": "plan: team",
+       "note": "The plan name maps to features in one place",
+       "tone": "a"
+      },
+      {
+       "x": "seats_paid: 13",
+       "note": "Inviting a 14th staff user must first raise this, and the bill",
+       "tone": "c"
+      },
+      "seats_used: 13",
+      {
+       "x": "status: active",
+       "note": "Or trialing, past_due, canceled. Each needs a rule for access",
+       "tone": "b"
+      },
+      "paid_through: 2026-05-31",
+      {
+       "x": "features: [reader, reminders, question_box]",
+       "note": "Checked before every action"
+      },
+      {
+       "x": "override: extra_seats 2 until 2026-06-30",
+       "note": "A sales exception with an end date. No engineer needed"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "When billing is an afterthought",
+      "What it looks like"
+     ],
+     "rows": [
+      [
+       "Seats are counted in two places",
+       "The invoice says 12 and the product has 15 logins"
+      ],
+      [
+       "No proration",
+       "Every mid-month change becomes an email and a manual refund"
+      ],
+      [
+       "Failed cards are ignored or punished",
+       "A firm uses the product unpaid for months, or is locked out in March"
+      ],
+      [
+       "Plan rules are scattered through the code",
+       "A new plan needs an engineer and a release"
+      ],
+      [
+       "Webhooks are handled once, not safely",
+       "A repeated message counts one payment twice"
+      ],
+      [
+       "No invoice history",
+       "Nobody can answer the customer's finance team"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "What a processor charges",
+     "x": "As of December 2026, Stripe lists 2.9% plus $0.30 for each successful domestic card transaction, 0.8% for ACH Direct Debit (a bank debit) capped at $5.00, and 0.7% of volume for subscription billing. On the $540 invoice above, the card fee alone is $15.96."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Five questions before the first invoice",
+     "x": "Billing is cheap to design and costly to repair once customers are on it. Put these to your engineer before the first paid plan goes live, and ask to see each answer working."
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Where is the one count of seats, and what updates it?",
+      "What does the product do on each status: trial, active, past due, canceled?",
+      "If the same webhook arrives twice, what changes the second time?",
+      "How does a seat added mid-month reach the next invoice?",
+      "Can sales give one firm an exception without a release?"
+     ]
+    }
+   ],
+   "terms": [
+    "subscription",
+    "seat",
+    "payment-processor",
+    "pci-dss",
+    "webhook",
+    "idempotent",
+    "dunning",
+    "usage-based-pricing",
+    "entitlement",
+    "proration"
+   ],
+   "quiz": [
+    {
+     "q": "A firm's card is charged, the money arrives, and the firm's staff are still locked out. Reading the sequence, which step most likely failed?",
+     "choices": [
+      "The card network declined the charge",
+      "The admin typed the wrong card number",
+      "The webhook saying the invoice was paid never reached Quillbay, or was not handled",
+      "The processor did not bill again"
+     ],
+     "answer": 2,
+     "why": "The charge worked, so the money side is fine. Quillbay only learns about it from the webhook. If that message is lost or mishandled, the entitlement record never changes to active."
+    },
+    {
+     "q": "A firm with 12 seats adds 3 staff on the 21st of a 30-day month. Besides the new regular charge, what should the next invoice show for those seats?",
+     "choices": [
+      "$120 for a full month each",
+      "$40 for the 10 days they were used",
+      "Nothing until the month after",
+      "$0, because mid-month changes are free"
+     ],
+     "answer": 1,
+     "why": "Three seats at $40 for 10 of 30 days is 3 times $40 times one third, which is $40. Charging the full $120 overbills the firm, and charging nothing gives the seats away."
+    },
+    {
+     "q": "In March, Quillbay's AI bill is four times normal and its revenue is flat. Which pricing change would make revenue follow that cost?",
+     "choices": [
+      "Add a per-document charge above an included allowance",
+      "Bill every firm a year in advance",
+      "Charge clients as well as staff",
+      "Raise the seat price by $5"
+     ],
+     "answer": 0,
+     "why": "Cost rises with documents read, so only a price tied to documents follows it. A higher seat price lifts revenue in every month equally and still ignores the peak."
+    },
+    {
+     "q": "Sales promises one firm two extra seats free for a quarter. With entitlements kept as their own record, what has to happen?",
+     "choices": [
+      "An engineer changes the seat check in the code",
+      "The firm is moved to a custom plan at the processor",
+      "Billing is switched off for that firm",
+      "Someone edits the firm's entitlement with an end date. No code is released"
+     ],
+     "answer": 3,
+     "why": "The override line in the entitlement record exists for this. If the rule lived in the code or only at the processor, every exception would need an engineer."
+    }
+   ],
+   "practice": "Take one real customer of yours. Write what three records say about them today: the subscription, the latest invoice and the entitlement. Then ask your engineer what would change in each if that customer added a user tomorrow and their card failed next month.",
+   "deeper": [
+    {
+     "label": "Stripe pricing",
+     "url": "https://stripe.com/pricing",
+     "x": "One processor's list prices for cards, bank debits and subscription billing"
+    },
+    {
+     "label": "PCI DSS",
+     "url": "https://www.pcisecuritystandards.org/standards/pci-dss/",
+     "x": "Who the card data rules apply to"
+    }
+   ]
+  },
+  {
+   "id": "s17-l4",
+   "big": "Build the part customers pay you for and rent the rest. Every vendor saves engineer time and adds a dependency. Judge each one the way a bank will judge you, and know how you would leave.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Which parts of Quillbay would an accountant miss if they were merely ordinary? The document reader, the checklist, the view of what is missing. That is the product. Login, payments, email and error reports have to work, and nobody picks Quillbay for them. [[build-vs-buy|Build versus buy]] is the habit of telling the two groups apart."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "What Quillbay builds and what it rents",
+     "cap": "Example map. The middle column is the company. Every other box is another company's product",
+     "zones": [
+      {
+       "h": "Rented services",
+       "col": 1,
+       "row": 1,
+       "w": 2,
+       "hgt": 3,
+       "tone": "c"
+      },
+      {
+       "h": "Built by Quillbay",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Rented infrastructure",
+       "col": 4,
+       "row": 1,
+       "w": 2,
+       "hgt": 3,
+       "tone": "n"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "search",
+       "h": "Search",
+       "x": "Find a client or a file",
+       "col": 1,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "support",
+       "h": "Support desk",
+       "x": "Questions from firms",
+       "col": 1,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "an",
+       "h": "Product analytics",
+       "x": "Events and funnels",
+       "col": 1,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "login",
+       "h": "Login",
+       "x": "Passwords, single sign-on",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "mail",
+       "h": "Email",
+       "x": "Invitations, reminders",
+       "col": 2,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "pay",
+       "h": "Payments",
+       "x": "Cards and invoices",
+       "col": 2,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "portal",
+       "h": "Checklists and portal",
+       "x": "What firms and clients see",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "reader",
+       "h": "Document reader",
+       "x": "Prompts, checks, test set",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "rules",
+       "h": "Plans and data model",
+       "x": "Firms, clients, entitlements",
+       "col": 3,
+       "row": 3,
+       "tone": "a"
+      },
+      {
+       "id": "store",
+       "h": "File storage",
+       "x": "The uploaded documents",
+       "col": 4,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "model",
+       "h": "AI model",
+       "x": "Reads each page",
+       "col": 4,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "host",
+       "h": "Hosting and database",
+       "x": "Servers and Postgres",
+       "col": 4,
+       "row": 3,
+       "tone": "n"
+      },
+      {
+       "id": "err",
+       "h": "Error tracking",
+       "x": "Monitoring and alerts",
+       "col": 5,
+       "row": 2,
+       "tone": "n"
+      }
+     ],
+     "edges": [
+      {
+       "from": "login",
+       "to": "portal",
+       "label": "sign-in"
+      },
+      {
+       "from": "portal",
+       "to": "mail",
+       "label": "sends"
+      },
+      {
+       "from": "pay",
+       "to": "rules",
+       "label": "paid"
+      },
+      {
+       "from": "portal",
+       "to": "store",
+       "label": "files"
+      },
+      {
+       "from": "reader",
+       "to": "model",
+       "label": "pages"
+      },
+      {
+       "from": "rules",
+       "to": "host",
+       "label": "queries"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Job",
+      "One common vendor",
+      "List price"
+     ],
+     "rows": [
+      [
+       "Payments",
+       "Stripe",
+       "2.9% plus $0.30 per successful domestic card transaction"
+      ],
+      [
+       "Login",
+       "Auth0",
+       "B2B plans free up to 25,000 monthly active users, then Essentials from $150 a month"
+      ],
+      [
+       "Login",
+       "Clerk",
+       "Free up to 50,000 monthly retained users per app, then Pro at $25 a month plus $0.02 per extra user"
+      ],
+      [
+       "Single sign-on for large customers",
+       "WorkOS",
+       "$125 per SSO connection for the first 15 connections"
+      ],
+      [
+       "Email the product sends",
+       "Postmark",
+       "Basic plan: $15 a month for 10,000 emails, then $1.80 per extra 1,000"
+      ],
+      [
+       "Email the product sends",
+       "Resend",
+       "Free for 3,000 emails a month, $20 a month for 50,000"
+      ],
+      [
+       "Error tracking",
+       "Sentry",
+       "Free for 5,000 errors a month, then Team at $29 a month with 50,000 errors"
+      ],
+      [
+       "Product analytics",
+       "PostHog",
+       "1 million events a month free, then from $0.00005 per event"
+      ],
+      [
+       "Search",
+       "Algolia",
+       "Free for 10,000 search requests a month, then $0.50 per extra 1,000 on its Grow plan"
+      ],
+      [
+       "File storage",
+       "Amazon S3, Cloudflare R2",
+       "$0.023 and $0.0185 per GB a month"
+      ],
+      [
+       "Support desk",
+       "No vendor priced here",
+       "Compare the unit each one charges by, the data export and the security report"
+      ]
+     ],
+     "note": "Widely used examples with list prices read on December 10, 2026. This is not a ranking and not a recommendation. Check the vendor's own page before relying on a number."
+    },
+    {
+     "t": "p",
+     "x": "Each of these jobs has several mature vendors. The table names one or two so you know the landscape. Notice the pattern in the prices: free or nearly free at Quillbay's first size, then a charge that grows with users, emails or events."
+    },
+    {
+     "t": "h",
+     "x": "The arithmetic of building it yourself"
+    },
+    {
+     "t": "calc",
+     "title": "Build it or rent it, over three years",
+     "x": "Example: Quillbay weighs writing its own login against a vendor plan. The weeks, the cost of an engineer week and the fee are all example figures. Put in your own",
+     "inputs": [
+      {
+       "id": "weeks",
+       "label": "Engineer weeks to build",
+       "v": 6,
+       "fmt": "num",
+       "min": 1,
+       "max": 40,
+       "step": 1
+      },
+      {
+       "id": "upkeep",
+       "label": "Weeks a year to keep it working",
+       "v": 3,
+       "fmt": "num",
+       "min": 0,
+       "max": 20,
+       "step": 1
+      },
+      {
+       "id": "cost",
+       "label": "Cost of one engineer week",
+       "v": 4000,
+       "fmt": "usd",
+       "min": 1000,
+       "max": 8000,
+       "step": 500,
+       "hint": "Example"
+      },
+      {
+       "id": "fee",
+       "label": "Vendor fee a month",
+       "v": 150,
+       "fmt": "usd",
+       "min": 0,
+       "max": 5000,
+       "step": 25
+      },
+      {
+       "id": "years",
+       "label": "Years",
+       "v": 3,
+       "fmt": "num",
+       "min": 1,
+       "max": 5,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "build",
+       "label": "Cost to build and keep",
+       "f": "(weeks + upkeep * years) * cost",
+       "fmt": "usd",
+       "expect": 60000
+      },
+      {
+       "id": "buy",
+       "label": "Cost to rent",
+       "f": "fee * 12 * years",
+       "fmt": "usd",
+       "expect": 5400
+      },
+      {
+       "label": "Building costs more by",
+       "f": "build - buy",
+       "fmt": "usd",
+       "key": true,
+       "expect": 54600,
+       "test": {
+        "op": ">",
+        "v": 0,
+        "pass": "Renting is cheaper. Buy, unless this is your product",
+        "fail": "Building looks cheaper. Check the upkeep figure"
+       }
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The cost that is not on the page",
+     "x": "The larger cost of building is the weeks your engineers did not spend on the document reader. And home-made login or payment code is security-sensitive. A mistake there is a [[data-breach|breach]], not a bug."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Build, buy or do it by hand",
+     "cap": "Two questions place almost any part of the product",
+     "corner": "To your customer",
+     "xlabel": "is there a market of vendors for it?",
+     "ylabel": "what the part means to the customer",
+     "xs": [
+      "A good vendor exists",
+      "No good vendor"
+     ],
+     "ys": [
+      "It is why they choose you",
+      "It only has to work"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Build your part on rented parts. Example: the reader on a model API",
+        "tone": "a"
+       },
+       {
+        "x": "Build it. This is the company",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "Buy. Login, payments, email, search, monitoring, support",
+        "tone": "c"
+       },
+       {
+        "x": "Do it by hand, or build the smallest version",
+        "tone": "n"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Judging a vendor"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A pricing page, read like a buyer",
+     "cap": "The plans are the easy part. The lines below them decide whether you can defend the choice",
+     "doc": "Pricing and terms page",
+     "sub": "Example email vendor",
+     "rows": [
+      {
+       "sec": "Plans"
+      },
+      {
+       "label": "Free",
+       "v": "3,000 emails a month",
+       "note": "Enough for the first size. Ask what happens at 3,001: a bill or a block",
+       "tone": "n"
+      },
+      {
+       "label": "Pro",
+       "v": "$20 a month for 50,000",
+       "note": "Find the unit that grows with you. Here it is emails sent",
+       "tone": "n"
+      },
+      {
+       "label": "Above the plan",
+       "v": "A charge per extra 1,000",
+       "note": "Work out your March, not your average month",
+       "tone": "c"
+      },
+      {
+       "label": "Enterprise",
+       "v": "Contact sales",
+       "note": "[[sso|Single sign-on]] often sits only here. The US cyber agency CISA writes that this practice is known as the SSO tax",
+       "tone": "c"
+      },
+      {
+       "sec": "The small print that matters more"
+      },
+      {
+       "label": "Security proof",
+       "v": "[[soc-2-type-2|SOC 2 Type II]] report on request",
+       "note": "Read the scope. Does it cover the service you are buying?",
+       "tone": "b"
+      },
+      {
+       "label": "Uptime commitment",
+       "v": "99.9%, paid in credits",
+       "note": "Credits do not repay your outage. Read their status page history",
+       "tone": "b"
+      },
+      {
+       "label": "Your data",
+       "v": "Full export on request, deleted when you leave",
+       "note": "The exit plan starts on this line",
+       "tone": "d"
+      },
+      {
+       "label": "Their own vendors",
+       "v": "A public subprocessor list",
+       "note": "Their vendors become part of your answer to a bank",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A bank reads your vendors too",
+     "x": "The US bank regulators' 2023 guidance tells a bank to look at how much a vendor relies on subcontractors, where they are and how the vendor oversees them. When Dale Whitcombe at Harlow Regional Bank reviews Quillbay, every rented box on the map is in scope as a [[subprocessor]]."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Renting the infrastructure: hosting as a share of revenue",
+     "cap": "Quillbay's cloud bill divided by its monthly revenue, at each size. The marked line is the median hosting spend SaaS Capital found in its 2026 survey of more than 1,000 private business software companies",
+     "fmt": "pct",
+     "ref": {
+      "v": 0.05,
+      "label": "Median in the 2026 survey"
+     },
+     "items": [
+      {
+       "label": "First customers",
+       "v": 0.094,
+       "note": "$150 of $1,600",
+       "tone": "c"
+      },
+      {
+       "label": "Growing",
+       "v": 0.05,
+       "note": "$2,400 of $48,000",
+       "tone": "a"
+      },
+      {
+       "label": "At scale",
+       "v": 0.06,
+       "note": "$48,000 of $800,000",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The exit plan"
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Know what lives there",
+       "x": "List the data the vendor holds and how to get all of it out. Try the [[data-export|export]] once."
+      },
+      {
+       "h": "Keep one door in your code",
+       "x": "Every call to the vendor goes through one small module, so a swap touches one place."
+      },
+      {
+       "h": "Own what is yours",
+       "x": "The domain, the customer list and the accounts stay in the company's name."
+      },
+      {
+       "h": "Read the leaving terms",
+       "x": "Notice period, price changes, and return or deletion of your data at the end."
+      },
+      {
+       "h": "Write the one-page note",
+       "x": "If this vendor vanished tomorrow: what breaks, the stand-in, and how long the switch takes."
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Lock-in is a price, not a sin",
+     "x": "Some [[lock-in]] is the fair cost of moving fast. Do not ask whether a vendor locks you in. Ask how many weeks leaving would take, and whether that number is written down."
+    }
+   ],
+   "terms": [
+    "build-vs-buy",
+    "lock-in",
+    "data-export",
+    "subprocessor",
+    "sso",
+    "soc-2-type-2",
+    "data-breach"
+   ],
+   "quiz": [
+    {
+     "q": "Priya estimates 6 weeks to build login in-house and 3 weeks a year to keep it working. A vendor costs $150 a month. What is the strongest reason to buy?",
+     "choices": [
+      "Vendors never have outages",
+      "Those engineer weeks are worth more on the document reader, and login mistakes are security incidents",
+      "Buying has no lock-in",
+      "The vendor's price can never rise"
+     ],
+     "answer": 1,
+     "why": "The worked example shows renting is cheaper by about $54,600 over three years, and the larger cost is the product work not done. Vendors do have outages and prices do change, which is why the exit plan exists."
+    },
+    {
+     "q": "On the example pricing page, which line should Quillbay work through with its own numbers before signing?",
+     "choices": [
+      "The free plan",
+      "The Pro plan's monthly fee",
+      "The Enterprise line",
+      "The charge above the plan, worked out for the March peak"
+     ],
+     "answer": 3,
+     "why": "Quillbay's volume in March is four times a normal month. A plan that fits the average can be far over its limit at the peak, and that is when the extra charge applies."
+    },
+    {
+     "q": "Quillbay's email vendor announces it will shut down in 60 days. Which earlier step makes this a small job?",
+     "choices": [
+      "All email calls go through one module, and the stand-in was written down",
+      "The team picked the cheapest vendor",
+      "The team signed a three-year contract",
+      "The team built its own email server as a spare"
+     ],
+     "answer": 0,
+     "why": "One door in the code means the swap touches one place, and the one-page note already names the replacement. A long contract does not stop a vendor closing."
+    },
+    {
+     "q": "Which of these should Quillbay build itself?",
+     "choices": [
+      "A password reset flow",
+      "A service that sends reminder emails",
+      "The check that catches a prior-year figure on a tax document",
+      "A card payment form"
+     ],
+     "answer": 2,
+     "why": "The cross-check on the tax year is part of the document reader, which is why firms choose Quillbay. The other three only have to work, and good vendors exist for each."
+    }
+   ],
+   "practice": "List every outside service your product depends on. For each, write the data it holds, the unit its price grows with, and how many weeks leaving would take. Circle the one with the longest exit and ask your engineer to try its data export this month.",
+   "deeper": [
+    {
+     "label": "SaaS Capital spending benchmarks, 2026",
+     "url": "https://www.saas-capital.com/blog-posts/spending-benchmarks-for-private-b2b-saas-companies/",
+     "x": "Median hosting and other spending as a share of recurring revenue"
+    },
+    {
+     "label": "CISA on the SSO tax",
+     "url": "https://www.cisa.gov/news-events/news/why-smbs-dont-deploy-single-sign-sso",
+     "x": "Why single sign-on is often sold only in the top plan"
+    },
+    {
+     "label": "Interagency guidance on third-party relationships",
+     "url": "https://www.federalregister.gov/documents/2023/06/09/2023-12340/interagency-guidance-on-third-party-relationships-risk-management",
+     "x": "What a bank looks at in a vendor, including the vendor's own vendors"
+    }
+   ]
+  },
+  {
+   "id": "s17-l5",
+   "big": "Most of your product is code other people wrote and published under a license. The license says what you owe in return. Know which family each piece belongs to, keep a list, and check it before a buyer does.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Priya wrote Quillbay's document reader. She did not write the web framework, the database, the PDF tools or the hundreds of small [[library|libraries]], ready-made pieces of code, under them. Nearly all of that is [[open-source|open source]]: code published for anyone to use, under a license that sets the terms. Free of charge does not mean free of conditions."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "What Quillbay's product is made of",
+     "cap": "Only the top layer is Quillbay's own. Each layer below came with a license",
+     "top": "Written by Quillbay",
+     "bottom": "Written by others",
+     "layers": [
+      {
+       "h": "Quillbay's own code",
+       "x": "The reader, the checklists, the portal",
+       "tone": "a"
+      },
+      {
+       "h": "Libraries the team chose",
+       "x": "A web framework, PDF tools, a client for the AI model",
+       "tone": "b"
+      },
+      {
+       "h": "Libraries those libraries need",
+       "x": "Hundreds more, pulled in automatically",
+       "tone": "b"
+      },
+      {
+       "h": "Database and other servers",
+       "x": "Postgres and the like",
+       "tone": "c"
+      },
+      {
+       "h": "Operating system",
+       "x": "Under every server and container",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The license families"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "From fewest conditions to most",
+     "cap": "The names under each heading are the ones you will meet most often",
+     "cols": [
+      {
+       "h": "Permissive",
+       "x": "MIT, Apache 2.0",
+       "tone": "a",
+       "items": [
+        "Use it in a paid product",
+        "Keep the copyright and license notices",
+        "Apache 2.0 also grants patent rights and asks you to state your changes"
+       ]
+      },
+      {
+       "h": "Copyleft",
+       "x": "GPLv3",
+       "tone": "c",
+       "items": [
+        "Use it freely inside your company",
+        "If you distribute it, or your changed version, you must offer the full source under the same license"
+       ]
+      },
+      {
+       "h": "Network copyleft",
+       "x": "AGPLv3",
+       "tone": "d",
+       "items": [
+        "The same duty as GPLv3",
+        "It also applies when a changed version runs as an online service"
+       ]
+      },
+      {
+       "h": "Source-available",
+       "x": "Business Source License and similar",
+       "tone": "n",
+       "items": [
+        "You may read the code and often use it",
+        "Some uses are barred, typically a competing service",
+        "Not open source in the strict sense"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "For a [[saas|software as a service]] company the important line runs between the second and third columns. Quillbay never hands its software to customers. It runs it for them. Ordinary [[copyleft]] is triggered by distributing, so running a service usually does not set it off. The network kind was written to reach services."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "What you may ship",
+     "cap": "A teaching summary, not legal advice. How far copyleft reaches into your own code depends on how the pieces are joined, which is a question for a lawyer",
+     "corner": "License",
+     "xlabel": "what Quillbay wants to do with the code",
+     "ylabel": "the license it came under",
+     "xs": [
+      "Run it unchanged in your service",
+      "Change it and run it as a service",
+      "Hand it to customers in your software"
+     ],
+     "ys": [
+      "MIT, Apache 2.0",
+      "GPLv3",
+      "AGPLv3",
+      "Source-available"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes, with the notices",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes, with no duty to publish",
+        "tone": "good"
+       },
+       {
+        "x": "Only with full source under GPLv3",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Yes. Ask first: a later change brings the duty",
+        "tone": "warn"
+       },
+       {
+        "x": "You must offer your changed source",
+        "tone": "bad"
+       },
+       {
+        "x": "Only with full source under AGPLv3",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Usually. Read the limits",
+        "tone": "warn"
+       },
+       {
+        "x": "Not as a competing service",
+        "tone": "bad"
+       },
+       {
+        "x": "Read the license",
+        "tone": "warn"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Licenses change under you"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Three well-known tools that changed their terms",
+     "cap": "From the companies' own announcements. Code you depend on can move between families after you have built on it",
+     "items": [
+      {
+       "when": "August 2023",
+       "h": "HashiCorp",
+       "x": "Moves future releases of Terraform and its other products from the Mozilla Public License 2.0 to the Business Source License 1.1, barring competing offerings",
+       "tone": "d"
+      },
+      {
+       "when": "March 2024",
+       "h": "Redis",
+       "x": "Moves to source-available licenses. AWS and Google then maintain their own fork",
+       "tone": "d"
+      },
+      {
+       "when": "August 2024",
+       "h": "Elastic",
+       "x": "About three years after making Elasticsearch source-available, adds AGPL as an option",
+       "tone": "c"
+      },
+      {
+       "when": "May 2025",
+       "h": "Redis",
+       "x": "Adds AGPLv3 as an option, starting with Redis 8",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Terms move in both directions",
+     "x": "The dates above come from the companies' own announcements, read in December 2026. This lesson does not say what terms each tool carries today. A license is a fact about one version of one package, so read the current terms and re-check your list whenever you upgrade."
+    },
+    {
+     "t": "h",
+     "x": "The list a buyer asks for"
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "A license check on Quillbay's code",
+     "cap": "Example output from an automatic checker. Three lines need a person",
+     "lang": "License report",
+     "lines": [
+      {
+       "x": "$ license-check --production",
+       "note": "Runs on every change, as a step in the delivery pipeline"
+      },
+      "412 packages scanned",
+      "",
+      {
+       "x": "MIT                 301",
+       "tone": "a"
+      },
+      {
+       "x": "Apache-2.0           96",
+       "note": "Permissive: allowed by policy",
+       "tone": "a"
+      },
+      "Other permissive      9",
+      {
+       "x": "AGPL-3.0              1   pdf-forms 2.4",
+       "note": "Flagged. Did we change it? Replace it or pay for other terms",
+       "tone": "d"
+      },
+      {
+       "x": "Source-available      1   search-server 9.1",
+       "note": "Fine if we are not selling it as a service. Record why",
+       "tone": "c"
+      },
+      {
+       "x": "Unknown               4",
+       "note": "Flagged. Nobody can show where this code came from",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Why buyers look",
+     "x": "The license of a [[dependency]], a package your code relies on, can change under you, and a [[copyleft]] license can oblige you to publish your own changes. Buyers' lawyers check licenses in [[technical-due-diligence|due diligence]]. A surprise there delays the deal and lowers trust in everything else you said."
+    },
+    {
+     "t": "h",
+     "x": "Keeping the list clean"
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Make the list automatic",
+       "x": "A checker in the delivery pipeline, the automatic steps that test and release each change, lists every package and its license."
+      },
+      {
+       "h": "Write a three-column policy",
+       "x": "Allowed, ask first, never. [[permissive-license|Permissive]] is allowed. AGPL and [[source-available]] are ask first."
+      },
+      {
+       "h": "Record every exception",
+       "x": "Who approved it, why it is safe, and any paid license that covers it."
+      },
+      {
+       "h": "Re-check on upgrades",
+       "x": "A new major version can arrive under a new license."
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask to see the list",
+     "x": "You do not need to read licenses. Ask your engineer one thing: show me everything we ship, its license, and the lines that are not permissive. If producing that takes more than a day, the missing list is your finding."
+    }
+   ],
+   "terms": [
+    "open-source",
+    "permissive-license",
+    "copyleft",
+    "source-available",
+    "technical-due-diligence",
+    "saas",
+    "dependency",
+    "library"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay wants to modify an AGPLv3 PDF library and run it inside its hosted service. What does the grid say?",
+     "choices": [
+      "That is allowed with no conditions",
+      "That is allowed if the notices are kept",
+      "It would have to offer the source of its changed version",
+      "It is forbidden outright"
+     ],
+     "answer": 2,
+     "why": "AGPLv3 extends the duty to share source to a changed version run as an online service. Keeping notices is the permissive rule. Nothing forbids the use. It carries a condition Quillbay may not want."
+    },
+    {
+     "q": "A GPLv3 tool runs unchanged on Quillbay's servers and is never given to customers. Why is this usually lower risk than the AGPLv3 case?",
+     "choices": [
+      "GPLv3's duty is triggered by distributing the software, and Quillbay only runs it",
+      "GPLv3 is a permissive license",
+      "GPLv3 no longer applies to companies",
+      "The tool is small"
+     ],
+     "answer": 0,
+     "why": "Ordinary copyleft bites when you distribute. A service that only runs the code does not hand it to anyone. AGPLv3 was written to close exactly that gap."
+    },
+    {
+     "q": "In the license report, which lines need a person to act?",
+     "choices": [
+      "The 301 MIT packages",
+      "Every line that is not MIT",
+      "None, because the checker ran",
+      "The AGPL line, the source-available line and the four unknowns"
+     ],
+     "answer": 3,
+     "why": "MIT, Apache 2.0 and other permissive licenses are allowed by policy. The AGPL package and the unknowns are flagged, and the source-available one needs its reason recorded. Running the checker is not the same as reading it."
+    },
+    {
+     "q": "A search server Quillbay uses announces that its next version will be source-available. What do you do first?",
+     "choices": [
+      "Remove it from the product this week",
+      "Check whether Quillbay's use is one the new license bars, and note the version in use",
+      "Nothing, because licenses cannot change",
+      "Publish Quillbay's own source code"
+     ],
+     "answer": 1,
+     "why": "A change like HashiCorp's applied to future releases, so the version in use keeps its terms. The question is whether upgrading would put Quillbay's use on the barred list, which usually means selling the tool itself as a service."
+    }
+   ],
+   "practice": "Ask your engineer to run a license checker on your product and send you the summary: how many packages, how many under each license, and every line that is not MIT or Apache 2.0. For each of those lines, write one sentence on how you use it.",
+   "deeper": [
+    {
+     "label": "Choose a License",
+     "url": "https://choosealicense.com/licenses/",
+     "x": "Plain summaries of MIT, Apache 2.0, GPLv3 and AGPLv3"
+    },
+    {
+     "label": "HashiCorp adopts the Business Source License",
+     "url": "https://www.hashicorp.com/blog/hashicorp-adopts-business-source-license",
+     "x": "The company's own announcement of August 10, 2023"
+    },
+    {
+     "label": "Redis adds AGPLv3",
+     "url": "https://redis.io/blog/agplv3/",
+     "x": "The company's own account of May 1, 2025"
+    }
+   ]
+  }
+ ]
+}

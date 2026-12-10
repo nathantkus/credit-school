@@ -1,0 +1,926 @@
+{
+ "title": "Software",
+ "tracks": [
+  {
+   "id": "big",
+   "name": "Big picture",
+   "tone": "n"
+  },
+  {
+   "id": "parts",
+   "name": "The parts",
+   "tone": "a"
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud and scale",
+   "tone": "b"
+  },
+  {
+   "id": "trust",
+   "name": "Security and trust",
+   "tone": "d"
+  },
+  {
+   "id": "team",
+   "name": "Team and decisions",
+   "tone": "c"
+  }
+ ],
+ "phases": [
+  {
+   "id": "p1",
+   "name": "The big picture",
+   "x": "What happens when you click, how the internet carries it, and how software gets made",
+   "modules": [
+    "s01",
+    "s02",
+    "s03"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "The parts of a system",
+   "x": "Databases, files, the ways programs talk, and the shape that holds them together",
+   "modules": [
+    "s04",
+    "s05",
+    "s06",
+    "s07"
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Cloud, shipping and scale",
+   "x": "Where software runs, how it gets there safely, how it stays up and how it grows",
+   "modules": [
+    "s08",
+    "s09",
+    "s10",
+    "s11"
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Trust",
+   "x": "Security, company IT and the proof that regulated buyers ask for",
+   "modules": [
+    "s12",
+    "s13",
+    "s14",
+    "s15"
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Running a product company",
+   "x": "Quality, the business machinery around the code, and leading engineers",
+   "modules": [
+    "s16",
+    "s17",
+    "s18"
+   ]
+  },
+  {
+   "id": "p6",
+   "name": "Put it together",
+   "x": "Design one system at three sizes and explain it",
+   "modules": [
+    "s19"
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "s01",
+   "track": "big",
+   "title": "How software works",
+   "x": "What is really happening when you click a button, and the handful of parts every product is made of.",
+   "can": [
+    "Trace one click from a screen to a database and back",
+    "Name the parts of a web product and what each one is for",
+    "Explain frontend, backend and data in plain words"
+   ],
+   "lessons": [
+    {
+     "id": "s01-l1",
+     "title": "What happens when you click",
+     "min": 10,
+     "covers": "One user action end to end: browser, request, server, database, response, screen; where the time goes; why the rest of this school hangs on this picture"
+    },
+    {
+     "id": "s01-l2",
+     "title": "The parts of every product",
+     "min": 8,
+     "covers": "Client, server, database, file storage, background jobs, outside services; frontend versus backend; what people mean by the stack"
+    },
+    {
+     "id": "s01-l3",
+     "title": "Code, programs and where they run",
+     "min": 8,
+     "covers": "Source code, languages, libraries and frameworks, runtime, operating system, process; why most code a company ships was written by someone else"
+    },
+    {
+     "id": "s01-l4",
+     "title": "Data outlives code",
+     "min": 8,
+     "covers": "State versus logic; what is stored versus worked out on the spot; why data is the asset; what losing or corrupting it costs"
+    },
+    {
+     "id": "s01-l5",
+     "title": "The running example",
+     "min": 8,
+     "covers": "Quillbay at three sizes: first customers, growing, at scale; what changes at each size and what stays the same"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "track": "big",
+   "title": "How the internet works",
+   "x": "Names, addresses, requests and encryption: the road every click travels.",
+   "can": [
+    "Say what DNS, HTTP and TLS each do",
+    "Read a real web request line by line",
+    "Explain why distance makes software slow and what fixes it"
+   ],
+   "lessons": [
+    {
+     "id": "s02-l1",
+     "title": "Addresses and names",
+     "min": 8,
+     "covers": "IP addresses, domain names, a DNS lookup step by step, registrars, why one DNS mistake takes a whole site down"
+    },
+    {
+     "id": "s02-l2",
+     "title": "HTTP, the language of the web",
+     "min": 10,
+     "covers": "Request and response, methods, status codes, headers, cookies; one real request read line by line"
+    },
+    {
+     "id": "s02-l3",
+     "title": "Encryption on the wire",
+     "min": 8,
+     "covers": "HTTPS and TLS, certificates and who vouches for them, what an eavesdropper sees, why the padlock does not prove a site is honest"
+    },
+    {
+     "id": "s02-l4",
+     "title": "Distance and speed",
+     "min": 8,
+     "covers": "Latency, bandwidth, round trips; the latency numbers worth knowing; content delivery networks; how speed changes what users do"
+    },
+    {
+     "id": "s02-l5",
+     "title": "Browsers, phones and API clients",
+     "min": 8,
+     "covers": "What a browser does with HTML, CSS and JavaScript; web app, mobile app and API client compared; single-page apps"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "track": "team",
+   "title": "How software gets built",
+   "x": "The loop that turns an idea into running code, and the people and tools in it.",
+   "can": [
+    "Describe the delivery loop from idea to release",
+    "Explain commits, branches and pull requests",
+    "Say what each role on a software team does and how AI coding tools fit in"
+   ],
+   "lessons": [
+    {
+     "id": "s03-l1",
+     "title": "From idea to running code",
+     "min": 10,
+     "covers": "The delivery loop: decide, design, build, review, test, release, watch, learn; where the time really goes; why small batches win"
+    },
+    {
+     "id": "s03-l2",
+     "title": "Version control",
+     "min": 8,
+     "covers": "Git in pictures: commits, branches, pull requests, merges, history; why nothing is lost; what a hosting service adds"
+    },
+    {
+     "id": "s03-l3",
+     "title": "Who does what on a software team",
+     "min": 8,
+     "covers": "Product, design, frontend, backend, infrastructure, quality, security, data; how the roles collapse in a company of three"
+    },
+    {
+     "id": "s03-l4",
+     "title": "Planning the work",
+     "min": 8,
+     "covers": "Specs and tickets, sprints versus continuous flow, estimates and why they miss, the trade between scope, date and quality"
+    },
+    {
+     "id": "s03-l5",
+     "title": "Building with AI coding tools",
+     "min": 10,
+     "covers": "What coding assistants and coding agents do well and badly as of late 2026, how teams use them, review and tests as the safety net, what it changes about speed and hiring"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "track": "parts",
+   "title": "Databases",
+   "x": "Where the truth of a product lives, and how it stays correct and fast.",
+   "can": [
+    "Read a table diagram and a simple query",
+    "Explain what a transaction and an index are for",
+    "Tell a backup from a replica and say why you need both"
+   ],
+   "lessons": [
+    {
+     "id": "s04-l1",
+     "title": "Tables, rows and keys",
+     "min": 10,
+     "covers": "The relational model in pictures: tables, rows, columns, primary and foreign keys, joins; one SQL query read line by line"
+    },
+    {
+     "id": "s04-l2",
+     "title": "Transactions",
+     "min": 8,
+     "covers": "All or nothing changes; the four guarantees in plain words; what goes wrong without them; constraints as a safety net"
+    },
+    {
+     "id": "s04-l3",
+     "title": "Indexes and slow queries",
+     "min": 8,
+     "covers": "Scanning every row versus looking up in an index; what an index costs; the one-query-per-row trap; reading a slow query report"
+    },
+    {
+     "id": "s04-l4",
+     "title": "Other kinds of database",
+     "min": 10,
+     "covers": "Document, key-value, search, vector, time-series and warehouse stores; what each is good at; why one relational database is the usual starting point"
+    },
+    {
+     "id": "s04-l5",
+     "title": "Backups, replicas and schema changes",
+     "min": 8,
+     "covers": "Backup versus replica; point-in-time recovery; testing a restore; changing tables without downtime"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "track": "parts",
+   "title": "Files, caches and search",
+   "x": "Everything that is not a database row: where files sit, how answers are reused, how text is found.",
+   "can": [
+    "Explain where uploaded files should live and why",
+    "Say what a cache buys and what it risks",
+    "Describe how data is kept, archived and deleted"
+   ],
+   "lessons": [
+    {
+     "id": "s05-l1",
+     "title": "Where files live",
+     "min": 8,
+     "covers": "Object storage versus disks versus database rows; buckets, keys and durability; signed links; why uploads skip the app server"
+    },
+    {
+     "id": "s05-l2",
+     "title": "Caching",
+     "min": 10,
+     "covers": "Reusing an answer: browser, network edge, application and database caches; hit rate; time to live; stale data and clearing it"
+    },
+    {
+     "id": "s05-l3",
+     "title": "Search",
+     "min": 8,
+     "covers": "Why a database is poor at search; the inverted index; relevance ranking; when a product needs a search engine"
+    },
+    {
+     "id": "s05-l4",
+     "title": "The life of data",
+     "min": 8,
+     "covers": "Retention, archives, storage tiers and their prices, why deleting is hard, exports for a customer who leaves"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "track": "parts",
+   "title": "APIs and how systems talk",
+   "x": "The contracts between programs, and what to do when the other side is slow or down.",
+   "can": [
+    "Read an API reference and say what a call does",
+    "Choose between a direct call, a webhook and a queue",
+    "Explain why retries need care"
+   ],
+   "lessons": [
+    {
+     "id": "s06-l1",
+     "title": "What an API is",
+     "min": 8,
+     "covers": "A contract between programs; endpoints, JSON, versions; reading API documentation; public versus internal APIs"
+    },
+    {
+     "id": "s06-l2",
+     "title": "Calls, webhooks and polling",
+     "min": 10,
+     "covers": "Asking and waiting, being told, checking back; synchronous versus asynchronous work; which fits which job"
+    },
+    {
+     "id": "s06-l3",
+     "title": "Queues and background work",
+     "min": 10,
+     "covers": "Jobs, workers, retries, dead-letter queues; why slow work leaves the request path; doing a job exactly once in effect"
+    },
+    {
+     "id": "s06-l4",
+     "title": "Building on other companies' systems",
+     "min": 8,
+     "covers": "Third-party APIs, API keys, rate limits, timeouts, what happens when a vendor is down"
+    },
+    {
+     "id": "s06-l5",
+     "title": "When things fail halfway",
+     "min": 8,
+     "covers": "Partial failure, duplicates from retries, timeouts, circuit breakers; designing so a retry is safe"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "track": "parts",
+   "title": "Architecture",
+   "x": "The few decisions that are expensive to change, and how good teams make them.",
+   "can": [
+    "Read an architecture diagram and question it",
+    "Compare a monolith with microservices and say who should use which",
+    "Explain how one system serves many customers safely"
+   ],
+   "lessons": [
+    {
+     "id": "s07-l1",
+     "title": "What architecture is",
+     "min": 8,
+     "covers": "The decisions that are costly to reverse; boxes and arrows; reading a diagram; why speed, cost, safety and simplicity pull against each other"
+    },
+    {
+     "id": "s07-l2",
+     "title": "Monolith, modules and microservices",
+     "min": 10,
+     "covers": "What each is, what each costs, who runs which; the modular monolith; why team size is the real driver"
+    },
+    {
+     "id": "s07-l3",
+     "title": "Layers and boundaries",
+     "min": 8,
+     "covers": "Presentation, logic and data layers; coupling and cohesion; why clean boundaries let people work in parallel; the cost of a leaky one"
+    },
+    {
+     "id": "s07-l4",
+     "title": "One system, many customers",
+     "min": 10,
+     "covers": "Multi-tenancy: shared tables, a schema per customer, a database per customer; isolation, noisy neighbors, what enterprise buyers ask"
+    },
+    {
+     "id": "s07-l5",
+     "title": "Choosing boring technology",
+     "min": 8,
+     "covers": "Spending novelty sparingly; build versus buy; managed services; lock-in; design documents and decision records"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "track": "cloud",
+   "title": "The cloud",
+   "x": "Renting computers by the hour: what is on offer, who runs what, and what it costs.",
+   "can": [
+    "Explain regions, zones and the shared responsibility line",
+    "Compare virtual machines, containers and serverless",
+    "Read a cloud bill and name the usual surprises"
+   ],
+   "lessons": [
+    {
+     "id": "s08-l1",
+     "title": "What the cloud is",
+     "min": 8,
+     "covers": "Renting instead of owning; regions and zones; the three big providers and the small-team platforms; who is responsible for what"
+    },
+    {
+     "id": "s08-l2",
+     "title": "Servers, containers and serverless",
+     "min": 10,
+     "covers": "Virtual machines, containers, functions and managed app platforms; what you still manage in each; choosing for a small team"
+    },
+    {
+     "id": "s08-l3",
+     "title": "Managed services",
+     "min": 8,
+     "covers": "Database, storage, queue, cache, email and login as rented services; what managed buys; the service list of a typical SaaS product"
+    },
+    {
+     "id": "s08-l4",
+     "title": "Networks in the cloud",
+     "min": 8,
+     "covers": "Private networks, public and private subnets, load balancers, firewalls; what is reachable from the internet and what is not"
+    },
+    {
+     "id": "s08-l5",
+     "title": "The cloud bill",
+     "min": 10,
+     "covers": "How compute, storage, data transfer and managed services are priced; reading a bill; the usual surprises; cost per customer"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "track": "cloud",
+   "title": "Shipping software",
+   "x": "How code gets from a laptop to customers many times a day without breaking things.",
+   "can": [
+    "Explain environments and why they differ",
+    "Describe a delivery pipeline step by step",
+    "Say how flags, canaries and rollbacks make a release safe"
+   ],
+   "lessons": [
+    {
+     "id": "s09-l1",
+     "title": "Environments",
+     "min": 8,
+     "covers": "Local, staging and production; configuration and secrets; why it works on one machine and not another; test data"
+    },
+    {
+     "id": "s09-l2",
+     "title": "The pipeline",
+     "min": 10,
+     "covers": "Continuous integration and delivery: commit, build, test, deploy; what a failed build means; how often good teams ship"
+    },
+    {
+     "id": "s09-l3",
+     "title": "Releasing safely",
+     "min": 10,
+     "covers": "Rolling, blue-green and canary releases; feature flags; rollbacks; changing the database during a release; deploy is not release"
+    },
+    {
+     "id": "s09-l4",
+     "title": "Infrastructure as code and containers",
+     "min": 8,
+     "covers": "Describing servers in files; images and containers; orchestration; when a small team should not run Kubernetes"
+    },
+    {
+     "id": "s09-l5",
+     "title": "Measuring delivery",
+     "min": 8,
+     "covers": "The DORA measures of delivery speed and stability; what the best teams look like in numbers; using the numbers without gaming them"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "track": "cloud",
+   "title": "Reliability",
+   "x": "Keeping a product up, knowing when it is not, and recovering fast.",
+   "can": [
+    "Turn an uptime percentage into hours of downtime",
+    "Say what logs, metrics and traces each show",
+    "Explain recovery objectives and what an incident review is for"
+   ],
+   "lessons": [
+    {
+     "id": "s10-l1",
+     "title": "Uptime and the nines",
+     "min": 10,
+     "covers": "Availability arithmetic; downtime a year at each level; parts in a chain versus parts side by side; what a service level agreement really promises"
+    },
+    {
+     "id": "s10-l2",
+     "title": "Watching a system",
+     "min": 10,
+     "covers": "Logs, metrics and traces; dashboards and alerts; the four golden signals; why averages hide slow requests"
+    },
+    {
+     "id": "s10-l3",
+     "title": "Objectives and error budgets",
+     "min": 8,
+     "covers": "Service level indicators and objectives; the error budget as a deal between shipping fast and staying up"
+    },
+    {
+     "id": "s10-l4",
+     "title": "Incidents",
+     "min": 10,
+     "covers": "Detecting, responding, roles, telling customers, status pages; blameless reviews; what well-known outages teach"
+    },
+    {
+     "id": "s10-l5",
+     "title": "Disaster recovery",
+     "min": 8,
+     "covers": "Recovery point and recovery time objectives; backups that restore; more than one zone or region; the continuity plan a customer asks for"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "track": "cloud",
+   "title": "Scaling",
+   "x": "What breaks first as users arrive, and the standard moves that fix it.",
+   "can": [
+    "Find the bottleneck before changing anything",
+    "Explain vertical and horizontal scaling and what each needs",
+    "Work from users to requests a second to servers and dollars"
+   ],
+   "lessons": [
+    {
+     "id": "s11-l1",
+     "title": "Find the bottleneck",
+     "min": 8,
+     "covers": "Load, throughput, latency and saturation; measure first; the one resource that runs out first; where the time goes inside one request"
+    },
+    {
+     "id": "s11-l2",
+     "title": "Bigger machines, more machines",
+     "min": 10,
+     "covers": "Scaling up versus scaling out; stateless servers; load balancers; sessions; autoscaling"
+    },
+    {
+     "id": "s11-l3",
+     "title": "Scaling the database",
+     "min": 10,
+     "covers": "Connection limits, read replicas, caching, partitioning and sharding; why the database is the hard part"
+    },
+    {
+     "id": "s11-l4",
+     "title": "Spreading the work",
+     "min": 8,
+     "covers": "Queues for spikes, back pressure, rate limits, batch jobs; planning for the busy season"
+    },
+    {
+     "id": "s11-l5",
+     "title": "Capacity arithmetic",
+     "min": 10,
+     "covers": "From users to requests a second to servers to dollars; headroom; a worked plan for the running example at three sizes"
+    },
+    {
+     "id": "s11-l6",
+     "title": "What real companies did",
+     "min": 10,
+     "covers": "Case studies with numbers: big sites on few servers, monoliths at scale, sharding stories, a move back from microservices; the pattern underneath"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "track": "trust",
+   "title": "Security basics",
+   "x": "How attackers get in, the ideas every defense rests on, and how software knows who you are.",
+   "can": [
+    "Name the common ways a small software company is breached",
+    "Explain least privilege and defense in depth",
+    "Tell authentication from authorization and say what single sign-on does"
+   ],
+   "lessons": [
+    {
+     "id": "s12-l1",
+     "title": "How attackers think",
+     "min": 10,
+     "covers": "Assets, threats and attack surface; who attacks a small SaaS company and why; the common ways in, with current breach numbers"
+    },
+    {
+     "id": "s12-l2",
+     "title": "The core ideas",
+     "min": 8,
+     "covers": "Confidentiality, integrity, availability; least privilege; defense in depth; zero trust; the shared responsibility line again"
+    },
+    {
+     "id": "s12-l3",
+     "title": "Proving who you are",
+     "min": 10,
+     "covers": "Passwords and how they are stored, multi-factor login, passkeys, sessions and tokens; what resists phishing and what does not"
+    },
+    {
+     "id": "s12-l4",
+     "title": "Deciding what you may do",
+     "min": 8,
+     "covers": "Permissions and roles, keeping customers apart, admin access, audit logs; why broken access control tops the risk lists"
+    },
+    {
+     "id": "s12-l5",
+     "title": "Single sign-on",
+     "min": 8,
+     "covers": "SAML and OpenID Connect in pictures; OAuth behind sign in with; automatic provisioning; why enterprise buyers insist on it"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "track": "trust",
+   "title": "Securing the product",
+   "x": "The holes that keep appearing in web software, and the habits that close them.",
+   "can": [
+    "Explain the top web risks in plain words",
+    "Say what is encrypted where and who holds the keys",
+    "Describe what happens in the first day of a breach"
+   ],
+   "lessons": [
+    {
+     "id": "s13-l1",
+     "title": "The usual holes",
+     "min": 10,
+     "covers": "The OWASP Top 10 in plain words; injection, broken access control and cross-site scripting drawn out; how frameworks prevent them"
+    },
+    {
+     "id": "s13-l2",
+     "title": "Encryption and secrets",
+     "min": 10,
+     "covers": "In transit and at rest; keys and key management; hashing versus encryption; where secrets live; what post-quantum standards change"
+    },
+    {
+     "id": "s13-l3",
+     "title": "The software supply chain",
+     "min": 8,
+     "covers": "Dependencies, open-source risk, patching, scanning; lessons from real supply chain attacks"
+    },
+    {
+     "id": "s13-l4",
+     "title": "Testing security",
+     "min": 8,
+     "covers": "Review, scanners, penetration tests, bug bounties; what a test report looks like and what buyers want to see"
+    },
+    {
+     "id": "s13-l5",
+     "title": "When a breach happens",
+     "min": 10,
+     "covers": "Phases of incident response, containing it, keeping evidence, notice duties, telling customers; running a practice drill"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "track": "trust",
+   "title": "Company IT",
+   "x": "Protecting the company itself: accounts, laptops and email.",
+   "can": [
+    "Explain why identity is the main line of defense",
+    "List what device management enforces",
+    "Say how email is forged and what stops it"
+   ],
+   "lessons": [
+    {
+     "id": "s14-l1",
+     "title": "Identity first",
+     "min": 8,
+     "covers": "One identity provider, single sign-on into every tool, multi-factor everywhere, joiners, movers and leavers"
+    },
+    {
+     "id": "s14-l2",
+     "title": "Laptops and phones",
+     "min": 8,
+     "covers": "Device management, disk encryption, updates, endpoint protection, lost devices, personal devices"
+    },
+    {
+     "id": "s14-l3",
+     "title": "Email, the front door",
+     "min": 10,
+     "covers": "Phishing and business email compromise in numbers; SPF, DKIM and DMARC in pictures; payment-change fraud; training that works"
+    },
+    {
+     "id": "s14-l4",
+     "title": "The small-company baseline",
+     "min": 8,
+     "covers": "Password manager, backups, least privilege on shared files, vendor accounts; the first tier of the CIS controls as a checklist"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "track": "trust",
+   "title": "Compliance and regulated buyers",
+   "x": "The reports, laws and questionnaires that stand between a software company and a bank's signature.",
+   "can": [
+    "Explain what a SOC 2 report is and how long one takes",
+    "Tell a controller from a processor and say what a DPA is",
+    "Describe a bank's vendor review from the bank's side"
+   ],
+   "lessons": [
+    {
+     "id": "s15-l1",
+     "title": "Why compliance exists",
+     "min": 8,
+     "covers": "Trust at a distance; frameworks versus laws versus contracts; controls and evidence; what an auditor does"
+    },
+    {
+     "id": "s15-l2",
+     "title": "SOC 2",
+     "min": 10,
+     "covers": "The five trust criteria, Type I versus Type II, time and cost for a startup, what the report contains, how a buyer reads it"
+    },
+    {
+     "id": "s15-l3",
+     "title": "Other frameworks",
+     "min": 8,
+     "covers": "ISO 27001, the NIST Cybersecurity Framework, PCI DSS, HIPAA and FedRAMP: who asks for which and how they overlap"
+    },
+    {
+     "id": "s15-l4",
+     "title": "Privacy law",
+     "min": 10,
+     "covers": "Personal data, controller versus processor, GDPR and US state laws in outline, data processing agreements, subprocessors, breach deadlines"
+    },
+    {
+     "id": "s15-l5",
+     "title": "Selling to a bank",
+     "min": 10,
+     "covers": "Third-party risk management from the bank's side; the Safeguards Rule; the due diligence packet; the incident notice clock"
+    },
+    {
+     "id": "s15-l6",
+     "title": "The security review, start to finish",
+     "min": 8,
+     "covers": "What arrives, who answers, common deal-killers, a trust page, how to shorten the cycle"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "track": "team",
+   "title": "Quality",
+   "x": "The habits that keep software changeable: tests, review, paying down debt, writing things down.",
+   "can": [
+    "Explain the test pyramid and what each layer catches",
+    "Say what technical debt is and when to take it on",
+    "List the documents a healthy codebase carries"
+   ],
+   "lessons": [
+    {
+     "id": "s16-l1",
+     "title": "Tests",
+     "min": 10,
+     "covers": "Unit, integration and end-to-end tests; the pyramid; what tests buy; flaky tests; checking in production"
+    },
+    {
+     "id": "s16-l2",
+     "title": "Code review and standards",
+     "min": 8,
+     "covers": "What review catches and misses; automatic style checks; small changes; reviewing code an AI wrote"
+    },
+    {
+     "id": "s16-l3",
+     "title": "Technical debt",
+     "min": 8,
+     "covers": "What it is; interest and principal; borrowing on purpose; paying it down; why full rewrites usually fail"
+    },
+    {
+     "id": "s16-l4",
+     "title": "Writing things down",
+     "min": 8,
+     "covers": "Readme files, runbooks, decision records, the bus factor; getting a new engineer productive in a week"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "track": "team",
+   "title": "Product, data and money",
+   "x": "The business machinery around the code: knowing what users do, charging them, and buying instead of building.",
+   "can": [
+    "Read a funnel and a cohort chart",
+    "Explain how subscriptions and entitlements work under the hood",
+    "Decide what to buy and what to build"
+   ],
+   "lessons": [
+    {
+     "id": "s17-l1",
+     "title": "Knowing what users do",
+     "min": 8,
+     "covers": "Events, funnels, cohorts and retention; product analytics tools; where privacy sets the limit"
+    },
+    {
+     "id": "s17-l2",
+     "title": "Experiments",
+     "min": 8,
+     "covers": "A/B tests, the intuition for sample size, flags for gradual rollout, when not to test"
+    },
+    {
+     "id": "s17-l3",
+     "title": "Accounts, plans and billing",
+     "min": 10,
+     "covers": "Subscriptions, seats versus usage, invoices, payment processors, entitlements; what breaks when billing is an afterthought"
+    },
+    {
+     "id": "s17-l4",
+     "title": "Buy, not build",
+     "min": 8,
+     "covers": "Login, payments, email, search, monitoring, support: the usual vendor for each job; judging a vendor; the exit plan"
+    },
+    {
+     "id": "s17-l5",
+     "title": "Open source and licenses",
+     "min": 8,
+     "covers": "Permissive, copyleft and source-available licenses; what you may ship; license risk in due diligence"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "track": "team",
+   "title": "Leading engineering as a non-engineer",
+   "x": "Making technical calls, hiring engineers and reading progress when you do not write the code.",
+   "can": [
+    "Tell a reversible decision from an irreversible one and treat them differently",
+    "Describe what seniority means in an engineer",
+    "Say what a buyer or investor checks in technical due diligence"
+   ],
+   "lessons": [
+    {
+     "id": "s18-l1",
+     "title": "Making technical decisions",
+     "min": 10,
+     "covers": "Reversible versus irreversible choices; asking for options and their costs; design reviews; spotting too much and too little engineering"
+    },
+    {
+     "id": "s18-l2",
+     "title": "Hiring and working with engineers",
+     "min": 10,
+     "covers": "What seniority means, interviews, contractors and agencies versus employees, ownership, reading progress honestly"
+    },
+    {
+     "id": "s18-l3",
+     "title": "Technical due diligence",
+     "min": 8,
+     "covers": "What an investor or acquirer checks: architecture, security, team, debt, intellectual property; getting ready"
+    },
+    {
+     "id": "s18-l4",
+     "title": "What to decide when",
+     "min": 8,
+     "covers": "A map of the technical decisions at each size of the running example, and what to put off"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "track": "team",
+   "title": "Capstone: design the system",
+   "x": "Draw the running example at three sizes, make it ready for a regulated buyer, and explain it.",
+   "can": [
+    "Draw a working system for a first customer",
+    "Change the design as load grows and say why",
+    "Explain the system to a security officer and to a new engineer"
+   ],
+   "lessons": [
+    {
+     "id": "s19-l1",
+     "title": "Design it for the first customers",
+     "min": 10,
+     "covers": "The smallest system that works: every part, why it is there, what it costs, what was left out on purpose"
+    },
+    {
+     "id": "s19-l2",
+     "title": "Grow it",
+     "min": 10,
+     "covers": "What breaks between the first and second size and between the second and third; the changes in order, with capacity arithmetic"
+    },
+    {
+     "id": "s19-l3",
+     "title": "Make it enterprise-ready",
+     "min": 10,
+     "covers": "Single sign-on, tenant isolation, audit logs, encryption, backups, SOC 2 evidence, the continuity plan: where each sits in the design"
+    },
+    {
+     "id": "s19-l4",
+     "title": "Explain the system",
+     "min": 8,
+     "covers": "The same system described to a customer's security officer, to an investor and to a new engineer; what each needs to hear"
+    }
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "after": "s03",
+   "title": "You can follow the conversation",
+   "x": "You can trace a click across the internet and say how a team turns an idea into running code"
+  },
+  {
+   "after": "s07",
+   "title": "You can read an architecture diagram",
+   "x": "You know the parts of a system, how they talk and why they are arranged the way they are"
+  },
+  {
+   "after": "s11",
+   "title": "You can plan for growth",
+   "x": "You can say where software runs, how it ships, how it stays up and what breaks first as users arrive"
+  },
+  {
+   "after": "s15",
+   "title": "You can pass a security review",
+   "x": "You can explain how the product and the company are protected, and what proof a bank will ask for"
+  },
+  {
+   "after": "s18",
+   "title": "You can lead the build",
+   "x": "You can make technical decisions, hire and work with engineers, and know what to buy"
+  },
+  {
+   "after": "s19",
+   "title": "You can design the whole system",
+   "x": "You can draw one product at three sizes and defend every box"
+  }
+ ]
+}

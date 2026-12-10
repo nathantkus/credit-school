@@ -1,0 +1,2103 @@
+{
+ "id": "a14",
+ "viz": {
+  "kind": "flow",
+  "title": "From a photo of a page to a number you can trust",
+  "cap": "Five lessons that follow one document through Quillbay's reader",
+  "nodes": [
+   {
+    "h": "Read the page",
+    "x": "Lesson 1: pixels become text and layout",
+    "tone": "b"
+   },
+   {
+    "h": "Classify, extract, check",
+    "x": "Lesson 2: the pipeline and its schema",
+    "tone": "a"
+   },
+   {
+    "h": "Decide what to trust",
+    "x": "Lesson 3: evidence, and what a reviewer sees",
+    "tone": "c"
+   },
+   {
+    "h": "Handle big files",
+    "x": "Lesson 4: bundles, limits and cost",
+    "tone": "n"
+   },
+   {
+    "h": "Measure it",
+    "x": "Lesson 5: accuracy, errors and drift",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "a14-l1",
+   "big": "A page is a picture. Classic OCR turns it into loose characters, while a vision-language model reads text and layout together. Public scores are high, but your own messy documents are the only test that counts.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Sam Rivera, a client of Alder & Finch, photographs his W-2 and uploads it to Quillbay. To a computer that file is a grid of colored dots. Before anything can be checked, the dots must become words and numbers. That job is the start of [[document-ai|document AI]]: getting facts out of business documents. There are two ways to read a page, and some providers now use both at once."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three ways to turn a page into text",
+     "cap": "As of December 2026, the third column is what Anthropic and OpenAI do with a PDF",
+     "cols": [
+      {
+       "h": "Classic OCR",
+       "x": "Optical character recognition: pixels in, characters out",
+       "tone": "n",
+       "items": [
+        "Finds letters and digits, line by line",
+        "Returns words and where they sit, not what they mean",
+        "Forms and tables need a second tool on top",
+        "Cheap and fast, priced per thousand pages"
+       ]
+      },
+      {
+       "h": "Vision-language model",
+       "x": "A model that takes the page image and writes text",
+       "tone": "b",
+       "items": [
+        "Sees the page as a picture, layout included",
+        "Returns text, tables and structure in one step",
+        "Follows instructions: fill in this list of fields",
+        "Can also write a value that is not on the page"
+       ]
+      },
+      {
+       "h": "Both at once",
+       "x": "Page image plus the text stored in the file",
+       "tone": "a",
+       "items": [
+        "Each PDF page goes in as an image and as extracted text",
+        "The text gives exact characters",
+        "The image gives layout, charts and scans",
+        "More to process per page, so a higher price"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[ocr|Optical character recognition (OCR)]] is software that finds letters and digits in a picture. A [[vision-language-model|vision-language model]] is a model that takes an image and writes text about it. The [[text-layer|text layer]] is the machine-readable text stored inside a PDF that software made. A scan or a phone photo has none. The difference shows as soon as a form has boxes side by side."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "The same corner of the W-2, read two ways",
+     "cap": "OCR hands back every word in reading order. The model hands back each label already joined to its value",
+     "rows": [
+      {
+       "h": "Classic OCR returns",
+       "x": "All the words are right. Which amount belongs to which box is left for you to work out",
+       "chips": [
+        {
+         "x": "1 Wages, tips, other comp",
+         "tone": "n"
+        },
+        {
+         "x": "2 Federal income tax",
+         "tone": "n"
+        },
+        {
+         "x": "52,400.00",
+         "tone": "c"
+        },
+        {
+         "x": "5,316.40",
+         "tone": "c"
+        },
+        {
+         "x": "3 Social security wages",
+         "tone": "n"
+        },
+        {
+         "x": "4 Social security tax",
+         "tone": "n"
+        },
+        {
+         "x": "54,400.00",
+         "tone": "c"
+        },
+        {
+         "x": "3,372.80",
+         "tone": "c"
+        }
+       ]
+      },
+      {
+       "h": "A vision-language model returns",
+       "x": "It saw where each number sat, so the pairing is done",
+       "chips": [
+        {
+         "x": "box 1: 52,400.00",
+         "tone": "b"
+        },
+        {
+         "x": "box 2: 5,316.40",
+         "tone": "b"
+        },
+        {
+         "x": "box 3: 54,400.00",
+         "tone": "b"
+        },
+        {
+         "x": "box 4: 3,372.80",
+         "tone": "b"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What makes a page hard"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Five things on a page, and how each reader copes",
+     "cap": "A general guide, not a benchmark. The one row with public numbers is tables, in the chart further down. Handwriting is the row to test yourself",
+     "corner": "On the page",
+     "xs": [
+      "Classic OCR",
+      "Model reading the page"
+     ],
+     "ys": [
+      "Clean printed text",
+      "Layout: boxes and columns",
+      "Tables",
+      "Handwriting",
+      "Stamps, folds and glare"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Strong",
+        "tone": "good"
+       },
+       {
+        "x": "Strong",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Lost. Words come back as one stream",
+        "tone": "bad"
+       },
+       {
+        "x": "Kept. It sees what sits beside what",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Needs a separate table tool",
+        "tone": "warn"
+       },
+       {
+        "x": "Read in one step, though a row can slip",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Varies by tool and by hand",
+        "tone": "warn"
+       },
+       {
+        "x": "Varies too. No public score here to lean on",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Characters under the mark are lost",
+        "tone": "bad"
+       },
+       {
+        "x": "May guess what is hidden unless told to say unreadable",
+        "tone": "warn"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Now the whole form, line by line. Every value below is made up. Each note is one way this read can go wrong."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Sam Rivera's W-2, read field by field",
+     "cap": "The amounts all look sensible, which is the problem: a wrong read rarely looks wrong",
+     "doc": "Form W-2, Wage and Tax Statement",
+     "sub": "Tax year 2025. A phone photo, slightly tilted. Example values",
+     "fmt": "usd2",
+     "rows": [
+      {
+       "sec": "Who"
+      },
+      {
+       "line": "c",
+       "label": "Employer's name",
+       "v": "Harbor Street Grill",
+       "note": "A name that wraps onto two lines can come back cut short"
+      },
+      {
+       "line": "e",
+       "label": "Employee's name",
+       "v": "Sam Rivera",
+       "note": "Must match the client on file. A middle initial or a nickname causes a false alarm"
+      },
+      {
+       "line": "a",
+       "label": "Social security number",
+       "v": "XXX-XX-0000",
+       "note": "Masked on this copy. The reader must return the mask and never invent digits"
+      },
+      {
+       "sec": "Amounts"
+      },
+      {
+       "line": "1",
+       "label": "Wages, tips, other compensation",
+       "v": 52400,
+       "note": "Boxes 1, 3 and 5 sit close together with similar numbers. The classic error is the right amount from the wrong box"
+      },
+      {
+       "line": "2",
+       "label": "Federal income tax withheld",
+       "v": 5316.4,
+       "tone": "d",
+       "note": "A faint 3 in the photo reads as an 8. One wrong digit still gives a believable amount: 5,816.40"
+      },
+      {
+       "line": "3",
+       "label": "Social security wages",
+       "v": 54400,
+       "note": "Not the same as box 1 on this form. A rule that forces the two to be equal would reject a good read"
+      },
+      {
+       "line": "12a",
+       "label": "Code and amount",
+       "v": "D 2,000.00",
+       "tone": "c",
+       "note": "Written by hand. A letter and an amount share one small box, and the letter is easy to drop"
+      },
+      {
+       "line": "17",
+       "label": "State income tax",
+       "v": 2412.5,
+       "tone": "c",
+       "note": "A date stamp from the front desk covers half the box. The honest answer is unreadable, not a guess"
+      },
+      {
+       "sec": "The form itself"
+      },
+      {
+       "label": "Tax year printed on the form",
+       "v": "2025",
+       "note": "If the year is wrong, every number above belongs to a different return"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The providers say so themselves",
+     "x": "Both Anthropic and OpenAI warn that vision can fail on rotated, low-quality or very small text, and that counts and positions are only approximate. A phone photo is often all three: tilted, dim and small. Ask clients for a flat, upright, well lit photo, and turn pages upright before they are read."
+    },
+    {
+     "t": "h",
+     "x": "What accuracy to expect"
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Six document parsers on one public benchmark",
+     "cap": "OmniDocBench v1.6, table updated December 7, 2026. Scores out of 100. The first two are small specialist models, the middle two general models, the last two older pipeline tools",
+     "fmt": "num1",
+     "xname": "Parser",
+     "cats": [
+      "PaddleOCR-VL",
+      "Youtu-Parsing",
+      "Gemini 3 Pro",
+      "GPT-5.2",
+      "Mistral OCR",
+      "Marker"
+     ],
+     "series": [
+      {
+       "name": "Overall score",
+       "tone": "a",
+       "vals": [
+        97.43,
+        97.11,
+        92.91,
+        86.59,
+        85.66,
+        78.44
+       ]
+      },
+      {
+       "name": "Table structure",
+       "tone": "b",
+       "vals": [
+        96.63,
+        97.13,
+        89.15,
+        82.95,
+        76.78,
+        65.77
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The public yardstick",
+     "x": "As of December 2026, one public [[benchmark]], a shared test that many tools are scored on, is OmniDocBench. It scores document parsers, tools that turn a page into text, on 1,651 PDF pages across 10 document types, including financial reports and handwritten notes. Small specialist parsers (PaddleOCR-VL-1.8 and Youtu-Parsing-Omni) lead at about 97 out of 100. Two general models on the table, Gemini 3 Pro and GPT-5.2, score 93 and 87. Both were released in late 2025 and have since been followed by newer ones. Older pipeline tools trail, and fall furthest on tables."
+    },
+    {
+     "t": "p",
+     "x": "Read that chart with care. The score measures how well a page was copied out: its text, table structure and formulas. It does not measure whether the right number landed in the right field. And it is an average over ten kinds of page, none of them your client's W-2 photographed at an angle. Quillbay's bar is 97% of fields right on its [[test-set|test set]] of 400 labeled documents."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for your number, not the leaderboard's",
+     "x": "A leaderboard tells you which tools are worth trying. It cannot tell you how often box 2 comes back right on your customers' files. Ask your engineer one question: on our own labeled documents, what share of fields is right, and which three kinds of page fail most? Do not assume a public score covers handwriting or stamps on your kind of form. Treat them as unmeasured until you measure them."
+    }
+   ],
+   "terms": [
+    "document-ai",
+    "ocr",
+    "vision-language-model",
+    "text-layer",
+    "benchmark",
+    "test-set"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's reader returns the right amount, 54,400.00, but files it under box 1 instead of box 3. Which weakness does that point to?",
+     "choices": [
+      "Character reading: a digit was misread",
+      "Layout: the value was tied to the wrong label",
+      "Handwriting: the amount was written by hand",
+      "File type: the PDF had no text layer"
+     ],
+     "answer": 1,
+     "why": "Every digit is right, so character reading worked. The amount was joined to the wrong box, which is a layout error. A misread digit would change the number itself."
+    },
+    {
+     "q": "On the benchmark chart, where is the gap between the best and the weakest tool widest?",
+     "choices": [
+      "On table structure",
+      "On the overall score",
+      "It is the same on both"
+     ],
+     "answer": 0,
+     "why": "On tables the scores run from 97.13 down to 65.77, a gap of about 31 points. Overall they run from 97.43 to 78.44, about 19 points. Tables are where weaker tools fall apart."
+    },
+    {
+     "q": "A date stamp hides half of box 17. Which reply from the reader do you want?",
+     "choices": [
+      "Its best guess at the amount",
+      "A zero",
+      "The same value as the state wages box",
+      "An empty value, with the box listed as unreadable"
+     ],
+     "answer": 3,
+     "why": "An empty value with a reason is visible and sends the field to a person. A guess looks exactly like a real read, so nobody checks it. A zero is a guess too."
+    },
+    {
+     "q": "A vendor says its parser scores 97 on a public benchmark. What do you ask next?",
+     "choices": [
+      "How many parameters the model has and who trained it",
+      "Which version of the benchmark the score was measured on",
+      "What share of fields it gets right on your own documents",
+      "Whether the weights are open and what the license says"
+     ],
+     "answer": 2,
+     "why": "The public score is an average over pages that are not yours and measures copying a page, not filling your fields. Only a test on your own labeled documents answers the question you care about."
+    }
+   ],
+   "practice": "Take three real documents your product reads: one PDF made by software, one scan and one phone photo. On each, mark with a pen every spot where layout, a table, handwriting or a stamp could cause a wrong read. Then ask your engineer which of those spots are covered by a test case today.",
+   "deeper": [
+    {
+     "label": "OmniDocBench: the benchmark and its score table",
+     "url": "https://github.com/opendatalab/OmniDocBench"
+    },
+    {
+     "label": "Anthropic: how Claude reads images, with its limits",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+    }
+   ]
+  },
+  {
+   "id": "a14-l2",
+   "big": "A document reader is a fixed pipeline: classify, extract into a schema, check with rules, match to the checklist, flag what is uncertain. The model does two of the steps. Plain code does the rest and decides what happens.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Reading the page is one step of five. Quillbay's reader is a [[ai-workflow|workflow]]: a fixed set of steps where code decides the order and the model is called only where reading is needed. Two steps need it: [[document-classification|classification]], naming the kind of document, and [[field-extraction|field extraction]], pulling out its values. Follow Sam Rivera's W-2 through all five."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Five steps for every document",
+     "cap": "Blue steps call the model. Green steps are plain code. The gold step is a person",
+     "nodes": [
+      {
+       "h": "Classify",
+       "x": "Name the document: W-2, 1099, bank statement, K-1",
+       "tone": "b"
+      },
+      {
+       "h": "Extract",
+       "x": "Pull the fields into a fixed schema",
+       "tone": "b"
+      },
+      {
+       "h": "Check",
+       "x": "Rules: totals add up, the year is right, the name matches",
+       "tone": "a"
+      },
+      {
+       "h": "Match",
+       "x": "Tie it to one item on the client's checklist",
+       "tone": "a"
+      },
+      {
+       "h": "Flag",
+       "x": "Send anything uncertain to a staff user",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A workflow, not an agent",
+     "x": "Anthropic's guide to building agents separates workflows, where code fixes the order of the steps, from agents, where the model picks its own steps. Its core advice is to find the simplest solution possible and add complexity only when needed. A document reader is a textbook workflow: the same five steps, every time."
+    },
+    {
+     "t": "h",
+     "x": "The schema is the contract"
+    },
+    {
+     "t": "p",
+     "x": "An [[extraction-schema|extraction schema]] is the list of fields the reader must return for one kind of document, with the type of each, such as number or text. With [[structured-output|structured output]], the provider forces the reply to fit that schema. The reply arrives as [[json|JSON]], a plain text format for labeled data, and a program can always read it."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The schema Quillbay sends with a W-2",
+     "cap": "Read the notes, not the brackets. Four choices in this file decide how the reader behaves",
+     "lang": "Extraction schema (shortened)",
+     "lines": [
+      "{ \"name\": \"w2_fields\",",
+      "  \"properties\": {",
+      {
+       "x": "    \"doc_type\": { \"enum\": [\"W-2\", \"1099-NEC\", \"K-1\", ...] },",
+       "note": "A closed list. The model cannot invent a document type",
+       "tone": "b"
+      },
+      {
+       "x": "    \"tax_year\": { \"type\": \"integer\" },",
+       "note": "Asked for on purpose, so code can compare it with the checklist",
+       "tone": "a"
+      },
+      "    \"employee_name\": { \"type\": \"string\" },",
+      "    \"box1_wages\": { \"type\": [\"number\", \"null\"] },",
+      {
+       "x": "    \"box2_fed_tax\": { \"type\": [\"number\", \"null\"] },",
+       "note": "Number or null. Null lets the model say it could not read the box",
+       "tone": "c"
+      },
+      "    \"box17_state_tax\": { \"type\": [\"number\", \"null\"] },",
+      {
+       "x": "    \"unreadable\": { \"type\": \"array\" }",
+       "note": "A place to list what was hidden, and why"
+      },
+      "  },",
+      {
+       "x": "  \"required\": [\"doc_type\", \"tax_year\", \"box1_wages\"] }",
+       "note": "Always present, so the code after it never meets a missing field",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "What comes back",
+     "cap": "Valid JSON, every required field present, and one value wrong",
+     "lang": "Model reply",
+     "lines": [
+      {
+       "x": "{ \"doc_type\": \"W-2\",",
+       "note": "Step 1, classify, answered in the same reply",
+       "tone": "b"
+      },
+      "  \"tax_year\": 2025,",
+      "  \"employee_name\": \"Sam Rivera\",",
+      "  \"box1_wages\": 52400.00,",
+      {
+       "x": "  \"box2_fed_tax\": 5816.40,",
+       "note": "Wrong. The page says 5,316.40. Nothing in the shape gives it away",
+       "tone": "bad"
+      },
+      {
+       "x": "  \"box17_state_tax\": null,",
+       "note": "Honest: the stamp covers it",
+       "tone": "c"
+      },
+      "  \"unreadable\": [\"box17_state_tax: covered by a stamp\"] }"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A valid shape is not a correct value",
+     "x": "The schema guarantees form, never content. A reply can be perfectly formed and still carry 5,816.40 where the page says 5,316.40. Each provider also supports only part of the schema standard, so your own code must still check every value that comes back. That step is called [[output-validation|output validation]]."
+    },
+    {
+     "t": "h",
+     "x": "Checks are arithmetic, not AI"
+    },
+    {
+     "t": "p",
+     "x": "A [[cross-check]] is a rule that tests extracted values against each other or against what you already know. Rules cost nothing to run and never have an off day. The strongest are sums. A bank statement must balance: what was there, plus what came in, equals what went out plus what is left."
+    },
+    {
+     "t": "viz",
+     "kind": "balance",
+     "title": "A bank statement that must balance",
+     "cap": "Example statement. Misread any one of the four values and the two sides stop matching, so the document is flagged",
+     "fmt": "usd2",
+     "left": {
+      "h": "Start plus money in",
+      "items": [
+       {
+        "h": "Opening balance",
+        "v": 12480.15,
+        "tone": "n"
+       },
+       {
+        "h": "Deposits",
+        "v": 38912.4,
+        "tone": "a"
+       }
+      ]
+     },
+     "right": {
+      "h": "Money out plus end",
+      "items": [
+       {
+        "h": "Withdrawals",
+        "v": 41075.22,
+        "tone": "d"
+       },
+       {
+        "h": "Closing balance",
+        "v": 10317.33,
+        "tone": "n"
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "Not every error breaks a sum. In month 20, Quillbay's reader met a statement that showed two years side by side and took its figure from the wrong column. The number was real. It was last year's."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The wrong total",
+     "cap": "No sum breaks and nothing looks odd. Only the year gives it away",
+     "doc": "Profit and loss, two years side by side",
+     "sub": "Example values. The client's checklist asked for 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "2025 column"
+      },
+      {
+       "label": "Sales",
+       "v": 612400
+      },
+      {
+       "label": "Total expenses",
+       "v": 561150
+      },
+      {
+       "label": "Net income",
+       "v": 51250,
+       "tone": "good",
+       "note": "The value the checklist wanted"
+      },
+      {
+       "sec": "2024 column"
+      },
+      {
+       "label": "Sales",
+       "v": 548900
+      },
+      {
+       "label": "Total expenses",
+       "v": 497300
+      },
+      {
+       "label": "Net income",
+       "v": 51600,
+       "tone": "bad",
+       "note": "The value the reader returned. It is on the page and it subtracts correctly"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "The fix was a rule, not a bigger model",
+     "x": "Quillbay added a cross-check on the tax year: every amount must come back with the year printed above its column, and that year must equal the year on the checklist item. The statement then went into the test set, so the same mistake cannot return unseen."
+    },
+    {
+     "t": "h",
+     "x": "End to end"
+    },
+    {
+     "t": "p",
+     "x": "The read runs as a [[background-job|background job]]: work done off to the side, so the upload returns at once. Anything flagged lands in a [[review-queue|review queue]], the list of items waiting for a person."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Sam's W-2, from upload to review",
+     "cap": "Solid arrows ask, dashed arrows answer. Notes on a line are work that part does alone",
+     "actors": [
+      {
+       "id": "c",
+       "h": "Client",
+       "tone": "n"
+      },
+      {
+       "id": "a",
+       "h": "App server",
+       "tone": "a"
+      },
+      {
+       "id": "w",
+       "h": "Worker",
+       "tone": "a"
+      },
+      {
+       "id": "m",
+       "h": "Model",
+       "tone": "b"
+      },
+      {
+       "id": "s",
+       "h": "Staff user",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "c",
+       "to": "a",
+       "x": "Uploads a photo of his W-2"
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "x": "Received. The upload returns at once",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "to": "w",
+       "x": "Job: read this file"
+      },
+      {
+       "from": "w",
+       "to": "m",
+       "x": "Page image, instructions and the W-2 schema"
+      },
+      {
+       "from": "m",
+       "to": "w",
+       "x": "JSON: W-2, 2025, box 2 is 5,816.40",
+       "dash": true
+      },
+      {
+       "from": "w",
+       "x": "Checks: year matches, name matches, amounts are sensible"
+      },
+      {
+       "from": "w",
+       "to": "m",
+       "x": "Read the same page again"
+      },
+      {
+       "from": "m",
+       "to": "w",
+       "x": "Box 2 is 5,316.40",
+       "dash": true
+      },
+      {
+       "from": "w",
+       "x": "Two reads disagree on box 2, so flag it"
+      },
+      {
+       "from": "w",
+       "to": "a",
+       "x": "Mark the W-2 received. One field needs review"
+      },
+      {
+       "from": "a",
+       "to": "s",
+       "x": "Review card for box 2"
+      },
+      {
+       "from": "s",
+       "to": "a",
+       "x": "Confirms 5,316.40 against the page"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask who decides",
+     "x": "Look at who marks the checklist: Quillbay's code, never the model. The model only returns data. That is why a wrong read becomes a flag instead of a wrong action. For any AI feature, ask what the model can change on its own. For a reader, the safest answer is nothing."
+    }
+   ],
+   "terms": [
+    "ai-workflow",
+    "document-classification",
+    "field-extraction",
+    "extraction-schema",
+    "structured-output",
+    "json",
+    "cross-check",
+    "output-validation",
+    "background-job",
+    "review-queue"
+   ],
+   "quiz": [
+    {
+     "q": "A reply is well formed, has every required field, and puts 2024's net income into a 2025 file. Which step should have caught it?",
+     "choices": [
+      "Structured output on the reply",
+      "Classification of the document",
+      "A cross-check on the tax year",
+      "A larger, more capable model"
+     ],
+     "answer": 2,
+     "why": "Structured output only guarantees the shape. The value was real and the sums held, so only a rule comparing the column's year with the checklist year catches it. A larger model might still pick the wrong column."
+    },
+    {
+     "q": "On the bank statement, the reader returns an opening balance of 12,840.15 instead of 12,480.15. The other three values are right. What happens?",
+     "choices": [
+      "Nothing, because each number looks sensible",
+      "The two sides differ by 360.00 and the document is flagged",
+      "Structured output rejects the reply"
+     ],
+     "answer": 1,
+     "why": "The left side becomes 51,752.55 while the right stays 51,392.55. The sum fails, so the document goes to a person. Structured output cannot help: 12,840.15 is a perfectly valid number."
+    },
+    {
+     "q": "In the sequence, why does the upload return before the document has been read?",
+     "choices": [
+      "Reading runs as a background job, so a busy month cannot stall the site",
+      "The model has already answered by the time the file arrives",
+      "The client never needs to see the result of the read",
+      "Uploads are held until a staff user has looked at them"
+     ],
+     "answer": 0,
+     "why": "Reading takes seconds and March brings four times the volume. Doing it in a background job keeps the site responsive. This was the fix after Quillbay's March slowdown."
+    },
+    {
+     "q": "An engineer proposes letting the model mark checklist items itself through a tool, to save a step. What is the main risk?",
+     "choices": [
+      "Each reply would use more output tokens and cost more",
+      "The schema would need a new field for every checklist item",
+      "Staff would lose the list of what has been uploaded",
+      "A wrong or hijacked read becomes a wrong action with no check in between"
+     ],
+     "answer": 3,
+     "why": "Today the model returns data and code decides. Give the model the power to act and one bad read, or hidden text in an uploaded file, changes the checklist directly. Token cost is a minor point beside that."
+    }
+   ],
+   "practice": "Pick one document type your product reads. On one sheet of paper, write its schema as a list: each field, its type, and whether an empty value is allowed. Under it, write three cross-checks in plain words, at least one of them a sum. Ask your engineer which of the three run in production today.",
+   "deeper": [
+    {
+     "label": "Anthropic: structured outputs",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    },
+    {
+     "label": "Anthropic: Building effective agents",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "x": "The short guide to workflows versus agents"
+    }
+   ]
+  },
+  {
+   "id": "a14-l3",
+   "big": "A model saying it is sure is weak evidence. Trust a field because two reads agree, the rules pass and the source is on the page. Then put that evidence beside the value for the reviewer.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay asks a staff user to confirm any field under 90% confidence. That rule is only as good as the number behind it. So where does a [[confidence-score|confidence score]], a number saying how sure the system is, come from? The tempting answer is to ask the model. That is the weakest source there is."
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "Stated confidence against how often the value was right",
+     "cap": "Example numbers. When this reader says 99%, it is right 88% of the time. The gap between the lines has a name: poor calibration",
+     "fmt": "pct0",
+     "zero": false,
+     "xname": "Confidence the model stated",
+     "x": [
+      "60%",
+      "70%",
+      "80%",
+      "90%",
+      "95%",
+      "99%"
+     ],
+     "series": [
+      {
+       "name": "If the claim were true",
+       "tone": "a",
+       "vals": [
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        0.95,
+        0.99
+       ]
+      },
+      {
+       "name": "Example reader",
+       "tone": "b",
+       "vals": [
+        0.58,
+        0.66,
+        0.74,
+        0.81,
+        0.84,
+        0.88
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What the labs found",
+     "x": "[[calibration|Calibration]] is how well stated confidence matches how often the answer is right. OpenAI wrote in September 2025 that models guess partly because training and benchmarks reward a confident answer over saying I do not know. Anthropic's research in March 2025 found that a model's written account of how it reached an answer, its [[self-report]], does not always match what it computed."
+    },
+    {
+     "t": "h",
+     "x": "Three kinds of evidence that beat a claim"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Evidence a reader can produce",
+     "cap": "Each one is something code can test. None of them asks the model how it feels",
+     "cols": [
+      {
+       "h": "Second read",
+       "x": "Read it twice and compare",
+       "tone": "b",
+       "items": [
+        "Run the document again, or through a different model",
+        "Where the reads agree, the value is probably right",
+        "Where they differ, the field goes to a person",
+        "Costs a second model call"
+       ]
+      },
+      {
+       "h": "Rules",
+       "x": "The cross-checks from lesson 2",
+       "tone": "a",
+       "items": [
+        "Sums balance, the year matches, the name matches",
+        "Free to run",
+        "Catch errors that look sensible",
+        "Blind to a wrong value that still fits"
+       ]
+      },
+      {
+       "h": "Source on the page",
+       "x": "Quote first, then answer",
+       "tone": "c",
+       "items": [
+        "The model returns the exact words it read",
+        "Code confirms those words are on the page",
+        "No supporting quote means review",
+        "Gives the reviewer a place to look"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Two reads of the same W-2",
+     "cap": "Green agrees. Red is a disagreement on a value. Gold is one read admitting it could not see. Red and gold both go to a person",
+     "rows": [
+      {
+       "h": "First read",
+       "chips": [
+        {
+         "x": "box 1: 52,400.00",
+         "tone": "good"
+        },
+        {
+         "x": "box 2: 5,816.40",
+         "tone": "bad"
+        },
+        {
+         "x": "box 3: 54,400.00",
+         "tone": "good"
+        },
+        {
+         "x": "box 17: unreadable",
+         "tone": "warn"
+        }
+       ]
+      },
+      {
+       "h": "Second read",
+       "chips": [
+        {
+         "x": "box 1: 52,400.00",
+         "tone": "good"
+        },
+        {
+         "x": "box 2: 5,316.40",
+         "tone": "bad"
+        },
+        {
+         "x": "box 3: 54,400.00",
+         "tone": "good"
+        },
+        {
+         "x": "box 17: 2,412.50",
+         "tone": "warn"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Agreement is not proof",
+     "x": "Two reads can make the same mistake for the same reason. Both would take last year's net income from the two-year statement in lesson 2, and they would agree. A [[second-read|second read]] catches slips. [[cross-check|Cross-checks]] catch shared blind spots. You need both."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Citations from the provider",
+     "x": "As of December 2026, with [[citation|citations]] switched on, Claude ties each claim to the exact passage in a supplied document and gives the page number for a PDF. Anthropic says those pointers are guaranteed to be valid. Two limits matter for a reader: citations cannot point at an image inside a PDF, and they cannot be combined with structured output in one request. A field that comes back without a citation is itself a reason to review."
+    },
+    {
+     "t": "h",
+     "x": "From evidence to a route"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Where one extracted field goes",
+     "cap": "Quillbay builds its confidence score from these signals, then tests the 90% cut-off against the 400 labeled documents",
+     "root": {
+      "h": "One extracted field",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "a rule fails",
+        "h": "Review queue",
+        "x": "A sum or the year is off",
+        "tone": "c"
+       },
+       {
+        "edge": "rules pass",
+        "h": "Compare the reads and the source",
+        "tone": "n",
+        "kids": [
+         {
+          "edge": "reads differ, or no quote",
+          "h": "Review queue",
+          "x": "A person looks at the page",
+          "tone": "c"
+         },
+         {
+          "edge": "reads agree, quote found",
+          "h": "Straight through",
+          "x": "No person touches it",
+          "tone": "good"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "What the reviewer needs on screen"
+    },
+    {
+     "t": "p",
+     "x": "A person working through a [[review-queue|review queue]], the list of flagged fields, should never have to hunt. A [[source-highlight|source highlight]] shows exactly where on the page a value came from, next to the value. Add the reason for the flag and the review becomes a glance. Here is the card a staff user at Alder & Finch sees for box 2."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A review card for one flagged field",
+     "cap": "Seven lines. Remove any one and the reviewer has to go and find it",
+     "doc": "Review card",
+     "sub": "Sam Rivera, Form W-2, tax year 2025",
+     "rows": [
+      {
+       "label": "Field",
+       "v": "Box 2, federal income tax withheld",
+       "note": "Named the way the form names it, not the way the database does"
+      },
+      {
+       "label": "Value read",
+       "v": "5,816.40",
+       "tone": "d",
+       "note": "Editable in place. One key to accept, one to correct"
+      },
+      {
+       "label": "Second read",
+       "v": "5,316.40",
+       "tone": "d",
+       "note": "Shown because it differs. This is why the card exists"
+      },
+      {
+       "label": "Source",
+       "v": "Page 1, box 2",
+       "tone": "a",
+       "note": "A crop of the page itself with the box outlined, not a link to the whole file"
+      },
+      {
+       "label": "Why flagged",
+       "v": "Two reads disagree",
+       "tone": "c",
+       "note": "Says what to look at. Never only: low confidence"
+      },
+      {
+       "label": "Checks passed",
+       "v": "Year 2025, name",
+       "note": "What is already settled, so the reviewer does not redo it"
+      },
+      {
+       "label": "After the fix",
+       "v": "Saved with its page",
+       "note": "Each correction becomes a labeled example for the test set"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask where the number comes from",
+     "x": "When anyone quotes a confidence figure, ask two things. What is it built from: the model's own claim, or agreement, rules and sources? And has it been tested: of the fields we scored above the cut-off last month, what share were right? A cut-off that nobody has tested is only a guess."
+    }
+   ],
+   "terms": [
+    "confidence-score",
+    "calibration",
+    "second-read",
+    "cross-check",
+    "source-highlight",
+    "citation",
+    "review-queue",
+    "self-report"
+   ],
+   "quiz": [
+    {
+     "q": "On the calibration chart, the example reader states 95% confidence on a batch of fields. About what share of them is right?",
+     "choices": [
+      "95%",
+      "84%",
+      "99%",
+      "74%"
+     ],
+     "answer": 1,
+     "why": "Read the lower line above 95% on the bottom axis: 84%. The reader's claim runs ahead of its results, and the gap widens as the claim rises. Using 95% as a cut-off here would pass about one wrong field in six."
+    },
+    {
+     "q": "Both reads of a two-year statement return the same net income, and it is last year's. What does this show?",
+     "choices": [
+      "The value must be right, because two separate reads agree",
+      "The second read added cost and no information",
+      "Agreement is not proof: one cause can fool both reads",
+      "The model should also be asked to state its confidence"
+     ],
+     "answer": 2,
+     "why": "The layout misled both reads in the same way. Only the tax year rule catches it. Asking the model for its confidence adds the weakest evidence of all."
+    },
+    {
+     "q": "Which review card lets a staff user clear a flagged field fastest and most safely?",
+     "choices": [
+      "The value, a crop of the page where it was read, and the reason for the flag",
+      "The value and a confidence percentage",
+      "The full PDF with a note to check it",
+      "The value and the model's explanation of its reasoning"
+     ],
+     "answer": 0,
+     "why": "The crop turns checking into a glance and the reason says what to look at. A percentage gives the reviewer nothing to check against, and a model's account of its own reasoning is weak evidence."
+    },
+    {
+     "q": "A field comes back with a value but no supporting quote from the page. What should the pipeline do?",
+     "choices": [
+      "Accept it if the value looks sensible",
+      "Drop the field",
+      "Ask the model whether it is sure",
+      "Send it to review: a missing source is itself a signal"
+     ],
+     "answer": 3,
+     "why": "A value with no place on the page to point at may have been invented. Sensible-looking is exactly how wrong reads look. Review costs a minute. A wrong figure in a return costs far more."
+    }
+   ],
+   "practice": "Open the screen your own product shows when a person must check an extracted value. List what is on it. Is the source shown beside the value? Does it say why the field was flagged? Sketch the card you would want, using the seven lines of the figure as a checklist.",
+   "deeper": [
+    {
+     "label": "Anthropic: reduce hallucinations",
+     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "x": "Quote first, verify after, run twice"
+    },
+    {
+     "label": "Anthropic: citations",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/citations"
+    },
+    {
+     "label": "Anthropic: Tracing the thoughts of a large language model",
+     "url": "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    }
+   ]
+  },
+  {
+   "id": "a14-l4",
+   "big": "Real uploads are bundles: a hundred pages, many documents, some blank or sideways. Split first, read each document on its own, and price pages before you promise anything. Cost follows pages.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In March, Sam Rivera feeds a year of paperwork through a scanner and uploads one PDF: 100 pages of bank statements, W-2s, receipts, 1099s and the blank backs of pages. Quillbay's average document is 4 pages. This file is 25 times that, and it is not one document at all."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One upload, many documents",
+     "cap": "The small number is pages. Before splitting, the reader sees one 100-page blur",
+     "rows": [
+      {
+       "h": "As uploaded: one file, 100 pages",
+       "chips": [
+        {
+         "x": "Bank statements",
+         "sub": 48,
+         "tone": "b"
+        },
+        {
+         "x": "W-2",
+         "sub": 1,
+         "tone": "a"
+        },
+        {
+         "x": "Receipts",
+         "sub": 30,
+         "tone": "c"
+        },
+        {
+         "x": "W-2",
+         "sub": 1,
+         "tone": "a"
+        },
+        {
+         "x": "1099s",
+         "sub": 6,
+         "tone": "d"
+        },
+        {
+         "x": "Blank or sideways",
+         "sub": 14,
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "After splitting: 50 documents",
+       "chips": [
+        {
+         "x": "12 statements",
+         "sub": "4 pages each",
+         "tone": "b"
+        },
+        {
+         "x": "2 W-2s",
+         "sub": "1 page each",
+         "tone": "a"
+        },
+        {
+         "x": "30 receipts",
+         "sub": "1 page each",
+         "tone": "c"
+        },
+        {
+         "x": "6 1099s",
+         "sub": "1 page each",
+         "tone": "d"
+        },
+        {
+         "x": "14 pages set aside",
+         "sub": "not read",
+         "tone": "n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[document-splitting|Document splitting]] means cutting one file into its separate documents before any of them is read. A cheap first pass looks at every page and marks where one document ends and the next begins. Then each document becomes its own small job. If a cut lands in the wrong place, pages are read as part of the wrong document, so boundaries need test cases of their own."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Split first, then read",
+     "cap": "Each document after the cut goes through the same five steps as any other upload",
+     "nodes": [
+      {
+       "h": "Sort every page",
+       "x": "A small, cheap model labels each page: type, blank, sideways",
+       "tone": "b"
+      },
+      {
+       "h": "Cut at the boundaries",
+       "x": "Group pages into documents, set blanks aside, turn pages upright",
+       "tone": "a"
+      },
+      {
+       "h": "One job per document",
+       "x": "Classify, extract, check, match, flag",
+       "tone": "a"
+      },
+      {
+       "h": "Report on the whole file",
+       "x": "50 documents read, 14 pages set aside, 3 fields flagged",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Limits you meet before quality"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Provider",
+      "PDF limit for one request",
+      "Also worth knowing"
+     ],
+     "rows": [
+      [
+       "Anthropic (Claude)",
+       "600 pages",
+       "100 pages on models whose context window is under 1,000,000 tokens. No password-protected or encrypted files"
+      ],
+      [
+       "OpenAI",
+       "50 MB per file and per request",
+       "Sends the text and an image of every page"
+      ],
+      [
+       "Google (Gemini)",
+       "50 MB and 1,000 pages",
+       "Uploaded files are kept for 48 hours"
+      ]
+     ],
+     "note": "As of December 2026, from each provider's documentation. Limits change, so check before you design around one."
+    },
+    {
+     "t": "p",
+     "x": "A page limit is not a quality promise. Anthropic warns that accuracy and recall fall as the [[context-window|context window]], everything the model sees for one answer, fills up. It calls the effect [[context-rot|context rot]], and its own tip for very large PDFs is to split them."
+    },
+    {
+     "t": "h",
+     "x": "What pages cost"
+    },
+    {
+     "t": "p",
+     "x": "Providers charge by the [[token]], a piece of a word, and one page counts as thousands of them. So splitting helps the bill as well as the accuracy."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Reading 1,000 pages at list prices",
+     "cap": "As of December 2026. Model rows count input tokens only, worked out from each provider's tokens per page. The services return different things, so this compares price, not quality",
+     "fmt": "usd2",
+     "items": [
+      {
+       "label": "Gemini 4 Hydrogen, default page setting",
+       "v": 0.84,
+       "tone": "b",
+       "note": "560 tokens a page at $1.50 per million"
+      },
+      {
+       "label": "AWS Textract, plain text",
+       "v": 1.5,
+       "tone": "n"
+      },
+      {
+       "label": "Mistral OCR 3",
+       "v": 2,
+       "tone": "n"
+      },
+      {
+       "label": "Mistral OCR 4.1",
+       "v": 4,
+       "tone": "n"
+      },
+      {
+       "label": "Claude Sonnet 5.5, low end of tokens a page",
+       "v": 6.14,
+       "tone": "b",
+       "note": "3,068 tokens a page at $2 per million"
+      },
+      {
+       "label": "Claude Sonnet 5.5, high end of tokens a page",
+       "v": 9.14,
+       "tone": "b",
+       "note": "4,568 tokens a page at $2 per million"
+      },
+      {
+       "label": "AWS Textract, tables",
+       "v": 15,
+       "tone": "n"
+      },
+      {
+       "label": "AWS Textract, forms",
+       "v": 50,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "One 4-page document",
+      "Quillbay's example",
+      "Claude Sonnet 5.5",
+      "Gemini 4 Hydrogen"
+     ],
+     "rows": [
+      [
+       "What the numbers are",
+       "Example, fixed for this school",
+       "Real list price",
+       "Real list price"
+      ],
+      [
+       "Input tokens",
+       "8,000",
+       "12,272 to 18,272",
+       "2,240"
+      ],
+      [
+       "Output tokens",
+       "400",
+       "400",
+       "400"
+      ],
+      [
+       "Price per million, in and out",
+       "$3 and $15",
+       "$2 and $10",
+       "$1.50 and $7.50"
+      ],
+      [
+       "Input cost",
+       "$0.024",
+       "$0.025 to $0.037",
+       "$0.003"
+      ],
+      [
+       "Output cost",
+       "$0.006",
+       "$0.004",
+       "$0.003"
+      ],
+      {
+       "cells": [
+        "One document",
+        "$0.030",
+        "$0.029 to $0.041",
+        "$0.006"
+       ],
+       "total": true
+      },
+      [
+       "A 100-page file",
+       "$0.75",
+       "$0.71 to $1.01",
+       "$0.16"
+      ]
+     ],
+     "note": "First column: the example token counts and prices behind every Quillbay bill in this school. Other columns: as of December 2026, from each provider's published tokens per page (Claude 3,068 to 4,568, Gemini 560 at its default setting) and list prices, with Quillbay's 400 output tokens. This compares price, not quality."
+    },
+    {
+     "t": "calc",
+     "title": "Price your own pages",
+     "x": "Opens on real prices as of December 2026: Claude Sonnet 5.5 at the low end of its tokens per page. Quillbay's fixed example sits on its own line for comparison. Change any number to your own",
+     "inputs": [
+      {
+       "id": "pages",
+       "label": "Pages in one document",
+       "v": 4,
+       "fmt": "num",
+       "min": 1,
+       "max": 30,
+       "step": 1
+      },
+      {
+       "id": "tpp",
+       "label": "Input tokens per page",
+       "v": 3068,
+       "fmt": "num",
+       "min": 280,
+       "max": 4568,
+       "step": 4,
+       "hint": "Claude: 3,068 to 4,568. Gemini 3 and 4: 280, 560 or 1,120 by setting. Quillbay's example: 2,000"
+      },
+      {
+       "id": "opp",
+       "label": "Output tokens per page",
+       "v": 100,
+       "fmt": "num",
+       "min": 20,
+       "max": 400,
+       "step": 10,
+       "hint": "Quillbay's example: 400 for a 4-page document, so 100 a page"
+      },
+      {
+       "id": "inP",
+       "label": "Price per million input tokens, in dollars",
+       "v": 2,
+       "fmt": "num2",
+       "min": 0.1,
+       "max": 8,
+       "step": 0.1,
+       "hint": "Claude Sonnet 5.5: 2. Gemini 4 Hydrogen: 1.50. Quillbay's example: 3"
+      },
+      {
+       "id": "outP",
+       "label": "Price per million output tokens, in dollars",
+       "v": 10,
+       "fmt": "num2",
+       "min": 0.5,
+       "max": 40,
+       "step": 0.5,
+       "hint": "Claude Sonnet 5.5: 10. Gemini 4 Hydrogen: 7.50. Quillbay's example: 15"
+      }
+     ],
+     "outs": [
+      {
+       "id": "page",
+       "label": "One page",
+       "f": "(tpp * inP + opp * outP) / 1000000",
+       "fmt": "usd4",
+       "expect": 0.007136
+      },
+      {
+       "id": "doc",
+       "label": "One document at the numbers above",
+       "f": "page * pages",
+       "fmt": "usd3",
+       "expect": 0.028544,
+       "key": true
+      },
+      {
+       "label": "Quillbay's fixed example document: 8,000 in, 400 out, at $3 and $15",
+       "f": "(8000 * 3 + 400 * 15) / 1000000",
+       "fmt": "usd3",
+       "expect": 0.03
+      },
+      {
+       "id": "file",
+       "label": "One 100-page file at the numbers above",
+       "f": "page * 100",
+       "fmt": "usd2",
+       "expect": 0.7136,
+       "key": true
+      },
+      {
+       "id": "ftok",
+       "label": "Input tokens if the 100 pages go in one request",
+       "f": "tpp * 100",
+       "fmt": "tok",
+       "expect": 306800,
+       "test": {
+        "op": "<=",
+        "v": 100000,
+        "soft": true,
+        "pass": "Under 100,000 tokens",
+        "fail": "Over 100,000 tokens: see the next figure"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The two totals look alike by chance. Quillbay's $0.03 uses example prices of $3 and $15. The $0.029 uses a real price list with more tokens a page. Set tokens per page to 2,000 and the prices to 3 and 15, and the two lines match. [[input-tokens|Input tokens]], the tokens you send, are counted differently by each provider, so one page costs a different amount on each."
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "Why one giant request can cost more per token",
+     "cap": "As of December 2026. Input tokens in one request, at the low end of Claude's tokens per page. Split the file and every request sits in the green zone",
+     "min": 0,
+     "max": 400000,
+     "fmt": "tok",
+     "zones": [
+      {
+       "to": 100000,
+       "label": "Base rates",
+       "tone": "good"
+      },
+      {
+       "to": 272000,
+       "label": "Claude Haiku 5.5 charges 5 times as much",
+       "tone": "warn"
+      },
+      {
+       "to": 400000,
+       "label": "OpenAI long-context rates apply too",
+       "tone": "bad"
+      }
+     ],
+     "marks": [
+      {
+       "v": 12272,
+       "label": "4-page document"
+      },
+      {
+       "v": 306800,
+       "label": "100-page file"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Half price for work that can wait",
+     "x": "As of December 2026, Anthropic, OpenAI and Google each give 50% off input and output for [[batch-processing|batch]] jobs, which may take up to 24 hours to come back. A year of old paperwork rarely needs an answer in seconds."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three numbers, then three levers",
+     "x": "Before you pilot with long files, ask for three numbers: pages in a typical upload, tokens per page on your provider, and the price per million tokens. Multiply them. Then pull the levers in this order: split the file and drop blank pages, send work that can wait through batch, and give the page sorting to a [[small-model|small model]], one far cheaper than the largest models."
+    }
+   ],
+   "terms": [
+    "document-splitting",
+    "context-window",
+    "context-rot",
+    "token",
+    "input-tokens",
+    "batch-processing",
+    "small-model"
+   ],
+   "quiz": [
+    {
+     "q": "A firm sends 2,000 files a month, each about 100 pages. At the worked example's starting cost of $0.71 a file, on real December 2026 prices, what is the monthly reading cost?",
+     "choices": [
+      "$71",
+      "$1,420",
+      "$14,200",
+      "$142"
+     ],
+     "answer": 1,
+     "why": "2,000 files times $0.71 is $1,420. Pricing per file hides the page count, so always multiply out pages, tokens per page and price before you quote a customer."
+    },
+    {
+     "q": "A 100-page upload goes to a small model in one request, and the bill per token is five times what you planned. What is the most likely cause?",
+     "choices": [
+      "The file had many blank pages, and blank pages cost more",
+      "Output tokens were counted twice by the provider",
+      "The prompt passed that model's 100,000 token line, where a higher rate starts",
+      "Batch pricing was switched on by mistake for this file"
+     ],
+     "answer": 2,
+     "why": "At about 3,000 tokens a page, 100 pages is roughly 300,000 input tokens. On Claude Haiku 5.5 a prompt over 100,000 tokens is billed at five times the base rate. Splitting keeps each request under the line. Batch would have halved the bill."
+    },
+    {
+     "q": "After splitting, the last page of a bank statement is attached to the W-2 that follows it. What is the likely result?",
+     "choices": [
+      "The statement no longer balances, and the W-2 read may pick up stray numbers",
+      "Nothing, because the reader ignores pages it does not need",
+      "The provider rejects the file for being out of order",
+      "The cost of reading both documents doubles"
+     ],
+     "answer": 0,
+     "why": "The statement is now missing a page, so its sum fails. The W-2 job carries a page of unrelated amounts. A bad cut damages two documents at once, which is why boundaries get test cases."
+    },
+    {
+     "q": "Which job is the best fit for batch pricing?",
+     "choices": [
+      "A client waiting at the portal to see the item ticked",
+      "A staff user asking a question about a file",
+      "A review card being corrected",
+      "A new firm's three years of archived paperwork"
+     ],
+     "answer": 3,
+     "why": "Nobody is waiting for the archive, so a result within 24 hours at half the price is a good trade. The other three have a person watching the screen."
+    }
+   ],
+   "practice": "Find the longest file a customer has sent you, or the longest you expect. Write down its page count, then use the worked example to price it at your provider's tokens per page and price. Ask your engineer two things: is the file split before it is read, and what happens to a file over the provider's page limit?",
+   "deeper": [
+    {
+     "label": "Anthropic: PDF support, limits and tips",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+     "label": "Google: document processing with Gemini",
+     "url": "https://aistudio.google.com/docs/document-processing"
+    },
+    {
+     "label": "Anthropic: batch processing",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    }
+   ]
+  },
+  {
+   "id": "a14-l5",
+   "big": "Field accuracy flatters. At 97% a field, a 20-field document comes out fully right about half the time. Measure both, price each kind of error, and keep testing on fresh documents, because the documents keep changing.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's quality bar is 97% of fields right on a [[test-set|test set]] of 400 labeled documents. It sounds as if 97 documents in 100 come out clean. It does not mean that, and the difference decides how much human work the product really saves."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Share of documents with every field right",
+     "cap": "Worked out by multiplying: 0.97 times itself 20 times is 0.54. It assumes errors fall independently, which is close enough to plan with",
+     "corner": "Field accuracy",
+     "xs": [
+      "5 fields",
+      "10 fields",
+      "20 fields",
+      "40 fields"
+     ],
+     "ys": [
+      "99%",
+      "97%",
+      "95%",
+      "90%"
+     ],
+     "xlabel": "fields in one document",
+     "ylabel": "share of single fields read right",
+     "cells": [
+      [
+       {
+        "x": "95%",
+        "tone": "good"
+       },
+       {
+        "x": "90%",
+        "tone": "good"
+       },
+       {
+        "x": "82%",
+        "tone": "good"
+       },
+       {
+        "x": "67%",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "86%",
+        "tone": "good"
+       },
+       {
+        "x": "74%",
+        "tone": "warn"
+       },
+       {
+        "x": "54%",
+        "tone": "warn"
+       },
+       {
+        "x": "30%",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "77%",
+        "tone": "warn"
+       },
+       {
+        "x": "60%",
+        "tone": "warn"
+       },
+       {
+        "x": "36%",
+        "tone": "bad"
+       },
+       {
+        "x": "13%",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "59%",
+        "tone": "warn"
+       },
+       {
+        "x": "35%",
+        "tone": "bad"
+       },
+       {
+        "x": "12%",
+        "tone": "bad"
+       },
+       {
+        "x": "1%",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[field-level-accuracy|Field-level accuracy]] is the share of single fields read right. [[document-level-accuracy|Document-level accuracy]] is the share of documents with no wrong field at all. The first measures the reader's skill. The second is what a user feels, because one wrong field means a person still has to open the document."
+    },
+    {
+     "t": "calc",
+     "title": "From field accuracy to human work",
+     "x": "Quillbay at the growing size: 180,000 documents in a normal month. The 20 fields and the two minutes are examples",
+     "inputs": [
+      {
+       "id": "acc",
+       "label": "Field accuracy",
+       "v": 0.97,
+       "fmt": "pct",
+       "min": 0.9,
+       "max": 0.999,
+       "step": 0.001
+      },
+      {
+       "id": "fields",
+       "label": "Fields in one document",
+       "v": 20,
+       "fmt": "num",
+       "min": 5,
+       "max": 40,
+       "step": 1,
+       "hint": "Example. Count the fields in your own schema"
+      },
+      {
+       "id": "docs",
+       "label": "Documents a month",
+       "v": 180000,
+       "fmt": "num",
+       "min": 3000,
+       "max": 3600000,
+       "step": 1000
+      },
+      {
+       "id": "mins",
+       "label": "Minutes to fix one document",
+       "v": 2,
+       "fmt": "num1",
+       "min": 0.5,
+       "max": 10,
+       "step": 0.5,
+       "hint": "Example. Time it on your own review screen"
+      }
+     ],
+     "outs": [
+      {
+       "id": "clean",
+       "label": "Documents with every field right",
+       "f": "acc ^ fields",
+       "fmt": "pct",
+       "expect": 0.5438,
+       "key": true
+      },
+      {
+       "id": "touch",
+       "label": "Documents with at least one wrong field",
+       "f": "docs * (1 - clean)",
+       "fmt": "num",
+       "expect": 82117
+      },
+      {
+       "label": "Staff hours to fix them, if every one is caught",
+       "f": "touch * mins / 60",
+       "fmt": "num",
+       "expect": 2737
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Not all errors cost the same"
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "100 fields that were on the page, three outcomes",
+     "cap": "Example. Precision is 81 of the 90 values filled in: 90%. Recall is 81 of the 100 that were there: 81%",
+     "fmt": "num",
+     "totalLabel": "Fields on the page",
+     "segs": [
+      {
+       "label": "Read right",
+       "v": 81,
+       "tone": "good"
+      },
+      {
+       "label": "Filled in wrong",
+       "v": 9,
+       "tone": "bad"
+      },
+      {
+       "label": "Left empty",
+       "v": 10,
+       "tone": "warn"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "An empty field and a wrong value are different mistakes. An empty field is visible: someone fills it in. A wrong value looks finished. [[precision|Precision]], the share of filled-in values that are right, counts the dangerous kind. [[recall|Recall]], the share of real values that were found, counts the gaps. Google's guidance: favor precision when a wrong answer costs more than a missed one."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Four outcomes for one field, and what each costs",
+     "cap": "Three of the four boxes cost minutes or nothing. Design the pipeline around the fourth",
+     "corner": "The reader",
+     "xs": [
+      "Sent straight through",
+      "Sent to review"
+     ],
+     "ys": [
+      "Read it right",
+      "Read it wrong"
+     ],
+     "xlabel": "what the pipeline did with the field",
+     "ylabel": "what the reader did",
+     "cells": [
+      [
+       {
+        "x": "The saving. No one touches it",
+        "tone": "good"
+       },
+       {
+        "x": "Wasted minutes. A person confirms a good value",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "The expensive one. A wrong number goes into a tax return",
+        "tone": "bad"
+       },
+       {
+        "x": "Caught. It costs minutes, not trust",
+        "tone": "good"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "The four numbers on a reader's scoreboard",
+     "cap": "The first is Quillbay's fixed bar and the second follows from it at 20 fields. The last two are example values and must always be quoted as a pair",
+     "items": [
+      {
+       "v": 0.97,
+       "fmt": "pct0",
+       "label": "Field accuracy",
+       "note": "Quillbay's bar, on 400 labeled documents",
+       "tone": "a"
+      },
+      {
+       "v": 0.54,
+       "fmt": "pct0",
+       "label": "Document accuracy",
+       "note": "What 97% means at 20 fields",
+       "tone": "b"
+      },
+      {
+       "v": 0.7,
+       "fmt": "pct0",
+       "label": "Straight-through rate",
+       "note": "Example. Documents no person touches",
+       "tone": "c"
+      },
+      {
+       "v": 0.004,
+       "fmt": "pct",
+       "label": "Wrong among the untouched",
+       "note": "Example. The number a bank will ask for",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Watching for drift"
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "Field accuracy on a monthly sample of live documents",
+     "cap": "Example. Accuracy dips when the new tax year's forms arrive with a changed layout, and recovers only after the prompt and the test set are updated",
+     "fmt": "pct",
+     "zero": false,
+     "xname": "Month",
+     "x": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr"
+     ],
+     "series": [
+      {
+       "name": "Sampled accuracy",
+       "tone": "a",
+       "vals": [
+        0.972,
+        0.971,
+        0.958,
+        0.949,
+        0.968,
+        0.972
+       ]
+      }
+     ],
+     "ref": {
+      "v": 0.97,
+      "label": "Bar"
+     }
+    },
+    {
+     "t": "p",
+     "x": "[[model-drift|Drift]] is a slow fall in quality because real inputs have moved away from what the reader was built and tested on: a new form layout, a new kind of client, a new tax year. A test set is a photograph of last season. So each month a person labels a fresh sample of live documents, and the failures join the test set."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Start small, from real failures",
+     "x": "Anthropic's advice on evals, the repeatable tests of an AI system, is to start with 20 to 50 simple cases drawn from real failures instead of waiting for a large set, and to keep the cases that already pass close to 100% on every change. Hamel Husain and Shreya Shankar say to read real outputs first and name the kinds of failure, a habit called [[error-analysis|error analysis]], before choosing any metric."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Quote two numbers, never one",
+     "x": "When you describe your reader to a bank, give the pair: the [[straight-through-rate|straight-through rate]], the share of documents no person touches, and the error rate among those. Either number alone can be gamed. Send everything to review and errors vanish. Send nothing and automation looks perfect. Then say how often you measure again."
+    }
+   ],
+   "terms": [
+    "field-level-accuracy",
+    "document-level-accuracy",
+    "straight-through-rate",
+    "precision",
+    "recall",
+    "model-drift",
+    "test-set",
+    "error-analysis"
+   ],
+   "quiz": [
+    {
+     "q": "A reader is 95% accurate per field. A K-1 has 40 fields. About what share of K-1s come out with every field right?",
+     "choices": [
+      "95%",
+      "60%",
+      "36%",
+      "13%"
+     ],
+     "answer": 3,
+     "why": "Find the 95% row and the 40 fields column: 13%. Field accuracy sounds high, but forty chances to slip add up. 95% is the tempting answer and it describes single fields, not whole documents."
+    },
+    {
+     "q": "Two readers each get 81 of 100 fields right. Reader A leaves the other 19 empty. Reader B fills in all 100, with 19 wrong. Which is safer for a tax product?",
+     "choices": [
+      "Reader A: an empty field is visible and gets filled in by a person",
+      "Reader B: no field is left for a person to fill in",
+      "They are equal, since both have 81 fields right",
+      "Reader B: a full document is easier to review"
+     ],
+     "answer": 0,
+     "why": "Both have the same count right, but B's 19 errors look like finished values and flow on unnoticed. A has perfect precision. When a wrong value costs more than a gap, favor precision."
+    },
+    {
+     "q": "A vendor says: 99.9% accuracy on documents processed without review. What do you ask first?",
+     "choices": [
+      "Which model and which version the reader uses",
+      "What share of documents went without review",
+      "How many documents were in the test set",
+      "How many seconds it takes to read one page"
+     ],
+     "answer": 1,
+     "why": "If only one document in ten skips review, 99.9% tells you little about the saving. Straight-through rate and the error rate among untouched documents only mean something together."
+    },
+    {
+     "q": "On the drift chart, sampled accuracy falls below the bar in January. What is the right response?",
+     "choices": [
+      "Lower the bar to 95%, since the reader cannot reach 97% on new forms",
+      "Wait, since the chart shows accuracy back near the bar by March",
+      "Label a sample of the new forms, add them to the test set and fix the reader",
+      "Send every document to a person from now on, whatever the score"
+     ],
+     "answer": 2,
+     "why": "The inputs changed, so the test set must change with them. The recovery in the chart happened because someone did that work. Lowering the bar hides the problem and reviewing everything throws away the product's value."
+    }
+   ],
+   "practice": "For your own reader, write down four numbers, or write \"not measured\" beside each: field accuracy, document accuracy, straight-through rate, and the error rate among documents nobody touched. Then put your field count into the worked example to see what your field accuracy implies for whole documents.",
+   "deeper": [
+    {
+     "label": "Anthropic: Demystifying evals for AI agents",
+     "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    },
+    {
+     "label": "Hamel Husain and Shreya Shankar: evals FAQ",
+     "url": "https://hamel.dev/blog/posts/evals-faq/"
+    },
+    {
+     "label": "Google: accuracy, precision and recall",
+     "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    }
+   ]
+  }
+ ]
+}

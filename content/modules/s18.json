@@ -1,0 +1,1606 @@
+{
+ "id": "s18",
+ "viz": {
+  "kind": "tree",
+  "title": "Four jobs that stay yours when you do not write the code",
+  "cap": "Each lesson ends with a tool you can use the same week",
+  "root": {
+   "h": "Leading engineering as a non-engineer",
+   "x": "You judge decisions, people and timing, not code",
+   "tone": "n",
+   "kids": [
+    {
+     "h": "Decide",
+     "x": "Lesson 1: fast on what can be undone, slow on what cannot",
+     "tone": "a"
+    },
+    {
+     "h": "Hire and lead",
+     "x": "Lesson 2: seniority, ownership, honest progress",
+     "tone": "b"
+    },
+    {
+     "h": "Be checked",
+     "x": "Lesson 3: what an investor's reviewer opens",
+     "tone": "c"
+    },
+    {
+     "h": "Time it",
+     "x": "Lesson 4: what to decide at each size",
+     "tone": "d"
+    }
+   ]
+  }
+ },
+ "lessons": [
+  {
+   "id": "s18-l1",
+   "big": "You do not need to judge the code. You need to judge the decision: how hard it is to undo, what the options cost, and whether the plan fits the company's size. Go fast on what you can reverse.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In Quillbay's first month, Priya wants a decision by Friday: keep every firm's data in one shared database, or give each firm its own. Maya cannot read the code behind either choice. She can still decide well, because the questions that matter are about cost, risk and timing, and those are a founder's questions."
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "Ten Quillbay decisions, by what they cost to undo",
+     "cap": "Example scores from 1 to 10. Top right is where to slow down. Anything near the bottom left should take minutes",
+     "xname": "Cost to undo later",
+     "yname": "Cost of getting it wrong",
+     "xzero": true,
+     "yzero": true,
+     "legend": [
+      {
+       "tone": "a",
+       "label": "Two-way door: decide fast"
+      },
+      {
+       "tone": "c",
+       "label": "Costly: one page of options"
+      },
+      {
+       "tone": "d",
+       "label": "One-way door: slow down"
+      }
+     ],
+     "points": [
+      {
+       "x": 1,
+       "y": 1,
+       "label": "Button wording",
+       "tone": "a"
+      },
+      {
+       "x": 2,
+       "y": 2.5,
+       "label": "Email vendor",
+       "tone": "a"
+      },
+      {
+       "x": 3,
+       "y": 1.5,
+       "label": "Error tracker",
+       "tone": "a"
+      },
+      {
+       "x": 3.5,
+       "y": 3.5,
+       "label": "Number of servers",
+       "tone": "a"
+      },
+      {
+       "x": 4.5,
+       "y": 5,
+       "label": "Job queue tool",
+       "tone": "a"
+      },
+      {
+       "x": 6,
+       "y": 5.5,
+       "label": "Web framework",
+       "tone": "c"
+      },
+      {
+       "x": 7,
+       "y": 7,
+       "label": "Cloud provider",
+       "tone": "c"
+      },
+      {
+       "x": 8.5,
+       "y": 8,
+       "label": "Kind of database",
+       "tone": "d"
+      },
+      {
+       "x": 9,
+       "y": 9.5,
+       "label": "How firms are separated",
+       "tone": "d",
+       "big": true
+      },
+      {
+       "x": 10,
+       "y": 6.5,
+       "label": "Deleting old data",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[one-way-door|one-way door]] is a decision that is very costly to undo. A two-way door is one you can walk back through next month. Most decisions are two-way. The common mistake is to give them all the same weight: weeks of debate over the email vendor, or an afternoon to pick the database."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Treat the two kinds differently",
+     "cap": "Speed is the default. Ceremony is for the few choices that deserve it",
+     "cols": [
+      {
+       "h": "Two-way door",
+       "x": "Cheap to undo",
+       "tone": "a",
+       "items": [
+        "One person decides",
+        "Hours or days",
+        "Try it, then look at the result",
+        "A line in the team chat is enough"
+       ]
+      },
+      {
+       "h": "One-way door",
+       "x": "Costly to undo",
+       "tone": "d",
+       "items": [
+        "A founder and the lead engineer decide together",
+        "A week or two",
+        "Two or three options in writing",
+        "A decision record with the reasons"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What undoing a data decision cost",
+     "x": "Figma's first [[shard|sharded]] table, one table split across several machines, took about nine months of work. Notion wrote that it should have split its database sooner, because waiting until it was overloaded ruled out the easier ways to move. The lesson drawn from Discord's change of message store: swapping a database is a multi-year project."
+    },
+    {
+     "t": "h",
+     "x": "Ask for options and their costs"
+    },
+    {
+     "t": "p",
+     "x": "Never accept a single proposal. Ask for two or three options, one of which is to do nothing yet, with the same four facts for each. Here is the page Priya wrote in the first week of March, when reading documents inside the web request made the site time out."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Three ways to survive March",
+     "cap": "Example estimates from Priya's page. Option B was chosen and built that week: quick to build, cheap to run and easy to back out of",
+     "corner": "Option",
+     "xlabel": "the same four facts for every option",
+     "ylabel": "the options, simplest first",
+     "xs": [
+      "Time to build",
+      "Added cost a month",
+      "What could go wrong",
+      "How to undo it"
+     ],
+     "ys": [
+      "A: a bigger server",
+      "B: a job queue, so slow work waits in line",
+      "C: a separate reading service"
+     ],
+     "cells": [
+      [
+       "1 day",
+       "About $100",
+       "Next March outgrows it again",
+       "Shrink the server"
+      ],
+      [
+       {
+        "x": "Under 1 week",
+        "tone": "a"
+       },
+       {
+        "x": "About $20",
+        "tone": "a"
+       },
+       {
+        "x": "Jobs fail quietly unless someone is alerted",
+        "tone": "a"
+       },
+       {
+        "x": "Switch the queue off and read in the request again",
+        "tone": "a"
+       }
+      ],
+      [
+       "8 weeks",
+       "About $300",
+       "Two systems to run with one engineer",
+       "Hard. Code and data are split"
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "A design review in five moves",
+     "cap": "The writing is the review. The meeting only settles what the comments could not",
+     "nodes": [
+      {
+       "h": "Write",
+       "x": "Two pages: problem, options, choice, risks"
+      },
+      {
+       "h": "Read alone",
+       "x": "Reviewers comment in writing for two days"
+      },
+      {
+       "h": "Meet",
+       "x": "Thirty minutes on the open points only"
+      },
+      {
+       "h": "Record",
+       "x": "One page: what was chosen, why, what was turned down"
+      },
+      {
+       "h": "Revisit",
+       "x": "A date or a trigger to look again"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The two pages are a [[design-doc|design document]], and the note at the end is a [[decision-record|decision record]]. You can read both. Your part in the review is the plain questions: what happens to customers if this goes wrong, what it costs each month, and what would change our minds."
+    },
+    {
+     "t": "h",
+     "x": "Too much and too little"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Signs the engineering does not fit the company's size",
+     "cap": "Written for Quillbay's first size: 5 firms and one engineer",
+     "cols": [
+      {
+       "h": "Too little",
+       "x": "Fragile",
+       "tone": "d",
+       "items": [
+        "Backups nobody has restored",
+        "Only one person can release",
+        "Passwords and keys pasted into the code",
+        "The same outage twice"
+       ]
+      },
+      {
+       "h": "About right",
+       "x": "Boring on purpose",
+       "tone": "a",
+       "items": [
+        "One app and one managed database",
+        "A tested restore",
+        "A release anyone can run",
+        "Vendors for login, email and payments"
+       ]
+      },
+      {
+       "h": "Too much",
+       "x": "Slow and costly",
+       "tone": "c",
+       "items": [
+        "Many small services for one team",
+        "A Kubernetes cluster for one app",
+        "Built for 2,500 firms while serving 5",
+        "Home-made login or billing"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Most over-building comes from copying companies a thousand times your size. Yet the scaling module showed Stack Overflow serving 209 million requests in one day of 2016 from 11 web servers, and in 2020 Shopify described its core as one application. Google's own guidance reserves [[kubernetes|Kubernetes]], a system for running software across a cluster of machines, for cases that need full control of that cluster."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Five questions for any technical proposal",
+     "x": "You will not out-argue an engineer on technology, and you do not need to. Ask these every time, in this order. When the door is one-way, ask for the answers in writing."
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "What are the options, including doing nothing for now?",
+      "What does each cost to build, and to run each month?",
+      "How would we undo it, and what would that take?",
+      "What is the smallest version that would teach us something?",
+      "What number or event would make us look at this again?"
+     ]
+    }
+   ],
+   "terms": [
+    "one-way-door",
+    "shard",
+    "design-doc",
+    "decision-record",
+    "kubernetes"
+   ],
+   "quiz": [
+    {
+     "q": "Looking at the map of ten decisions, which one should Maya settle in a five-minute chat?",
+     "choices": [
+      "How firms' data is kept apart",
+      "Which error tracker to use",
+      "The kind of database",
+      "Which cloud provider to build on"
+     ],
+     "answer": 1,
+     "why": "The error tracker sits near the bottom left: cheap to undo and cheap to get wrong. The other three are in the upper right, where a wrong choice takes months to reverse."
+    },
+    {
+     "q": "At the growing size, with 4 engineers, Priya proposes splitting Quillbay into many small services. Which question tests the idea best?",
+     "choices": [
+      "Which large companies use small services?",
+      "How many services would there be?",
+      "Which programming language would each use?",
+      "What problem do we have today that one application cannot solve, and what would the split cost to run?"
+     ],
+     "answer": 3,
+     "why": "A proposal has to answer a problem the company has now, with its running cost stated. What large companies do is the usual source of over-building, not a reason."
+    },
+    {
+     "q": "In Priya's options page, why is B a safer choice than C, even if C might carry more load one day?",
+     "choices": [
+      "B takes under a week and can be switched off. C takes 8 weeks and is hard to undo",
+      "B has no risks",
+      "C costs nothing to run",
+      "B was Priya's favorite"
+     ],
+     "answer": 0,
+     "why": "B is a two-way door: quick, cheap and reversible. C splits code and data, which is hard to walk back, and asks one engineer to run two systems. B does have a risk, quiet failures, and it is a manageable one."
+    },
+    {
+     "q": "An engineer says the choice of how customer data is separated \"needs to be made today\". What do you do?",
+     "choices": [
+      "Decide today so the team is not blocked",
+      "Let the engineer choose alone",
+      "Slow it down: ask for two or three written options and how each would be undone",
+      "Put it off for a year"
+     ],
+     "answer": 2,
+     "why": "This is the top right corner of the map, a one-way door. A week spent on written options is cheap next to months of rework. Putting it off for a year is also wrong, because every table built meanwhile bakes in a choice."
+    }
+   ],
+   "practice": "List the last five technical decisions your company made. Mark each as a one-way or a two-way door and write how long it took to decide. Find one two-way door that took too long and one one-way door that went too fast. For the second, ask for a one-page decision record now.",
+   "deeper": [
+    {
+     "label": "How Figma's databases team lived to tell the scale",
+     "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
+     "x": "The order of steps one company took as its database grew almost 100 times"
+    },
+    {
+     "label": "Stack Overflow: the architecture, 2016 edition",
+     "url": "https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/",
+     "x": "A very large site on very few servers, in its own numbers"
+    },
+    {
+     "label": "Under Deconstruction: the state of Shopify's monolith",
+     "url": "https://shopify.engineering/shopify-monolith",
+     "x": "Why a large company kept one application and split it only for clear reasons"
+    }
+   ]
+  },
+  {
+   "id": "s18-l2",
+   "big": "Seniority is how large a problem someone can own without being told how. Hire for that, give each system one named owner, and read progress from working software in customers' hands, not from percent done.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay began with two founders and one contract engineer. By month 18 it had four engineers, and by year 4 it had 22. Maya and Ben hired the early ones without being able to read a line of their code. What they could judge was scope, judgment and whether work reached customers."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "What seniority means",
+     "cap": "Titles vary from company to company. The size of problem a person can own does not",
+     "corner": "Level",
+     "xlabel": "what to look for",
+     "ylabel": "level of seniority",
+     "xs": [
+      "Can own",
+      "Needs from you",
+      "How you can tell"
+     ],
+     "ys": [
+      "Junior",
+      "Mid-level",
+      "Senior",
+      "Lead"
+     ],
+     "cells": [
+      [
+       "A well-defined task",
+       "Clear steps, and review of every change",
+       "Asks how"
+      ],
+      [
+       "A feature, start to finish",
+       "The goal and its edges",
+       "Asks what, and by when"
+      ],
+      [
+       {
+        "x": "A system and its trade-offs",
+        "tone": "a"
+       },
+       {
+        "x": "The problem and the constraints",
+        "tone": "a"
+       },
+       {
+        "x": "Asks why, and offers options with costs",
+        "tone": "a"
+       }
+      ],
+      [
+       "A direction across systems and people",
+       "The business goal",
+       "Tells you what to stop doing"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Notice what is missing: years of experience, and the number of languages someone knows. A senior engineer turns a vague problem into options with costs, the page you asked for in the last lesson. Your first hire needs to be this person, because nobody else will be there to check the work."
+    },
+    {
+     "t": "h",
+     "x": "Interviewing when you cannot read code"
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Have them walk you through something they built",
+       "x": "Listen for decisions and trade-offs, not tool names. Ask what they would do differently."
+      },
+      {
+       "h": "Ask them to explain it to you",
+       "x": "If you cannot follow, your customers and your board will not either."
+      },
+      {
+       "h": "Give a small, paid, real task",
+       "x": "A few hours on a real problem from your product. Notice what they ask before starting."
+      },
+      {
+       "h": "Borrow a judge",
+       "x": "Pay an experienced outside engineer to review the work and sit in one interview."
+      },
+      {
+       "h": "Check references on ownership",
+       "x": "Ask what broke on their watch and what they did next."
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Employee, contractor or agency"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three ways to get code written",
+     "cap": "The last line of each column is the same duty: a signed intellectual property (IP) assignment, the agreement that work done for the company belongs to the company",
+     "cols": [
+      {
+       "h": "Employee",
+       "x": "Owns a system for years",
+       "tone": "a",
+       "items": [
+        "Best for the core product",
+        "Slow to find and costly to lose",
+        "Knowledge stays in the company",
+        "Signs an [[ip-assignment|IP assignment]] on day one"
+       ]
+      },
+      {
+       "h": "Contractor",
+       "x": "One person, one defined job",
+       "tone": "b",
+       "items": [
+        "Best for a clear, bounded piece",
+        "Fast to start and to stop",
+        "Knowledge leaves unless it is written down",
+        "The contract assigns the code to you"
+       ]
+      },
+      {
+       "h": "Agency",
+       "x": "A team for hire",
+       "tone": "c",
+       "items": [
+        "Best for a first version or a side project",
+        "You manage an outcome, not people",
+        "Their staff can change mid-project",
+        "The code, accounts and documents are yours"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Keep the keys in the company's name",
+     "x": "The signature covers the code. The keys matter as much. The [[repository]] that holds the code, the cloud account, the domain and the vendor logins all sit in the company's name, with a founder as an owner on each. A contractor who holds the only login holds the company."
+    },
+    {
+     "t": "h",
+     "x": "Ownership"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Who owns what at Quillbay, month 18",
+     "cap": "Example. One named owner for each system and one person who could cover. A row with a single name is a risk to fix",
+     "rows": [
+      {
+       "h": "Document reader",
+       "chips": [
+        {
+         "x": "Priya",
+         "sub": "owner",
+         "tone": "a"
+        },
+        {
+         "x": "Engineer 2",
+         "sub": "cover",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Client portal",
+       "chips": [
+        {
+         "x": "Engineer 2",
+         "sub": "owner",
+         "tone": "a"
+        },
+        {
+         "x": "Engineer 4",
+         "sub": "cover",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Billing",
+       "chips": [
+        {
+         "x": "Engineer 3",
+         "sub": "owner",
+         "tone": "a"
+        },
+        {
+         "x": "Priya",
+         "sub": "cover",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Delivery pipeline",
+       "x": "Nobody else can fix it",
+       "chips": [
+        {
+         "x": "Engineer 4",
+         "sub": "owner",
+         "tone": "d"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Ownership means one named person answers for a system: its design, its bugs and its cost. Shared ownership usually means nobody's. The test is simple. Ask who is called when it breaks at night, and who could take over if that person left."
+    },
+    {
+     "t": "h",
+     "x": "Reading progress honestly"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A weekly update, read for evidence",
+     "cap": "Sort every line into evidence or feeling. Evidence is something customers can use, or a number against a bar set in advance",
+     "doc": "Weekly engineering update",
+     "sub": "From Priya to Maya and Ben. Example",
+     "rows": [
+      {
+       "sec": "Shipped"
+      },
+      {
+       "label": "Reusable checklist templates",
+       "v": "Live for a tenth of firms since Tuesday",
+       "note": "Evidence. Real users have it. This is the unit of progress",
+       "tone": "a"
+      },
+      {
+       "label": "Reader accuracy on the test set",
+       "v": "96.8% against a 97% bar",
+       "note": "Evidence. A number against a bar agreed before the work began",
+       "tone": "a"
+      },
+      {
+       "sec": "In progress"
+      },
+      {
+       "label": "Search across a client's files",
+       "v": "80% done",
+       "note": "A feeling. Ask what is left and what could still surprise us",
+       "tone": "d"
+      },
+      {
+       "label": "Audit log export",
+       "v": "Not started",
+       "note": "Honest and useful. It puts the SOC 2 date at risk while there is time to act",
+       "tone": "c"
+      },
+      {
+       "sec": "Health"
+      },
+      {
+       "label": "Releases this week",
+       "v": "23, one [[rollback|rolled back]]",
+       "note": "Small, frequent releases, and a failure that was caught and undone",
+       "tone": "b"
+      },
+      {
+       "label": "[[mttr|Time to restore]]",
+       "v": "20 minutes",
+       "note": "Two of the [[dora-metrics|DORA]] measures of delivery, from the DevOps Research and Assessment program",
+       "tone": "b"
+      },
+      {
+       "label": "Blocked",
+       "v": "Auditor's evidence list",
+       "note": "Something only a founder can clear. Ask for this line every week",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The last lines of that update are two of the DORA measures from the shipping module. On DORA's 2024 table, the last one it published, the top level sees 5% of releases fail and restores service in under an hour. One failure in 23 releases and a 20 minute restore fit that level."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Hours in a developer's week",
+     "cap": "Stripe's 2018 survey with Harris Poll of more than 1,000 developers. By their own account, 17.3 of 41.1 hours a week went to technical debt and bad code. No team spends a full week on new features",
+     "fmt": "num1",
+     "totalLabel": "Hours worked",
+     "segs": [
+      {
+       "label": "New work and everything else",
+       "v": 23.8,
+       "tone": "a"
+      },
+      {
+       "label": "Technical debt",
+       "v": 13.5,
+       "tone": "c"
+      },
+      {
+       "label": "Fixing bad code",
+       "v": 3.8,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "AI writes the first draft, people still own it",
+     "x": "By September 2026, more than 40% of [[pull-request|pull requests]], the proposed code changes, on GitHub began as an AI agent's first draft, up from 17% in March 2026. DORA's 2025 report found that AI goes with more output and more instability, and that it magnifies a team's existing strengths and weaknesses. Judgment and [[code-review|review]], the senior skills, matter more."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for the weekly update",
+     "x": "What reached customers this week? What is at risk that I have not heard about? What is blocked that only I can clear? If an update carries no bad news for a month, the news is being filtered."
+    }
+   ],
+   "terms": [
+    "ip-assignment",
+    "repository",
+    "dora-metrics",
+    "pull-request",
+    "code-review",
+    "rollback",
+    "mttr"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay can afford one engineer. Candidate A has 12 years of experience and asks for a detailed specification. Candidate B has 6 years and returns with three options and their costs. Who fits the first-engineer role?",
+     "choices": [
+      "A, because of the extra years",
+      "Either, since both can write code",
+      "B, because owning a vague problem is what the role needs",
+      "Neither. Hire an agency"
+     ],
+     "answer": 2,
+     "why": "The first engineer has nobody to hand them a specification or check their work. Turning a vague problem into costed options is the senior row of the table. Years on their own do not show it."
+    },
+    {
+     "q": "Which line of the weekly update should prompt Maya's first question?",
+     "choices": [
+      "Search is \"80% done\", with nothing said about what is left",
+      "One release was rolled back",
+      "Audit log export has not started",
+      "Reader accuracy is 0.2 points under the bar"
+     ],
+     "answer": 0,
+     "why": "Percent done is a feeling with no evidence behind it. The rollback shows a safety net working, and \"not started\" is honest information Maya can act on. Unstarted work is a risk she can see. The 80% is one she cannot."
+    },
+    {
+     "q": "An agency built Quillbay's first version. The cloud account and the code repository are under the agency's own name. What is the first thing to fix?",
+     "choices": [
+      "Ask the agency for better documentation",
+      "Hire a second agency as a backup",
+      "Negotiate a lower rate",
+      "Move the accounts and the code into the company's name, with a founder as an owner"
+     ],
+     "answer": 3,
+     "why": "Whoever holds the only login holds the company. Documentation matters, and it is worth little if the company cannot reach its own code and servers."
+    },
+    {
+     "q": "On the ownership chart, which system is the biggest risk, and why?",
+     "choices": [
+      "The document reader, because Priya owns it",
+      "The delivery pipeline, because it has one owner and nobody to cover",
+      "Billing, because money is involved",
+      "The client portal, because clients see it"
+     ],
+     "answer": 1,
+     "why": "Every other row has a second name. If Engineer 4 is ill or leaves, nobody can fix the pipeline, and nothing can be released."
+    }
+   ],
+   "practice": "Write the ownership chart for your own product: each system, its owner, and who could cover. Then take your last three engineering updates and mark every line as evidence or feeling. Ask about each feeling.",
+   "deeper": [
+    {
+     "label": "DORA's software delivery metrics",
+     "url": "https://dora.dev/guides/dora-metrics-four-keys/",
+     "x": "What each measure means and how to collect it"
+    },
+    {
+     "label": "DORA 2025: State of AI-assisted Software Development",
+     "url": "https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf",
+     "x": "The finding that AI magnifies a team's existing strengths and weaknesses"
+    },
+    {
+     "label": "Stripe, The Developer Coefficient",
+     "url": "https://stripe.com/files/reports/the-developer-coefficient.pdf",
+     "x": "The 2018 survey behind the hours spent on technical debt"
+    }
+   ]
+  },
+  {
+   "id": "s18-l3",
+   "big": "Before investing or buying, someone will check that the technology is what you said it is. They look at five things: architecture, security, team, debt and who owns the code. Being ready is mostly having it written down.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In year 4 an investor offers to fund Quillbay's next stage, subject to [[technical-due-diligence|technical due diligence]]: a review of the technology by an engineer the investor hires. You met the customer's version in the compliance module, where a bank asks whether you are safe to buy from. This reviewer asks something else: is the asset real, and can it grow?"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "The five things a reviewer checks",
+     "cap": "Each branch ends in something they will ask to see, not something you will be asked to say",
+     "root": {
+      "h": "Is the technology what the company says it is?",
+      "tone": "n",
+      "kids": [
+       {
+        "h": "Architecture",
+        "x": "Will it carry ten times the load?",
+        "tone": "a",
+        "kids": [
+         {
+          "h": "System diagram, cloud bill, capacity numbers",
+          "tone": "a"
+         }
+        ]
+       },
+       {
+        "h": "Security",
+        "x": "Is customer data safe?",
+        "tone": "b",
+        "kids": [
+         {
+          "h": "[[soc-2|SOC 2]] report, penetration test, incident log",
+          "tone": "b"
+         }
+        ]
+       },
+       {
+        "h": "Team",
+        "x": "Who knows what?",
+        "tone": "c",
+        "kids": [
+         {
+          "h": "Ownership chart, interviews, who writes the code",
+          "tone": "c"
+         }
+        ]
+       },
+       {
+        "h": "Debt",
+        "x": "What will slow them down?",
+        "tone": "d",
+        "kids": [
+         {
+          "h": "A list of known shortcuts, with a plan",
+          "tone": "d"
+         }
+        ]
+       },
+       {
+        "h": "Ownership",
+        "x": "Do they own what they sell?",
+        "tone": "n",
+        "kids": [
+         {
+          "h": "IP assignments, license list",
+          "tone": "n"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "What arrives first: the request list"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The request list, line by line",
+     "cap": "Example. Most lines ask for a document that a well-run company already has",
+     "doc": "Technical due diligence request list",
+     "sub": "Example extract, sent in week one",
+     "rows": [
+      {
+       "sec": "Architecture and operations"
+      },
+      {
+       "label": "System diagram and data flow",
+       "note": "If it does not exist, drawing it is the first finding",
+       "tone": "a"
+      },
+      {
+       "label": "Cloud and AI bills, last 12 months",
+       "note": "They work out cost per customer and look for a line growing faster than revenue",
+       "tone": "a"
+      },
+      {
+       "label": "Uptime record and incident write-ups",
+       "note": "A written account, or postmortem, of the deleted table in month 9 reads as strength",
+       "tone": "a"
+      },
+      {
+       "sec": "Security"
+      },
+      {
+       "label": "SOC 2 report and latest penetration test",
+       "note": "They read the exceptions, and whether findings were fixed",
+       "tone": "b"
+      },
+      {
+       "label": "Who has access to production",
+       "note": "A short list, with a reason beside each name",
+       "tone": "b"
+      },
+      {
+       "sec": "Code and people"
+      },
+      {
+       "label": "Read access to the repository",
+       "note": "The history shows how many people really write the code and how often it ships",
+       "tone": "c"
+      },
+      {
+       "label": "Tests and the delivery pipeline",
+       "note": "Can a new engineer change something safely in week one?",
+       "tone": "c"
+      },
+      {
+       "label": "Known technical debt",
+       "note": "A list you wrote beats one they compile",
+       "tone": "d"
+      },
+      {
+       "sec": "Ownership"
+      },
+      {
+       "label": "IP assignment for every employee and contractor",
+       "note": "A missing signature from an early contractor can hold up the whole deal",
+       "tone": "d"
+      },
+      {
+       "label": "Open source license list",
+       "note": "The report from the licenses lesson",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "How the review runs",
+     "cap": "Example timing. Slow answers in week one are read as a finding in themselves",
+     "items": [
+      {
+       "when": "Week 0",
+       "h": "Offer signed",
+       "x": "Subject to due diligence. The clock starts",
+       "tone": "n"
+      },
+      {
+       "when": "Week 1",
+       "h": "Request list",
+       "x": "The documents go into a data room",
+       "tone": "a"
+      },
+      {
+       "when": "Week 2",
+       "h": "Interviews",
+       "x": "The reviewer talks to Priya and two engineers, without the founders",
+       "tone": "c"
+      },
+      {
+       "when": "Week 3",
+       "h": "Code and system review",
+       "x": "Read access to the repository and the cloud account",
+       "tone": "c"
+      },
+      {
+       "when": "Week 4",
+       "h": "Report",
+       "x": "Findings graded red, amber or green, each with a cost to fix",
+       "tone": "b"
+      },
+      {
+       "when": "After",
+       "h": "Terms",
+       "x": "Red findings change the price, add conditions or end the deal",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[data-room|data room]] is a shared folder where the company puts every document the reviewer asked for. The report that comes back is not a pass or a fail. It is a list of findings, each with a cost, and the investor uses it to set terms."
+    },
+    {
+     "t": "h",
+     "x": "What green and red look like"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Green and red, area by area",
+     "cap": "No company is green everywhere. A red you disclosed with a plan costs far less than one they found",
+     "corner": "Area",
+     "xlabel": "how a finding is graded",
+     "ylabel": "the five areas",
+     "xs": [
+      "Green",
+      "Red"
+     ],
+     "ys": [
+      "Architecture",
+      "Security",
+      "Team",
+      "Debt",
+      "Ownership"
+     ],
+     "cells": [
+      [
+       {
+        "x": "A simple design that matches the diagram, with known limits",
+        "tone": "good"
+       },
+       {
+        "x": "Nobody can say what breaks first at ten times the load",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "A current SOC 2 report, findings fixed, restores tested",
+        "tone": "good"
+       },
+       {
+        "x": "Shared admin logins, and keys pasted into the code",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "Every system has an owner and a cover",
+        "tone": "good"
+       },
+       {
+        "x": "One person holds the whole system in their head",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "A written list, ranked, with time set aside",
+        "tone": "good"
+       },
+       {
+        "x": "Releases have slowed and nobody can say why",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "Every contributor signed, every license listed",
+        "tone": "good"
+       },
+       {
+        "x": "Unsigned contractors, an unexplained copyleft package",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "One set of papers, two audiences",
+     "x": "The US bank regulators' 2023 guidance gives a bank 14 topics to check in a vendor, among them key personnel, information security, operational resilience, incident reporting and reliance on subcontractors. An investor's reviewer covers much of the same ground. The packet built for Harlow Regional Bank is half of the data room."
+    },
+    {
+     "t": "h",
+     "x": "Getting ready"
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Keep the diagram current",
+       "x": "One page of boxes, zones and data flows, with a date on it."
+      },
+      {
+       "h": "File the proofs",
+       "x": "The SOC 2 report, the last [[penetration-test|penetration test]] by hired attackers, a restore test, and a [[postmortem]] for each incident."
+      },
+      {
+       "h": "Collect the signatures",
+       "x": "An [[ip-assignment|IP assignment]] from everyone who ever wrote code for you, starting with the first contractor."
+      },
+      {
+       "h": "Run the license report",
+       "x": "Fix or explain every line that is not permissive."
+      },
+      {
+       "h": "Write the debt list",
+       "x": "The ten shortcuts that slow you most, the [[technical-debt|technical debt]], with a rough cost to fix each."
+      },
+      {
+       "h": "Rehearse",
+       "x": "Pay an outside engineer for two days to play the reviewer. Fix what they find."
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "A habit, not a sprint",
+     "x": "Everything on the list is something a well-run company already has. Ask today: if the request list arrived on Monday, which lines could we answer by Friday? The rest is this quarter's work, deal or no deal."
+    }
+   ],
+   "terms": [
+    "technical-due-diligence",
+    "data-room",
+    "ip-assignment",
+    "technical-debt",
+    "penetration-test",
+    "postmortem"
+   ],
+   "quiz": [
+    {
+     "q": "Suppose a contractor who wrote part of Quillbay's early client portal never signed an IP assignment. Where does this show up, and how serious is it?",
+     "choices": [
+      "Under team, and it is minor",
+      "Under ownership, and it can hold up the deal until the signature is obtained",
+      "Under debt, and it can be fixed by rewriting the code",
+      "It does not show up, because the contractor has left"
+     ],
+     "answer": 1,
+     "why": "The reviewer asks whether the company owns what it sells. Code written by someone who never assigned it is a red finding under ownership, and the cure is a signature, not a rewrite."
+    },
+    {
+     "q": "The reviewer asks for incident write-ups. Should Quillbay include the deleted table from month 9?",
+     "choices": [
+      "No, because it makes the team look careless",
+      "Only if the reviewer asks about it by name",
+      "No, because it happened too long ago",
+      "Yes. A clear postmortem with the fix shows a company that learns"
+     ],
+     "answer": 3,
+     "why": "Every company has incidents. A written account with the cause, the 50 minutes of downtime and what changed afterward is a green sign. An incident found in the logs that nobody mentioned is a red one."
+    },
+    {
+     "q": "In week two the reviewer asks to talk to engineers without the founders in the room. What are they checking?",
+     "choices": [
+      "Whether knowledge is spread across the team, and whether the story matches",
+      "Whether the engineers are paid enough",
+      "Whether the founders can code",
+      "Nothing. It is a courtesy"
+     ],
+     "answer": 0,
+     "why": "The team branch asks who knows what. If one person answers every question, that is key-person risk. If the engineers describe a different system from the diagram, that is a finding too."
+    },
+    {
+     "q": "Which of these is the worst finding under debt?",
+     "choices": [
+      "A ranked list of 40 items, with time set aside each month",
+      "An old module the team plans to replace next quarter",
+      "Releases have slowed for a year and nobody has a list of why",
+      "A few tests that run slowly"
+     ],
+     "answer": 2,
+     "why": "Reviewers expect debt. What they mark red is debt the company cannot see or explain. A long list with a plan is the green cell."
+    }
+   ],
+   "practice": "Make a folder called data room with five subfolders: architecture, security, team, debt, ownership. This week, put into each the one document you already have. Add a one-line note to each naming the most important document that is missing and who will produce it.",
+   "deeper": [
+    {
+     "label": "Interagency guidance on third-party relationships",
+     "url": "https://www.federalregister.gov/documents/2023/06/09/2023-12340/interagency-guidance-on-third-party-relationships-risk-management",
+     "x": "The 14 due diligence topics a bank checks in a vendor"
+    },
+    {
+     "label": "Technical Debt, by Martin Fowler",
+     "url": "https://martinfowler.com/bliki/TechnicalDebt.html",
+     "x": "The idea of interest on shortcuts, in two pages"
+    }
+   ]
+  },
+  {
+   "id": "s18-l4",
+   "big": "Each size of company has its own short list of technical decisions. Decide the one-way doors early, change the rest when a named trigger fires, and put off anything built for a size you have not reached.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Looking back from year 4, Maya can sort every technical choice Quillbay made into three piles: decided early and glad of it, changed when something broke, and wisely left alone. This lesson lays that hindsight out as a map, so you can use it as foresight."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Quillbay's triggers, and what each one decided",
+     "cap": "From the running example, in the order it happened. Red marks an event that forced a decision. Gold marks an early decision that paid off",
+     "items": [
+      {
+       "when": "Month 1",
+       "h": "Launch in January",
+       "x": "One app server, one managed database, one storage bucket. Documents are read inside the web request",
+       "tone": "a"
+      },
+      {
+       "when": "Month 3",
+       "h": "First customers, and the March slowdown",
+       "x": "5 firms and the first tax season. Requests piled up and the site timed out. Decision, that week: a background job and a job queue",
+       "tone": "d"
+      },
+      {
+       "when": "Month 9",
+       "h": "The deleted table",
+       "x": "A cleanup script ran against production. Point-in-time recovery, already in place, brought the data back with 4 minutes lost and 50 minutes down",
+       "tone": "c"
+      },
+      {
+       "when": "Month 14",
+       "h": "The first questionnaire",
+       "x": "A 40-person firm sent 180 questions, and a third could not be answered. Decision: start SOC 2",
+       "tone": "d"
+      },
+      {
+       "when": "Month 18",
+       "h": "Growing",
+       "x": "150 firms. Two servers, a read replica, staging, a pipeline, a 99.9% target",
+       "tone": "a"
+      },
+      {
+       "when": "Month 20",
+       "h": "The wrong total",
+       "x": "A prior-year figure slipped through. Decision: a cross-check, and the case joins the test set",
+       "tone": "d"
+      },
+      {
+       "when": "Year 3",
+       "h": "The injected invoice",
+       "x": "Hidden text in a PDF told the reader to tick every item. The reader has no tool that can change the checklist, so nothing happened",
+       "tone": "c"
+      },
+      {
+       "when": "Year 4",
+       "h": "At scale",
+       "x": "2,500 firms. Two zones, autoscaling, single sign-on, an on-call rotation",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The map"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "The system at each size",
+     "cap": "From the running example. Read across a row to watch one decision grow up",
+     "corner": "Part",
+     "xlabel": "Quillbay's three sizes",
+     "ylabel": "part of the system",
+     "xs": [
+      "First customers",
+      "Growing",
+      "At scale"
+     ],
+     "ys": [
+      "App servers",
+      "Database",
+      "Slow work",
+      "Added parts",
+      "Reliability"
+     ],
+     "cells": [
+      [
+       "One, on a small-team platform",
+       "Two behind a load balancer",
+       "6 to 40 with autoscaling, in two zones"
+      ],
+      [
+       "One managed Postgres",
+       "A read [[replica]]. Daily backups and [[point-in-time-recovery|point-in-time recovery]], in place by month 9",
+       "A primary and 2 replicas"
+      ],
+      [
+       "A background worker, since the first March",
+       "A queue with 3 workers, 12 in March",
+       "20 to 200 workers"
+      ],
+      [
+       "A mail service and the AI provider's API",
+       "Error tracking, uptime monitoring, staging, a delivery pipeline",
+       "A cache, a content delivery network, a search service"
+      ],
+      [
+       "No written target",
+       "A 99.9% target",
+       "A 99.95% target and an on-call rotation"
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Trust, people and money at each size",
+     "cap": "The highlighted row is the only one that never changed",
+     "corner": "Area",
+     "xlabel": "Quillbay's three sizes",
+     "ylabel": "area",
+     "xs": [
+      "First customers",
+      "Growing",
+      "At scale"
+     ],
+     "ys": [
+      "Security proof",
+      "Customer separation",
+      "Team",
+      "Revenue a month",
+      "Cloud and AI bills, normal month"
+     ],
+     "cells": [
+      [
+       "A short security page",
+       "SOC 2 Type I",
+       "SOC 2 Type II, a yearly penetration test, single sign-on"
+      ],
+      [
+       {
+        "x": "A tenant id on every row",
+        "tone": "d"
+       },
+       {
+        "x": "The same",
+        "tone": "d"
+       },
+       {
+        "x": "The same, plus own databases for the 30 largest firms",
+        "tone": "d"
+       }
+      ],
+      [
+       "2 founders, 1 contract engineer",
+       "6 people, 4 of them engineers",
+       "35 people, 22 of them engineers"
+      ],
+      [
+       "$1,600",
+       "$48,000",
+       "$800,000"
+      ],
+      [
+       "$150 and $90",
+       "$2,400 and $5,400",
+       "$48,000 and $90,000"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Two things stand out. The first column is short, and that was a decision, not neglect. And one row was settled on day one: how one firm's data is kept apart from another's. Every row carries a [[tenant]] id, a label saying which firm it belongs to. That is a [[one-way-door|one-way door]]. Microsoft's guidance on the choice notes that switching later is sometimes costly."
+    },
+    {
+     "t": "h",
+     "x": "What to put off"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three piles",
+     "cap": "The middle pile is the largest. Each item in it needs a trigger written beside it",
+     "cols": [
+      {
+       "h": "Decide early",
+       "x": "One-way doors",
+       "tone": "d",
+       "items": [
+        "How customers' data is kept apart",
+        "A mainstream, managed database",
+        "Backups, and one tested restore",
+        "Code, accounts and domain in the company's name",
+        "IP assignments signed"
+       ]
+      },
+      {
+       "h": "Decide at the trigger",
+       "x": "When an event or a number says so",
+       "tone": "c",
+       "items": [
+        "A [[queue]]: when slow work blocks requests",
+        "A second server: when one outage would cost a customer",
+        "[[soc-2|SOC 2]]: at the first questionnaire you cannot answer",
+        "[[sso|Single sign-on]]: when a buyer requires it",
+        "Replicas and a cache: when the database is the bottleneck"
+       ]
+      },
+      {
+       "h": "Put off",
+       "x": "Until a size you may never reach",
+       "tone": "n",
+       "items": [
+        "Many small services",
+        "Your own [[kubernetes|Kubernetes]] cluster",
+        "Splitting the database across machines",
+        "A second cloud region",
+        "Owning your own servers"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Late, but not too late",
+     "x": "The scaling module told both stories. Figma climbed one step at a time, from one Postgres database in 2020 to its first table split across machines in September 2023. Notion waited until its database was overloaded, and wrote that it should have moved sooner."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The boring default",
+     "x": "In the 2026 Stack Overflow Developer Survey, PostgreSQL was the most used database, named by 57.9% of respondents. Quillbay's managed [[postgres|Postgres]] is the common choice, which means engineers, tools and answers are easy to find at every size."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "A new technical choice comes up",
+     "cap": "Two questions sort almost everything. The last box is the one founders forget: write the trigger down",
+     "root": {
+      "h": "Is it hard to undo?",
+      "tone": "n",
+      "kids": [
+       {
+        "h": "Decide now, slowly",
+        "edge": "yes",
+        "x": "Options in writing and a decision record",
+        "tone": "d"
+       },
+       {
+        "h": "Does it hurt today?",
+        "edge": "no",
+        "tone": "n",
+        "kids": [
+         {
+          "h": "Do the smallest fix",
+          "edge": "yes",
+          "x": "Then look again",
+          "tone": "c"
+         },
+         {
+          "h": "Put it off",
+          "edge": "no",
+          "x": "Write the trigger and who watches it",
+          "tone": "a"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "table",
+     "head": [
+      "Put off",
+      "Trigger to write down",
+      "Who watches"
+     ],
+     "rows": [
+      [
+       "A job queue",
+       "Any request that waits on slow work",
+       "Lead engineer"
+      ],
+      [
+       "A read replica",
+       "The database is busy above an agreed level at peak",
+       "Lead engineer"
+      ],
+      [
+       "SOC 2",
+       "The first questionnaire you cannot answer",
+       "Founder"
+      ],
+      [
+       "Single sign-on",
+       "A buyer makes it a condition",
+       "Founder"
+      ],
+      [
+       "An on-call rotation",
+       "An uptime target is written into a contract",
+       "Lead engineer"
+      ],
+      [
+       "Own databases for big firms",
+       "A large customer asks, or one firm slows the rest",
+       "Both"
+      ]
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "List the decisions",
+       "x": "Start from the rows of Quillbay's map and add your own."
+      },
+      {
+       "h": "Mark the one-way doors",
+       "x": "Decide those this quarter, in writing."
+      },
+      {
+       "h": "Give every other row a trigger",
+       "x": "An event or a number, and the name of the person who watches it."
+      },
+      {
+       "h": "Read the map again at each new size",
+       "x": "Whenever customers or the team double."
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Which size is this for?",
+     "x": "Ask it of every proposal. If the answer is the size you are now or will be within a year, do it. If it is the size after next, write the trigger and move on. Notion's story is the other half: someone has to be watching the number."
+    }
+   ],
+   "terms": [
+    "one-way-door",
+    "tenant",
+    "postgres",
+    "queue",
+    "replica",
+    "soc-2",
+    "sso",
+    "kubernetes",
+    "point-in-time-recovery"
+   ],
+   "quiz": [
+    {
+     "q": "On the two maps, which decision did Quillbay settle at the start and never change?",
+     "choices": [
+      "The number of app servers",
+      "The uptime target",
+      "How customers' data is kept apart: a tenant id on every row",
+      "The security proof"
+     ],
+     "answer": 2,
+     "why": "Every other row changes from column to column. Customer separation reads \"the same\" across all three, with own databases added on top for the largest firms. It is the one-way door on the map."
+    },
+    {
+     "q": "In year 1 an advisor urges Quillbay to adopt Kubernetes \"so it is ready to scale\". Using the three piles, what is the answer?",
+     "choices": [
+      "Put it off. It serves a size Quillbay has not reached, and nothing hurts today",
+      "Adopt it now, because it is a one-way door",
+      "Adopt it at month 18",
+      "Ask the advisor to install it"
+     ],
+     "answer": 0,
+     "why": "Kubernetes sits in the put-off pile. It is not hard to adopt later, and at 5 firms nothing it solves is hurting. Being ready for scale is the size after next."
+    },
+    {
+     "q": "Quillbay's database is far from its limit at peak and growing slowly. Priya wants to add a read replica now. What is the best response?",
+     "choices": [
+      "Add it now to be safe",
+      "Refuse, because replicas are for large companies",
+      "Move to a different kind of database",
+      "Agree on the level at peak that will trigger the work, and write down who watches it"
+     ],
+     "answer": 3,
+     "why": "A replica is easy to add and nothing hurts today, so the tree ends at put it off with a written trigger. Notion's story is the warning against putting it off without anyone watching."
+    },
+    {
+     "q": "What do the three red items on the timeline have in common?",
+     "choices": [
+      "Each was planned a year ahead",
+      "Each was a specific event that triggered one decision",
+      "Each was caused by too few engineers",
+      "Each needed a new vendor"
+     ],
+     "answer": 1,
+     "why": "The slowdown, the questionnaire and the wrong total were events, and each produced one change that was not needed before it. The deleted table and the injected invoice are the opposite case: safeguards chosen early that paid off."
+    }
+   ],
+   "practice": "Draw a three-column map for your own company: now, at ten times the customers, at a hundred times. Fill in five rows: servers, database, security proof, customer separation, team. Circle anything in the first column that belongs to a later size, and write a trigger beside every empty cell in the second.",
+   "deeper": [
+    {
+     "label": "How Figma's databases team lived to tell the scale",
+     "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
+     "x": "One database, then replicas, then a split, then sharding"
+    },
+    {
+     "label": "Sharding Postgres at Notion",
+     "url": "https://www.notion.com/blog/sharding-postgres-at-notion",
+     "x": "What waiting too long cost, in the team's own words"
+    },
+    {
+     "label": "Multi-tenant SaaS database tenancy patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/saas-tenancy-app-design-patterns",
+     "x": "Microsoft's comparison of the ways to keep customers apart"
+    }
+   ]
+  }
+ ]
+}

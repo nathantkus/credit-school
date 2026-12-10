@@ -1,0 +1,2498 @@
+{
+ "id": "s11",
+ "viz": {
+  "kind": "flow",
+  "title": "From a slow page to a plan",
+  "cap": "Find what is full, apply the standard move for that part, then turn the whole thing into arithmetic",
+  "nodes": [
+   {
+    "h": "Find the bottleneck",
+    "x": "Lesson 1: measure before changing anything",
+    "tone": "n"
+   },
+   {
+    "h": "App servers",
+    "x": "Lesson 2: bigger machines or more of them",
+    "tone": "a"
+   },
+   {
+    "h": "The database",
+    "x": "Lesson 3: the ladder, cheapest rung first",
+    "tone": "d"
+   },
+   {
+    "h": "Spikes",
+    "x": "Lesson 4: queues, limits and the busy season",
+    "tone": "c"
+   },
+   {
+    "h": "The arithmetic",
+    "x": "Lesson 5: users to servers to dollars",
+    "tone": "b"
+   },
+   {
+    "h": "Real companies",
+    "x": "Lesson 6: nine accounts and one pattern",
+    "tone": "n"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s11-l1",
+   "big": "A system is only as fast as its narrowest part. Measure before you change anything, find the one resource that is full, fix that, and measure again. Speeding up anything else changes nothing.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay's pages are slow at 4 pm. Ben says buy bigger servers. Priya says rewrite the upload code. Neither has looked yet. Scaling starts with four measurements, and they usually point somewhere nobody guessed."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Four words for one slow afternoon",
+     "cap": "Example readings. Load is above throughput, so work is piling up somewhere",
+     "items": [
+      {
+       "v": "50 a second",
+       "label": "Load",
+       "note": "The work arriving",
+       "tone": "b"
+      },
+      {
+       "v": "40 a second",
+       "label": "Throughput",
+       "note": "The work getting done",
+       "tone": "a"
+      },
+      {
+       "v": "4 s",
+       "label": "Latency",
+       "note": "How long one request takes, and rising",
+       "tone": "d"
+      },
+      {
+       "v": "100%",
+       "label": "Saturation",
+       "note": "How full the fullest part is: here, the database",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[load|Load]] is what arrives. [[throughput|Throughput]] is what gets done. [[latency|Latency]] is how long each request takes. [[saturation|Saturation]] is how close a part is to full. When load is above throughput a line forms, and the part with the line in front of it is the [[bottleneck]]."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "What each part can handle, in requests a second",
+     "cap": "Example. The dashed line is the load. Only one part falls short of it, and that part sets the pace for the whole system",
+     "fmt": "num",
+     "ref": {
+      "v": 50,
+      "label": "Load arriving"
+     },
+     "items": [
+      {
+       "label": "Load balancer",
+       "v": 200,
+       "tone": "n"
+      },
+      {
+       "label": "App servers, two of them",
+       "v": 120,
+       "tone": "n"
+      },
+      {
+       "label": "Database",
+       "v": 40,
+       "tone": "d"
+      },
+      {
+       "label": "File storage",
+       "v": 150,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Only the narrowest part matters",
+     "x": "Doubling the app servers here changes nothing. The database still finishes 40 a second. Money and effort spent anywhere but the bottleneck are wasted."
+    },
+    {
+     "t": "h",
+     "x": "Why full means slow"
+    },
+    {
+     "t": "p",
+     "x": "Response time does not rise in a straight line as a part fills up. It bends upward sharply. A rough rule for one resource: the time taken equals the work time divided by the share of capacity still free."
+    },
+    {
+     "t": "calc",
+     "title": "How busy against how slow",
+     "x": "A rough waiting-line rule for one resource. Slide the busy share toward 100%",
+     "inputs": [
+      {
+       "id": "work",
+       "label": "Time the work itself takes",
+       "v": 100,
+       "fmt": "ms",
+       "min": 10,
+       "max": 500,
+       "step": 10
+      },
+      {
+       "id": "busy",
+       "label": "Share of capacity in use",
+       "v": 0.8,
+       "fmt": "pct0",
+       "min": 0.1,
+       "max": 0.98,
+       "step": 0.01
+      }
+     ],
+     "outs": [
+      {
+       "id": "total",
+       "label": "Time a request takes",
+       "f": "work / (1 - busy)",
+       "fmt": "ms",
+       "expect": 500,
+       "key": true
+      },
+      {
+       "label": "Of which, waiting in line",
+       "f": "total - work",
+       "fmt": "ms",
+       "expect": 400
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "The same rule as a curve",
+     "cap": "Example for work that takes 100 ms. Past about 80% busy, each extra point costs more than the one before",
+     "x": [
+      "10%",
+      "20%",
+      "30%",
+      "40%",
+      "50%",
+      "60%",
+      "70%",
+      "80%",
+      "90%"
+     ],
+     "xname": "Share of capacity in use",
+     "series": [
+      {
+       "name": "Time a request takes",
+       "tone": "a",
+       "vals": [
+        111,
+        125,
+        143,
+        167,
+        200,
+        250,
+        333,
+        500,
+        1000
+       ]
+      }
+     ],
+     "fmt": "ms"
+    },
+    {
+     "t": "h",
+     "x": "Where the time goes inside one request"
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "One client page, 1.8 seconds",
+     "cap": "Example trace. Forty of the 41 database questions were one for each document on the list, a common mistake with a known fix",
+     "fmt": "ms",
+     "items": [
+      {
+       "label": "Check the login",
+       "v": 15,
+       "kind": "start"
+      },
+      {
+       "label": "Load the client",
+       "v": 35,
+       "kind": "add"
+      },
+      {
+       "label": "List documents, 41 queries",
+       "v": 1640,
+       "kind": "add"
+      },
+      {
+       "label": "Fetch previews",
+       "v": 70,
+       "kind": "add"
+      },
+      {
+       "label": "Build the page",
+       "v": 40,
+       "kind": "add"
+      },
+      {
+       "label": "Whole request",
+       "v": 1800,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[trace]], the recorded path of one request, is how engineers find a bottleneck inside a single page. This one shows the [[n-plus-one|N+1 query problem]]: one question to get the list, then one more for every item on it. The fix is one question in place of 41. No new server would have helped."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "Measure, fix one thing, measure again",
+     "cap": "After each fix a different part is the narrowest, so the loop never quite ends",
+     "center": "The bottleneck moves",
+     "nodes": [
+      {
+       "h": "Measure",
+       "x": "Load, throughput, latency, saturation"
+      },
+      {
+       "h": "Find the full part",
+       "x": "The one with a line in front"
+      },
+      {
+       "h": "Fix that one part",
+       "x": "The cheapest fix first"
+      },
+      {
+       "h": "Measure again",
+       "x": "A new part is now the narrowest"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Measured to the hundredth of a millisecond",
+     "x": "Stack Overflow published its numbers for one day, February 9, 2016: 209 million requests, with question pages built in 22.71 ms on average. A team can quote figures like that only if it times every step of every request, all day."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions before any scaling spend",
+     "x": "When someone proposes bigger servers, a rewrite or a new database, ask: what did you measure? Which part is full? After this fix, what will the next bottleneck be, and how far away is it? A [[load-test|load test]], pretend traffic sent at a copy of the system, answers the third before customers do."
+    }
+   ],
+   "terms": [
+    "load",
+    "throughput",
+    "latency",
+    "saturation",
+    "bottleneck",
+    "trace",
+    "n-plus-one",
+    "load-test"
+   ],
+   "quiz": [
+    {
+     "q": "In the bar figure, the load is 50 requests a second and the database can handle 40. Quillbay doubles its app servers. What happens to throughput?",
+     "choices": [
+      "It doubles",
+      "It rises to 50",
+      "It stays at 40",
+      "It falls, because more servers add overhead"
+     ],
+     "answer": 2,
+     "why": "The database is the narrowest part, so it sets the pace. More app servers only deliver requests to the database's waiting line faster."
+    },
+    {
+     "q": "A database is 50% busy and requests take 200 ms. By the rough rule in this lesson, what happens at 90% busy?",
+     "choices": [
+      "About 1,000 ms, five times slower",
+      "About 360 ms, in step with the extra load",
+      "About 220 ms, slightly slower",
+      "It stops answering"
+     ],
+     "answer": 0,
+     "why": "Time taken is the work time divided by the share still free. Work of 100 ms over 0.5 free is 200 ms, and over 0.1 free is 1,000 ms. The curve bends, which is why teams stop well short of full."
+    },
+    {
+     "q": "The waterfall shows a page that takes 1.8 seconds. Where should the engineer look first?",
+     "choices": [
+      "The login check",
+      "Building the page",
+      "Fetching previews",
+      "The 41 database questions"
+     ],
+     "answer": 3,
+     "why": "That one step is 1,640 of the 1,800 ms. Making every other step instant would save under a tenth of the time."
+    },
+    {
+     "q": "Priya fixes the slow database and it can now handle 300 requests a second. Pages are fast for a month, then slow down again at higher load. What is the right reading?",
+     "choices": [
+      "The fix did not work",
+      "A different part is now the bottleneck, so measure again",
+      "The database needs fixing a second time",
+      "Slowdowns at higher load cannot be avoided"
+     ],
+     "answer": 1,
+     "why": "In the bar figure the app servers handle 120, so they became the narrowest part once the database was fixed. The bottleneck moves. Assuming it is the same part again is guessing."
+    }
+   ],
+   "practice": "Pick the slowest page in your own product. Ask your engineer for a trace of one request to it and write down the three longest steps and their times. Then ask which resource in the whole system is closest to full on a busy day.",
+   "deeper": [
+    {
+     "label": "Napkin math: measured speeds and costs",
+     "url": "https://github.com/sirupsen/napkin-math",
+     "x": "How long common operations really take, measured in late 2026"
+    }
+   ]
+  },
+  {
+   "id": "s11-l2",
+   "big": "There are two ways to handle more load: a bigger machine or more machines. Bigger is simpler and has a ceiling. More has no ceiling, but it only works if no server remembers anything on its own.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Once you know the app servers are the bottleneck, there are exactly two moves. [[vertical-scaling|Scaling up]] means renting a bigger machine. [[horizontal-scaling|Scaling out]] means renting more machines of the same size and sharing the work between them."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Up or out",
+     "cap": "Most teams scale up first because it is one setting, then go to two machines for safety before they need them for load",
+     "cols": [
+      {
+       "h": "Scale up: a bigger machine",
+       "tone": "b",
+       "items": [
+        "Change one setting and restart",
+        "No change to the code",
+        "Ends at the largest machine on offer",
+        "Still one machine: if it stops, everything stops"
+       ]
+      },
+      {
+       "h": "Scale out: more machines",
+       "tone": "a",
+       "items": [
+        "Add servers behind a load balancer",
+        "No ceiling",
+        "Losing one server is survivable",
+        "Works only if the servers are stateless"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "The price of both moves",
+     "cap": "Amazon list prices for a month, read December 2026. Twice the machine costs twice the money, so the two moves cost the same. Only one of them survives a failure",
+     "fmt": "usd2",
+     "items": [
+      {
+       "label": "One machine, 8 GB of memory",
+       "v": 73.58,
+       "tone": "n"
+      },
+      {
+       "label": "One machine twice the size, 16 GB",
+       "v": 147.17,
+       "tone": "b"
+      },
+      {
+       "label": "Two machines of 8 GB",
+       "v": 147.16,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What makes scaling out possible"
+    },
+    {
+     "t": "p",
+     "x": "A [[load-balancer|load balancer]] is the front door. It receives every request and hands it to one of several identical servers, skipping any that have stopped answering. For that to work, any server must be able to answer any request. A server that keeps nothing between requests is called [[stateless]]."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Quillbay at its growing size: two servers, nothing kept on either",
+     "cap": "Everything that must last sits in the shared database, so either server can be removed at any moment",
+     "zones": [
+      {
+       "h": "Users",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 2,
+       "tone": "n"
+      },
+      {
+       "h": "Quillbay's cloud",
+       "col": 2,
+       "row": 1,
+       "w": 3,
+       "hgt": 2,
+       "tone": "a"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "br",
+       "h": "Browsers",
+       "x": "Each holds a login cookie",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "x": "Picks a healthy server",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "a1",
+       "h": "App server 1",
+       "x": "Same code, no memory of users",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "a2",
+       "h": "App server 2",
+       "x": "Same code, no memory of users",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Data and login sessions",
+       "col": 4,
+       "row": 1,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "br",
+       "to": "lb",
+       "label": "HTTPS"
+      },
+      {
+       "from": "lb",
+       "to": "a1"
+      },
+      {
+       "from": "lb",
+       "to": "a2"
+      },
+      {
+       "from": "a1",
+       "to": "db",
+       "label": "queries"
+      },
+      {
+       "from": "a2",
+       "to": "db",
+       "label": "queries"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The classic trap: sessions"
+    },
+    {
+     "t": "p",
+     "x": "A [[session]] is how a product remembers you are logged in, tracked by a [[cookie]], a small token the browser sends with each request. If server 1 keeps sessions in its own memory, a user sent to server 2 on the next click looks like a stranger and is logged out. The fix is to keep sessions in a shared place every server can read."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Logged in on one server, recognized by the other",
+     "cap": "Server 2 never saw the login. It can still answer, because the memory lives in the shared store",
+     "actors": [
+      {
+       "id": "b",
+       "h": "Browser",
+       "tone": "n"
+      },
+      {
+       "id": "lb",
+       "h": "Load balancer",
+       "tone": "c"
+      },
+      {
+       "id": "s1",
+       "h": "Server 1",
+       "tone": "a"
+      },
+      {
+       "id": "s2",
+       "h": "Server 2",
+       "tone": "a"
+      },
+      {
+       "id": "st",
+       "h": "Shared store",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "b",
+       "to": "lb",
+       "x": "Log in"
+      },
+      {
+       "from": "lb",
+       "to": "s1",
+       "x": "Passes it to server 1"
+      },
+      {
+       "from": "s1",
+       "to": "st",
+       "x": "Save session 8f3a for this user"
+      },
+      {
+       "from": "s1",
+       "to": "b",
+       "x": "Cookie: session 8f3a",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "to": "lb",
+       "x": "Next click, with the cookie"
+      },
+      {
+       "from": "lb",
+       "to": "s2",
+       "x": "Passes it to server 2 this time"
+      },
+      {
+       "from": "s2",
+       "to": "st",
+       "x": "Who holds 8f3a?"
+      },
+      {
+       "from": "st",
+       "to": "s2",
+       "x": "A staff user at Alder & Finch",
+       "dash": true
+      },
+      {
+       "from": "s2",
+       "to": "b",
+       "x": "Here is the page",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Autoscaling"
+    },
+    {
+     "t": "p",
+     "x": "[[autoscaling|Autoscaling]] adds servers automatically when load rises and removes them when it falls, between a floor and a ceiling you set. You pay for the peak only while it lasts. It takes minutes to react, so it suits a busy afternoon and not a sudden rush at 9:00 sharp."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Servers running through one March day",
+     "cap": "Example at Quillbay's largest size, with a floor of 6 and a ceiling of 40. The floor stays on all night",
+     "cats": [
+      "6 am",
+      "8 am",
+      "10 am",
+      "Noon",
+      "2 pm",
+      "4 pm",
+      "6 pm",
+      "9 pm"
+     ],
+     "xname": "Time of day",
+     "series": [
+      {
+       "name": "Servers running",
+       "tone": "a",
+       "vals": [
+        6,
+        6,
+        14,
+        20,
+        17,
+        12,
+        6,
+        6
+       ]
+      }
+     ],
+     "fmt": "num",
+     "ref": {
+      "v": 40,
+      "label": "Ceiling"
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The first reason for a second machine",
+     "x": "Reliability, not load, usually comes first. As of December 2026, Amazon commits to 99.5% monthly uptime for a single rented server and 99.99% at what it calls Region level. One machine can be down 3.6 hours in a month and still be inside its promise."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Stateless is a habit, not a feature",
+     "x": "Anything a server writes to its own disk or memory, such as uploaded files, sessions or a half-finished job, pins users to that one server. That is cheap to avoid on day one and slow to remove in year three."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "One test question",
+     "x": "Scale up while it is one setting. Go to two machines when customers need you to stay up. Then ask: can any server be switched off right now without a single user noticing? If the answer is yes, adding the tenth server is as easy as adding the second."
+    }
+   ],
+   "terms": [
+    "vertical-scaling",
+    "horizontal-scaling",
+    "stateless",
+    "load-balancer",
+    "session",
+    "cookie",
+    "autoscaling"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay adds a second app server. That afternoon, staff report being logged out at random, sometimes twice in ten minutes. What is the most likely cause?",
+     "choices": [
+      "The new server is too small",
+      "Sessions are kept in each server's own memory",
+      "The load balancer is overloaded",
+      "The database is full"
+     ],
+     "answer": 1,
+     "why": "A user who logs in on one server and is then sent to the other looks like a stranger there. Random logouts straight after going from one server to two is the classic sign. The cure is a shared session store."
+    },
+    {
+     "q": "In the price figure, one 16 GB machine and two 8 GB machines cost the same. Quillbay's customers have started asking about uptime. Which should it choose?",
+     "choices": [
+      "The single large machine, because it is simpler",
+      "Either, since the cost is equal",
+      "Neither, until load requires it",
+      "The two smaller machines, because one can fail and the product stays up"
+     ],
+     "answer": 3,
+     "why": "At equal cost and equal total size, the pair has no single point of failure. The single machine is simpler, which matters most when nobody is asking about uptime yet."
+    },
+    {
+     "q": "Every weekday at 9:00 sharp, a large firm's 400 staff open Quillbay within the same minute. Autoscaling takes about five minutes to add servers. What protects those users?",
+     "choices": [
+      "Servers already running before 9:00, set by the floor or a schedule",
+      "Autoscaling, since it reacts to load",
+      "A larger database",
+      "A longer session timeout"
+     ],
+     "answer": 0,
+     "why": "Autoscaling reacts after the load has arrived, so the first minutes of a sudden rush land on whatever is already running. A known daily rush is handled by raising the floor ahead of it."
+    },
+    {
+     "q": "With its first customers Quillbay sees under one request a second. The contract engineer proposes a week of work to set up autoscaling across six servers. What is the right call?",
+     "choices": [
+      "Approve it, so the system is ready for growth",
+      "Approve half: three servers",
+      "Decline: one modest server is nearly idle, and the week is better spent on the product",
+      "Decline, and move to a bigger machine in its place"
+     ],
+     "answer": 2,
+     "why": "Nothing is full, so there is no bottleneck to relieve. The time to add a second server is when customers need the uptime, and the time to autoscale is when load swings enough to pay for it."
+    }
+   ],
+   "practice": "Ask your engineer the test question from this lesson: can any one of our servers be switched off right now without a user noticing? If the answer is no, write down what that server holds that the others do not.",
+   "deeper": [
+    {
+     "label": "Amazon EC2 on-demand pricing",
+     "url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+     "x": "The list prices behind the price figure"
+    },
+    {
+     "label": "Amazon EC2 service level agreement",
+     "url": "https://aws.amazon.com/compute/sla/",
+     "x": "The single-machine and Region-level commitments, with their exact conditions"
+    }
+   ]
+  },
+  {
+   "id": "s11-l3",
+   "big": "App servers are easy to multiply because they hold nothing. The database holds everything, so it scales in a fixed order of moves, cheapest first. Sharding is the last rung, and good teams delay it for years.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Adding an app server takes a minute because servers are interchangeable. The database is the opposite. There is one true copy of every customer's data, every write must reach it, and a wrong change to it is hard to undo. That is why scaling stories are mostly database stories."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Why one is easy and one is hard",
+     "cap": "The left column can be bought. The right column has to be engineered",
+     "cols": [
+      {
+       "h": "App servers",
+       "tone": "a",
+       "items": [
+        "Hold nothing between requests",
+        "Any one can be thrown away",
+        "Adding one takes minutes",
+        "A mistake is fixed by going back a version"
+       ]
+      },
+      {
+       "h": "The database",
+       "tone": "d",
+       "items": [
+        "Holds everything that must last",
+        "Has one copy that takes every write",
+        "Moving it takes months of careful work",
+        "A mistake can lose data for good"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The ladder"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "The usual order of moves",
+     "cap": "Each rung buys time. Most products never need the bottom two",
+     "top": "Do first: cheap and easy to undo",
+     "bottom": "Do last: costly and permanent",
+     "layers": [
+      {
+       "h": "1. Fix the slow queries",
+       "x": "Add a missing index. Ask one question in place of 41",
+       "tone": "a"
+      },
+      {
+       "h": "2. Rent a bigger database machine",
+       "x": "One setting. No code changes",
+       "tone": "a"
+      },
+      {
+       "h": "3. Share connections",
+       "x": "A pool, so servers queue for the database and do not swamp it",
+       "tone": "b"
+      },
+      {
+       "h": "4. Cache",
+       "x": "Keep ready answers so most reads never reach the database",
+       "tone": "b"
+      },
+      {
+       "h": "5. Read replicas",
+       "x": "Live copies answer reads. The main database keeps the writes",
+       "tone": "c"
+      },
+      {
+       "h": "6. Split by subject",
+       "x": "Move a group of tables, or the biggest customers, to a database of their own",
+       "tone": "c"
+      },
+      {
+       "h": "7. Shard",
+       "x": "Cut one table across many databases. The last resort",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Rungs 1 and 2 need no new ideas. A [[database-index|database index]] is a lookup structure, like the index of a book, that saves the database from reading every row. A bigger machine is one setting. Each rung below them adds a moving part."
+    },
+    {
+     "t": "h",
+     "x": "Connections run out first"
+    },
+    {
+     "t": "p",
+     "x": "A database can hold only so many open lines, called connections, at once. Each app server keeps a [[connection-pool|connection pool]], a fixed set of lines its requests borrow and return. Scale out the servers and the pools multiply. The database can refuse new lines while its processor is half idle."
+    },
+    {
+     "t": "calc",
+     "title": "Servers times pool, against the database's limit",
+     "x": "Example. Quillbay's autoscaler adds app servers in March, and each one brings its own pool",
+     "inputs": [
+      {
+       "id": "servers",
+       "label": "App servers running",
+       "v": 40,
+       "fmt": "num",
+       "min": 2,
+       "max": 60,
+       "step": 1
+      },
+      {
+       "id": "pool",
+       "label": "Connections each server keeps open",
+       "v": 20,
+       "fmt": "num",
+       "min": 5,
+       "max": 50,
+       "step": 5
+      },
+      {
+       "id": "limit",
+       "label": "Connections the database allows",
+       "v": 500,
+       "fmt": "num",
+       "min": 100,
+       "max": 2000,
+       "step": 50
+      }
+     ],
+     "outs": [
+      {
+       "id": "wanted",
+       "label": "Connections the servers ask for",
+       "f": "servers * pool",
+       "fmt": "num",
+       "expect": 800
+      },
+      {
+       "label": "Share of the limit",
+       "f": "wanted / limit",
+       "fmt": "pct0",
+       "expect": 1.6,
+       "key": true,
+       "test": {
+        "op": "<=",
+        "v": 1,
+        "pass": "Fits inside the limit",
+        "fail": "The database refuses the extra connections"
+       }
+      },
+      {
+       "label": "Servers that fit inside the limit",
+       "f": "floor(limit / pool)",
+       "fmt": "num",
+       "expect": 25
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Reads spread out, writes stay in one place",
+     "cap": "Quillbay at scale. A replica runs a moment behind the primary, so a change you just saved may not show on the very next read",
+     "nodes": [
+      {
+       "id": "app",
+       "h": "App servers",
+       "x": "6 to 40 of them",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "ca",
+       "h": "Cache",
+       "x": "Ready answers, asked first",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "pr",
+       "h": "Primary database",
+       "x": "Takes every write",
+       "col": 2,
+       "row": 2,
+       "tone": "d"
+      },
+      {
+       "id": "rp",
+       "h": "Two read replicas",
+       "x": "Live copies that answer reads",
+       "col": 2,
+       "row": 3,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "app",
+       "to": "ca",
+       "label": "asks first"
+      },
+      {
+       "from": "app",
+       "to": "pr",
+       "label": "writes"
+      },
+      {
+       "from": "app",
+       "to": "rp",
+       "label": "reads"
+      },
+      {
+       "from": "pr",
+       "to": "rp",
+       "label": "copies",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[replica]] follows the primary, the one database that takes every write, a moment behind. Most reads do not mind. A user who saves a form and reloads at once might see the old value, so reads like that are sent to the primary. A [[cache]] makes the same trade: faster answers that can be slightly out of date."
+    },
+    {
+     "t": "h",
+     "x": "Splitting the data"
+    },
+    {
+     "t": "p",
+     "x": "[[partitioning|Partitioning]] splits one very large table into pieces inside the same database. A [[shard]] is one of several separate databases that each hold a slice of the customers. Quillbay takes a middle path."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Three ways to cut data into pieces",
+     "cap": "Partitioning keeps one database. With shards, every query must first work out which database to ask",
+     "rows": [
+      {
+       "h": "Partitioning",
+       "x": "One database. The documents table cut by month",
+       "chips": [
+        {
+         "x": "Jan",
+         "tone": "n"
+        },
+        {
+         "x": "Feb",
+         "tone": "n"
+        },
+        {
+         "x": "Mar",
+         "tone": "d",
+         "sub": "busiest"
+        },
+        {
+         "x": "Apr",
+         "tone": "n"
+        },
+        {
+         "x": "May",
+         "tone": "n"
+        },
+        {
+         "x": "Jun",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Sharding",
+       "x": "Many databases. Each firm lives on exactly one",
+       "chips": [
+        {
+         "x": "Database 1",
+         "tone": "b",
+         "sub": "firms 1 to 800"
+        },
+        {
+         "x": "Database 2",
+         "tone": "b",
+         "sub": "firms 801 to 1,600"
+        },
+        {
+         "x": "Database 3",
+         "tone": "b",
+         "sub": "firms 1,601 to 2,500"
+        }
+       ]
+      },
+      {
+       "h": "Quillbay at scale",
+       "x": "Split by customer size",
+       "chips": [
+        {
+         "x": "Shared database",
+         "tone": "a",
+         "sub": "2,470 firms"
+        },
+        {
+         "x": "30 own databases",
+         "tone": "c",
+         "sub": "the largest firms"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Figma's database, 2020 to 2023",
+     "cap": "From Figma's own account of March 2024. Its database stack grew almost 100 times between 2020 and 2024, and sharding came last",
+     "items": [
+      {
+       "when": "2020",
+       "h": "One database",
+       "x": "A single database on the largest machine Amazon rents. The database is Postgres, a widely used one",
+       "tone": "a"
+      },
+      {
+       "when": "By end of 2022",
+       "h": "Cache, replicas, splits",
+       "x": "Caching, read replicas and about a dozen databases split by subject",
+       "tone": "b"
+      },
+      {
+       "when": "Sept 2023",
+       "h": "First sharded table",
+       "x": "About nine months of work, and about ten seconds of partial downtime at the switch",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Notion: start the next rung early",
+     "x": "Notion split its one [[postgres|Postgres]] database into 480 slices, called logical shards, spread over 32 databases in early 2021, with five minutes of planned downtime. Its own lesson, written in October 2021, was that it should have started sooner. Routine database upkeep had begun to stall, and by then the easier ways to move the data were ruled out."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Where are we on the ladder?",
+     "x": "Ask which rung you are on and what the cheapest rung left is. Then ask which health numbers would warn you, a year ahead, that the next rung is coming. Climbing early and calmly is cheap. Climbing during an outage is not."
+    }
+   ],
+   "terms": [
+    "connection-pool",
+    "replica",
+    "cache",
+    "partitioning",
+    "shard",
+    "database-index",
+    "postgres"
+   ],
+   "quiz": [
+    {
+     "q": "In March the autoscaler takes Quillbay to 40 app servers and users start seeing errors that say \"too many connections\". The database processor is only half busy. What is the cause?",
+     "choices": [
+      "The database machine is too small",
+      "The app servers are too slow",
+      "Each server opened its own pool, and together they passed the database's limit",
+      "The cache is empty"
+     ],
+     "answer": 2,
+     "why": "Forty servers with 20 connections each ask for 800 against a limit of 500. The limit is on open lines, not on work, so the processor can be idle while the door is shut. A bigger machine fixes the wrong thing."
+    },
+    {
+     "q": "An accountant changes a client's phone number, the page reloads, and the old number shows. A second reload shows the new one. What is the most likely explanation?",
+     "choices": [
+      "The read came from a replica that was a moment behind",
+      "The write failed the first time",
+      "The browser is broken",
+      "The database lost the change and then found it"
+     ],
+     "answer": 0,
+     "why": "The write went to the primary and the first read went to a replica that had not caught up. Nothing was lost. The usual fix is to send a user's reads to the primary for a moment after they write."
+    },
+    {
+     "q": "At 150 firms, Quillbay's database processor reaches 70% at the daily peak. An engineer proposes sharding. What do you ask first?",
+     "choices": [
+      "How many shards are planned",
+      "Whether the provider supports sharding",
+      "How soon it can be done",
+      "Which cheaper rungs have been tried: slow queries, a bigger machine, a cache, a replica"
+     ],
+     "answer": 3,
+     "why": "Sharding is the last rung because it is costly and permanent. Figma was still on one database in 2020 and did not ship a sharded table until September 2023. Each cheaper rung buys years."
+    },
+    {
+     "q": "On the Figma timeline, roughly how long passed between one database on the largest machine and the first sharded table?",
+     "choices": [
+      "About nine months",
+      "About three years",
+      "About ten seconds",
+      "About ten years"
+     ],
+     "answer": 1,
+     "why": "From 2020 to September 2023. Nine months was the work on the sharded table alone, and ten seconds was the partial downtime at the switch. The earlier rungs carried the company for years."
+    }
+   ],
+   "practice": "Ask your engineer where your product is on the seven rung ladder today, and what the database's busiest hour looks like: processor use, open connections against the limit, and the slowest common query.",
+   "deeper": [
+    {
+     "label": "Figma: how the databases team lived to tell the scale",
+     "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/",
+     "x": "The whole ladder, climbed over four years"
+    },
+    {
+     "label": "Notion: sharding Postgres",
+     "url": "https://www.notion.com/blog/sharding-postgres-at-notion",
+     "x": "Why they wished they had started sooner"
+    }
+   ]
+  },
+  {
+   "id": "s11-l4",
+   "big": "You cannot buy servers for every spike, and you do not have to. Let work wait in a line, tell senders to slow down, and move what can wait to quiet hours. Then plan the busy season as arithmetic.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In Quillbay's first March, every upload was read by the AI model inside the web request, while the user waited. Document volume went to four times normal, requests piled up behind slow reads, and the site timed out for everyone. There was not too much work. It all had to happen at once."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The March slowdown, before and after",
+     "cap": "The fix was a job queue. It moved the spike from the website, where it hurts, to a waiting line, where it does not",
+     "cols": [
+      {
+       "h": "Before: read inside the request",
+       "tone": "d",
+       "items": [
+        "The user waits for each read to finish",
+        "Every slow read holds a server busy",
+        "A rush of uploads stalls every page",
+        "A failed read loses the upload"
+       ]
+      },
+      {
+       "h": "After: a queue and workers",
+       "tone": "a",
+       "items": [
+        "The upload returns at once",
+        "Reading happens in the background",
+        "A rush makes the line longer, not the site slower",
+        "A failed read is tried again"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[queue]] is a waiting line for work, and a [[worker]] is a program that takes jobs from it one at a time. The APIs module built this one. Here the question is how it behaves in a rush, in a later March at the growing size. The line absorbs a spike. It cannot hide a shortage forever."
+    },
+    {
+     "t": "calc",
+     "title": "A 20 minute rush on a March evening",
+     "x": "Example at the growing size, where Quillbay runs 12 workers in March and 3 in other months",
+     "inputs": [
+      {
+       "id": "workers",
+       "label": "Workers",
+       "v": 12,
+       "fmt": "num",
+       "min": 10,
+       "max": 40,
+       "step": 1
+      },
+      {
+       "id": "secs",
+       "label": "Seconds to read one document",
+       "v": 8,
+       "fmt": "num",
+       "hint": "Example"
+      },
+      {
+       "id": "normal",
+       "label": "Documents arriving a minute on a March working day",
+       "v": 70,
+       "fmt": "num",
+       "hint": "720,000 in March over 22 working days of 8 hours is about 68"
+      },
+      {
+       "id": "rush",
+       "label": "Documents arriving a minute in the rush",
+       "v": 150,
+       "fmt": "num",
+       "min": 70,
+       "max": 400,
+       "step": 10
+      },
+      {
+       "id": "mins",
+       "label": "Length of the rush in minutes",
+       "v": 20,
+       "fmt": "num",
+       "min": 5,
+       "max": 60,
+       "step": 5
+      }
+     ],
+     "outs": [
+      {
+       "id": "cap",
+       "label": "Documents the workers finish a minute",
+       "f": "workers * 60 / secs",
+       "fmt": "num",
+       "expect": 90
+      },
+      {
+       "id": "spare",
+       "label": "Spare capacity a minute, outside the rush",
+       "f": "cap - normal",
+       "fmt": "num",
+       "expect": 20,
+       "test": {
+        "op": ">",
+        "v": 0,
+        "pass": "The line will drain",
+        "fail": "The line never drains. Add workers"
+       }
+      },
+      {
+       "id": "backlog",
+       "label": "Documents waiting when the rush ends",
+       "f": "max(0, (rush - cap) * mins)",
+       "fmt": "num",
+       "expect": 1200
+      },
+      {
+       "label": "Longest wait for a document",
+       "f": "backlog / cap",
+       "fmt": "mins",
+       "expect": 13.33
+      },
+      {
+       "label": "Time to clear the line afterwards",
+       "f": "backlog / spare",
+       "fmt": "mins",
+       "expect": 60,
+       "key": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "The line during and after the rush",
+     "cap": "Same example. The rush lasts 20 minutes. Clearing it takes 60 more, because only 20 documents a minute of capacity is spare",
+     "x": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "70",
+      "80"
+     ],
+     "xname": "Minutes since the rush began",
+     "series": [
+      {
+       "name": "Documents waiting",
+       "tone": "a",
+       "vals": [
+        0,
+        600,
+        1200,
+        1000,
+        800,
+        600,
+        400,
+        200,
+        0
+       ]
+      }
+     ],
+     "fmt": "num"
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Backlogs outlast their cause",
+     "x": "The same happens in the largest systems. In Amazon's outage of October 19 to 20, 2025, the root fault was repaired by 2:25 am Pacific time. Starting new servers in the region did not fully recover until 1:50 pm, more than eleven hours later."
+    },
+    {
+     "t": "h",
+     "x": "Three more ways to say not now"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Four tools for work that arrives too fast",
+     "cap": "Each one trades a little delay for a system that stays up",
+     "corner": "",
+     "xs": [
+      "Queue",
+      "Rate limit",
+      "Back pressure",
+      "Batch job"
+     ],
+     "ys": [
+      "What it says",
+      "Who feels it",
+      "Use it when"
+     ],
+     "cells": [
+      [
+       "Wait in line",
+       "You are sending too much. Slow down",
+       "We are full. Everyone slow down",
+       "Come back tonight"
+      ],
+      [
+       "Nobody, if the line stays short",
+       "One heavy sender",
+       "Every sender, a little",
+       "Nobody. It runs in quiet hours"
+      ],
+      [
+       "The work can wait a minute",
+       "One customer or script could swamp the rest",
+       "The line is growing with no end",
+       "The work is big, regular and not urgent"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[rate-limit|rate limit]] caps how many requests one user or program may make in a period. The refusal is the [[status-code|status code]] 429, with a time to wait. [[backpressure|Back pressure]] is the system telling all its callers to slow down when it cannot keep up. A [[batch-job|batch job]] does many items together at a scheduled time, such as nightly reminder emails."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Limits point both ways",
+     "x": "The AI provider puts a rate limit on Quillbay too. Twelve workers are no use if the provider lets only eight of them through. A plan for March has to fit inside every vendor's limit, so ask for a higher one ahead of time. A batch job has its own trap: one that grows until it overlaps the working day becomes a daytime slowdown."
+    },
+    {
+     "t": "h",
+     "x": "Planning for the busy season"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Quillbay's road to March",
+     "cap": "Example plan at the growing size. Every step is cheap in January and expensive in the middle of March",
+     "items": [
+      {
+       "when": "November",
+       "h": "Forecast",
+       "x": "Last March was 4 times a normal month. Plan for 720,000 documents",
+       "tone": "n"
+      },
+      {
+       "when": "January",
+       "h": "Load test",
+       "x": "Send pretend traffic at a copy of the system and see what breaks first",
+       "tone": "b"
+      },
+      {
+       "when": "February",
+       "h": "Raise the limits",
+       "x": "Workers from 3 to 12. Ask the AI provider for a higher rate limit",
+       "tone": "c"
+      },
+      {
+       "when": "March",
+       "h": "Watch two numbers",
+       "x": "The length of the line and the age of the oldest job in it",
+       "tone": "d"
+      },
+      {
+       "when": "April",
+       "h": "Scale down and review",
+       "x": "Back to 3 workers. Write down what to change next year",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Name your March",
+     "x": "For each kind of work, ask three questions. Must the user wait for it? What happens when four times as much arrives? Who gets told to slow down, and how? Every business has a busiest week, and it is known months ahead. A [[load-test|load test]] in the quiet season finds the bottleneck before customers do."
+    }
+   ],
+   "terms": [
+    "queue",
+    "worker",
+    "backpressure",
+    "rate-limit",
+    "batch-job",
+    "load-test",
+    "status-code"
+   ],
+   "quiz": [
+    {
+     "q": "In the line figure, the rush ends at minute 20 with 1,200 documents waiting. Why does it take until minute 80 to clear?",
+     "choices": [
+      "The workers slow down when the line is long",
+      "Only 20 documents a minute of capacity is spare, so the line shrinks slowly",
+      "The AI provider stopped answering",
+      "Documents are read in random order"
+     ],
+     "answer": 1,
+     "why": "The workers finish 90 a minute and 70 still arrive, so the line falls by 20 a minute: 1,200 divided by 20 is 60 minutes. A line drains at the speed of the spare capacity, not the total."
+    },
+    {
+     "q": "One firm's integration script starts sending 5,000 requests a minute to Quillbay, and pages slow for every other firm. Which tool fits?",
+     "choices": [
+      "A bigger database",
+      "A batch job",
+      "More queue workers",
+      "A rate limit for each customer"
+     ],
+     "answer": 3,
+     "why": "One heavy sender is swamping the rest. A limit for each customer slows that sender only and tells it when to try again. More capacity would be used up by the same script."
+    },
+    {
+     "q": "All through March, documents arrive at 100 a minute and the workers finish 90 a minute. The team doubles the maximum length of the queue. What happens?",
+     "choices": [
+      "The line keeps growing, and waits get longer every hour",
+      "The problem is solved",
+      "Documents are read faster",
+      "The site slows down"
+     ],
+     "answer": 0,
+     "why": "A queue absorbs a spike that ends. When arrivals stay above what the workers finish, the line grows without limit. Only more throughput helps: more workers, or a higher limit from the vendor."
+    }
+   ],
+   "practice": "Name your own March: the week of the year when your product is busiest. Write down how many times a normal week it is, which vendor limits you would hit first, and the date by which you would need to ask for more.",
+   "deeper": [
+    {
+     "label": "AWS: summary of the October 2025 service event",
+     "url": "https://aws.amazon.com/message/101925/",
+     "x": "How long a backlog took to clear after the root fault was fixed"
+    }
+   ]
+  },
+  {
+   "id": "s11-l5",
+   "big": "Capacity planning is five multiplications: users, requests each, the peak, what one server handles, and what it costs. Do it on one page, leave headroom, and redo it whenever a number doubles.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Will we survive March? Can we take on a firm with 2,000 staff? How big will the bill be? These sound like questions for an expert. They are arithmetic. [[capacity-planning|Capacity planning]] is working out ahead of time what the expected [[load]], the work arriving, will need. Here it is for Quillbay at its growing size."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "From users to dollars, at the growing size",
+     "cap": "Each box is the one before it multiplied or divided by one number. What one server handles is an example figure",
+     "nodes": [
+      {
+       "h": "Users",
+       "x": "1,200 staff and 30,000 clients",
+       "tone": "n"
+      },
+      {
+       "h": "Requests a day",
+       "x": "Staff make 200 each. One client in ten is active and makes 10",
+       "v": 270000,
+       "fmt": "num",
+       "tone": "b"
+      },
+      {
+       "h": "Average a second",
+       "x": "Spread over an 8 hour working day",
+       "v": 9.4,
+       "fmt": "num1",
+       "tone": "b"
+      },
+      {
+       "h": "Peak second",
+       "x": "About 5 times the average",
+       "v": 47,
+       "fmt": "num",
+       "tone": "d"
+      },
+      {
+       "h": "Servers",
+       "x": "Each is asked for 42 a second at most",
+       "v": 2,
+       "fmt": "num",
+       "tone": "a"
+      },
+      {
+       "h": "Dollars a month",
+       "x": "Two servers at $147.17",
+       "v": 294.34,
+       "fmt": "usd2",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Step 1: users to requests a second",
+     "x": "Quillbay at its growing size. Change the first two inputs to try the other sizes",
+     "inputs": [
+      {
+       "id": "staff",
+       "label": "Staff users",
+       "v": 1200,
+       "fmt": "num",
+       "min": 40,
+       "max": 20000,
+       "step": 40
+      },
+      {
+       "id": "clients",
+       "label": "Client users",
+       "v": 30000,
+       "fmt": "num",
+       "min": 600,
+       "max": 600000,
+       "step": 600
+      },
+      {
+       "id": "staffReq",
+       "label": "Requests a staff user makes in a day",
+       "v": 200,
+       "fmt": "num"
+      },
+      {
+       "id": "active",
+       "label": "Share of clients active on a day",
+       "v": 0.1,
+       "fmt": "pct0"
+      },
+      {
+       "id": "clientReq",
+       "label": "Requests an active client makes in a day",
+       "v": 10,
+       "fmt": "num"
+      },
+      {
+       "id": "hours",
+       "label": "Hours in the working day",
+       "v": 8,
+       "fmt": "num"
+      },
+      {
+       "id": "peakTimes",
+       "label": "Peak second, as a multiple of the average",
+       "v": 5,
+       "fmt": "num"
+      }
+     ],
+     "outs": [
+      {
+       "id": "day",
+       "label": "Requests in a day",
+       "f": "staff * staffReq + clients * active * clientReq",
+       "fmt": "num",
+       "expect": 270000
+      },
+      {
+       "id": "avg",
+       "label": "Average requests a second",
+       "f": "day / (hours * 3600)",
+       "fmt": "num1",
+       "expect": 9.375
+      },
+      {
+       "label": "Peak requests a second",
+       "f": "avg * peakTimes",
+       "fmt": "num1",
+       "expect": 46.875,
+       "key": true
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "",
+      "First customers",
+      "Growing",
+      "At scale"
+     ],
+     "rows": [
+      [
+       "Staff users",
+       "40",
+       "1,200",
+       "20,000"
+      ],
+      [
+       "Client users",
+       "600",
+       "30,000",
+       "600,000"
+      ],
+      [
+       "Requests in a day",
+       "8,600",
+       "270,000",
+       "4,600,000"
+      ],
+      [
+       "Average a second",
+       "0.3",
+       "9.4",
+       "159.7"
+      ],
+      [
+       "Five times the average",
+       "1.5",
+       "46.9",
+       "798.6"
+      ],
+      [
+       "What Quillbay plans for, average and peak",
+       "Under 1 and 3",
+       "10 and 50",
+       "160 and 800"
+      ]
+     ],
+     "note": "The same sum at all three sizes. Plans use round numbers. At the first size, five times the average is 1.5, and Quillbay plans for 3: that is a planning figure with margin, not the result of the sum. With 40 staff, two people clicking at once is already a spike."
+    },
+    {
+     "t": "h",
+     "x": "Headroom"
+    },
+    {
+     "t": "p",
+     "x": "You never plan to run a server full. The spare capacity kept above the expected peak is called [[capacity-planning|headroom]]. It covers four things: response times climb well before 100% busy, forecasts are wrong, a server can fail at the worst moment, and [[autoscaling]], which adds servers automatically, takes minutes to react."
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "How busy one server should be at the peak",
+     "cap": "Example rule: keep 30% free. Quillbay's two servers are 42% busy at the peak second. If one failed, the other could carry the peak alone at 83% busy, with the headroom spent",
+     "min": 0,
+     "max": 1,
+     "fmt": "pct0",
+     "zones": [
+      {
+       "to": 0.7,
+       "label": "Planned use",
+       "tone": "good"
+      },
+      {
+       "to": 0.85,
+       "label": "Headroom being spent",
+       "tone": "warn"
+      },
+      {
+       "to": 1,
+       "label": "Slow, then failing",
+       "tone": "bad"
+      }
+     ],
+     "marks": [
+      {
+       "v": 0.42,
+       "label": "Quillbay growing, peak second"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Step 2: requests a second to servers and dollars",
+     "x": "Growing size. What one server handles is an example. The price is the app server on Quillbay's bill in the Cloud module",
+     "inputs": [
+      {
+       "id": "peak",
+       "label": "Peak requests a second",
+       "v": 50,
+       "fmt": "num",
+       "min": 1,
+       "max": 1000,
+       "step": 1
+      },
+      {
+       "id": "perServer",
+       "label": "Requests one server handles a second",
+       "v": 60,
+       "fmt": "num",
+       "min": 10,
+       "max": 200,
+       "step": 5,
+       "hint": "Example. Yours comes from a load test"
+      },
+      {
+       "id": "headroom",
+       "label": "Headroom, the share kept free",
+       "v": 0.3,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 0.7,
+       "step": 0.05
+      },
+      {
+       "id": "price",
+       "label": "Price of one server a month",
+       "v": 147.17,
+       "fmt": "usd2"
+      }
+     ],
+     "outs": [
+      {
+       "id": "usable",
+       "label": "Most you ask of one server",
+       "f": "perServer * (1 - headroom)",
+       "fmt": "num",
+       "expect": 42
+      },
+      {
+       "id": "servers",
+       "label": "Servers needed",
+       "f": "ceil(peak / usable)",
+       "fmt": "num",
+       "expect": 2,
+       "key": true
+      },
+      {
+       "label": "How busy each one is at the peak",
+       "f": "peak / (servers * perServer)",
+       "fmt": "pct0",
+       "expect": 0.4167
+      },
+      {
+       "label": "App servers, cost a month",
+       "f": "servers * price",
+       "fmt": "usd2",
+       "expect": 294.34
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The other two sizes"
+    },
+    {
+     "t": "calc",
+     "title": "First customers",
+     "x": "Month 3. One small server on a small-team platform, at an example price",
+     "inputs": [
+      {
+       "id": "staff",
+       "label": "Staff users",
+       "v": 40,
+       "fmt": "num",
+       "min": 5,
+       "max": 200,
+       "step": 5
+      },
+      {
+       "id": "clients",
+       "label": "Client users",
+       "v": 600,
+       "fmt": "num",
+       "min": 50,
+       "max": 3000,
+       "step": 50
+      },
+      {
+       "id": "peakPlan",
+       "label": "Peak second Quillbay plans for",
+       "v": 3,
+       "fmt": "num",
+       "hint": "A planning figure with margin"
+      },
+      {
+       "id": "perServer",
+       "label": "Requests one server handles a second",
+       "v": 60,
+       "fmt": "num",
+       "hint": "Example"
+      },
+      {
+       "id": "headroom",
+       "label": "Headroom, the share kept free",
+       "v": 0.3,
+       "fmt": "pct0"
+      },
+      {
+       "id": "price",
+       "label": "Price of one server a month",
+       "v": 25,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "day",
+       "label": "Requests in a day",
+       "f": "staff * 200 + clients * 0.1 * 10",
+       "fmt": "num",
+       "expect": 8600
+      },
+      {
+       "label": "Average requests a second",
+       "f": "day / 28800",
+       "fmt": "num2",
+       "expect": 0.2986
+      },
+      {
+       "id": "servers",
+       "label": "Servers needed",
+       "f": "ceil(peakPlan / (perServer * (1 - headroom)))",
+       "fmt": "num",
+       "expect": 1,
+       "key": true
+      },
+      {
+       "label": "How busy it is at the peak",
+       "f": "peakPlan / (servers * perServer)",
+       "fmt": "pct0",
+       "expect": 0.05
+      },
+      {
+       "label": "App server, cost a month",
+       "f": "servers * price",
+       "fmt": "usd",
+       "expect": 25
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "One small server is 5% busy at its peak. Quillbay has no scaling problem at this size, and an hour spent on one is an hour not spent on customers. The second server arrives later for uptime, not for load."
+    },
+    {
+     "t": "calc",
+     "title": "At scale",
+     "x": "Year 4. Autoscaling runs between a floor of 6 servers and a ceiling of 40",
+     "inputs": [
+      {
+       "id": "staff",
+       "label": "Staff users",
+       "v": 20000,
+       "fmt": "num",
+       "min": 1200,
+       "max": 40000,
+       "step": 400
+      },
+      {
+       "id": "clients",
+       "label": "Client users",
+       "v": 600000,
+       "fmt": "num",
+       "min": 30000,
+       "max": 1200000,
+       "step": 10000
+      },
+      {
+       "id": "perServer",
+       "label": "Requests one server handles a second",
+       "v": 60,
+       "fmt": "num",
+       "hint": "Example"
+      },
+      {
+       "id": "headroom",
+       "label": "Headroom, the share kept free",
+       "v": 0.3,
+       "fmt": "pct0"
+      },
+      {
+       "id": "price",
+       "label": "Price of one server a month",
+       "v": 147.17,
+       "fmt": "usd2"
+      },
+      {
+       "id": "ceiling",
+       "label": "Autoscaling ceiling, in servers",
+       "v": 40,
+       "fmt": "num"
+      }
+     ],
+     "outs": [
+      {
+       "id": "avg",
+       "label": "Average requests a second",
+       "f": "(staff * 200 + clients * 0.1 * 10) / 28800",
+       "fmt": "num1",
+       "expect": 159.72
+      },
+      {
+       "label": "Servers for a normal working hour",
+       "f": "ceil(avg / (perServer * (1 - headroom)))",
+       "fmt": "num",
+       "expect": 4
+      },
+      {
+       "id": "peak",
+       "label": "Peak requests a second",
+       "f": "avg * 5",
+       "fmt": "num1",
+       "expect": 798.61
+      },
+      {
+       "id": "peakN",
+       "label": "Servers at the peak second",
+       "f": "ceil(peak / (perServer * (1 - headroom)))",
+       "fmt": "num",
+       "expect": 20,
+       "key": true
+      },
+      {
+       "label": "Ceiling, as a multiple of the peak need",
+       "f": "ceiling / peakN",
+       "fmt": "x1",
+       "expect": 2
+      },
+      {
+       "label": "Cost a month if the peak count ran all month",
+       "f": "peakN * price",
+       "fmt": "usd",
+       "expect": 2943.4
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The sum gives 4 servers for a normal hour and 20 for the peak second. Quillbay sets the range wider. The floor is 6, three in each of its two zones (separate data centers). If one zone fails, the three left can still answer a normal hour, at 89% busy, until autoscaling adds more. The ceiling is 40, twice the forecast peak, in case March beats the forecast."
+    },
+    {
+     "t": "table",
+     "head": [
+      "",
+      "First customers",
+      "Growing",
+      "At scale"
+     ],
+     "rows": [
+      [
+       "Requests a second, normal and peak",
+       "Under 1 and 3",
+       "10 and 50",
+       "160 and 800"
+      ],
+      [
+       "App servers",
+       "1",
+       "2",
+       "6 to 40"
+      ],
+      [
+       "App servers, cost a month",
+       "$25",
+       "$294",
+       "$883 to $5,887"
+      ],
+      [
+       "Whole cloud bill a month",
+       "$150",
+       "$2,400",
+       "$48,000"
+      ],
+      [
+       "Cloud bill for each paying user",
+       "$3.75",
+       "$2.00",
+       "$2.40"
+      ],
+      [
+       "Cloud bill as a share of revenue",
+       "9.4%",
+       "5.0%",
+       "6.0%"
+      ]
+     ],
+     "note": "The plan on one page. The last two rows are the [[unit-cost|cost for each customer]] view of the bill. App servers are one line of it. The database, workers, file storage and data transfer are on the bill too, and each needs the same arithmetic. The AI model bill is separate."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Prices behind the sum",
+     "x": "As of December 2026, a 2 GB server on a small-team platform lists at $25 a month (Render, as one example), and a 16 GB Amazon machine at $147.17. A 2026 survey of more than 1,000 private business software companies by SaaS Capital put median hosting spend at 5% of yearly recurring revenue."
+    },
+    {
+     "t": "p",
+     "x": "The simulator below opens on example numbers near the growing size: 1,500 users in the busy hour making 25 requests each, which is 200 a day spread over 8 hours. Its 60 requests a second for one server, its 30% headroom and its $60 price are examples too, not measurements. Change them to your own."
+    },
+    {
+     "t": "widget",
+     "name": "capacity"
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for the plan on one page",
+     "x": "Five numbers: users in the busy hour, requests each, the peak multiple, what one server handles, and the headroom. Then ask which were measured and which were guessed. What one server handles is the one most often guessed. A [[load-test|load test]] measures it. Redo the page when any number doubles, and before every busy season."
+    }
+   ],
+   "terms": [
+    "capacity-planning",
+    "autoscaling",
+    "load-test",
+    "load",
+    "unit-cost"
+   ],
+   "quiz": [
+    {
+     "q": "At its growing size Quillbay is offered a new firm with 2,000 staff. With 200 requests a day each, an 8 hour day, a peak of 5 times the average and 42 requests a second asked of each server, how many app servers does the peak need afterwards?",
+     "choices": [
+      "2, the same as now",
+      "3",
+      "6",
+      "12"
+     ],
+     "answer": 1,
+     "why": "Staff go from 1,200 to 3,200, so requests in a day rise to about 670,000. That is 23 a second on average and 116 at the peak. Divided by 42, it needs 2.8, so 3 servers. One new customer, one more server, known before signing."
+    },
+    {
+     "q": "On a busy day each of Quillbay's servers reaches 80% busy at the peak. On the scale figure, what does that tell you?",
+     "choices": [
+      "Nothing, because 80% is under 100%",
+      "The servers are well used and money is being saved",
+      "The servers have failed",
+      "The headroom is being spent, so add servers before the next peak"
+     ],
+     "answer": 3,
+     "why": "Past the planned 70%, response times are already climbing, and there is no room left for a failed server or a wrong forecast. The time to add capacity is before the headroom is gone."
+    },
+    {
+     "q": "Which number in a capacity plan most needs to be measured, not assumed?",
+     "choices": [
+      "How many requests a second one server handles",
+      "The number of hours in a working day",
+      "The price of the product",
+      "The number of founders"
+     ],
+     "answer": 0,
+     "why": "Every later step divides by it, and it depends on your own code and data. A guess that is twice too high means half the servers you need in March. A load test gives the real figure."
+    },
+    {
+     "q": "In the one page plan, the app servers at the growing size cost $294 of a $2,400 cloud bill. A founder wants to cut the bill. What does the plan suggest?",
+     "choices": [
+      "Remove one app server",
+      "Stop keeping headroom",
+      "Look at the other lines first, since app servers are a small part",
+      "Move to a smaller app server"
+     ],
+     "answer": 2,
+     "why": "App servers are about an eighth of that bill, and removing one of two removes the spare that keeps the product up. The larger lines are where a saving would show."
+    }
+   ],
+   "practice": "Fill in the five numbers for your own product: users in the busy hour, requests each makes, the peak multiple, what one server handles, and the headroom you keep. Mark each as measured or guessed. Then use the simulator to see how many servers the plan needs.",
+   "deeper": [
+    {
+     "label": "Napkin math: rough costs and speeds",
+     "url": "https://github.com/sirupsen/napkin-math",
+     "x": "Round figures for back-of-envelope plans"
+    },
+    {
+     "label": "SaaS Capital: spending benchmarks for private B2B SaaS companies",
+     "url": "https://www.saas-capital.com/blog-posts/spending-benchmarks-for-private-b2b-saas-companies/",
+     "x": "The survey behind the 5% hosting median"
+    }
+   ]
+  },
+  {
+   "id": "s11-l6",
+   "big": "Companies that grew very large mostly did it with one application, one well-known database and a cache, and changed shape only when a measured limit forced them. The famous exceptions prove the same rule.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Engineering blogs can make it seem that every serious product needs hundreds of services and exotic databases. The companies' own numbers say otherwise. Here are nine accounts, each with its date, in the order they were published."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Nine accounts, 2011 to 2024",
+     "cap": "Each is the company's own published account, or a summary of it, with the numbers as they stood on that date",
+     "items": [
+      {
+       "when": "Dec 2011",
+       "h": "Instagram",
+       "x": "14 million users in just over a year with 3 engineers, in a summary of its own engineering post. Its rule: use proven tools",
+       "tone": "a"
+      },
+      {
+       "when": "Feb 2014",
+       "h": "WhatsApp",
+       "x": "Over 450 million active users and 32 engineers when Facebook bought it. 50 billion messages a day",
+       "tone": "a"
+      },
+      {
+       "when": "Feb 2016",
+       "h": "Stack Overflow",
+       "x": "209 million requests in one day on 9 main web servers and 4 database servers",
+       "tone": "a"
+      },
+      {
+       "when": "Sept 2020",
+       "h": "Shopify",
+       "x": "One application of over 2.8 million lines, split inside into 37 components, with hundreds of developers working in it",
+       "tone": "b"
+      },
+      {
+       "when": "Oct 2021",
+       "h": "Notion",
+       "x": "Wrote up its early 2021 move from one database to 480 slices, called shards, spread over 32 databases",
+       "tone": "c"
+      },
+      {
+       "when": "Mar 2023",
+       "h": "Discord",
+       "x": "Trillions of messages moved from 177 database machines to 72 of a different kind",
+       "tone": "c"
+      },
+      {
+       "when": "Mar 2023",
+       "h": "Amazon Prime Video",
+       "x": "One monitoring tool moved from many small rented functions back into a single program",
+       "tone": "d"
+      },
+      {
+       "when": "June 2023",
+       "h": "37signals",
+       "x": "Moved seven applications off the cloud onto its own servers in about six months",
+       "tone": "d"
+      },
+      {
+       "when": "Mar 2024",
+       "h": "Figma",
+       "x": "Database stack grew almost 100 times in four years. Its first sharded table shipped in September 2023",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Big sites on few servers"
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Stack Overflow on February 9, 2016",
+     "cap": "From the site's own architecture post of February 17, 2016. One application, one kind of database, and a cache of ready answers",
+     "items": [
+      {
+       "v": 209420973,
+       "fmt": "compact",
+       "label": "Requests that day",
+       "tone": "a"
+      },
+      {
+       "v": 504816843,
+       "fmt": "compact",
+       "label": "Database queries",
+       "tone": "b"
+      },
+      {
+       "v": 9,
+       "fmt": "num",
+       "label": "Main web servers",
+       "note": "Plus 2 for development and side sites",
+       "tone": "a"
+      },
+      {
+       "v": 4,
+       "fmt": "num",
+       "label": "Database servers",
+       "tone": "b"
+      },
+      {
+       "v": "22.71 ms",
+       "label": "To build a question page",
+       "note": "On average",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Stack Overflow's day, as requests a second",
+     "x": "Their published day, divided the way lesson 5 divides Quillbay's",
+     "inputs": [
+      {
+       "id": "reqs",
+       "label": "Requests in the day",
+       "v": 209420973,
+       "fmt": "num"
+      },
+      {
+       "id": "servers",
+       "label": "Main web servers",
+       "v": 9,
+       "fmt": "num",
+       "min": 1,
+       "max": 20,
+       "step": 1
+      },
+      {
+       "id": "quill",
+       "label": "Quillbay's peak second at scale",
+       "v": 800,
+       "fmt": "num"
+      }
+     ],
+     "outs": [
+      {
+       "id": "avg",
+       "label": "Average requests a second, all day",
+       "f": "reqs / 86400",
+       "fmt": "num",
+       "expect": 2423.85
+      },
+      {
+       "label": "For each main web server",
+       "f": "avg / servers",
+       "fmt": "num",
+       "expect": 269.32,
+       "key": true
+      },
+      {
+       "label": "Compared with Quillbay's busiest second",
+       "f": "avg / quill",
+       "fmt": "x1",
+       "expect": 3.03
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Stack Overflow's average second, all day, was three times Quillbay's busiest second at its largest size. It ran as one program, a [[monolith]], on one kind of database. WhatsApp tells the same story from the staffing side: about 14 million active users for each of its 32 engineers in 2014."
+    },
+    {
+     "t": "h",
+     "x": "One codebase, then the exceptions"
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Shopify: walls inside one application",
+     "x": "Shopify's core, as it described it in September 2020, is one application with clear internal walls, a [[modular-monolith|modular monolith]]. It splits a function out into a separate service only for a clear reason, because many services raise the overall complexity. Its two examples: storefront pages, which are read-only and very busy, and the vault that holds card numbers."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Prime Video's monitoring tool, before and after",
+     "cap": "From the team's article of March 22, 2023. This was one tool inside Prime Video, not the whole service",
+     "cols": [
+      {
+       "h": "Before: many small rented functions",
+       "tone": "d",
+       "items": [
+        "Each step was a separate rented function",
+        "Video frames passed between steps through file storage",
+        "Hit a hard limit at about 5% of the expected load",
+        "A charge for every hand-off between steps"
+       ]
+      },
+      {
+       "h": "After: one program",
+       "tone": "a",
+       "items": [
+        "All the steps packed into a single process",
+        "Frames passed in memory",
+        "Reached the scale it needed",
+        "The article's title: costs reduced by 90%"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Database stories"
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Discord's message store, counted in machines",
+     "cap": "From Discord's account of March 6, 2023. The new database held about 9 TB on each machine against 4 TB before, so fewer were needed",
+     "cats": [
+      "2017",
+      "Early 2022",
+      "After the move"
+     ],
+     "series": [
+      {
+       "name": "Database machines",
+       "tone": "a",
+       "vals": [
+        12,
+        177,
+        72
+       ]
+      }
+     ],
+     "fmt": "num"
+    },
+    {
+     "t": "p",
+     "x": "Discord's slowest 1% of reads fell from between 40 and 125 ms to about 15 ms. The lesson is not to copy its database. A special database earned its place only at trillions of messages. Figma and Notion, in lesson 3, each climbed the same ladder one rung at a time before cutting their data into [[shard|shards]], separate databases that each hold a slice."
+    },
+    {
+     "t": "h",
+     "x": "Leaving the cloud"
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "37signals' yearly cloud bill",
+     "cap": "From the company's posts of June 2023 and October 2024. It also bought about $700,000 of its own servers, a one-time cost",
+     "fmt": "usdm",
+     "items": [
+      {
+       "label": "Cloud bill, 2022",
+       "v": 3200000,
+       "kind": "start"
+      },
+      {
+       "label": "Moved to its own servers",
+       "v": 1900000,
+       "kind": "sub"
+      },
+      {
+       "label": "Cloud bill, October 2024",
+       "v": 1300000,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Check the size and the date before borrowing the conclusion",
+     "x": "37signals saved almost $2 million a year on a $3.2 million bill, with steady load and its own operations staff. Quillbay's cloud bill at its growing size is $2,400 a month. The same move there would save little and cost an engineer. Prime Video's story is about one tool, not a verdict on every [[microservice]]."
+    },
+    {
+     "t": "h",
+     "x": "The pattern underneath"
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "What the nine have in common",
+     "cap": "Read from the top. Each step down was taken because a number said the step above had run out",
+     "top": "Start here",
+     "bottom": "Only when a measured limit forces it",
+     "layers": [
+      {
+       "h": "Start simple: proven tools, a narrow product, few people",
+       "x": "Instagram, WhatsApp",
+       "tone": "a"
+      },
+      {
+       "h": "One application, one database, a cache, measured and tuned",
+       "x": "Stack Overflow: 22.71 ms a page",
+       "tone": "a"
+      },
+      {
+       "h": "Draw boundaries inside the code before splitting it",
+       "x": "Shopify: 37 components, one application",
+       "tone": "b"
+      },
+      {
+       "h": "Climb the database ladder one rung at a time",
+       "x": "Figma, Notion",
+       "tone": "c"
+      },
+      {
+       "h": "Specialize or split out only at a proven limit",
+       "x": "Discord, and Shopify's two separate services",
+       "tone": "c"
+      },
+      {
+       "h": "Re-check the shape when cost or limits bite",
+       "x": "Prime Video, 37signals",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Which measured limit forces this?",
+     "x": "When an engineer proposes a new architecture, ask which measured limit forces it, and what the simplest thing is that removes that limit. None of these nine changed shape because a pattern was in fashion. Each changed when a number said the current shape had run out."
+    }
+   ],
+   "terms": [
+    "monolith",
+    "modular-monolith",
+    "microservice",
+    "shard"
+   ],
+   "quiz": [
+    {
+     "q": "An engineer cites the Prime Video article to argue that Quillbay should never split anything into a separate service. What does the case actually support?",
+     "choices": [
+      "Separate services are always a mistake",
+      "Serverless parts cannot handle video",
+      "The right shape depends on the workload, so measure cost and limits before splitting or merging",
+      "Large companies should stay off the cloud"
+     ],
+     "answer": 2,
+     "why": "It was one tool that hit a limit at about 5% of its expected load and cost too much in hand-offs. Shopify, in the same lesson, keeps two functions separate for clear reasons. Both decided from measurements."
+    },
+    {
+     "q": "The calc shows Stack Overflow averaged about 2,424 requests a second on 9 main web servers in 2016. Quillbay's busiest second at scale is 800. What does that suggest about Quillbay's architecture?",
+     "choices": [
+      "One well-tuned application on a relational database with a cache is enough for its load",
+      "It needs to be split into many services",
+      "It needs a special database",
+      "It needs nine web servers exactly"
+     ],
+     "answer": 0,
+     "why": "A site with three times Quillbay's peak, all day long, ran on that plain shape. Quillbay's hard problems are elsewhere: the March rush of documents and the database ladder."
+    },
+    {
+     "q": "Notion wrote that it should have sharded sooner. What is the lesson for a company that is still on one database?",
+     "choices": [
+      "Shard on day one",
+      "Never shard",
+      "Switch to a different database",
+      "Watch the database's health numbers and plan the next rung before the current one is failing"
+     ],
+     "answer": 3,
+     "why": "Notion did not regret starting on one database. It regretted waiting until the database was overloaded, which ruled out the easier ways to move. Sharding on day one pays the whole cost years before it is needed."
+    },
+    {
+     "q": "A founder reads that 37signals saved almost $2 million a year by leaving the cloud, and wants Quillbay, with a cloud bill of $2,400 a month, to buy its own servers. What is the best answer?",
+     "choices": [
+      "Yes, the saving is proven",
+      "No: the saving came from a $3.2 million bill, steady load and in-house operations skill, and none of those hold here",
+      "Yes, but only half the servers",
+      "No, because owning servers is never cheaper"
+     ],
+     "answer": 1,
+     "why": "Renting is priced for flexibility, which a small, growing company with a seasonal peak needs. Owning can be cheaper late on, at a large and steady scale. The case shows that, and no more."
+    }
+   ],
+   "practice": "Pick one account from the timeline and read the original post. Write down three things: how big the company was at the time, the measured limit that forced the change, and whether your product is anywhere near that limit.",
+   "deeper": [
+    {
+     "label": "Stack Overflow: the architecture, 2016 edition",
+     "url": "https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/",
+     "x": "The server counts and the daily numbers"
+    },
+    {
+     "label": "Shopify: deconstructing the monolith",
+     "url": "https://shopify.engineering/shopify-monolith",
+     "x": "Why one application, and when a part is split out"
+    },
+    {
+     "label": "Discord: how Discord stores trillions of messages",
+     "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+     "x": "A database move at extreme size"
+    }
+   ]
+  }
+ ]
+}

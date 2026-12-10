@@ -1,0 +1,1532 @@
+{
+ "id": "s16",
+ "viz": {
+  "kind": "flow",
+  "title": "Four habits that keep software changeable",
+  "cap": "Two checks on every change, then two habits that protect the code and the knowledge over years",
+  "nodes": [
+   {
+    "h": "Tests",
+    "x": "Lesson 1: machines check every change",
+    "tone": "a"
+   },
+   {
+    "h": "Review",
+    "x": "Lesson 2: a second person reads it",
+    "tone": "b"
+   },
+   {
+    "h": "Debt",
+    "x": "Lesson 3: keep the code cheap to change",
+    "tone": "d"
+   },
+   {
+    "h": "Writing",
+    "x": "Lesson 4: keep knowledge out of one head",
+    "tone": "c"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s16-l1",
+   "big": "An automated test is a small program that checks the code does what it should. Keep many fast small tests and a few slow big ones. Tests let a team change code daily without fear, and they still miss things.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In month 20, Quillbay's reader took a prior-year figure from a statement that showed two years side by side. Priya fixed it in an afternoon. The harder question was how to make sure it never came back, through hundreds of later changes by people who had never heard of the bug. The answer was a test."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "A failing test, read line by line",
+     "cap": "Example. The week after the fix, another change brought the old bug back. This run stopped it before the merge",
+     "lang": "Test run in the delivery pipeline",
+     "lines": [
+      {
+       "x": "$ npm test",
+       "note": "One command runs every test. A machine does this on each change"
+      },
+      " PASS  reader/classify.test      38 tests",
+      " PASS  reader/extract.test       61 tests",
+      " PASS  12 more files            114 tests",
+      {
+       "x": " FAIL  reader/tax-year.test",
+       "note": "One file has a failure. Nothing merges until it is fixed",
+       "tone": "bad"
+      },
+      {
+       "x": "   x  two-year statement uses the current year",
+       "note": "The name of the test states the rule in plain words",
+       "tone": "bad"
+      },
+      {
+       "x": "      expected: 2025",
+       "note": "The right answer, written down in advance"
+      },
+      {
+       "x": "      received: 2024",
+       "note": "What the changed code produced: last year's column",
+       "tone": "bad"
+      },
+      "",
+      {
+       "x": " Tests:  1 failed, 213 passed, 214 total",
+       "note": "The other 213 rules still hold"
+      },
+      {
+       "x": " Time:   94 s",
+       "note": "Fast enough to run on every change"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "An [[automated-test|automated test]] feeds the code a known input and compares the result with the right answer. Here the input is a real two-year statement and the right answer is 2025. A machine reruns that comparison on every change, for as long as the product lives, at no cost in anyone's attention."
+    },
+    {
+     "t": "h",
+     "x": "Three sizes of test"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Unit, integration, end-to-end",
+     "cap": "Bigger tests prove more and cost more. Each kind misses what the next one catches",
+     "cols": [
+      {
+       "h": "Unit test",
+       "x": "One small piece on its own",
+       "tone": "a",
+       "items": [
+        "Example: the function that picks the tax year",
+        "Runs in milliseconds",
+        "Says exactly which piece broke",
+        "Misses pieces that do not fit together"
+       ]
+      },
+      {
+       "h": "Integration test",
+       "x": "A few pieces working together",
+       "tone": "b",
+       "items": [
+        "Example: save an upload, then read it back from the database",
+        "Runs in seconds",
+        "Catches wrong assumptions between parts",
+        "Misses what the user sees on screen"
+       ]
+      },
+      {
+       "h": "End-to-end test",
+       "x": "The whole product, driven the way a user would",
+       "tone": "c",
+       "items": [
+        "Example: log in as a client, upload a W-2, see it ticked off",
+        "Runs in minutes",
+        "The most confidence from one test",
+        "Slow, and breaks when a button moves"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "The test pyramid: Quillbay's 214 tests",
+     "cap": "Example. Three quarters of the tests are the fast kind at the base. The slow kind at the top is kept to a handful",
+     "share": true,
+     "fmt": "num",
+     "top": "Slow, broad, few",
+     "bottom": "Fast, narrow, many",
+     "layers": [
+      {
+       "h": "End-to-end",
+       "x": "Eight journeys through the real screens",
+       "v": 8,
+       "tone": "c"
+      },
+      {
+       "h": "Integration",
+       "x": "Parts working together",
+       "v": 46,
+       "tone": "b"
+      },
+      {
+       "h": "Unit",
+       "x": "One rule each",
+       "v": 160,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Where the pyramid comes from",
+     "x": "Mike Cohn's 2009 book made the [[test-pyramid|test pyramid]] popular, and Martin Fowler's 2012 note is the usual reference. The upside-down shape, mostly slow screen tests, has a name too: the ice-cream cone."
+    },
+    {
+     "t": "h",
+     "x": "What tests buy"
+    },
+    {
+     "t": "calc",
+     "title": "What bugs cost, caught early against late",
+     "x": "Example numbers. Slide the share caught before release",
+     "inputs": [
+      {
+       "id": "bugs",
+       "label": "Bugs written a month",
+       "v": 20,
+       "fmt": "num",
+       "min": 5,
+       "max": 60,
+       "step": 5
+      },
+      {
+       "id": "share",
+       "label": "Share caught by tests and review before release",
+       "v": 0.5,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 1,
+       "step": 0.05
+      },
+      {
+       "id": "early",
+       "label": "Hours to fix one caught early",
+       "v": 0.5,
+       "fmt": "hrs",
+       "hint": "The engineer still has the code in mind"
+      },
+      {
+       "id": "late",
+       "label": "Hours when a customer finds it",
+       "v": 16,
+       "fmt": "hrs",
+       "hint": "Support, the hunt for the cause, the fix, a release, an apology"
+      }
+     ],
+     "outs": [
+      {
+       "id": "out",
+       "label": "Bugs that reach customers",
+       "f": "bugs * (1 - share)",
+       "fmt": "num",
+       "expect": 10
+      },
+      {
+       "id": "hours",
+       "label": "Hours a month spent on bugs",
+       "f": "bugs * share * early + out * late",
+       "fmt": "hrs",
+       "key": true,
+       "expect": 165
+      },
+      {
+       "label": "As a share of one engineer's 160 hour month",
+       "f": "hours / 160",
+       "fmt": "pct0",
+       "expect": 1.03125
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Tests buy two things. Bugs are caught while they are cheap, minutes after they are written. And engineers stop being afraid of old code: they can change a part they did not write, run the tests, and know in two minutes whether they broke a rule. That confidence is what makes five releases a day possible."
+    },
+    {
+     "t": "h",
+     "x": "When tests lie"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Two tests, ten runs each, no change to the code",
+     "cap": "Example. The second test is flaky. Two red runs with nothing changed teach the team to press retry and stop reading red",
+     "rows": [
+      {
+       "h": "tax-year.test",
+       "x": "Steady",
+       "chips": [
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        }
+       ]
+      },
+      {
+       "h": "upload-journey.test",
+       "x": "Flaky: 2 runs in 10 fail",
+       "chips": [
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "fail",
+         "tone": "bad"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "fail",
+         "tone": "bad"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        },
+        {
+         "x": "pass",
+         "tone": "good"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A flaky test is worse than no test",
+     "x": "A [[flaky-test|flaky test]] passes and fails with no change to the code, usually because of timing. Example: if 20 tests each fail falsely 2% of the time, the whole run comes up red about one time in three. People learn to ignore red, and then a real failure walks through. Fix or delete a flaky test the week it appears."
+    },
+    {
+     "t": "h",
+     "x": "Checking in production"
+    },
+    {
+     "t": "p",
+     "x": "No test has seen every odd file a client will upload, and [[staging]], the private copy used for testing, never carries real load. So the last checks run in [[production]], the live system: a [[canary|canary release]] to a few users first, then [[monitoring]] on everyone."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Where a bug can still be caught",
+     "cap": "Each step to the right is slower and costs more. The last two happen after release, on real users and real data",
+     "nodes": [
+      {
+       "h": "Unit tests",
+       "x": "Seconds after the code is written",
+       "tone": "a"
+      },
+      {
+       "h": "Delivery pipeline",
+       "x": "Every test, run by a machine, minutes later",
+       "tone": "a"
+      },
+      {
+       "h": "Review",
+       "x": "A person reads it, hours later",
+       "tone": "a"
+      },
+      {
+       "h": "Staging",
+       "x": "A private copy of the product",
+       "tone": "b"
+      },
+      {
+       "h": "Canary release",
+       "x": "A small share of real users first",
+       "tone": "c"
+      },
+      {
+       "h": "Monitoring",
+       "x": "Error rates and alerts, on everyone",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The tests passed, and 8.5 million machines crashed",
+     "x": "On July 19, 2024, the security company CrowdStrike sent a configuration update to Windows machines around the world. A new template defined 21 input fields and the code supplied only 20. Testing missed it because the tests used a wildcard, a stand-in that matches anything, in the 21st field. Machines that took the update crashed, and Microsoft estimated that it affected 8.5 million Windows devices. Passing tests are evidence, not proof."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask what the tests protect",
+     "x": "You cannot judge tests by counting them. Ask which three things must never break for a customer, and whether there is a test for each. When a bug does reach a customer, ask for one more thing with the fix: the test that would have caught it."
+    }
+   ],
+   "terms": [
+    "automated-test",
+    "unit-test",
+    "integration-test",
+    "end-to-end-test",
+    "test-pyramid",
+    "flaky-test",
+    "staging",
+    "production",
+    "canary",
+    "monitoring"
+   ],
+   "quiz": [
+    {
+     "q": "A team has 300 end-to-end tests, 20 unit tests, and a test run that takes 70 minutes. What is the most likely effect day to day?",
+     "choices": [
+      "Bugs are found faster than at Quillbay",
+      "Engineers run the tests rarely and merge several changes at once",
+      "The product has no bugs",
+      "Unit tests are no longer needed"
+     ],
+     "answer": 1,
+     "why": "This is the ice-cream cone. A 70 minute run is too slow to repeat on every change, so people batch changes and skip runs. More end-to-end tests feel safer and end up used less."
+    },
+    {
+     "q": "In the failing run, the test expected 2025 and received 2024. What happened?",
+     "choices": [
+      "The test is flaky",
+      "The pipeline is broken",
+      "A change made the reader pick the prior-year column again, and the test caught it before the merge",
+      "A client uploaded the wrong file"
+     ],
+     "answer": 2,
+     "why": "The test holds the rule from the month 20 bug: use the current year. A change broke that rule and the test said so. A flaky test would fail with no change to the code at all."
+    },
+    {
+     "q": "With the calculator's numbers, the team moves from catching 50% of bugs before release to 90%. Hours a month spent on bugs go from 165 to about what?",
+     "choices": [
+      "41",
+      "83",
+      "149",
+      "16"
+     ],
+     "answer": 0,
+     "why": "At 90%, 18 bugs are fixed early for 9 hours and 2 reach customers for 32 hours: 41 in all. Almost the whole saving comes from the bugs that no longer reach customers."
+    },
+    {
+     "q": "One test fails about one run in ten with no change to the code. The team's habit is to press retry. What should you ask for?",
+     "choices": [
+      "Automatic retries, so nobody has to press the button",
+      "A rule that this test's result is ignored",
+      "A bigger test server",
+      "Fix it or remove it this week, because it is teaching everyone to ignore failures"
+     ],
+     "answer": 3,
+     "why": "A red result only works as an alarm if red always means something. Automatic retries and ignoring the result both hide the problem and keep the habit."
+    }
+   ],
+   "practice": "Ask your engineer three questions and write down the numbers: how many automated tests there are, how long the full run takes, and how many of them drive the real screens end to end. Then name the three things that must never break for a customer, and ask which test covers each.",
+   "deeper": [
+    {
+     "label": "Martin Fowler: Test Pyramid",
+     "url": "https://martinfowler.com/bliki/TestPyramid.html",
+     "x": "The short note most engineers point to"
+    },
+    {
+     "label": "CrowdStrike: root cause analysis",
+     "url": "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf",
+     "x": "The company's own account of how its tests missed the fault"
+    }
+   ]
+  },
+  {
+   "id": "s16-l2",
+   "big": "In review, a second person reads every change before it joins the main code. Machines should check style and run the tests first, so the person can spend attention on what machines cannot see: whether the change is right.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Tests check the rules somebody thought to write down. [[code-review|Code review]] is the check for everything else. A second engineer reads the change and asks whether it does the right thing, in a way the next person can follow. Here is one change at Quillbay, as the reviewer sees it."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "One change, as a reviewer reads it",
+     "cap": "Example. The style checker passed this. A person spotted the assumption",
+     "lang": "A diff: lines taken out and lines put in",
+     "lines": [
+      {
+       "x": "reader/checks.js",
+       "note": "The file being changed"
+      },
+      "  function checkTaxYear(doc, item) {",
+      {
+       "x": "-   return doc.year === item.year;",
+       "note": "A minus sign marks a line taken out",
+       "tone": "bad"
+      },
+      {
+       "x": "+   const years = doc.yearsFound;",
+       "note": "A plus sign marks a line added",
+       "tone": "good"
+      },
+      {
+       "x": "+   return years[0] === item.year;",
+       "note": "Takes the first year found on the page",
+       "tone": "good"
+      },
+      "  }",
+      "",
+      {
+       "x": "> Reviewer: on some statements the prior year comes first.",
+       "note": "A question only someone who knows the documents would ask",
+       "tone": "c"
+      },
+      {
+       "x": "> Please pick the latest year, and add a test for it.",
+       "note": "A good review asks for the test, not only the fix",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Who catches what",
+     "cap": "Let machines take the first two columns. A reviewer's hour is too scarce to spend on layout",
+     "corner": "The problem",
+     "xs": [
+      "Style checker",
+      "Automated tests",
+      "Human review"
+     ],
+     "ys": [
+      "Messy layout, unused code, odd names",
+      "A change that breaks an old rule",
+      "A wrong assumption about the business",
+      "A missing permission check",
+      "Code nobody else can follow",
+      "A flawed overall design",
+      "Slow only under real load"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes, in seconds",
+        "tone": "good"
+       },
+       "No",
+       "Should not have to"
+      ],
+      [
+       "No",
+       {
+        "x": "Yes, if the rule has a test",
+        "tone": "good"
+       },
+       "Sometimes"
+      ],
+      [
+       "No",
+       "Only if someone wrote that test",
+       {
+        "x": "Yes, if the reviewer knows the business",
+        "tone": "good"
+       }
+      ],
+      [
+       "No",
+       "Rarely",
+       {
+        "x": "Yes, if they look for it",
+        "tone": "good"
+       }
+      ],
+      [
+       "No",
+       "No",
+       {
+        "x": "Yes",
+        "tone": "good"
+       }
+      ],
+      [
+       "No",
+       "No",
+       {
+        "x": "Too late. This needs a [[design-doc|design document]] before the code",
+        "tone": "bad"
+       }
+      ],
+      [
+       "No",
+       "Rarely",
+       {
+        "x": "Rarely. Monitoring finds it",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The style check has two parts. A formatter rewrites the layout so every file looks the same. A [[linter]] flags patterns that often hide bugs. Both run in the delivery [[ci-cd|pipeline]], the automatic checks on every change, before any person looks. That ends arguments about taste."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Better, not perfect",
+     "x": "Google's published review standard says the purpose of review is that the overall health of the code improves over time. Its central rule: a reviewer should approve a change once it definitely makes the code better, even if it is not perfect. Review that waits for perfect blocks the loop."
+    },
+    {
+     "t": "h",
+     "x": "Small changes"
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "Lines changed in one pull request",
+     "cap": "SmartBear's guidance, from its study of a team at Cisco: review no more than 200 to 400 lines at a time, for no more than an hour",
+     "min": 0,
+     "max": 1200,
+     "fmt": "num",
+     "zones": [
+      {
+       "to": 200,
+       "label": "Inside the guidance",
+       "tone": "good"
+      },
+      {
+       "to": 400,
+       "label": "Its upper band",
+       "tone": "warn"
+      },
+      {
+       "to": 1200,
+       "label": "Past the guidance: split it",
+       "tone": "bad"
+      }
+     ],
+     "marks": [
+      {
+       "v": 49,
+       "label": "Pull request #482:"
+      },
+      {
+       "v": 1100,
+       "label": "One unsplit agent task (example):"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "The review queue when agents write the drafts",
+     "x": "Example. SmartBear's guidance is to read under 500 lines an hour. This uses 400",
+     "inputs": [
+      {
+       "id": "prs",
+       "label": "Pull requests opened a day",
+       "v": 12,
+       "fmt": "num",
+       "min": 2,
+       "max": 40,
+       "step": 1
+      },
+      {
+       "id": "lines",
+       "label": "Lines changed in each",
+       "v": 150,
+       "fmt": "num",
+       "min": 20,
+       "max": 800,
+       "step": 10
+      },
+      {
+       "id": "rate",
+       "label": "Lines a reviewer reads well in an hour",
+       "v": 400,
+       "fmt": "num"
+      },
+      {
+       "id": "people",
+       "label": "Engineers who review",
+       "v": 4,
+       "fmt": "num",
+       "min": 1,
+       "max": 10,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "total",
+       "label": "Lines to review a day",
+       "f": "prs * lines",
+       "fmt": "num",
+       "expect": 1800
+      },
+      {
+       "id": "hours",
+       "label": "Review hours a day, whole team",
+       "f": "total / rate",
+       "fmt": "hrs",
+       "expect": 4.5
+      },
+      {
+       "label": "Review hours a day for each engineer",
+       "f": "hours / people",
+       "fmt": "hrs",
+       "key": true,
+       "expect": 1.125,
+       "test": {
+        "op": "<=",
+        "v": 1,
+        "pass": "Within an hour a day each",
+        "fail": "Over an hour a day each: review is the narrow point"
+       }
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Reviewing code an AI wrote"
+    },
+    {
+     "t": "p",
+     "x": "An agent's change arrives tidy, complete and confident, which is what makes it easy to wave through. The reviewer's question shifts from 'is this well written' to 'is this what we asked for, and how would we know if it were wrong'."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Read the task first",
+       "x": "Check the change against the ticket, not against itself."
+      },
+      {
+       "h": "Read the tests before the code",
+       "x": "Tests written by the same agent can repeat its misunderstanding. Ask what rule each one proves."
+      },
+      {
+       "h": "Look for what was not asked",
+       "x": "Extra files touched, a check quietly loosened, a new outside library added."
+      },
+      {
+       "h": "Hold the size limit",
+       "x": "Have the agent split a large change. The reader is still a person."
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Trust, as of late 2026",
+     "x": "In the 2026 Stack Overflow survey, 48% of developers said they trust AI output only when they can easily check it. In the 2025 study by DORA, a research program on software delivery, 30% reported little or no trust in AI-generated code."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Protect the reviewer's hour",
+     "x": "Review is now the narrow point of the loop. Ask your engineer how many lines the team reviewed last week and how long a pull request waits for a reader. If either number is climbing, the fix is smaller changes and more machine checks, not faster reading."
+    }
+   ],
+   "terms": [
+    "code-review",
+    "pull-request",
+    "linter",
+    "automated-test",
+    "coding-agent",
+    "ci-cd",
+    "design-doc"
+   ],
+   "quiz": [
+    {
+     "q": "Review comments on your team are mostly about spacing and naming. What should change?",
+     "choices": [
+      "Hire stricter reviewers",
+      "Stop reviewing small changes",
+      "Add a formatter and a linter to the pipeline, so people review meaning",
+      "Write a longer style guide"
+     ],
+     "answer": 2,
+     "why": "Layout and naming are the first column of the grid: a machine settles them in seconds. A longer style guide still leaves people doing a machine's job and missing the questions only they can ask."
+    },
+    {
+     "q": "An agent opens a 1,600 line pull request. The tests pass. Your reviewer has 30 minutes. What is the best move?",
+     "choices": [
+      "Approve it, since the tests pass",
+      "Skim the first 400 lines",
+      "Merge it and watch for errors",
+      "Send it back to be split into changes small enough to read"
+     ],
+     "answer": 3,
+     "why": "At 400 lines an hour, 1,600 lines is four hours of careful reading. Passing tests cover only the rules that have tests. Splitting is cheap for an agent and makes a real review possible."
+    },
+    {
+     "q": "In the diff, why did the style checker pass while the reviewer objected?",
+     "choices": [
+      "The checker knows layout and risky patterns, not which column of a tax statement holds the current year",
+      "The checker was switched off",
+      "The reviewer was being fussy",
+      "The code would not run"
+     ],
+     "answer": 0,
+     "why": "The code was tidy and would run. The fault was an assumption about real documents, which is business knowledge. That is the third row of the grid, and only a person catches it."
+    },
+    {
+     "q": "A reviewer holds a small, correct improvement for a week because a deeper cleanup 'should be done properly first'. By Google's published standard, what should happen?",
+     "choices": [
+      "Hold it until the cleanup is done",
+      "Approve it: it definitely improves the code, and the cleanup can be its own change",
+      "Close it without merging",
+      "Have the reviewer rewrite it"
+     ],
+     "answer": 1,
+     "why": "The standard asks whether the change makes the code better, not whether it is perfect. Holding good changes for ideal ones slows every later change and grows the batch."
+    }
+   ],
+   "practice": "Ask your engineer to show you the three most recent merged pull requests. For each, write down the lines changed, how long it waited for review, and one comment the reviewer made. Then ask which checks ran automatically before a person looked.",
+   "deeper": [
+    {
+     "label": "Google: the standard of code review",
+     "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+     "x": "Two pages on when a reviewer should approve"
+    },
+    {
+     "label": "SmartBear: best practices for peer code review",
+     "url": "https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/",
+     "x": "The source of the 200 to 400 line guidance"
+    }
+   ]
+  },
+  {
+   "id": "s16-l3",
+   "big": "Technical debt is the extra effort every later change costs because of an earlier shortcut. Like a loan it has principal and interest. Borrow on purpose, write it down, pay off what you touch often, and distrust the full rewrite.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In its first year Quillbay read each upload inside the web request, because that was the quickest thing to build. It worked for five firms. In March the requests piled up and the site timed out. The fix was a [[queue]] of jobs read in the background. The shortcut was a loan, and March was the day the payment came due. Engineers call this [[technical-debt|technical debt]]."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Interest, in Martin Fowler's example",
+     "cap": "The two extra days buy nothing for the customer. They are the interest",
+     "parts": [
+      {
+       "h": "The feature in clean code",
+       "v": 4,
+       "fmt": "days",
+       "tone": "a"
+      },
+      {
+       "h": "Working around the mess",
+       "x": "The interest",
+       "v": 2,
+       "fmt": "days",
+       "op": "+",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "What the feature takes today",
+      "v": 6,
+      "fmt": "days"
+     }
+    },
+    {
+     "t": "p",
+     "x": "The words come from lending, and the metaphor from Ward Cunningham in 1992. The principal is what it would cost to fix the shortcut properly. The interest is the extra time on every change that touches it, until someone does. Debt in code you never touch costs nothing. Debt in code you change every week is paid every week."
+    },
+    {
+     "t": "calc",
+     "title": "Is this debt worth paying off?",
+     "x": "Example. A shortcut in the upload code that slows every feature near it",
+     "inputs": [
+      {
+       "id": "principal",
+       "label": "Days to fix it properly",
+       "v": 10,
+       "fmt": "num",
+       "min": 2,
+       "max": 60,
+       "step": 1
+      },
+      {
+       "id": "interest",
+       "label": "Extra days on each feature that touches it",
+       "v": 2,
+       "fmt": "num1",
+       "min": 0.5,
+       "max": 5,
+       "step": 0.5,
+       "hint": "Fowler's example uses 2"
+      },
+      {
+       "id": "touches",
+       "label": "Features a year that touch it",
+       "v": 12,
+       "fmt": "num",
+       "min": 1,
+       "max": 30,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "yearly",
+       "label": "Interest paid a year, in days",
+       "f": "interest * touches",
+       "fmt": "num",
+       "expect": 24
+      },
+      {
+       "id": "payback",
+       "label": "Months until the fix pays for itself",
+       "f": "principal / (yearly / 12)",
+       "fmt": "num1",
+       "key": true,
+       "expect": 5,
+       "test": {
+        "op": "<=",
+        "v": 12,
+        "pass": "Pays back within a year: schedule it",
+        "fail": "Slow payback: leave it, and write it down"
+       }
+      },
+      {
+       "label": "Days saved in the first year",
+       "f": "yearly - principal",
+       "fmt": "num",
+       "expect": 14
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "A developer's week, from a 2018 survey",
+     "cap": "Stripe and Harris Poll, more than 1,000 developers, self-reported. About 42% of the week went to debt and bad code",
+     "fmt": "hrs",
+     "totalLabel": "Average week",
+     "segs": [
+      {
+       "label": "Dealing with technical debt",
+       "v": 13.5,
+       "tone": "d"
+      },
+      {
+       "label": "Fixing bad code",
+       "v": 3.8,
+       "tone": "c"
+      },
+      {
+       "label": "Everything else",
+       "v": 23.8,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Borrowing on purpose"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Four kinds of debt",
+     "cap": "Only the top left is a loan you chose with open eyes. The bottom row is found later, usually at a bad moment",
+     "corner": "How it was taken on",
+     "xs": [
+      "With care",
+      "Without care"
+     ],
+     "ys": [
+      "On purpose",
+      "By accident"
+     ],
+     "cells": [
+      [
+       {
+        "x": "'Ship the simple version now and fix it when we pass 50 firms.' Written down, with a trigger",
+        "tone": "good"
+       },
+       {
+        "x": "'There is no time for tests.' A loan with no plan to repay",
+        "tone": "bad"
+       }
+      ],
+      [
+       {
+        "x": "'Now we know how it should have been built.' Normal: learning shows up as debt",
+        "tone": "warn"
+       },
+       {
+        "x": "Nobody knew a better way existed. A sign of missing experience",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "A loan needs a note",
+     "x": "Quillbay's shortcut was a sensible loan with one thing missing: nobody wrote down when to repay it. Good debt comes with a note that says what was skipped, what it costs each month, and the sign that it is time to pay."
+    },
+    {
+     "t": "h",
+     "x": "Paying it off, and the rewrite"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two ways out of old code",
+     "cap": "The left column feels slower each week and usually finishes first",
+     "cols": [
+      {
+       "h": "Refactor piece by piece",
+       "x": "Improve the part you are about to change",
+       "tone": "a",
+       "items": [
+        "The product keeps shipping",
+        "Each step is small and covered by tests",
+        "Stop at any point and keep the gain",
+        "Feels slow, finishes"
+       ]
+      },
+      {
+       "h": "Rewrite from scratch",
+       "x": "Stop, and build it all again",
+       "tone": "d",
+       "items": [
+        "Customers wait while nothing new ships",
+        "Years of small fixes must be found again",
+        "No value until the last piece works",
+        "Feels fast, runs long"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[refactoring|Refactoring]] means changing how code is built without changing what it does, with tests proving nothing moved. Many teams set aside a steady share of each week for it. A rewrite throws that safety away, along with every small fix buried in the old code."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Reshape, do not restart",
+     "x": "Shopify's core is one application of over 2.8 million lines. In a September 2020 engineering post it described organizing that code into 37 components inside the same body of code, and splitting a part out only for a clear reason. Even one narrow piece of reshaping runs long: Figma's first split of one large database table across several databases, shipped in September 2023, took about nine months."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask for the debt list",
+     "x": "Ask your engineer for the five worst debts, each with a guess at principal and interest. Pay the ones with high interest in code you change often. Leave the rest alone, on purpose. An investor's [[technical-due-diligence|technical due diligence]] will ask for the same list. If anyone proposes a rewrite, ask what smaller step would deliver a third of the benefit in a month."
+    }
+   ],
+   "terms": [
+    "technical-debt",
+    "refactoring",
+    "automated-test",
+    "queue",
+    "technical-due-diligence"
+   ],
+   "quiz": [
+    {
+     "q": "A shortcut would take 10 days to fix. It adds 2 days to each feature near it, and one such feature ships a year. What do you do?",
+     "choices": [
+      "Fix it now, since all debt is bad",
+      "Leave it and write it down: the fix would take five years to pay for itself",
+      "Rewrite the product",
+      "Keep it off the engineer's list"
+     ],
+     "answer": 1,
+     "why": "Interest is 2 days a year, so 10 days of principal takes five years to earn back. Debt in code you rarely touch is cheap to carry. Writing it down keeps the choice deliberate."
+    },
+    {
+     "q": "Which of these is a sensible loan?",
+     "choices": [
+      "Skipping tests because the demo is tomorrow, with nothing written down",
+      "Building a slow lookup because nobody knew a faster way existed",
+      "Copying the same code into three places without noticing",
+      "Launching on one server, with a written note to add a second before uptime is promised in a contract"
+     ],
+     "answer": 3,
+     "why": "The last one is on purpose, with care: the shortcut is known, and there is a trigger for repaying it. The first is on purpose without care. The other two were accidents."
+    },
+    {
+     "q": "An engineer proposes six months to rewrite the product because the old code is 'a mess'. Which question matters most?",
+     "choices": [
+      "Which parts do we change most often, and can we clean those first while still shipping?",
+      "Which programming language is newest?",
+      "Could it be done in three months without reviews?",
+      "Will customers wait six months?"
+     ],
+     "answer": 0,
+     "why": "Interest is only paid on code you touch. Cleaning the busy parts piece by piece captures most of the gain with no freeze. Asking whether customers will wait only prices the rewrite. The first question finds a way to avoid it."
+    },
+    {
+     "q": "In the Stripe survey chart, about how much of a developer's week went to technical debt and bad code together?",
+     "choices": [
+      "About 10%",
+      "About 25%",
+      "About 42%",
+      "About 75%"
+     ],
+     "answer": 2,
+     "why": "13.5 hours on debt plus 3.8 on bad code is 17.3 of 41.1 hours, about 42%. The 13.5 alone is about a third, which is the slice people usually quote."
+    }
+   ],
+   "practice": "Ask your engineer to name the one area of the code they least like to change. For that area write down three things: the shortcut that made it that way, how many extra days it adds to a typical feature, and how many days a proper fix would take. Work out the payback in months.",
+   "deeper": [
+    {
+     "label": "Martin Fowler: Technical Debt",
+     "url": "https://martinfowler.com/bliki/TechnicalDebt.html",
+     "x": "The metaphor and the four day, six day example"
+    },
+    {
+     "label": "Shopify: deconstructing the monolith",
+     "url": "https://shopify.engineering/shopify-monolith",
+     "x": "Reshaping 2.8 million lines without a rewrite"
+    },
+    {
+     "label": "Stripe: The Developer Coefficient (2018)",
+     "url": "https://stripe.com/files/reports/the-developer-coefficient.pdf",
+     "x": "The survey behind the week chart"
+    }
+   ]
+  },
+  {
+   "id": "s16-l4",
+   "big": "A healthy body of code carries a few short documents: how to start it, how to operate it, why it is built this way. They move knowledge out of one head. For a small company that is cheap insurance.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In month 9 an engineer at Quillbay ran a cleanup script against the live database by mistake. The data came back with 4 minutes lost, after 50 minutes of downtime. Part of that time went on working out the restore steps, because nobody had written them down. Afterwards somebody did. That page is a [[runbook]]."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three documents every repository needs",
+     "cap": "Each one answers a single question and fits on a page or two",
+     "cols": [
+      {
+       "h": "Readme",
+       "x": "How do I start?",
+       "tone": "a",
+       "items": [
+        "What this code is, in two sentences",
+        "How to get it running on a new laptop",
+        "How to run the tests",
+        "Where everything else is written down"
+       ]
+      },
+      {
+       "h": "Runbook",
+       "x": "How do I operate it?",
+       "tone": "d",
+       "items": [
+        "One page for each routine or emergency job",
+        "Exact steps, in order",
+        "How to tell that it worked",
+        "Read at 3 am by someone who is not the expert"
+       ]
+      },
+      {
+       "h": "Decision record",
+       "x": "Why is it this way?",
+       "tone": "b",
+       "items": [
+        "One page for each big choice",
+        "What was chosen, and when",
+        "What was turned down, and why",
+        "Read a year later by someone new"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A runbook, read line by line",
+     "cap": "The line that matters most is 'last practiced'. A runbook nobody has tried is a guess",
+     "doc": "Runbook: restore the database to a point in time",
+     "sub": "Quillbay, written after the deleted table in month 9 (example)",
+     "rows": [
+      {
+       "sec": "Before"
+      },
+      {
+       "label": "Use when",
+       "v": "Data was deleted or damaged by mistake",
+       "note": "Says when to reach for this page, and so when not to"
+      },
+      {
+       "label": "Who may run it",
+       "v": "Any on-call engineer",
+       "note": "Whoever is on duty for emergencies, not only the author"
+      },
+      {
+       "label": "First",
+       "v": "Post on the status page and tell support",
+       "note": "Customers hear it from you before they find out"
+      },
+      {
+       "sec": "Steps"
+      },
+      {
+       "label": "1",
+       "v": "Note the time just before the mistake"
+      },
+      {
+       "label": "2",
+       "v": "Restore a copy of the database to that time",
+       "note": "A copy, so the damaged data is still there to compare"
+      },
+      {
+       "label": "3",
+       "v": "Check row counts in the copy against yesterday's report"
+      },
+      {
+       "label": "4",
+       "v": "Point the app at the copy"
+      },
+      {
+       "sec": "After"
+      },
+      {
+       "label": "It worked if",
+       "v": "Staff can open a checklist changed this morning",
+       "note": "A plain test anyone can do"
+      },
+      {
+       "label": "Last practiced",
+       "v": "Six weeks ago. It took 35 minutes",
+       "note": "A date and a duration. Auditors and bank reviewers ask for both",
+       "tone": "c"
+      },
+      {
+       "label": "Owner",
+       "v": "Head of engineering"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The backup nobody had restored",
+     "x": "In January 2017 an engineer at GitLab deleted about 300 GB from the live database by mistake. The regular backups had been failing silently, and recovery relied on a copy that someone had happened to take by hand about six hours earlier. The site was down for about 18 hours. GitLab published the whole account itself."
+    },
+    {
+     "t": "h",
+     "x": "Why it is built this way"
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "A decision record",
+     "cap": "Example. A dozen lines that stop a new engineer from undoing a fix nobody remembers",
+     "lang": "docs/decisions/007-background-reading.md",
+     "lines": [
+      {
+       "x": "# 007 Read uploads in a background job",
+       "note": "A number and a title. Records are never deleted, only replaced by later ones"
+      },
+      {
+       "x": "Status: accepted, March of year one",
+       "note": "When, so a reader can judge whether the facts still hold"
+      },
+      "",
+      "## Context",
+      "Uploads were read inside the web request.",
+      {
+       "x": "In March requests piled up and the site timed out.",
+       "note": "The problem, in plain words"
+      },
+      "## Decision",
+      {
+       "x": "Each upload goes on a queue. Workers read it.",
+       "note": "What was chosen",
+       "tone": "a"
+      },
+      "## Turned down",
+      {
+       "x": "Bigger servers: more cost, same pile-up next March.",
+       "note": "The idea a newcomer will suggest, and why not",
+       "tone": "c"
+      },
+      "## Consequences",
+      {
+       "x": "Upload returns at once. Reading can lag at peak.",
+       "note": "What the choice costs, said openly"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[readme]] is the front page of the [[repository]]. A [[decision-record|decision record]] keeps the reasoning that code cannot show. Code says what the system does. Only a note says what was tried and rejected, and that is what stops the next person from trying it again."
+    },
+    {
+     "t": "h",
+     "x": "The bus factor"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Who can do each critical job?",
+     "cap": "Example. Quillbay at month 18. A row with a single green cell has a bus factor of one",
+     "corner": "The job",
+     "xs": [
+      "Priya",
+      "Engineer 2",
+      "Engineer 3",
+      "A founder"
+     ],
+     "ys": [
+      "Ship a release",
+      "Restore the database",
+      "Change the AI provider key",
+      "Renew the domain name",
+      "Fix the document reader",
+      "Answer a security questionnaire"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       "No"
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes, since the runbook",
+        "tone": "good"
+       },
+       "No",
+       "No"
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       "No",
+       "No",
+       "No"
+      ],
+      [
+       "No",
+       "No",
+       "No",
+       {
+        "x": "Yes",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       "No",
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       "No"
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       "No",
+       "No",
+       {
+        "x": "Yes",
+        "tone": "good"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The [[bus-factor|bus factor]] of a job is how many people would have to be away, through illness, holiday or resignation, before nobody could do it. In a small company the honest number is often one. Hiring does not fix that. A page and one practice run do."
+    },
+    {
+     "t": "h",
+     "x": "Productive in a week"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "A new engineer's first week",
+     "cap": "Example. Every stall in this week points at a missing document. Have the newcomer fix the page they tripped on",
+     "items": [
+      {
+       "when": "Day 1",
+       "h": "Running by lunch",
+       "x": "Laptop, accounts, and the readme gets the product running locally",
+       "tone": "a"
+      },
+      {
+       "when": "Day 2",
+       "h": "First change live",
+       "x": "A one-line fix goes through review, tests and release",
+       "tone": "a"
+      },
+      {
+       "when": "Day 3",
+       "h": "The reasons",
+       "x": "Reads the decision records and sits in on a restore practice",
+       "tone": "b"
+      },
+      {
+       "when": "Day 4",
+       "h": "A real bug",
+       "x": "Fixes it, with a named buddy reviewing",
+       "tone": "a"
+      },
+      {
+       "when": "Day 5",
+       "h": "Own ticket",
+       "x": "Takes a small feature alone, and corrects the readme where it was wrong",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The newest reader is an agent",
+     "x": "As of December 2026, AGENTS.md is an open format for writing project instructions for coding agents. It is used by over 60,000 open-source projects and read by several of the main tools. Clear written rules now pay twice: once for each new person, and once for every task an agent takes."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Find the jobs with one name",
+     "x": "List the ten jobs that would stop the company if they stopped: releasing, restoring, paying the cloud bill, renewing the domain. Beside each, write everyone who could do it tomorrow. For every line with one name, ask for one page and one practice run this quarter."
+    }
+   ],
+   "terms": [
+    "runbook",
+    "decision-record",
+    "readme",
+    "bus-factor",
+    "repository",
+    "point-in-time-recovery",
+    "backup",
+    "on-call",
+    "coding-agent"
+   ],
+   "quiz": [
+    {
+     "q": "In the grid, which of these jobs should worry Quillbay's founders most this week?",
+     "choices": [
+      "Ship a release",
+      "Fix the document reader",
+      "Change the AI provider key",
+      "Restore the database"
+     ],
+     "answer": 2,
+     "why": "Only Priya can change the AI provider key, so its bus factor is one. Releases have three people, and the restore and the reader have two each."
+    },
+    {
+     "q": "A new engineer asks why uploads go through a queue when a bigger server would be simpler. Which document should answer that?",
+     "choices": [
+      "The readme",
+      "The runbook for restoring the database",
+      "The list of open tickets",
+      "A decision record"
+     ],
+     "answer": 3,
+     "why": "A decision record holds the choice, the date and the options turned down, including this one. A readme says how to start, and a runbook says how to operate."
+    },
+    {
+     "q": "Your runbook for restoring the database was written a year ago and has never been practiced. What is its real status?",
+     "choices": [
+      "A guess: nobody knows whether the steps still work or how long they take",
+      "Fine, because restores rarely change",
+      "Proof of tested backups for an audit",
+      "Out of date only if the database was replaced"
+     ],
+     "answer": 0,
+     "why": "GitLab's backups looked fine until the day they were needed. A restore is only known to work on the day it was last tried, and the practice run is also where the real duration comes from."
+    },
+    {
+     "q": "A new hire takes four days to get the product running on a laptop. What is the cheapest lasting fix?",
+     "choices": [
+      "Hire more senior people",
+      "Have them correct the readme as they go, so the next person takes a morning",
+      "Buy faster laptops",
+      "Skip local setup and test on the live system"
+     ],
+     "answer": 1,
+     "why": "Four days means the setup steps live in someone's head. The person who just struggled knows exactly which steps were missing, and writing them down fixes it for everyone after."
+    }
+   ],
+   "practice": "Open the front page of your repository with your engineer and read the readme together. Then pick one emergency, such as restoring the database or losing the engineer's laptop, and ask to see the written steps. If there are none, book one hour to write them and try them.",
+   "deeper": [
+    {
+     "label": "GitLab: postmortem of the January 31, 2017 outage",
+     "url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+     "x": "What happens when a restore is tried for the first time in an emergency"
+    },
+    {
+     "label": "AGENTS.md",
+     "url": "https://agents.md/",
+     "x": "The open format for project instructions that coding agents read"
+    }
+   ]
+  }
+ ]
+}

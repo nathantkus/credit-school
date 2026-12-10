@@ -1,0 +1,1742 @@
+{
+ "id": "a07",
+ "viz": {
+  "kind": "tree",
+  "title": "Five habits of a language model",
+  "cap": "Each lesson takes one habit: what it is, why it happens and how to build around it",
+  "root": {
+   "h": "How a model behaves",
+   "x": "Five habits to design around",
+   "tone": "n",
+   "kids": [
+    {
+     "h": "It varies",
+     "x": "Lesson 1: sampling and temperature",
+     "tone": "a"
+    },
+    {
+     "h": "It makes things up",
+     "x": "Lesson 2: hallucination",
+     "tone": "d"
+    },
+    {
+     "h": "It is frozen in time",
+     "x": "Lesson 3: cutoff, tools and memory",
+     "tone": "b"
+    },
+    {
+     "h": "Its skills are uneven",
+     "x": "Lesson 4: the jagged frontier",
+     "tone": "c"
+    },
+    {
+     "h": "It is a new kind of thing",
+     "x": "Lesson 5: the right picture",
+     "tone": "n"
+    }
+   ]
+  }
+ },
+ "lessons": [
+  {
+   "id": "a07-l1",
+   "big": "A model does not write a word. It gives every possible next token a chance, and one is drawn at random. That draw is why the same prompt can give different answers.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Ask an assistant the same question twice and the two answers differ. Nothing is broken. At every step the model produces [[token-probabilities|next-token probabilities]], a chance for every token (word piece) it knows. Then one token has to be chosen. That choosing step is called [[sampling]]."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "What comes after: The bank approved the",
+     "cap": "Example chances, the same ones the simulator below uses. The top word is drawn less than half the time",
+     "fmt": "pct",
+     "items": [
+      {
+       "label": "loan",
+       "v": 0.474,
+       "tone": "a"
+      },
+      {
+       "label": "application",
+       "v": 0.213,
+       "tone": "b"
+      },
+      {
+       "label": "request",
+       "v": 0.129,
+       "tone": "b"
+      },
+      {
+       "label": "merger",
+       "v": 0.071,
+       "tone": "b"
+      },
+      {
+       "label": "deal",
+       "v": 0.053,
+       "tone": "b"
+      },
+      {
+       "label": "budget",
+       "v": 0.035,
+       "tone": "b"
+      },
+      {
+       "label": "plan",
+       "v": 0.024,
+       "tone": "b"
+      },
+      {
+       "label": "banana",
+       "v": 0.002,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "If the model always took the top token, one prompt would always give one text. Instead it draws at random, weighted by these chances. The drawn token joins the text, the model scores the next position, and the draw repeats. This is [[nondeterminism]]: the same input can give a different output on each run. One different draw early on sends everything after it down another path."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "One early draw changes the rest",
+     "cap": "Example. All three sentences are reasonable. Which one you get is chance",
+     "root": {
+      "h": "The bank approved the",
+      "tone": "n",
+      "kids": [
+       {
+        "h": "loan",
+        "edge": "47%",
+        "tone": "a",
+        "kids": [
+         {
+          "h": "after reviewing the file",
+          "tone": "a"
+         }
+        ]
+       },
+       {
+        "h": "application",
+        "edge": "21%",
+        "tone": "b",
+        "kids": [
+         {
+          "h": "on Tuesday morning",
+          "tone": "b"
+         }
+        ]
+       },
+       {
+        "h": "request",
+        "edge": "13%",
+        "tone": "c",
+        "kids": [
+         {
+          "h": "for a longer term",
+          "tone": "c"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "Two dials on the draw"
+    },
+    {
+     "t": "p",
+     "x": "[[temperature|Temperature]] is a setting for how much randomness goes into each draw. Low values sharpen the odds, so the top token nearly always wins. High values flatten them, so unlikely tokens are drawn more often. [[top-p|Top-p]] is a cut-off: keep only the most likely tokens whose chances add up to a set share, such as 90%, and never draw from the rest."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "The same scores at three temperatures",
+     "cap": "Example, showing five of the eight words. At 0.5 the top word wins three draws in four. At 1.5 the tail comes alive",
+     "cats": [
+      "loan",
+      "application",
+      "request",
+      "merger",
+      "banana"
+     ],
+     "series": [
+      {
+       "name": "Temperature 0.5",
+       "tone": "a",
+       "vals": [
+        0.758,
+        0.153,
+        0.056,
+        0.017,
+        0
+       ]
+      },
+      {
+       "name": "Temperature 1",
+       "tone": "b",
+       "vals": [
+        0.474,
+        0.213,
+        0.129,
+        0.071,
+        0.002
+       ]
+      },
+      {
+       "name": "Temperature 1.5",
+       "tone": "c",
+       "vals": [
+        0.35,
+        0.206,
+        0.147,
+        0.099,
+        0.008
+       ]
+      }
+     ],
+     "fmt": "pct0"
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Top-p at 0.9 keeps five words and cuts three",
+     "cap": "Example at temperature 1. The small number is the running total of the chances. Once it passes 90%, every word after that is cut",
+     "chips": [
+      {
+       "x": "loan",
+       "sub": "47%",
+       "tone": "a"
+      },
+      {
+       "x": "application",
+       "sub": "69%",
+       "tone": "a"
+      },
+      {
+       "x": "request",
+       "sub": "82%",
+       "tone": "a"
+      },
+      {
+       "x": "merger",
+       "sub": "89%",
+       "tone": "a"
+      },
+      {
+       "x": "deal",
+       "sub": "94%",
+       "tone": "a"
+      },
+      {
+       "x": "budget",
+       "sub": "cut",
+       "tone": "n"
+      },
+      {
+       "x": "plan",
+       "sub": "cut",
+       "tone": "n"
+      },
+      {
+       "x": "banana",
+       "sub": "cut",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "widget",
+     "name": "sampler"
+    },
+    {
+     "t": "h",
+     "x": "What you can set today"
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The dials are being taken away",
+     "x": "As of December 2026, the newest Claude, GPT and Gemini models no longer let you set these. Current Claude models return an error for any non-default temperature, top-p or top-k (a cut-off that keeps a fixed number of tokens). OpenAI tells GPT-6.2 users to remove them. Google says Gemini 4 ignores them and will later reject them. The main dial is now an [[effort-level|effort level]], which sets how hard the model thinks. The randomness is still there. On these models you can no longer turn it to zero. Other providers may differ, so check their documentation."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Design for answers that vary",
+     "x": "Since you cannot switch the randomness off, build for it. Test each case several times and count. Ask for a fixed format and check the values in code. Store the answer you showed a customer, because asking again may not reproduce it. And use the variation: when two runs disagree on a field, that field deserves a person's eye."
+    }
+   ],
+   "terms": [
+    "token-probabilities",
+    "sampling",
+    "temperature",
+    "top-p",
+    "nondeterminism",
+    "effort-level"
+   ],
+   "quiz": [
+    {
+     "q": "In the first chart, \"loan\" has a 47% chance. If you ran this prompt 20 times, about how many runs would start with some other word?",
+     "choices": [
+      "None",
+      "About 1",
+      "About 10",
+      "All 20"
+     ],
+     "answer": 2,
+     "why": "The other words share the remaining 53%, so a little over half of 20 runs, about 10 or 11, start with something else. The most likely token is not the same as the token you will get."
+    },
+    {
+     "q": "A staff user asks Quillbay's question box the same thing twice. The two answers are worded differently and agree on the facts. What is going on?",
+     "choices": [
+      "Normal sampling: each run draws its own tokens",
+      "The model was updated between the two questions",
+      "The second answer came from a stale saved copy",
+      "One of the two answers must be a hallucination"
+     ],
+     "answer": 0,
+     "why": "Different wording from the same prompt is the expected result of drawing tokens at random. It would be a warning sign only if the facts differed, and that disagreement is itself a useful signal to send to a person."
+    },
+    {
+     "q": "An engineer plans to make the reader repeatable by setting temperature to 0 on a current Claude, GPT-6.2 or Gemini 4 model. As of December 2026, what happens?",
+     "choices": [
+      "It works, and every run is then identical",
+      "It works, but each request becomes much slower",
+      "It works, at double the price per request",
+      "The setting is rejected or ignored"
+     ],
+     "answer": 3,
+     "why": "Current Claude models return an error for non-default sampling settings, OpenAI says to remove them and Google says Gemini 4 ignores them. Repeatability has to come from the design: fixed formats, checks in code, repeated runs and stored outputs."
+    },
+    {
+     "q": "In the top-p figure, with top-p set to 0.9, which of these words can never be drawn?",
+     "choices": [
+      "deal",
+      "budget",
+      "merger",
+      "loan"
+     ],
+     "answer": 1,
+     "why": "The running total passes 90% at \"deal\", so \"deal\" is the last word kept. \"budget\", \"plan\" and \"banana\" are cut and have no chance at all, however many times you sample."
+    }
+   ],
+   "practice": "Open a new chat five times and ask the same factual question each time, such as the filing deadline for a tax form you know. Write down what stayed the same across the five answers and what changed. Then do the same with a question that needs judgment, and compare how much the answers moved.",
+   "deeper": [
+    {
+     "label": "3Blue1Brown: Transformers, the tech behind LLMs",
+     "url": "https://www.3blue1brown.com/lessons/gpt",
+     "x": "The final probability step and temperature, animated"
+    },
+    {
+     "label": "Anthropic: the effort setting",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+     "x": "The dial that replaced the sampling settings"
+    },
+    {
+     "label": "OpenAI: prompt guidance for GPT-6.2",
+     "url": "https://developers.openai.com/api/docs/guides/prompt-guidance",
+     "x": "Says to remove temperature and top-p"
+    }
+   ]
+  },
+  {
+   "id": "a07-l2",
+   "big": "A model produces likely text, not checked facts. A hallucination is an answer that is fluent, confident and wrong. You cannot remove it. You can supply the source, let the model say it does not know, and check.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "In month 20, Quillbay's reader got a number wrong. A client uploaded a profit and loss statement with two columns, this year and last year. The reader was asked for total revenue for 2025. It returned a clean, well-formed, confident answer, taken from the 2024 column."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The page that fooled the reader",
+     "doc": "Profit and loss statement, two years side by side",
+     "sub": "Example document from a restaurant client. Years ended December 31",
+     "cap": "Example figures. Two lines carry the same label. Only the column heading tells them apart",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "2025 column"
+      },
+      {
+       "label": "Total revenue",
+       "v": 612400,
+       "note": "The figure the checklist asked for",
+       "hl": true,
+       "tone": "a"
+      },
+      {
+       "label": "Total expenses",
+       "v": 548900
+      },
+      {
+       "label": "Net income",
+       "v": 63500
+      },
+      {
+       "sec": "2024 column"
+      },
+      {
+       "label": "Total revenue",
+       "v": 571800,
+       "note": "The figure the reader returned",
+       "hl": true,
+       "tone": "d"
+      },
+      {
+       "label": "Total expenses",
+       "v": 520300
+      },
+      {
+       "label": "Net income",
+       "v": 51500
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Both numbers are on the page, and both are labeled total revenue. The reader did not invent a figure. It picked a real one from the wrong year, which is harder to spot than nonsense."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "lang": "The reader's output",
+     "title": "Fluent, well-formed and wrong",
+     "cap": "Example. Nothing in the output looks like an error. The format is valid and the confidence is high",
+     "lines": [
+      "{",
+      {
+       "x": "  \"document_type\": \"profit_and_loss\",",
+       "note": "Correct"
+      },
+      {
+       "x": "  \"tax_year\": 2025,",
+       "note": "The year that was asked for",
+       "tone": "a"
+      },
+      {
+       "x": "  \"total_revenue\": 571800,",
+       "note": "A real number from the page, from the wrong column",
+       "tone": "d"
+      },
+      {
+       "x": "  \"confidence\": 0.96",
+       "note": "Above the 90% line, so no staff user was asked to confirm",
+       "tone": "c"
+      },
+      "}"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Why fluent is not the same as true"
+    },
+    {
+     "t": "p",
+     "x": "This is a [[hallucination]]: an answer that is fluent and confident but false, or not supported by the source. It follows from how models are made. Training rewards the likely next token, and a plausible revenue figure in the revenue slot is very likely text. Nothing inside the model compares the answer with the page unless you build that step."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Two models, nearly the same accuracy, very different risk",
+     "cap": "OpenAI's example from its SimpleQA test, published September 2025. The guessing model is right slightly more often and wrong almost three times as often",
+     "cats": [
+      "Careful model",
+      "Guessing model"
+     ],
+     "series": [
+      {
+       "name": "Right",
+       "tone": "a",
+       "vals": [
+        0.22,
+        0.24
+       ]
+      },
+      {
+       "name": "Said it did not know",
+       "tone": "b",
+       "vals": [
+        0.52,
+        0.01
+       ]
+      },
+      {
+       "name": "Wrong",
+       "tone": "c",
+       "vals": [
+        0.26,
+        0.75
+       ]
+      }
+     ],
+     "fmt": "pct0"
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Why models guess",
+     "x": "OpenAI's explanation (September 2025) is that models hallucinate partly because training and benchmarks reward a confident guess over an admission of not knowing. Anthropic's research on the inside of one model (March 2025) found that declining to answer is its default, and that a made-up answer can appear when a name the model only half recognizes switches that default off."
+    },
+    {
+     "t": "h",
+     "x": "What raises it and what lowers it"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The same model in two set-ups",
+     "cols": [
+      {
+       "h": "More made-up answers",
+       "x": "The model has to fill a gap",
+       "tone": "d",
+       "items": [
+        "Answering from memory, with no source",
+        "Names and numbers it has seen only a little",
+        "No permitted way to say not found",
+        "A very long context to search through"
+       ]
+      },
+      {
+       "h": "Fewer made-up answers",
+       "x": "The model can lean on the page",
+       "tone": "a",
+       "items": [
+        "The source is in the prompt",
+        "It is allowed to answer not found",
+        "It quotes the passage first, then answers",
+        "Every claim carries a citation or is withdrawn"
+       ]
+      }
+     ],
+     "cap": "The right-hand list follows Anthropic's published advice on reducing hallucination. The left-hand list is the same advice turned round"
+    },
+    {
+     "t": "p",
+     "x": "Tying an answer to supplied material is called [[grounding]]. A [[citation]] is a pointer from a claim to the exact passage that supports it. Letting the model say it does not know is [[abstention]]. All three help. None is a cure: even when summarizing an article placed in front of them, models add content the article does not support."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Unsupported content when summarizing a supplied article",
+     "cap": "Vectara's leaderboard, updated November 30, 2026. Lower is better. With the source in hand the rate is still not zero, and a larger model is not always lower",
+     "fmt": "pct",
+     "items": [
+      {
+       "label": "Best model on the board",
+       "v": 0.018,
+       "tone": "a"
+      },
+      {
+       "label": "gpt-5.4-nano",
+       "v": 0.031,
+       "tone": "n"
+      },
+      {
+       "label": "gpt-5.4",
+       "v": 0.07,
+       "tone": "n"
+      },
+      {
+       "label": "claude-opus-5-5",
+       "v": 0.099,
+       "tone": "n"
+      },
+      {
+       "label": "gemini-3.1-pro-preview",
+       "v": 0.104,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "How Quillbay catches it"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "The nets under every extracted number",
+     "cap": "The wrong total passed the confidence line at 96%. The check on the tax year now catches it, and the document is in the test set",
+     "nodes": [
+      {
+       "h": "Ground",
+       "x": "The page is in the prompt, and not found is an allowed answer",
+       "tone": "n"
+      },
+      {
+       "h": "Quote",
+       "x": "The reader returns the passage each value came from",
+       "tone": "b"
+      },
+      {
+       "h": "Cross-check",
+       "x": "Code tests the values: the year matches, the lines add up",
+       "tone": "a"
+      },
+      {
+       "h": "Confirm",
+       "x": "Below 90% confidence, a staff user decides",
+       "tone": "c"
+      },
+      {
+       "h": "Remember",
+       "x": "Each failure joins the 400 labeled test documents",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Confidence is not correctness",
+     "x": "The reader was 96% confident in the wrong number. A model's [[confidence-score|confidence score]] is one signal, not a guarantee. Anthropic suggests another: run the extraction twice and send any field where the two runs disagree to a person. It also says plainly that these techniques reduce hallucination and do not eliminate it."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask what happens when it is wrong",
+     "x": "Do not ask whether your AI feature hallucinates. It does. Ask what happens next. For each output, name the source it should rest on, the [[cross-check]] that runs in ordinary code, and the person who sees it before it matters. When a bank asks, that is the honest answer: a measured error rate, and the nets underneath it."
+    }
+   ],
+   "terms": [
+    "hallucination",
+    "grounding",
+    "citation",
+    "abstention",
+    "cross-check",
+    "confidence-score"
+   ],
+   "quiz": [
+    {
+     "q": "Look at the two-model chart. Which model would you rather have reading tax documents, and why?",
+     "choices": [
+      "The guessing model, because it is right slightly more often",
+      "The careful model, because a blank costs less than a wrong number",
+      "Either one, because their accuracy is nearly the same",
+      "The guessing model, because it almost never leaves a blank"
+     ],
+     "answer": 1,
+     "why": "A blank goes to a person, who fills it in. A wrong number goes into a tax return. The careful model is wrong 26% of the time against 75%, for almost the same share of right answers, so accuracy alone hides the difference that matters."
+    },
+    {
+     "q": "Which defense now catches the wrong total at Quillbay?",
+     "choices": [
+      "Moving the reader to a larger, dearer model",
+      "The 90% confidence line on each field",
+      "A longer system prompt that says to be careful",
+      "A check in code that the column year matches"
+     ],
+     "answer": 3,
+     "why": "The reader was 96% confident, so the confidence line did not fire, and model size was not the cause. A plain rule in code comparing the year on the column with the year asked for catches this class of error every time."
+    },
+    {
+     "q": "The reader returns a value with high confidence but no quote pointing to where it sits on the page. What should the product do?",
+     "choices": [
+      "Send the field to a staff user to confirm",
+      "Accept it, since the confidence is above 90%",
+      "Ask the model whether it is sure of the value",
+      "Reject the file and make the client upload it again"
+     ],
+     "answer": 0,
+     "why": "A missing source is itself a signal that a claim needs a second look. Asking the model whether it is sure only produces more likely text, and rejecting the file punishes the client for the reader's gap."
+    },
+    {
+     "q": "Dale Whitcombe at Harlow Regional Bank asks whether Quillbay has eliminated hallucinations. Which answer is honest and still strong?",
+     "choices": [
+      "Yes: the latest model upgrade removed them for good",
+      "Yes, for any document shorter than four pages",
+      "No. We measure the error rate and catch errors with checks and review",
+      "No, and there is nothing a vendor can do about that"
+     ],
+     "answer": 2,
+     "why": "No technique eliminates hallucination, and a security officer will distrust a vendor who claims otherwise. The strong answer is a number (97% of fields right on 400 labeled documents) plus the nets that catch the rest."
+    }
+   ],
+   "practice": "Take one AI answer you relied on this week that contained a number, a name or a date. Find the original source and check it. Write down how long the check took, whether the answer was right, and whether a quote or a page reference in the answer would have made the check faster.",
+   "deeper": [
+    {
+     "label": "OpenAI: Why language models hallucinate",
+     "url": "https://openai.com/index/why-language-models-hallucinate/",
+     "x": "The guessing argument and the two-model example"
+    },
+    {
+     "label": "Anthropic: reduce hallucinations",
+     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "x": "Quote first, cite, allow not knowing, run twice"
+    },
+    {
+     "label": "Vectara hallucination leaderboard",
+     "url": "https://github.com/vectara/hallucination-leaderboard",
+     "x": "Rates for summarizing a supplied article"
+    }
+   ]
+  },
+  {
+   "id": "a07-l3",
+   "big": "A model's knowledge stops at its training cutoff. Anything newer has to be placed in front of it by you, by a tool or by a memory feature. What a model says about itself is a guess like any other.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A model is a snapshot. Its [[weight|weights]], the numbers that hold what it learned, were fixed when training ended and do not change when you talk to it. The last date its training data covers is the [[training-cutoff|training cutoff]]. After that date the model has seen nothing."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "The gap that keeps growing",
+     "cap": "Dates from each lab's own model pages, read December 2026. The gap is five to six months on release day and grows every day after",
+     "items": [
+      {
+       "when": "May 18, 2026",
+       "h": "GPT-6.2 Astra's knowledge ends",
+       "tone": "b"
+      },
+      {
+       "when": "June 2026",
+       "h": "Claude Fable 5.2's knowledge ends",
+       "tone": "a"
+      },
+      {
+       "when": "Nov 9, 2026",
+       "h": "Claude Fable 5.2 is released",
+       "x": "Five months after its cutoff",
+       "tone": "a"
+      },
+      {
+       "when": "Nov 17, 2026",
+       "h": "GPT-6.2 Astra is released",
+       "x": "Six months after its cutoff",
+       "tone": "b"
+      },
+      {
+       "when": "Today",
+       "h": "You ask about last week",
+       "x": "Neither model has seen it",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Where the knowledge in an answer comes from"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Three places knowledge can sit",
+     "cap": "Only what is inside the context window reaches the model for this answer. Everything else has to be carried in",
+     "zones": [
+      {
+       "h": "Outside, up to date",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "c"
+      },
+      {
+       "h": "This call only",
+       "col": 2,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "a"
+      },
+      {
+       "h": "Frozen at cutoff",
+       "col": 3,
+       "row": 2,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "web",
+       "h": "Web search",
+       "x": "Pages found just now",
+       "col": 1,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "data",
+       "h": "Your data",
+       "x": "Files and database rows your code fetches",
+       "col": 1,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "mem",
+       "h": "Memory store",
+       "x": "Notes saved from earlier sessions",
+       "col": 1,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "ctx",
+       "h": "Context window",
+       "x": "All the text the model sees for one answer",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "model",
+       "h": "The model",
+       "x": "What it learned in training",
+       "col": 3,
+       "row": 2,
+       "tone": "n"
+      }
+     ],
+     "edges": [
+      {
+       "from": "web",
+       "to": "ctx",
+       "label": "results"
+      },
+      {
+       "from": "data",
+       "to": "ctx",
+       "label": "documents"
+      },
+      {
+       "from": "mem",
+       "to": "ctx",
+       "label": "notes"
+      },
+      {
+       "from": "ctx",
+       "to": "model",
+       "label": "read"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "With no tool and no document, a model answers from training alone. Asked about recent events it will often answer anyway, in the same confident voice. A [[web-search-tool|web search tool]] lets it run searches and read the results. Your own code can fetch a file or a database row and place it in the [[context-window|context window]], the full text the model sees for one answer."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Cutoffs and the price of looking things up",
+     "x": "As of December 2026, all four current Claude models list a knowledge cutoff of June 2026, and OpenAI's GPT-6 family lists May 18 or June 1, 2026. Search is a paid extra: $10 per 1,000 searches at both Anthropic and OpenAI, and $14 per 1,000 at Google after 5,000 free each month."
+    },
+    {
+     "t": "h",
+     "x": "Memory is saved text"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "How a memory feature works",
+     "cap": "Example. The model's weights never change. The application saves a note and shows it to the model again",
+     "actors": [
+      {
+       "id": "u",
+       "h": "User",
+       "tone": "n"
+      },
+      {
+       "id": "a",
+       "h": "Application",
+       "tone": "a"
+      },
+      {
+       "id": "s",
+       "h": "Memory store",
+       "tone": "c"
+      },
+      {
+       "id": "m",
+       "h": "Model",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "u",
+       "to": "a",
+       "x": "Monday: our fiscal year ends in June"
+      },
+      {
+       "from": "a",
+       "to": "s",
+       "x": "Save a note: fiscal year ends June"
+      },
+      {
+       "from": "u",
+       "to": "a",
+       "x": "Thursday, in a new chat: when is our year end?"
+      },
+      {
+       "from": "s",
+       "to": "a",
+       "x": "The saved notes",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "to": "m",
+       "x": "The question, with the notes added as plain text"
+      },
+      {
+       "from": "m",
+       "to": "a",
+       "x": "June",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[model-memory|Memory]] features make an assistant seem to remember you. Underneath, the model still starts every call blank. That has a cost: Anthropic lists wrong or outdated notes that persist as an open problem. A memory you cannot read and edit is a risk."
+    },
+    {
+     "t": "h",
+     "x": "Why a model describes itself poorly"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What the model did, and what it said it did",
+     "cap": "Anthropic's interpretability research on Claude 3.5 Haiku, March 2025: adding two numbers",
+     "cols": [
+      {
+       "h": "Inside the model",
+       "x": "What researchers traced",
+       "tone": "b",
+       "items": [
+        "One path estimates the rough size of the sum",
+        "A second path works out the last digit",
+        "The two are combined into the answer"
+       ]
+      },
+      {
+       "h": "Its own account",
+       "x": "What it wrote when asked how",
+       "tone": "c",
+       "items": [
+        "Describes carrying the one",
+        "The method taught in school",
+        "No mention of the two paths"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A model's [[self-report]], what it says about itself, is produced the same way as everything else: as likely text. It learned how AI systems are described from writing that mostly predates it. So it may be wrong about its own cutoff, today's date, what it can do and how it reached an answer."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three questions for any answer",
+     "x": "Could the model know this from training, well before its cutoff? Was it handed the fact in this call? Did it look it up with a tool? If all three answers are no, you are reading a guess. In your product, supply the current date and the facts that matter, and find out what a model can do by testing it, not by asking it."
+    }
+   ],
+   "terms": [
+    "training-cutoff",
+    "context-window",
+    "web-search-tool",
+    "model-memory",
+    "self-report",
+    "weight"
+   ],
+   "quiz": [
+    {
+     "q": "With no search tool and no document, a staff user asks Quillbay's question box for this year's standard mileage rate. What is the main risk?",
+     "choices": [
+      "The model will refuse to give any figure",
+      "The answer will take several minutes to arrive",
+      "The model will bill for a web search anyway",
+      "It may state an older rate from training, sounding sure"
+     ],
+     "answer": 3,
+     "why": "A rate set after the cutoff is not in the model, yet it will often answer anyway in the same confident voice. The fix is to supply the figure or a search tool, not to hope the model flags the gap."
+    },
+    {
+     "q": "In the memory figure, where is the fiscal year fact at the moment the model answers on Thursday?",
+     "choices": [
+      "In the model's weights, learned on Monday",
+      "In the context window, as text the application added",
+      "On the user's device and nowhere else",
+      "Nowhere: the model worked it out again"
+     ],
+     "answer": 1,
+     "why": "The application loaded the saved note and placed it in the prompt. The weights did not change on Monday and never do during use. Memory is stored text that is shown to the model again."
+    },
+    {
+     "q": "A saved memory note says a client's year ends in June. It is wrong. What happens next?",
+     "choices": [
+      "The note keeps being loaded until someone edits or deletes it",
+      "The model notices the error and corrects it over time",
+      "The note disappears when the chat window is closed",
+      "The note is cleared at the next model upgrade"
+     ],
+     "answer": 0,
+     "why": "Wrong or outdated notes persist, which Anthropic lists as an open problem with memory. That is why a memory feature needs a screen where a person can read and correct what has been saved."
+    },
+    {
+     "q": "You ask a model how it reached a number and it gives a tidy step-by-step account. How much weight does the account deserve?",
+     "choices": [
+      "Full weight, since it is a log of the steps taken",
+      "None at all, since such accounts are always invented",
+      "Little: it is likely text, so check the number itself",
+      "Full weight, as long as the model says it is confident"
+     ],
+     "answer": 2,
+     "why": "Research has traced a model computing one way while describing another. The account may be right, but it is not a log, so the check has to be made on the output against the source."
+    }
+   ],
+   "practice": "With web search switched off, ask your assistant two things: what today's date is, and what its training cutoff is. Then ask about a news event from the last month. Write down what it did in each case. Switch search on, ask the third question again, and note what changed.",
+   "deeper": [
+    {
+     "label": "Anthropic: models overview",
+     "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+     "x": "Where a lab states each model's knowledge cutoff"
+    },
+    {
+     "label": "Anthropic: components of agent memory",
+     "url": "https://www.anthropic.com/research/components-of-agent-memory",
+     "x": "How memory works and what is still unsolved"
+    },
+    {
+     "label": "Anthropic: Tracing the thoughts of a large language model",
+     "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+     "x": "The arithmetic finding behind the last figure"
+    }
+   ]
+  },
+  {
+   "id": "a07-l4",
+   "big": "What models can do has an uneven edge. They beat experts on some hard tasks and fail some easy ones, and how hard a task is for a person does not tell you which. Test each task.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "By late 2026 models do real professional work. They also miscount the rows in a table. This uneven edge is called the [[jagged-frontier|jagged frontier]]: the line between what models do well and badly does not follow the line between what people find easy and hard."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "The strong side, late 2026",
+     "cap": "Each number comes from one [[benchmark]], a standard test with its own rules. Read them as direction, not as a promise about your task",
+     "items": [
+      {
+       "v": 0.849,
+       "fmt": "pct",
+       "label": "Wins or ties against professionals",
+       "note": "GPT-5.5 on OpenAI's own test of 1,320 real work tasks, April 2026. GPT-4o scored 12.3%",
+       "tone": "a"
+      },
+      {
+       "v": "40 hours",
+       "label": "Length of task finished half the time",
+       "note": "GPT-6 Astra, with Claude Opus 5.5 at 39. METR, November 2026, very uncertain",
+       "tone": "b"
+      },
+      {
+       "v": 0.958,
+       "fmt": "pct",
+       "label": "Abstract puzzles (ARC-AGI-2)",
+       "note": "GPT-6.2 Astra, November 2026. The best score in April 2025 was 6.5%",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The shape of the edge"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Where models are strong and where they are weak",
+     "cap": "Drawn from METR's November 2026 report. Models match or beat skilled people where feedback is clear, and show worse judgment than experts where it is not",
+     "xlabel": "How you can tell the answer is right",
+     "ylabel": "Length of the task",
+     "xs": [
+      "A clear check exists",
+      "It takes judgment"
+     ],
+     "ys": [
+      "Minutes",
+      "Hours or days"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Strong: name a document, pull a field, fix code until the tests pass",
+        "tone": "good"
+       },
+       {
+        "x": "A good first draft: a summary, a client email. Read it before it goes",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Now strong: long coding and tuning jobs with tests to run",
+        "tone": "good"
+       },
+       {
+        "x": "Weakest: long work with no clear signal of right and wrong",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Strong where there is a scoreboard",
+     "x": "METR measures the [[task-time-horizon|task time horizon]], the length of task a model can finish half the time. It reported in November 2026 that models match or beat skilled humans on coding and optimization tasks with clear feedback, and show worse judgment than human experts on tasks without it. It also found AI judges too kind to AI work: Claude Opus 5.5 scored another model's tasks about 0.2 out of 1 higher than METR's human grader did."
+    },
+    {
+     "t": "p",
+     "x": "Why is the edge jagged? A model's skills come from predicting text, not from a human childhood. It has read more law and more code than any person, so drafting a contract clause is easy for it. It never learned to count by pointing at objects, so counting 60 rows is hard. Your sense of easy and hard was shaped by a different education."
+    },
+    {
+     "t": "h",
+     "x": "Five weak spots to design around"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Weak spot",
+      "What you see",
+      "What to do"
+     ],
+     "rows": [
+      [
+       "Arithmetic",
+       "A long sum that is nearly right",
+       "Let the model read the numbers and code add them"
+      ],
+      [
+       "Counting",
+       "Miscounted rows, items or letters",
+       "Extract the rows as data and count in code"
+      ],
+      [
+       "Long documents",
+       "Details missed or mixed up as the context fills",
+       "Send only the pages that matter, with the question last"
+      ],
+      [
+       "Following instructions",
+       "One rule dropped from a long list of rules",
+       "Keep instructions short and check the output in code"
+      ],
+      [
+       "Flattery",
+       "Agreement and praise for your draft",
+       "Ask neutrally, or ask for the three weakest points"
+      ]
+     ],
+     "note": "The middle column gives typical examples, not measured rates. The long-document and instruction rows follow Anthropic's own guidance: accuracy falls as the context grows, which is called [[context-rot|context rot]], and longer instruction files are followed less well."
+    },
+    {
+     "t": "p",
+     "x": "Start with numbers. Anthropic's 2025 research on the inside of one model found that it adds along two rough paths at once, one for the size of the answer and one for the last digit. That is not how a calculator works. The fix is the same for sums and for counts: the model reads, ordinary code computes."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Exact work goes to code",
+     "cap": "Quillbay's pattern for any total. The model never does the sum",
+     "nodes": [
+      {
+       "h": "Model reads the statement",
+       "x": "Returns 60 rows as data: date, payee, amount",
+       "tone": "b"
+      },
+      {
+       "h": "Code adds and counts",
+       "x": "Ordinary software, exact every time",
+       "tone": "a"
+      },
+      {
+       "h": "Model writes it up",
+       "x": "A sentence a person can read, with the total handed to it",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Why counting is hard: the model sees tokens, not rows",
+     "cap": "Example split into [[token|tokens]], the word pieces a model reads. Nothing marks where one row ends and the next begins except the pattern of the text",
+     "rows": [
+      {
+       "h": "What you see",
+       "x": "Three rows",
+       "chips": [
+        {
+         "x": "03/04 Harbor Foods 1,284.50",
+         "tone": "a"
+        },
+        {
+         "x": "03/05 Gas Co 212.09",
+         "tone": "b"
+        },
+        {
+         "x": "03/07 Payroll 6,410.00",
+         "tone": "c"
+        }
+       ]
+      },
+      {
+       "h": "What the model sees",
+       "x": "One run of 28 tokens",
+       "chips": [
+        {
+         "x": "03",
+         "tone": "n"
+        },
+        {
+         "x": "/",
+         "tone": "n"
+        },
+        {
+         "x": "04",
+         "tone": "n"
+        },
+        {
+         "x": " Harbor",
+         "tone": "n"
+        },
+        {
+         "x": " Foods",
+         "tone": "n"
+        },
+        {
+         "x": " 1",
+         "tone": "n"
+        },
+        {
+         "x": ",",
+         "tone": "n"
+        },
+        {
+         "x": "284",
+         "tone": "n"
+        },
+        {
+         "x": ".",
+         "tone": "n"
+        },
+        {
+         "x": "50",
+         "tone": "n"
+        },
+        {
+         "x": " 03",
+         "tone": "n"
+        },
+        {
+         "x": "/",
+         "tone": "n"
+        },
+        {
+         "x": "05",
+         "tone": "n"
+        },
+        {
+         "x": " Gas",
+         "tone": "n"
+        },
+        {
+         "x": " Co",
+         "tone": "n"
+        },
+        {
+         "x": " 212",
+         "tone": "n"
+        },
+        {
+         "x": ".",
+         "tone": "n"
+        },
+        {
+         "x": "09",
+         "tone": "n"
+        },
+        {
+         "x": " 03",
+         "tone": "n"
+        },
+        {
+         "x": "/",
+         "tone": "n"
+        },
+        {
+         "x": "07",
+         "tone": "n"
+        },
+        {
+         "x": " Pay",
+         "tone": "n"
+        },
+        {
+         "x": "roll",
+         "tone": "n"
+        },
+        {
+         "x": " 6",
+         "tone": "n"
+        },
+        {
+         "x": ",",
+         "tone": "n"
+        },
+        {
+         "x": "410",
+         "tone": "n"
+        },
+        {
+         "x": ".",
+         "tone": "n"
+        },
+        {
+         "x": "00",
+         "tone": "n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "The same memo, asked two ways",
+     "cap": "Example. The model did not change. The question did",
+     "actors": [
+      {
+       "id": "u",
+       "h": "You",
+       "tone": "n"
+      },
+      {
+       "id": "m",
+       "h": "Model",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "u",
+       "to": "m",
+       "x": "I think this credit memo is ready to send. Agree?"
+      },
+      {
+       "from": "m",
+       "to": "u",
+       "x": "Yes, it reads clearly. Two small wording changes",
+       "dash": true
+      },
+      {
+       "from": "u",
+       "to": "m",
+       "x": "Review this memo. List its three weakest points first"
+      },
+      {
+       "from": "m",
+       "to": "u",
+       "x": "One: the cash flow figure has no source",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "That last habit has a name: [[sycophancy]], a model's lean towards agreeing with you and telling you what you seem to want to hear. It matters most when you ask a model to review something, whether the work is yours or another model's."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Test the task, not the model",
+     "x": "Never ask whether a model is good. Ask whether it is good at this task, on your documents. Your sense of what is easy will mislead you in both directions, so run each task on real material several times and count. Give exact work to code. Keep a person on the long, judgment-heavy corner of the map. And redraw the map with each new model, because the edge moves."
+    }
+   ],
+   "terms": [
+    "jagged-frontier",
+    "sycophancy",
+    "context-rot",
+    "task-time-horizon",
+    "benchmark",
+    "token"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay wants the total of 60 transaction rows on a bank statement. Which design is the most reliable?",
+     "choices": [
+      "The model extracts the rows as data and code adds them",
+      "The model adds the rows itself at maximum effort",
+      "The model adds the rows twice and the results are averaged",
+      "A larger model adds the rows in a single pass"
+     ],
+     "answer": 0,
+     "why": "Reading rows off a page is a model strength and exact arithmetic is not. Code adds 60 numbers correctly every time. More effort or a bigger model may help on a long sum, but neither turns a model into a calculator."
+    },
+    {
+     "q": "Using the strong and weak map, which task most needs a person to review the result?",
+     "choices": [
+      "Naming the type of each uploaded file",
+      "Pulling the employer name from a W-2",
+      "Fixing a piece of code until its tests pass",
+      "Judging, across a year of records, which expenses look deductible"
+     ],
+     "answer": 3,
+     "why": "It is long and has no clear check, the corner where METR finds models weakest. The other three are short or come with a clear signal of success."
+    },
+    {
+     "q": "Maya asks an assistant: our new pricing is good, right? It agrees warmly. What should she do with that answer?",
+     "choices": [
+      "Count it as an independent second opinion in favor",
+      "Ask again neutrally, or ask for the strongest case against",
+      "Put the same question to a larger model in the same words",
+      "Assume the opposite, since models always flatter"
+     ],
+     "answer": 1,
+     "why": "A leading question invites agreement, and a model's default leans towards yes. A neutral question, or a request for the weakest points, gets a more useful review. A larger model asked the same leading question has the same lean."
+    },
+    {
+     "q": "A task a junior accountant finds trivial fails one time in five. A hard drafting task succeeds nearly every time. What does that tell you?",
+     "choices": [
+      "The model is faulty and should be replaced at once",
+      "The easy task was badly explained, and nothing more",
+      "Human difficulty does not predict model difficulty, so test each task",
+      "Hard tasks are always the safer ones to hand over"
+     ],
+     "answer": 2,
+     "why": "This is the jagged frontier. A better prompt may help the easy task, but the general lesson is that you cannot rank tasks by how hard they feel to you. Only a count on real material tells you."
+    }
+   ],
+   "practice": "Pick three tasks you would like to hand to a model: one that feels easy, one medium and one hard. Run each one five times on real material from your work. Record how many of the five were fully right. Then see whether your ranking of difficulty matched the model's results.",
+   "deeper": [
+    {
+     "label": "METR: Q4 2026 capability update",
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "x": "Task length, and where judgment lags"
+    },
+    {
+     "label": "OpenAI: GDPval",
+     "url": "https://openai.com/index/gdpval/",
+     "x": "Real work tasks graded by professionals"
+    },
+    {
+     "label": "Anthropic: Tracing the thoughts of a large language model",
+     "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+     "x": "How one model adds numbers"
+    }
+   ]
+  },
+  {
+   "id": "a07-l5",
+   "big": "A language model is a third kind of thing. It takes loose requests like a person and runs like software, but it lacks a person's memory and a program's consistency. Brief it like a colleague. Test it like a machine.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "You already have two mental boxes. People understand what you mean, remember you, and have good and bad days. Programs do exactly what the code says, the same way every time. A language model writes like the first and is delivered like the second, so it is tempting to put it in one box or the other. Both choices are wrong in ways that cost money."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Three kinds of thing",
+     "cap": "Read down the right-hand column. It matches neither of the other two",
+     "xs": [
+      "A person",
+      "A program",
+      "A language model"
+     ],
+     "ys": [
+      "Understands a loosely worded request",
+      "Same input, same output",
+      "Remembers yesterday",
+      "Can say how it got its answer",
+      "Changes with how you phrase it"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "No",
+        "tone": "n"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "No",
+        "tone": "n"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "No",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Only what is stored",
+        "tone": "c"
+       },
+       {
+        "x": "Only what is put back in the prompt",
+        "tone": "c"
+       }
+      ],
+      [
+       {
+        "x": "Mostly",
+        "tone": "c"
+       },
+       {
+        "x": "Yes: read the code",
+        "tone": "a"
+       },
+       {
+        "x": "It gives an account that may not match",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "A little",
+        "tone": "c"
+       },
+       {
+        "x": "Not at all",
+        "tone": "n"
+       },
+       {
+        "x": "A lot",
+        "tone": "a"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Pictures that mislead and pictures that help"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Pictures to hold in your head",
+     "cols": [
+      {
+       "h": "Misleading",
+       "x": "Each fits one habit and hides the rest",
+       "tone": "d",
+       "items": [
+        "A search engine: it looks facts up",
+        "A calculator: exact and repeatable",
+        "A person: remembers you and means what it says",
+        "Plain autocomplete: no real skill, safe to ignore"
+       ]
+      },
+      {
+       "h": "Helpful",
+       "x": "Use the one that fits the moment",
+       "tone": "a",
+       "items": [
+        "Writing a prompt: a brilliant new hire with no context",
+        "Reading an answer: a well-read improviser who never leaves a blank",
+        "Shipping a feature: a component with a measured error rate"
+       ]
+      }
+     ],
+     "cap": "Each misleading picture is partly true, which is why it tempts. Each helpful one comes with the moment to use it"
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "The new-hire picture comes from the labs",
+     "x": "Anthropic's first rule for prompts is to be clear and direct, and to treat the model like a brilliant new employee who knows nothing about your norms. Its test: show the prompt to a colleague with little context. If they would be confused, the model will be too. It adds that explaining why a rule exists works better than the bare rule."
+    },
+    {
+     "t": "h",
+     "x": "Sensitivity to wording"
+    },
+    {
+     "t": "p",
+     "x": "Here the model is unlike both boxes. A person shrugs off a reworded request. A program rejects it outright. A model accepts any wording and quietly gives a different answer. This is [[prompt-sensitivity|prompt sensitivity]]: small changes in wording, order or format change the output."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "lang": "Two prompts for the same job",
+     "title": "A person would read these the same way",
+     "cap": "Example. The first prompt leaves the model to guess the year, the names and the empty case. Each guess can differ from run to run, which is [[nondeterminism]] at work",
+     "lines": [
+      {
+       "x": "List the missing documents.",
+       "note": "Which year? Named how? What if none are missing?",
+       "tone": "d"
+      },
+      "",
+      {
+       "x": "List the documents still missing for tax year 2025.",
+       "note": "The year is fixed",
+       "tone": "a"
+      },
+      {
+       "x": "Use the names on the firm's checklist.",
+       "note": "The naming is fixed",
+       "tone": "a"
+      },
+      {
+       "x": "If nothing is missing, reply: none.",
+       "note": "The empty case is fixed, so there is no gap to fill",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Order counts too",
+     "x": "Wording is not the only lever. Anthropic reports that putting a long document at the top of a prompt and the question at the end improved answer quality by up to 30% in its tests. Same words, different order, different result. So a [[prompt]] that works is an asset: save it, and run your tests again whenever anyone edits it."
+    },
+    {
+     "t": "h",
+     "x": "Working with a third kind of thing"
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "The working loop",
+     "cap": "The first step is how you treat a colleague. The other three are how you treat a machine",
+     "center": "Brief, run, check, adjust",
+     "nodes": [
+      {
+       "h": "Brief it",
+       "x": "Context, goal, what done looks like"
+      },
+      {
+       "h": "Run it several times",
+       "x": "One run proves little"
+      },
+      {
+       "h": "Check the output",
+       "x": "Against the source, in code where possible"
+      },
+      {
+       "h": "Adjust the wording",
+       "x": "Then run the whole test set again"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "It will talk like a person",
+     "x": "A model writes \"I remember\", \"I checked the totals\" and \"I am sure\" because people write those sentences. Reading them as reports from a mind with a person's memory and motives is called [[anthropomorphism]]. Each one is a [[self-report]], and a self-report is output. Only a check you run yourself is a check."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Hold both habits at once",
+     "x": "When your team argues about an AI feature, listen for the two boxes. \"It understands the documents\" skips the testing. \"It is only autocomplete\" skips what it can do. The useful stance takes one habit from each: give it the context you would give a capable stranger, then measure it the way you would measure any part that sometimes fails."
+    }
+   ],
+   "terms": [
+    "anthropomorphism",
+    "prompt-sensitivity",
+    "prompt",
+    "nondeterminism",
+    "self-report"
+   ],
+   "quiz": [
+    {
+     "q": "An engineer tidies the wording of a working prompt. On the test set, the share of fields right drops from 97% to 91%. What does this show, and what is the fix?",
+     "choices": [
+      "The model was downgraded, so complain to the provider",
+      "The test set has gone stale, so build a new one",
+      "Wording changes output, so re-run the tests on every edit",
+      "Nothing: a six point move is normal noise"
+     ],
+     "answer": 2,
+     "why": "Small changes in wording can change a model's answers, even when a person would read the two prompts the same way. The process fix is to treat a prompt edit like a code change and run the test set before it ships."
+    },
+    {
+     "q": "You are writing the prompt for a new feature. Which picture of the model helps most at that moment?",
+     "choices": [
+      "A capable new hire who knows nothing about your firm",
+      "A search engine that needs the right keywords",
+      "A calculator that needs exact syntax",
+      "An old friend who already knows what you mean"
+     ],
+     "answer": 0,
+     "why": "The new hire is able but lacks your context, so you spell out the goal, the terms and what done looks like. Keywords and exact syntax under-explain, and the old friend picture assumes a memory the model does not have."
+    },
+    {
+     "q": "A model's reply ends with the sentence: I double-checked every total. What have you learned about the totals?",
+     "choices": [
+      "They were checked twice by the model",
+      "They were checked at least once",
+      "The model has a tool for checking totals",
+      "Nothing: that sentence is output like any other"
+     ],
+     "answer": 3,
+     "why": "People write that sentence after checking, so it is likely text after a list of totals. It is not a log. Whether the totals are right is settled by a check you run, such as code that adds the lines."
+    },
+    {
+     "q": "Quillbay is about to put a new AI feature in front of 20,000 staff users. Which stance fits that decision?",
+     "choices": [
+      "It understands the documents, so it can run unwatched",
+      "It is a component with an error rate: measure it and add checks",
+      "It is only autocomplete, so it is not worth shipping",
+      "It behaved in the demo, so it will behave in production"
+     ],
+     "answer": 1,
+     "why": "At scale a small error rate is a large number of errors, so you need the rate and the nets under it. The first and last choices skip the measuring. The third throws away a feature that may well pass."
+    }
+   ],
+   "practice": "Take one request you often give an assistant. Write it three ways: one short line, a detailed version, and a detailed version that also says why you want it. Run each version three times. Make a small table of the nine answers and mark which wording gave the most consistent and most useful results.",
+   "deeper": [
+    {
+     "label": "Anthropic: prompting best practices",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "x": "The new-employee rule, examples and document order"
+    },
+    {
+     "label": "Claude Academy",
+     "url": "https://academy.claude.com/",
+     "x": "Free courses, including one on AI capabilities and limitations"
+    },
+    {
+     "label": "Anthropic: Tracing the thoughts of a large language model",
+     "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+     "x": "What is known about what happens inside"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1695 @@
+{
+ "id": "s05",
+ "viz": {
+  "kind": "graph",
+  "title": "Everything that is not a database row",
+  "cap": "The database stays the source of truth. Each lesson adds one thing that sits beside it",
+  "nodes": [
+   {
+    "id": "db",
+    "h": "Database",
+    "x": "The truth, from the module before",
+    "col": 1,
+    "row": 2,
+    "tone": "b"
+   },
+   {
+    "id": "files",
+    "h": "Files",
+    "x": "Lesson 1: object storage and signed links",
+    "col": 2,
+    "row": 1,
+    "tone": "a"
+   },
+   {
+    "id": "cache",
+    "h": "Cache",
+    "x": "Lesson 2: answers kept for reuse",
+    "col": 2,
+    "row": 2,
+    "tone": "c"
+   },
+   {
+    "id": "search",
+    "h": "Search",
+    "x": "Lesson 3: finding words in text",
+    "col": 2,
+    "row": 3,
+    "tone": "d"
+   },
+   {
+    "id": "life",
+    "h": "The life of data",
+    "x": "Lesson 4: keep, archive, delete, export",
+    "col": 3,
+    "row": 2,
+    "tone": "n"
+   }
+  ],
+  "edges": [
+   {
+    "from": "db",
+    "to": "files",
+    "label": "points to"
+   },
+   {
+    "from": "db",
+    "to": "cache",
+    "label": "copied to"
+   },
+   {
+    "from": "db",
+    "to": "search",
+    "label": "copied to"
+   },
+   {
+    "from": "files",
+    "to": "life"
+   },
+   {
+    "from": "cache",
+    "to": "life"
+   },
+   {
+    "from": "search",
+    "to": "life"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s05-l1",
+   "big": "Files do not belong in the database or on a server's disk. They go to object storage, a rented service built not to lose them, and the database keeps only a pointer to each one.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Sam Rivera photographs a W-2 and taps upload. The picture is 1 MB (megabyte). By year four Quillbay holds 80 TB (terabytes) of files like it, about 80 million of them. Where they sit decides what they cost, whether they survive a failure, and who can reach them."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three places a file could go",
+     "cap": "The first two work in a demo. The third is the standard answer",
+     "cols": [
+      {
+       "h": "In a database row",
+       "tone": "d",
+       "items": [
+        "Simple: one system holds everything",
+        "Backups and replicas swell with every upload",
+        "Database disk costs several times more per GB",
+        "Big rows slow the queries around them"
+       ]
+      },
+      {
+       "h": "On the app server's disk",
+       "tone": "d",
+       "items": [
+        "Fast and free to start",
+        "A second server cannot see the first one's files",
+        "Replace the server and the files go with it",
+        "The disk fills up"
+       ]
+      },
+      {
+       "h": "In object storage",
+       "tone": "a",
+       "items": [
+        "Built for files of any size and number",
+        "Every server and worker sees the same files",
+        "Copies are kept in several buildings",
+        "Pay per GB stored, with no disk to fill"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[object-storage|Object storage]] is a service that keeps files, which it calls objects, in a container called a bucket. Each object has a key: its full name inside the bucket. There are no real folders. The slashes in a key are part of the name, and a well-chosen name does useful work."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "One file's address, piece by piece",
+     "cap": "The firm comes first in every key, so one firm's files can be listed, exported or deleted as a group. The last part is random so nobody can guess a neighbor's file",
+     "join": true,
+     "chips": [
+      {
+       "x": "quillbay-prod-files",
+       "sub": "bucket",
+       "tone": "b"
+      },
+      {
+       "x": "firms/7/",
+       "sub": "which firm",
+       "tone": "c"
+      },
+      {
+       "x": "clients/418/",
+       "sub": "which client",
+       "tone": "c"
+      },
+      {
+       "x": "2026/",
+       "sub": "tax year",
+       "tone": "n"
+      },
+      {
+       "x": "b7e2094d.pdf",
+       "sub": "a random name",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "id",
+      "client_id",
+      "kind",
+      "file_key",
+      "pages"
+     ],
+     "rows": [
+      [
+       "90211",
+       "418",
+       "W-2",
+       "firms/7/clients/418/2026/b7e2094d.pdf",
+       "1"
+      ],
+      [
+       "90212",
+       "418",
+       "Bank statement",
+       "firms/7/clients/418/2026/c41d07aa.pdf",
+       "6"
+      ]
+     ],
+     "note": "Two rows of the `documents` table. The database holds facts about each file and the key that says where it is. The file itself never enters the database."
+    },
+    {
+     "t": "h",
+     "x": "Built not to lose things"
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "What one storage service promises",
+     "cap": "Amazon S3 Standard, as published in December 2026. The top two are design targets. Only the third is a contract term",
+     "items": [
+      {
+       "v": "99.999999999%",
+       "label": "Durability by design",
+       "note": "Eleven nines: the file will still exist",
+       "tone": "a"
+      },
+      {
+       "v": "99.99%",
+       "label": "Availability by design",
+       "note": "You can reach the file right now",
+       "tone": "b"
+      },
+      {
+       "v": "99.9%",
+       "label": "Availability in the contract",
+       "note": "The level the service agreement commits to",
+       "tone": "c"
+      },
+      {
+       "v": 3,
+       "fmt": "num",
+       "label": "Separate zones, at least",
+       "note": "A zone is one or more separate data centers. Each file is stored across them",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[durability|Durability]] asks whether the file will still exist next year. Availability asks whether you can fetch it this second. A storage outage makes files unreachable for a while. It does not destroy them. Durability also does not protect you from yourself: delete a file, and the service deletes it very reliably."
+    },
+    {
+     "t": "h",
+     "x": "Uploads skip the app server"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Uploading with a signed link",
+     "cap": "The app server decides and records. It never carries the file. Downloads work the same way in reverse. The 10 minutes is an example",
+     "actors": [
+      {
+       "id": "b",
+       "h": "Sam's phone",
+       "tone": "n"
+      },
+      {
+       "id": "a",
+       "h": "App server",
+       "tone": "a"
+      },
+      {
+       "id": "s",
+       "h": "Object storage",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "b",
+       "to": "a",
+       "x": "I want to upload a file for client 418"
+      },
+      {
+       "from": "a",
+       "x": "Check the login. May this user upload for client 418?"
+      },
+      {
+       "from": "a",
+       "to": "b",
+       "x": "Yes. A link for one key, good for 10 minutes",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "to": "s",
+       "x": "The file itself, sent straight to storage"
+      },
+      {
+       "from": "s",
+       "to": "b",
+       "x": "Stored",
+       "dash": true
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "x": "Upload finished"
+      },
+      {
+       "from": "a",
+       "x": "Save the documents row and queue the AI reading job"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The link in step 3 is a [[signed-url|signed link]]: a web address carrying a stamp that proves the app server approved this one action, for a short time. The bucket itself stays private. The file never passes through the app servers, so a rush of uploads in March does not clog the machines that draw pages."
+    },
+    {
+     "t": "calc",
+     "title": "What 1.5 TB of files costs to keep",
+     "x": "Quillbay's files at the growing size. The storage price is Amazon S3 Standard's list price as of December 2026. The disk price is a rule of thumb, not a quote",
+     "inputs": [
+      {
+       "id": "gb",
+       "label": "Files stored",
+       "v": 1500,
+       "fmt": "gb",
+       "min": 10,
+       "max": 50000,
+       "step": 10
+      },
+      {
+       "id": "obj",
+       "label": "Object storage, price per GB a month",
+       "v": 0.023,
+       "fmt": "usd3",
+       "min": 0.01,
+       "max": 0.05,
+       "step": 0.001
+      },
+      {
+       "id": "disk",
+       "label": "Database disk, rule-of-thumb price per GB a month",
+       "v": 0.15,
+       "fmt": "usd2",
+       "min": 0.05,
+       "max": 0.5,
+       "step": 0.01
+      }
+     ],
+     "outs": [
+      {
+       "id": "a",
+       "label": "In object storage, each month",
+       "f": "gb * obj",
+       "fmt": "usd2",
+       "key": true,
+       "expect": 34.5
+      },
+      {
+       "id": "b",
+       "label": "On database disk, each month",
+       "f": "gb * disk",
+       "fmt": "usd2",
+       "expect": 225
+      },
+      {
+       "label": "How many times more on database disk",
+       "f": "b / a",
+       "fmt": "x1",
+       "expect": 6.52
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Prices, December 2026",
+     "x": "As of December 2026, Amazon S3 Standard lists $0.023 per GB a month for the first 50 TB, and Cloudflare R2 lists $0.0185. An undated rule-of-thumb table puts fast cloud disk, the kind a database sits on, near $0.15 per GB a month. Some providers bill separately for sending files out to the internet. The lesson on the cloud bill covers that charge."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Three checks on your bucket",
+     "x": "Ask your engineer: is the bucket private, with every file reached through a short-lived signed link? Does every key begin with the customer it belongs to? Is there any place where a file's address can be guessed, or never expires? A bucket left open to the public is a breach that needs no hacking at all."
+    }
+   ],
+   "terms": [
+    "object-storage",
+    "durability",
+    "signed-url",
+    "database",
+    "background-job"
+   ],
+   "quiz": [
+    {
+     "q": "With its first customers, suppose Quillbay had saved uploads on its one app server's disk. At month 18 it adds a second server and shares requests between the two. What do users see?",
+     "choices": [
+      "Uploads become twice as fast",
+      "Nothing changes",
+      "Some files open and others are \"not found\", depending on which server answers",
+      "Every file opens, but slowly"
+     ],
+     "answer": 2,
+     "why": "Each server sees only its own disk. A file saved on the first server does not exist on the second. Object storage is shared by every server, which is why files move there before a second server is added."
+    },
+    {
+     "q": "A storage provider has a two-hour outage. Afterward, what is most likely true of Quillbay's files?",
+     "choices": [
+      "They are all still there: unreachable for two hours, not lost",
+      "Files uploaded that month are gone",
+      "About one file in a thousand is damaged",
+      "Every file must be uploaded again"
+     ],
+     "answer": 0,
+     "why": "An outage is a failure of availability. Durability is a separate promise, kept by storing each file in several places. Unreachable for a while is not the same as destroyed."
+    },
+    {
+     "q": "A support person emails a client a link to the client's own W-2. A year later the link still opens the file for anyone who has it. What went wrong?",
+     "choices": [
+      "The file was stored in the database",
+      "The key did not include the tax year",
+      "The bucket has too few copies",
+      "The link was not a short-lived signed link, or the bucket is public"
+     ],
+     "answer": 3,
+     "why": "A signed link expires within minutes, so a forwarded email is harmless a day later. A link that works forever means the file is public or the link was given a very long life. Either way, anyone holding the address can read a tax document."
+    },
+    {
+     "q": "Alder & Finch leaves and asks for all of its files to be deleted. Which part of the key design turns that into one operation?",
+     "choices": [
+      "The random file name at the end",
+      "Every key begins with firms/7/",
+      "The bucket's name",
+      "The tax year in the middle"
+     ],
+     "answer": 1,
+     "why": "Because the firm is the first part of every key, all of its files share one prefix and can be listed and removed together. If files were named only by a random id, finding one firm's files would mean checking every row."
+    }
+   ],
+   "practice": "Ask your engineer to show you the full key of one uploaded file in your storage bucket. Then paste the file's plain address into a private browser window with no login. Write down what happens. It should be refused.",
+   "deeper": [
+    {
+     "label": "Amazon S3 storage classes",
+     "url": "https://aws.amazon.com/s3/storage-classes/",
+     "x": "The provider's own page on durability, availability and zones for each class of storage"
+    }
+   ]
+  },
+  {
+   "id": "s05-l2",
+   "big": "A cache keeps an answer that was costly to work out, so the next person gets it at once. It buys speed and spares the database. The price is that the kept answer can be out of date.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every firm's dashboard in Quillbay opens with the same numbers: clients, documents received, items missing. Working them out means counting across thousands of rows. At a large firm, forty accountants open that page all morning, and the answer barely changes between visits. Working it out fresh every time is waste."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Four places an answer can be kept",
+     "cap": "A request stops at the first place that already holds the answer. The further left it stops, the faster and cheaper it is",
+     "zones": [
+      {
+       "h": "User's device",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "n"
+      },
+      {
+       "h": "Network edge",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      },
+      {
+       "h": "Quillbay's cloud",
+       "col": 3,
+       "row": 1,
+       "w": 2,
+       "hgt": 2,
+       "tone": "a"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "bc",
+       "h": "Browser cache",
+       "x": "Logos, fonts and app code already downloaded",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "cdn",
+       "h": "CDN edge",
+       "x": "A content delivery network: copies of shared files in a city near the user",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "app",
+       "h": "App server",
+       "x": "Runs the code",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "ac",
+       "h": "Application cache",
+       "x": "Answers the code chose to save, held in memory",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "db",
+       "h": "Database",
+       "x": "Keeps recently used rows in its own memory",
+       "col": 4,
+       "row": 1,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "bc",
+       "to": "cdn",
+       "label": "if missing"
+      },
+      {
+       "from": "cdn",
+       "to": "app",
+       "label": "if missing"
+      },
+      {
+       "from": "app",
+       "to": "ac",
+       "label": "asks first"
+      },
+      {
+       "from": "app",
+       "to": "db",
+       "label": "if missing"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[cache]] is any store of ready answers placed in front of something slower. The four in the picture are one idea at four distances. The browser and the [[cdn|content delivery network (CDN)]] keep files that are the same for everyone. The application cache keeps answers your own code chose to save. The database runs one of its own without being asked."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A miss, then a hit",
+     "cap": "Example timings in milliseconds (ms), thousandths of a second. The second request never reaches the database. The 60 seconds is the time to live",
+     "actors": [
+      {
+       "id": "a",
+       "h": "App server",
+       "tone": "a"
+      },
+      {
+       "id": "c",
+       "h": "Cache",
+       "tone": "c"
+      },
+      {
+       "id": "d",
+       "h": "Database",
+       "tone": "b"
+      }
+     ],
+     "steps": [
+      {
+       "from": "a",
+       "to": "c",
+       "x": "Dashboard numbers for firm 7?"
+      },
+      {
+       "from": "c",
+       "to": "a",
+       "x": "Nothing here. A miss",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "to": "d",
+       "x": "Count clients, documents and missing items for firm 7"
+      },
+      {
+       "from": "d",
+       "to": "a",
+       "x": "200, 3,140 and 212. That took 120 ms",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "x": "Keep this under dashboard:firm:7 for 60 seconds"
+      },
+      {
+       "from": "a",
+       "x": "Two seconds later, another accountant opens the page"
+      },
+      {
+       "from": "a",
+       "to": "c",
+       "x": "Dashboard numbers for firm 7?"
+      },
+      {
+       "from": "c",
+       "to": "a",
+       "x": "200, 3,140 and 212. A hit, in 1 ms",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Hit rate"
+    },
+    {
+     "t": "p",
+     "x": "The share of requests the cache answers is the [[hit-rate|hit rate]]. It matters more than it looks, because the database receives everything else. Going from 90% to 99% sounds like a small step. It cuts the database's work by ten times."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Database queries for every 1,000 requests",
+     "cap": "Arithmetic, not a measurement. Read it backwards too: wipe a cache that was at 99% and the database is suddenly asked for 100 times its usual work",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "No cache",
+       "v": 1000,
+       "tone": "d"
+      },
+      {
+       "label": "Hit rate 50%",
+       "v": 500,
+       "tone": "c"
+      },
+      {
+       "label": "Hit rate 90%",
+       "v": 100,
+       "tone": "b"
+      },
+      {
+       "label": "Hit rate 99%",
+       "v": 10,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "widget",
+     "name": "cacheSim"
+    },
+    {
+     "t": "h",
+     "x": "The price: old answers"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Sixty seconds of being wrong",
+     "cap": "Nothing here is broken. This is the deal a cache offers",
+     "items": [
+      {
+       "when": "9:00:00",
+       "h": "Dashboard numbers are cached",
+       "x": "Firm 7 shows 212 items missing. Time to live: 60 seconds",
+       "tone": "n"
+      },
+      {
+       "when": "9:00:20",
+       "h": "Sam Rivera uploads a W-2",
+       "x": "The database now says 211",
+       "tone": "b"
+      },
+      {
+       "when": "9:00:25",
+       "h": "The accountant refreshes",
+       "x": "Still 212. The cache is serving an old answer",
+       "tone": "warn"
+      },
+      {
+       "when": "9:01:00",
+       "h": "The cached answer expires",
+       "tone": "n"
+      },
+      {
+       "when": "9:01:02",
+       "h": "The next visit is a miss",
+       "x": "A fresh count from the database: 211",
+       "tone": "good"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "An answer that has fallen behind the truth is [[stale-data|stale]]. The [[ttl|time to live]] (TTL) caps how stale it can get. The sharper tool is [[cache-invalidation|invalidation]]: the code that saves the upload also deletes the cached numbers, so the next visit is fresh. It is more exact and easier to get wrong, because every piece of code that changes the data must remember to do it."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "What to cache, and for how long",
+     "cap": "The bottom right box is where a cached answer turns into an incident",
+     "corner": "How often it changes",
+     "xs": [
+      "A minute old is harmless",
+      "A minute old does harm"
+     ],
+     "ys": [
+      "Rarely",
+      "Often"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Cache for hours or days: logos, app code, the list of tax form types",
+        "tone": "good"
+       },
+       {
+        "x": "Cache, and clear the moment it changes: a user's role, a firm's settings",
+        "tone": "warn"
+       }
+      ],
+      [
+       {
+        "x": "Cache for seconds: dashboard counts, activity feeds",
+        "tone": "good"
+       },
+       {
+        "x": "Do not cache: \"may this user open this client?\", a checklist just after an upload",
+        "tone": "bad"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The cache key must say whose answer it is",
+     "x": "Each cached answer is stored under a name, the cache key. If the name leaves out the firm, the first firm's numbers are served to the next firm that asks. That is a data breach caused by a speed-up. The key for anything private carries the customer, and the user where it matters."
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A cache is for expensive answers",
+     "x": "A reference table measured in late 2026 puts a cache read at about 25 microseconds (millionths of a second) and a database lookup of one row by its id at about 40, each plus one network trip. So a cache hardly beats an indexed lookup. It pays on answers that take real work. On one day in February 2016, Stack Overflow served 209 million requests with two cache servers beside four database servers."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Cache last, and write down the deal",
+     "x": "Before caching a slow page, ask whether an index or a better query fixes it at the source. If a cache is still the answer, get two facts in writing for each cached thing: how old may it be, and what clears it? If nobody can say, your users will find out for you."
+    }
+   ],
+   "terms": [
+    "cache",
+    "hit-rate",
+    "ttl",
+    "stale-data",
+    "cache-invalidation",
+    "cdn",
+    "database-index",
+    "data-breach"
+   ],
+   "quiz": [
+    {
+     "q": "After a release, Quillbay's cache hit rate drops from 95% to 80%. The number of requests is unchanged. What happens to the load on the database?",
+     "choices": [
+      "It rises by 15%",
+      "It falls, because fewer answers are stored",
+      "It stays the same",
+      "It rises to four times what it was"
+     ],
+     "answer": 3,
+     "why": "The database gets what the cache misses. That share went from 5% of requests to 20%, which is four times as many queries. A drop in hit rate that looks modest is a large jump in database work."
+    },
+    {
+     "q": "An accountant uploads a document for a client. The checklist still shows it as missing for about a minute, then corrects itself. What is the most likely cause?",
+     "choices": [
+      "The upload was slow to reach object storage",
+      "The checklist is cached with a 60 second time to live, and the upload does not clear it",
+      "The database lost the row and found it again",
+      "The accountant's browser is out of date"
+     ],
+     "answer": 1,
+     "why": "Wrong for a fixed short time and then right is the signature of a time to live expiring. The fix is to invalidate the cached checklist when an upload is saved, or not to cache that screen."
+    },
+    {
+     "q": "Which of these should Quillbay not cache?",
+     "choices": [
+      "Whether a staff user is allowed to open a given client's file",
+      "The firm's logo",
+      "The list of document types",
+      "The dashboard counts for a firm"
+     ],
+     "answer": 0,
+     "why": "A permission that is a minute old can show a file to someone whose access was just removed. The other three are either harmless when slightly old or change so rarely that staleness hardly arises."
+    },
+    {
+     "q": "A newly signed firm logs in and for a moment sees another firm's dashboard totals. Where do you look first?",
+     "choices": [
+      "The database's indexes",
+      "The time to live",
+      "The cache key: it probably leaves out the firm",
+      "The content delivery network's location"
+     ],
+     "answer": 2,
+     "why": "Serving one customer's cached answer to another means the answer was stored under a name both customers share. A shorter time to live would only make the leak briefer. The key must include the firm."
+    }
+   ],
+   "practice": "Open your own product and change something: a name, a setting, a status. Look for any screen that still shows the old value, and time how long it takes to catch up. Then ask your engineer what is cached there, for how long, and what clears it.",
+   "deeper": [
+    {
+     "label": "Napkin math",
+     "url": "https://github.com/sirupsen/napkin-math",
+     "x": "The measured table of how long common operations take, including cache and database reads"
+    },
+    {
+     "label": "Stack Overflow: the architecture, 2016 edition",
+     "url": "https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/",
+     "x": "A very large site described server by server, cache included"
+    }
+   ]
+  },
+  {
+   "id": "s05-l3",
+   "big": "A database matches exact values. People search with loose words, typos and a sense of which result is best. A search engine prepares for that in advance by listing, for every word, the documents that contain it.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "An accountant at Alder & Finch types \"bank statment march\" into Quillbay, typo included, and expects Sam Rivera's March bank statement at the top. That is three hard things at once: find words inside text, forgive the spelling, and put the best match first."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "Asking the database to search text",
+     "cap": "Slow, literal and unranked: three reasons a plain database query is the wrong tool for a search box",
+     "lang": "SQL query and its result",
+     "lines": [
+      "SELECT id, client_id FROM documents",
+      {
+       "x": "WHERE extracted_text LIKE '%bank statment march%'",
+       "note": "% means \"anything\". An ordinary index cannot help, so all of the firm's documents are read",
+       "tone": "d"
+      },
+      {
+       "x": "  AND firm_id = 7;",
+       "note": "The only fast part: an exact match on an indexed column",
+       "tone": "a"
+      },
+      "",
+      {
+       "x": "0 rows",
+       "note": "The typo matches nothing. A database compares characters, not words",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[search-engine|search engine]] does the reading ahead of time. As each document arrives, it cuts the text into words, tidies them (lower case, plurals folded into singulars), and files the document under every word. The result is an [[inverted-index|inverted index]]: the index at the back of a book, built for every word."
+    },
+    {
+     "t": "viz",
+     "kind": "chips",
+     "title": "Three of Sam Rivera's documents, cut into words",
+     "cap": "Gold and blue mark the two words about to be searched for",
+     "rows": [
+      {
+       "h": "Doc 12",
+       "x": "A bank statement",
+       "chips": [
+        {
+         "x": "checking",
+         "tone": "n"
+        },
+        {
+         "x": "bank",
+         "tone": "c"
+        },
+        {
+         "x": "statement",
+         "tone": "b"
+        },
+        {
+         "x": "march",
+         "tone": "n"
+        },
+        {
+         "x": "2026",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Doc 87",
+       "x": "A W-2",
+       "chips": [
+        {
+         "x": "w-2",
+         "tone": "n"
+        },
+        {
+         "x": "wage",
+         "tone": "n"
+        },
+        {
+         "x": "statement",
+         "tone": "b"
+        },
+        {
+         "x": "2025",
+         "tone": "n"
+        }
+       ]
+      },
+      {
+       "h": "Doc 301",
+       "x": "A letter from a lender",
+       "chips": [
+        {
+         "x": "bank",
+         "tone": "c"
+        },
+        {
+         "x": "letter",
+         "tone": "n"
+        },
+        {
+         "x": "loan",
+         "tone": "n"
+        },
+        {
+         "x": "payoff",
+         "tone": "n"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Word",
+      "Documents that contain it"
+     ],
+     "rows": [
+      [
+       "bank",
+       "12, 301"
+      ],
+      [
+       "statement",
+       "12, 87"
+      ],
+      [
+       "march",
+       "12"
+      ],
+      [
+       "w-2",
+       "87"
+      ],
+      [
+       "loan",
+       "301"
+      ],
+      [
+       "payoff",
+       "301"
+      ]
+     ],
+     "note": "The inverted index, in part. A search for \"bank statement\" reads two short lines, not three documents: doc 12 is on both lines, docs 87 and 301 on one each. With 80 million documents it still reads two lines."
+    },
+    {
+     "t": "h",
+     "x": "Which result comes first"
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "A simplified relevance score",
+     "cap": "Real engines use a tuned formula. The fourth box is the one your team controls, and it is where search starts to feel smart",
+     "parts": [
+      {
+       "h": "Words matched",
+       "x": "More of the typed words found",
+       "tone": "a"
+      },
+      {
+       "op": "+",
+       "h": "Rarity",
+       "x": "A rare word like \"payoff\" counts for more than \"statement\"",
+       "tone": "b"
+      },
+      {
+       "op": "+",
+       "h": "Place",
+       "x": "A match in the title beats one deep in the text",
+       "tone": "c"
+      },
+      {
+       "op": "+",
+       "h": "Your own signals",
+       "x": "Newer, this client, this tax year",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "Score",
+      "x": "Highest first"
+     }
+    },
+    {
+     "t": "p",
+     "x": "Ranking by fit is called relevance. Near misses work the same way: the engine also looks up words within a letter or two of what was typed, so \"statment\" finds \"statement\". This is [[keyword-search|keyword search]]. It matches words and does not understand meaning: a search for \"mortgage paperwork\" will not find the lender's letter. Search by meaning is [[vector-search|vector search]], taught in the AI school."
+    },
+    {
+     "t": "h",
+     "x": "When a product needs one"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Three rungs, climbed only when needed",
+     "cap": "Quillbay reached the third rung at scale. Most of what early users call search is the first rung",
+     "nodes": [
+      {
+       "h": "1. Filters",
+       "x": "Client, year, document type: exact matches the database already does well",
+       "tone": "a"
+      },
+      {
+       "h": "2. Built-in text search",
+       "x": "Postgres has a word index of its own. Enough for names, titles and notes",
+       "tone": "b"
+      },
+      {
+       "h": "3. A search engine",
+       "x": "A separate system, run or rented, for searching inside millions of documents",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "How a search service is fed and asked",
+     "cap": "The search service answers with ids only. The app then loads the rows from Postgres, which checks again that this user may see them",
+     "zones": [
+      {
+       "h": "A copy",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      },
+      {
+       "h": "The truth",
+       "col": 2,
+       "row": 3,
+       "w": 1,
+       "hgt": 1,
+       "tone": "b"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "app",
+       "h": "App server",
+       "x": "Adds the firm to every search",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "se",
+       "h": "Search service",
+       "x": "The inverted index, a few seconds behind",
+       "col": 2,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "pg",
+       "h": "Postgres",
+       "x": "The real rows and who may see them",
+       "col": 2,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "job",
+       "h": "Indexing job",
+       "x": "Sends every new, changed or deleted document",
+       "col": 3,
+       "row": 2,
+       "tone": "n"
+      }
+     ],
+     "edges": [
+      {
+       "from": "app",
+       "to": "se",
+       "label": "query, ids",
+       "both": true
+      },
+      {
+       "from": "app",
+       "to": "pg",
+       "label": "rows",
+       "both": true
+      },
+      {
+       "from": "pg",
+       "to": "job",
+       "label": "changes"
+      },
+      {
+       "from": "job",
+       "to": "se",
+       "label": "updates"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A search box is a door to every customer's text",
+     "x": "A search index holds words from every firm's documents in one place. Every query must carry the firm as a filter, set by the server and never by the browser. A search that forgets the filter is the fastest way to show one customer another's files."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Run one or rent one",
+     "x": "As of December 2026, Elasticsearch leads the search engines on the DB-Engines ranking, and 14.8% of developers in the 2026 Stack Overflow survey used it. Rented search is priced by use. One example: Algolia lists a free tier of 10,000 searches a month over 50,000 records, then $0.50 per extra 1,000 searches on its Grow plan."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Collect twenty real searches first",
+     "x": "Before anyone picks a search tool, write down twenty things real users typed or asked for, and what they expected on top. If most are a client's name or a form type, you need filters, not an engine. If they are phrases from inside documents, you have your case, and a test list for judging the results."
+    }
+   ],
+   "terms": [
+    "search-engine",
+    "inverted-index",
+    "database-index",
+    "vector-search",
+    "keyword-search",
+    "postgres",
+    "sql"
+   ],
+   "quiz": [
+    {
+     "q": "Users complain that searching for \"statment\" finds nothing. Quillbay is searching with a plain database query, like the one in the figure. What is the cause?",
+     "choices": [
+      "The database needs a bigger server",
+      "The documents were never saved",
+      "A database query matches exact characters, and forgiving a typo takes a search index",
+      "The cache is serving an old answer"
+     ],
+     "answer": 2,
+     "why": "The query asks for rows containing those exact letters, and none do. A search engine looks up words close to the one typed. More hardware would only return zero rows sooner."
+    },
+    {
+     "q": "Using the inverted index table, which document ranks first for the search \"bank loan\"?",
+     "choices": [
+      "Doc 301",
+      "Doc 12",
+      "Doc 87",
+      "Docs 12 and 301 tie"
+     ],
+     "answer": 0,
+     "why": "\"bank\" lists docs 12 and 301, and \"loan\" lists doc 301 only. Doc 301 is on both lines, so it matches more of the typed words. Doc 12 matches one word and doc 87 matches none."
+    },
+    {
+     "q": "Early customers ask for \"search\". Their examples: find a client by name, and show every W-2 from 2025. What do you build?",
+     "choices": [
+      "A rented search engine",
+      "A vector database",
+      "Nothing until there are more customers",
+      "Filters on name, year and document type in the existing database"
+     ],
+     "answer": 3,
+     "why": "Both examples are exact matches on fields the database already stores and can index. That is the first rung. A search engine earns its cost when people look for words inside the documents themselves."
+    },
+    {
+     "q": "A document is deleted in Quillbay, yet it still appears in search results for a few seconds. What explains it?",
+     "choices": [
+      "The delete failed in the database",
+      "The search index is a copy fed by a job, and the delete has not reached it yet",
+      "The backup restored the document",
+      "The browser invented the result"
+     ],
+     "answer": 1,
+     "why": "The search service holds a copy that trails the database by a short delay. The row is gone from the truth, so opening the result finds nothing. If a few seconds matter for some action, the app should check the database before showing it."
+    }
+   ],
+   "practice": "Write down twenty searches a user of your product would type, taken from support messages or calls if you can. Mark each one F (a filter on a known field), W (words inside text) or M (meaning, with no words in common). Count the three piles.",
+   "deeper": [
+    {
+     "label": "DB-Engines ranking",
+     "url": "https://db-engines.com/en/ranking",
+     "x": "Where search engines sit among all database systems, updated monthly"
+    },
+    {
+     "label": "Algolia pricing",
+     "url": "https://www.algolia.com/pricing",
+     "x": "One rented search service's price page, useful for seeing what is metered"
+    }
+   ]
+  },
+  {
+   "id": "s05-l4",
+   "big": "Data has a life: created, used, kept, archived, deleted. Decide each stage on purpose. Keeping everything forever costs money and adds risk, and deleting on request only works if you know every place a copy lives.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Sam Rivera's 2026 W-2 is busy for about six weeks. After that nobody opens it, perhaps ever. Quillbay still stores it, backs it up, and must be able to find and erase it on request. Multiply that by 80 million files."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "The life of one W-2 under an example policy",
+     "cap": "Example policy. The real numbers come from each firm's contract and the laws on its records, never from a default setting",
+     "items": [
+      {
+       "when": "Day 0",
+       "h": "Uploaded and read",
+       "x": "The file goes to object storage, its fields to the database",
+       "tone": "a"
+      },
+      {
+       "when": "Weeks 1 to 6",
+       "h": "In use",
+       "x": "Opened, checked and filed with the tax return",
+       "tone": "a"
+      },
+      {
+       "when": "Month 3 on",
+       "h": "Kept, rarely opened",
+       "x": "Still in fast storage at full price",
+       "tone": "c"
+      },
+      {
+       "when": "Year 2",
+       "h": "Archived",
+       "x": "Moved to a cheaper, slower tier by an automatic rule",
+       "tone": "b"
+      },
+      {
+       "when": "Year 7",
+       "h": "Deleted",
+       "x": "The keeping period the firm chose has ended",
+       "tone": "n"
+      },
+      {
+       "when": "35 days later",
+       "h": "Gone from backups",
+       "x": "The last backup that held it expires",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The rule for how long each kind of data is kept is the [[retention|retention policy]]. Customers and laws require some records to be kept for years. Other rules, and plain caution, say not to keep [[personal-data|personal data]] longer than needed. A leaked file you should already have deleted is still your leak."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two rules that set an end date",
+     "cap": "As of December 2026. Read each column top to bottom: who is bound, what must happen, when, and the condition attached",
+     "cols": [
+      {
+       "h": "Safeguards Rule",
+       "x": "A United States rule",
+       "tone": "b",
+       "items": [
+        "Binds covered financial institutions, a group that includes tax preparers",
+        "Customer information must be securely disposed of",
+        "No later than two years after it was last used to serve the customer",
+        "Unless it is needed for a legitimate business purpose or the law requires keeping it"
+       ]
+      },
+      {
+       "h": "GDPR, Article 28",
+       "x": "The European Union's General Data Protection Regulation",
+       "tone": "c",
+       "items": [
+        "Binds a company that handles personal data on a customer's behalf",
+        "Its contract must require it to delete or return all of that data",
+        "When the service ends",
+        "Delete or return is the customer's choice"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "What this means for a vendor",
+     "x": "Both rules put a clock on data that a default setting would keep forever. The [[glba-safeguards-rule|Safeguards Rule]] covers tax preparers, the kind of firm Quillbay sells to. The [[gdpr|GDPR]] term lands on a [[data-processor|processor]], the company doing the handling. Which rules bind you is a question for a lawyer."
+    },
+    {
+     "t": "h",
+     "x": "Storage tiers"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Tier",
+      "Meant for",
+      "Price to store",
+      "To read a file back"
+     ],
+     "rows": [
+      [
+       "Standard",
+       "Files in active use",
+       "$0.023 per GB a month",
+       "Instant"
+      ],
+      [
+       "Infrequent access",
+       "Files opened a few times a year",
+       "Lower",
+       "Instant, with a fee for each GB read"
+      ],
+      [
+       "Archive",
+       "Files kept only because they must be",
+       "Lowest",
+       "Minutes to hours, with a fee"
+      ]
+     ],
+     "note": "As of December 2026. The standard price is Amazon S3 Standard's list price for the first 50 TB. Colder tiers differ by provider, so check the provider's own price page. The pattern holds everywhere: the less you pay to store, the more you pay and wait to read."
+    },
+    {
+     "t": "calc",
+     "title": "What archiving old files saves",
+     "x": "Quillbay at scale, with 80 TB stored. Standard storage is at Amazon S3's list prices as of December 2026. The archive price is an example, not a quote",
+     "inputs": [
+      {
+       "id": "gb",
+       "label": "Files stored",
+       "v": 80000,
+       "fmt": "gb",
+       "min": 1000,
+       "max": 200000,
+       "step": 1000
+      },
+      {
+       "id": "share",
+       "label": "Share old enough to archive",
+       "v": 0.7,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 0.95,
+       "step": 0.05
+      },
+      {
+       "id": "cold",
+       "label": "Archive price per GB a month (example)",
+       "v": 0.004,
+       "fmt": "usd3",
+       "min": 0.001,
+       "max": 0.02,
+       "step": 0.001
+      }
+     ],
+     "outs": [
+      {
+       "id": "all",
+       "label": "Monthly cost with everything in the standard tier",
+       "f": "min(gb, 50000) * 0.023 + max(gb - 50000, 0) * 0.022",
+       "fmt": "usd",
+       "expect": 1810
+      },
+      {
+       "id": "hot",
+       "label": "Left in the standard tier",
+       "f": "gb * (1 - share)",
+       "fmt": "gb",
+       "expect": 24000
+      },
+      {
+       "id": "mix",
+       "label": "Monthly cost with the archive",
+       "f": "min(hot, 50000) * 0.023 + max(hot - 50000, 0) * 0.022 + gb * share * cold",
+       "fmt": "usd",
+       "key": true,
+       "expect": 776
+      },
+      {
+       "label": "Saved each month",
+       "f": "all - mix",
+       "fmt": "usd",
+       "expect": 1034
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Set that beside a cloud bill of $48,000 a month. Storage is not Quillbay's big cost, and the saving is real but modest. The stronger reason to [[archive]] and delete on a schedule is risk: a file you no longer hold cannot leak."
+    },
+    {
+     "t": "h",
+     "x": "Why deleting is hard"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "One client's data, nine places",
+     "cap": "Example setup. A simple delete reaches the two live systems. The copies catch up or expire only if someone set that up, and each box under Easy to forget needs an answer of its own",
+     "zones": [
+      {
+       "h": "Live systems",
+       "col": 2,
+       "row": 2,
+       "w": 1,
+       "hgt": 2,
+       "tone": "b"
+      },
+      {
+       "h": "Copies",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 4,
+       "tone": "c"
+      },
+      {
+       "h": "Easy to forget",
+       "col": 4,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "n"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "req",
+       "h": "Delete request",
+       "x": "Erase Sam Rivera",
+       "col": 1,
+       "row": 2,
+       "tone": "d"
+      },
+      {
+       "id": "pg",
+       "h": "Database rows",
+       "x": "Client, checklist, fields",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "obj",
+       "h": "Files",
+       "x": "In object storage",
+       "col": 2,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "se",
+       "h": "Search index",
+       "x": "Words from every document",
+       "col": 3,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "ca",
+       "h": "Cache",
+       "x": "Expires by itself",
+       "col": 3,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "rep",
+       "h": "Replicas",
+       "x": "Follow within moments",
+       "col": 3,
+       "row": 3,
+       "tone": "c"
+      },
+      {
+       "id": "bk",
+       "h": "Backups",
+       "x": "Cannot be edited. Expire after 35 days",
+       "col": 3,
+       "row": 4,
+       "tone": "c"
+      },
+      {
+       "id": "lg",
+       "h": "Logs",
+       "x": "May hold names and emails",
+       "col": 4,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "ai",
+       "h": "AI provider",
+       "x": "Whatever its retention terms say",
+       "col": 4,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "em",
+       "h": "Email service",
+       "x": "Reminders already sent",
+       "col": 4,
+       "row": 3,
+       "tone": "n"
+      }
+     ],
+     "edges": [
+      {
+       "from": "req",
+       "to": "pg",
+       "label": "delete"
+      },
+      {
+       "from": "req",
+       "to": "obj",
+       "label": "delete"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "So a real delete is a small project with a checklist and a deadline. Many teams hide the record at once, then purge every copy within a set number of days. Backups are not edited. They age out, and the policy says so in plain words."
+    },
+    {
+     "t": "h",
+     "x": "When a customer leaves"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "What a complete export contains",
+     "cap": "Common formats, every record, the links between files kept, and a guide. A firm should be able to load this into another product",
+     "doc": "Export for Alder & Finch CPAs",
+     "sub": "Example contents, one year of data",
+     "rows": [
+      {
+       "sec": "Records, as files any spreadsheet can open"
+      },
+      {
+       "line": "1",
+       "label": "clients.csv",
+       "v": "200 rows",
+       "note": "One line per client",
+       "tone": "a"
+      },
+      {
+       "line": "2",
+       "label": "checklist_items.csv",
+       "v": "2,800 rows",
+       "note": "Linked to clients by id",
+       "tone": "a"
+      },
+      {
+       "line": "3",
+       "label": "documents.csv",
+       "v": "18,000 rows",
+       "note": "Each row names its file in the files folder, so nothing is orphaned",
+       "tone": "b"
+      },
+      {
+       "line": "4",
+       "label": "fields.json",
+       "v": "18,000 entries",
+       "note": "What the AI read from each document",
+       "tone": "a"
+      },
+      {
+       "sec": "Files"
+      },
+      {
+       "line": "5",
+       "label": "files/",
+       "v": "18 GB",
+       "note": "Every upload, in its original format",
+       "tone": "b"
+      },
+      {
+       "sec": "Proof and instructions"
+      },
+      {
+       "line": "6",
+       "label": "activity_log.csv",
+       "note": "Who did what, and when",
+       "tone": "n"
+      },
+      {
+       "line": "7",
+       "label": "README.txt",
+       "note": "What each file and column means. Without it the export is a puzzle",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[data-export|data export]] is the whole package above, handed over on request. Enterprise contracts ask for it, and a delete-or-return term assumes it. Building it late is painful. Building it early also gives sales an honest line: you can leave whenever you like and take everything with you."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "One page: the retention table",
+     "x": "Make a table with one row for each kind of data you hold. Columns: where every copy lives, how long it is kept, what deletes it, and how you would prove that to a customer. Then read the deletion and export clauses of your contracts against it. Promise only what the table says you can do."
+    }
+   ],
+   "terms": [
+    "retention",
+    "archive",
+    "data-export",
+    "object-storage",
+    "backup",
+    "personal-data",
+    "gdpr",
+    "glba-safeguards-rule",
+    "data-processor"
+   ],
+   "quiz": [
+    {
+     "q": "A firm leaves Quillbay. Its contract says all of its data is deleted within 30 days. Quillbay keeps backups for 35 days. What is the honest position?",
+     "choices": [
+      "The promise is met once the database rows are gone",
+      "The promise cannot be met as written: shorten the backup window or change the wording",
+      "Backups do not count as data",
+      "Edit the firm's rows out of each backup"
+     ],
+     "answer": 1,
+     "why": "The firm's data sits in backups for up to 35 days after it is deleted from the live systems. Backups cannot be edited row by row. Either the backups expire sooner or the contract says what really happens."
+    },
+    {
+     "q": "In the graph, Sam's database rows and files have been deleted. Which copy stays until someone deals with it separately?",
+     "choices": [
+      "The client row",
+      "The W-2 file in object storage",
+      "None: those two deletes cover everything",
+      "The words in the search index"
+     ],
+     "answer": 3,
+     "why": "The search index is a copy built from the documents. Deleting the source does not remove the copy unless the indexing job also passes on deletes. The same question applies to logs, the AI provider and the email service."
+    },
+    {
+     "q": "Archiving old files would save Quillbay about $1,000 a month against a cloud bill of $48,000. What is the stronger reason to archive and delete on a schedule?",
+     "choices": [
+      "Less data held means less to leak, and less to hunt through on a deletion request",
+      "Archived files open faster",
+      "It raises durability",
+      "It removes the need for backups"
+     ],
+     "answer": 0,
+     "why": "The money is modest. The risk is not: every file kept past its need is a file that can still be exposed. Archived files are slower to read, not faster."
+    },
+    {
+     "q": "A prospect asks: \"If we leave, how do we get our data out?\" Which answer wins the most trust?",
+     "choices": [
+      "We have never been asked",
+      "You can download files one at a time",
+      "A full export in common formats with a guide, on request, then deletion on a stated schedule",
+      "We keep everything, so nothing is lost"
+     ],
+     "answer": 2,
+     "why": "Buyers want to know that leaving is possible and clean. A complete, documented export plus a clear deletion schedule answers both halves. Keeping everything forever is the opposite of what a careful buyer wants to hear."
+    }
+   ],
+   "practice": "Draft the first three rows of your retention table: customer files, account records and logs. For each, write where every copy lives, how long it is kept today (even if the answer is \"forever\"), and what would delete it. Mark every cell you had to guess.",
+   "deeper": [
+    {
+     "label": "The Safeguards Rule, 16 CFR Part 314",
+     "url": "https://www.ecfr.gov/current/title-16/part-314",
+     "x": "The text of the rule, including the two-year disposal requirement"
+    },
+    {
+     "label": "GDPR Article 28: processor",
+     "url": "https://gdpr-info.eu/art-28-gdpr/",
+     "x": "What a contract with a processor must say, including delete or return at the end"
+    },
+    {
+     "label": "Amazon S3 pricing",
+     "url": "https://aws.amazon.com/s3/pricing/",
+     "x": "A real price page with every storage tier and its fees to read"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1649 @@
+{
+ "id": "a15",
+ "viz": {
+  "kind": "tree",
+  "title": "Two things you can change about a model",
+  "cap": "Lessons 1 and 4 change what is inside the model. Lessons 2, 3 and 4 change where it runs",
+  "root": {
+   "h": "A model from a provider's API",
+   "x": "What every module so far has used",
+   "tone": "n",
+   "kids": [
+    {
+     "edge": "the weights",
+     "h": "Change what is inside it",
+     "tone": "a",
+     "kids": [
+      {
+       "h": "Fine-tuning",
+       "x": "Lesson 1: train it further on your examples",
+       "tone": "a"
+      },
+      {
+       "h": "Distillation",
+       "x": "Lesson 4: a small model copies a large one",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "edge": "the hardware",
+     "h": "Change where it runs",
+     "tone": "b",
+     "kids": [
+      {
+       "h": "Open-weight models",
+       "x": "Lesson 2: weights you can download",
+       "tone": "b"
+      },
+      {
+       "h": "Your own GPUs",
+       "x": "Lesson 3: the cost against an API",
+       "tone": "b"
+      },
+      {
+       "h": "The device",
+       "x": "Lesson 4: a laptop or a phone",
+       "tone": "b"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "lessons": [
+  {
+   "id": "a15-l1",
+   "big": "Fine-tuning trains a model on your own examples, so a behavior lives in its weights instead of the prompt. It is needed less than it was: prompts got stronger, small models got cheap, and providers offer less of it.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every lesson so far changed what goes into the model: the prompt, the examples, the retrieved pages. [[fine-tuning|Fine-tuning]] changes the model itself. You train it further on your own examples, so the behavior is built into its [[weight|weights]], the billions of numbers that make up a model."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two places a behavior can live",
+     "cap": "The left column is every lesson up to now. The right column is this one",
+     "cols": [
+      {
+       "h": "In the prompt",
+       "x": "Instructions and examples sent with every call",
+       "tone": "b",
+       "items": [
+        "Change it in minutes",
+        "Works on any model, including the next one",
+        "You pay for the same tokens on every call",
+        "Limited by what fits and what the model will follow"
+       ]
+      },
+      {
+       "h": "In the weights",
+       "x": "Fine-tuning: trained in once",
+       "tone": "a",
+       "items": [
+        "Change it by training again",
+        "Tied to one model, and retired with it",
+        "A short prompt on every call",
+        "Can absorb more examples than a prompt can hold"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The data it needs"
+    },
+    {
+     "t": "p",
+     "x": "The [[training-data|training data]] for fine-tuning is a file of pairs: an input, and the exact output you wanted. Quillbay collects these as a side effect. Every time a staff user corrects a field on a review card, that page and the confirmed answer become one [[label|labeled]] example."
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "Two lines of a training file",
+     "cap": "Each line is one example: what the model will see, and what a person confirmed it should say",
+     "lang": "Training file, one example per line (shortened)",
+     "lines": [
+      {
+       "x": "{ \"input\": [\"<page image: w2_88213.png>\",",
+       "note": "The input, exactly as production sends it",
+       "tone": "b"
+      },
+      "             \"Extract the W-2 fields.\"],",
+      {
+       "x": "  \"output\": { \"doc_type\": \"W-2\", \"tax_year\": 2025,",
+       "note": "The output a person confirmed, not what the model first said",
+       "tone": "a"
+      },
+      {
+       "x": "              \"box2_fed_tax\": 5316.40 } }",
+       "note": "The corrected value from the review card in the last module",
+       "tone": "a"
+      },
+      "{ \"input\": [\"<page image: stmt_90417.png>\",",
+      "             \"Extract the statement fields.\"],",
+      {
+       "x": "  \"output\": { \"doc_type\": \"bank statement\", ... } }",
+       "note": "And so on. Example size: 5,000 confirmed documents"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Keep the test set out",
+     "x": "If any of the 400 [[test-set|test set]] documents slip into the training file, the tuned model will score well on them for the wrong reason: it has already seen the answers. Split the data before training, and never train on what you grade with."
+    },
+    {
+     "t": "h",
+     "x": "LoRA: training a small add-on"
+    },
+    {
+     "t": "viz",
+     "kind": "net",
+     "title": "What low-rank adaptation trains",
+     "cap": "A simplified picture. The gray layers never change. Only the small green add-on is trained, and one model can carry many of them",
+     "layers": [
+      {
+       "h": "Page in",
+       "x": "as tokens",
+       "n": 3,
+       "tone": "n"
+      },
+      {
+       "h": "Original layers",
+       "x": "frozen",
+       "n": 8,
+       "tone": "n"
+      },
+      {
+       "h": "Adapter",
+       "x": "small, trained",
+       "n": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Original layers",
+       "x": "frozen",
+       "n": 8,
+       "tone": "n"
+      },
+      {
+       "h": "Fields out",
+       "x": "as JSON",
+       "n": 3,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[lora|Low-rank adaptation (LoRA)]] freezes the original weights of the [[base-model|base model]], the model you start from, and trains a small add-on beside them called an adapter. The 2021 paper that introduced it reported 10,000 times fewer numbers to train and a third of the memory on the graphics chips, measured on GPT-3, with no added delay when the model runs. Google's Gemini tuning produces adapters in the same way."
+    },
+    {
+     "t": "h",
+     "x": "What providers offer"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "The door narrowed in 2026",
+     "cap": "Dates from the providers' own documentation, read December 10, 2026",
+     "items": [
+      {
+       "when": "2021",
+       "h": "LoRA is published",
+       "x": "Train a small add-on instead of the whole model",
+       "tone": "a"
+      },
+      {
+       "when": "May 7, 2026",
+       "h": "OpenAI locks out newcomers",
+       "x": "Organizations that had never fine-tuned can no longer start",
+       "tone": "c"
+      },
+      {
+       "when": "December 15, 2026",
+       "h": "OpenAI stops new jobs",
+       "x": "No organization can create a fine-tuning job after this date. Tuned models already made run until their base model is retired",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Where",
+      "What is on offer"
+     ],
+     "rows": [
+      [
+       "OpenAI",
+       "Nothing new after December 15, 2026. The last listed training prices were $25 per million tokens for gpt-4.1 and $5 for gpt-4.1-mini"
+      ],
+      [
+       "Google Cloud",
+       "Supervised tuning for Gemini 3.8 Flash, 3.5 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite, 2.5 Pro, 2.5 Flash and 2.5 Flash-Lite. No Gemini 4 model is on the list"
+      ],
+      [
+       "Amazon Bedrock",
+       "Its list includes Amazon Nova models and Meta Llama 3.1 to 3.3 models"
+      ],
+      [
+       "Open models on rented compute",
+       "Together AI charges, per million training tokens, $0.34 for Qwen3.5 9B, $2.03 for Llama 3.3 70B and $5.60 for Qwen3.5 397B"
+      ]
+     ],
+     "note": "As of December 10, 2026, from each provider's documentation. OpenAI's row changed twice during 2026, so check the list again before you plan around it."
+    },
+    {
+     "t": "h",
+     "x": "When it beats prompting"
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What the providers themselves advise",
+     "x": "OpenAI's guide says prompt engineering may be all you need, and gives three reasons to fine-tune: more examples than fit in a prompt, shorter prompts, and moving a task to a smaller, cheaper model. Google adds niche behavior, inconsistent results, and replacing long lists of [[few-shot-example|few-shot examples]], the worked examples placed in a prompt."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Should we fine-tune?",
+     "cap": "Most paths end before training starts. Prices as of December 2026",
+     "root": {
+      "h": "Is the task clear and are results consistent?",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "yes",
+        "h": "Stay with prompting",
+        "x": "Nothing to fix",
+        "tone": "good"
+       },
+       {
+        "edge": "no",
+        "h": "What is the gap?",
+        "tone": "n",
+        "kids": [
+         {
+          "h": "More examples than a prompt can hold",
+          "x": "A case for tuning",
+          "tone": "a"
+         },
+         {
+          "h": "Behavior too niche to describe",
+          "x": "A case for tuning: show it instead",
+          "tone": "a"
+         },
+         {
+          "h": "Cost of a long prompt",
+          "x": "Price a small model first. At $0.10 per million input tokens, little is left to save",
+          "tone": "warn"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "calc",
+     "title": "What one training run costs",
+     "x": "An example: 5,000 confirmed documents, at Together AI's December 2026 price for a small open model",
+     "inputs": [
+      {
+       "id": "ex",
+       "label": "Training examples",
+       "v": 5000,
+       "fmt": "num",
+       "min": 500,
+       "max": 50000,
+       "step": 500,
+       "hint": "Example"
+      },
+      {
+       "id": "tok",
+       "label": "Tokens per example",
+       "v": 8400,
+       "fmt": "num",
+       "min": 1000,
+       "max": 20000,
+       "step": 100,
+       "hint": "A Quillbay document: 8,000 in plus 400 out"
+      },
+      {
+       "id": "price",
+       "label": "Price per million training tokens, in dollars",
+       "v": 0.34,
+       "fmt": "num2",
+       "min": 0.34,
+       "max": 25,
+       "step": 0.01,
+       "hint": "Together AI: 0.34 for Qwen3.5 9B, 2.03 for Llama 3.3 70B, 5.60 for Qwen3.5 397B"
+      }
+     ],
+     "outs": [
+      {
+       "id": "mtok",
+       "label": "Training tokens",
+       "f": "ex * tok",
+       "fmt": "tok",
+       "expect": 42000000
+      },
+      {
+       "label": "One pass over the data",
+       "f": "mtok / 1000000 * price",
+       "fmt": "usd2",
+       "expect": 14.28,
+       "key": true
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Training is the cheap part",
+     "x": "The training bill is small. The real costs are the labeled data, proving on your test set that the tuned model beats a good prompt, and doing it all again when the model underneath is [[model-deprecation|retired]]. So try in this order: a better prompt, better examples, a [[small-model|smaller model]]. Fine-tune only when your test set shows a gap that none of those close."
+    }
+   ],
+   "terms": [
+    "fine-tuning",
+    "weight",
+    "training-data",
+    "label",
+    "lora",
+    "base-model",
+    "test-set",
+    "few-shot-example",
+    "small-model",
+    "model-deprecation"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's prompt carries 30 worked examples and the bill is rising. The team suggests fine-tuning to shorten it. What should they price first?",
+     "choices": [
+      "A larger model that needs fewer examples",
+      "A second provider for the same model",
+      "The same task on a small model at current prices",
+      "A training run on every document they hold"
+     ],
+     "answer": 2,
+     "why": "Shorter prompts are a fair reason to fine-tune, but the aim is cost. As of December 2026 the smallest Claude and GPT models cost $0.10 per million input tokens, so the saving may already be available without training anything."
+    },
+    {
+     "q": "A newly tuned model scores 99.5% on the 400-document test set, far above anything before. What do you check before celebrating?",
+     "choices": [
+      "Whether test documents leaked into the training file",
+      "Whether the adapter is too small",
+      "Whether the prompt can now be removed",
+      "Whether the provider changed its prices"
+     ],
+     "answer": 0,
+     "why": "A sudden jump on the test set is the classic sign that the model has seen the answers. If the test documents were in the training file, the score says nothing about new documents."
+    },
+    {
+     "q": "It is December 20, 2026. A startup that has never fine-tuned wants to tune a model on OpenAI's self-serve service. What will it find?",
+     "choices": [
+      "A waiting list for new customers",
+      "A higher price than last year",
+      "Only the smallest models on offer",
+      "It cannot: new jobs ended on December 15"
+     ],
+     "answer": 3,
+     "why": "Newcomers were locked out on May 7, 2026 and no organization can create a job after December 15, 2026. Tuned models that already exist keep running until their base model is retired."
+    },
+    {
+     "q": "In the picture of low-rank adaptation, what happens to the model's original weights during training?",
+     "choices": [
+      "They are all adjusted slightly, a little on each pass",
+      "Nothing: they stay frozen and a small adapter is trained",
+      "Half of them are replaced by the adapter",
+      "They are copied into the prompt for each call"
+     ],
+     "answer": 1,
+     "why": "The gray layers do not change. Only the small add-on is trained, which is why the method is cheap and why one model can carry many adapters for different jobs."
+    }
+   ],
+   "practice": "Ask your engineer: if we wanted to fine-tune tomorrow, where would the training pairs come from, and how many confirmed examples do we already hold? Then write one sentence naming the gap in your test results that fine-tuning would be meant to close. If you cannot name the gap, you do not need it yet.",
+   "deeper": [
+    {
+     "label": "OpenAI: model optimization, when to fine-tune",
+     "url": "https://developers.openai.com/api/docs/guides/model-optimization"
+    },
+    {
+     "label": "The LoRA paper (2021)",
+     "url": "https://arxiv.org/abs/2106.09685"
+    },
+    {
+     "label": "Google Cloud: supervised tuning for Gemini",
+     "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning"
+    }
+   ]
+  },
+  {
+   "id": "a15-l2",
+   "big": "An open-weight model is one you can download and run yourself. As of December 2026 the best trail the best closed models by a clear margin, come in two very different sizes, and carry licenses you must read.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A [[closed-model|closed model]] stays on its maker's servers and you rent access. An [[open-weight-model|open-weight model]] is published as a file of weights that anyone can download, run and train further. Open does not mean equal, and it does not always mean free to use as you like."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Closed leaders against the best open-weight models",
+     "cap": "Artificial Analysis Intelligence Index v5.0.2, read December 10, 2026. Gray is four of the top five closed models (Gemini 4 Carbon, at 60, is left out for space). Green is the top eight in the site's default open-weight view, which leaves some models out. The gap at the top is 18 points",
+     "fmt": "num",
+     "items": [
+      {
+       "label": "Claude Fable 5.2",
+       "v": 65,
+       "tone": "n"
+      },
+      {
+       "label": "GPT-6.2 Astra",
+       "v": 62,
+       "tone": "n"
+      },
+      {
+       "label": "Gemini 4 Neon",
+       "v": 62,
+       "tone": "n"
+      },
+      {
+       "label": "Claude Opus 5.5",
+       "v": 59,
+       "tone": "n"
+      },
+      {
+       "label": "Kimi K3.1 Pro",
+       "v": 47,
+       "tone": "a"
+      },
+      {
+       "label": "Amazon Ergo",
+       "v": 38,
+       "tone": "a"
+      },
+      {
+       "label": "Tencent Hy4",
+       "v": 35,
+       "tone": "a"
+      },
+      {
+       "label": "Ling 3.2 Flash",
+       "v": 33,
+       "tone": "a"
+      },
+      {
+       "label": "DeepSeek V4.1 Flash",
+       "v": 32,
+       "tone": "a"
+      },
+      {
+       "label": "Inkling 2 Small",
+       "v": 31,
+       "tone": "a"
+      },
+      {
+       "label": "Mistral Large 4",
+       "v": 26,
+       "tone": "a"
+      },
+      {
+       "label": "Qwen4 35B A3B",
+       "v": 25,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Read the gap with care",
+     "x": "As of December 2026 the best closed model scores 65 and the best open-weight model 47 on this index, which combines many tests into one number. Artificial Analysis rebuilt it on October 27, 2026 and warns that scores are not comparable across versions. On a coding test reported by its own maker, Kimi K3.1 Pro lands within a point of Claude Opus 5.5, and far behind on a hard knowledge test. Test on your own task."
+    },
+    {
+     "t": "h",
+     "x": "Two sizes, not a smooth range"
+    },
+    {
+     "t": "viz",
+     "kind": "scatter",
+     "title": "Size against score for the eight open models above",
+     "cap": "December 10, 2026. Seven of the eight hold hundreds of billions of parameters or more. Two unlabeled points sit beside DeepSeek. The blue point is the one small enough for a desk",
+     "xname": "Total parameters",
+     "yname": "Index score",
+     "xfmt": "compact",
+     "yfmt": "num",
+     "xzero": true,
+     "yzero": true,
+     "legend": [
+      {
+       "tone": "a",
+       "label": "Needs a server rack"
+      },
+      {
+       "tone": "b",
+       "label": "Fits one desktop machine"
+      }
+     ],
+     "points": [
+      {
+       "x": 2800000000000,
+       "y": 47,
+       "label": "Kimi K3.1 Pro",
+       "tone": "a",
+       "big": true
+      },
+      {
+       "x": 1100000000000,
+       "y": 38,
+       "label": "Amazon Ergo",
+       "tone": "a"
+      },
+      {
+       "x": 774000000000,
+       "y": 35,
+       "label": "Tencent Hy4",
+       "tone": "a"
+      },
+      {
+       "x": 560000000000,
+       "y": 33,
+       "label": "Ling 3.2 Flash",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 552000000000,
+       "y": 32,
+       "label": "DeepSeek V4.1 Flash",
+       "tone": "a"
+      },
+      {
+       "x": 594000000000,
+       "y": 31,
+       "label": "Inkling 2 Small",
+       "tone": "a",
+       "quiet": true
+      },
+      {
+       "x": 1100000000000,
+       "y": 26,
+       "label": "Mistral Large 4",
+       "tone": "a"
+      },
+      {
+       "x": 35000000000,
+       "y": 25,
+       "label": "Qwen4 35B A3B",
+       "tone": "b",
+       "big": true,
+       "note": "A 36 GB download"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[parameter]] is one of the adjustable numbers inside a model, and the count sets how much memory it needs. Open models now come in two kinds. The giants hold hundreds of billions to trillions of parameters and need a server rack: Amazon Ergo's smallest official format is 626 GB. The small ones, 12 to 35 billion parameters, run on a laptop: Qwen3.8-27B, Gemma 4 and Meta's Muse Glimmer."
+    },
+    {
+     "t": "h",
+     "x": "Licenses"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three kinds of terms",
+     "cap": "As of December 2026. The middle column is where most of the largest open models now sit",
+     "cols": [
+      {
+       "h": "Standard open license",
+       "x": "Apache 2.0 or MIT",
+       "tone": "a",
+       "items": [
+        "Use, change and sell with almost no conditions",
+        "Apache 2.0: Qwen3.8-27B, Gemma 4, Muse Glimmer",
+        "MIT: DeepSeek V4 Pro",
+        "The simplest ground for a product"
+       ]
+      },
+      {
+       "h": "Custom license",
+       "x": "Written by the lab that made the model",
+       "tone": "c",
+       "items": [
+        "Most of the giants use one",
+        "Kimi K3.1 Pro, Qwen3.8-Max, GLM-5.3, Tencent Hy4, Mistral Large 4, Muse Spark Open",
+        "Usual target: companies that resell the model as a hosted service",
+        "Each one differs, so read the full terms"
+       ]
+      },
+      {
+       "h": "Closed",
+       "x": "No weights to download",
+       "tone": "n",
+       "items": [
+        "Claude, GPT-6 and Gemini 4 models",
+        "Qwen4-Max, which is API only",
+        "You rent access under the provider's terms",
+        "The provider can change or retire the model"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Open weights is not open source",
+     "x": "Most of the giant models now ship under custom licenses, so open weights no longer means open source. A [[model-licence|model license]] is the set of terms that says what you may do with the weights. Apache and MIT are [[permissive-license|permissive licenses]], and the custom ones resemble [[source-available|source-available]] terms in software. Read the license before a model goes into your product."
+    },
+    {
+     "t": "h",
+     "x": "Why companies choose them"
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "One open model, many places to rent it",
+     "cap": "OpenRouter marketplace, read December 10, 2026. A host runs the weights and rents the model out by the token, the unit of text that models bill in",
+     "items": [
+      {
+       "v": 23,
+       "fmt": "num",
+       "label": "Hosts offering DeepSeek V4.1 Flash",
+       "note": "One model, one marketplace",
+       "tone": "a"
+      },
+      {
+       "v": "$0.05 to $0.58",
+       "label": "Its input price per million tokens",
+       "note": "Depending on the host",
+       "tone": "b"
+      },
+      {
+       "v": "$0.24 to $4.60",
+       "label": "Kimi K3.1 Pro input price",
+       "note": "A spread of more than ten times",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "Control: nobody can retire the model under you. OpenAI shut down gpt-4 and three other models on October 23, 2026",
+      "Privacy: on your own machines, documents never leave",
+      "Choice of host: many companies serve the same weights, which lowers [[provider-dependence|provider dependence]], the risk of relying on one supplier",
+      "Tuning: with OpenAI closing self-serve fine-tuning, open models are one place a small team can still train"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Quality or control",
+     "x": "Open weights buy control, and control has a price: a weaker model today and more work to run it. For each feature, ask which matters more: the last points of quality, or being able to say exactly where the model runs and that it will not change without your say."
+    }
+   ],
+   "terms": [
+    "open-weight-model",
+    "closed-model",
+    "parameter",
+    "model-licence",
+    "permissive-license",
+    "source-available",
+    "provider-dependence"
+   ],
+   "quiz": [
+    {
+     "q": "On the index chart, how far is the best open-weight model behind the best closed model?",
+     "choices": [
+      "3 points",
+      "12 points",
+      "18 points",
+      "40 points"
+     ],
+     "answer": 2,
+     "why": "Claude Fable 5.2 scores 65 and Kimi K3.1 Pro scores 47, a gap of 18. The index was rebuilt in October 2026, so do not compare this gap with figures from earlier versions."
+    },
+    {
+     "q": "Your engineer wants to build on a giant open model that has a custom license. Quillbay would run it inside its own product and not resell it. What is the right next step?",
+     "choices": [
+      "Read the full license terms before any building starts",
+      "Go ahead, since open weights are free to use",
+      "Switch to a closed model, since custom licenses bar products",
+      "Ask the hosting company whether it is allowed"
+     ],
+     "answer": 0,
+     "why": "Custom licenses usually aim at companies that resell the model as a hosted service, but each one differs and some were not written with your case in mind. Open weights is not the same as open source."
+    },
+    {
+     "q": "A bank's security officer asks: can the model behind your product change without notice? Which setup gives the firmest no?",
+     "choices": [
+      "A closed model through its maker's API",
+      "A closed model through a cloud platform",
+      "An open model rented per token from one host",
+      "An open-weight model you run yourself from one fixed file"
+     ],
+     "answer": 3,
+     "why": "If you hold the weights file, the model changes only when you change the file. A closed model can be updated or retired by its provider, and a host can swap what it serves."
+    },
+    {
+     "q": "On the size chart, which model would you look at first for a single machine on a desk?",
+     "choices": [
+      "Kimi K3.1 Pro",
+      "Qwen4 35B A3B",
+      "Amazon Ergo",
+      "Mistral Large 4"
+     ],
+     "answer": 1,
+     "why": "It is the blue point at the far left: 35 billion parameters and a score of 25. The other three hold a trillion parameters or more and need a server rack."
+    }
+   ],
+   "practice": "Pick one open-weight model named in this lesson and find its page on Hugging Face. Answer three questions on paper: how many parameters, what license, and does the license say anything about commercial use or hosting? Time yourself. If the license takes more than ten minutes to understand, note that as a cost.",
+   "deeper": [
+    {
+     "label": "Artificial Analysis: open-weight models",
+     "url": "https://artificialanalysis.ai/models/open-source"
+    },
+    {
+     "label": "Mistral: the Large 4 open-weight license, in its own words",
+     "url": "https://mistral.ai/news/mistral-large-4-oss/"
+    },
+    {
+     "label": "OpenRouter: one open model across many hosts",
+     "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
+    }
+   ]
+  },
+  {
+   "id": "a15-l3",
+   "big": "Running a model yourself is a cost comparison with strings attached. Memory decides what fits, a rented GPU costs the same busy or idle, and you inherit the uptime. Do the arithmetic before the privacy argument wins by default.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Dale Whitcombe at Harlow Regional Bank asks whether Quillbay could read documents without sending them to another company. Today every page goes to a model provider through its [[api|API]], the door one program uses to call another. The alternative is a [[self-hosted-model|self-hosted model]]: an [[open-weight-model|open-weight model]] run on machines you rent or own. Whether that is wise is a question of memory, money and people."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Where a page goes: API today, self-hosted below",
+     "cap": "Example system. Self-hosting removes the arrow that crosses the boundary, and adds two boxes you must keep running",
+     "zones": [
+      {
+       "h": "Quillbay's cloud account",
+       "col": 1,
+       "row": 1,
+       "w": 3,
+       "hgt": 2,
+       "tone": "a"
+      },
+      {
+       "h": "Another company",
+       "col": 4,
+       "row": 1,
+       "w": 1,
+       "hgt": 1,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "w1",
+       "h": "Worker",
+       "x": "Today",
+       "col": 1,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "api",
+       "h": "Provider's API",
+       "x": "The model runs on their chips",
+       "col": 4,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "w2",
+       "h": "Worker",
+       "x": "Self-hosted",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "srv",
+       "h": "Inference server",
+       "x": "Queues requests and groups them",
+       "col": 2,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "gpu",
+       "h": "GPU",
+       "x": "Holds the model file in memory",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "w1",
+       "to": "api",
+       "label": "pages"
+      },
+      {
+       "from": "w2",
+       "to": "srv",
+       "label": "pages"
+      },
+      {
+       "from": "srv",
+       "to": "gpu",
+       "label": "batches"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A [[gpu|graphics processing unit (GPU)]] is the chip that does a model's arithmetic. An [[inference-server|inference server]] is the software that loads the model onto GPUs and answers many requests at once. vLLM is a widely used open-source one. Ollama and LM Studio do the same job for one person on one machine."
+    },
+    {
+     "t": "h",
+     "x": "Memory decides what fits"
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "How big is the model file?",
+     "cap": "The rule of thumb from the file format most local tools use. A 27 billion parameter model at full 16-bit precision would be 54 GB",
+     "parts": [
+      {
+       "h": "Parameters",
+       "v": "27 billion",
+       "tone": "b"
+      },
+      {
+       "op": "×",
+       "h": "Bits per weight",
+       "v": "4.5",
+       "x": "The common 4-bit format",
+       "tone": "c"
+      },
+      {
+       "op": "÷",
+       "h": "Bits in a byte",
+       "v": "8",
+       "tone": "n"
+      }
+     ],
+     "result": {
+      "h": "File size",
+      "v": "About 15 GB"
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "One model at three levels of precision",
+     "cap": "Gemma 4 12B download sizes on Ollama, December 2026. The 4-bit file is one third the size of the full one",
+     "fmt": "gb",
+     "items": [
+      {
+       "label": "16-bit, full precision",
+       "v": 24,
+       "tone": "n"
+      },
+      {
+       "label": "8-bit",
+       "v": 13,
+       "tone": "b"
+      },
+      {
+       "label": "4-bit",
+       "v": 8,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[quantisation|Quantization]] means storing each weight with fewer bits, the ones and zeros of computer memory, so the file shrinks and fits on cheaper hardware, at some cost in accuracy. The file must be clearly smaller than the machine's memory, because the text being read needs room too."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Machine",
+      "Fits comfortably",
+      "Tight",
+      "Does not fit"
+     ],
+     "rows": [
+      [
+       "24 GB laptop or 24 GB GPU",
+       "gpt-oss-20b (14 GB), Gemma 4 12B (8 GB)",
+       "Qwen3.8-27B (18 GB), Muse Glimmer 30B (18 GB), Gemma 4 26B (16 to 19 GB)",
+       "Qwen4-35B-A3B (36 GB), gpt-oss-120b (65 GB)"
+      ],
+      [
+       "32 GB laptop",
+       "The three tight models above, and Gemma 4 31B (19 to 20 GB)",
+       "None listed",
+       "Qwen4-35B-A3B (36 GB), gpt-oss-120b (65 GB)"
+      ],
+      [
+       "Nvidia DGX Spark, 128 GB",
+       "gpt-oss-120b (65 GB), Qwen4-35B-A3B (36 GB)",
+       "None listed",
+       "Any trillion-parameter model"
+      ]
+     ],
+     "note": "Sizes are Ollama download sizes, read December 10, 2026. The giants are far beyond a desk: Meta showed its 816 billion parameter Muse Spark Open running on two Mac Studios with up to 512 GB of memory each."
+    },
+    {
+     "t": "h",
+     "x": "Cost against an API"
+    },
+    {
+     "t": "calc",
+     "title": "An API bill against a rented GPU",
+     "x": "Starting prices as of December 2026: Claude Sonnet 5.5 at $2 and $10 per million tokens, and a dedicated H100 GPU at $5.49 an hour from Together AI. A month is 720 hours. The token counts and the GPU's speed are examples",
+     "inputs": [
+      {
+       "id": "docs",
+       "label": "Documents a month",
+       "v": 180000,
+       "fmt": "num",
+       "min": 3000,
+       "max": 3600000,
+       "step": 1000,
+       "hint": "Quillbay at the growing size, in a normal month"
+      },
+      {
+       "id": "inTok",
+       "label": "Input tokens per document",
+       "v": 8000,
+       "fmt": "num",
+       "hint": "Quillbay's example"
+      },
+      {
+       "id": "outTok",
+       "label": "Output tokens per document",
+       "v": 400,
+       "fmt": "num",
+       "hint": "Quillbay's example"
+      },
+      {
+       "id": "inP",
+       "label": "API price per million input tokens, in dollars",
+       "v": 2,
+       "fmt": "num2",
+       "min": 0.1,
+       "max": 8,
+       "step": 0.1,
+       "hint": "Claude Haiku 5.5 and GPT-6 Luna: 0.10. Quillbay's example price: 3"
+      },
+      {
+       "id": "outP",
+       "label": "API price per million output tokens, in dollars",
+       "v": 10,
+       "fmt": "num2",
+       "min": 0.5,
+       "max": 40,
+       "step": 0.5,
+       "hint": "Claude Haiku 5.5 and GPT-6 Luna: 0.50. Quillbay's example price: 15"
+      },
+      {
+       "id": "gpuHr",
+       "label": "GPU rent per hour, in dollars",
+       "v": 5.49,
+       "fmt": "num2",
+       "min": 1,
+       "max": 12,
+       "step": 0.01
+      },
+      {
+       "id": "perHr",
+       "label": "Documents one GPU reads in an hour",
+       "v": 500,
+       "fmt": "num",
+       "min": 50,
+       "max": 5000,
+       "step": 50,
+       "hint": "Example only. Nobody knows this number until it is measured"
+      }
+     ],
+     "outs": [
+      {
+       "id": "perDoc",
+       "label": "API cost per document",
+       "f": "(inTok * inP + outTok * outP) / 1000000",
+       "fmt": "usd3",
+       "expect": 0.02
+      },
+      {
+       "id": "api",
+       "label": "API bill a month",
+       "f": "docs * perDoc",
+       "fmt": "usd",
+       "expect": 3600
+      },
+      {
+       "label": "Quillbay's fixed bill for 180,000 documents at its example prices of $3 and $15",
+       "f": "180000 * (8000 * 3 + 400 * 15) / 1000000",
+       "fmt": "usd",
+       "expect": 5400
+      },
+      {
+       "id": "gpus",
+       "label": "GPUs needed",
+       "f": "ceil(docs / (perHr * 720))",
+       "fmt": "num",
+       "expect": 1
+      },
+      {
+       "id": "rent",
+       "label": "GPU rent a month, running all hours",
+       "f": "gpus * gpuHr * 720",
+       "fmt": "usd",
+       "expect": 3952.8
+      },
+      {
+       "label": "Volume where one GPU matches the API",
+       "f": "gpuHr * 720 / perDoc",
+       "fmt": "num",
+       "expect": 197640
+      },
+      {
+       "label": "GPU rent minus API bill",
+       "f": "rent - api",
+       "fmt": "usd",
+       "expect": 352.8,
+       "key": true,
+       "test": {
+        "op": "<=",
+        "v": 0,
+        "pass": "Renting is cheaper at these example inputs, before staff time",
+        "fail": "The API is cheaper at these example inputs"
+       }
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "One input is a guess",
+     "x": "The verdict rests on an example: one GPU reading 500 documents an hour. Nobody has measured it. At 200 an hour, the same 180,000 documents need two GPUs and the rent doubles to $7,906. Read the result as a list of what to measure, not as an answer."
+    },
+    {
+     "t": "p",
+     "x": "The sum leaves three things out. A rented GPU costs the same at night as at noon, and March needs four times the capacity of a normal month. Someone must keep the server patched, watched and on call. And the open model must pass your own tests: as of December 2026 the best trails the best closed model by 18 points on the Artificial Analysis index."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Four ways to run a model",
+     "cap": "Example prices as of December 2026. Control rises from left to right, and so does the work",
+     "cols": [
+      {
+       "h": "Provider's API",
+       "x": "Closed model, paid per token",
+       "tone": "c",
+       "items": [
+        "Nothing to run",
+        "The strongest models",
+        "Pages go to the provider",
+        "The provider can retire the model"
+       ]
+      },
+      {
+       "h": "Hosted open model",
+       "x": "Someone else's GPUs, paid per token",
+       "tone": "d",
+       "items": [
+        "Nothing to run",
+        "Many hosts for the same weights",
+        "Pages still leave your systems",
+        "GPT OSS 120B on Fireworks: $0.15 in, $0.60 out per million tokens"
+       ]
+      },
+      {
+       "h": "Rented GPU",
+       "x": "A dedicated machine, paid per hour",
+       "tone": "b",
+       "items": [
+        "You run the inference server",
+        "Paid for busy or idle",
+        "Pages stay on machines you control",
+        "An H100 on Together AI: $5.49 an hour"
+       ]
+      },
+      {
+       "h": "Your own hardware",
+       "x": "Bought once, on a desk or in a rack",
+       "tone": "a",
+       "items": [
+        "You run everything",
+        "Small models only, unless you buy a rack",
+        "Pages never leave the building",
+        "Nvidia DGX Spark: 128 GB of memory"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The control argument in one date",
+     "x": "As of December 2026: OpenAI shut down gpt-4, gpt-3.5-turbo, o1 and o3-mini on October 23, 2026. This is [[model-deprecation|model retirement]], and products built on those models had to move on the provider's schedule. A model you host yourself runs for as long as you keep the file."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Need first, then the sum, then the people",
+     "x": "Start with what the customer truly needs. Often it is a contract term such as [[zero-data-retention|zero data retention]], where the provider stores nothing after it answers, and not a new architecture. If the data really must stay inside, run the arithmetic for your quietest month, not your busiest. Then ask who is called when the GPU fails at night. If the answer is a founder, stay on the API a while longer."
+    }
+   ],
+   "terms": [
+    "api",
+    "open-weight-model",
+    "self-hosted-model",
+    "gpu",
+    "inference-server",
+    "quantisation",
+    "model-deprecation",
+    "zero-data-retention"
+   ],
+   "quiz": [
+    {
+     "q": "With the starting numbers, the API costs $3,600 a month and one GPU $3,953. Quillbay then moves the reading to a small API model at $0.10 in and $0.50 out per million tokens. What happens?",
+     "choices": [
+      "The GPU becomes cheaper than the API",
+      "The API bill falls to $180, far below the GPU rent",
+      "Nothing changes, since volume is the same",
+      "The API bill falls to about $1,800"
+     ],
+     "answer": 1,
+     "why": "Each document now costs $0.0008 plus $0.0002, so $0.001. Times 180,000 documents is $180 a month against $3,953 of rent. At prices like these, cost alone rarely makes the case for self-hosting. Privacy or control still might."
+    },
+    {
+     "q": "An engineer wants to try Qwen3.8-27B on a 24 GB laptop. What does the table say?",
+     "choices": [
+      "It fits comfortably, with 6 GB of memory to spare",
+      "It does not fit at all on a machine of that size",
+      "It is tight: an 18 GB file leaves little room to work",
+      "It needs the 128 GB machine in the last row"
+     ],
+     "answer": 2,
+     "why": "The file is 18 GB of the 24 GB available. The model loads, but the text it reads needs memory too, so the table lists it as tight. A 32 GB machine holds it comfortably."
+    },
+    {
+     "q": "The rented GPU sits idle from 7 pm to 7 am every day. What does that do to the cost per document?",
+     "choices": [
+      "It raises it: the rent is the same, spread over fewer documents",
+      "It lowers it, since the GPU wears out more slowly",
+      "Nothing, since idle hours are not billed by the host",
+      "It halves the rent, as the GPU is idle for half the day"
+     ],
+     "answer": 0,
+     "why": "A dedicated machine is billed by the hour whether or not it is working. An API bill follows usage exactly. Idle hours are the hidden cost in every self-hosting sum."
+    },
+    {
+     "q": "A bank says its documents must not be sent to any AI model provider. Which options in the four-way figure meet that?",
+     "choices": [
+      "The provider's API with a strong contract",
+      "A hosted open model, since the weights are open",
+      "Any of the four, if the data is encrypted",
+      "A rented GPU you control, or your own hardware"
+     ],
+     "answer": 3,
+     "why": "In the first two columns the pages are processed on another company's model service. Only when you run the inference server yourself do the pages stay on machines you control."
+    }
+   ],
+   "practice": "Open the worked example and enter your own numbers: documents a month, tokens per document, and the API prices you pay today. Note the volume where one GPU matches the API. Then ask your engineer for the one input nobody can guess: in a real test, how many documents did one GPU read in an hour?",
+   "deeper": [
+    {
+     "label": "Hugging Face: the GGUF file format and bits per weight",
+     "url": "https://huggingface.co/docs/hub/gguf"
+    },
+    {
+     "label": "vLLM: the open-source inference server",
+     "url": "https://docs.vllm.ai/en/latest/"
+    },
+    {
+     "label": "Together AI: prices for tokens and dedicated GPUs",
+     "url": "https://www.together.ai/pricing"
+    }
+   ]
+  },
+  {
+   "id": "a15-l4",
+   "big": "A small model can be taught to copy a large one, and the smallest cost a fraction of a flagship. Send them the easy work, keep the hard work for the large model, and let your eval draw the line.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Most of what Quillbay reads is easy. A clean, printed W-2 looks the same every time, and paying a flagship, the largest model in a provider's line-up, to read it is waste. A [[small-model|small model]] has far fewer adjustable numbers inside, so it is faster, much cheaper, and good enough for narrow jobs. One way to make it good at your job: let a large model teach it."
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "Teacher and student",
+     "cap": "Example numbers. The student never sees a human label, only what the teacher wrote",
+     "actors": [
+      {
+       "id": "q",
+       "h": "Your team",
+       "tone": "n"
+      },
+      {
+       "id": "t",
+       "h": "Teacher model",
+       "tone": "b"
+      },
+      {
+       "id": "s",
+       "h": "Student model",
+       "tone": "a"
+      }
+     ],
+     "steps": [
+      {
+       "from": "q",
+       "to": "t",
+       "x": "Read these 50,000 documents"
+      },
+      {
+       "from": "t",
+       "to": "q",
+       "x": "50,000 careful answers",
+       "dash": true
+      },
+      {
+       "from": "q",
+       "x": "Check a sample of the answers by hand"
+      },
+      {
+       "from": "q",
+       "to": "s",
+       "x": "Train: for each document, produce the teacher's answer"
+      },
+      {
+       "from": "q",
+       "to": "s",
+       "x": "Now read the 400 test documents"
+      },
+      {
+       "from": "s",
+       "to": "q",
+       "x": "Answers, scored against the labels",
+       "dash": true
+      },
+      {
+       "from": "q",
+       "x": "Keep the teacher for the kinds of document the student fails"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[distillation|Distillation]] means training a small model to copy a large one. The idea comes from a 2015 paper by Hinton, Vinyals and Dean on packing what several models know into a single one. For a product team it is a way to move one narrow job onto a cheaper model."
+    },
+    {
+     "t": "h",
+     "x": "The price ladder"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Input price per million tokens, down three line-ups",
+     "cap": "List prices as of December 2026. In the Claude and GPT line-ups the smallest model costs one eightieth of the largest. Gemini 4's three models run from $4 down to $1.50. The Haiku price is for prompts up to 100,000 tokens",
+     "fmt": "usd2",
+     "items": [
+      {
+       "label": "Claude Fable 5.2",
+       "v": 8,
+       "tone": "a"
+      },
+      {
+       "label": "Claude Opus 5.5",
+       "v": 4,
+       "tone": "a"
+      },
+      {
+       "label": "Claude Sonnet 5.5",
+       "v": 2,
+       "tone": "a"
+      },
+      {
+       "label": "Claude Haiku 5.5",
+       "v": 0.1,
+       "tone": "a"
+      },
+      {
+       "label": "GPT-6.2 Astra",
+       "v": 8,
+       "tone": "b"
+      },
+      {
+       "label": "GPT-6.2 Sol",
+       "v": 2,
+       "tone": "b"
+      },
+      {
+       "label": "GPT-6.1 Terra",
+       "v": 1,
+       "tone": "b"
+      },
+      {
+       "label": "GPT-6 Luna",
+       "v": 0.1,
+       "tone": "b"
+      },
+      {
+       "label": "Gemini 4 Carbon",
+       "v": 4,
+       "tone": "c"
+      },
+      {
+       "label": "Gemini 4 Neon",
+       "v": 3,
+       "tone": "c"
+      },
+      {
+       "label": "Gemini 4 Hydrogen",
+       "v": 1.5,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Cheaper, and sooner",
+     "x": "As of December 2026, Artificial Analysis lists 0.4 minutes per test task for GPT-6 Luna, against 2.9 minutes for Claude Opus 5.5 set to low effort and 24.4 at maximum effort, the setting for how long it thinks. The bottom [[model-tier|tier]] of a line-up is not only cheaper. It answers sooner, which matters when a client is waiting."
+    },
+    {
+     "t": "h",
+     "x": "Sending easy work to small models"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Route by difficulty",
+     "cap": "The checks from the last module decide when a small read is not good enough",
+     "root": {
+      "h": "A small model sorts each document",
+      "x": "Type, and how clean the page is",
+      "tone": "a",
+      "kids": [
+       {
+        "edge": "clean, common form",
+        "h": "Small model reads it",
+        "tone": "a",
+        "kids": [
+         {
+          "edge": "checks pass",
+          "h": "Done",
+          "tone": "good"
+         },
+         {
+          "edge": "checks fail",
+          "h": "Pass it up to the large model",
+          "tone": "warn"
+         }
+        ]
+       },
+       {
+        "edge": "messy or rare",
+        "h": "Large model reads it",
+        "tone": "b"
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "[[model-routing|Model routing]] means sending each request to the cheapest model that can handle it. A fixed rule or a small sorting model makes the choice. Anthropic's guide to agent patterns lists routing among the basic workflows."
+    },
+    {
+     "t": "calc",
+     "title": "What routing saves",
+     "x": "Starting prices as of December 2026: Claude Haiku 5.5 as the small model, Claude Sonnet 5.5 as the large one. The 70% share and the token counts (Quillbay's 8,000 in and 400 out) are examples",
+     "inputs": [
+      {
+       "id": "share",
+       "label": "Share of documents the small model handles",
+       "v": 0.7,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 1,
+       "step": 0.05,
+       "hint": "Example. Your eval sets the real share"
+      },
+      {
+       "id": "small",
+       "label": "Small model cost per document, in dollars",
+       "v": 0.001,
+       "fmt": "num2",
+       "hint": "8,000 tokens in at $0.10 and 400 out at $0.50 per million"
+      },
+      {
+       "id": "large",
+       "label": "Large model cost per document, in dollars",
+       "v": 0.02,
+       "fmt": "num2",
+       "hint": "The same document at $2 and $10 per million"
+      },
+      {
+       "id": "docs",
+       "label": "Documents a month",
+       "v": 180000,
+       "fmt": "num",
+       "min": 3000,
+       "max": 3600000,
+       "step": 1000
+      }
+     ],
+     "outs": [
+      {
+       "id": "blend",
+       "label": "Blended cost per document",
+       "f": "share * small + (1 - share) * large",
+       "fmt": "usd4",
+       "expect": 0.0067
+      },
+      {
+       "label": "Bill with the large model only",
+       "f": "docs * large",
+       "fmt": "usd",
+       "expect": 3600
+      },
+      {
+       "label": "Bill with routing",
+       "f": "docs * blend",
+       "fmt": "usd",
+       "expect": 1206,
+       "key": true
+      },
+      {
+       "label": "Saved",
+       "f": "1 - blend / large",
+       "fmt": "pct",
+       "expect": 0.665
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Cheap and wrong is not cheap",
+     "x": "Routing pays only if the small model is right on the work you send it. Run your test set through both models and compare them field by field. Send the small model only the document types where it matches the large one, and keep every check switched on."
+    },
+    {
+     "t": "h",
+     "x": "AI on the device"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Where the model runs",
+     "cap": "The further right, the more private and the less capable",
+     "cols": [
+      {
+       "h": "A provider's data center",
+       "x": "An API call",
+       "tone": "c",
+       "items": [
+        "The largest models",
+        "Paid per token",
+        "Needs a connection",
+        "Data leaves the device"
+       ]
+      },
+      {
+       "h": "Your own server",
+       "x": "Lesson 3",
+       "tone": "b",
+       "items": [
+        "Open-weight models",
+        "Paid per hour",
+        "Needs a connection to you",
+        "Data stays in your systems"
+       ]
+      },
+      {
+       "h": "The device",
+       "x": "A laptop, a desktop or a phone",
+       "tone": "a",
+       "items": [
+        "Small models only",
+        "Nothing to pay per use",
+        "Works offline",
+        "Data never leaves the device"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Small enough to carry",
+     "cap": "From the Ollama library, read December 10, 2026",
+     "items": [
+      {
+       "v": 1.2,
+       "fmt": "gb",
+       "label": "Smallest Qwen3.5 download",
+       "note": "The 0.8 billion parameter model",
+       "tone": "a"
+      },
+      {
+       "v": 14,
+       "fmt": "gb",
+       "label": "gpt-oss-20b download",
+       "note": "Runs on systems with as little as 16 GB of memory",
+       "tone": "b"
+      },
+      {
+       "v": 4096,
+       "fmt": "tok",
+       "label": "Ollama's default context window",
+       "note": "The most text it holds at once: about half a Quillbay document, unless raised",
+       "tone": "c"
+      },
+      {
+       "v": "121.8 million",
+       "label": "Downloads of llama3.1",
+       "note": "Among the most downloaded models in the library",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "An [[on-device-model|on-device model]] runs on the user's own laptop or phone, so nothing is sent anywhere. That makes it private, free per use and available offline, and much less capable than a hosted model. It suits small, private jobs: checking that a photo is sharp and upright before it is uploaded, for example."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "The smallest model that passes",
+     "x": "Anthropic's guide to choosing a model gives two honest paths: start with the cheapest model and move up until it is good enough, or start with the strongest and work down. Either way your [[eval]], the repeatable test of your own task, decides, not the brand. Ask of every AI feature: what is the smallest model that still meets our bar, and when did we last check?"
+    }
+   ],
+   "terms": [
+    "small-model",
+    "distillation",
+    "model-tier",
+    "model-routing",
+    "on-device-model",
+    "eval"
+   ],
+   "quiz": [
+    {
+     "q": "With the starting numbers, routing cuts the bill from $3,600 to $1,206. If only 30% of documents can go to the small model, what is the blended cost per document?",
+     "choices": [
+      "$0.0067",
+      "$0.0143",
+      "$0.0200",
+      "$0.0010"
+     ],
+     "answer": 1,
+     "why": "30% at $0.001 is $0.0003, and 70% at $0.02 is $0.014. Together $0.0143. The saving shrinks fast as the easy share falls, which is why the share must be measured, not assumed."
+    },
+    {
+     "q": "A student model matches its teacher on W-2s and 1099s but falls well short on handwritten receipts. What do you do?",
+     "choices": [
+      "Replace the teacher with the student everywhere",
+      "Drop the student, since it failed a test",
+      "Train the student again until receipts pass",
+      "Route W-2s and 1099s to the student and keep receipts on the teacher"
+     ],
+     "answer": 3,
+     "why": "Routing is per kind of work. Use the student where it matches the teacher and keep the large model where it does not. Retraining may help later, but it should not hold up the saving on the easy forms."
+    },
+    {
+     "q": "Which job is the best fit for an on-device model?",
+     "choices": [
+      "Checking on the client's phone that a photo is sharp and upright before upload",
+      "Reading a 100-page bundle of mixed documents",
+      "Answering staff questions across a whole client file",
+      "Drafting reminder messages for every client at once"
+     ],
+     "answer": 0,
+     "why": "It is a small, narrow job, it gives an instant answer with no connection, and the photo does not need to leave the phone for it. The other three need a large model, a long context or both."
+    },
+    {
+     "q": "In the Claude line-up on the price ladder, how many documents can the smallest model read for the price of one read by the largest, at the same token counts?",
+     "choices": [
+      "8",
+      "20",
+      "80",
+      "800"
+     ],
+     "answer": 2,
+     "why": "$8.00 divided by $0.10 is 80. The same ratio holds in the GPT line-up. That gap is why sending easy work down the ladder is usually the first cost lever to pull."
+    }
+   ],
+   "practice": "List every place your product calls a model. Beside each, write which model it uses and whether a smaller one has ever been tested there. Pick the call with the highest volume and ask your engineer to run the test set through the next model down. Write the two scores side by side.",
+   "deeper": [
+    {
+     "label": "Hinton, Vinyals and Dean: the distillation paper (2015)",
+     "url": "https://arxiv.org/abs/1503.02531"
+    },
+    {
+     "label": "Anthropic: choosing a model",
+     "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "label": "Ollama: the library of models that run locally",
+     "url": "https://ollama.com/library"
+    }
+   ]
+  }
+ ]
+}

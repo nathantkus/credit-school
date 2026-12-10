@@ -1,0 +1,1714 @@
+{
+ "id": "s14",
+ "viz": {
+  "kind": "flow",
+  "title": "Four layers around the company itself",
+  "cap": "The product has its own defenses. These four protect the people who build and sell it",
+  "nodes": [
+   {
+    "h": "Identity",
+    "x": "Lesson 1: one login in front of every tool",
+    "tone": "a"
+   },
+   {
+    "h": "Devices",
+    "x": "Lesson 2: every laptop and phone under one set of rules",
+    "tone": "b"
+   },
+   {
+    "h": "Email",
+    "x": "Lesson 3: the door most attacks knock on",
+    "tone": "d"
+   },
+   {
+    "h": "The baseline",
+    "x": "Lesson 4: one page that covers the rest",
+    "tone": "c"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "s14-l1",
+   "big": "A small company's wall is its list of accounts. Put one identity provider in front of every tool, require a second proof at that one door, and joining, moving and leaving each become a single change.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Quillbay at month 18 is six people and has no office network to defend. Its code, its customers' files and its money all sit in tools rented from other companies, each behind a login. So the question that protects the company is simple: who can sign in to what? The answer should live in one place."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "One door in front of every tool",
+     "cap": "Example: Quillbay at six people. Staff prove who they are once, and the identity provider vouches for them everywhere else",
+     "zones": [
+      {
+       "h": "Staff",
+       "col": 1,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "n"
+      },
+      {
+       "h": "The one door",
+       "col": 2,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "a"
+      },
+      {
+       "h": "Tools Quillbay rents",
+       "col": 3,
+       "row": 1,
+       "w": 1,
+       "hgt": 3,
+       "tone": "c"
+      }
+     ],
+     "nodes": [
+      {
+       "id": "f",
+       "h": "Founders",
+       "x": "Maya and Ben",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "e",
+       "h": "Engineers",
+       "x": "Priya and three more",
+       "col": 1,
+       "row": 3,
+       "tone": "n"
+      },
+      {
+       "id": "idp",
+       "h": "Identity provider",
+       "x": "One account each, with a second proof",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "t1",
+       "h": "Email, files, chat",
+       "x": "Where the company talks",
+       "col": 3,
+       "row": 1,
+       "tone": "c"
+      },
+      {
+       "id": "t2",
+       "h": "Code and cloud",
+       "x": "Where the product is built and run",
+       "col": 3,
+       "row": 2,
+       "tone": "c"
+      },
+      {
+       "id": "t3",
+       "h": "Money and customers",
+       "x": "Bank, payroll, billing, support",
+       "col": 3,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "f",
+       "to": "idp",
+       "label": "sign in"
+      },
+      {
+       "from": "e",
+       "to": "idp",
+       "label": "sign in"
+      },
+      {
+       "from": "idp",
+       "to": "t1"
+      },
+      {
+       "from": "idp",
+       "to": "t2",
+       "label": "vouches"
+      },
+      {
+       "from": "idp",
+       "to": "t3"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The box in the middle is an [[identity-provider|identity provider]]: the system that logs people in and vouches for them to other applications. Microsoft Entra ID is one such product. Signing in once there and reaching every tool is [[sso|single sign-on]] (SSO). The Security basics module showed customers asking your product for it. Here you are the customer."
+    },
+    {
+     "t": "calc",
+     "title": "Count the logins",
+     "x": "Every tool outside the identity provider is one more account per person to create, protect and close",
+     "inputs": [
+      {
+       "id": "people",
+       "label": "People at the company",
+       "v": 6,
+       "fmt": "num",
+       "min": 2,
+       "max": 40,
+       "step": 1
+      },
+      {
+       "id": "tools",
+       "label": "Tools the company signs in to",
+       "v": 25,
+       "fmt": "num",
+       "min": 5,
+       "max": 60,
+       "step": 1,
+       "hint": "Example count for a small software company"
+      },
+      {
+       "id": "covered",
+       "label": "Share of tools behind single sign-on",
+       "v": 0.8,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 1,
+       "step": 0.05
+      }
+     ],
+     "outs": [
+      {
+       "id": "separate",
+       "label": "Logins to protect with no single sign-on",
+       "f": "people * tools",
+       "fmt": "num",
+       "expect": 150
+      },
+      {
+       "id": "outside",
+       "label": "Tools still outside single sign-on",
+       "f": "round(tools * (1 - covered), 0)",
+       "fmt": "num",
+       "expect": 5
+      },
+      {
+       "id": "withSso",
+       "label": "Logins to protect with single sign-on",
+       "f": "people * (outside + 1)",
+       "fmt": "num",
+       "expect": 36
+      },
+      {
+       "label": "Accounts to close by hand when one person leaves",
+       "f": "outside + 1",
+       "fmt": "num",
+       "key": true,
+       "expect": 6,
+       "test": {
+        "op": "<=",
+        "v": 3,
+        "pass": "Short enough to do on the last day, every time",
+        "fail": "Long enough that one will be forgotten"
+       }
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "A second proof at the one door"
+    },
+    {
+     "t": "p",
+     "x": "[[mfa|Multi-factor authentication]] (MFA) means a password plus a second proof, such as a code or a security key. Turn it on at the identity provider and every tool behind it inherits it. The word that matters is every. Attackers do not need your strongest account. They look for the one that was left out."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Two breaches that began at a login with no second proof",
+     "cap": "Snowflake customer accounts in 2024, as reported by Mandiant, and Change Healthcare in 2024, from the testimony of its parent company's chief executive to Congress",
+     "items": [
+      {
+       "v": 165,
+       "fmt": "num",
+       "label": "organizations warned they might be exposed",
+       "note": "About that many. The Snowflake accounts broken into had no second proof",
+       "tone": "d"
+      },
+      {
+       "v": "79.7%",
+       "label": "or more of the accounts used had passwords already known to be exposed",
+       "note": "Some were four years old and never changed",
+       "tone": "d"
+      },
+      {
+       "v": 1,
+       "fmt": "num",
+       "label": "remote login page without a second proof",
+       "note": "Change Healthcare, February 12, 2024",
+       "tone": "c"
+      },
+      {
+       "v": "9 days",
+       "label": "later, ransomware ran",
+       "note": "The parent company's chief executive said it paid a $22 million ransom",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "What the US cyber agency tells small companies",
+     "x": "The Cybersecurity and Infrastructure Security Agency (CISA) calls single sign-on part of basic security hygiene. Its small business guide tells the IT lead to enforce MFA by technical settings and asks the chief executive to back the rollout personally. It also notes that vendors often sell SSO only on a premium plan."
+    },
+    {
+     "t": "h",
+     "x": "Joiners, movers and leavers"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "One person's access, from first day to last",
+     "cap": "Example. Each change is made once, at the identity provider, and the tools follow. Once an account is switched off, its old password opens nothing",
+     "actors": [
+      {
+       "id": "m",
+       "h": "Manager",
+       "tone": "n"
+      },
+      {
+       "id": "i",
+       "h": "Identity provider",
+       "tone": "a"
+      },
+      {
+       "id": "t",
+       "h": "The tools",
+       "tone": "c"
+      }
+     ],
+     "steps": [
+      {
+       "from": "m",
+       "to": "i",
+       "x": "Joiner: Priya starts Monday as an engineer"
+      },
+      {
+       "from": "i",
+       "x": "Create one account and put it in the Engineering group"
+      },
+      {
+       "from": "i",
+       "to": "t",
+       "x": "Create her accounts with engineering access"
+      },
+      {
+       "from": "m",
+       "to": "i",
+       "x": "Mover: Priya now leads engineering"
+      },
+      {
+       "from": "i",
+       "to": "t",
+       "x": "Add the admin rights she needs, remove what she no longer uses"
+      },
+      {
+       "from": "m",
+       "to": "i",
+       "x": "Leaver: a contractor's last day is today"
+      },
+      {
+       "from": "i",
+       "x": "Switch the account off"
+      },
+      {
+       "from": "i",
+       "to": "t",
+       "x": "Close every session and every account"
+      },
+      {
+       "from": "t",
+       "to": "i",
+       "x": "Done, and recorded",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The standard that lets an identity provider create and remove accounts in other tools is [[scim|SCIM]]. Where a tool does not support it, the step is done by hand from a checklist. Closing access on the last day is [[offboarding|offboarding]]."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A quarterly access review, read line by line",
+     "cap": "Example. The review asks one question of every row: does this person still need this?",
+     "doc": "Quillbay access review",
+     "sub": "Example, month 18",
+     "rows": [
+      {
+       "sec": "Cloud account"
+      },
+      {
+       "label": "Priya Nair",
+       "v": "Admin"
+      },
+      {
+       "label": "Three engineers",
+       "v": "Release only"
+      },
+      {
+       "label": "Ben Tran",
+       "v": "Admin",
+       "note": "He does not release code. Lower it to read only",
+       "tone": "c"
+      },
+      {
+       "sec": "Code repository"
+      },
+      {
+       "label": "Four engineers",
+       "v": "Edit"
+      },
+      {
+       "label": "Former contractor",
+       "v": "Edit",
+       "note": "A leaver's account is still open. Close it today",
+       "tone": "d"
+      },
+      {
+       "sec": "Bank and payroll"
+      },
+      {
+       "label": "Maya Okafor",
+       "v": "Approver"
+      },
+      {
+       "label": "Shared login named billing",
+       "v": "Admin",
+       "note": "No named owner and no second proof. Replace it with personal accounts",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask the leaver question",
+     "x": "Pick any tool and ask: if someone left today, how many places would we have to remember? If the answer is more than two or three, move tools behind the identity provider first. Then hold an [[access-review|access review]] every quarter, so each person keeps only what the job needs ([[least-privilege|least privilege]]). Buyers ask to see both records."
+    }
+   ],
+   "terms": [
+    "identity-provider",
+    "sso",
+    "mfa",
+    "scim",
+    "offboarding",
+    "least-privilege",
+    "access-review"
+   ],
+   "quiz": [
+    {
+     "q": "An engineer leaves Quillbay on Friday. On Monday her account in the code repository still works. What is the most likely gap?",
+     "choices": [
+      "Her password was too short",
+      "The repository is not connected to the identity provider, and the hand checklist was missed",
+      "MFA was switched off for engineers",
+      "The cloud provider had an outage"
+     ],
+     "answer": 1,
+     "why": "When the identity provider controls a tool, switching off one account closes it. A tool that stays open was outside that door and depended on someone remembering. Password length and MFA do not close an account."
+    },
+    {
+     "q": "Reading the access review, which row would you fix first?",
+     "choices": [
+      "Priya Nair holding admin on the cloud account",
+      "Maya Okafor approving payments",
+      "Four engineers who can edit code",
+      "The former contractor who can still change code"
+     ],
+     "answer": 3,
+     "why": "A person who no longer works with the company can still change the product. The other three rows match the job each person does. Ben holding admin is worth lowering, but he is still on the team."
+    },
+    {
+     "q": "Quillbay turns on MFA at its identity provider. A sales tool the team opens with separate passwords is not connected. What is true of the sales tool?",
+     "choices": [
+      "It is now protected too",
+      "It is the account that was left out",
+      "Sales tools do not need a second proof"
+     ],
+     "answer": 1,
+     "why": "Only tools behind the identity provider inherit its second proof. The sales tool still opens with a password alone, and it holds customer names. Attackers look for exactly that kind of gap."
+    },
+    {
+     "q": "In the login calculator, with 6 people and 25 tools, the share of tools behind single sign-on goes from 80% to 100%. What happens to the accounts closed by hand when someone leaves?",
+     "choices": [
+      "They fall from 6 to 1",
+      "They fall from 25 to 6",
+      "They fall from 150 to 36",
+      "Nothing changes"
+     ],
+     "answer": 0,
+     "why": "At 80%, 5 tools sit outside, so a leaver means 5 accounts plus the identity provider: 6. At 100% only the identity provider account is left. The 150 and 36 are logins to protect, not accounts to close."
+    }
+   ],
+   "practice": "List every tool your company signs in to: email, files, code, cloud, bank, payroll, sales, support. Next to each, write whether it sits behind your company login, whether a second proof is forced, and who holds admin rights. Circle every tool where a leaver would have to be removed by hand.",
+   "deeper": [
+    {
+     "label": "CISA: Cyber Guidance for Small Businesses",
+     "url": "https://www.cisa.gov/cyber-guidance-small-businesses"
+    },
+    {
+     "label": "CISA: why small businesses do not deploy single sign-on",
+     "url": "https://www.cisa.gov/news-events/news/why-smbs-dont-deploy-single-sign-sso"
+    }
+   ]
+  },
+  {
+   "id": "s14-l2",
+   "big": "A laptop is a copy of your access that can be left in a taxi. Device management sets the rules for every device from one place, shows they are followed, and lets you erase a lost one.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every Quillbay engineer carries a laptop that is signed in to the code, the cloud account and the customer database. The [[identity-provider|identity provider]] checks the person. Nothing yet checks the machine. [[mdm|Device management]], often called mobile device management (MDM), fills that gap: software that configures every work device remotely, checks it against company policy, and can lock or erase it from afar."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "What a managed laptop carries",
+     "cap": "Each layer covers a different way a laptop fails you. The bottom layer is what switches the others on and checks them",
+     "top": "What a thief or attacker meets first",
+     "bottom": "What sets and checks the rest",
+     "layers": [
+      {
+       "h": "Screen lock",
+       "x": "Locks after a few idle minutes, so an open laptop is not an open company",
+       "tone": "n"
+      },
+      {
+       "h": "Disk encryption",
+       "x": "Everything stored is scrambled until the owner unlocks it",
+       "tone": "a"
+      },
+      {
+       "h": "Automatic updates",
+       "x": "Known flaws are fixed in days, not when someone remembers",
+       "tone": "b"
+      },
+      {
+       "h": "Endpoint protection",
+       "x": "Watches for malicious programs and can cut the laptop off",
+       "tone": "c"
+      },
+      {
+       "h": "No everyday admin rights",
+       "x": "The daily account cannot install software that takes over the machine",
+       "tone": "n"
+      },
+      {
+       "h": "Device management",
+       "x": "Sets all of the above from one console and reports which devices comply",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[disk-encryption|Disk encryption]] turns a stolen laptop from a data breach into a hardware cost. [[endpoint-protection|Endpoint protection]] is software that watches each device for malicious code. CISA, the US cyber agency, lists disk encryption and taking administrator rights off everyday laptop accounts among the jobs of a small company's IT lead."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "The device report, one row per laptop",
+     "cap": "Example report from a device management console. Two cells are red, and an auditor will ask what happened next",
+     "corner": "Device",
+     "xs": [
+      "Disk encrypted",
+      "System up to date",
+      "Screen lock",
+      "Endpoint protection"
+     ],
+     "ys": [
+      "Maya, laptop",
+      "Ben, laptop",
+      "Priya, laptop",
+      "Engineer 2, laptop",
+      "Engineer 3, laptop",
+      "Engineer 4, laptop"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "19 days behind",
+        "tone": "bad"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       }
+      ],
+      [
+       {
+        "x": "Off",
+        "tone": "bad"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       },
+       {
+        "x": "Yes",
+        "tone": "good"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Updates are a race"
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Known, actively exploited flaws that organizations fully fixed",
+     "cap": "Verizon 2026 breach report. Over the same two years the median time to fix rose from 32 days to 43",
+     "fmt": "pct0",
+     "xname": "Year",
+     "cats": [
+      "Year before",
+      "2025"
+     ],
+     "series": [
+      {
+       "name": "Share fully fixed",
+       "tone": "a",
+       "vals": [
+        0.38,
+        0.26
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "Software flaws are now the top way in",
+     "x": "In Verizon's 2026 report, exploiting a [[vulnerability|software flaw]] was the first step in 31% of breaches. It passed stolen logins as the most common entry point for the first time in the report's 19 years. CISA's advice to small businesses is to turn on automatic updates wherever possible. A managed fleet does that without anyone having to remember."
+    },
+    {
+     "t": "h",
+     "x": "When a device goes missing"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "A laptop left in a taxi",
+     "cap": "Example. With the rules already in place, the loss is a purchase order, not a notice to customers",
+     "items": [
+      {
+       "when": "9:10 pm",
+       "h": "Ben reports it",
+       "x": "One message to the person on call. No blame, so people report fast",
+       "tone": "n"
+      },
+      {
+       "when": "9:15 pm",
+       "h": "Lock and erase",
+       "x": "Sent from the device console. It runs the next time the laptop is online",
+       "tone": "a"
+      },
+      {
+       "when": "9:20 pm",
+       "h": "Sessions closed",
+       "x": "The identity provider signs Ben out of every tool",
+       "tone": "a"
+      },
+      {
+       "when": "9:30 pm",
+       "h": "Check the record",
+       "x": "The last report showed the disk encrypted and the screen locked",
+       "tone": "b"
+      },
+      {
+       "when": "Next day",
+       "h": "Replace and write it down",
+       "x": "The console sets up a new laptop. A note goes in the incident log",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Personal devices"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three kinds of device, three answers",
+     "cap": "A common split at a small company: work happens on managed laptops, and a personal phone gets a narrow, walled-off slice",
+     "cols": [
+      {
+       "h": "Company laptop",
+       "x": "Fully managed",
+       "tone": "a",
+       "items": [
+        "All rules enforced by the console",
+        "The company can erase the whole device",
+        "Holds code and customer data",
+        "Returned on the last day"
+       ]
+      },
+      {
+       "h": "Personal phone",
+       "x": "Work apps only",
+       "tone": "c",
+       "items": [
+        "A screen lock and a current system are required",
+        "Only the work apps and their data can be erased",
+        "Email, chat and the login app, no customer files",
+        "Removed from the company login on the last day"
+       ]
+      },
+      {
+       "h": "Unmanaged home computer",
+       "x": "Kept out",
+       "tone": "d",
+       "items": [
+        "No rule can be checked",
+        "Shared with family, games and add-ons",
+        "The route into LastPass in 2022",
+        "Blocked from signing in to company tools"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "A home computer was the way in",
+     "x": "In 2022 an attacker got onto the personal computer of a senior LastPass engineer through a known flaw in a third-party streaming service, and recorded the master password as it was typed. That password opened a business vault holding the keys to the company's backup database. The UK regulator fined LastPass UK 1.2 million pounds in December 2025."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Ask to see the report, not the policy",
+     "x": "A written rule that laptops are encrypted proves nothing. Ask to see the device report: every device, four or five checks, all green, dated this week. If that screen does not exist, device management is the purchase. Microsoft Intune covers Windows, Mac, Linux and phones, and Jamf Pro is built for Apple devices. Both are examples, not recommendations."
+    }
+   ],
+   "terms": [
+    "mdm",
+    "disk-encryption",
+    "endpoint-protection",
+    "vulnerability",
+    "identity-provider"
+   ],
+   "quiz": [
+    {
+     "q": "In the device report, Engineer 4's laptop shows disk encryption off. That laptop is stolen. What is different compared with any other laptop in the report?",
+     "choices": [
+      "Nothing, because the screen lock is enough",
+      "The thief can sign in to the identity provider",
+      "The stored files can be read straight off the disk, so it may be a data breach",
+      "Endpoint protection will erase it"
+     ],
+     "answer": 2,
+     "why": "A screen lock stops someone using the laptop, not someone removing the disk and reading it elsewhere. Encryption is what makes the stored data unreadable. The other laptops would be a hardware loss only."
+    },
+    {
+     "q": "Ben's laptop is 19 days behind on updates. Why does the lesson treat that as a real risk?",
+     "choices": [
+      "Exploited software flaws were the most common first step in breaches in Verizon's 2026 report",
+      "Old systems run slowly",
+      "Privacy law sets a limit on days",
+      "Buyers count the days in the contract"
+     ],
+     "answer": 0,
+     "why": "Each missing update is a known flaw left open, and known flaws are now the most common way in. Speed and contracts are side issues. No privacy law in this school sets a day count for updates."
+    },
+    {
+     "q": "A new salesperson wants to use the family computer at home for work email and the customer list. Which answer fits the lesson?",
+     "choices": [
+      "Yes, if the password is strong",
+      "Yes, if a second proof is on",
+      "Yes, for email only, with no rules",
+      "No. The company cannot check or erase that machine, so it stays out"
+     ],
+     "answer": 3,
+     "why": "A strong password and a second proof protect the login, not the machine. If the computer itself is compromised, everything typed on it is exposed. That is how the LastPass engineer was caught."
+    },
+    {
+     "q": "A buyer's auditor asks how Quillbay knows every laptop is encrypted. Which evidence answers the question?",
+     "choices": [
+      "The security policy document",
+      "A dated device report from the management console",
+      "An email asking staff to confirm",
+      "The purchase receipts"
+     ],
+     "answer": 1,
+     "why": "The report shows the actual state of each device on a date. A policy says what should be true, and an email shows only that someone asked."
+    }
+   ],
+   "practice": "Open the security settings on your own work laptop. Check four things: is disk encryption on (FileVault on a Mac, BitLocker on Windows), when was the last system update, how soon does the screen lock, and are you signed in as an administrator? Then ask who at your company could see those four answers for every device at once.",
+   "deeper": [
+    {
+     "label": "Apple: introduction to mobile device management",
+     "url": "https://support.apple.com/guide/deployment/intro-to-mdm-profiles-depc0aadd3fe/web"
+    },
+    {
+     "label": "Verizon 2026 Data Breach Investigations Report, executive summary",
+     "url": "https://www.verizon.com/business/resources/executivebriefs/2026-dbir-executive-summary.pdf"
+    },
+    {
+     "label": "CISA: Cyber Guidance for Small Businesses",
+     "url": "https://www.cisa.gov/cyber-guidance-small-businesses"
+    }
+   ]
+  },
+  {
+   "id": "s14-l3",
+   "big": "Email lets anyone write any name in the From line. Three published records let receivers check the real sender. They stop forgery of your domain, not a convincing stranger, so payment changes also need a phone call.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Most attacks on a small company arrive as a message. Some want a password. The costliest want a payment. The FBI calls that second kind [[business-email-compromise|business email compromise]] (BEC): criminals take over or imitate an email account to cause an unauthorized transfer of funds. No software is broken. A person is persuaded."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "US dollars reported lost to the FBI in 2025, by type of crime",
+     "cap": "FBI Internet Crime Complaint Center, 2025 report. Ransomware gets the headlines. Payment fraud by email took about 94 times as much in reported losses",
+     "fmt": "compact",
+     "items": [
+      {
+       "label": "Investment fraud",
+       "v": 8648617756,
+       "tone": "n"
+      },
+      {
+       "label": "Business email compromise",
+       "v": 3046598558,
+       "note": "24,768 complaints",
+       "tone": "d"
+      },
+      {
+       "label": "Phishing and spoofing",
+       "v": 215843126,
+       "note": "The most reported type, with 191,561 complaints",
+       "tone": "c"
+      },
+      {
+       "label": "Ransomware",
+       "v": 32320105,
+       "note": "Leaves out lost business, time and equipment",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Phishing and payment fraud in four numbers",
+     "cap": "The first, second and fourth are from Verizon's 2026 breach report. The third divides the FBI's two BEC figures",
+     "items": [
+      {
+       "v": 0.16,
+       "fmt": "pct0",
+       "label": "of breaches began with phishing",
+       "note": "The same share as the year before",
+       "tone": "c"
+      },
+      {
+       "v": 0.62,
+       "fmt": "pct0",
+       "label": "of breaches involved a human element",
+       "note": "A person tricked, mistaken or misusing access",
+       "tone": "c"
+      },
+      {
+       "v": 123000,
+       "fmt": "usd",
+       "label": "lost per BEC complaint, on average",
+       "note": "$3.05 billion across 24,768 complaints",
+       "tone": "d"
+      },
+      {
+       "v": "+40%",
+       "label": "more clicks on voice and text lures than on email lures",
+       "note": "In phishing tests",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[phishing|Phishing]] is a message that pretends to come from someone you trust, so that you type a password, open a file or approve a login. Both frauds lean on one weakness in how email was built: the sender writes the From line, and nothing in the original design checks it."
+    },
+    {
+     "t": "h",
+     "x": "How a forged email is caught"
+    },
+    {
+     "t": "viz",
+     "kind": "seq",
+     "title": "A forged invoice meets a domain that has published its rules",
+     "cap": "Without steps 2 to 4 the message lands in the inbox looking real. The checks only work if the true owner of the domain published records first",
+     "actors": [
+      {
+       "id": "f",
+       "h": "Forger",
+       "tone": "d"
+      },
+      {
+       "id": "r",
+       "h": "Receiving mail server",
+       "tone": "n"
+      },
+      {
+       "id": "d",
+       "h": "Quillbay's DNS",
+       "tone": "c"
+      },
+      {
+       "id": "a",
+       "h": "Alder & Finch",
+       "tone": "a"
+      }
+     ],
+     "steps": [
+      {
+       "from": "f",
+       "to": "r",
+       "x": "Invoice with From: billing@quillbay.example and new bank details"
+      },
+      {
+       "from": "r",
+       "to": "d",
+       "x": "Which servers may send for quillbay.example, and what is its signing key?"
+      },
+      {
+       "from": "d",
+       "to": "r",
+       "x": "These two servers, this key. Reject anything that fails",
+       "dash": true
+      },
+      {
+       "from": "r",
+       "x": "Sending server is not on the list. No valid signature"
+      },
+      {
+       "from": "r",
+       "to": "f",
+       "x": "Rejected",
+       "dash": true
+      },
+      {
+       "from": "a",
+       "x": "Never sees the forgery"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Three records, published in your domain's [[dns|DNS]] (the public directory for a domain name), make this work. Sender policy framework ([[spf|SPF]]) lists the servers allowed to send your mail. DomainKeys identified mail ([[dkim|DKIM]]) signs each message so the receiver can tell it was not forged or altered. [[dmarc|DMARC]] tells the receiver what to do when a message fails both, and asks for reports."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "What the receiving server decides",
+     "cap": "A message passes if either check passes for the domain shown in the From line. The domain owner's policy decides what happens to the rest. DMARC stands for domain-based message authentication, reporting and conformance",
+     "nodes": [
+      {
+       "h": "Message arrives",
+       "x": "It claims to be from your domain",
+       "tone": "n"
+      },
+      {
+       "h": "SPF",
+       "x": "Did it come from a server on your published list?",
+       "tone": "a"
+      },
+      {
+       "h": "DKIM",
+       "x": "Does its signature match the key you published?",
+       "tone": "b"
+      },
+      {
+       "h": "DMARC",
+       "x": "Neither passed for the From domain, so read the policy",
+       "tone": "c"
+      },
+      {
+       "h": "Your policy",
+       "x": "none: deliver and report. quarantine: spam folder. reject: refuse",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "code",
+     "title": "The three records Quillbay publishes",
+     "cap": "A made-up example on a reserved .example name, with the key cut short. Read the notes, not the syntax. Quillbay sends reminders through a mail service, so that service must be on the list and must sign with the key",
+     "lang": "DNS records (example)",
+     "lines": [
+      "quillbay.example.  TXT",
+      {
+       "x": "  \"v=spf1 include:_spf.mailhost.example -all\"",
+       "note": "SPF: mail may come from our mail host. The ending -all means nothing else",
+       "tone": "a"
+      },
+      "",
+      "key1._domainkey.quillbay.example.  TXT",
+      {
+       "x": "  \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhki...\"",
+       "note": "DKIM: the public half of the signing key. Receivers check signatures against it",
+       "tone": "b"
+      },
+      "",
+      "_dmarc.quillbay.example.  TXT",
+      {
+       "x": "  \"v=DMARC1; p=reject;",
+       "note": "DMARC: p is the policy. It can be none, quarantine or reject",
+       "tone": "c"
+      },
+      {
+       "x": "   rua=mailto:dmarc@quillbay.example\"",
+       "note": "Where receivers send reports of who is sending as you"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Receiver",
+      "Since",
+      "Applies to",
+      "Requires"
+     ],
+     "rows": [
+      [
+       "Gmail",
+       "February 1, 2024",
+       "Every sender",
+       "SPF or DKIM, an encrypted connection (TLS), reported spam rate under 0.3%"
+      ],
+      [
+       "Gmail",
+       "February 1, 2024",
+       "5,000 or more messages a day",
+       "SPF, DKIM and DMARC, a matching From domain, one-click unsubscribe on marketing mail"
+      ],
+      [
+       "Yahoo",
+       "February 2024",
+       "Bulk senders",
+       "SPF, DKIM and a DMARC policy of at least none, unsubscribe honored within 2 days, spam rate under 0.3%"
+      ],
+      [
+       "Outlook.com",
+       "May 5, 2025",
+       "More than 5,000 messages a day",
+       "SPF, DKIM and a published DMARC record. Mail that fails goes to Junk"
+      ]
+     ],
+     "note": "As of December 2026, from each company's published sender rules. Google accepts a DMARC policy of none for bulk senders. Microsoft says outright rejection will follow at a date not yet set."
+    },
+    {
+     "t": "callout",
+     "kind": "now",
+     "h": "The checks are now the price of delivery",
+     "x": "As of December 2026, Gmail, Yahoo and Outlook.com all require large senders to pass these checks, and Gmail requires SPF or DKIM from everyone. A product like Quillbay, which emails clients on behalf of accounting firms, needs its records right or its reminders go to spam."
+    },
+    {
+     "t": "h",
+     "x": "The fraud that passes every check"
+    },
+    {
+     "t": "p",
+     "x": "A message from a look-alike domain, or from a real supplier's mailbox that was taken over, passes SPF, DKIM and DMARC. The checks prove only which domain sent it. The classic case is a request to change where a payment goes. The FBI notes that a cloned voice can be used to request a wire payment too."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "A request to change payment details arrives",
+     "cap": "An example of a common call-back rule. It is about the channel, not the wording. A reply to the same message, or a call to a number inside it, checks nothing",
+     "root": {
+      "h": "A request to pay a new account",
+      "x": "Or new bank details for an old one, by email, text, call or video",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "Always",
+        "h": "Call a number you already had on file",
+        "x": "From the contract or an old invoice",
+        "tone": "a",
+        "kids": [
+         {
+          "edge": "Confirmed",
+          "h": "A second person approves, then change it",
+          "tone": "good"
+         },
+         {
+          "edge": "Not confirmed",
+          "h": "Do not pay. Report it",
+          "x": "Tell the real supplier and your bank",
+          "tone": "bad"
+         }
+        ]
+       },
+       {
+        "edge": "Never",
+        "h": "Reply, or call the number in the message",
+        "x": "The fraudster answers both",
+        "tone": "bad"
+       }
+      ]
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "real",
+     "h": "Training that works",
+     "x": "CISA's first basic step for everyone is to recognize phishing and report it, and its small business guide has all staff trained on how to escalate anything suspicious. Verizon's 2026 report found that in phishing tests people clicked voice and text lures 40% more often than email lures. A common response is training that is short and regular, covers calls and texts as well as email, and counts reports, not only clicks."
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Two rules a founder can set this week",
+     "x": "Ask what your DMARC policy says. If it says none, you are watching forgery, not stopping it. Then write the payment rule down: no change of bank details without a call to a known number and a second approver. The first rule protects your customers from mail in your name. The second protects your own cash."
+    }
+   ],
+   "terms": [
+    "phishing",
+    "business-email-compromise",
+    "spf",
+    "dkim",
+    "dmarc",
+    "dns"
+   ],
+   "quiz": [
+    {
+     "q": "Quillbay's DMARC record says p=none. A criminal sends invoices as billing@quillbay.example. What happens at the receiving server?",
+     "choices": [
+      "The message is rejected",
+      "It goes to the spam folder",
+      "It is delivered, and Quillbay gets a report",
+      "The receiver phones Quillbay"
+     ],
+     "answer": 2,
+     "why": "A policy of none asks receivers to deliver failing mail and send reports. It is a way to watch before enforcing. Only quarantine or reject changes what the recipient sees."
+    },
+    {
+     "q": "A supplier's real mailbox is taken over and sends Quillbay new bank details. The message passes SPF, DKIM and DMARC. What catches it?",
+     "choices": [
+      "A call to the number already on file",
+      "A stricter DMARC policy at Quillbay",
+      "The spam filter",
+      "Reading the From address closely"
+     ],
+     "answer": 0,
+     "why": "The message really did come from the supplier's domain, so every check passes and the address looks right. Only a second channel that the fraudster does not control can confirm the request."
+    },
+    {
+     "q": "Clients of Alder & Finch stop receiving Quillbay's reminder emails the week Quillbay changes mail service. Reading the three records, what is the most likely cause?",
+     "choices": [
+      "The report address in the DMARC record is wrong",
+      "The new mail service is not on the SPF list and does not sign with the published key",
+      "The clients' inboxes are full",
+      "The connection is encrypted"
+     ],
+     "answer": 1,
+     "why": "With a policy of reject, mail from a server that is not listed and not signing fails both checks and is refused. Quillbay has forged itself. The report address affects reports, not delivery."
+    },
+    {
+     "q": "Reading the FBI bar chart, which statement is right?",
+     "choices": [
+      "Ransomware caused the largest reported losses",
+      "Phishing had the most complaints, so it lost the most money",
+      "Losses were about equal across the four types",
+      "Business email compromise lost about 94 times what ransomware did"
+     ],
+     "answer": 3,
+     "why": "$3.05 billion against $32 million is about 94 to 1. Phishing had the most complaints but far smaller losses, because the complaint count and the dollar loss measure different things."
+    }
+   ],
+   "practice": "Ask your engineer for the DMARC record of your company's domain and write down its policy: none, quarantine or reject. Ask which services send mail in your name and whether each is covered by SPF and DKIM. Then write your payment change rule in two sentences and send it to whoever pays your bills.",
+   "deeper": [
+    {
+     "label": "FTC: Cybersecurity for Small Business, including email authentication",
+     "url": "https://www.ftc.gov/business-guidance/small-businesses/cybersecurity"
+    },
+    {
+     "label": "Google: email sender guidelines",
+     "url": "https://support.google.com/a/answer/81126?hl=en"
+    },
+    {
+     "label": "FBI Internet Crime Complaint Center: 2025 report",
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"
+    }
+   ]
+  },
+  {
+   "id": "s14-l4",
+   "big": "A short list of ordinary habits is the baseline for a small company: unique passwords in a manager, backups you have restored, access that matches the job, and an owner for every vendor account.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Identity, devices and email took three lessons. The rest fits on one page. Its source is the [[cis-controls|CIS Controls]] from the Center for Internet Security (CIS): 18 controls, broken into small actions called Safeguards. The first tier, Implementation Group 1, is what CIS calls essential cyber hygiene, aimed at small and medium organizations with limited security expertise."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "The starting tier is 56 of the 153 actions",
+     "cap": "CIS Controls version 8.1, as of December 2026: 18 controls, 153 Safeguards, 56 of them in the first tier. Start there. The later tiers build on it",
+     "fmt": "num",
+     "totalLabel": "All Safeguards",
+     "segs": [
+      {
+       "label": "Implementation Group 1, the baseline",
+       "v": 56,
+       "tone": "a"
+      },
+      {
+       "label": "Later tiers",
+       "v": 97,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The 18 CIS Controls, by number",
+     "cap": "Titles from CIS Controls version 8.1. A buyer's questionnaire may cite a control by its number. The example page below uses 14 of the 18. It leaves out 12 and 13 (networks) and 16 and 18 (the product itself, covered in the Securing the product module)",
+     "cols": [
+      {
+       "h": "Controls 1 to 6",
+       "tone": "n",
+       "items": [
+        "1 Inventory and Control of Enterprise Assets",
+        "2 Inventory and Control of Software Assets",
+        "3 Data Protection",
+        "4 Secure Configuration of Enterprise Assets and Software",
+        "5 Account Management",
+        "6 Access Control Management"
+       ]
+      },
+      {
+       "h": "Controls 7 to 12",
+       "tone": "n",
+       "items": [
+        "7 Continuous Vulnerability Management",
+        "8 Audit Log Management",
+        "9 Email and Web Browser Protections",
+        "10 Malware Defenses",
+        "11 Data Recovery",
+        "12 Network Infrastructure Management"
+       ]
+      },
+      {
+       "h": "Controls 13 to 18",
+       "tone": "n",
+       "items": [
+        "13 Network Monitoring and Defense",
+        "14 Security Awareness and Skills Training",
+        "15 Service Provider Management",
+        "16 Application Software Security",
+        "17 Incident Response Management",
+        "18 Penetration Testing"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The baseline as one page",
+     "cap": "An example page written for this lesson from the titles of the CIS Controls and CISA's small business actions. It is not CIS's own list of the 56 Safeguards. The left number is the control whose title each line fits. Highlighted lines are this lesson",
+     "doc": "Company security baseline",
+     "sub": "Example for a six person company",
+     "rows": [
+      {
+       "sec": "Know what you have"
+      },
+      {
+       "line": "1, 2",
+       "label": "A list of every laptop, phone and piece of software"
+      },
+      {
+       "line": "15",
+       "label": "A list of every vendor that holds your data, each with an owner",
+       "note": "Vendor accounts, below",
+       "tone": "c"
+      },
+      {
+       "sec": "Control who gets in"
+      },
+      {
+       "line": "5, 6",
+       "label": "One company login, a second proof forced, access removed on the last day"
+      },
+      {
+       "line": "5",
+       "label": "Unique passwords, kept in a password manager",
+       "note": "Ends reuse, which is how one leak opens many doors",
+       "tone": "a"
+      },
+      {
+       "line": "3, 6",
+       "label": "Shared files open only to the people who need them",
+       "note": "Least privilege on files, below",
+       "tone": "b"
+      },
+      {
+       "sec": "Keep devices healthy"
+      },
+      {
+       "line": "3, 4, 7",
+       "label": "Every device managed, encrypted and updated automatically"
+      },
+      {
+       "line": "10",
+       "label": "Endpoint protection on every device"
+      },
+      {
+       "sec": "Guard the inbox"
+      },
+      {
+       "line": "9",
+       "label": "SPF, DKIM and DMARC published for the company domain"
+      },
+      {
+       "line": "14",
+       "label": "Everyone trained to spot phishing and report it"
+      },
+      {
+       "sec": "Be able to recover"
+      },
+      {
+       "line": "11",
+       "label": "Backups that follow the 3-2-1 rule, with a restore tested",
+       "note": "The 3-2-1 rule, below",
+       "tone": "a"
+      },
+      {
+       "line": "17",
+       "label": "A written plan for the day something goes wrong"
+      },
+      {
+       "line": "8",
+       "label": "Logs kept for the tools that matter"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Passwords: one strong one, then a manager"
+    },
+    {
+     "t": "p",
+     "x": "CISA's advice is a password of at least 16 characters, random, and different for every account. Nobody remembers fifty of those, so a [[password-manager|password manager]] creates, stores and fills them in, and flags weak or reused ones. You remember one strong master password. Keep work and personal vaults under different master passwords: sharing one is what undid LastPass in 2022."
+    },
+    {
+     "t": "h",
+     "x": "Backups: the 3-2-1 rule"
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "The 3-2-1 backup rule",
+     "cap": "From CISA. Ransomware was present in 48% of breaches in Verizon's 2026 report, and 69% of victims did not pay. A tested copy that the attacker cannot reach is what makes refusing possible",
+     "items": [
+      {
+       "v": 3,
+       "fmt": "num",
+       "label": "copies of important files",
+       "note": "The live one and two backups",
+       "tone": "a"
+      },
+      {
+       "v": 2,
+       "fmt": "num",
+       "label": "different kinds of storage",
+       "note": "So one failure cannot take both",
+       "tone": "b"
+      },
+      {
+       "v": 1,
+       "fmt": "num",
+       "label": "copy kept off-site",
+       "note": "Encrypted, and out of reach of the main account",
+       "tone": "c"
+      },
+      {
+       "v": "Test",
+       "label": "a restore, in full and in part",
+       "note": "A backup nobody has restored is a guess",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The product's database has its own backups, covered in the Databases module. This rule is for the company's own files: contracts, finance records, the shared drive. A tested [[backup|backup]] is the answer to [[ransomware|ransomware]], malicious software that locks your files and demands payment."
+    },
+    {
+     "t": "h",
+     "x": "Shared files: access that matches the job"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Who can open which shared folder",
+     "cap": "Example. The two red cells are common findings: a private folder behind a link that works for anyone, and a folder the whole company can change",
+     "corner": "Folder",
+     "xs": [
+      "Founders",
+      "Engineers",
+      "Everyone at the company",
+      "Anyone with the link"
+     ],
+     "ys": [
+      "Finance and payroll",
+      "Customer contracts",
+      "Engineering notes",
+      "Sales decks",
+      "Old customer exports"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Edit",
+        "tone": "good"
+       },
+       "None",
+       "None",
+       "None"
+      ],
+      [
+       {
+        "x": "Edit",
+        "tone": "good"
+       },
+       "None",
+       "None",
+       {
+        "x": "View",
+        "tone": "bad"
+       }
+      ],
+      [
+       "View",
+       {
+        "x": "Edit",
+        "tone": "good"
+       },
+       "None",
+       "None"
+      ],
+      [
+       {
+        "x": "Edit",
+        "tone": "good"
+       },
+       "View",
+       "View",
+       "View"
+      ],
+      [
+       {
+        "x": "Edit",
+        "tone": "good"
+       },
+       "Edit",
+       {
+        "x": "Edit",
+        "tone": "bad"
+       },
+       "None"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[least-privilege|Least privilege]] on files means each folder opens only for the people whose job needs it. The sales decks are public material, so an open link there is fine. Check folder sharing in the same [[access-review|access review]] that checks accounts."
+    },
+    {
+     "t": "h",
+     "x": "Vendor accounts"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Vendor account",
+      "What it controls",
+      "Owner",
+      "Admins",
+      "Company login",
+      "Second proof forced"
+     ],
+     "fmt": "num",
+     "rows": [
+      [
+       "Cloud provider",
+       "The product and customer files",
+       "Priya",
+       2,
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Domain and DNS",
+       "Where your mail and web traffic go",
+       "Maya",
+       1,
+       "No",
+       "Yes"
+      ],
+      [
+       "Bank",
+       "The money",
+       "Maya",
+       2,
+       "No",
+       "Yes"
+      ],
+      [
+       "Payroll",
+       "Staff tax and bank details",
+       "Maya",
+       1,
+       "Yes",
+       "Yes"
+      ],
+      [
+       "AI model provider",
+       "Keys that can send customer pages",
+       "Priya",
+       2,
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Old survey tool",
+       "A list of customer emails",
+       "Nobody",
+       1,
+       "No",
+       "No"
+      ]
+     ],
+     "note": "Example list. A row with no owner, one admin and no second proof is the account to fix or close first. The domain account deserves special care: whoever controls it controls your email and your website."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What CISA asks of three people",
+     "cap": "From CISA's Cyber Guidance for Small Businesses, read December 2026. At six people, one person may hold two of these roles. Multi-factor authentication ([[mfa|MFA]]) appears in all three columns",
+     "cols": [
+      {
+       "h": "Chief executive",
+       "x": "Five jobs",
+       "tone": "a",
+       "items": [
+        "Build a security culture",
+        "Name a security program manager",
+        "Approve the incident response plan",
+        "Take part in practice exercises",
+        "Personally back the MFA rollout"
+       ]
+      },
+      {
+       "h": "Security program manager",
+       "x": "Four jobs",
+       "tone": "b",
+       "items": [
+        "Train all staff",
+        "Write and keep up the incident response plan",
+        "Run a practice exercise every quarter",
+        "Check that everyone uses MFA"
+       ]
+      },
+      {
+       "h": "IT lead",
+       "x": "Six jobs",
+       "tone": "c",
+       "items": [
+        "Enforce MFA by technical settings",
+        "Turn on MFA for all administrator accounts",
+        "Keep systems patched",
+        "Back up and test restores",
+        "Remove administrator rights from laptops",
+        "Turn on disk encryption"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "think",
+     "h": "Baseline first, badge later",
+     "x": "Almost everything on this page is a setting or a list. It is also much of what an auditor or a bank's questionnaire asks about the company side. Do the baseline because it guards against real attacks. The next module shows how the same habits, written down with evidence, become the report a buyer wants."
+    }
+   ],
+   "terms": [
+    "cis-controls",
+    "password-manager",
+    "backup",
+    "ransomware",
+    "least-privilege",
+    "mfa",
+    "access-review"
+   ],
+   "quiz": [
+    {
+     "q": "Reading the shared folder chart, which cell would you change first?",
+     "choices": [
+      "Sales decks open to anyone with the link",
+      "Engineers editing engineering notes",
+      "Customer contracts viewable by anyone with the link",
+      "Founders editing finance files"
+     ],
+     "answer": 2,
+     "why": "Contracts are private, and that link works for anyone who gets hold of it, inside or outside the company. Sales decks are meant to be seen. The other two cells match the job."
+    },
+    {
+     "q": "Quillbay keeps its finance files on a shared drive, with a second copy synced inside the same cloud account. Ransomware reaches that account. Which part of 3-2-1 was missing?",
+     "choices": [
+      "A copy off-site, out of reach of the main account",
+      "A longer password on the drive",
+      "Disk encryption on the laptops",
+      "Endpoint protection"
+     ],
+     "answer": 0,
+     "why": "Both copies lived in one account, so one break-in reached both. The rule asks for a copy the main account cannot touch. Encryption and endpoint protection help prevent the attack but do not bring files back."
+    },
+    {
+     "q": "In the vendor account table, which row is the most urgent?",
+     "choices": [
+      "The bank, because it holds the money",
+      "The cloud provider, because it has two admins",
+      "Payroll, because it holds staff details",
+      "The old survey tool: no owner, no second proof, and it still holds customer emails"
+     ],
+     "answer": 3,
+     "why": "The bank, cloud and payroll rows each have an owner and a forced second proof. The survey tool has neither, nobody is watching it, and it still holds customer data. Forgotten accounts are a favorite way in."
+    },
+    {
+     "q": "A founder uses the same master password for a personal vault and the work vault. Why does the lesson flag this?",
+     "choices": [
+      "Password managers forbid it",
+      "A compromise at home then opens the company's secrets, as happened at LastPass",
+      "It makes the password shorter"
+     ],
+     "answer": 1,
+     "why": "The LastPass attacker captured one master password on a home computer and used it to open the business vault. Separate master passwords keep a personal compromise personal."
+    }
+   ],
+   "practice": "Copy the one page baseline onto paper. Mark each line green, yellow or red for your own company today. For every red, write the name of the person who will own it and a date. Then try one restore: pick a file from last month's backup and bring it back.",
+   "deeper": [
+    {
+     "label": "CIS Controls: Implementation Group 1",
+     "url": "https://www.cisecurity.org/controls/implementation-groups/ig1"
+    },
+    {
+     "label": "CISA: Cyber Guidance for Small Businesses",
+     "url": "https://www.cisa.gov/cyber-guidance-small-businesses"
+    },
+    {
+     "label": "CISA: back up business data",
+     "url": "https://www.cisa.gov/back-business-data"
+    }
+   ]
+  }
+ ]
+}
