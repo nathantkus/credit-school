@@ -1,0 +1,369 @@
+{
+  "title": "Credit School",
+  "tracks": [
+    { "id": "found", "name": "Foundations", "tone": "n" },
+    { "id": "numbers", "name": "Numbers", "tone": "a" },
+    { "id": "loans", "name": "Loan types", "tone": "b" },
+    { "id": "judgment", "name": "Judgment", "tone": "c" },
+    { "id": "life", "name": "Lifecycle and rules", "tone": "d" }
+  ],
+  "phases": [
+    { "id": "p1", "name": "The lay of the land", "x": "How banks work, how lenders think, and the math under every loan", "modules": ["m01", "m02", "m03", "m04"] },
+    { "id": "p2", "name": "Reading the numbers", "x": "Financial statements, ratios and cash flow", "modules": ["m05", "m06", "m07", "m08", "m09"] },
+    { "id": "p3", "name": "Reading the documents", "x": "Tax returns, personal financials, global cash flow and the spread", "modules": ["m10", "m11", "m12", "m13"] },
+    { "id": "p4", "name": "Every kind of loan", "x": "Real estate, construction, business, government guaranteed, consumer and specialty", "modules": ["m14", "m15", "m16", "m17", "m18", "m19", "m20", "m21", "m22"] },
+    { "id": "p5", "name": "Judgment", "x": "Collateral, people, structure, risk rating and the written memo", "modules": ["m23", "m24", "m25", "m26", "m27"] },
+    { "id": "p6", "name": "After approval, and the rules", "x": "Closing, servicing, problem loans, regulation and the business of underwriting", "modules": ["m28", "m29", "m30", "m31", "m32"] },
+    { "id": "p7", "name": "Put it together", "x": "Three full files from first document to signed memo", "modules": ["m33"] }
+  ],
+  "modules": [
+    { "id": "m01", "track": "found", "title": "How a bank works", "x": "Where the money comes from, where it goes, and who touches a loan on its way through.",
+      "can": ["Explain how a bank earns its living from the spread between deposits and loans", "Name each stage of a loan's life and who owns it", "Say what an underwriter produces and who relies on it"],
+      "lessons": [
+        { "id": "m01-l1", "title": "The business of a bank", "min": 12, "covers": "Deposits fund loans; the bank's balance sheet; net interest margin; why a 1% loss wipes out the profit on many good loans; capital as the cushion" },
+        { "id": "m01-l2", "title": "The life of a loan", "min": 12, "covers": "Request, application, underwriting, approval, closing, funding, servicing, annual review, renewal or payoff; what is produced at each stage" },
+        { "id": "m01-l3", "title": "Who does what", "min": 10, "covers": "Relationship manager, credit analyst, underwriter, credit officer, loan committee, processor, closer, loan servicing, loan review, examiners; the first, second and third lines of defense" },
+        { "id": "m01-l4", "title": "Kinds of lenders", "min": 10, "covers": "Community banks, regional and large banks, credit unions, CDFIs, SBA lenders, nonbank and private lenders; charters and regulators at a glance; why size shapes credit appetite" },
+        { "id": "m01-l5", "title": "What an underwriter delivers", "min": 12, "covers": "The spread, the analysis, the credit memo, the recommendation; the credit decision belongs to the bank; what good work looks like to an approver" }
+      ] },
+    { "id": "m02", "track": "found", "title": "The credit mindset", "x": "The handful of questions every lender asks, and the habits that keep an analyst honest.",
+      "can": ["Name the primary, secondary and tertiary sources of repayment for any loan", "Use the five Cs as a checklist without mistaking it for analysis", "Tell a policy exception from a bad loan"],
+      "lessons": [
+        { "id": "m02-l1", "title": "Four questions", "min": 10, "covers": "Who is borrowing, what is the money for, how will it be repaid, what happens if that fails; loan purpose drives everything else" },
+        { "id": "m02-l2", "title": "Sources of repayment", "min": 12, "covers": "Primary (cash flow), secondary (collateral), tertiary (guarantors); why collateral is never the reason to lend; matching the source to the loan type" },
+        { "id": "m02-l3", "title": "The five Cs", "min": 12, "covers": "Character, capacity, capital, collateral, conditions; what evidence supports each; where the five Cs fall short" },
+        { "id": "m02-l4", "title": "Risk in two numbers", "min": 12, "covers": "Probability of default and loss given default in plain words; expected loss; why pricing, rating and reserves all rest on these two ideas" },
+        { "id": "m02-l5", "title": "Credit policy and exceptions", "min": 10, "covers": "What a loan policy contains; underwriting guidelines such as minimum coverage and maximum loan to value; exceptions, mitigants and tracking; credit culture" },
+        { "id": "m02-l6", "title": "Verify, then trust", "min": 10, "covers": "Source documents over summaries; tying numbers across documents; professional skepticism; independence from the sale; writing what you found, not what was hoped" }
+      ] },
+    { "id": "m03", "track": "found", "title": "The loan menu", "x": "A first tour of every loan type and the parts every loan shares.",
+      "can": ["Match a borrowing need to the right kind of loan", "Read the main terms of a term sheet", "Explain why short needs get short loans and long assets get long ones"],
+      "lessons": [
+        { "id": "m03-l1", "title": "A map of loan types", "min": 12, "covers": "Commercial real estate, construction, lines of credit, term and equipment loans, SBA, consumer and home equity, specialty; commercial versus consumer purpose" },
+        { "id": "m03-l2", "title": "Match the loan to the need", "min": 12, "covers": "Asset conversion: short-term assets repay short-term loans; long-lived assets repay from earnings over years; what goes wrong when a line funds a building" },
+        { "id": "m03-l3", "title": "The parts of every loan", "min": 12, "covers": "Amount, rate, term, amortization, payment, collateral, guarantors, covenants, fees, conditions; maturity versus amortization and the balloon" },
+        { "id": "m03-l4", "title": "How rates are set", "min": 12, "covers": "Fixed and floating; index plus spread; Prime, SOFR and Treasury yields; floors and ceilings; reset periods; a first look at swaps" },
+        { "id": "m03-l5", "title": "Reading a term sheet", "min": 10, "covers": "Letter of intent, term sheet and commitment letter; which terms are binding; pulling the deal facts an underwriter needs" }
+      ] },
+    { "id": "m04", "track": "found", "title": "Loan math", "x": "Payments, balances and interest, worked by hand and then by tool.",
+      "can": ["Work out a loan payment and the balance at any date", "Explain interest-only, balloons and day counts", "Stress a payment for a higher rate"],
+      "lessons": [
+        { "id": "m04-l1", "title": "Interest and time", "min": 10, "covers": "Simple interest; compounding; annual rate versus periodic rate; actual/360 versus 30/360 day counts and why the bank earns more on 360" },
+        { "id": "m04-l2", "title": "The level payment", "min": 14, "covers": "The payment formula; how each payment splits into interest and principal; the amortization schedule; why early payments are mostly interest" },
+        { "id": "m04-l3", "title": "Balloons and interest-only", "min": 12, "covers": "Twenty-five year amortization on a ten year term; balance at maturity; refinance risk; interest-only periods and lines" },
+        { "id": "m04-l4", "title": "Annual debt service", "min": 10, "covers": "Turning any loan into a yearly payment figure; principal plus interest; debt service on a line of credit; the number that feeds every coverage test" },
+        { "id": "m04-l5", "title": "Stress the rate", "min": 12, "covers": "Payment at the note rate versus a stressed rate; why policy tests two or three points higher; sizing a loan backward from a payment the cash flow can carry" },
+        { "id": "m04-l6", "title": "Prepayment and fees", "min": 10, "covers": "Step-down penalties, yield maintenance and defeasance in plain words; origination fees; how fees lift the bank's yield" }
+      ] },
+    { "id": "m05", "track": "numbers", "title": "Accounting from zero", "x": "The three statements, how they connect, and how much to trust them.",
+      "can": ["Explain the accounting equation and why the balance sheet balances", "Trace one sale through all three statements", "Rank statement quality from tax return to audit"],
+      "lessons": [
+        { "id": "m05-l1", "title": "The accounting equation", "min": 12, "covers": "Assets equal liabilities plus equity; every entry has two sides; a snapshot versus a period" },
+        { "id": "m05-l2", "title": "Three statements, one story", "min": 14, "covers": "Income statement, balance sheet, cash flow statement; net income flows to retained earnings; cash on both ends; following one sale through all three" },
+        { "id": "m05-l3", "title": "Accrual, cash and tax basis", "min": 12, "covers": "When revenue and expense are recorded under each basis; why a cash-basis return can hide receivables and payables; converting in your head" },
+        { "id": "m05-l4", "title": "How much to trust a statement", "min": 12, "covers": "Company-prepared, compiled, reviewed, audited; what the accountant's letter says; opinions and going-concern language; tax returns as a check" },
+        { "id": "m05-l5", "title": "Depreciation and other non-cash items", "min": 10, "covers": "Why a truck is expensed over years; book versus tax depreciation; amortization; why lenders add these back" },
+        { "id": "m05-l6", "title": "Inventory and cost of goods sold", "min": 12, "covers": "Beginning inventory plus purchases less ending inventory; FIFO, LIFO and average cost; how a miscount moves profit" }
+      ] },
+    { "id": "m06", "track": "numbers", "title": "The income statement", "x": "From sales to net income, and the adjustments a lender makes on the way.",
+      "can": ["Read an income statement line by line", "Build EBITDA and defend each add-back", "Spot a trend with common-size analysis"],
+      "lessons": [
+        { "id": "m06-l1", "title": "Top line to bottom line", "min": 12, "covers": "Revenue, cost of goods sold, gross profit, operating expenses, operating profit, interest, taxes, net income; the case company's three years" },
+        { "id": "m06-l2", "title": "Margins", "min": 10, "covers": "Gross, operating and net margin; what moves each; margins by industry" },
+        { "id": "m06-l3", "title": "Common-size and trend analysis", "min": 12, "covers": "Every line as a percent of sales; year over year change; asking why before writing what" },
+        { "id": "m06-l4", "title": "EBITDA and its limits", "min": 12, "covers": "Earnings before interest, taxes, depreciation and amortization; why lenders use it; what it ignores: taxes, capital spending, working capital, distributions" },
+        { "id": "m06-l5", "title": "Add-backs and adjustments", "min": 14, "covers": "Officer compensation, related-party rent, one-time items, owner perks; which add-backs survive scrutiny; documenting each one" },
+        { "id": "m06-l6", "title": "Quality of earnings", "min": 12, "covers": "Recurring versus one-time income; customer concentration; revenue recognition warning signs; when profit and cash disagree" }
+      ] },
+    { "id": "m07", "track": "numbers", "title": "The balance sheet", "x": "What a business owns, what it owes, and how solid each number is.",
+      "can": ["Judge the quality of receivables, inventory and fixed assets", "Separate short-term and long-term debt correctly", "Compute working capital and tangible net worth"],
+      "lessons": [
+        { "id": "m07-l1", "title": "Current assets", "min": 12, "covers": "Cash, receivables, inventory, prepaid items; liquidity order; allowance for doubtful accounts" },
+        { "id": "m07-l2", "title": "Long-term assets", "min": 12, "covers": "Gross fixed assets, accumulated depreciation, net fixed assets; intangibles and goodwill; loans to owners and affiliates and why lenders discount them" },
+        { "id": "m07-l3", "title": "Liabilities", "min": 12, "covers": "Payables, accruals, lines of credit, current portion of long-term debt, long-term debt, subordinated debt, loans from owners" },
+        { "id": "m07-l4", "title": "Equity and tangible net worth", "min": 12, "covers": "Stock, paid-in capital, retained earnings, distributions; tangible net worth; treating subordinated owner debt as equity" },
+        { "id": "m07-l5", "title": "Working capital", "min": 10, "covers": "Current assets less current liabilities; permanent versus seasonal working capital; what growth does to it" },
+        { "id": "m07-l6", "title": "Reconciling net worth", "min": 12, "covers": "Beginning equity plus net income less distributions equals ending equity; finding the unexplained change; Schedule M-2 as the tax-return version" }
+      ] },
+    { "id": "m08", "track": "numbers", "title": "Ratios", "x": "Twenty ratios in five families, and the questions each one answers.",
+      "can": ["Compute and interpret liquidity, activity, leverage, coverage and profitability ratios", "Build the cash conversion cycle", "Compare a borrower to its industry"],
+      "lessons": [
+        { "id": "m08-l1", "title": "Liquidity", "min": 10, "covers": "Current ratio, quick ratio, working capital; what a low ratio means for a line of credit" },
+        { "id": "m08-l2", "title": "Activity", "min": 14, "covers": "Receivable days, inventory days, payable days; turnover; the cash conversion cycle and what one extra day costs" },
+        { "id": "m08-l3", "title": "Leverage", "min": 12, "covers": "Debt to equity, debt to tangible net worth, debt to capitalization, senior debt to cash flow; who has more at stake, owners or creditors" },
+        { "id": "m08-l4", "title": "Coverage", "min": 12, "covers": "Interest coverage on EBIT and EBITDA, debt service coverage, fixed charge coverage; a first look before the cash flow module" },
+        { "id": "m08-l5", "title": "Profitability and growth", "min": 10, "covers": "Return on assets and equity; margins; sales and profit growth; sustainable growth" },
+        { "id": "m08-l6", "title": "Reading ratios together", "min": 12, "covers": "Industry benchmarks; trend over level; a ratio is a question, not an answer; a full ratio page for the case company" }
+      ] },
+    { "id": "m09", "track": "numbers", "title": "Cash flow", "x": "Profit is an opinion and cash is a fact: finding the cash that repays debt.",
+      "can": ["Explain why a profitable company can run out of cash", "Build a UCA cash flow from two balance sheets and an income statement", "Compute debt service coverage three ways and say which fits"],
+      "lessons": [
+        { "id": "m09-l1", "title": "Why profit is not cash", "min": 12, "covers": "Receivables, inventory and payables absorb or release cash; growth eats cash; depreciation is not a payment" },
+        { "id": "m09-l2", "title": "Traditional cash flow", "min": 12, "covers": "Net income plus depreciation, amortization and interest; EBITDA less taxes, distributions and unfinanced capital spending; cash available for debt service" },
+        { "id": "m09-l3", "title": "UCA cash flow, part one", "min": 14, "covers": "Cash collected from sales, cash paid to suppliers, cash paid for operating costs; net cash after operations" },
+        { "id": "m09-l4", "title": "UCA cash flow, part two", "min": 14, "covers": "Interest and distributions, prior-year current maturities, capital spending, the financing surplus or requirement, how it was financed, tying to the change in cash" },
+        { "id": "m09-l5", "title": "Debt service coverage", "min": 14, "covers": "Cash available over principal and interest; versions of the numerator; existing versus proposed debt; common policy minimums; the case at historical and proposed debt" },
+        { "id": "m09-l6", "title": "Projections and stress", "min": 12, "covers": "Building a simple forecast from drivers; breakeven sales; stressing revenue, margin and rate; what a covenant level should be" },
+        { "id": "m09-l7", "title": "Interim statements", "min": 10, "covers": "Year to date versus the same period last year; annualizing with care; seasonality; trailing twelve months" }
+      ] },
+    { "id": "m10", "track": "numbers", "title": "Business tax returns", "x": "Entity types and the forms they file, page by page, with where every number lives.",
+      "can": ["Tell which return a business files from its entity type", "Find revenue, officer pay, depreciation, interest and distributions on Forms 1120-S, 1065 and 1120", "Read Schedules K-1, L, M-1 and M-2 and Form 8825"],
+      "lessons": [
+        { "id": "m10-l1", "title": "Entities and why they matter", "min": 12, "covers": "Sole proprietor, partnership, LLC, S corporation, C corporation; who pays the tax; liability; which return each files; operating company and property company pairs" },
+        { "id": "m10-l2", "title": "Form 1120-S, page one", "min": 14, "covers": "Gross receipts, cost of goods sold, officer compensation, rent, interest, depreciation, ordinary business income; the case company's return" },
+        { "id": "m10-l3", "title": "Schedule K and the K-1", "min": 14, "covers": "Pass-through items; ordinary income versus distributions; why K-1 income is not cash to the owner; finding distributions" },
+        { "id": "m10-l4", "title": "Schedules L, M-1 and M-2", "min": 12, "covers": "The balance sheet on a return; book versus tax income; the equity roll-forward; when small filers leave them blank" },
+        { "id": "m10-l5", "title": "Form 1065 and partnerships", "min": 12, "covers": "Guaranteed payments, partner capital accounts, share of liabilities; LLCs taxed as partnerships" },
+        { "id": "m10-l6", "title": "Form 8825 and rental entities", "min": 10, "covers": "Rents and expenses by property; rebuilding net operating income from a return; depreciation and interest add-backs" },
+        { "id": "m10-l7", "title": "Form 1120 and C corporations", "min": 10, "covers": "Entity-level tax; officer pay; dividends; taxable income versus book income" },
+        { "id": "m10-l8", "title": "Depreciation and Form 4562", "min": 12, "covers": "Section 179, bonus depreciation and regular depreciation; why big deductions shrink taxable income without hurting cash flow; amortization" },
+        { "id": "m10-l9", "title": "Traps in business returns", "min": 12, "covers": "Cash-basis timing, meals and other partial deductions, related-party rent and loans, one-time gains, missing schedules, amended returns, verifying with IRS transcripts" }
+      ] },
+    { "id": "m11", "track": "numbers", "title": "Personal financials", "x": "The owner behind the business: the 1040, the personal financial statement and the credit report.",
+      "can": ["Build a guarantor's cash flow from a Form 1040", "Read Schedules C, E and F", "Adjust a personal financial statement to what can be verified"],
+      "lessons": [
+        { "id": "m11-l1", "title": "Form 1040, page one and two", "min": 12, "covers": "Wages, interest, dividends, capital gains, Schedule 1 income, adjusted gross income, total tax; what recurs and what does not" },
+        { "id": "m11-l2", "title": "Schedule C: the sole proprietor", "min": 12, "covers": "Gross receipts, expenses, net profit; add-backs for depreciation and interest; home office and vehicle" },
+        { "id": "m11-l3", "title": "Schedule E, page one: rentals", "min": 12, "covers": "Rents received, expenses, depreciation and mortgage interest by property; cash flow per property; tying to the schedule of real estate owned" },
+        { "id": "m11-l4", "title": "Schedule E, page two: K-1 income", "min": 12, "covers": "Passive and nonpassive income from partnerships and S corporations; replacing K-1 income with actual distributions; avoiding double counting with the business" },
+        { "id": "m11-l5", "title": "The personal financial statement", "min": 14, "covers": "Assets, liabilities, net worth, contingent liabilities; verifying liquidity with statements; discounting closely held stock and personal property; adjusted net worth" },
+        { "id": "m11-l6", "title": "Personal cash flow", "min": 12, "covers": "Cash income less taxes, living expenses and personal debt payments; living expense guidelines; personal debt service coverage and debt to income" },
+        { "id": "m11-l7", "title": "The credit report", "min": 10, "covers": "Scores, payment history, utilization, inquiries, public records; tying reported debts to the personal financial statement; permissible purpose" }
+      ] },
+    { "id": "m12", "track": "numbers", "title": "Global cash flow", "x": "One picture of the borrower, the owners and every related entity.",
+      "can": ["Map every entity and person that affects repayment", "Combine business and personal cash flow without counting anything twice", "Compute and explain a global debt service coverage ratio"],
+      "lessons": [
+        { "id": "m12-l1", "title": "Why look globally", "min": 10, "covers": "Money moves between a business and its owners; a strong business can be drained by a weak owner; when a global analysis is required" },
+        { "id": "m12-l2", "title": "Map the relationship", "min": 12, "covers": "Borrower, guarantors, affiliates, operating and property companies; ownership percentages; which entities come in and at what share" },
+        { "id": "m12-l3", "title": "Avoid double counting", "min": 14, "covers": "Wages and distributions paid by the business to the owner; related-party rent; K-1 income versus distributions; the two common methods" },
+        { "id": "m12-l4", "title": "Build it step by step", "min": 14, "covers": "Business cash flow, property net operating income, personal cash income, less taxes and living expenses, over all business and personal debt service; the case file" },
+        { "id": "m12-l5", "title": "Contingent debt and stress", "min": 12, "covers": "Guarantees of other loans; partial ownership; unfunded commitments; stressing the global picture" }
+      ] },
+    { "id": "m13", "track": "numbers", "title": "Spreading", "x": "Turning a stack of returns and statements into one clean, comparable set of numbers.",
+      "can": ["Spread a business return and a financial statement into standard rows", "Run the checks that catch spreading errors", "Spread a guarantor and a property"],
+      "lessons": [
+        { "id": "m13-l1", "title": "What a spread is", "min": 10, "covers": "Standard rows, one column per period, source noted on every column; why banks standardize; the sheets of a full spread" },
+        { "id": "m13-l2", "title": "Spreading the income statement", "min": 14, "covers": "Mapping return lines to sales, cost of goods sold, overhead, officer compensation, rent, depreciation, interest, taxes; where judgment enters" },
+        { "id": "m13-l3", "title": "Spreading the balance sheet", "min": 14, "covers": "Mapping Schedule L and statements to standard rows; current portion of long-term debt; senior and subordinated debt; equity rows" },
+        { "id": "m13-l4", "title": "Checks that catch errors", "min": 12, "covers": "Totals add up, the balance sheet balances, retained earnings roll forward, scale and units, the same year agrees across documents" },
+        { "id": "m13-l5", "title": "Spreading a guarantor", "min": 12, "covers": "Personal financial statement rows; 1040 cash flow rows; liquid assets, adjusted net worth, personal coverage" },
+        { "id": "m13-l6", "title": "Spreading a property", "min": 12, "covers": "Rent roll and operating statement to gross rent, vacancy, effective gross income, expenses, net operating income, debt service" },
+        { "id": "m13-l7", "title": "Spread the case", "min": 16, "covers": "A guided exercise: place each line of the case company's return into the right row, then read the result" }
+      ] },
+    { "id": "m14", "track": "loans", "title": "Commercial real estate basics", "x": "Leases, net operating income, value, and the three numbers that size a property loan.",
+      "can": ["Build net operating income from a rent roll and operating statement", "Value a property with a cap rate", "Size a loan by loan to value, coverage and debt yield"],
+      "lessons": [
+        { "id": "m14-l1", "title": "Property types and who pays what", "min": 12, "covers": "Multifamily, retail, office, industrial, self-storage, hotels, mixed use, special purpose; owner-occupied versus investor property" },
+        { "id": "m14-l2", "title": "Leases", "min": 12, "covers": "Gross, modified gross, triple net; base rent, escalations, reimbursements, options, tenant improvements; lease term versus loan term" },
+        { "id": "m14-l3", "title": "The rent roll and operating statement", "min": 12, "covers": "Reading a rent roll; trailing twelve months; tying rent roll to collections; normalizing expenses" },
+        { "id": "m14-l4", "title": "Net operating income", "min": 14, "covers": "Gross potential rent, vacancy and credit loss, effective gross income, operating expenses, reserves; what is never in net operating income: debt service, depreciation, income tax" },
+        { "id": "m14-l5", "title": "Cap rates and value", "min": 12, "covers": "Value equals net operating income over cap rate; what moves cap rates; a small change in cap rate is a large change in value" },
+        { "id": "m14-l6", "title": "Three sizing tests", "min": 14, "covers": "Loan to value, debt service coverage, debt yield; the loan is the smallest of the three; supervisory loan to value limits" },
+        { "id": "m14-l7", "title": "Underwriting net operating income", "min": 12, "covers": "Bank vacancy floor, management fee and reserves even when the owner reports none; market rent versus contract rent; the bank's number versus the borrower's" }
+      ] },
+    { "id": "m15", "track": "loans", "title": "Commercial real estate in depth", "x": "Property by property, tenant by tenant, and the third-party reports behind the value.",
+      "can": ["Underwrite owner-occupied and investor property differently", "Analyze tenants and lease rollover", "Read an appraisal, an environmental report and a title report for what matters"],
+      "lessons": [
+        { "id": "m15-l1", "title": "Owner-occupied property", "min": 12, "covers": "Repayment comes from the business, not the rent; operating company and property company; related-party lease; global coverage; the case refinance" },
+        { "id": "m15-l2", "title": "Multifamily", "min": 12, "covers": "Unit mix, occupancy, concessions, turnover, expense ratio; rent control and local rules; a 24 unit example" },
+        { "id": "m15-l3", "title": "Retail, office and industrial", "min": 14, "covers": "Anchors and co-tenancy, sales per square foot, office lease rollover and re-tenanting cost, industrial clear height and single-tenant risk" },
+        { "id": "m15-l4", "title": "Tenant analysis and rollover", "min": 12, "covers": "Tenant share of rent, tenant credit, lease expiration schedule, rollover within the loan term, re-leasing assumptions" },
+        { "id": "m15-l5", "title": "Stress tests", "min": 12, "covers": "Vacancy, lease expiration, interest rate and cap rate stresses; breakeven occupancy; reading the result" },
+        { "id": "m15-l6", "title": "Reading an appraisal", "min": 14, "covers": "Sales comparison, income and cost approaches; as-is, as-completed and as-stabilized values; appraisal review; when an evaluation is enough" },
+        { "id": "m15-l7", "title": "Environmental, title, survey, flood", "min": 14, "covers": "Phase I and Phase II reports and recognized environmental conditions; preliminary title report, liens and exceptions; flood zone determination; property insurance" },
+        { "id": "m15-l8", "title": "Hotels, self-storage and special purpose", "min": 12, "covers": "Occupancy, average daily rate and revenue per available room; storage occupancy and street rates; why special-purpose property gets lower advance and shorter amortization" }
+      ] },
+    { "id": "m16", "track": "loans", "title": "Construction and land", "x": "Lending against something that does not exist yet.",
+      "can": ["Read a construction budget and sources and uses", "Explain loan to cost, interest reserve, draws and retainage", "List what makes construction the riskiest real estate lending"],
+      "lessons": [
+        { "id": "m16-l1", "title": "Why construction is different", "min": 10, "covers": "No income during the build; completion, cost, market and takeout risk; land, development and vertical construction" },
+        { "id": "m16-l2", "title": "Budget and sources and uses", "min": 12, "covers": "Land, hard costs, soft costs, contingency, interest reserve; borrower equity goes in first; loan to cost" },
+        { "id": "m16-l3", "title": "Three values", "min": 10, "covers": "As-is, as-completed, as-stabilized; which loan to value applies when; supervisory limits for land and construction" },
+        { "id": "m16-l4", "title": "Draws and monitoring", "min": 12, "covers": "Draw requests, inspections, lien waivers, title date-downs, retainage, keeping the loan in balance" },
+        { "id": "m16-l5", "title": "The builder and the contract", "min": 12, "covers": "Contractor experience and finances, fixed price versus cost plus, payment and performance bonds, completion guaranty" },
+        { "id": "m16-l6", "title": "Takeout and the mini-perm", "min": 12, "covers": "Lease-up or sell-out, absorption, conversion to permanent debt, high volatility commercial real estate rules in plain words" }
+      ] },
+    { "id": "m17", "track": "loans", "title": "Working capital and lines of credit", "x": "Financing the cycle from cash to inventory to receivables and back.",
+      "can": ["Trace the asset conversion cycle and say what a line really funds", "Build a borrowing base from agings", "Tell a seasonal line from a permanent one"],
+      "lessons": [
+        { "id": "m17-l1", "title": "The cash cycle", "min": 12, "covers": "Cash to inventory to receivables to cash; days of each; what growth and seasonality do to the need" },
+        { "id": "m17-l2", "title": "How a line of credit works", "min": 10, "covers": "Revolving, interest-only, annual renewal; cleanup periods; seasonal versus permanent working capital; the evergreen line problem" },
+        { "id": "m17-l3", "title": "Reading agings", "min": 12, "covers": "Receivable and payable agings; past due buckets; concentrations; contra accounts; dilution" },
+        { "id": "m17-l4", "title": "The borrowing base", "min": 14, "covers": "Eligible receivables and inventory, ineligibles, advance rates, caps, the borrowing base certificate, availability; the case line" },
+        { "id": "m17-l5", "title": "Monitoring a line", "min": 12, "covers": "Monthly certificates, field exams, lockboxes, covenant tests; over-advances and what to do" },
+        { "id": "m17-l6", "title": "Asset-based versus cash flow lending", "min": 10, "covers": "Lending on collateral with tight controls versus lending on earnings; when each fits; floor plan and factoring in brief" }
+      ] },
+    { "id": "m18", "track": "loans", "title": "Term loans, equipment and acquisitions", "x": "Multi-year business loans repaid from earnings, and the security interest behind them.",
+      "can": ["Size an equipment loan to cost, life and cash flow", "Judge leverage on a business acquisition", "Explain how a lien on business assets is created and perfected"],
+      "lessons": [
+        { "id": "m18-l1", "title": "Term loans", "min": 10, "covers": "Purpose, term matched to useful life, amortization, repayment from cash flow; common structures" },
+        { "id": "m18-l2", "title": "Equipment finance", "min": 12, "covers": "Invoice or quote, advance rate, useful life, new versus used, titled versus untitled, leases versus loans; the case equipment loan" },
+        { "id": "m18-l3", "title": "Buying a business", "min": 14, "covers": "Purchase price, goodwill, seller note, buyer equity, earnouts; debt to EBITDA; what remains if it fails" },
+        { "id": "m18-l4", "title": "Leverage and fixed charges", "min": 12, "covers": "Senior and total debt to EBITDA, fixed charge coverage, capital spending needs; how regulators view highly leveraged loans today" },
+        { "id": "m18-l5", "title": "Security interests under the UCC", "min": 14, "covers": "Attachment, perfection by filing, priority, the blanket lien, purchase-money priority, searches, five-year lapse and continuation" }
+      ] },
+    { "id": "m19", "track": "loans", "title": "SBA and other guaranteed loans", "x": "How a government guaranty changes the risk, and the rules that come with it.",
+      "can": ["Explain what a guaranty does and does not cover", "Compare 7(a) and 504 by use, structure and terms", "List the SBA-specific items an underwriter must address"],
+      "lessons": [
+        { "id": "m19-l1", "title": "Why guarantees exist", "min": 10, "covers": "The bank lends, the agency guarantees a share; credit not available on reasonable terms elsewhere; the guaranty can be lost if rules are broken" },
+        { "id": "m19-l2", "title": "The 7(a) loan", "min": 14, "covers": "Eligible businesses and uses, maximum size, guaranty share, maturities, rates and fees, equity injection, current ownership rules" },
+        { "id": "m19-l3", "title": "The 504 loan", "min": 12, "covers": "Bank first lien, development company second lien, borrower equity; fixed assets only; debenture pricing; job and policy goals" },
+        { "id": "m19-l4", "title": "Underwriting to the SOP", "min": 14, "covers": "Repayment ability from cash flow, projections for new and changing businesses, affiliates and size, collateral rules, life insurance, personal resources" },
+        { "id": "m19-l5", "title": "A business acquisition under 7(a)", "min": 14, "covers": "A worked example: price, injection, seller note on standby, projected coverage, collateral shortfall" },
+        { "id": "m19-l6", "title": "USDA and farm guarantees", "min": 10, "covers": "USDA Business and Industry guarantees and Farm Service Agency guarantees in brief: who qualifies, guaranty share, where they fit" }
+      ] },
+    { "id": "m20", "track": "loans", "title": "Consumer and home equity", "x": "Loans to people for personal purposes, and the consumer rules that do not apply to business credit.",
+      "can": ["Underwrite a home equity request with income, credit and combined loan to value", "Tell consumer purpose from business purpose and why it matters", "Name the main consumer lending laws and what each requires"],
+      "lessons": [
+        { "id": "m20-l1", "title": "Consumer versus commercial", "min": 10, "covers": "Purpose test; standardized underwriting versus judgment; why consumer credit is rule-heavy" },
+        { "id": "m20-l2", "title": "Income and debt to income", "min": 12, "covers": "Verifying wages and self-employment income, stable and continuing income, debt to income ratio, residual income" },
+        { "id": "m20-l3", "title": "Home equity loans and lines", "min": 12, "covers": "Closed-end second versus line of credit, draw and repayment periods, combined loan to value, lien position, valuation" },
+        { "id": "m20-l4", "title": "Credit scores in consumer underwriting", "min": 10, "covers": "What drives a score, score bands and pricing, thin files, explaining derogatory items" },
+        { "id": "m20-l5", "title": "The consumer rulebook", "min": 14, "covers": "Truth in Lending, ability to repay, RESPA, Equal Credit Opportunity, Fair Credit Reporting, HMDA, flood insurance: one line on what each asks of a lender" },
+        { "id": "m20-l6", "title": "Other consumer loans", "min": 10, "covers": "Auto, unsecured and secured personal loans, and loans to individuals for business or investment purposes" }
+      ] },
+    { "id": "m21", "track": "loans", "title": "Specialty lending", "x": "Farms, nonprofits, practices, contractors and other borrowers with their own rules.",
+      "can": ["Read a Schedule F and a Form 990 for repayment ability", "Underwrite a contractor from work in progress", "Explain letters of credit and loan participations"],
+      "lessons": [
+        { "id": "m21-l1", "title": "Agriculture", "min": 14, "covers": "Operating lines and the crop cycle, Schedule F, accrual adjustments, land and equipment loans, crop insurance, a permanent-crop example" },
+        { "id": "m21-l2", "title": "Nonprofits", "min": 12, "covers": "Form 990, with and without donor restrictions, contributions versus program revenue, pledges, no owners and no guarantors" },
+        { "id": "m21-l3", "title": "Medical and professional practices", "min": 12, "covers": "Collections and payer mix, provider dependence, practice buy-ins, equipment and build-out, goodwill" },
+        { "id": "m21-l4", "title": "Contractors", "min": 14, "covers": "Percentage of completion, work in progress schedule, underbillings and overbillings, backlog, bonding, retainage receivable" },
+        { "id": "m21-l5", "title": "Franchises", "min": 10, "covers": "Franchise agreement and term, royalties, unit economics, franchisor strength, multi-unit operators" },
+        { "id": "m21-l6", "title": "Letters of credit", "min": 10, "covers": "Standby and commercial letters of credit, when they are drawn, underwriting them as loans" },
+        { "id": "m21-l7", "title": "Participations and purchased loans", "min": 10, "covers": "Lead and participant, independent underwriting by each buyer, the participation agreement" },
+        { "id": "m21-l8", "title": "Real estate investors", "min": 12, "covers": "Schedule of real estate owned, portfolio cash flow and leverage, 1031 exchanges, global cash flow with many properties" }
+      ] },
+    { "id": "m22", "track": "loans", "title": "Industry playbook", "x": "What drives cash, what breaks, and what to ask in fourteen common industries.",
+      "can": ["Analyze an unfamiliar industry with one framework", "Name the key metric and main risk for each common industry", "Find and use industry benchmark data"],
+      "lessons": [
+        { "id": "m22-l1", "title": "How to study an industry", "min": 12, "covers": "Demand drivers, cost structure, cyclicality, competition, regulation; NAICS codes; benchmark sources; writing the industry paragraph" },
+        { "id": "m22-l2", "title": "Making and moving goods", "min": 14, "covers": "Manufacturing, wholesale distribution and trucking: margins, inventory, customer concentration, equipment and fuel" },
+        { "id": "m22-l3", "title": "Building", "min": 10, "covers": "General and trade contractors: backlog, bonding, job profitability, cash traps" },
+        { "id": "m22-l4", "title": "Serving people", "min": 14, "covers": "Restaurants, hotels, healthcare and professional services: prime cost, occupancy and rate, payer mix, partner dependence" },
+        { "id": "m22-l5", "title": "Selling", "min": 12, "covers": "Retail, auto dealers and franchises: same-store sales, inventory turns, floor plan, lease burden" },
+        { "id": "m22-l6", "title": "Owning property", "min": 10, "covers": "Multifamily, self-storage and other investor real estate as industries: supply, rent growth, cap rate cycles" }
+      ] },
+    { "id": "m23", "track": "judgment", "title": "Collateral", "x": "The second way out: what it is worth, whether the bank really has it, and what is left after a sale.",
+      "can": ["Value common collateral types and apply advance rates", "Explain how each type of lien is perfected", "Build a collateral coverage and liquidation analysis"],
+      "lessons": [
+        { "id": "m23-l1", "title": "What collateral does", "min": 10, "covers": "Reduces loss, not default; control and incentive; why a loan is never made on collateral alone" },
+        { "id": "m23-l2", "title": "Valuing collateral", "min": 12, "covers": "Appraisals and evaluations, equipment values at orderly and forced liquidation, receivables and inventory, securities, cash value life insurance" },
+        { "id": "m23-l3", "title": "Advance rates and lendable value", "min": 12, "covers": "Market value times advance rate; typical rates by asset; loan to value versus collateral coverage" },
+        { "id": "m23-l4", "title": "Liens and priority", "min": 14, "covers": "Deed of trust or mortgage, UCC-1, title certificates, control agreements, possession; first versus second position; prior liens" },
+        { "id": "m23-l5", "title": "Title and insurance", "min": 12, "covers": "Title insurance and exceptions, hazard and flood insurance, the bank as mortgagee and lender loss payee" },
+        { "id": "m23-l6", "title": "Cross-collateral and abundance of caution", "min": 10, "covers": "Cross-collateralization and cross-default, junior liens on residences, releasing collateral" },
+        { "id": "m23-l7", "title": "Liquidation analysis", "min": 12, "covers": "Sale value less costs, time and prior liens; the shortfall; the case collateral table" }
+      ] },
+    { "id": "m24", "track": "judgment", "title": "Guarantors, owners and management", "x": "The people behind the numbers, and the promises they sign.",
+      "can": ["Tell guaranty types apart and say when each is used", "Assess a guarantor's real capacity to support a loan", "Evaluate management and complete know-your-customer checks"],
+      "lessons": [
+        { "id": "m24-l1", "title": "Kinds of guaranty", "min": 12, "covers": "Unlimited and limited, joint and several, payment versus collection, completion and carve-out guaranties, corporate guaranties" },
+        { "id": "m24-l2", "title": "Guarantor strength", "min": 12, "covers": "Liquidity after the deal, adjusted net worth, personal cash flow, contingent liabilities, willingness" },
+        { "id": "m24-l3", "title": "Ownership structures", "min": 12, "covers": "Ownership charts, holding companies, trusts as owners and guarantors, community property and spousal signatures under Regulation B" },
+        { "id": "m24-l4", "title": "Judging management", "min": 12, "covers": "Experience, depth, track record through a downturn, succession, key-person risk and life insurance" },
+        { "id": "m24-l5", "title": "Know your customer", "min": 12, "covers": "Customer identification, beneficial owners, OFAC screening, entity documents and good standing, authority to borrow" }
+      ] },
+    { "id": "m25", "track": "judgment", "title": "Structuring a loan", "x": "Shaping amount, term, price and protections so the loan fits the risk.",
+      "can": ["Propose a structure that matches purpose, cash flow and collateral", "Set financial covenants at sensible levels", "Explain how a loan is priced"],
+      "lessons": [
+        { "id": "m25-l1", "title": "Structure follows risk", "min": 12, "covers": "Amount, term, amortization, collateral and support as answers to specific risks; the cost of a mismatch" },
+        { "id": "m25-l2", "title": "Pricing", "min": 14, "covers": "Cost of funds, credit risk premium, operating cost, capital and return; fees and deposits; relationship pricing" },
+        { "id": "m25-l3", "title": "Financial covenants", "min": 14, "covers": "Minimum coverage, maximum leverage, minimum liquidity or net worth; setting the level with headroom; test dates; defining terms exactly" },
+        { "id": "m25-l4", "title": "Other covenants and reporting", "min": 12, "covers": "Affirmative and negative covenants, limits on distributions and added debt, reporting requirements and due dates" },
+        { "id": "m25-l5", "title": "Conditions of approval", "min": 10, "covers": "Conditions before closing and funding, ongoing conditions, who clears them" },
+        { "id": "m25-l6", "title": "Subordination and intercreditor terms", "min": 10, "covers": "Subordinated owner and seller debt, standby agreements, second liens, shared collateral" },
+        { "id": "m25-l7", "title": "Exceptions and mitigants", "min": 12, "covers": "Naming each policy exception, the mitigating factor, approval level and tracking; structure the case" }
+      ] },
+    { "id": "m26", "track": "judgment", "title": "Risk rating", "x": "One grade that sums up the chance of loss, and the regulators' words for trouble.",
+      "can": ["Assign a risk rating from cash flow, leverage, liquidity, collateral and management", "Define special mention, substandard, doubtful and loss", "Explain how ratings drive reserves, pricing and reporting"],
+      "lessons": [
+        { "id": "m26-l1", "title": "Why loans are graded", "min": 10, "covers": "A common language for risk; who uses the grade; accuracy and timeliness" },
+        { "id": "m26-l2", "title": "A typical scale", "min": 12, "covers": "Pass grades, watch, and the criticized and classified grades; what separates one grade from the next" },
+        { "id": "m26-l3", "title": "The regulators' definitions", "min": 14, "covers": "Special mention, substandard, doubtful, loss in the agencies' own words; well-defined weakness; repayment capacity comes first" },
+        { "id": "m26-l4", "title": "The rating worksheet", "min": 14, "covers": "Scoring coverage, leverage, liquidity, collateral, guarantor and management; overrides; two-dimensional ratings; rate the case" },
+        { "id": "m26-l5", "title": "Nonaccrual and reserves", "min": 12, "covers": "When interest stops accruing; the allowance for credit losses under CECL in plain words; individually evaluated loans" },
+        { "id": "m26-l6", "title": "Migration", "min": 10, "covers": "Upgrade and downgrade triggers, the watch list, how exam findings and loan review test the grades" }
+      ] },
+    { "id": "m27", "track": "judgment", "title": "Writing the credit memo", "x": "Turning analysis into a document an approver can decide on in ten minutes.",
+      "can": ["Lay out a credit memo in the standard order", "Write financial analysis that explains why, not just what", "Present a recommendation and defend it"],
+      "lessons": [
+        { "id": "m27-l1", "title": "What a memo is for", "min": 10, "covers": "A decision document and a permanent record; the reader has ten minutes; every statement traceable to a source" },
+        { "id": "m27-l2", "title": "Anatomy of a memo", "min": 14, "covers": "Request, borrower and ownership, purpose and sources and uses, repayment sources, financial analysis, global cash flow, collateral, risks and mitigants, rating, covenants, conditions, recommendation" },
+        { "id": "m27-l3", "title": "The executive summary", "min": 12, "covers": "Who, what, how repaid, key strengths and weaknesses, recommendation, in half a page" },
+        { "id": "m27-l4", "title": "Writing the financial analysis", "min": 14, "covers": "Lead with the conclusion, explain changes with causes, cite the period and source, whole dollars and ratios, no filler" },
+        { "id": "m27-l5", "title": "Risks and mitigants", "min": 12, "covers": "Name the real risks, pair each with a specific mitigant, say what remains unmitigated" },
+        { "id": "m27-l6", "title": "Common faults", "min": 10, "covers": "Restating numbers without analysis, hiding the bad news, unsupported add-backs, inconsistent figures, advocacy" },
+        { "id": "m27-l7", "title": "Approval and committee", "min": 12, "covers": "Lending authority, sign-off chain, presenting to loan committee, answering questions, documenting the decision" }
+      ] },
+    { "id": "m28", "track": "life", "title": "Closing and documentation", "x": "From approval to a funded loan with enforceable documents and a perfected lien.",
+      "can": ["Name each core loan document and what it does", "Run a closing checklist", "Explain why a document exception matters"],
+      "lessons": [
+        { "id": "m28-l1", "title": "From approval to commitment", "min": 10, "covers": "Approval, commitment letter, acceptance, changes after approval" },
+        { "id": "m28-l2", "title": "The loan documents", "min": 14, "covers": "Note, loan agreement, deed of trust or mortgage, assignment of rents, security agreement, UCC-1, guaranty, borrowing resolution" },
+        { "id": "m28-l3", "title": "Real estate closing items", "min": 12, "covers": "Title commitment and policy, survey, insurance, flood determination, estoppel certificates, subordination and non-disturbance agreements, escrow" },
+        { "id": "m28-l4", "title": "Entity and authority documents", "min": 10, "covers": "Articles, operating agreement or bylaws, good standing, tax ID, who can sign" },
+        { "id": "m28-l5", "title": "Funding and post-closing", "min": 10, "covers": "Conditions cleared, disbursement, recording, final title policy, imaging, exception tracking" }
+      ] },
+    { "id": "m29", "track": "life", "title": "Servicing, annual reviews and renewals", "x": "Watching a loan after it funds and re-underwriting it every year.",
+      "can": ["Test covenants from a compliance certificate", "Write an annual review", "Handle a renewal, extension or modification"],
+      "lessons": [
+        { "id": "m29-l1", "title": "Monitoring", "min": 10, "covers": "Ticklers for statements, insurance and taxes; payment history; deposit activity; site visits" },
+        { "id": "m29-l2", "title": "Testing covenants", "min": 12, "covers": "Compliance certificates, computing each covenant as defined, waivers and amendments, reservation of rights" },
+        { "id": "m29-l3", "title": "The annual review", "min": 14, "covers": "Updated spread, performance against underwriting, covenant compliance, collateral update, rating affirmed or changed, recommendation" },
+        { "id": "m29-l4", "title": "Renewals, extensions and modifications", "min": 12, "covers": "Renewing a line, extending a maturity, changing terms; what must be re-underwritten; modifications for borrowers in financial difficulty" },
+        { "id": "m29-l5", "title": "Early warning signs", "min": 12, "covers": "Late statements, overdrafts, stretched payables, maxed lines, management turnover, tax liens" },
+        { "id": "m29-l6", "title": "Loan review and audit", "min": 10, "covers": "Independent credit review, what reviewers test, responding to findings" }
+      ] },
+    { "id": "m30", "track": "life", "title": "Problem loans", "x": "What a bank does when repayment is in doubt.",
+      "can": ["Recognize a problem loan early", "Compare workout options", "Explain nonaccrual, charge-off, foreclosure and bankruptcy at a working level"],
+      "lessons": [
+        { "id": "m30-l1", "title": "From watch to workout", "min": 10, "covers": "Downgrade, action plan, transfer to special assets, the goals of a workout" },
+        { "id": "m30-l2", "title": "Workout options", "min": 14, "covers": "Forbearance, modification, added collateral or guarantors, note splits, discounted payoff; when each makes sense" },
+        { "id": "m30-l3", "title": "Accounting for trouble", "min": 12, "covers": "Nonaccrual, collateral-dependent loans, charge-offs, recoveries, disclosure of modifications" },
+        { "id": "m30-l4", "title": "Enforcing collateral", "min": 12, "covers": "Default and demand, foreclosure, receivership, repossession and sale under the UCC, deficiency" },
+        { "id": "m30-l5", "title": "Bankruptcy basics", "min": 12, "covers": "Chapters 7 and 11, the automatic stay, secured versus unsecured claims, preferences, cash collateral" },
+        { "id": "m30-l6", "title": "Lessons from failed loans", "min": 10, "covers": "Common root causes; what the original underwriting missed" }
+      ] },
+    { "id": "m31", "track": "life", "title": "Regulation", "x": "The rules that shape commercial credit, as they stand at the end of 2026.",
+      "can": ["Name the bank regulators and what an exam looks at", "State the main real estate lending, appraisal and lending limit rules", "Explain the fair lending, insider and anti-money-laundering rules that touch underwriting"],
+      "lessons": [
+        { "id": "m31-l1", "title": "Regulators and exams", "min": 12, "covers": "OCC, FDIC, Federal Reserve, state regulators, NCUA; the exam cycle; CAMELS; what examiners read in a credit file" },
+        { "id": "m31-l2", "title": "Real estate lending standards", "min": 12, "covers": "Supervisory loan to value limits, loans above the limits, the commercial real estate concentration screens" },
+        { "id": "m31-l3", "title": "Appraisal rules", "min": 12, "covers": "Dollar thresholds, evaluations, appraiser independence, appraisal review" },
+        { "id": "m31-l4", "title": "Limits on who and how much", "min": 12, "covers": "Legal lending limit, loans to insiders under Regulation O, affiliate transactions in brief" },
+        { "id": "m31-l5", "title": "Fair lending in business credit", "min": 14, "covers": "Equal Credit Opportunity Act and Regulation B: spousal signatures, adverse action notices, appraisal copies; small business data collection; what changed in 2026" },
+        { "id": "m31-l6", "title": "Anti-money-laundering", "min": 12, "covers": "Bank Secrecy Act, customer due diligence and beneficial owners, OFAC, suspicious activity" },
+        { "id": "m31-l7", "title": "Flood, environmental and capital rules", "min": 12, "covers": "Flood insurance requirements, environmental due diligence standards, high volatility commercial real estate, capital basics" },
+        { "id": "m31-l8", "title": "Vendors, models and AI", "min": 12, "covers": "Third-party risk management, model risk guidance as revised in 2026, what the rules do and do not say about AI in underwriting" }
+      ] },
+    { "id": "m32", "track": "life", "title": "The business of underwriting support", "x": "Why banks hand off analysis, what they keep, and how outside work earns trust.",
+      "can": ["Explain what a bank can delegate and what it cannot", "Describe the controls a bank expects from an outside underwriter", "Use AI in credit work with verification and a clear record"],
+      "lessons": [
+        { "id": "m32-l1", "title": "Why banks use outside underwriters", "min": 10, "covers": "Capacity, turnaround, cost per file, specialist skill; what the bank gains and what it risks" },
+        { "id": "m32-l2", "title": "What stays with the bank", "min": 10, "covers": "The credit decision, policy, risk rating approval and the customer relationship remain the bank's; the outside analyst recommends" },
+        { "id": "m32-l3", "title": "What the bank will ask of a vendor", "min": 14, "covers": "Due diligence, contract terms, confidentiality and data security, business continuity, monitoring and the right to audit" },
+        { "id": "m32-l4", "title": "Quality control", "min": 12, "covers": "Maker and checker, source checks, senior review, error logs, working inside the bank's policy and templates" },
+        { "id": "m32-l5", "title": "Scoping the work", "min": 10, "covers": "Credit memos, annual reviews, spreads and analysis: inputs needed, turnaround, what done means" },
+        { "id": "m32-l6", "title": "AI in credit work", "min": 14, "covers": "Where software helps: reading documents, spreading, drafting; where a person must decide; citations, checks and the record a reviewer needs" }
+      ] },
+    { "id": "m33", "track": "numbers", "title": "Capstones", "x": "Three complete files. Do each on paper first, then compare with the worked answer.",
+      "can": ["Take a business loan request from documents to recommendation", "Underwrite an investor property end to end", "Underwrite a government guaranteed acquisition"],
+      "lessons": [
+        { "id": "m33-l1", "title": "Capstone one: the case company, analysis", "min": 30, "covers": "Spread, ratios, cash flow and global coverage for the packaging company and its property company" },
+        { "id": "m33-l2", "title": "Capstone one: structure, rating and memo", "min": 30, "covers": "Collateral, structure, covenants, risk rating and the written recommendation for the three-loan request" },
+        { "id": "m33-l3", "title": "Capstone two: a 24 unit apartment building", "min": 30, "covers": "Rent roll to net operating income, value, sizing, stress tests, guarantor and recommendation" },
+        { "id": "m33-l4", "title": "Capstone three: buying a business with a 7(a) loan", "min": 30, "covers": "Seller financials, buyer injection, projections, coverage, collateral shortfall and SBA requirements" },
+        { "id": "m33-l5", "title": "Where to go next", "min": 10, "covers": "Self-assessment by skill, outside courses and credentials worth the money, building a habit of reading files" }
+      ] }
+  ],
+  "milestones": [
+    { "after": "m04", "title": "You speak the language", "x": "You can follow a loan from request to payoff and work out any payment" },
+    { "after": "m09", "title": "You can read a set of financials", "x": "Statements, ratios and cash flow make sense, and you can compute coverage" },
+    { "after": "m13", "title": "You can spread a file", "x": "Business and personal returns go into clean rows, with a global cash flow" },
+    { "after": "m22", "title": "You know every loan type", "x": "Real estate, construction, lines, term loans, guaranteed, consumer and specialty" },
+    { "after": "m27", "title": "You can write a credit memo", "x": "Collateral, structure, rating and a recommendation an approver can act on" },
+    { "after": "m32", "title": "You know the rules and the business", "x": "Closing, servicing, problem loans, regulation and how outside underwriting works" },
+    { "after": "m33", "title": "You have underwritten three full files", "x": "From first document to signed recommendation" }
+  ]
+}
