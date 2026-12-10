@@ -1,4 +1,6 @@
-# Founder School
+<img src="assets/kiminai-school-logo.svg" alt="Kiminai School" width="280">
+
+# Kiminai School
 
 Three visual courses in one site, for people building a software company:
 

@@ -3,6 +3,7 @@ import { h, rich, R, setContext, initTips, initTerms, initials, pct, fmt } from 
 import { runCalc } from './calc.js';
 import { renderViz } from './viz.js';
 import * as store from './store.js';
+import { LOGO } from './logo.js';
 
 const J = async (path, fallback) => { try { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { if (fallback !== undefined) return fallback; throw e; } };
 // Three schools share one shell. S.cur and S.lessons always mean the school on screen, so every page below works on whichever one is open.
@@ -39,10 +40,10 @@ function paintNav() {
 }
 function shell() {
   const nav = h('nav', { class: 'nav', 'aria-label': 'Main' });
-  const side = h('aside', { class: 'side', id: 'side' }, h('a', { class: 'brand', href: '#/' }, h('i'), S.brand), schoolTabs(), nav,
+  const side = h('aside', { class: 'side', id: 'side' }, h('a', { class: 'brand', href: '#/', 'aria-label': S.brand + ' home', html: LOGO }), schoolTabs(), nav,
     h('div', { class: 'side-foot' }, h('div', { class: 'syncline', id: 'syncline' }), h('button', { class: 'btn btn-sm', type: 'button', id: 'themebtn', onclick: () => { const dark = document.documentElement.dataset.theme === 'dark'; store.setTheme(dark ? 'light' : 'dark'); } }, 'Switch theme')));
   const close = () => { side.classList.remove('open'); const s = document.querySelector('.scrim'); if (s) s.remove(); };
-  const top = h('header', { class: 'topbar' }, h('a', { class: 'brand', href: '#/' }, h('i'), S.brand), h('button', { class: 'btn btn-sm', type: 'button', 'aria-controls': 'side', onclick: () => { side.classList.add('open'); document.body.append(h('button', { class: 'scrim', 'aria-label': 'Close menu', onclick: close })); } }, 'Menu'), schoolTabs());
+  const top = h('header', { class: 'topbar' }, h('a', { class: 'brand', href: '#/', 'aria-label': S.brand + ' home', html: LOGO }), h('button', { class: 'btn btn-sm', type: 'button', 'aria-controls': 'side', onclick: () => { side.classList.add('open'); document.body.append(h('button', { class: 'scrim', 'aria-label': 'Close menu', onclick: close })); } }, 'Menu'), schoolTabs());
   side.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
   document.getElementById('app').replaceChildren(h('a', { class: 'skip', href: '#view' }, 'Skip to content'), h('div', { class: 'shell' }, side, h('div', null, top, h('main', { id: 'view', tabindex: '-1' }))));
   paintNav();
