@@ -2,6 +2,8 @@
 
 A visual course in commercial credit underwriting: 33 modules and 207 short lessons, from how a bank makes money to writing a full credit memo. Every lesson has figures, a worked example and a quiz. One fictional borrower, Larkfield Packaging, runs through the whole course.
 
+Live at https://nathantkus.github.io/credit-school/
+
 It is a plain static site. There is no build step and no server.
 
 ## What is in it
