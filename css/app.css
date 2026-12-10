@@ -277,6 +277,10 @@ table.t tr.total td{font-weight:700;color:var(--ink);border-top:2px solid var(--
 .scale .zone span{position:absolute;top:28px;left:0;right:0;text-align:center;font-size:.78rem;color:var(--ink-2);line-height:1.2}
 .scale .mark{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:.8rem;font-weight:700;color:var(--ink);white-space:nowrap}
 .scale .mark::after{content:"";width:2px;height:34px;background:var(--ink);margin-top:2px}
+.scale .mark-end{transform:translateX(calc(-100% + 1px));align-items:flex-end}
+.scale .mark-start{transform:translateX(-1px);align-items:flex-start}
+/* a wide matrix scrolls inside its card instead of pushing the page sideways */
+.viz-matrix .viz-body{overflow-x:auto}
 .scale-ends{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-3);margin-top:18px}
 /* segmented bar and bars */
 .seg{display:flex;gap:2px;height:30px}

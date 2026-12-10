@@ -1,97 +1,1181 @@
 {
  "id": "m14",
- "viz": {"kind":"flow","title":"From a lease to a loan amount","cap":"Lessons 1 to 6 follow this path. Lesson 7 goes back and tightens the income","nodes":[{"h":"Property and leases","x":"Who uses the building and who pays which costs","tone":"n"},{"h":"Rent roll and operating statement","x":"What the property collected and spent","tone":"n"},{"h":"Net operating income","x":"Income after running the building, before the loan","tone":"a"},{"h":"Value","x":"Net operating income divided by a cap rate","tone":"b"},{"h":"Three sizing tests","x":"Loan to value, coverage, debt yield. The smallest wins","tone":"d"},{"h":"The bank's own number","x":"Income reworked with a vacancy floor, a management fee and reserves","tone":"a"}]},
+ "viz": {
+  "kind": "flow",
+  "title": "From a lease to a loan amount",
+  "cap": "Lessons 1 to 6 follow this path. Lesson 7 goes back and tightens the income",
+  "nodes": [
+   {
+    "h": "Property and leases",
+    "x": "Who uses the building and who pays which costs",
+    "tone": "n"
+   },
+   {
+    "h": "Rent roll and operating statement",
+    "x": "What the property collected and spent",
+    "tone": "n"
+   },
+   {
+    "h": "Net operating income",
+    "x": "Income after running the building, before the loan",
+    "tone": "a"
+   },
+   {
+    "h": "Value",
+    "x": "Net operating income divided by a cap rate",
+    "tone": "b"
+   },
+   {
+    "h": "Three sizing tests",
+    "x": "Loan to value, coverage, debt yield. The smallest wins",
+    "tone": "d"
+   },
+   {
+    "h": "The bank's own number",
+    "x": "Income reworked with a vacancy floor, a management fee and reserves",
+    "tone": "a"
+   }
+  ]
+ },
  "lessons": [
   {
    "id": "m14-l1",
    "big": "Every property loan starts with one question: whose money pays it back? In an owner-occupied building, a business does. In an investor property, tenants do. The property type tells you how steady those tenants are.",
    "blocks": [
-    {"t":"p","x":"A commercial real estate loan is a loan secured by a building that is used for business or rented out for income. Before any numbers, you sort the property two ways. First, who is behind the rent: the owner's own business, or outside tenants. Second, what kind of building it is, because each kind earns its income in a different way and loses it in a different way."},
-    {"t":"viz","kind":"compare","title":"Two kinds of property loan","cap":"The same building can be either one. What matters is who the rent comes from","cols":[{"h":"Owner-occupied","x":"The owner's business uses the building","tone":"a","items":["Repaid from the cash flow of the business","Rent moves between two companies with the same owners","You underwrite the business first, the building second","Example: the case's plant in the Central Valley","Empty only if the business fails or moves"]},{"h":"Investor property","x":"Rented to outside tenants for income","tone":"b","items":["Repaid from tenant rent","Rent is set by leases with outsiders","You underwrite the leases and the market first","Examples: a 24 unit apartment building, a retail strip","Income falls whenever a tenant leaves"]}]},
-    {"t":"p","x":"[[owner-occupied|Owner-occupied real estate]] is usually held the way the case holds it. The owners set up one company to run the business and a second company to own the building. The first pays rent to the second, and the second pays the bank. That pairing is called an [[opco-propco|operating company and property company]]. With [[investor-real-estate|investor real estate]], the rent comes from strangers, so the leases and the health of the tenants carry the loan."},
-    {"t":"viz","kind":"graph","title":"Follow the money to the bank","cap":"Top row: the case. Bottom row: an investor property. Ask where the first dollar comes from","nodes":[{"id":"cust","h":"Box customers","x":"Food processors and shippers","col":1,"row":1,"tone":"n"},{"id":"opco","h":"Larkfield Packaging","x":"Operating company","col":2,"row":1,"tone":"a"},{"id":"propco","h":"Larkfield Industrial Holdings","x":"Property company","col":3,"row":1,"tone":"a"},{"id":"bank","h":"Bank","x":"Holds the loan on the building","col":4,"row":2,"tone":"d"},{"id":"ten","h":"Outside tenants","x":"Renters, shops, offices","col":2,"row":3,"tone":"n"},{"id":"inv","h":"Investor owner","x":"Often a company that owns one property","col":3,"row":3,"tone":"b"}],"edges":[{"from":"cust","to":"opco","label":"Pay for boxes"},{"from":"opco","to":"propco","label":"Pays rent"},{"from":"propco","to":"bank","label":"Loan payments"},{"from":"ten","to":"inv","label":"Pay rent"},{"from":"inv","to":"bank","label":"Loan payments"}]},
-    {"t":"callout","kind":"law","h":"Why regulators care about the split","x":"The 2006 interagency guidance on [[cre-concentration|commercial real estate concentration]] gives examiners two screens. One is construction and land loans at 100% or more of capital. The other is total non-owner-occupied commercial real estate at 300% or more of capital, with growth of 50% or more in 36 months. Capital here means tier 1 capital plus the allowance. These are screens that draw a closer look. They are not limits. Owner-occupied loans sit outside the 300% screen, because a business repays them."},
-    {"t":"h","x":"The main property types"},
-    {"t":"p","x":"Each type below is a different business. Read the table for two things: how long the income is locked in, and what makes it stop."},
-    {"t":"table","head":["Type","Who pays and how","Main thing to watch"],"note":"Lease lengths are typical ranges, given as examples. Every lease must be read.","rows":[["Multifamily","Many households on leases of a year or less","Occupancy, rent levels, turnover cost"],["Retail","Shops on leases of 3 to 10 years, often paying a share of building costs","The anchor tenant and tenant sales"],["Office","Firms on leases of 3 to 10 years","Leases ending and the cost to refill space"],["Industrial","One or a few users, often on long net leases","Single-tenant risk and how useful the building is to others"],["Self-storage","Hundreds of renters, month to month","Occupancy and new competitors nearby"],["Hotels","Guests paying by the night","Occupancy and room rate, which move with the economy"],["Mixed use","Two or more types in one building, such as shops under apartments","Each part underwritten on its own terms"],["Special purpose","One operator in a building built for one use","Few other users could take it over"]]},
-    {"t":"viz","kind":"flow","title":"How long the income is locked in, shortest to longest","cap":"Short leases reprice fast, up or down. Long leases are steady but lean on fewer tenants","nodes":[{"h":"A night","x":"Hotels","tone":"n"},{"h":"A month","x":"Self-storage","tone":"n"},{"h":"A year","x":"Apartments","tone":"n"},{"h":"3 to 10 years","x":"Retail and office","tone":"n"},{"h":"10 years or more","x":"Single-tenant net lease","tone":"n"}]},
-    {"t":"p","x":"[[multifamily|Multifamily]] means apartments: five or more units in one property. Mixed use means more than one type under one roof. Special purpose means the building suits one kind of operator: a car wash, a bowling alley, a cold storage plant. Module 15 takes each type in turn."},
-    {"t":"h","x":"Where the case fits"},
-    {"t":"viz","kind":"tiles","title":"The case's building at a glance","cap":"One tenant, and that tenant has the same owners as the landlord","items":[{"v":42000,"fmt":"num","label":"Square feet","note":"Industrial, built 1998","tone":"n"},{"v":"1","label":"Tenant","note":"Larkfield Packaging","tone":"a"},{"v":228000,"fmt":"usd","label":"Yearly rent","note":"Triple net lease through 2035","tone":"a"},{"v":2650000,"fmt":"usdm","label":"Appraised value","note":"October 2026","tone":"b"}]},
-    {"t":"p","x":"{{propco.name|text}} owns a {{propco.property.sqft|num}} square foot plant and leases all of it to {{opco.short|text}} on a [[triple-net|triple net lease]], which the next lesson explains. The property company has no other income. If the box business has a bad year, the rent is at risk on the same day. So this loan is owner-occupied. You will size it on the property in this module, then test it against the business in module 15."},
-    {"t":"callout","kind":"watch","h":"Partly owner-occupied","x":"Some buildings are split: the owner's business takes part and outside tenants take the rest. Many banks call a property owner-occupied when the owner's business uses more than half of the space. Below that, treat it as investor property and underwrite the outside leases. Ask for the square footage of each user before you decide."},
-    {"t":"steps","items":[{"h":"Name the type","x":"Use the appraisal or a site visit, not the loan request. A warehouse with a storefront is still industrial."},{"h":"List who occupies it","x":"Get square feet and yearly rent for every user, including the owner's own business."},{"h":"Decide owner-occupied or investor","x":"If the owner's business uses most of the space and its cash flow pays the loan, it is owner-occupied."},{"h":"Write down where the first dollar comes from","x":"Customers of a business, or tenants of a landlord. That sentence sets the rest of your analysis."}]}
+    {
+     "t": "p",
+     "x": "A commercial real estate loan is a loan secured by a building that is used for business or rented out for income. Before any numbers, you sort the property two ways. First, who is behind the rent: the owner's own business, or outside tenants. Second, what kind of building it is, because each kind earns its income in a different way and loses it in a different way."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two kinds of property loan",
+     "cap": "The same building can be either one. What matters is who the rent comes from",
+     "cols": [
+      {
+       "h": "Owner-occupied",
+       "x": "The owner's business uses the building",
+       "tone": "a",
+       "items": [
+        "Repaid from the cash flow of the business",
+        "Rent moves between two companies with the same owners",
+        "You underwrite the business first, the building second",
+        "Example: the case's plant in the Central Valley",
+        "Empty only if the business fails or moves"
+       ]
+      },
+      {
+       "h": "Investor property",
+       "x": "Rented to outside tenants for income",
+       "tone": "b",
+       "items": [
+        "Repaid from tenant rent",
+        "Rent is set by leases with outsiders",
+        "You underwrite the leases and the market first",
+        "Examples: a 24 unit apartment building, a retail strip",
+        "Income falls whenever a tenant leaves"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[owner-occupied|Owner-occupied real estate]] is usually held the way the case holds it. The owners set up one company to run the business and a second company to own the building. The first pays rent to the second, and the second pays the bank. That pairing is called an [[opco-propco|operating company and property company]]. With [[investor-real-estate|investor real estate]], the rent comes from strangers, so the leases and the health of the tenants carry the loan."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Follow the money to the bank",
+     "cap": "Top row: the case. Bottom row: an investor property. Ask where the first dollar comes from",
+     "nodes": [
+      {
+       "id": "cust",
+       "h": "Box customers",
+       "x": "Food processors and shippers",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "opco",
+       "h": "Larkfield Packaging",
+       "x": "Operating company",
+       "col": 2,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "propco",
+       "h": "Larkfield Industrial Holdings",
+       "x": "Property company",
+       "col": 3,
+       "row": 1,
+       "tone": "a"
+      },
+      {
+       "id": "bank",
+       "h": "Bank",
+       "x": "Holds the loan on the building",
+       "col": 4,
+       "row": 2,
+       "tone": "d"
+      },
+      {
+       "id": "ten",
+       "h": "Outside tenants",
+       "x": "Renters, shops, offices",
+       "col": 2,
+       "row": 3,
+       "tone": "n"
+      },
+      {
+       "id": "inv",
+       "h": "Investor owner",
+       "x": "Often a company that owns one property",
+       "col": 3,
+       "row": 3,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "cust",
+       "to": "opco",
+       "label": "Pay for boxes"
+      },
+      {
+       "from": "opco",
+       "to": "propco",
+       "label": "Pays rent"
+      },
+      {
+       "from": "propco",
+       "to": "bank",
+       "label": "Loan payments"
+      },
+      {
+       "from": "ten",
+       "to": "inv",
+       "label": "Pay rent"
+      },
+      {
+       "from": "inv",
+       "to": "bank",
+       "label": "Loan payments"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Why regulators care about the split",
+     "x": "The 2006 interagency guidance on [[cre-concentration|commercial real estate concentration]] gives examiners two screens. One is construction and land loans at 100% or more of capital. The other is total non-owner-occupied commercial real estate at 300% or more of capital, with growth of 50% or more in 36 months. Capital here means tier 1 capital plus the allowance. These are screens that draw a closer look. They are not limits. Owner-occupied loans sit outside the 300% screen, because a business repays them."
+    },
+    {
+     "t": "h",
+     "x": "The main property types"
+    },
+    {
+     "t": "p",
+     "x": "Each type below is a different business. Read the table for two things: how long the income is locked in, and what makes it stop."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Type",
+      "Who pays and how",
+      "Main thing to watch"
+     ],
+     "note": "Lease lengths are typical ranges, given as examples. Every lease must be read.",
+     "rows": [
+      [
+       "Multifamily",
+       "Many households on leases of a year or less",
+       "Occupancy, rent levels, turnover cost"
+      ],
+      [
+       "Retail",
+       "Shops on leases of 3 to 10 years, often paying a share of building costs",
+       "The anchor tenant and tenant sales"
+      ],
+      [
+       "Office",
+       "Firms on leases of 3 to 10 years",
+       "Leases ending and the cost to refill space"
+      ],
+      [
+       "Industrial",
+       "One or a few users, often on long net leases",
+       "Single-tenant risk and how useful the building is to others"
+      ],
+      [
+       "Self-storage",
+       "Hundreds of renters, month to month",
+       "Occupancy and new competitors nearby"
+      ],
+      [
+       "Hotels",
+       "Guests paying by the night",
+       "Occupancy and room rate, which move with the economy"
+      ],
+      [
+       "Mixed use",
+       "Two or more types in one building, such as shops under apartments",
+       "Each part underwritten on its own terms"
+      ],
+      [
+       "Special purpose",
+       "One operator in a building built for one use",
+       "Few other users could take it over"
+      ]
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "How long the income is locked in, shortest to longest",
+     "cap": "Short leases reprice fast, up or down. Long leases are steady but lean on fewer tenants",
+     "nodes": [
+      {
+       "h": "A night",
+       "x": "Hotels",
+       "tone": "n"
+      },
+      {
+       "h": "A month",
+       "x": "Self-storage",
+       "tone": "n"
+      },
+      {
+       "h": "A year",
+       "x": "Apartments",
+       "tone": "n"
+      },
+      {
+       "h": "3 to 10 years",
+       "x": "Retail and office",
+       "tone": "n"
+      },
+      {
+       "h": "10 years or more",
+       "x": "Single-tenant net lease",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[multifamily|Multifamily]] means apartments: five or more units in one property. Mixed use means more than one type under one roof. Special purpose means the building suits one kind of operator: a car wash, a bowling alley, a cold storage plant. Module 15 takes each type in turn."
+    },
+    {
+     "t": "h",
+     "x": "Where the case fits"
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "The case's building at a glance",
+     "cap": "One tenant, and that tenant has the same owners as the landlord",
+     "items": [
+      {
+       "v": 42000,
+       "fmt": "num",
+       "label": "Square feet",
+       "note": "Industrial, built 1998",
+       "tone": "n"
+      },
+      {
+       "v": "1",
+       "label": "Tenant",
+       "note": "Larkfield Packaging",
+       "tone": "a"
+      },
+      {
+       "v": 228000,
+       "fmt": "usd",
+       "label": "Yearly rent",
+       "note": "Triple net lease through 2035",
+       "tone": "a"
+      },
+      {
+       "v": 2650000,
+       "fmt": "usdm",
+       "label": "Appraised value",
+       "note": "October 2026",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "{{propco.name|text}} owns a {{propco.property.sqft|num}} square foot plant and leases all of it to {{opco.short|text}} on a [[triple-net|triple net lease]], which the next lesson explains. The property company has no other income. If the box business has a bad year, the rent is at risk on the same day. So this loan is owner-occupied. You will size it on the property in this module, then test it against the business in module 15."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Partly owner-occupied",
+     "x": "Some buildings are split: the owner's business takes part and outside tenants take the rest. Many banks call a property owner-occupied when the owner's business uses more than half of the space. Below that, treat it as investor property and underwrite the outside leases. Ask for the square footage of each user before you decide."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Name the type",
+       "x": "Use the appraisal or a site visit, not the loan request. A warehouse with a storefront is still industrial."
+      },
+      {
+       "h": "List who occupies it",
+       "x": "Get square feet and yearly rent for every user, including the owner's own business."
+      },
+      {
+       "h": "Decide owner-occupied or investor",
+       "x": "If the owner's business uses most of the space and its cash flow pays the loan, it is owner-occupied."
+      },
+      {
+       "h": "Write down where the first dollar comes from",
+       "x": "Customers of a business, or tenants of a landlord. That sentence sets the rest of your analysis."
+      }
+     ]
+    }
    ],
-   "terms": ["owner-occupied","investor-real-estate","opco-propco","multifamily","cre-concentration","triple-net"],
+   "terms": [
+    "owner-occupied",
+    "investor-real-estate",
+    "opco-propco",
+    "multifamily",
+    "cre-concentration",
+    "triple-net"
+   ],
    "quiz": [
-    {"q":"A dentist owns a 6,000 square foot building through a company she set up. Her practice uses 2,000 square feet and two outside tenants rent the rest. How should you treat the property first?","choices":["As owner-occupied, because the owner works there","As investor property, because outside tenants pay for most of the space","As special purpose, because it has dental plumbing"],"answer":1,"why":"Her practice uses one third of the space, so most of the rent comes from outsiders and you underwrite their leases first. The owner working there is tempting, but the source of the rent decides."},
-    {"q":"Which property can lose income the fastest in a recession?","choices":["A warehouse on a 12 year net lease","A 24 unit apartment building","A hotel","A medical office on 7 year leases"],"answer":2,"why":"A hotel resets its price every night, so a drop in travel shows up in income at once. Apartments reprice over a year as leases end, and the long leases hold their rent for as long as the tenant can pay."},
-    {"q":"Larkfield Packaging has a weak year and cuts spending. What happens to the income of the property company?","choices":["Nothing, because the lease runs through 2035","It is at risk at once, because its only tenant is the business with the weak year","It rises, because the business needs the building more"],"answer":1,"why":"The property company has one tenant, owned by the same people. A lease between related companies is only as strong as the business paying it. The 2035 date looks like safety, and it is not."},
-    {"q":"A bank's non-owner-occupied commercial real estate loans equal 320% of its capital and grew 60% in three years. What does the 2006 guidance say?","choices":["The bank has broken a legal limit","Nothing, because the guidance covers only construction","The bank can expect a closer look at how it manages the concentration"],"answer":2,"why":"The 300% and 50% figures are screens. Crossing both draws supervisory attention to how the bank manages the risk. They are not caps, so no limit has been broken."}
+    {
+     "q": "A dentist owns a 6,000 square foot building through a company she set up. Her practice uses 2,000 square feet and two outside tenants rent the rest. How should you treat the property first?",
+     "choices": [
+      "As owner-occupied, because the owner works there",
+      "As investor property, because outside tenants pay for most of the space",
+      "As special purpose, because it has dental plumbing"
+     ],
+     "answer": 1,
+     "why": "Her practice uses one third of the space, so most of the rent comes from outsiders and you underwrite their leases first. The owner working there is tempting, but the source of the rent decides."
+    },
+    {
+     "q": "Which property can lose income the fastest in a recession?",
+     "choices": [
+      "A warehouse on a 12 year net lease",
+      "A 24 unit apartment building",
+      "A hotel",
+      "A medical office on 7 year leases"
+     ],
+     "answer": 2,
+     "why": "A hotel resets its price every night, so a drop in travel shows up in income at once. Apartments reprice over a year as leases end, and the long leases hold their rent for as long as the tenant can pay."
+    },
+    {
+     "q": "Larkfield Packaging has a weak year and cuts spending. What happens to the income of the property company?",
+     "choices": [
+      "Nothing, because the lease runs through 2035",
+      "It is at risk at once, because its only tenant is the business with the weak year",
+      "It rises, because the business needs the building more"
+     ],
+     "answer": 1,
+     "why": "The property company has one tenant, owned by the same people. A lease between related companies is only as strong as the business paying it. The 2035 date looks like safety, and it is not."
+    },
+    {
+     "q": "A bank's non-owner-occupied commercial real estate loans equal 320% of its capital and grew 60% in three years. What does the 2006 guidance say?",
+     "choices": [
+      "The bank has broken a legal limit",
+      "Nothing, because the guidance covers only construction",
+      "The bank can expect a closer look at how it manages the concentration"
+     ],
+     "answer": 2,
+     "why": "The 300% and 50% figures are screens. Crossing both draws supervisory attention to how the bank manages the risk. They are not caps, so no limit has been broken."
+    }
    ],
    "practice": "Open the case file and write three sentences: what type of property {{propco.short|text}} owns, who occupies it, and where the first dollar of each loan payment comes from. Then pick any commercial building you pass this week and do the same from the signs on the door.",
    "deeper": [
-    {"label":"2006 interagency guidance on commercial real estate concentrations","url":"https://www.govinfo.gov/content/pkg/FR-2006-12-12/html/06-9630.htm","x":"The text behind the 100% and 300% screens"}
+    {
+     "label": "2006 interagency guidance on commercial real estate concentrations",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2006-12-12/html/06-9630.htm",
+     "x": "The text behind the 100% and 300% screens"
+    }
    ]
   },
   {
    "id": "m14-l2",
    "big": "A lease decides how much rent comes in, who pays the building's costs, and when the tenant can leave. Read every lease for those three things, and check that the rent lasts as long as the loan.",
    "blocks": [
-    {"t":"p","x":"A lease is the contract that turns a building into income. Two buildings with the same rent can be worth very different amounts if one landlord pays the property taxes and the other does not. So you never take a rent number alone. You ask what the tenant pays on top of it, how the rent changes over time, and what rights the tenant has to stay or go."},
-    {"t":"viz","kind":"matrix","title":"Who pays what under each lease type","cap":"Read down a column. The further right, the more of the building's costs move to the tenant","xlabel":"Lease type","ylabel":"Cost","xs":["Gross lease","Modified gross","Triple net"],"ys":["Base rent","Property taxes","Building insurance","Common area upkeep","Utilities and cleaning in the space","Roof and structure"],"cells":[[{"x":"Tenant","tone":"b"},{"x":"Tenant","tone":"b"},{"x":"Tenant","tone":"b"}],[{"x":"Landlord","tone":"c"},{"x":"Tenant pays increases over a base year","tone":"n"},{"x":"Tenant","tone":"b"}],[{"x":"Landlord","tone":"c"},{"x":"Tenant pays increases over a base year","tone":"n"},{"x":"Tenant","tone":"b"}],[{"x":"Landlord","tone":"c"},{"x":"Split as the lease says","tone":"n"},{"x":"Tenant","tone":"b"}],[{"x":"Landlord, in most gross leases","tone":"c"},{"x":"Tenant, in most cases","tone":"b"},{"x":"Tenant","tone":"b"}],[{"x":"Landlord","tone":"c"},{"x":"Landlord","tone":"c"},{"x":"Landlord in most leases","tone":"c"}]]},
-    {"t":"p","x":"In a [[gross-lease|gross lease]], the tenant pays one rent and the landlord pays the building's costs out of it. If taxes or insurance rise, the landlord's income falls. In a [[triple-net|triple net lease]], the tenant pays base rent plus the three nets: property taxes, insurance and maintenance. The landlord's income is steadier, but only while the space is leased. Modified gross sits between, and no two are alike. The names are loose, so read the expense clause itself."},
-    {"t":"h","x":"The money terms in a lease"},
-    {"t":"viz","kind":"anatomy","title":"A lease abstract, line by line","cap":"Example. Two lines decide this credit: the end date and the status","doc":"Lease abstract","sub":"Example: the drugstore at Cedar Crossing, a 30,000 square foot retail strip","rows":[{"sec":"Parties and space"},{"label":"Tenant","v":"Drugstore chain, signed by the parent company","note":"Who signs matters. A parent company is stronger than a local subsidiary"},{"label":"Space","v":"12,000 sq ft of 30,000","note":"40% of the center. This tenant is the anchor"},{"sec":"Term"},{"label":"Start and end","v":"January 2014 to December 2028","note":"Two years left as of December 2026","hl":true},{"label":"Renewal options","v":"Two 5 year options","note":"The tenant's choice, not the landlord's. Notice is due 12 months before the end"},{"sec":"Rent"},{"label":"Base rent","v":240000,"fmt":"usd","note":"$20.00 a sq ft a year, or $20,000 a month"},{"label":"Escalations","v":"10% every 5 years","note":"The last step was January 2024. None are left before the lease ends"},{"label":"Reimbursements","v":72000,"fmt":"usd","note":"Triple net: the tenant pays 40% of taxes, insurance and common area costs, about $6.00 a sq ft"},{"sec":"Other terms"},{"label":"Tenant improvements","v":"Paid by the landlord in 2014","note":"A new tenant would expect a new allowance"},{"label":"Co-tenancy","v":"None in this lease","note":"Two smaller tenants hold rights tied to this store staying open"},{"label":"Status","v":"Tenant has said it will not renew","note":"The fact that drives the whole credit","hl":true,"tone":"bad"}]},
-    {"t":"p","x":"An abstract is a one page summary of a lease, and you build one for every large tenant. Start with base rent: the fixed rent before anything else. Then find how it grows. Escalations are scheduled increases: a fixed step, a yearly percentage, or a link to inflation. Reimbursements are what the tenant pays back for the building's costs. Here they add 30% to what the drugstore pays each year."},
-    {"t":"viz","kind":"cols","title":"Example: a new lease at $16.00 a sq ft with 3% yearly escalations","cap":"On 12,000 sq ft, rent grows by about $24,000 over five years without a new lease being signed","fmt":"usd","xname":"Lease year","cats":["Year 1","Year 2","Year 3","Year 4","Year 5"],"series":[{"name":"Base rent","tone":"a","vals":[192000,197760,203693,209804,216098]}]},
-    {"t":"h3","x":"Options and tenant improvements"},
-    {"t":"p","x":"An option is a right one side holds. A renewal option lets the tenant stay at a rent set in advance, so tenants use it when the rent is a bargain and walk away when it is not. A termination option lets the tenant leave early. A purchase option lets the tenant buy the building at a set price. All three belong to the tenant, and all three can cost the landlord, so list each one."},
-    {"t":"p","x":"[[tenant-improvements|Tenant improvements]] are the build-out of the space for a tenant: walls, flooring, lighting. Landlords often pay an allowance per square foot to win a lease, plus [[leasing-commissions|leasing commissions]] to the brokers. Neither shows up in rent, yet both are cash out of the owner's pocket each time a space turns over."},
-    {"t":"h","x":"Lease term versus loan term"},
-    {"t":"p","x":"A loan is only as safe as the rent behind it, so set the two calendars side by side. If the main lease ends before the loan does, the bank is exposed for the gap. The case shows it. The lease to {{opco.short|text}} runs through 2035. The requested loan has a {{request.cre.termYears|num}} year term, so it comes due around early 2037 with a [[balloon|balloon payment]] of {{request.cre.balloon|usd}} still owed."},
-    {"t":"viz","kind":"timeline","title":"The case: lease dates against loan dates","cap":"The lease ends more than a year before the loan comes due","items":[{"when":"2017","h":"Building bought","x":"The property company pays $2,100,000","tone":"n"},{"when":"March 2027","h":"Old mortgage comes due","x":"The new loan would close and pay it off","tone":"b"},{"when":"2035","h":"Lease to Larkfield Packaging ends","x":"No lease in place after this date","tone":"warn"},{"when":"Early 2037","h":"New loan comes due","x":"$1,258,134 still owed as a balloon","tone":"d"}]},
-    {"t":"callout","kind":"job","h":"What the bank does about a gap","x":"For a related tenant like this one, the fix is simple: as a condition of closing, the lease is extended to at least the loan's maturity. For outside tenants the landlord cannot force that. The bank then shortens the loan, lowers the amount, or holds back cash for the day the space empties. Banks also collect a [[estoppel|tenant estoppel]] from each large tenant, a signed statement that the lease terms on file are true, and a subordination, non-disturbance and attornment agreement ([[snda|SNDA]]), which sets how the lease and the bank's lien rank against each other."},
-    {"t":"steps","items":[{"h":"Get the full lease and every amendment","x":"A rent roll is a summary someone typed. The signed lease is the source."},{"h":"Abstract the large leases","x":"Parties, space, dates, base rent, escalations, reimbursements, options, and anything unusual."},{"h":"Name the lease type from the expense clause","x":"Write who pays taxes, insurance, maintenance, utilities, roof and structure."},{"h":"Lay lease end dates against the loan term","x":"Mark every lease that ends before maturity and add up its rent. Leases ending is called [[rollover|lease rollover]]."}]}
+    {
+     "t": "p",
+     "x": "A lease is the contract that turns a building into income. Two buildings with the same rent can be worth very different amounts if one landlord pays the property taxes and the other does not. So you never take a rent number alone. You ask what the tenant pays on top of it, how the rent changes over time, and what rights the tenant has to stay or go."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Who pays what under each lease type",
+     "cap": "Read down a column. The further right, the more of the building's costs move to the tenant",
+     "xlabel": "Lease type",
+     "ylabel": "Cost",
+     "xs": [
+      "Gross lease",
+      "Modified gross",
+      "Triple net"
+     ],
+     "ys": [
+      "Base rent",
+      "Property taxes",
+      "Building insurance",
+      "Common area upkeep",
+      "Utilities and cleaning in the space",
+      "Roof and structure"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Tenant",
+        "tone": "b"
+       },
+       {
+        "x": "Tenant",
+        "tone": "b"
+       },
+       {
+        "x": "Tenant",
+        "tone": "b"
+       }
+      ],
+      [
+       {
+        "x": "Landlord",
+        "tone": "c"
+       },
+       {
+        "x": "Tenant pays increases over a base year",
+        "tone": "n"
+       },
+       {
+        "x": "Tenant",
+        "tone": "b"
+       }
+      ],
+      [
+       {
+        "x": "Landlord",
+        "tone": "c"
+       },
+       {
+        "x": "Tenant pays increases over a base year",
+        "tone": "n"
+       },
+       {
+        "x": "Tenant",
+        "tone": "b"
+       }
+      ],
+      [
+       {
+        "x": "Landlord",
+        "tone": "c"
+       },
+       {
+        "x": "Split as the lease says",
+        "tone": "n"
+       },
+       {
+        "x": "Tenant",
+        "tone": "b"
+       }
+      ],
+      [
+       {
+        "x": "Landlord, in most gross leases",
+        "tone": "c"
+       },
+       {
+        "x": "Tenant, in most cases",
+        "tone": "b"
+       },
+       {
+        "x": "Tenant",
+        "tone": "b"
+       }
+      ],
+      [
+       {
+        "x": "Landlord",
+        "tone": "c"
+       },
+       {
+        "x": "Landlord",
+        "tone": "c"
+       },
+       {
+        "x": "Landlord in most leases",
+        "tone": "c"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "In a [[gross-lease|gross lease]], the tenant pays one rent and the landlord pays the building's costs out of it. If taxes or insurance rise, the landlord's income falls. In a [[triple-net|triple net lease]], the tenant pays base rent plus the three nets: property taxes, insurance and maintenance. The landlord's income is steadier, but only while the space is leased. Modified gross sits between, and no two are alike. The names are loose, so read the expense clause itself."
+    },
+    {
+     "t": "h",
+     "x": "The money terms in a lease"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A lease abstract, line by line",
+     "cap": "Example. Two lines decide this credit: the end date and the status",
+     "doc": "Lease abstract",
+     "sub": "Example: the drugstore at Cedar Crossing, a 30,000 square foot retail strip",
+     "rows": [
+      {
+       "sec": "Parties and space"
+      },
+      {
+       "label": "Tenant",
+       "v": "Drugstore chain, signed by the parent company",
+       "note": "Who signs matters. A parent company is stronger than a local subsidiary"
+      },
+      {
+       "label": "Space",
+       "v": "12,000 sq ft of 30,000",
+       "note": "40% of the center. This tenant is the anchor"
+      },
+      {
+       "sec": "Term"
+      },
+      {
+       "label": "Start and end",
+       "v": "January 2014 to December 2028",
+       "note": "Two years left as of December 2026",
+       "hl": true
+      },
+      {
+       "label": "Renewal options",
+       "v": "Two 5 year options",
+       "note": "The tenant's choice, not the landlord's. Notice is due 12 months before the end"
+      },
+      {
+       "sec": "Rent"
+      },
+      {
+       "label": "Base rent",
+       "v": 240000,
+       "fmt": "usd",
+       "note": "$20.00 a sq ft a year, or $20,000 a month"
+      },
+      {
+       "label": "Escalations",
+       "v": "10% every 5 years",
+       "note": "The last step was January 2024. None are left before the lease ends"
+      },
+      {
+       "label": "Reimbursements",
+       "v": 72000,
+       "fmt": "usd",
+       "note": "Triple net: the tenant pays 40% of taxes, insurance and common area costs, about $6.00 a sq ft"
+      },
+      {
+       "sec": "Other terms"
+      },
+      {
+       "label": "Tenant improvements",
+       "v": "Paid by the landlord in 2014",
+       "note": "A new tenant would expect a new allowance"
+      },
+      {
+       "label": "Co-tenancy",
+       "v": "None in this lease",
+       "note": "Two smaller tenants hold rights tied to this store staying open"
+      },
+      {
+       "label": "Status",
+       "v": "Tenant has said it will not renew",
+       "note": "The fact that drives the whole credit",
+       "hl": true,
+       "tone": "bad"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "An abstract is a one page summary of a lease, and you build one for every large tenant. Start with base rent: the fixed rent before anything else. Then find how it grows. Escalations are scheduled increases: a fixed step, a yearly percentage, or a link to inflation. Reimbursements are what the tenant pays back for the building's costs. Here they add 30% to what the drugstore pays each year."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Example: a new lease at $16.00 a sq ft with 3% yearly escalations",
+     "cap": "On 12,000 sq ft, rent grows by about $24,000 over five years without a new lease being signed",
+     "fmt": "usd",
+     "xname": "Lease year",
+     "cats": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5"
+     ],
+     "series": [
+      {
+       "name": "Base rent",
+       "tone": "a",
+       "vals": [
+        192000,
+        197760,
+        203693,
+        209804,
+        216098
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Options and tenant improvements"
+    },
+    {
+     "t": "p",
+     "x": "An option is a right one side holds. A renewal option lets the tenant stay at a rent set in advance, so tenants use it when the rent is a bargain and walk away when it is not. A termination option lets the tenant leave early. A purchase option lets the tenant buy the building at a set price. All three belong to the tenant, and all three can cost the landlord, so list each one."
+    },
+    {
+     "t": "p",
+     "x": "[[tenant-improvements|Tenant improvements]] are the build-out of the space for a tenant: walls, flooring, lighting. Landlords often pay an allowance per square foot to win a lease, plus [[leasing-commissions|leasing commissions]] to the brokers. Neither shows up in rent, yet both are cash out of the owner's pocket each time a space turns over."
+    },
+    {
+     "t": "h",
+     "x": "Lease term versus loan term"
+    },
+    {
+     "t": "p",
+     "x": "A loan is only as safe as the rent behind it, so set the two calendars side by side. If the main lease ends before the loan does, the bank is exposed for the gap. The case shows it. The lease to {{opco.short|text}} runs through 2035. The requested loan has a {{request.cre.termYears|num}} year term, so it comes due around early 2037 with a [[balloon|balloon payment]] of {{request.cre.balloon|usd}} still owed."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "The case: lease dates against loan dates",
+     "cap": "The lease ends more than a year before the loan comes due",
+     "items": [
+      {
+       "when": "2017",
+       "h": "Building bought",
+       "x": "The property company pays $2,100,000",
+       "tone": "n"
+      },
+      {
+       "when": "March 2027",
+       "h": "Old mortgage comes due",
+       "x": "The new loan would close and pay it off",
+       "tone": "b"
+      },
+      {
+       "when": "2035",
+       "h": "Lease to Larkfield Packaging ends",
+       "x": "No lease in place after this date",
+       "tone": "warn"
+      },
+      {
+       "when": "Early 2037",
+       "h": "New loan comes due",
+       "x": "$1,258,134 still owed as a balloon",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "What the bank does about a gap",
+     "x": "For a related tenant like this one, the fix is simple: as a condition of closing, the lease is extended to at least the loan's maturity. For outside tenants the landlord cannot force that. The bank then shortens the loan, lowers the amount, or holds back cash for the day the space empties. Banks also collect a [[estoppel|tenant estoppel]] from each large tenant, a signed statement that the lease terms on file are true, and a subordination, non-disturbance and attornment agreement ([[snda|SNDA]]), which sets how the lease and the bank's lien rank against each other."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Get the full lease and every amendment",
+       "x": "A rent roll is a summary someone typed. The signed lease is the source."
+      },
+      {
+       "h": "Abstract the large leases",
+       "x": "Parties, space, dates, base rent, escalations, reimbursements, options, and anything unusual."
+      },
+      {
+       "h": "Name the lease type from the expense clause",
+       "x": "Write who pays taxes, insurance, maintenance, utilities, roof and structure."
+      },
+      {
+       "h": "Lay lease end dates against the loan term",
+       "x": "Mark every lease that ends before maturity and add up its rent. Leases ending is called [[rollover|lease rollover]]."
+      }
+     ]
+    }
    ],
-   "terms": ["gross-lease","triple-net","tenant-improvements","leasing-commissions","estoppel","snda","balloon","rollover"],
+   "terms": [
+    "gross-lease",
+    "triple-net",
+    "tenant-improvements",
+    "leasing-commissions",
+    "estoppel",
+    "snda",
+    "balloon",
+    "rollover"
+   ],
    "quiz": [
-    {"q":"Two identical buildings each collect $100,000 of base rent. Building A is leased gross, and its taxes, insurance and maintenance cost $30,000. Building B is leased triple net. Which landlord keeps more?","choices":["A, by $30,000","B, by $30,000","They keep the same"],"answer":1,"why":"Under a gross lease the landlord pays the $30,000 out of the rent and keeps $70,000. Under triple net the tenant pays those costs, so the landlord keeps the full $100,000. Same rent, different income, which is why rent alone tells you little."},
-    {"q":"A lease has base rent of $192,000 in year 1 and 3% yearly escalations. What is base rent in year 3?","choices":["$203,520","$197,760","$203,693","$209,804"],"answer":2,"why":"Each year is 3% above the year before: $192,000, then $197,760, then $203,693. The $203,520 answer adds 3% of the first year twice and misses the compounding."},
-    {"q":"A tenant holds an option to renew for five years at today's rent. Market rent has since fallen 20%. What will the tenant most likely do?","choices":["Renew at the option rent, because an option must be used","Let the option lapse and ask for a new lease at the lower market rent","Buy the building"],"answer":1,"why":"An option is a right, not a duty. The tenant uses it only when it is a bargain. With market rent 20% lower, the tenant is better off without it, and the landlord's income falls."},
-    {"q":"A loan matures in 10 years. The only tenant's lease ends in 4 years, and the tenant is unrelated to the owner. Which response fits best?","choices":["Ignore it, since the tenant has always paid on time","Require the tenant to extend, as in the case","Size and structure the loan for the chance the space is empty in year 5"],"answer":2,"why":"The landlord cannot make an outside tenant extend. The case can, because the same people own both companies. With an outsider, the bank plans for the empty building."}
+    {
+     "q": "Two identical buildings each collect $100,000 of base rent. Building A is leased gross, and its taxes, insurance and maintenance cost $30,000. Building B is leased triple net. Which landlord keeps more?",
+     "choices": [
+      "A, by $30,000",
+      "B, by $30,000",
+      "They keep the same"
+     ],
+     "answer": 1,
+     "why": "Under a gross lease the landlord pays the $30,000 out of the rent and keeps $70,000. Under triple net the tenant pays those costs, so the landlord keeps the full $100,000. Same rent, different income, which is why rent alone tells you little."
+    },
+    {
+     "q": "A lease has base rent of $192,000 in year 1 and 3% yearly escalations. What is base rent in year 3?",
+     "choices": [
+      "$203,520",
+      "$197,760",
+      "$203,693",
+      "$209,804"
+     ],
+     "answer": 2,
+     "why": "Each year is 3% above the year before: $192,000, then $197,760, then $203,693. The $203,520 answer adds 3% of the first year twice and misses the compounding."
+    },
+    {
+     "q": "A tenant holds an option to renew for five years at today's rent. Market rent has since fallen 20%. What will the tenant most likely do?",
+     "choices": [
+      "Renew at the option rent, because an option must be used",
+      "Let the option lapse and ask for a new lease at the lower market rent",
+      "Buy the building"
+     ],
+     "answer": 1,
+     "why": "An option is a right, not a duty. The tenant uses it only when it is a bargain. With market rent 20% lower, the tenant is better off without it, and the landlord's income falls."
+    },
+    {
+     "q": "A loan matures in 10 years. The only tenant's lease ends in 4 years, and the tenant is unrelated to the owner. Which response fits best?",
+     "choices": [
+      "Ignore it, since the tenant has always paid on time",
+      "Require the tenant to extend, as in the case",
+      "Size and structure the loan for the chance the space is empty in year 5"
+     ],
+     "answer": 2,
+     "why": "The landlord cannot make an outside tenant extend. The case can, because the same people own both companies. With an outsider, the bank plans for the empty building."
+    }
    ],
    "practice": "Abstract the case lease on one page from what the case file gives you: landlord, tenant, square feet, lease type, end date, yearly rent of {{propco.fy2025.rent|usd}} and rent per square foot of {{propco.property.rentPerSqft|usd2}}. Then list the four items you would still need from the signed lease to finish the abstract.",
    "deeper": [
-    {"label":"OCC Comptroller's Handbook index","url":"https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html","x":"See the Commercial Real Estate Lending booklet for how examiners expect leases to be reviewed"}
+    {
+     "label": "OCC Comptroller's Handbook index",
+     "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html",
+     "x": "See the Commercial Real Estate Lending booklet for how examiners expect leases to be reviewed"
+    }
    ]
   },
   {
    "id": "m14-l3",
    "big": "The rent roll says what tenants are supposed to pay today. The operating statement says what the property collected and spent over the last twelve months. Trust neither until they agree with each other and with the bank deposits.",
    "blocks": [
-    {"t":"p","x":"Two documents carry every investor property file. The [[rent-roll|rent roll]] is a list of every unit or suite: who is in it, what they pay and when the lease ends. It is a snapshot of one day. The [[operating-statement|operating statement]] is the property's income statement. It covers a period, most often the [[ttm|trailing twelve months]]. This lesson reads one of each for a standing example: Juniper Court, an invented 24 unit apartment building that a buyer wants to purchase for $4,000,000."},
-    {"t":"viz","kind":"anatomy","title":"A rent roll, line by line","cap":"Example, with units grouped to fit. A real rent roll has one line per unit","doc":"Rent roll","sub":"Example: Juniper Court Apartments, 24 units, as of November 30, 2026","fmt":"usd","rows":[{"sec":"Two-bedroom units: 16 at $1,500 a month"},{"label":"Units 1 to 15, occupied on leases","v":22500,"note":"Lease end dates are spread through 2027, so no single month empties the building"},{"label":"Unit 16, occupied, month to month","v":1500,"note":"No lease in force. The tenant can leave on short notice"},{"sec":"One-bedroom units: 8 at $1,250 a month"},{"label":"Units 17 to 22, occupied on leases","v":7500},{"label":"Unit 23, occupied, 45 days past due","v":1250,"note":"On the roll at full rent but not paying. Ask for the delinquency report","hl":true},{"label":"Unit 24, vacant","v":0,"note":"Empty since October"},{"sec":"Totals"},{"label":"Monthly rent, occupied units","v":32750,"note":"23 of 24 units, or 95.8% occupied","hl":true},{"label":"Monthly rent if every unit were rented","v":34000,"note":"Times 12 is $408,000, the gross potential rent"},{"label":"Security deposits held","v":"One month of rent per unit","note":"The tenants' money. It passes to the buyer at closing"}]},
-    {"t":"p","x":"Read a rent roll for four things. Count the vacant units. Look for tenants who are listed but behind on rent. Note lease end dates, and whether many fall in the same month. Compare each rent to the others of its size: a unit far below its neighbors may be a favor to a relative, and one far above may not last."},
-    {"t":"h","x":"The trailing twelve months"},
-    {"t":"p","x":"A calendar year statement can be eleven months stale. A trailing twelve month statement, often called a T12, shows the latest twelve months in monthly columns. You get a full year, so seasons even out, and you see the trend month by month. Ask for the T12 and the two calendar years before it."},
-    {"t":"viz","kind":"anatomy","title":"An operating statement, line by line","cap":"Example. The seller's own figures, before the bank changes anything","doc":"Operating statement, trailing twelve months","sub":"Example: Juniper Court, December 2025 to November 2026, as the seller reports it","fmt":"usd","rows":[{"sec":"Income"},{"label":"Gross potential rent","v":408000,"note":"Every unit rented all year at its listed rent"},{"label":"Vacancy","v":-12240,"note":"3% of potential rent sat empty"},{"label":"Concessions and bad debt","v":-4080,"note":"Free rent given to new tenants, and rent never collected"},{"label":"Rent collected","v":391680,"note":"The number to tie to the rent roll and the bank statements","hl":true},{"label":"Other income","v":12400,"note":"Laundry, parking and late fees"},{"label":"Total income","v":404080},{"sec":"Expenses"},{"label":"Property taxes","v":38000,"note":"Based on the seller's old assessed value. A sale resets it"},{"label":"Insurance","v":13500,"note":"The seller's premium. The buyer has a quote for $16,000"},{"label":"Utilities","v":26000,"note":"Water, sewer, trash and common area power"},{"label":"Repairs and maintenance","v":36000,"note":"Includes $12,000 to reseal the parking lot, a one-time job"},{"label":"Management","v":0,"note":"The seller manages the building personally and charges nothing","hl":true},{"label":"Administration, landscaping and other","v":10800},{"label":"Total expenses","v":124300},{"sec":"Result"},{"label":"Net operating income, as reported","v":279780,"note":"Before the loan payment, depreciation and income tax","hl":true}]},
-    {"t":"h","x":"Tie the rent roll to collections"},
-    {"t":"p","x":"The rent roll is a promise and the statement is a record. Multiply the rent roll's monthly rent by 12 and set it beside the rent collected on the T12. They will not match to the dollar, because the roll is one day and the statement is a year. A gap of up to 3% is normal. A large gap means the rent roll is ahead of reality: new leases that have not paid yet, tenants who stopped paying, or numbers that were made up."},
-    {"t":"calc","title":"Does the rent roll tie to the money collected","x":"Juniper Court's rent roll against its trailing twelve months","inputs":[{"id":"roll","label":"Monthly rent on the rent roll","v":32750,"fmt":"usd","min":28000,"max":34000,"step":250},{"id":"collected","label":"Rent collected, trailing twelve months","v":391680,"fmt":"usd","min":330000,"max":410000,"step":1000,"hint":"Slide this down to see a rent roll that runs ahead of collections"}],"outs":[{"id":"annual","label":"Rent roll times 12","f":"roll * 12","fmt":"usd","expect":393000},{"id":"gap","label":"Rent roll above collections","f":"annual - collected","fmt":"usd","expect":1320},{"label":"Gap as a share of the rent roll","f":"gap / annual","fmt":"pct","key":true,"expect":0.0034,"test":{"op":"<=","v":0.03,"pass":"Ties within 3%","fail":"Gap is more than 3%: find out why"}}]},
-    {"t":"viz","kind":"flow","title":"Four records of the same rent","cap":"Each is prepared by a different hand, so agreement among them is evidence","nodes":[{"h":"Rent roll","x":"What tenants owe, as the owner or manager lists it","v":393000,"fmt":"usd","tone":"b"},{"h":"Operating statement","x":"What the owner says was collected","v":391680,"fmt":"usd","tone":"b"},{"h":"Bank statements","x":"Deposits that reached the property's account","tone":"a"},{"h":"Tax return","x":"Rents reported to the IRS","tone":"a"}]},
-    {"t":"h","x":"Normalize the expenses"},
-    {"t":"p","x":"To normalize is to restate each line at what it will cost the next owner in a normal year. Three questions do most of the work. Will this cost change because of the sale? Was anything in the year a one-time event? Is anything missing that every owner must pay? The goal is a [[noi|net operating income]] the next owner could repeat."},
-    {"t":"table","head":["Expense line","Seller's T12","Normalized","Why"],"fmt":"usd","note":"The bank also adds a management fee and reserves that the seller left out. Lesson 7 covers those.","rows":[["Property taxes",38000,46000,"Reassessed at the $4,000,000 price, about 1.15% in this example"],["Insurance",13500,16000,"The buyer's quote"],["Utilities",26000,26000,"No change"],["Repairs and maintenance",36000,24000,"One-time $12,000 parking lot job removed"],["Administration, landscaping and other",10800,10800,"No change"],{"cells":["Total before management and reserves",124300,122800,""],"total":true}]},
-    {"t":"callout","kind":"watch","h":"Signs a statement needs a second look","x":"Expenses that are a much smaller share of income than at similar properties. A year with no repairs at all. Fewer than twelve months stretched into a year. Personal costs of the owner run through the property. Income that includes a one-time insurance payout or a forfeited deposit."},
-    {"t":"steps","items":[{"h":"Ask for the right set","x":"Current rent roll, T12 by month, two prior calendar years, and the property's bank statements or tax returns."},{"h":"Read the rent roll","x":"Vacant units, late payers, lease end dates and rents that look out of line."},{"h":"Tie it to collections","x":"Rent roll times 12 against rent collected. Then collections against deposits and against the rents on [[schedule-e|Schedule E]] or [[form-8825|Form 8825]]."},{"h":"Normalize line by line","x":"Write the reason beside every change so a reviewer can follow you."}]}
+    {
+     "t": "p",
+     "x": "Two documents carry every investor property file. The [[rent-roll|rent roll]] is a list of every unit or suite: who is in it, what they pay and when the lease ends. It is a snapshot of one day. The [[operating-statement|operating statement]] is the property's income statement. It covers a period, most often the [[ttm|trailing twelve months]]. This lesson reads one of each for a standing example: Juniper Court, an invented 24 unit apartment building that a buyer wants to purchase for $4,000,000."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A rent roll, line by line",
+     "cap": "Example, with units grouped to fit. A real rent roll has one line per unit",
+     "doc": "Rent roll",
+     "sub": "Example: Juniper Court Apartments, 24 units, as of November 30, 2026",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Two-bedroom units: 16 at $1,500 a month"
+      },
+      {
+       "label": "Units 1 to 15, occupied on leases",
+       "v": 22500,
+       "note": "Lease end dates are spread through 2027, so no single month empties the building"
+      },
+      {
+       "label": "Unit 16, occupied, month to month",
+       "v": 1500,
+       "note": "No lease in force. The tenant can leave on short notice"
+      },
+      {
+       "sec": "One-bedroom units: 8 at $1,250 a month"
+      },
+      {
+       "label": "Units 17 to 22, occupied on leases",
+       "v": 7500
+      },
+      {
+       "label": "Unit 23, occupied, 45 days past due",
+       "v": 1250,
+       "note": "On the roll at full rent but not paying. Ask for the delinquency report",
+       "hl": true
+      },
+      {
+       "label": "Unit 24, vacant",
+       "v": 0,
+       "note": "Empty since October"
+      },
+      {
+       "sec": "Totals"
+      },
+      {
+       "label": "Monthly rent, occupied units",
+       "v": 32750,
+       "note": "23 of 24 units, or 95.8% occupied",
+       "hl": true
+      },
+      {
+       "label": "Monthly rent if every unit were rented",
+       "v": 34000,
+       "note": "Times 12 is $408,000, the gross potential rent"
+      },
+      {
+       "label": "Security deposits held",
+       "v": "One month of rent per unit",
+       "note": "The tenants' money. It passes to the buyer at closing"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Read a rent roll for four things. Count the vacant units. Look for tenants who are listed but behind on rent. Note lease end dates, and whether many fall in the same month. Compare each rent to the others of its size: a unit far below its neighbors may be a favor to a relative, and one far above may not last."
+    },
+    {
+     "t": "h",
+     "x": "The trailing twelve months"
+    },
+    {
+     "t": "p",
+     "x": "A calendar year statement can be eleven months stale. A trailing twelve month statement, often called a T12, shows the latest twelve months in monthly columns. You get a full year, so seasons even out, and you see the trend month by month. Ask for the T12 and the two calendar years before it."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "An operating statement, line by line",
+     "cap": "Example. The seller's own figures, before the bank changes anything",
+     "doc": "Operating statement, trailing twelve months",
+     "sub": "Example: Juniper Court, December 2025 to November 2026, as the seller reports it",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Income"
+      },
+      {
+       "label": "Gross potential rent",
+       "v": 408000,
+       "note": "Every unit rented all year at its listed rent"
+      },
+      {
+       "label": "Vacancy",
+       "v": -12240,
+       "note": "3% of potential rent sat empty"
+      },
+      {
+       "label": "Concessions and bad debt",
+       "v": -4080,
+       "note": "Free rent given to new tenants, and rent never collected"
+      },
+      {
+       "label": "Rent collected",
+       "v": 391680,
+       "note": "The number to tie to the rent roll and the bank statements",
+       "hl": true
+      },
+      {
+       "label": "Other income",
+       "v": 12400,
+       "note": "Laundry, parking and late fees"
+      },
+      {
+       "label": "Total income",
+       "v": 404080
+      },
+      {
+       "sec": "Expenses"
+      },
+      {
+       "label": "Property taxes",
+       "v": 38000,
+       "note": "Based on the seller's old assessed value. A sale resets it"
+      },
+      {
+       "label": "Insurance",
+       "v": 13500,
+       "note": "The seller's premium. The buyer has a quote for $16,000"
+      },
+      {
+       "label": "Utilities",
+       "v": 26000,
+       "note": "Water, sewer, trash and common area power"
+      },
+      {
+       "label": "Repairs and maintenance",
+       "v": 36000,
+       "note": "Includes $12,000 to reseal the parking lot, a one-time job"
+      },
+      {
+       "label": "Management",
+       "v": 0,
+       "note": "The seller manages the building personally and charges nothing",
+       "hl": true
+      },
+      {
+       "label": "Administration, landscaping and other",
+       "v": 10800
+      },
+      {
+       "label": "Total expenses",
+       "v": 124300
+      },
+      {
+       "sec": "Result"
+      },
+      {
+       "label": "Net operating income, as reported",
+       "v": 279780,
+       "note": "Before the loan payment, depreciation and income tax",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Tie the rent roll to collections"
+    },
+    {
+     "t": "p",
+     "x": "The rent roll is a promise and the statement is a record. Multiply the rent roll's monthly rent by 12 and set it beside the rent collected on the T12. They will not match to the dollar, because the roll is one day and the statement is a year. A gap of up to 3% is normal. A large gap means the rent roll is ahead of reality: new leases that have not paid yet, tenants who stopped paying, or numbers that were made up."
+    },
+    {
+     "t": "calc",
+     "title": "Does the rent roll tie to the money collected",
+     "x": "Juniper Court's rent roll against its trailing twelve months",
+     "inputs": [
+      {
+       "id": "roll",
+       "label": "Monthly rent on the rent roll",
+       "v": 32750,
+       "fmt": "usd",
+       "min": 28000,
+       "max": 34000,
+       "step": 250
+      },
+      {
+       "id": "collected",
+       "label": "Rent collected, trailing twelve months",
+       "v": 391680,
+       "fmt": "usd",
+       "min": 330000,
+       "max": 410000,
+       "step": 1000,
+       "hint": "Slide this down to see a rent roll that runs ahead of collections"
+      }
+     ],
+     "outs": [
+      {
+       "id": "annual",
+       "label": "Rent roll times 12",
+       "f": "roll * 12",
+       "fmt": "usd",
+       "expect": 393000
+      },
+      {
+       "id": "gap",
+       "label": "Rent roll above collections",
+       "f": "annual - collected",
+       "fmt": "usd",
+       "expect": 1320
+      },
+      {
+       "label": "Gap as a share of the rent roll",
+       "f": "gap / annual",
+       "fmt": "pct",
+       "key": true,
+       "expect": 0.0034,
+       "test": {
+        "op": "<=",
+        "v": 0.03,
+        "pass": "Ties within 3%",
+        "fail": "Gap is more than 3%: find out why"
+       }
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Four records of the same rent",
+     "cap": "Each is prepared by a different hand, so agreement among them is evidence",
+     "nodes": [
+      {
+       "h": "Rent roll",
+       "x": "What tenants owe, as the owner or manager lists it",
+       "v": 393000,
+       "fmt": "usd",
+       "tone": "b"
+      },
+      {
+       "h": "Operating statement",
+       "x": "What the owner says was collected",
+       "v": 391680,
+       "fmt": "usd",
+       "tone": "b"
+      },
+      {
+       "h": "Bank statements",
+       "x": "Deposits that reached the property's account",
+       "tone": "a"
+      },
+      {
+       "h": "Tax return",
+       "x": "Rents reported to the IRS",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Normalize the expenses"
+    },
+    {
+     "t": "p",
+     "x": "To normalize is to restate each line at what it will cost the next owner in a normal year. Three questions do most of the work. Will this cost change because of the sale? Was anything in the year a one-time event? Is anything missing that every owner must pay? The goal is a [[noi|net operating income]] the next owner could repeat."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Expense line",
+      "Seller's T12",
+      "Normalized",
+      "Why"
+     ],
+     "fmt": "usd",
+     "note": "The bank also adds a management fee and reserves that the seller left out. Lesson 7 covers those.",
+     "rows": [
+      [
+       "Property taxes",
+       38000,
+       46000,
+       "Reassessed at the $4,000,000 price, about 1.15% in this example"
+      ],
+      [
+       "Insurance",
+       13500,
+       16000,
+       "The buyer's quote"
+      ],
+      [
+       "Utilities",
+       26000,
+       26000,
+       "No change"
+      ],
+      [
+       "Repairs and maintenance",
+       36000,
+       24000,
+       "One-time $12,000 parking lot job removed"
+      ],
+      [
+       "Administration, landscaping and other",
+       10800,
+       10800,
+       "No change"
+      ],
+      {
+       "cells": [
+        "Total before management and reserves",
+        124300,
+        122800,
+        ""
+       ],
+       "total": true
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Signs a statement needs a second look",
+     "x": "Expenses that are a much smaller share of income than at similar properties. A year with no repairs at all. Fewer than twelve months stretched into a year. Personal costs of the owner run through the property. Income that includes a one-time insurance payout or a forfeited deposit."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Ask for the right set",
+       "x": "Current rent roll, T12 by month, two prior calendar years, and the property's bank statements or tax returns."
+      },
+      {
+       "h": "Read the rent roll",
+       "x": "Vacant units, late payers, lease end dates and rents that look out of line."
+      },
+      {
+       "h": "Tie it to collections",
+       "x": "Rent roll times 12 against rent collected. Then collections against deposits and against the rents on [[schedule-e|Schedule E]] or [[form-8825|Form 8825]]."
+      },
+      {
+       "h": "Normalize line by line",
+       "x": "Write the reason beside every change so a reviewer can follow you."
+      }
+     ]
+    }
    ],
-   "terms": ["rent-roll","operating-statement","ttm","noi","schedule-e","form-8825"],
+   "terms": [
+    "rent-roll",
+    "operating-statement",
+    "ttm",
+    "noi",
+    "schedule-e",
+    "form-8825"
+   ],
    "quiz": [
-    {"q":"A rent roll shows $50,000 a month. The trailing twelve months show $510,000 of rent collected. What is the gap as a share of the rent roll, and what do you do?","choices":["1.5%, and nothing","15%, and you ask what changed and check bank deposits","9%, and you cut the loan by 9%"],"answer":1,"why":"The rent roll times 12 is $600,000. Collections were $90,000 less, which is 15%. A gap that size means the roll is ahead of the cash, so you find the reason before using either number. Cutting the loan by a guess skips the question."},
-    {"q":"The seller's T12 shows $0 for management because the seller runs the building personally. What does that tell you about the reported net operating income?","choices":["It is overstated for any owner who must pay a manager, including a bank that takes the property back","It is accurate, since no fee was paid","It is understated"],"answer":0,"why":"The seller's unpaid work is a real cost that the next owner, or the bank, would pay in cash. The figure is true for this seller and too high for everyone else."},
-    {"q":"Repairs on a T12 total $36,000, including $12,000 for a parking lot reseal done once every several years. What is a fair normalized figure?","choices":["$36,000","$48,000","$24,000","$12,000"],"answer":2,"why":"Take out the one-time job and $24,000 of ordinary repairs remain. Large jobs that come around every several years are covered by reserves, which the bank adds as a separate line."},
-    {"q":"A rent roll lists a tenant at full rent who is 45 days past due. How does that unit show up on the two documents?","choices":["Full rent on both","Full rent on the rent roll, less than full rent in collections","Vacant on both"],"answer":1,"why":"The rent roll records what is owed. Collections record what arrived. A late payer is exactly the kind of gap the tie-out is meant to find."}
+    {
+     "q": "A rent roll shows $50,000 a month. The trailing twelve months show $510,000 of rent collected. What is the gap as a share of the rent roll, and what do you do?",
+     "choices": [
+      "1.5%, and nothing",
+      "15%, and you ask what changed and check bank deposits",
+      "9%, and you cut the loan by 9%"
+     ],
+     "answer": 1,
+     "why": "The rent roll times 12 is $600,000. Collections were $90,000 less, which is 15%. A gap that size means the roll is ahead of the cash, so you find the reason before using either number. Cutting the loan by a guess skips the question."
+    },
+    {
+     "q": "The seller's T12 shows $0 for management because the seller runs the building personally. What does that tell you about the reported net operating income?",
+     "choices": [
+      "It is overstated for any owner who must pay a manager, including a bank that takes the property back",
+      "It is accurate, since no fee was paid",
+      "It is understated"
+     ],
+     "answer": 0,
+     "why": "The seller's unpaid work is a real cost that the next owner, or the bank, would pay in cash. The figure is true for this seller and too high for everyone else."
+    },
+    {
+     "q": "Repairs on a T12 total $36,000, including $12,000 for a parking lot reseal done once every several years. What is a fair normalized figure?",
+     "choices": [
+      "$36,000",
+      "$48,000",
+      "$24,000",
+      "$12,000"
+     ],
+     "answer": 2,
+     "why": "Take out the one-time job and $24,000 of ordinary repairs remain. Large jobs that come around every several years are covered by reserves, which the bank adds as a separate line."
+    },
+    {
+     "q": "A rent roll lists a tenant at full rent who is 45 days past due. How does that unit show up on the two documents?",
+     "choices": [
+      "Full rent on both",
+      "Full rent on the rent roll, less than full rent in collections",
+      "Vacant on both"
+     ],
+     "answer": 1,
+     "why": "The rent roll records what is owed. Collections record what arrived. A late payer is exactly the kind of gap the tie-out is meant to find."
+    }
    ],
    "practice": "Take the Juniper Court statement in this lesson and rebuild the seller's net operating income on paper from the top line down. Then replace the five expense lines with the normalized figures and compute the new net operating income before management and reserves. You should land on $281,280.",
    "deeper": []
@@ -100,29 +1184,406 @@
    "id": "m14-l4",
    "big": "Net operating income is what a property earns after the costs of running it and before anything about the owner: no loan payments, no depreciation, no income tax. It belongs to the building, whoever owns it.",
    "blocks": [
-    {"t":"p","x":"[[noi|Net operating income]], or NOI, is the number every other number in property lending stands on. Value is NOI divided by a rate. Coverage is NOI divided by the loan payments. So it has a strict recipe, and it is built the same way for an apartment building and for a warehouse. This lesson builds it once for the 24 unit example and once for the case."},
-    {"t":"viz","kind":"waterfall","title":"From gross rent to net operating income","cap":"Example: Juniper Court, 24 units, on the bank's figures. Each step is explained below","fmt":"usd","items":[{"label":"Gross potential rent","v":408000,"kind":"start"},{"label":"Vacancy and credit loss","v":20400,"kind":"sub"},{"label":"Other income","v":12400,"kind":"add"},{"label":"Effective gross income","v":400000,"kind":"total"},{"label":"Operating expenses","v":142800,"kind":"sub"},{"label":"Replacement reserves","v":7200,"kind":"sub"},{"label":"Net operating income","v":250000,"kind":"total"}]},
-    {"t":"h","x":"Income: three lines"},
-    {"t":"p","x":"Gross potential rent is the rent if every unit were leased all year at its current rent. No building achieves it. [[vacancy|Vacancy and credit loss]] takes out what you will not collect: units sitting empty, free rent given to win tenants, and tenants who do not pay. Other income adds what the property earns besides rent, such as laundry, parking and fees. What is left is [[egi|effective gross income]], the cash you expect to arrive."},
-    {"t":"h","x":"Expenses: what it costs to run the building"},
-    {"t":"table","head":["Juniper Court, example","Yearly","Share of income"],"fmt":"usd","note":"Shares are of effective gross income of $400,000. The total share is called the expense ratio.","rows":[["Property taxes",46000,"11.5%"],["Insurance",16000,"4.0%"],["Utilities",26000,"6.5%"],["Repairs and maintenance",24000,"6.0%"],["Management, 5% of income",20000,"5.0%"],["Administration, landscaping and other",10800,"2.7%"],["Replacement reserves, $300 a unit",7200,"1.8%"],{"cells":["Total",150000,"37.5%"],"total":true}]},
-    {"t":"p","x":"[[operating-expenses|Operating expenses]] are the costs that keep the building open and rented: property taxes, insurance, utilities, repairs, management and administration. [[replacement-reserves|Replacement reserves]] are different. They are a yearly amount set aside for parts of the building that wear out over many years: roofs, parking lots, boilers, appliances. No check is written every year, but the cost is real, so the bank counts a slice of it annually. On office and retail buildings, many banks also set aside a yearly amount for [[tenant-improvements|tenant improvements]] and [[leasing-commissions|leasing commissions]], because every lease that ends brings both costs back."},
-    {"t":"viz","kind":"segbar","title":"Where each dollar of Juniper Court's income goes","cap":"About 37 cents runs the building. The other 63 cents is net operating income, and the loan is paid from that","fmt":"usd","segs":[{"label":"Taxes and insurance","v":62000,"tone":"b"},{"label":"Utilities and repairs","v":50000,"tone":"c"},{"label":"Management and other","v":30800,"tone":"d"},{"label":"Reserves","v":7200,"tone":"n"},{"label":"Net operating income","v":250000,"tone":"a"}]},
-    {"t":"h","x":"What is never in net operating income"},
-    {"t":"viz","kind":"compare","title":"Above the line and below it","cap":"If a cost depends on who owns the building or how they financed it, it is not an operating expense","cols":[{"h":"Inside net operating income","x":"Costs of the building","tone":"a","items":["Property taxes","Insurance","Utilities and repairs","Management","Replacement reserves"]},{"h":"Never inside","x":"Costs of the owner","tone":"d","items":["Loan payments, both principal and interest","Depreciation","The owner's income tax","Distributions to the owners"]}]},
-    {"t":"p","x":"[[debt-service|Debt service]] is left out because NOI is what you measure the debt against. Put the payment inside and you have used it twice. [[depreciation|Depreciation]] is left out because it is a tax deduction and no cash leaves. Income tax is left out because it depends on the owner's whole tax picture. This is why a property's tax return shows a much smaller profit than its NOI."},
-    {"t":"viz","kind":"formula","title":"The case: from the tax return's profit back to net operating income","cap":"Larkfield Industrial Holdings, FY2025. The return shows $69,000. The building earned $220,000 before its loan","parts":[{"h":"Net income","x":"The bottom of the property company's return","v":69000,"fmt":"usd","tone":"n"},{"h":"Depreciation","x":"No cash left the company","v":54000,"fmt":"usd","op":"+","tone":"b"},{"h":"Interest","x":"A cost of the loan, not of the building","v":97000,"fmt":"usd","op":"+","tone":"d"}],"result":{"h":"Net operating income","x":"Rent of $228,000 less $8,000 of expenses","v":220000,"fmt":"usd"}},
-    {"t":"p","x":"The case's building is simpler than an apartment house. One tenant pays {{propco.fy2025.rent|usd}} a year on a [[triple-net|triple net lease]], so the tenant covers taxes, insurance and upkeep. The owner's own costs were only {{propco.fy2025.expenses|usd}}. That makes reported NOI {{propco.fy2025.noi|usd}}. The bank will not use that figure as it stands. It builds its own on the same recipe, and lesson 7 explains each adjustment."},
-    {"t":"calc","title":"Build the bank's net operating income for the case","x":"The plant leased to Larkfield Packaging, 42,000 sq ft","inputs":[{"id":"rent","label":"Gross rent","v":228000,"fmt":"usd","min":180000,"max":280000,"step":1000},{"id":"vac","label":"Vacancy and credit loss","v":0.05,"fmt":"pct0","min":0,"max":0.2,"step":0.01,"hint":"One tenant is all or nothing, so the 5% is an allowance set by policy"},{"id":"mgmt","label":"Management fee, share of income","v":0.03,"fmt":"pct","min":0,"max":0.06,"step":0.005},{"id":"sqft","label":"Building size, sq ft","v":42000,"fmt":"num"},{"id":"res","label":"Reserves per sq ft","v":0.25,"fmt":"usd2","min":0,"max":0.5,"step":0.05},{"id":"own","label":"Owner's expenses","v":8000,"fmt":"usd"}],"outs":[{"id":"egi","label":"Effective gross income","f":"rent * (1 - vac)","fmt":"usd","expect":216600},{"id":"fee","label":"Management fee","f":"egi * mgmt","fmt":"usd","expect":6498},{"id":"reserve","label":"Replacement reserves","f":"sqft * res","fmt":"usd","expect":10500},{"label":"Net operating income","f":"egi - fee - reserve - own","fmt":"usd","key":true,"expect":191602}]},
-    {"t":"callout","kind":"key","h":"One recipe, every property","x":"Potential rent, less vacancy and credit loss, plus other income, is effective gross income. Less operating expenses and reserves is net operating income. Loan payments, depreciation and income tax never appear. If you can recite that, you can read any property file."},
-    {"t":"steps","items":[{"h":"Start from potential rent","x":"Use the rent roll at full occupancy, not last year's collections."},{"h":"Take out vacancy and credit loss","x":"Then add other income that recurs. Leave out one-time receipts."},{"h":"List operating expenses","x":"Include management and reserves even if the owner shows none."},{"h":"Check what is not there","x":"Scan for interest, principal, depreciation and owner draws, and remove any you find."}]}
+    {
+     "t": "p",
+     "x": "[[noi|Net operating income]], or NOI, is the number every other number in property lending stands on. Value is NOI divided by a rate. Coverage is NOI divided by the loan payments. So it has a strict recipe, and it is built the same way for an apartment building and for a warehouse. This lesson builds it once for the 24 unit example and once for the case."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "From gross rent to net operating income",
+     "cap": "Example: Juniper Court, 24 units, on the bank's figures. Each step is explained below",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Gross potential rent",
+       "v": 408000,
+       "kind": "start"
+      },
+      {
+       "label": "Vacancy and credit loss",
+       "v": 20400,
+       "kind": "sub"
+      },
+      {
+       "label": "Other income",
+       "v": 12400,
+       "kind": "add"
+      },
+      {
+       "label": "Effective gross income",
+       "v": 400000,
+       "kind": "total"
+      },
+      {
+       "label": "Operating expenses",
+       "v": 142800,
+       "kind": "sub"
+      },
+      {
+       "label": "Replacement reserves",
+       "v": 7200,
+       "kind": "sub"
+      },
+      {
+       "label": "Net operating income",
+       "v": 250000,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Income: three lines"
+    },
+    {
+     "t": "p",
+     "x": "Gross potential rent is the rent if every unit were leased all year at its current rent. No building achieves it. [[vacancy|Vacancy and credit loss]] takes out what you will not collect: units sitting empty, free rent given to win tenants, and tenants who do not pay. Other income adds what the property earns besides rent, such as laundry, parking and fees. What is left is [[egi|effective gross income]], the cash you expect to arrive."
+    },
+    {
+     "t": "h",
+     "x": "Expenses: what it costs to run the building"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Juniper Court, example",
+      "Yearly",
+      "Share of income"
+     ],
+     "fmt": "usd",
+     "note": "Shares are of effective gross income of $400,000. The total share is called the expense ratio.",
+     "rows": [
+      [
+       "Property taxes",
+       46000,
+       "11.5%"
+      ],
+      [
+       "Insurance",
+       16000,
+       "4.0%"
+      ],
+      [
+       "Utilities",
+       26000,
+       "6.5%"
+      ],
+      [
+       "Repairs and maintenance",
+       24000,
+       "6.0%"
+      ],
+      [
+       "Management, 5% of income",
+       20000,
+       "5.0%"
+      ],
+      [
+       "Administration, landscaping and other",
+       10800,
+       "2.7%"
+      ],
+      [
+       "Replacement reserves, $300 a unit",
+       7200,
+       "1.8%"
+      ],
+      {
+       "cells": [
+        "Total",
+        150000,
+        "37.5%"
+       ],
+       "total": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[operating-expenses|Operating expenses]] are the costs that keep the building open and rented: property taxes, insurance, utilities, repairs, management and administration. [[replacement-reserves|Replacement reserves]] are different. They are a yearly amount set aside for parts of the building that wear out over many years: roofs, parking lots, boilers, appliances. No check is written every year, but the cost is real, so the bank counts a slice of it annually. On office and retail buildings, many banks also set aside a yearly amount for [[tenant-improvements|tenant improvements]] and [[leasing-commissions|leasing commissions]], because every lease that ends brings both costs back."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Where each dollar of Juniper Court's income goes",
+     "cap": "About 37 cents runs the building. The other 63 cents is net operating income, and the loan is paid from that",
+     "fmt": "usd",
+     "segs": [
+      {
+       "label": "Taxes and insurance",
+       "v": 62000,
+       "tone": "b"
+      },
+      {
+       "label": "Utilities and repairs",
+       "v": 50000,
+       "tone": "c"
+      },
+      {
+       "label": "Management and other",
+       "v": 30800,
+       "tone": "d"
+      },
+      {
+       "label": "Reserves",
+       "v": 7200,
+       "tone": "n"
+      },
+      {
+       "label": "Net operating income",
+       "v": 250000,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What is never in net operating income"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Above the line and below it",
+     "cap": "If a cost depends on who owns the building or how they financed it, it is not an operating expense",
+     "cols": [
+      {
+       "h": "Inside net operating income",
+       "x": "Costs of the building",
+       "tone": "a",
+       "items": [
+        "Property taxes",
+        "Insurance",
+        "Utilities and repairs",
+        "Management",
+        "Replacement reserves"
+       ]
+      },
+      {
+       "h": "Never inside",
+       "x": "Costs of the owner",
+       "tone": "d",
+       "items": [
+        "Loan payments, both principal and interest",
+        "Depreciation",
+        "The owner's income tax",
+        "Distributions to the owners"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[debt-service|Debt service]] is left out because NOI is what you measure the debt against. Put the payment inside and you have used it twice. [[depreciation|Depreciation]] is left out because it is a tax deduction and no cash leaves. Income tax is left out because it depends on the owner's whole tax picture. This is why a property's tax return shows a much smaller profit than its NOI."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "The case: from the tax return's profit back to net operating income",
+     "cap": "Larkfield Industrial Holdings, FY2025. The return shows $69,000. The building earned $220,000 before its loan",
+     "parts": [
+      {
+       "h": "Net income",
+       "x": "The bottom of the property company's return",
+       "v": 69000,
+       "fmt": "usd",
+       "tone": "n"
+      },
+      {
+       "h": "Depreciation",
+       "x": "No cash left the company",
+       "v": 54000,
+       "fmt": "usd",
+       "op": "+",
+       "tone": "b"
+      },
+      {
+       "h": "Interest",
+       "x": "A cost of the loan, not of the building",
+       "v": 97000,
+       "fmt": "usd",
+       "op": "+",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "Net operating income",
+      "x": "Rent of $228,000 less $8,000 of expenses",
+      "v": 220000,
+      "fmt": "usd"
+     }
+    },
+    {
+     "t": "p",
+     "x": "The case's building is simpler than an apartment house. One tenant pays {{propco.fy2025.rent|usd}} a year on a [[triple-net|triple net lease]], so the tenant covers taxes, insurance and upkeep. The owner's own costs were only {{propco.fy2025.expenses|usd}}. That makes reported NOI {{propco.fy2025.noi|usd}}. The bank will not use that figure as it stands. It builds its own on the same recipe, and lesson 7 explains each adjustment."
+    },
+    {
+     "t": "calc",
+     "title": "Build the bank's net operating income for the case",
+     "x": "The plant leased to Larkfield Packaging, 42,000 sq ft",
+     "inputs": [
+      {
+       "id": "rent",
+       "label": "Gross rent",
+       "v": 228000,
+       "fmt": "usd",
+       "min": 180000,
+       "max": 280000,
+       "step": 1000
+      },
+      {
+       "id": "vac",
+       "label": "Vacancy and credit loss",
+       "v": 0.05,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 0.2,
+       "step": 0.01,
+       "hint": "One tenant is all or nothing, so the 5% is an allowance set by policy"
+      },
+      {
+       "id": "mgmt",
+       "label": "Management fee, share of income",
+       "v": 0.03,
+       "fmt": "pct",
+       "min": 0,
+       "max": 0.06,
+       "step": 0.005
+      },
+      {
+       "id": "sqft",
+       "label": "Building size, sq ft",
+       "v": 42000,
+       "fmt": "num"
+      },
+      {
+       "id": "res",
+       "label": "Reserves per sq ft",
+       "v": 0.25,
+       "fmt": "usd2",
+       "min": 0,
+       "max": 0.5,
+       "step": 0.05
+      },
+      {
+       "id": "own",
+       "label": "Owner's expenses",
+       "v": 8000,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "egi",
+       "label": "Effective gross income",
+       "f": "rent * (1 - vac)",
+       "fmt": "usd",
+       "expect": 216600
+      },
+      {
+       "id": "fee",
+       "label": "Management fee",
+       "f": "egi * mgmt",
+       "fmt": "usd",
+       "expect": 6498
+      },
+      {
+       "id": "reserve",
+       "label": "Replacement reserves",
+       "f": "sqft * res",
+       "fmt": "usd",
+       "expect": 10500
+      },
+      {
+       "label": "Net operating income",
+       "f": "egi - fee - reserve - own",
+       "fmt": "usd",
+       "key": true,
+       "expect": 191602
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "One recipe, every property",
+     "x": "Potential rent, less vacancy and credit loss, plus other income, is effective gross income. Less operating expenses and reserves is net operating income. Loan payments, depreciation and income tax never appear. If you can recite that, you can read any property file."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Start from potential rent",
+       "x": "Use the rent roll at full occupancy, not last year's collections."
+      },
+      {
+       "h": "Take out vacancy and credit loss",
+       "x": "Then add other income that recurs. Leave out one-time receipts."
+      },
+      {
+       "h": "List operating expenses",
+       "x": "Include management and reserves even if the owner shows none."
+      },
+      {
+       "h": "Check what is not there",
+       "x": "Scan for interest, principal, depreciation and owner draws, and remove any you find."
+      }
+     ]
+    }
    ],
-   "terms": ["noi","egi","vacancy","replacement-reserves","operating-expenses","debt-service","depreciation","triple-net"],
+   "terms": [
+    "noi",
+    "egi",
+    "vacancy",
+    "replacement-reserves",
+    "operating-expenses",
+    "debt-service",
+    "depreciation",
+    "triple-net"
+   ],
    "quiz": [
-    {"q":"A property has gross potential rent of $500,000, vacancy and credit loss of 6%, other income of $10,000, operating expenses of $170,000 and reserves of $10,000. What is net operating income?","choices":["$330,000","$300,000","$310,000","$290,000"],"answer":1,"why":"Rent of $500,000 less $30,000 of vacancy plus $10,000 of other income is $480,000. Less $170,000 and $10,000 leaves $300,000. The $310,000 answer forgets reserves."},
-    {"q":"An owner's statement shows net operating income of $180,000 after deducting $60,000 of mortgage interest. What is the property's net operating income?","choices":["$120,000","$180,000","$240,000"],"answer":2,"why":"Interest is a cost of the loan, so it does not belong above the line. Add it back: $180,000 plus $60,000 is $240,000. Leaving it in would count the debt once in income and again in the coverage ratio."},
-    {"q":"Why does a bank count replacement reserves when the owner spent nothing on the roof this year?","choices":["Because the roof wears out a little every year and someone will pay for it","Because regulators set a required reserve amount","Because reserves are a kind of debt service"],"answer":0,"why":"Reserves spread a large, certain, occasional cost over the years it builds up. No regulation sets the amount. Each bank chooses its own in policy."},
-    {"q":"A property company's tax return shows a loss of $10,000 after $70,000 of depreciation and $90,000 of interest. What did the building earn before its loan?","choices":["A loss of $10,000","$60,000","$80,000","$150,000"],"answer":3,"why":"Add back depreciation and interest: a loss of $10,000 plus $70,000 plus $90,000 is $150,000. A tax loss on a property often sits on top of healthy operating income."}
+    {
+     "q": "A property has gross potential rent of $500,000, vacancy and credit loss of 6%, other income of $10,000, operating expenses of $170,000 and reserves of $10,000. What is net operating income?",
+     "choices": [
+      "$330,000",
+      "$300,000",
+      "$310,000",
+      "$290,000"
+     ],
+     "answer": 1,
+     "why": "Rent of $500,000 less $30,000 of vacancy plus $10,000 of other income is $480,000. Less $170,000 and $10,000 leaves $300,000. The $310,000 answer forgets reserves."
+    },
+    {
+     "q": "An owner's statement shows net operating income of $180,000 after deducting $60,000 of mortgage interest. What is the property's net operating income?",
+     "choices": [
+      "$120,000",
+      "$180,000",
+      "$240,000"
+     ],
+     "answer": 2,
+     "why": "Interest is a cost of the loan, so it does not belong above the line. Add it back: $180,000 plus $60,000 is $240,000. Leaving it in would count the debt once in income and again in the coverage ratio."
+    },
+    {
+     "q": "Why does a bank count replacement reserves when the owner spent nothing on the roof this year?",
+     "choices": [
+      "Because the roof wears out a little every year and someone will pay for it",
+      "Because regulators set a required reserve amount",
+      "Because reserves are a kind of debt service"
+     ],
+     "answer": 0,
+     "why": "Reserves spread a large, certain, occasional cost over the years it builds up. No regulation sets the amount. Each bank chooses its own in policy."
+    },
+    {
+     "q": "A property company's tax return shows a loss of $10,000 after $70,000 of depreciation and $90,000 of interest. What did the building earn before its loan?",
+     "choices": [
+      "A loss of $10,000",
+      "$60,000",
+      "$80,000",
+      "$150,000"
+     ],
+     "answer": 3,
+     "why": "Add back depreciation and interest: a loss of $10,000 plus $70,000 plus $90,000 is $150,000. A tax loss on a property often sits on top of healthy operating income."
+    }
    ],
    "practice": "On paper, bridge the case's property company from net income to net operating income for FY2023 and FY2024, using the case file. Then build the bank's NOI from gross rent of {{propco.underwritten.grossRent|usd}} and confirm you reach {{propco.underwritten.noi|usd}}.",
    "deeper": []
@@ -131,29 +1592,338 @@
    "id": "m14-l5",
    "big": "A property is worth its net operating income divided by a cap rate, the yearly return buyers demand. Because the cap rate is on the bottom, a small rise in it takes a large bite out of value.",
    "blocks": [
-    {"t":"p","x":"Buyers of income property are buying a stream of income. So they price a building the way you might price a bond: by the yearly return it pays on the price. That return is the [[cap-rate|capitalization rate]], or cap rate. If a building earns $100,000 a year and sells for $1,250,000, the buyer earns 8% a year on the price before any loan. The cap rate is 8%."},
-    {"t":"viz","kind":"formula","title":"Value from income","cap":"The case, on the bank's net operating income and the appraisal's cap rate","parts":[{"h":"Net operating income","x":"What the building earns in a year before its loan","v":191602,"fmt":"usd","tone":"a"},{"h":"Cap rate","x":"The return buyers require for this kind of building","v":0.0725,"fmt":"pct2","op":"÷","tone":"c"}],"result":{"h":"Value","x":"What a buyer would pay for that income","v":2642786,"fmt":"usd"}},
-    {"t":"p","x":"The same formula runs three ways. Divide [[noi|net operating income]] (NOI) by a cap rate and you get value. Divide it by a sale price and you get the cap rate that sale happened at. Multiply a price by a cap rate and you get the income the buyer expects. Appraisers use the middle version on recent sales to find cap rates, then the first version to value the building in front of them. That method is the [[income-approach|income approach]]."},
-    {"t":"calc","title":"Turn income into value","x":"Start on the case, then move the cap rate","inputs":[{"id":"noi","label":"Net operating income","v":191602,"fmt":"usd","min":120000,"max":300000,"step":1000},{"id":"cap","label":"Cap rate","v":0.0725,"fmt":"pct2","min":0.05,"max":0.1,"step":0.0025},{"id":"loan","label":"Loan amount","v":1600000,"fmt":"usd"}],"outs":[{"id":"value","label":"Value","f":"noi / cap","fmt":"usd","key":true,"expect":2642786},{"label":"Value per sq ft, on 42,000 sq ft","f":"value / 42000","fmt":"usd2","expect":62.92},{"label":"Loan to value","f":"loan / value","fmt":"pct","expect":0.6054,"test":{"op":"<=","v":0.75,"pass":"Inside a 75% policy limit","fail":"Above a 75% policy limit"}}]},
-    {"t":"h","x":"A small change in the rate, a large change in value"},
-    {"t":"viz","kind":"line","title":"The case's building at different cap rates","cap":"The same income of $191,602 at every point. Only the rate moves","fmt":"usdm","xname":"Cap rate","x":["6.0%","6.5%","7.0%","7.5%","8.0%","8.5%","9.0%"],"series":[{"name":"Value","tone":"a","vals":[3193367,2947723,2737171,2554693,2395025,2254141,2128911]}],"ref":{"v":2650000,"label":"Appraised value"}},
-    {"t":"p","x":"Move the cap rate from 7.25% to 8.25%, one point, and the value falls from {{propco.underwritten.valueAtCap|usd}} to $2,322,448. That is a drop of 12% with no change at all in the rent. The lower the cap rate you start from, the worse this gets: one point added to a 5% cap rate cuts value by 17%."},
-    {"t":"h","x":"Value is the bottom of loan to value"},
-    {"t":"p","x":"[[ltv|Loan to value]], or LTV, is the loan divided by the value of the property. It tells you how far value can fall before the building is worth less than the debt. The case asks for {{request.cre.amount|usd}} against an appraised value of {{propco.property.appraised|usd}}."},
-    {"t":"viz","kind":"formula","title":"Loan to value","cap":"The case, on the appraised value. The owners keep a cushion of about 40%","parts":[{"h":"Loan","x":"The amount requested","v":1600000,"fmt":"usd","tone":"d"},{"h":"Value","x":"The October 2026 appraisal","v":2650000,"fmt":"usd","op":"÷","tone":"b"}],"result":{"h":"Loan to value","x":"Share of the value that is borrowed","v":0.6038,"fmt":"pct"}},
-    {"t":"viz","kind":"bars","title":"Loan to value on the case's $1,600,000 loan as cap rates rise","cap":"Value here is the bank's income of $191,602 at each cap rate. The loan reaches 75% at a cap rate near 9%","fmt":"pct","ref":{"v":0.75,"label":"A 75% policy limit"},"items":[{"label":"Cap rate in the appraisal","v":0.6054,"note":"7.25%","tone":"b"},{"label":"Half a point higher","v":0.6472,"note":"7.75%","tone":"b"},{"label":"One point higher","v":0.6889,"note":"8.25%","tone":"b"},{"label":"Two points higher","v":0.7724,"note":"9.25%","tone":"bad"}]},
-    {"t":"h","x":"What moves cap rates"},
-    {"t":"viz","kind":"compare","title":"What moves a cap rate","cap":"A cap rate is a price for risk. More risk or dearer money means buyers want a higher return","cols":[{"h":"Pushes cap rates down","x":"Value goes up","tone":"a","items":["Lower interest rates","Strong tenants on long leases","Rents expected to grow","A location and type many buyers want","Plenty of lenders and buyers"]},{"h":"Pushes cap rates up","x":"Value goes down","tone":"d","items":["Higher interest rates","Weak tenants or leases ending soon","Flat or falling rents","An unusual building or a thin market","Lenders and buyers pulling back"]}]},
-    {"t":"p","x":"Interest rates matter most, because a buyer can always put money in Treasury bonds instead. As of December 9, 2026, the 10 year [[treasury-yield|Treasury yield]] was 4.92%, and rates were rising. Buyers want a return above that for the work and risk of owning a building, and they want more when the income is less certain. Every cap rate in this course is an example, not a market quote. Real ones come from the [[appraisal]] and from recent sales."},
-    {"t":"callout","kind":"watch","h":"A cap rate is only as good as the income under it","x":"Juniper Court is offered at $4,000,000. On the seller's NOI of $279,780 that is a 7.0% cap rate. On the bank's NOI of $250,000 it is 6.25%. Same building, same price. When someone quotes a cap rate, ask whose income is on top, and whether it includes management and reserves."},
-    {"t":"steps","items":[{"h":"Find the appraiser's cap rate and its support","x":"Read which sales it came from and how similar those buildings are."},{"h":"Apply it to your own NOI","x":"The bank's income over the appraiser's rate is a check on the appraised value."},{"h":"Stress it","x":"Add a point and recompute value and loan to value."},{"h":"Say how much room there is","x":"State the cap rate at which the loan would reach the bank's limit."}]}
+    {
+     "t": "p",
+     "x": "Buyers of income property are buying a stream of income. So they price a building the way you might price a bond: by the yearly return it pays on the price. That return is the [[cap-rate|capitalization rate]], or cap rate. If a building earns $100,000 a year and sells for $1,250,000, the buyer earns 8% a year on the price before any loan. The cap rate is 8%."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Value from income",
+     "cap": "The case, on the bank's net operating income and the appraisal's cap rate",
+     "parts": [
+      {
+       "h": "Net operating income",
+       "x": "What the building earns in a year before its loan",
+       "v": 191602,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "Cap rate",
+       "x": "The return buyers require for this kind of building",
+       "v": 0.0725,
+       "fmt": "pct2",
+       "op": "÷",
+       "tone": "c"
+      }
+     ],
+     "result": {
+      "h": "Value",
+      "x": "What a buyer would pay for that income",
+      "v": 2642786,
+      "fmt": "usd"
+     }
+    },
+    {
+     "t": "p",
+     "x": "The same formula runs three ways. Divide [[noi|net operating income]] (NOI) by a cap rate and you get value. Divide it by a sale price and you get the cap rate that sale happened at. Multiply a price by a cap rate and you get the income the buyer expects. Appraisers use the middle version on recent sales to find cap rates, then the first version to value the building in front of them. That method is the [[income-approach|income approach]]."
+    },
+    {
+     "t": "calc",
+     "title": "Turn income into value",
+     "x": "Start on the case, then move the cap rate",
+     "inputs": [
+      {
+       "id": "noi",
+       "label": "Net operating income",
+       "v": 191602,
+       "fmt": "usd",
+       "min": 120000,
+       "max": 300000,
+       "step": 1000
+      },
+      {
+       "id": "cap",
+       "label": "Cap rate",
+       "v": 0.0725,
+       "fmt": "pct2",
+       "min": 0.05,
+       "max": 0.1,
+       "step": 0.0025
+      },
+      {
+       "id": "loan",
+       "label": "Loan amount",
+       "v": 1600000,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "value",
+       "label": "Value",
+       "f": "noi / cap",
+       "fmt": "usd",
+       "key": true,
+       "expect": 2642786
+      },
+      {
+       "label": "Value per sq ft, on 42,000 sq ft",
+       "f": "value / 42000",
+       "fmt": "usd2",
+       "expect": 62.92
+      },
+      {
+       "label": "Loan to value",
+       "f": "loan / value",
+       "fmt": "pct",
+       "expect": 0.6054,
+       "test": {
+        "op": "<=",
+        "v": 0.75,
+        "pass": "Inside a 75% policy limit",
+        "fail": "Above a 75% policy limit"
+       }
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "A small change in the rate, a large change in value"
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "The case's building at different cap rates",
+     "cap": "The same income of $191,602 at every point. Only the rate moves",
+     "fmt": "usdm",
+     "xname": "Cap rate",
+     "x": [
+      "6.0%",
+      "6.5%",
+      "7.0%",
+      "7.5%",
+      "8.0%",
+      "8.5%",
+      "9.0%"
+     ],
+     "series": [
+      {
+       "name": "Value",
+       "tone": "a",
+       "vals": [
+        3193367,
+        2947723,
+        2737171,
+        2554693,
+        2395025,
+        2254141,
+        2128911
+       ]
+      }
+     ],
+     "ref": {
+      "v": 2650000,
+      "label": "Appraised value"
+     }
+    },
+    {
+     "t": "p",
+     "x": "Move the cap rate from 7.25% to 8.25%, one point, and the value falls from {{propco.underwritten.valueAtCap|usd}} to $2,322,448. That is a drop of 12% with no change at all in the rent. The lower the cap rate you start from, the worse this gets: one point added to a 5% cap rate cuts value by 17%."
+    },
+    {
+     "t": "h",
+     "x": "Value is the bottom of loan to value"
+    },
+    {
+     "t": "p",
+     "x": "[[ltv|Loan to value]], or LTV, is the loan divided by the value of the property. It tells you how far value can fall before the building is worth less than the debt. The case asks for {{request.cre.amount|usd}} against an appraised value of {{propco.property.appraised|usd}}."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Loan to value",
+     "cap": "The case, on the appraised value. The owners keep a cushion of about 40%",
+     "parts": [
+      {
+       "h": "Loan",
+       "x": "The amount requested",
+       "v": 1600000,
+       "fmt": "usd",
+       "tone": "d"
+      },
+      {
+       "h": "Value",
+       "x": "The October 2026 appraisal",
+       "v": 2650000,
+       "fmt": "usd",
+       "op": "÷",
+       "tone": "b"
+      }
+     ],
+     "result": {
+      "h": "Loan to value",
+      "x": "Share of the value that is borrowed",
+      "v": 0.6038,
+      "fmt": "pct"
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Loan to value on the case's $1,600,000 loan as cap rates rise",
+     "cap": "Value here is the bank's income of $191,602 at each cap rate. The loan reaches 75% at a cap rate near 9%",
+     "fmt": "pct",
+     "ref": {
+      "v": 0.75,
+      "label": "A 75% policy limit"
+     },
+     "items": [
+      {
+       "label": "Cap rate in the appraisal",
+       "v": 0.6054,
+       "note": "7.25%",
+       "tone": "b"
+      },
+      {
+       "label": "Half a point higher",
+       "v": 0.6472,
+       "note": "7.75%",
+       "tone": "b"
+      },
+      {
+       "label": "One point higher",
+       "v": 0.6889,
+       "note": "8.25%",
+       "tone": "b"
+      },
+      {
+       "label": "Two points higher",
+       "v": 0.7724,
+       "note": "9.25%",
+       "tone": "bad"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What moves cap rates"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What moves a cap rate",
+     "cap": "A cap rate is a price for risk. More risk or dearer money means buyers want a higher return",
+     "cols": [
+      {
+       "h": "Pushes cap rates down",
+       "x": "Value goes up",
+       "tone": "a",
+       "items": [
+        "Lower interest rates",
+        "Strong tenants on long leases",
+        "Rents expected to grow",
+        "A location and type many buyers want",
+        "Plenty of lenders and buyers"
+       ]
+      },
+      {
+       "h": "Pushes cap rates up",
+       "x": "Value goes down",
+       "tone": "d",
+       "items": [
+        "Higher interest rates",
+        "Weak tenants or leases ending soon",
+        "Flat or falling rents",
+        "An unusual building or a thin market",
+        "Lenders and buyers pulling back"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Interest rates matter most, because a buyer can always put money in Treasury bonds instead. As of December 9, 2026, the 10 year [[treasury-yield|Treasury yield]] was 4.92%, and rates were rising. Buyers want a return above that for the work and risk of owning a building, and they want more when the income is less certain. Every cap rate in this course is an example, not a market quote. Real ones come from the [[appraisal]] and from recent sales."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A cap rate is only as good as the income under it",
+     "x": "Juniper Court is offered at $4,000,000. On the seller's NOI of $279,780 that is a 7.0% cap rate. On the bank's NOI of $250,000 it is 6.25%. Same building, same price. When someone quotes a cap rate, ask whose income is on top, and whether it includes management and reserves."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Find the appraiser's cap rate and its support",
+       "x": "Read which sales it came from and how similar those buildings are."
+      },
+      {
+       "h": "Apply it to your own NOI",
+       "x": "The bank's income over the appraiser's rate is a check on the appraised value."
+      },
+      {
+       "h": "Stress it",
+       "x": "Add a point and recompute value and loan to value."
+      },
+      {
+       "h": "Say how much room there is",
+       "x": "State the cap rate at which the loan would reach the bank's limit."
+      }
+     ]
+    }
    ],
-   "terms": ["cap-rate","noi","ltv","income-approach","treasury-yield","appraisal"],
+   "terms": [
+    "cap-rate",
+    "noi",
+    "ltv",
+    "income-approach",
+    "treasury-yield",
+    "appraisal"
+   ],
    "quiz": [
-    {"q":"A building has net operating income of $150,000, and similar buildings sell at a 7.5% cap rate. What is it worth?","choices":["$1,125,000","$2,000,000","$11,250,000"],"answer":1,"why":"Divide income by the rate: $150,000 divided by 0.075 is $2,000,000. The $1,125,000 answer multiplies $150,000 by 7.5 instead of dividing by 7.5%. It looks like a price, which is why you check the direction of the formula."},
-    {"q":"A building sold for $3,200,000 and earns net operating income of $208,000. What cap rate did it sell at?","choices":["6.5%","15.4%","5.6%"],"answer":0,"why":"Income divided by price: $208,000 divided by $3,200,000 is 6.5%. The 15.4 figure is price divided by income, which is the number of years of income the buyer paid."},
-    {"q":"Net operating income stays at $300,000 while the cap rate rises from 6% to 7%. What happens to value?","choices":["It falls about 1%","It rises about 14%","It falls about 14%","It does not change"],"answer":2,"why":"At 6% the value is $5,000,000. At 7% it is about $4,286,000, a drop of about 14%. One point on the rate is not one percent of value, because the rate sits on the bottom of the fraction."},
-    {"q":"A broker says a property is priced at a 7% cap rate. The income behind that figure has no management fee and no reserves. On the bank's income, the cap rate at that price would be:","choices":["Higher than 7%","The same","Lower than 7%"],"answer":2,"why":"The bank's income is lower, and a lower income over the same price is a lower cap rate. The price is richer than the quoted rate makes it sound."}
+    {
+     "q": "A building has net operating income of $150,000, and similar buildings sell at a 7.5% cap rate. What is it worth?",
+     "choices": [
+      "$1,125,000",
+      "$2,000,000",
+      "$11,250,000"
+     ],
+     "answer": 1,
+     "why": "Divide income by the rate: $150,000 divided by 0.075 is $2,000,000. The $1,125,000 answer multiplies $150,000 by 7.5 instead of dividing by 7.5%. It looks like a price, which is why you check the direction of the formula."
+    },
+    {
+     "q": "A building sold for $3,200,000 and earns net operating income of $208,000. What cap rate did it sell at?",
+     "choices": [
+      "6.5%",
+      "15.4%",
+      "5.6%"
+     ],
+     "answer": 0,
+     "why": "Income divided by price: $208,000 divided by $3,200,000 is 6.5%. The 15.4 figure is price divided by income, which is the number of years of income the buyer paid."
+    },
+    {
+     "q": "Net operating income stays at $300,000 while the cap rate rises from 6% to 7%. What happens to value?",
+     "choices": [
+      "It falls about 1%",
+      "It rises about 14%",
+      "It falls about 14%",
+      "It does not change"
+     ],
+     "answer": 2,
+     "why": "At 6% the value is $5,000,000. At 7% it is about $4,286,000, a drop of about 14%. One point on the rate is not one percent of value, because the rate sits on the bottom of the fraction."
+    },
+    {
+     "q": "A broker says a property is priced at a 7% cap rate. The income behind that figure has no management fee and no reserves. On the bank's income, the cap rate at that price would be:",
+     "choices": [
+      "Higher than 7%",
+      "The same",
+      "Lower than 7%"
+     ],
+     "answer": 2,
+     "why": "The bank's income is lower, and a lower income over the same price is a lower cap rate. The price is richer than the quoted rate makes it sound."
+    }
    ],
    "practice": "Using the case's underwritten NOI of {{propco.underwritten.noi|usd}}, compute value at cap rates of 6.75%, 7.25% and 7.75% on paper, and the loan to value on {{request.cre.amount|usd}} at each. Then find the cap rate at which loan to value reaches 75%.",
    "deeper": []
@@ -162,71 +1932,775 @@
    "id": "m14-l6",
    "big": "A bank sizes a property loan three ways: against value, against the payment the income can carry, and against income alone. The loan is the smallest of the three answers.",
    "blocks": [
-    {"t":"p","x":"You now have the two numbers a property loan is built on: [[noi|net operating income]] (NOI) and value. Sizing means asking how large a loan those two numbers can support. Banks ask it three ways, because each way guards against a different mistake. Then they lend the smallest answer."},
-    {"t":"viz","kind":"bars","title":"Three ways to size the case's loan","cap":"Coverage gives the smallest answer, so it sets the limit. The $1,600,000 request fits under all three","fmt":"usd","ref":{"v":1600000,"label":"Requested"},"items":[{"label":"By loan to value","v":1987500,"note":"75% of the appraised value","tone":"b"},{"label":"By coverage","v":1807278,"note":"1.25x at 7.00% over 25 years","tone":"a"},{"label":"By debt yield","v":1916020,"note":"Income divided by a 10% minimum","tone":"c"}]},
-    {"t":"h","x":"Test one: loan to value"},
-    {"t":"p","x":"[[ltv|Loan to value]] is the loan divided by the property's value. It asks: if we had to sell this building, is there enough value to repay us? Each bank sets a maximum in its [[credit-policy|credit policy]]. In the case it is 75%, so the most the value supports is 75% of {{propco.property.appraised|usd}}, or {{propco.underwritten.maxByLtv|usd}}. Its weakness is that value is an opinion, and it leans on a cap rate that can move."},
-    {"t":"h","x":"Test two: debt service coverage"},
-    {"t":"viz","kind":"formula","title":"Coverage on a property","cap":"The case at 7.00% over 25 years","parts":[{"h":"Net operating income","x":"The bank's figure","v":191602,"fmt":"usd","tone":"a"},{"h":"Debt service","x":"Twelve payments of $11,308.47","v":135702,"fmt":"usd","op":"÷","tone":"d"}],"result":{"h":"Coverage","x":"Income for each dollar of payments","v":1.41,"fmt":"x"}},
-    {"t":"p","x":"The [[dscr|debt service coverage ratio]] (DSCR) is NOI divided by the yearly loan payments, called [[debt-service|debt service]]. To size with it, run it backward. Divide NOI by the minimum coverage to get the largest yearly payment the property can carry. Then ask what loan that payment would repay at the loan's rate and [[amortization]]. For the case, {{propco.underwritten.noi|usd}} divided by 1.25 allows payments of $153,282 a year. At 7.00% over 25 years, that repays a loan of {{propco.underwritten.maxByDscr|usd}}."},
-    {"t":"h","x":"Test three: debt yield"},
-    {"t":"viz","kind":"formula","title":"Debt yield","cap":"The case. No interest rate, no amortization and no cap rate appear in this ratio","parts":[{"h":"Net operating income","x":"The bank's figure","v":191602,"fmt":"usd","tone":"a"},{"h":"Loan amount","x":"The amount requested","v":1600000,"fmt":"usd","op":"÷","tone":"d"}],"result":{"h":"Debt yield","x":"The bank's return on its loan if it owned the building","v":0.1198,"fmt":"pct"}},
-    {"t":"p","x":"[[debt-yield|Debt yield]] is NOI divided by the loan. It is the plainest of the three. A low rate or a long amortization can make coverage look fine on a loan that is too big, and a low cap rate can do the same to loan to value. Debt yield ignores all of that. Many lenders want 9% or 10% or more. At a 10% minimum, the case's income supports {{propco.underwritten.noi|usd}} divided by 0.10, or {{propco.underwritten.maxByDebtYield|usd}}."},
-    {"t":"viz","kind":"compare","title":"What each test protects against","cap":"Each has a blind spot that the other two cover","cols":[{"h":"Loan to value","x":"Loan ÷ value","tone":"b","items":["Guards the sale of the collateral","Weak when values are inflated","Moves with the cap rate"]},{"h":"Coverage","x":"Income ÷ payments","tone":"a","items":["Guards the monthly payment","Weak when rates are low or amortization is long","Moves with the interest rate"]},{"h":"Debt yield","x":"Income ÷ loan","tone":"c","items":["Guards against the other two being flattered","Blind to how the loan is priced","Moves only with income"]}]},
-    {"t":"calc","title":"Size the loan three ways","x":"The case's building. Change the rate to see which test sets the loan","inputs":[{"id":"value","label":"Appraised value","v":2650000,"fmt":"usd","min":2000000,"max":3500000,"step":50000},{"id":"noi","label":"Net operating income","v":191602,"fmt":"usd","min":120000,"max":300000,"step":1000},{"id":"rate","label":"Interest rate","v":0.07,"fmt":"pct2","min":0.04,"max":0.1,"step":0.0025},{"id":"maxLtv","label":"Maximum loan to value","v":0.75,"fmt":"pct0","min":0.5,"max":0.85,"step":0.05},{"id":"minDscr","label":"Minimum coverage","v":1.25,"fmt":"x","min":1.1,"max":1.5,"step":0.05},{"id":"minDy","label":"Minimum debt yield","v":0.1,"fmt":"pct0","min":0.07,"max":0.13,"step":0.01}],"outs":[{"id":"byLtv","label":"Largest loan by loan to value","f":"value * maxLtv","fmt":"usd","expect":1987500},{"id":"byDscr","label":"Largest loan by coverage, 25 year amortization","f":"pv(rate, 12, 300, noi / minDscr / 12)","fmt":"usd","expect":1807278},{"id":"byDy","label":"Largest loan by debt yield","f":"noi / minDy","fmt":"usd","expect":1916020},{"id":"most","label":"The smallest of the three","f":"min(byLtv, byDscr, byDy)","fmt":"usd","key":true,"expect":1807278},{"label":"Room above the $1,600,000 request","f":"most - 1600000","fmt":"usd","expect":207278,"test":{"op":">=","v":0,"pass":"The request fits all three tests","fail":"The request is too large for at least one test"}}]},
-    {"t":"p","x":"Lower the rate to 5% and coverage stops being the limit: debt yield takes over. That is why lenders added the third test in years when money was cheap. Raise the rate to 9% and coverage cuts the loan to about $1,522,000, below the request, while the other two do not move."},
-    {"t":"callout","kind":"key","h":"Value can say yes when income says no","x":"On Juniper Court, the 24 unit example, the tests sit further apart: $3,000,000 by value, $2,500,000 by debt yield and $2,358,115 by coverage. A loan at 75% of that building's value would have coverage of 0.98x. The payments would be more than the income. Use the calculator below to try it."},
-    {"t":"widget","name":"cre"},
-    {"t":"h","x":"The supervisory limits"},
-    {"t":"table","head":["Loan category","Supervisory loan to value limit"],"note":"From the interagency real estate lending guidelines, in force as of December 2026.","rows":[["Raw land","65%"],["Land development","75%"],["Construction: commercial, multifamily and other nonresidential","80%"],["Construction: 1 to 4 family residential","85%"],["Improved property","85%"],["Owner-occupied 1 to 4 family home","No limit, with credit enhancement at 90% or more"]]},
-    {"t":"callout","kind":"law","h":"Limits on the bank, above its own policy","x":"Regulators set [[supervisory-ltv|supervisory loan to value limits]] by type of loan. A finished, income-producing building such as the case's is improved property, with a limit of 85%. A bank may make loans above the limits, but it must track them. In total they may not exceed 100% of the bank's total capital, and the part that is not 1 to 4 family residential may not exceed 30%. A bank's own policy limits, like the 75% here, are normally tighter."},
-    {"t":"viz","kind":"scale","title":"Where the case's loan to value falls","cap":"Two lines to know: the bank's own limit and the regulators' limit for improved property","min":0.4,"max":1,"fmt":"pct0","zones":[{"to":0.75,"label":"Inside a 75% policy limit","tone":"good"},{"to":0.85,"label":"Above policy, inside the supervisory limit","tone":"warn"},{"to":1,"label":"Above the supervisory limit","tone":"bad"}],"marks":[{"v":0.6038,"label":"The case, 60.4%"}]},
-    {"t":"steps","items":[{"h":"Compute all three","x":"Loan to value on the appraised value. Coverage and debt yield on the bank's NOI."},{"h":"Back into the largest loan under each","x":"Use the policy maximum or minimum for each test."},{"h":"Take the smallest","x":"Name the test that set it. That test is where the loan is tightest."},{"h":"Check the supervisory limit","x":"Find the loan category and confirm the loan to value is under its limit."}]}
+    {
+     "t": "p",
+     "x": "You now have the two numbers a property loan is built on: [[noi|net operating income]] (NOI) and value. Sizing means asking how large a loan those two numbers can support. Banks ask it three ways, because each way guards against a different mistake. Then they lend the smallest answer."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Three ways to size the case's loan",
+     "cap": "Coverage gives the smallest answer, so it sets the limit. The $1,600,000 request fits under all three",
+     "fmt": "usd",
+     "ref": {
+      "v": 1600000,
+      "label": "Requested"
+     },
+     "items": [
+      {
+       "label": "By loan to value",
+       "v": 1987500,
+       "note": "75% of the appraised value",
+       "tone": "b"
+      },
+      {
+       "label": "By coverage",
+       "v": 1807278,
+       "note": "1.25x at 7.00% over 25 years",
+       "tone": "a"
+      },
+      {
+       "label": "By debt yield",
+       "v": 1916020,
+       "note": "Income divided by a 10% minimum",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Test one: loan to value"
+    },
+    {
+     "t": "p",
+     "x": "[[ltv|Loan to value]] is the loan divided by the property's value. It asks: if we had to sell this building, is there enough value to repay us? Each bank sets a maximum in its [[credit-policy|credit policy]]. In the case it is 75%, so the most the value supports is 75% of {{propco.property.appraised|usd}}, or {{propco.underwritten.maxByLtv|usd}}. Its weakness is that value is an opinion, and it leans on a cap rate that can move."
+    },
+    {
+     "t": "h",
+     "x": "Test two: debt service coverage"
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Coverage on a property",
+     "cap": "The case at 7.00% over 25 years",
+     "parts": [
+      {
+       "h": "Net operating income",
+       "x": "The bank's figure",
+       "v": 191602,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "Debt service",
+       "x": "Twelve payments of $11,308.47",
+       "v": 135702,
+       "fmt": "usd",
+       "op": "÷",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "Coverage",
+      "x": "Income for each dollar of payments",
+      "v": 1.41,
+      "fmt": "x"
+     }
+    },
+    {
+     "t": "p",
+     "x": "The [[dscr|debt service coverage ratio]] (DSCR) is NOI divided by the yearly loan payments, called [[debt-service|debt service]]. To size with it, run it backward. Divide NOI by the minimum coverage to get the largest yearly payment the property can carry. Then ask what loan that payment would repay at the loan's rate and [[amortization]]. For the case, {{propco.underwritten.noi|usd}} divided by 1.25 allows payments of $153,282 a year. At 7.00% over 25 years, that repays a loan of {{propco.underwritten.maxByDscr|usd}}."
+    },
+    {
+     "t": "h",
+     "x": "Test three: debt yield"
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Debt yield",
+     "cap": "The case. No interest rate, no amortization and no cap rate appear in this ratio",
+     "parts": [
+      {
+       "h": "Net operating income",
+       "x": "The bank's figure",
+       "v": 191602,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "Loan amount",
+       "x": "The amount requested",
+       "v": 1600000,
+       "fmt": "usd",
+       "op": "÷",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "Debt yield",
+      "x": "The bank's return on its loan if it owned the building",
+      "v": 0.1198,
+      "fmt": "pct"
+     }
+    },
+    {
+     "t": "p",
+     "x": "[[debt-yield|Debt yield]] is NOI divided by the loan. It is the plainest of the three. A low rate or a long amortization can make coverage look fine on a loan that is too big, and a low cap rate can do the same to loan to value. Debt yield ignores all of that. Many lenders want 9% or 10% or more. At a 10% minimum, the case's income supports {{propco.underwritten.noi|usd}} divided by 0.10, or {{propco.underwritten.maxByDebtYield|usd}}."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "What each test protects against",
+     "cap": "Each has a blind spot that the other two cover",
+     "cols": [
+      {
+       "h": "Loan to value",
+       "x": "Loan ÷ value",
+       "tone": "b",
+       "items": [
+        "Guards the sale of the collateral",
+        "Weak when values are inflated",
+        "Moves with the cap rate"
+       ]
+      },
+      {
+       "h": "Coverage",
+       "x": "Income ÷ payments",
+       "tone": "a",
+       "items": [
+        "Guards the monthly payment",
+        "Weak when rates are low or amortization is long",
+        "Moves with the interest rate"
+       ]
+      },
+      {
+       "h": "Debt yield",
+       "x": "Income ÷ loan",
+       "tone": "c",
+       "items": [
+        "Guards against the other two being flattered",
+        "Blind to how the loan is priced",
+        "Moves only with income"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Size the loan three ways",
+     "x": "The case's building. Change the rate to see which test sets the loan",
+     "inputs": [
+      {
+       "id": "value",
+       "label": "Appraised value",
+       "v": 2650000,
+       "fmt": "usd",
+       "min": 2000000,
+       "max": 3500000,
+       "step": 50000
+      },
+      {
+       "id": "noi",
+       "label": "Net operating income",
+       "v": 191602,
+       "fmt": "usd",
+       "min": 120000,
+       "max": 300000,
+       "step": 1000
+      },
+      {
+       "id": "rate",
+       "label": "Interest rate",
+       "v": 0.07,
+       "fmt": "pct2",
+       "min": 0.04,
+       "max": 0.1,
+       "step": 0.0025
+      },
+      {
+       "id": "maxLtv",
+       "label": "Maximum loan to value",
+       "v": 0.75,
+       "fmt": "pct0",
+       "min": 0.5,
+       "max": 0.85,
+       "step": 0.05
+      },
+      {
+       "id": "minDscr",
+       "label": "Minimum coverage",
+       "v": 1.25,
+       "fmt": "x",
+       "min": 1.1,
+       "max": 1.5,
+       "step": 0.05
+      },
+      {
+       "id": "minDy",
+       "label": "Minimum debt yield",
+       "v": 0.1,
+       "fmt": "pct0",
+       "min": 0.07,
+       "max": 0.13,
+       "step": 0.01
+      }
+     ],
+     "outs": [
+      {
+       "id": "byLtv",
+       "label": "Largest loan by loan to value",
+       "f": "value * maxLtv",
+       "fmt": "usd",
+       "expect": 1987500
+      },
+      {
+       "id": "byDscr",
+       "label": "Largest loan by coverage, 25 year amortization",
+       "f": "pv(rate, 12, 300, noi / minDscr / 12)",
+       "fmt": "usd",
+       "expect": 1807278
+      },
+      {
+       "id": "byDy",
+       "label": "Largest loan by debt yield",
+       "f": "noi / minDy",
+       "fmt": "usd",
+       "expect": 1916020
+      },
+      {
+       "id": "most",
+       "label": "The smallest of the three",
+       "f": "min(byLtv, byDscr, byDy)",
+       "fmt": "usd",
+       "key": true,
+       "expect": 1807278
+      },
+      {
+       "label": "Room above the $1,600,000 request",
+       "f": "most - 1600000",
+       "fmt": "usd",
+       "expect": 207278,
+       "test": {
+        "op": ">=",
+        "v": 0,
+        "pass": "The request fits all three tests",
+        "fail": "The request is too large for at least one test"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Lower the rate to 5% and coverage stops being the limit: debt yield takes over. That is why lenders added the third test in years when money was cheap. Raise the rate to 9% and coverage cuts the loan to about $1,522,000, below the request, while the other two do not move."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Value can say yes when income says no",
+     "x": "On Juniper Court, the 24 unit example, the tests sit further apart: $3,000,000 by value, $2,500,000 by debt yield and $2,358,115 by coverage. A loan at 75% of that building's value would have coverage of 0.98x. The payments would be more than the income. Use the calculator below to try it."
+    },
+    {
+     "t": "widget",
+     "name": "cre"
+    },
+    {
+     "t": "h",
+     "x": "The supervisory limits"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Loan category",
+      "Supervisory loan to value limit"
+     ],
+     "note": "From the interagency real estate lending guidelines, in force as of December 2026.",
+     "rows": [
+      [
+       "Raw land",
+       "65%"
+      ],
+      [
+       "Land development",
+       "75%"
+      ],
+      [
+       "Construction: commercial, multifamily and other nonresidential",
+       "80%"
+      ],
+      [
+       "Construction: 1 to 4 family residential",
+       "85%"
+      ],
+      [
+       "Improved property",
+       "85%"
+      ],
+      [
+       "Owner-occupied 1 to 4 family home",
+       "No limit, with credit enhancement at 90% or more"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Limits on the bank, above its own policy",
+     "x": "Regulators set [[supervisory-ltv|supervisory loan to value limits]] by type of loan. A finished, income-producing building such as the case's is improved property, with a limit of 85%. A bank may make loans above the limits, but it must track them. In total they may not exceed 100% of the bank's total capital, and the part that is not 1 to 4 family residential may not exceed 30%. A bank's own policy limits, like the 75% here, are normally tighter."
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "Where the case's loan to value falls",
+     "cap": "Two lines to know: the bank's own limit and the regulators' limit for improved property",
+     "min": 0.4,
+     "max": 1,
+     "fmt": "pct0",
+     "zones": [
+      {
+       "to": 0.75,
+       "label": "Inside a 75% policy limit",
+       "tone": "good"
+      },
+      {
+       "to": 0.85,
+       "label": "Above policy, inside the supervisory limit",
+       "tone": "warn"
+      },
+      {
+       "to": 1,
+       "label": "Above the supervisory limit",
+       "tone": "bad"
+      }
+     ],
+     "marks": [
+      {
+       "v": 0.6038,
+       "label": "The case,"
+      }
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Compute all three",
+       "x": "Loan to value on the appraised value. Coverage and debt yield on the bank's NOI."
+      },
+      {
+       "h": "Back into the largest loan under each",
+       "x": "Use the policy maximum or minimum for each test."
+      },
+      {
+       "h": "Take the smallest",
+       "x": "Name the test that set it. That test is where the loan is tightest."
+      },
+      {
+       "h": "Check the supervisory limit",
+       "x": "Find the loan category and confirm the loan to value is under its limit."
+      }
+     ]
+    }
    ],
-   "terms": ["ltv","dscr","debt-yield","noi","debt-service","amortization","credit-policy","supervisory-ltv"],
+   "terms": [
+    "ltv",
+    "dscr",
+    "debt-yield",
+    "noi",
+    "debt-service",
+    "amortization",
+    "credit-policy",
+    "supervisory-ltv"
+   ],
    "quiz": [
-    {"q":"A property is appraised at $2,000,000 with net operating income of $140,000. Policy is 75% loan to value, 1.25x coverage and a 10% debt yield. At the quoted rate, coverage supports $1,597,000. What is the largest loan?","choices":["$1,597,000","$1,500,000","$1,400,000"],"answer":2,"why":"Loan to value allows $1,500,000. Debt yield allows $140,000 divided by 0.10, or $1,400,000. Coverage allows $1,597,000. The loan is the smallest of the three. Here a low rate made coverage generous, and debt yield caught it."},
-    {"q":"Net operating income is $240,000 and the loan requested is $3,000,000. What is the debt yield, and does it meet a 9% minimum?","choices":["8.0%, no","12.5%, yes","8.0%, yes"],"answer":0,"why":"Income divided by loan: $240,000 divided by $3,000,000 is 8.0%, below the 9% minimum. The 12.5 figure is the loan divided by the income, upside down."},
-    {"q":"A lender offers a lower rate and a 30 year amortization in place of 25. Which test now allows a bigger loan?","choices":["Loan to value","Debt yield","Coverage","None of them"],"answer":2,"why":"Only coverage uses the payment, and a lower rate with a longer schedule shrinks the payment. Loan to value and debt yield do not change, which is exactly why they are kept beside coverage."},
-    {"q":"A bank makes a loan on a finished office building at 88% of value. What follows under the supervisory limits?","choices":["The loan is illegal","The loan is above the 85% limit for improved property, so it is tracked and counts toward the caps on such loans","Nothing, because office buildings have no limit"],"answer":1,"why":"The limits are not a ban. A bank may exceed them, but those loans are tracked and capped in total against the bank's capital. Most banks stop well short through their own policy."},
-    {"q":"On the case, coverage supports $1,807,278 and the request is $1,600,000. If the owners asked for $1,900,000 instead, which tests would the loan fail?","choices":["Loan to value only","Coverage only","Coverage and debt yield","All three"],"answer":1,"why":"Loan to value allows $1,987,500 and debt yield allows $1,916,020, so $1,900,000 passes both. It is above the $1,807,278 that coverage allows, so coverage alone fails."}
+    {
+     "q": "A property is appraised at $2,000,000 with net operating income of $140,000. Policy is 75% loan to value, 1.25x coverage and a 10% debt yield. At the quoted rate, coverage supports $1,597,000. What is the largest loan?",
+     "choices": [
+      "$1,597,000",
+      "$1,500,000",
+      "$1,400,000"
+     ],
+     "answer": 2,
+     "why": "Loan to value allows $1,500,000. Debt yield allows $140,000 divided by 0.10, or $1,400,000. Coverage allows $1,597,000. The loan is the smallest of the three. Here a low rate made coverage generous, and debt yield caught it."
+    },
+    {
+     "q": "Net operating income is $240,000 and the loan requested is $3,000,000. What is the debt yield, and does it meet a 9% minimum?",
+     "choices": [
+      "8.0%, no",
+      "12.5%, yes",
+      "8.0%, yes"
+     ],
+     "answer": 0,
+     "why": "Income divided by loan: $240,000 divided by $3,000,000 is 8.0%, below the 9% minimum. The 12.5 figure is the loan divided by the income, upside down."
+    },
+    {
+     "q": "A lender offers a lower rate and a 30 year amortization in place of 25. Which test now allows a bigger loan?",
+     "choices": [
+      "Loan to value",
+      "Debt yield",
+      "Coverage",
+      "None of them"
+     ],
+     "answer": 2,
+     "why": "Only coverage uses the payment, and a lower rate with a longer schedule shrinks the payment. Loan to value and debt yield do not change, which is exactly why they are kept beside coverage."
+    },
+    {
+     "q": "A bank makes a loan on a finished office building at 88% of value. What follows under the supervisory limits?",
+     "choices": [
+      "The loan is illegal",
+      "The loan is above the 85% limit for improved property, so it is tracked and counts toward the caps on such loans",
+      "Nothing, because office buildings have no limit"
+     ],
+     "answer": 1,
+     "why": "The limits are not a ban. A bank may exceed them, but those loans are tracked and capped in total against the bank's capital. Most banks stop well short through their own policy."
+    },
+    {
+     "q": "On the case, coverage supports $1,807,278 and the request is $1,600,000. If the owners asked for $1,900,000 instead, which tests would the loan fail?",
+     "choices": [
+      "Loan to value only",
+      "Coverage only",
+      "Coverage and debt yield",
+      "All three"
+     ],
+     "answer": 1,
+     "why": "Loan to value allows $1,987,500 and debt yield allows $1,916,020, so $1,900,000 passes both. It is above the $1,807,278 that coverage allows, so coverage alone fails."
+    }
    ],
    "practice": "Size a loan on Juniper Court on paper: value $4,000,000, NOI $250,000, limits of 75%, 1.25x and 10%. For coverage, use the fact that each $1,000,000 borrowed at 7.00% over 25 years costs $84,814 a year. Which test sets the loan, and what loan to value does that give?",
    "deeper": [
-    {"label":"12 CFR Part 365, real estate lending standards","url":"https://www.ecfr.gov/current/title-12/part-365","x":"The supervisory loan to value limits are in Appendix A"}
+    {
+     "label": "12 CFR Part 365, real estate lending standards",
+     "url": "https://www.ecfr.gov/current/title-12/part-365",
+     "x": "The supervisory loan to value limits are in Appendix A"
+    }
    ]
   },
   {
    "id": "m14-l7",
    "big": "The borrower's income figure describes the property under this owner in a good year. The bank's figure describes it under any owner in an ordinary year. The bank lends on its own.",
    "blocks": [
-    {"t":"p","x":"Every sizing test in the last lesson started from [[noi|net operating income]] (NOI). So the most valuable thing an analyst does on a property loan is decide what NOI to use. The owner's number is not dishonest. It answers a different question: what did I make? The bank asks what this building would make for whoever holds it, the bank included, in a year that is not special. That figure is called underwritten NOI."},
-    {"t":"viz","kind":"waterfall","title":"From the seller's number to the bank's","cap":"Example: Juniper Court. Five adjustments take $29,780 off, about 11%","fmt":"usd","items":[{"label":"Seller's net operating income","v":279780,"kind":"start"},{"label":"Vacancy raised to a 5% floor","v":4080,"kind":"sub"},{"label":"Taxes and insurance reset","v":10500,"kind":"sub"},{"label":"One-time repair removed","v":12000,"kind":"add"},{"label":"Management fee at 5%","v":20000,"kind":"sub"},{"label":"Reserves at $300 a unit","v":7200,"kind":"sub"},{"label":"Bank's net operating income","v":250000,"kind":"total"}]},
-    {"t":"h","x":"The vacancy floor"},
-    {"t":"p","x":"A building that is full today will not be full every year of a ten year loan. So banks set a floor under [[vacancy|vacancy and credit loss]]: the bank uses the highest of the property's actual vacancy, the vacancy in its market, and a minimum from policy. A common minimum is 5%, and many banks set it higher for retail, office and hotels. Juniper Court ran 4% last year, so the bank uses 5%. The case's building is leased to one related tenant through 2035, and the bank still takes 5% of the rent, {{propco.underwritten.vacancy|usd}}."},
-    {"t":"h","x":"Management and reserves, even when the owner reports none"},
-    {"t":"p","x":"Owners who manage their own buildings show no management fee. The bank adds one anyway, at what a hired manager would charge. If the owner dies, tires of the work or defaults, someone will be paid to collect rent and call the plumber. Typical fees run from about 3% of [[egi|effective gross income]] for a simple single-tenant building to 5% or more for apartments. [[replacement-reserves|Replacement reserves]] follow the same logic: a set amount per unit or per square foot each year for the roof, paving and equipment, whether or not the owner spent it."},
-    {"t":"table","head":["Adjustment","Juniper Court, 24 units","The case, 42,000 sq ft"],"note":"Rates are examples of common practice. Each bank sets its own in policy, often by property type.","rows":[["Vacancy and credit loss","5% of potential rent: $20,400","5% of rent: $11,400"],["Management fee","5% of income: $20,000","3% of income: $6,498"],["Replacement reserves","$300 a unit: $7,200","$0.25 a sq ft: $10,500"]]},
-    {"t":"h","x":"Market rent versus contract rent"},
-    {"t":"p","x":"Contract rent is what the lease says. Market rent is what the space would fetch if leased today. When a tenant pays more than market, the extra lasts only until the lease ends, so a careful bank underwrites the lower of the two for leases that end during the loan. The retail strip example shows it. Its drugstore pays $20.00 a square foot under a 2014 lease. Space that size now rents for about $16.00 in this example."},
-    {"t":"viz","kind":"bars","title":"Example: the drugstore's rent at Cedar Crossing","cap":"$48,000 a year of today's income is above market and ends with the lease in 2028","fmt":"usd","items":[{"label":"Contract rent","v":240000,"note":"$20.00 a sq ft on 12,000 sq ft","tone":"b"},{"label":"Market rent","v":192000,"note":"$16.00 a sq ft on 12,000 sq ft","tone":"c"}]},
-    {"t":"callout","kind":"watch","h":"Related-party rent","x":"In an [[owner-occupied|owner-occupied]] deal the owners set the rent themselves. They can set it high to make the property company look strong, or low to help the business. Compare the case's {{propco.property.rentPerSqft|usd2}} a square foot with the market rent in the appraisal. If contract rent is well above market, value the building and size the loan on market rent."},
-    {"t":"h","x":"The bank's number against the borrower's"},
-    {"t":"viz","kind":"cols","title":"Two properties, two versions of income","cap":"The bank's figure is 11% lower on the apartments and 13% lower on the case's plant","fmt":"usd","cats":["Juniper Court, example","The case's plant"],"series":[{"name":"Owner's figure","tone":"a","vals":[279780,220000]},{"name":"Bank's figure","tone":"b","vals":[250000,191602]}]},
-    {"t":"p","x":"The gap matters because every test multiplies it. On the case, the owners' {{propco.fy2025.noi|usd}} becomes {{propco.underwritten.noi|usd}} once the bank takes out vacancy of {{propco.underwritten.vacancy|usd}}, a management fee of {{propco.underwritten.management|usd}} and reserves of {{propco.underwritten.reserves|usd}}. [[dscr|Coverage]] on the new payments falls from 1.62x to {{propco.underwritten.dscr|x}}."},
-    {"t":"calc","title":"What the haircut does to value and to the loan","x":"Example: Juniper Court at a 6.25% cap rate, with the loan sized at 1.25x coverage","inputs":[{"id":"owner","label":"Seller's net operating income","v":279780,"fmt":"usd"},{"id":"bank","label":"Bank's net operating income","v":250000,"fmt":"usd","min":200000,"max":280000,"step":1000},{"id":"cap","label":"Cap rate","v":0.0625,"fmt":"pct2","min":0.05,"max":0.08,"step":0.0025}],"outs":[{"id":"v1","label":"Value on the seller's figure","f":"owner / cap","fmt":"usd","expect":4476480},{"id":"v2","label":"Value on the bank's figure","f":"bank / cap","fmt":"usd","expect":4000000},{"label":"Value that disappears","f":"v1 - v2","fmt":"usd","expect":476480},{"id":"l1","label":"Loan by coverage on the seller's figure","f":"pv(0.07, 12, 300, owner / 1.25 / 12)","fmt":"usd","expect":2639014},{"id":"l2","label":"Loan by coverage on the bank's figure","f":"pv(0.07, 12, 300, bank / 1.25 / 12)","fmt":"usd","expect":2358115},{"label":"Loan the bank does not make","f":"l1 - l2","fmt":"usd","key":true,"expect":280899}]},
-    {"t":"steps","items":[{"h":"Start from the normalized statement","x":"Lesson 3's version, with one-time items out and taxes and insurance reset."},{"h":"Apply the vacancy floor","x":"Use the highest of actual, market and policy."},{"h":"Add management and reserves","x":"At policy rates, whatever the owner reports."},{"h":"Mark rents to market","x":"For leases ending in the loan term, use the lower of contract and market rent."},{"h":"Show both numbers in the memo","x":"The owner's figure, the bank's figure and a line for each difference, so the [[credit-memo|credit memo]] reader can follow the bridge."}]}
+    {
+     "t": "p",
+     "x": "Every sizing test in the last lesson started from [[noi|net operating income]] (NOI). So the most valuable thing an analyst does on a property loan is decide what NOI to use. The owner's number is not dishonest. It answers a different question: what did I make? The bank asks what this building would make for whoever holds it, the bank included, in a year that is not special. That figure is called underwritten NOI."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "From the seller's number to the bank's",
+     "cap": "Example: Juniper Court. Five adjustments take $29,780 off, about 11%",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Seller's net operating income",
+       "v": 279780,
+       "kind": "start"
+      },
+      {
+       "label": "Vacancy raised to a 5% floor",
+       "v": 4080,
+       "kind": "sub"
+      },
+      {
+       "label": "Taxes and insurance reset",
+       "v": 10500,
+       "kind": "sub"
+      },
+      {
+       "label": "One-time repair removed",
+       "v": 12000,
+       "kind": "add"
+      },
+      {
+       "label": "Management fee at 5%",
+       "v": 20000,
+       "kind": "sub"
+      },
+      {
+       "label": "Reserves at $300 a unit",
+       "v": 7200,
+       "kind": "sub"
+      },
+      {
+       "label": "Bank's net operating income",
+       "v": 250000,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The vacancy floor"
+    },
+    {
+     "t": "p",
+     "x": "A building that is full today will not be full every year of a ten year loan. So banks set a floor under [[vacancy|vacancy and credit loss]]: the bank uses the highest of the property's actual vacancy, the vacancy in its market, and a minimum from policy. A common minimum is 5%, and many banks set it higher for retail, office and hotels. Juniper Court ran 4% last year, so the bank uses 5%. The case's building is leased to one related tenant through 2035, and the bank still takes 5% of the rent, {{propco.underwritten.vacancy|usd}}."
+    },
+    {
+     "t": "h",
+     "x": "Management and reserves, even when the owner reports none"
+    },
+    {
+     "t": "p",
+     "x": "Owners who manage their own buildings show no management fee. The bank adds one anyway, at what a hired manager would charge. If the owner dies, tires of the work or defaults, someone will be paid to collect rent and call the plumber. Typical fees run from about 3% of [[egi|effective gross income]] for a simple single-tenant building to 5% or more for apartments. [[replacement-reserves|Replacement reserves]] follow the same logic: a set amount per unit or per square foot each year for the roof, paving and equipment, whether or not the owner spent it."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Adjustment",
+      "Juniper Court, 24 units",
+      "The case, 42,000 sq ft"
+     ],
+     "note": "Rates are examples of common practice. Each bank sets its own in policy, often by property type.",
+     "rows": [
+      [
+       "Vacancy and credit loss",
+       "5% of potential rent: $20,400",
+       "5% of rent: $11,400"
+      ],
+      [
+       "Management fee",
+       "5% of income: $20,000",
+       "3% of income: $6,498"
+      ],
+      [
+       "Replacement reserves",
+       "$300 a unit: $7,200",
+       "$0.25 a sq ft: $10,500"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Market rent versus contract rent"
+    },
+    {
+     "t": "p",
+     "x": "Contract rent is what the lease says. Market rent is what the space would fetch if leased today. When a tenant pays more than market, the extra lasts only until the lease ends, so a careful bank underwrites the lower of the two for leases that end during the loan. The retail strip example shows it. Its drugstore pays $20.00 a square foot under a 2014 lease. Space that size now rents for about $16.00 in this example."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Example: the drugstore's rent at Cedar Crossing",
+     "cap": "$48,000 a year of today's income is above market and ends with the lease in 2028",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Contract rent",
+       "v": 240000,
+       "note": "$20.00 a sq ft on 12,000 sq ft",
+       "tone": "b"
+      },
+      {
+       "label": "Market rent",
+       "v": 192000,
+       "note": "$16.00 a sq ft on 12,000 sq ft",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Related-party rent",
+     "x": "In an [[owner-occupied|owner-occupied]] deal the owners set the rent themselves. They can set it high to make the property company look strong, or low to help the business. Compare the case's {{propco.property.rentPerSqft|usd2}} a square foot with the market rent in the appraisal. If contract rent is well above market, value the building and size the loan on market rent."
+    },
+    {
+     "t": "h",
+     "x": "The bank's number against the borrower's"
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Two properties, two versions of income",
+     "cap": "The bank's figure is 11% lower on the apartments and 13% lower on the case's plant",
+     "fmt": "usd",
+     "cats": [
+      "Juniper Court, example",
+      "The case's plant"
+     ],
+     "series": [
+      {
+       "name": "Owner's figure",
+       "tone": "a",
+       "vals": [
+        279780,
+        220000
+       ]
+      },
+      {
+       "name": "Bank's figure",
+       "tone": "b",
+       "vals": [
+        250000,
+        191602
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The gap matters because every test multiplies it. On the case, the owners' {{propco.fy2025.noi|usd}} becomes {{propco.underwritten.noi|usd}} once the bank takes out vacancy of {{propco.underwritten.vacancy|usd}}, a management fee of {{propco.underwritten.management|usd}} and reserves of {{propco.underwritten.reserves|usd}}. [[dscr|Coverage]] on the new payments falls from 1.62x to {{propco.underwritten.dscr|x}}."
+    },
+    {
+     "t": "calc",
+     "title": "What the haircut does to value and to the loan",
+     "x": "Example: Juniper Court at a 6.25% cap rate, with the loan sized at 1.25x coverage",
+     "inputs": [
+      {
+       "id": "owner",
+       "label": "Seller's net operating income",
+       "v": 279780,
+       "fmt": "usd"
+      },
+      {
+       "id": "bank",
+       "label": "Bank's net operating income",
+       "v": 250000,
+       "fmt": "usd",
+       "min": 200000,
+       "max": 280000,
+       "step": 1000
+      },
+      {
+       "id": "cap",
+       "label": "Cap rate",
+       "v": 0.0625,
+       "fmt": "pct2",
+       "min": 0.05,
+       "max": 0.08,
+       "step": 0.0025
+      }
+     ],
+     "outs": [
+      {
+       "id": "v1",
+       "label": "Value on the seller's figure",
+       "f": "owner / cap",
+       "fmt": "usd",
+       "expect": 4476480
+      },
+      {
+       "id": "v2",
+       "label": "Value on the bank's figure",
+       "f": "bank / cap",
+       "fmt": "usd",
+       "expect": 4000000
+      },
+      {
+       "label": "Value that disappears",
+       "f": "v1 - v2",
+       "fmt": "usd",
+       "expect": 476480
+      },
+      {
+       "id": "l1",
+       "label": "Loan by coverage on the seller's figure",
+       "f": "pv(0.07, 12, 300, owner / 1.25 / 12)",
+       "fmt": "usd",
+       "expect": 2639014
+      },
+      {
+       "id": "l2",
+       "label": "Loan by coverage on the bank's figure",
+       "f": "pv(0.07, 12, 300, bank / 1.25 / 12)",
+       "fmt": "usd",
+       "expect": 2358115
+      },
+      {
+       "label": "Loan the bank does not make",
+       "f": "l1 - l2",
+       "fmt": "usd",
+       "key": true,
+       "expect": 280899
+      }
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Start from the normalized statement",
+       "x": "Lesson 3's version, with one-time items out and taxes and insurance reset."
+      },
+      {
+       "h": "Apply the vacancy floor",
+       "x": "Use the highest of actual, market and policy."
+      },
+      {
+       "h": "Add management and reserves",
+       "x": "At policy rates, whatever the owner reports."
+      },
+      {
+       "h": "Mark rents to market",
+       "x": "For leases ending in the loan term, use the lower of contract and market rent."
+      },
+      {
+       "h": "Show both numbers in the memo",
+       "x": "The owner's figure, the bank's figure and a line for each difference, so the [[credit-memo|credit memo]] reader can follow the bridge."
+      }
+     ]
+    }
    ],
-   "terms": ["noi","vacancy","egi","replacement-reserves","owner-occupied","dscr","credit-memo"],
+   "terms": [
+    "noi",
+    "vacancy",
+    "egi",
+    "replacement-reserves",
+    "owner-occupied",
+    "dscr",
+    "credit-memo"
+   ],
    "quiz": [
-    {"q":"An owner reports rent of $300,000, actual vacancy of 2%, no management fee, no reserves, and other expenses of $90,000. The bank uses a 5% vacancy floor, a 4% management fee on income after vacancy, and reserves of $9,000. What is the bank's net operating income?","choices":["$204,000","$186,000","$174,600","$183,600"],"answer":2,"why":"Income after 5% vacancy is $285,000. The fee is 4% of that, $11,400. So $285,000 less $90,000, $11,400 and $9,000 is $174,600. The $204,000 answer is the owner's own figure."},
-    {"q":"A building has been fully occupied for ten years. Why does the bank still deduct vacancy?","choices":["Because the loan lasts for years and no building stays full forever","Because the rent roll is probably wrong","Because a regulation sets a 5% deduction"],"answer":0,"why":"The allowance covers the years ahead, not the years behind. No rule sets the figure. Each bank picks its floor in policy."},
-    {"q":"A tenant pays $30 a square foot on a lease ending in 18 months. Similar space now leases for $24. The loan term is 10 years. Which rent belongs in underwritten income for that space?","choices":["$30, because it is in a signed lease","$24, because the higher rent ends early in the loan","$27, the average"],"answer":1,"why":"The signed lease protects the $30 for only 18 months of a 10 year loan. After that the space earns what the market pays, so the bank lends on $24."},
-    {"q":"The bank's net operating income is $20,000 below the owner's. At a 7% cap rate, how much value is that?","choices":["$20,000","$140,000","About $286,000"],"answer":2,"why":"Divide by the cap rate: $20,000 divided by 0.07 is about $286,000. Small differences in income become large differences in value, which is why the adjustments are worth arguing over."}
+    {
+     "q": "An owner reports rent of $300,000, actual vacancy of 2%, no management fee, no reserves, and other expenses of $90,000. The bank uses a 5% vacancy floor, a 4% management fee on income after vacancy, and reserves of $9,000. What is the bank's net operating income?",
+     "choices": [
+      "$204,000",
+      "$186,000",
+      "$174,600",
+      "$183,600"
+     ],
+     "answer": 2,
+     "why": "Income after 5% vacancy is $285,000. The fee is 4% of that, $11,400. So $285,000 less $90,000, $11,400 and $9,000 is $174,600. The $204,000 answer is the owner's own figure."
+    },
+    {
+     "q": "A building has been fully occupied for ten years. Why does the bank still deduct vacancy?",
+     "choices": [
+      "Because the loan lasts for years and no building stays full forever",
+      "Because the rent roll is probably wrong",
+      "Because a regulation sets a 5% deduction"
+     ],
+     "answer": 0,
+     "why": "The allowance covers the years ahead, not the years behind. No rule sets the figure. Each bank picks its floor in policy."
+    },
+    {
+     "q": "A tenant pays $30 a square foot on a lease ending in 18 months. Similar space now leases for $24. The loan term is 10 years. Which rent belongs in underwritten income for that space?",
+     "choices": [
+      "$30, because it is in a signed lease",
+      "$24, because the higher rent ends early in the loan",
+      "$27, the average"
+     ],
+     "answer": 1,
+     "why": "The signed lease protects the $30 for only 18 months of a 10 year loan. After that the space earns what the market pays, so the bank lends on $24."
+    },
+    {
+     "q": "The bank's net operating income is $20,000 below the owner's. At a 7% cap rate, how much value is that?",
+     "choices": [
+      "$20,000",
+      "$140,000",
+      "About $286,000"
+     ],
+     "answer": 2,
+     "why": "Divide by the cap rate: $20,000 divided by 0.07 is about $286,000. Small differences in income become large differences in value, which is why the adjustments are worth arguing over."
+    }
    ],
    "practice": "Take the case's FY2025 property figures from the case file: rent of {{propco.fy2025.rent|usd}} and expenses of {{propco.fy2025.expenses|usd}}. On paper, apply a 5% vacancy allowance, a 3% management fee on income after vacancy, and reserves of $0.25 on {{propco.property.sqft|num}} square feet. Then change the vacancy floor to 10% and see what NOI and coverage on {{propco.underwritten.debtService|usd}} become.",
    "deeper": [
-    {"label":"OCC Comptroller's Handbook index","url":"https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html","x":"The Commercial Real Estate Lending booklet describes how examiners look at income assumptions"}
+    {
+     "label": "OCC Comptroller's Handbook index",
+     "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html",
+     "x": "The Commercial Real Estate Lending booklet describes how examiners look at income assumptions"
+    }
    ]
   }
  ]

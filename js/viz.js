@@ -89,7 +89,7 @@ const draw = {
   scale(s) {
     const span = s.max - s.min; let prev = s.min;
     const zones = s.zones.map((z, i) => { const w = ((z.to - prev) / span) * 100; prev = z.to; return h('div', { class: `zone ${tone(z.tone, i)}`, style: { flex: `0 0 calc(${w}% - 2px)` } }, h('span', null, z.label)); });
-    const marks = (s.marks || []).map((m) => h('div', { class: 'mark', style: { left: `${Math.min(100, Math.max(0, ((m.v - s.min) / span) * 100))}%` } }, `${m.label} ${fmt(m.v, s.fmt || 'num2')}`));
+    const marks = (s.marks || []).map((m) => { const at = Math.min(100, Math.max(0, ((m.v - s.min) / span) * 100)); return h('div', { class: 'mark' + (at > 80 ? ' mark-end' : at < 20 ? ' mark-start' : ''), style: { left: `${at}%` } }, `${m.label} ${fmt(m.v, s.fmt || 'num2')}`); }); // labels near an end hang inward so they stay on the card
     return [h('div', { class: 'scale' }, marks, h('div', { class: 'zones' }, zones)), h('div', { class: 'scale-ends' }, h('span', null, fmt(s.min, s.fmt || 'num2')), h('span', null, fmt(s.max, s.fmt || 'num2')))];
   },
 
