@@ -41,7 +41,8 @@ function paintNav() {
 function shell() {
   const nav = h('nav', { class: 'nav', 'aria-label': 'Main' });
   const side = h('aside', { class: 'side', id: 'side' }, h('a', { class: 'brand', href: '#/', 'aria-label': S.brand + ' home', html: LOGO }), schoolTabs(), nav,
-    h('div', { class: 'side-foot' }, h('div', { class: 'syncline', id: 'syncline' }), h('button', { class: 'btn btn-sm', type: 'button', id: 'themebtn', onclick: () => { const dark = document.documentElement.dataset.theme === 'dark'; store.setTheme(dark ? 'light' : 'dark'); } }, 'Switch theme')));
+    h('div', { class: 'side-foot' }, h('div', { class: 'syncline', id: 'syncline' }), h('button', { class: 'btn btn-sm', type: 'button', id: 'themebtn', onclick: () => { const dark = document.documentElement.dataset.theme === 'dark'; store.setTheme(dark ? 'light' : 'dark'); } }, 'Switch theme'),
+      h('a', { class: 'oss small', href: 'https://github.com/nathantkus/credit-school', target: '_blank', rel: 'noopener' }, 'Free and open source on GitHub')));
   const close = () => { side.classList.remove('open'); const s = document.querySelector('.scrim'); if (s) s.remove(); };
   const top = h('header', { class: 'topbar' }, h('a', { class: 'brand', href: '#/', 'aria-label': S.brand + ' home', html: LOGO }), h('button', { class: 'btn btn-sm', type: 'button', 'aria-controls': 'side', onclick: () => { side.classList.add('open'); document.body.append(h('button', { class: 'scrim', 'aria-label': 'Close menu', onclick: close })); } }, 'Menu'), schoolTabs());
   side.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });

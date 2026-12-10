@@ -2,7 +2,7 @@
 
 # Kiminai School
 
-Three visual courses in one site, for people building a software company:
+Free, open-source visual courses in one site, for anyone who wants to understand lending, software or AI, and especially for people building a company at the meeting point of the three:
 
 - **Credit**: commercial credit underwriting, from how a bank makes money to writing a full credit memo. 33 modules, 207 lessons, one fictional borrower (Larkfield Packaging) all the way through
 - **Software**: how software is built, run, scaled and trusted, from what happens when you click to passing a bank's security review. 19 modules, 92 lessons
@@ -10,7 +10,7 @@ Three visual courses in one site, for people building a software company:
 
 Every lesson is built from figures, a worked example or simulator, and a quiz. The Software and AI schools share one fictional company, Quillbay, at three sizes.
 
-Live at https://nathantkus.github.io/credit-school/
+**Start learning: https://nathantkus.github.io/credit-school/** (no sign-up, nothing to install)
 
 It is a plain static site. There is no build step and no server.
 
@@ -30,6 +30,14 @@ python3 -m http.server 4210
 ```
 
 Then open http://localhost:4210
+
+## Host your own copy
+
+1. Fork this repository on GitHub
+2. In your fork, open **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`
+3. Your copy is live at `https://<your-username>.github.io/credit-school/` a minute later
+
+To make it yours, change the name in `content/schools.json` and swap the logo (`js/logo.js`, `assets/favicon.svg`) and the title and preview tags in `index.html`. Please don't run a copy under the Kiminai name or logo (see [TRADEMARKS.md](TRADEMARKS.md)). You can also cut a school down, add lessons, or translate it: `docs/AUTHORING.md` explains how lessons are written, and `node tools/validate.mjs` checks your changes.
 
 ## Progress and learning together
 
@@ -55,3 +63,14 @@ What is shared: your name, which lessons you finished and your quiz scores. Note
 ## A note on accuracy
 
 This is study material, not legal, tax, accounting, lending, security or engineering advice. Regulations, program rules, tax forms, rates, model names and prices change, and in AI they change within weeks. Facts that depend on a date say so, and were checked in December 2026. The borrower, the example company, their people and every example are fictional.
+
+## Found a mistake? Want to help?
+
+Open an issue at https://github.com/nathantkus/credit-school/issues with the lesson name and what looks wrong. If you can, link a source. Pull requests are welcome too: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+- **Code** (`js/`, `css/`, `tools/`, `index.html`): [MIT](LICENSE)
+- **Lessons and research** (`content/`, `docs/`): [CC BY 4.0](LICENSE-CONTENT.md). Use, share and adapt them, even commercially, as long as you credit Kiminai School and link back here
+- **The Kiminai name and logo** are not part of either license: [TRADEMARKS.md](TRADEMARKS.md)
+- **Fonts**: DM Sans and Figtree, SIL Open Font License
