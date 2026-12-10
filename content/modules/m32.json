@@ -1,0 +1,2002 @@
+{
+ "id": "m32",
+ "viz": {
+  "kind": "flow",
+  "title": "What a bank needs before it relies on outside credit work",
+  "cap": "Six lessons, in the order a bank would ask the questions",
+  "nodes": [
+   {
+    "h": "Why use outside help",
+    "x": "Capacity, turnaround, cost, skill",
+    "tone": "n"
+   },
+   {
+    "h": "What stays with the bank",
+    "x": "The decision and the accountability",
+    "tone": "d"
+   },
+   {
+    "h": "Vetting the vendor",
+    "x": "Due diligence, contract, security",
+    "tone": "b"
+   },
+   {
+    "h": "Quality control",
+    "x": "Maker, checker, senior review",
+    "tone": "c"
+   },
+   {
+    "h": "Scoping the work",
+    "x": "Inputs, turnaround, what done means",
+    "tone": "a"
+   },
+   {
+    "h": "AI in credit work",
+    "x": "Software reads, people decide",
+    "tone": "a"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "m32-l1",
+   "big": "Loan requests arrive in waves and analysts are hired in whole people. Banks use outside underwriters to absorb the waves, speed up answers and reach skills they lack, and in exchange they take on a new risk to manage.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A [[community-bank|community bank's]] credit department is small: often a handful of analysts serving every lender in the bank. Each analyst can finish only so many files a month, and requests do not arrive evenly. When the queue grows, borrowers wait, lenders complain and deals go to a faster bank. Hiring takes months and a new [[credit-analyst|analyst]] takes a year or more to train. Outside underwriting exists to fill that gap."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Example: files arriving against in-house capacity",
+     "fmt": "num",
+     "xname": "Month",
+     "cap": "Example figures. Demand averages 31 a month against capacity of 30, yet four months overflow",
+     "cats": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug"
+     ],
+     "series": [
+      {
+       "name": "Files received",
+       "tone": "a",
+       "vals": [
+        22,
+        26,
+        35,
+        41,
+        38,
+        29,
+        24,
+        33
+       ]
+      }
+     ],
+     "ref": {
+      "v": 30,
+      "label": "Capacity of three analysts"
+     }
+    },
+    {
+     "t": "p",
+     "x": "Banks have long bought outside help for parts of the credit process: appraisals, environmental reports, field exams, independent loan review. Outside analysis and memo writing extends the same idea to the middle of the file. The work product is the one described in module 1: a [[spread]], an analysis, a [[credit-memo|credit memo]] and a recommendation."
+    },
+    {
+     "t": "h",
+     "x": "Four reasons banks give"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Why a bank sends work out",
+     "cap": "Most banks start with the first and stay for the second",
+     "cols": [
+      {
+       "h": "Capacity",
+       "tone": "a",
+       "items": [
+        "Peaks, vacations and turnover",
+        "Annual review season",
+        "Growth without a permanent hire"
+       ]
+      },
+      {
+       "h": "Turnaround",
+       "tone": "b",
+       "items": [
+        "An answer for the borrower in days, not weeks",
+        "Lenders stop waiting on credit"
+       ]
+      },
+      {
+       "h": "Cost per file",
+       "tone": "c",
+       "items": [
+        "Pay for files finished, not for idle time",
+        "No recruiting, training or extra software seats"
+       ]
+      },
+      {
+       "h": "Specialist skill",
+       "tone": "d",
+       "items": [
+        "Loan types the bank sees a few times a year",
+        "Government guaranteed, construction, agriculture"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Cost per file is the one to compute. An in-house analyst costs salary, benefits, software, training and a share of a manager's time, whether the queue is full or empty. Divide that by files finished and you have the bank's real cost for each memo. The number rises fast when volume dips, because the cost does not."
+    },
+    {
+     "t": "calc",
+     "title": "The bank's own cost per file",
+     "x": "Example figures for one in-house analyst",
+     "inputs": [
+      {
+       "id": "pay",
+       "label": "Salary",
+       "v": 85000,
+       "fmt": "usd",
+       "min": 55000,
+       "max": 130000,
+       "step": 5000
+      },
+      {
+       "id": "load",
+       "label": "Benefits and payroll taxes",
+       "v": 0.3,
+       "fmt": "pct0",
+       "min": 0.15,
+       "max": 0.45,
+       "step": 0.05
+      },
+      {
+       "id": "other",
+       "label": "Software, training and management time",
+       "v": 14500,
+       "fmt": "usd"
+      },
+      {
+       "id": "files",
+       "label": "Files finished in a year",
+       "v": 100,
+       "fmt": "num",
+       "min": 40,
+       "max": 160,
+       "step": 5
+      }
+     ],
+     "outs": [
+      {
+       "id": "total",
+       "label": "Yearly cost",
+       "f": "pay * (1 + load) + other",
+       "fmt": "usd",
+       "expect": 125000
+      },
+      {
+       "label": "Cost per file",
+       "f": "total / files",
+       "fmt": "usd",
+       "key": true,
+       "expect": 1250
+      },
+      {
+       "label": "Cost per file if volume falls by a quarter",
+       "f": "total / (files * 0.75)",
+       "fmt": "usd",
+       "expect": 1667
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A bank compares that figure with an outside fee and, more to the point, with the cost of a slow answer. The comparison is not only arithmetic. An in-house analyst knows the bank's customers, sits in on calls and may grow into a lender. Many banks keep a core team for that reason and send out overflow, renewals and specialist files."
+    },
+    {
+     "t": "h",
+     "x": "What the bank gains and what it risks"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Both sides of the trade",
+     "cap": "Every line on the right is something the bank must be able to show it controls",
+     "cols": [
+      {
+       "h": "Gains",
+       "tone": "a",
+       "items": [
+        "Steady turnaround through peaks",
+        "A fixed cost becomes a variable one",
+        "Access to specialist skill",
+        "A fresh set of eyes on its own habits"
+       ]
+      },
+      {
+       "h": "Risks",
+       "tone": "d",
+       "items": [
+        "Borrower data leaves the building",
+        "Quality depends on people the bank did not hire",
+        "The firm may not know the bank's policy",
+        "Dependence: what if the firm fails or quits",
+        "Examiners will ask how all of this is controlled"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "The trade",
+     "x": "Outsourcing moves work, not responsibility. Every gain above comes with a duty the bank keeps under [[third-party-risk|third-party risk]] guidance: to choose the firm with care, to check the work and to own the decision. The rest of this module is about how a bank does that, and so what a good outside [[underwriter]] must be ready to show."
+    },
+    {
+     "t": "h3",
+     "x": "Where outside help fits least"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A complex customer long known to the bank's own staff",
+      "A deal that changes daily and needs someone in the room",
+      "Documents the bank cannot share securely",
+      "No one inside with time to review what comes back"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "How it usually looks",
+     "x": "Common arrangements range from single overflow files, to a standing share of [[annual-review|annual reviews]], to a whole queue for one loan type. In each, the lender still owns the customer and a bank credit officer still approves. The outside analyst is one more maker in the chain described in module 1."
+    }
+   ],
+   "terms": [
+    "credit-analyst",
+    "underwriter",
+    "credit-memo",
+    "spread",
+    "annual-review",
+    "community-bank",
+    "third-party-risk"
+   ],
+   "quiz": [
+    {
+     "q": "An analyst costs a bank $120,000 a year all in and finishes 96 files. Next year volume falls to 60 files at the same cost. Cost per file moves from:",
+     "choices": [
+      "$1,250 to $2,000",
+      "$1,250 to $1,250",
+      "$800 to $500",
+      "$2,000 to $1,250"
+     ],
+     "answer": 0,
+     "why": "$120,000 divided by 96 is $1,250, and divided by 60 is $2,000. The cost is fixed, so fewer files means each one costs more. The third choice divides files by dollars."
+    },
+    {
+     "q": "In the example chart, files average 31 a month against capacity of 30. Why does the bank still have a problem?",
+     "choices": [
+      "It does not; capacity matches demand",
+      "Work cannot be stored: peak months overflow while quiet months waste capacity",
+      "Because analysts are slower in spring"
+     ],
+     "answer": 1,
+     "why": "An analyst idle in January cannot bank that time for April. Matching the average leaves the peaks uncovered, and the peaks are when borrowers wait longest."
+    },
+    {
+     "q": "Which file is the weakest candidate to send out?",
+     "choices": [
+      "An annual review of a stable borrower with complete statements",
+      "A government guaranteed acquisition, a loan type the bank sees twice a year",
+      "A fast-changing workout where the lender meets the borrower weekly and terms shift daily"
+     ],
+     "answer": 2,
+     "why": "The workout needs someone inside the conversations. The other two are well defined, and the second is a case for specialist skill."
+    },
+    {
+     "q": "A bank sends out 40% of its memos. An examiner finds weak analysis in several of them. The finding lands on:",
+     "choices": [
+      "The bank's credit function",
+      "The outside firm only",
+      "Nobody, since outsourced work is outside the exam"
+     ],
+     "answer": 0,
+     "why": "The bank is responsible for work done on its behalf. It may take the matter up with the firm, but the examiner looks to the bank."
+    }
+   ],
+   "practice": "Using the calculator's example, find how many files a year the in-house analyst must finish for cost per file to fall below $1,000. Then list three costs of a slow credit answer that never appear in that arithmetic.",
+   "deeper": [
+    {
+     "label": "Third-party risk management guide for community banks (2024)",
+     "url": "https://www.occ.gov/news-issuances/bulletins/2024/bulletin-2024-11.html",
+     "x": "How regulators expect a small bank to think about any outsourced activity"
+    }
+   ]
+  },
+  {
+   "id": "m32-l2",
+   "big": "An outside analyst prepares and recommends. The bank decides, and keeps the things that make it a bank: its policy, its approvals, its risk ratings and its customer.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Module 1 said the credit decision belongs to the bank. Here is why that line is firm and where exactly it runs. A bank's board and officers answer for every loan it makes. The regulators' guidance on [[third-party-risk|third parties]] says outside help does not reduce that responsibility. So the question is never whether the bank stays accountable. It is which tasks someone else can do while it does."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "What can be handed off and what cannot",
+     "cap": "The middle layer is the hinge: without real review, the bank has handed off the decision without saying so",
+     "top": "Stays with the bank",
+     "bottom": "Can be done outside",
+     "layers": [
+      {
+       "h": "The credit decision",
+       "x": "Approve, decline or counter, by officers with lending authority",
+       "tone": "d"
+      },
+      {
+       "h": "Credit policy and exceptions",
+       "x": "The bank writes the rules and approves each departure",
+       "tone": "d"
+      },
+      {
+       "h": "Risk rating approval",
+       "x": "The bank assigns and owns the grade",
+       "tone": "d"
+      },
+      {
+       "h": "The customer relationship",
+       "x": "The lender speaks for the bank and hears the story",
+       "tone": "d"
+      },
+      {
+       "h": "Review of the outside work",
+       "x": "A bank officer reads, questions and accepts it",
+       "tone": "c"
+      },
+      {
+       "h": "Recommendation and proposed rating",
+       "x": "The analyst's reasoned view, labelled as a recommendation",
+       "tone": "a"
+      },
+      {
+       "h": "Analysis and memo draft",
+       "x": "Cash flow, collateral, risks and structure",
+       "tone": "a"
+      },
+      {
+       "h": "Spreading and data gathering",
+       "x": "Statements and returns into the bank's format",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The top four layers are judgment exercised with the bank's authority. The bottom three are skilled preparation. The layer between them connects the two: a bank officer who reads the work with enough care to own it. Without that layer the bank has not delegated analysis. It has delegated the decision without admitting it."
+    },
+    {
+     "t": "h",
+     "x": "Recommend, do not decide"
+    },
+    {
+     "t": "p",
+     "x": "The outside analyst's product ends with a recommendation: approve as requested, approve with changes, or decline, with reasons. It proposes a [[risk-rating|risk rating]] and names every [[policy-exception|policy exception]]. All of that is input. The bank's officers may agree, change the structure, ask for more work or reach the opposite conclusion, and the file should show that they considered it."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Where the hand-offs sit",
+     "cap": "One outside step, four bank steps",
+     "nodes": [
+      {
+       "h": "Lender",
+       "x": "Takes the request and gathers documents",
+       "tone": "d"
+      },
+      {
+       "h": "Outside analyst",
+       "x": "Spreads, analyzes, drafts and recommends",
+       "tone": "a"
+      },
+      {
+       "h": "Bank credit officer",
+       "x": "Reviews, challenges, accepts or sends back",
+       "tone": "c"
+      },
+      {
+       "h": "Approver or committee",
+       "x": "Decides under lending authority",
+       "tone": "d"
+      },
+      {
+       "h": "Bank",
+       "x": "Documents, funds, monitors and rates",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Who does what on an outsourced file",
+     "cap": "The last column never changes",
+     "corner": "Task",
+     "xs": [
+      "Does the work",
+      "Reviews it",
+      "Decides",
+      "Answers to examiners"
+     ],
+     "ys": [
+      "Spread",
+      "Cash flow and collateral analysis",
+      "Risk rating",
+      "Policy exceptions",
+      "Approval",
+      "Talking with the borrower"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Analyst",
+        "tone": "a"
+       },
+       {
+        "x": "Bank officer",
+        "tone": "c"
+       },
+       "No decision here",
+       {
+        "x": "Bank",
+        "tone": "d"
+       }
+      ],
+      [
+       {
+        "x": "Analyst",
+        "tone": "a"
+       },
+       {
+        "x": "Bank officer",
+        "tone": "c"
+       },
+       "No decision here",
+       {
+        "x": "Bank",
+        "tone": "d"
+       }
+      ],
+      [
+       {
+        "x": "Analyst proposes",
+        "tone": "a"
+       },
+       {
+        "x": "Bank officer",
+        "tone": "c"
+       },
+       {
+        "x": "Bank assigns",
+        "tone": "d"
+       },
+       {
+        "x": "Bank",
+        "tone": "d"
+       }
+      ],
+      [
+       {
+        "x": "Analyst identifies",
+        "tone": "a"
+       },
+       {
+        "x": "Bank officer",
+        "tone": "c"
+       },
+       {
+        "x": "Bank approves",
+        "tone": "d"
+       },
+       {
+        "x": "Bank",
+        "tone": "d"
+       }
+      ],
+      [
+       {
+        "x": "Bank",
+        "tone": "d"
+       },
+       {
+        "x": "Bank",
+        "tone": "d"
+       },
+       {
+        "x": "Bank",
+        "tone": "d"
+       },
+       {
+        "x": "Bank",
+        "tone": "d"
+       }
+      ],
+      [
+       {
+        "x": "Bank lender",
+        "tone": "d"
+       },
+       {
+        "x": "Bank",
+        "tone": "d"
+       },
+       {
+        "x": "Bank",
+        "tone": "d"
+       },
+       {
+        "x": "Bank",
+        "tone": "d"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Lines an outside analyst does not cross",
+     "x": "Do not tell a borrower or a broker that a loan is approved, likely or declined. Do not negotiate terms. Do not waive a policy requirement or decide that an exception is acceptable. Do not sign as approver. If a lender asks you to 'just make it work', write what the numbers show and let the bank choose."
+    },
+    {
+     "t": "p",
+     "x": "Contact with the borrower is the bank's call. Many banks keep all borrower contact with the [[relationship-manager|lender]] and route the analyst's questions through them. Some allow the analyst to join a call or email a controller for documents. Either way the analyst speaks as support for the bank's lender, not as a decision maker, and anything the borrower says goes into the file."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "How the memo shows it",
+     "x": "Good outsourced memos make the roles visible. The cover names who prepared the analysis and who at the bank reviewed it. The last section is titled Recommendation, not Decision. The approval block is left for signatures by officers with [[lending-authority|lending authority]]. An examiner reading the file can see at a glance that bank officers made the call."
+    }
+   ],
+   "terms": [
+    "lending-authority",
+    "credit-policy",
+    "policy-exception",
+    "risk-rating",
+    "relationship-manager",
+    "loan-committee",
+    "third-party-risk",
+    "credit-memo"
+   ],
+   "quiz": [
+    {
+     "q": "A borrower's accountant phones the outside analyst and asks, 'Is this going to be approved?' What is the best answer?",
+     "choices": [
+      "Yes, coverage looks fine",
+      "I can't say; the bank makes the decision and your lender will be in touch",
+      "No, the collateral is short"
+     ],
+     "answer": 1,
+     "why": "Any hint about the outcome speaks for the bank without its authority, and may be wrong. The first choice tempts when the numbers are good, but the decision has not been made."
+    },
+    {
+     "q": "Your analysis shows loan to value of 82% against the bank's 75% policy. The lender says the customer is strong and asks you to leave the exception out. You:",
+     "choices": [
+      "Name the exception and any mitigants, and leave the approval to the bank",
+      "Leave it out, since the lender owns the relationship",
+      "Describe the loan to value as about 75%"
+     ],
+     "answer": 0,
+     "why": "Identifying exceptions is the analyst's job and approving them is the bank's. Hiding one takes the decision away from the people accountable for it."
+    },
+    {
+     "q": "A bank officer signs off on outside memos without reading them. Why does this fail?",
+     "choices": [
+      "It does not, if the memos are good",
+      "Because outside work must be reviewed twice",
+      "Because review is what lets the bank own the decision; without it the decision has in effect been handed off"
+     ],
+     "answer": 2,
+     "why": "The bank can rely on outside analysis only if someone inside understands and accepts it. Good memos lower the effort of review. They do not remove the need for it."
+    },
+    {
+     "q": "Which task could a bank not properly hand to an outside analyst?",
+     "choices": [
+      "Spreading three years of returns",
+      "Drafting the risks section",
+      "Assigning the risk rating of record"
+     ],
+     "answer": 2,
+     "why": "An analyst proposes a rating with reasons. The grade that goes on the bank's books is the bank's to assign and defend."
+    }
+   ],
+   "practice": "Sort these eight tasks into the stack figure: ordering the appraisal, spreading the 2025 return, proposing covenants, approving a coverage exception, calling the borrower about a missing K-1, writing the industry section, signing the commitment letter, proposing a risk rating. For each one you put on the bank's side, write one line on why.",
+   "deeper": [
+    {
+     "label": "Interagency guidance on third-party relationships (2023)",
+     "url": "https://www.occ.gov/news-issuances/bulletins/2023/bulletin-2023-17.html",
+     "x": "The source of the principle that outside help does not reduce the bank's responsibility"
+    }
+   ]
+  },
+  {
+   "id": "m32-l3",
+   "big": "Before a bank shares one borrower document, it must check the firm, sign a contract that protects its data and its rights, and keep watching. A vendor that expects those questions answers them before they are asked.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The interagency guidance on [[third-party-risk|third-party relationships]] describes a life cycle: plan, check, contract, monitor, end. The regulation module showed it as a loop. This lesson walks it from the other chair. If you are the outside firm, each stage is a list of things the bank will ask you for, and each is reasonable."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Vendor due diligence, start to finish",
+     "cap": "For a critical activity, expect every step, and expect it again each year",
+     "nodes": [
+      {
+       "h": "Scope and risk",
+       "x": "What work, what data, how critical",
+       "tone": "n"
+      },
+      {
+       "h": "Questionnaire",
+       "x": "Ownership, people, controls, finances, insurance",
+       "tone": "b"
+      },
+      {
+       "h": "Evidence",
+       "x": "Policies, test reports, sample work, references",
+       "tone": "b"
+      },
+      {
+       "h": "Risk assessment",
+       "x": "Gaps found, fixes or compensating controls agreed",
+       "tone": "c"
+      },
+      {
+       "h": "Approval",
+       "x": "At the level the bank's vendor policy requires",
+       "tone": "c"
+      },
+      {
+       "h": "Contract",
+       "x": "Signed before any data moves",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What due diligence covers"
+    },
+    {
+     "t": "table",
+     "head": [
+      "The bank wants to know",
+      "What it asks for"
+     ],
+     "rows": [
+      [
+       "Who you are",
+       "Legal entity, owners, key people, where the work is done"
+      ],
+      [
+       "Whether you are competent",
+       "Experience of the analysts, sample memos with borrower data removed, references"
+      ],
+      [
+       "Whether you will last",
+       "Financial statements, insurance certificates, time in business"
+      ],
+      [
+       "How you protect data",
+       "Written security policy, access controls, encryption, test or audit reports"
+      ],
+      [
+       "Who else is involved",
+       "Any subcontractor or software provider that touches bank data, and where"
+      ],
+      [
+       "Whether you can keep working",
+       "Business continuity and incident response plans"
+      ],
+      [
+       "Conflicts and conduct",
+       "Conflict of interest rules, background checks, confidentiality agreements with staff"
+      ]
+     ],
+     "note": "A small firm will not have everything a large one has. Banks scale the questions to the risk, and a clear, honest answer serves better than a thick binder."
+    },
+    {
+     "t": "p",
+     "x": "Two topics get the most attention for underwriting work. The first is people: who exactly will touch the file, what they know and who reviews them. The second is data. A credit file holds tax returns, Social Security numbers, bank statements and a company's full finances. The bank has a legal duty to safeguard customer information, and that duty follows the data to anyone the bank shares it with."
+    },
+    {
+     "t": "h",
+     "x": "The contract"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A services agreement, clause by clause",
+     "cap": "The three highlighted clauses are the ones a bank will not sign without",
+     "doc": "Underwriting services agreement",
+     "sub": "The clauses a bank's counsel looks for",
+     "rows": [
+      {
+       "sec": "The work"
+      },
+      {
+       "label": "Scope of services",
+       "note": "What is delivered, in what form, and what is not included"
+      },
+      {
+       "label": "Service levels",
+       "note": "Turnaround and quality measures, and what happens if they are missed"
+      },
+      {
+       "label": "The bank decides",
+       "note": "The vendor recommends; the bank makes every credit decision",
+       "hl": true
+      },
+      {
+       "sec": "The data"
+      },
+      {
+       "label": "Confidentiality",
+       "note": "Borrower data used only for the bank's work, never shared or reused",
+       "hl": true
+      },
+      {
+       "label": "Security standards",
+       "note": "How data is sent, stored, accessed and destroyed"
+      },
+      {
+       "label": "Incident notice",
+       "note": "The bank is told promptly of any breach or suspected breach"
+      },
+      {
+       "label": "Subcontractors",
+       "note": "None without the bank's consent, and bound to the same terms"
+      },
+      {
+       "sec": "The bank's rights"
+      },
+      {
+       "label": "Audit and access",
+       "note": "The bank and its regulators may review the vendor's records and controls",
+       "hl": true
+      },
+      {
+       "label": "Business continuity",
+       "note": "The vendor keeps and tests a plan to keep serving"
+      },
+      {
+       "label": "Insurance and liability",
+       "note": "Professional and cyber coverage, limits on each side's exposure"
+      },
+      {
+       "label": "Termination and return of data",
+       "note": "How either side exits and how files come back or are destroyed"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "The examiner can read over the bank's shoulder",
+     "x": "The 2023 guidance tells banks to keep, by contract, the right to audit a third party, and to make clear that the work is subject to regulatory examination. A vendor should assume that anything it does for a bank could be reviewed by the bank's auditors or examiners, and keep its records accordingly."
+    },
+    {
+     "t": "h",
+     "x": "Confidentiality and security in practice"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Files move only through the bank's portal or an encrypted channel, never personal email",
+      "Each analyst has a separate login with a second sign-in factor, and access ends the day they leave",
+      "Work stays on managed, encrypted devices, not home computers or printouts",
+      "Data is kept only as long as the contract says, then deleted, with a record of the deletion",
+      "Borrower data never goes into outside tools the bank has not approved",
+      "Any incident is reported to the bank within the time the contract sets"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Staying in business and being watched"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "A year in an approved relationship (example)",
+     "cap": "Monitoring is not a single event. The bank keeps evidence of each of these",
+     "items": [
+      {
+       "when": "Before the first file",
+       "h": "Onboarding",
+       "x": "Contract, secure access, the bank's policy and templates",
+       "tone": "d"
+      },
+      {
+       "when": "Every file",
+       "h": "Review by a bank officer",
+       "x": "Questions and corrections logged",
+       "tone": "c"
+      },
+      {
+       "when": "Monthly or quarterly",
+       "h": "Service report",
+       "x": "Volume, turnaround, error rates, open issues",
+       "tone": "b"
+      },
+      {
+       "when": "Yearly",
+       "h": "Due diligence refresh",
+       "x": "Updated financials, insurance, security evidence, continuity test",
+       "tone": "b"
+      },
+      {
+       "when": "On any change",
+       "h": "Notice to the bank",
+       "x": "New owners, key staff, subcontractors or tools",
+       "tone": "c"
+      },
+      {
+       "when": "At the end",
+       "h": "Exit",
+       "x": "Files returned or destroyed, access closed, open work handed over",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Business continuity is the question 'what if you cannot work tomorrow?' A bank that sends out half its reviews needs to know the answer. A sound plan covers loss of a key person, loss of systems and loss of the office, names backups and is tested. Banks also plan their own exit: if the vendor fails or is replaced, who finishes the open files, and where are the working papers?"
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Read it from the bank's side",
+     "x": "None of this is distrust. The bank must be able to show an examiner that it chose with care, protected its customers and kept control. A vendor that hands over a tidy package (who we are, how we work, how we protect data, how we check quality) shortens the bank's [[due-diligence|due diligence]] and earns trust before the first memo."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "As of December 2026",
+     "x": "The agencies proposed on September 15, 2026 to replace the 2023 guidance, with comments closing December 16, 2026. The stages above reflect long-standing practice. The wording banks cite, and their questionnaires, may change once a replacement is final."
+    }
+   ],
+   "terms": [
+    "third-party-risk",
+    "due-diligence",
+    "credit-policy",
+    "underwriter",
+    "credit-memo"
+   ],
+   "quiz": [
+    {
+     "q": "A bank is about to send its first file to a new underwriting firm. The contract is 'with legal, nearly done'. The lender wants to email the borrower's tax returns today. What is the right call?",
+     "choices": [
+      "Send them; the contract is nearly done",
+      "Wait until the contract is signed and secure access is set up",
+      "Send only the personal returns"
+     ],
+     "answer": 1,
+     "why": "Until the contract is signed the firm has no binding duty to protect the data, and email is not a secure channel. A day's delay is small against a customer's tax returns going out unprotected."
+    },
+    {
+     "q": "A vendor brings in a freelance spreader for busy weeks and has not told its bank clients. What is the main problem?",
+     "choices": [
+      "Freelancers are slower",
+      "The spreads may use a different template",
+      "Bank data is going to a subcontractor the bank never approved or assessed"
+     ],
+     "answer": 2,
+     "why": "The bank assessed one firm and its controls. A fourth party it does not know about is outside everything it checked, which is why contracts require consent first."
+    },
+    {
+     "q": "Which contract clause most directly helps the bank when an examiner asks how the outside firm controls its work?",
+     "choices": [
+      "Service levels",
+      "Audit and access rights",
+      "Limits on liability"
+     ],
+     "answer": 1,
+     "why": "Audit and access rights let the bank, and its regulators, look at the vendor's records and controls. Service levels measure output, not how it is controlled."
+    },
+    {
+     "q": "A two-person firm is asked for an independent security audit report it does not have. What is the best response?",
+     "choices": [
+      "Say plainly that it has none, show the controls it does run and how the bank can verify them",
+      "Leave the question blank",
+      "Send a report that belongs to its software provider and call it its own"
+     ],
+     "answer": 0,
+     "why": "Banks scale diligence to risk and can accept other evidence. They cannot accept a gap that was hidden. Passing off another company's report as your own is misrepresentation."
+    }
+   ],
+   "practice": "Write the one-page package an outside underwriting firm could hand a bank before being asked. Use six short headings (who we are, who does the work, how data is protected, how quality is checked, how we keep working in a disruption, how the relationship ends) with two lines under each. Mark any line you could not back with a document.",
+   "deeper": [
+    {
+     "label": "Interagency guidance on third-party relationships (2023)",
+     "url": "https://www.occ.gov/news-issuances/bulletins/2023/bulletin-2023-17.html",
+     "x": "Due diligence topics and contract provisions, as the agencies list them"
+    },
+    {
+     "label": "Third-party risk management guide for community banks (2024)",
+     "url": "https://www.occ.gov/news-issuances/bulletins/2024/bulletin-2024-11.html",
+     "x": "Worked examples of each life cycle stage for a small bank"
+    },
+    {
+     "label": "Agencies' September 2026 proposal",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20260911a.htm",
+     "x": "The proposal to rescind and replace the 2023 guidance"
+    }
+   ]
+  },
+  {
+   "id": "m32-l4",
+   "big": "No analyst is right every time, so good work is built in layers: the maker ties each figure to its source, a checker re-ticks key numbers, a senior reads for judgment, and every error is logged and learned from.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A [[credit-memo|credit memo]] holds hundreds of numbers and dozens of judgments. One transposed digit in debt service can turn a pass into a fail. A bank that relies on outside work needs to know how errors are caught before they reach its approver. The answer banks expect is the one they use themselves: separate the person who makes from the person who checks."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Layers before a memo is relied on",
+     "cap": "Each layer looks for a different kind of mistake",
+     "nodes": [
+      {
+       "h": "Maker",
+       "x": "Spreads, analyzes, drafts, and ties each figure to its source",
+       "tone": "a"
+      },
+      {
+       "h": "Checker",
+       "x": "A second person re-ticks key numbers against the documents",
+       "tone": "b"
+      },
+      {
+       "h": "Senior review",
+       "x": "Reads for judgment: is the conclusion supported",
+       "tone": "c"
+      },
+      {
+       "h": "Delivery",
+       "x": "To the bank, with open questions listed",
+       "tone": "n"
+      },
+      {
+       "h": "Bank review",
+       "x": "The bank officer's own read, the final layer",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Maker and checker"
+    },
+    {
+     "t": "p",
+     "x": "The maker's first duty is a source check: every figure in the [[spread]] carries the document, page and line it came from. The checker does not redo the file. They take the numbers that drive the decision (revenue, net income, depreciation, interest, debt balances, [[distributions]], the debt service build) and trace each one back to paper. Then they run the tie-outs from the spreading module."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A checker's tie-out sheet",
+     "cap": "The highlighted tests catch errors nobody thought to look for",
+     "fmt": "usd",
+     "doc": "Tie-out sheet: Larkfield Packaging, FY2025",
+     "sub": "Ticked by a second person before the analysis is trusted",
+     "rows": [
+      {
+       "sec": "Traced to the tax return"
+      },
+      {
+       "label": "Revenue",
+       "v": 8900000,
+       "note": "Agrees to the return"
+      },
+      {
+       "label": "Net income",
+       "v": 549630,
+       "note": "Agrees to the return"
+      },
+      {
+       "label": "Depreciation",
+       "v": 260000,
+       "note": "Agrees to the depreciation schedule"
+      },
+      {
+       "label": "Interest expense",
+       "v": 79000,
+       "note": "Agrees to the return"
+      },
+      {
+       "sec": "Tests that must hold"
+      },
+      {
+       "label": "Total assets",
+       "v": 3748089,
+       "note": "Equals total liabilities and equity of $3,748,089",
+       "hl": true
+      },
+      {
+       "label": "Equity roll-forward",
+       "v": 1547937,
+       "note": "$1,378,307 plus net income of $549,630 less distributions of $380,000",
+       "hl": true
+      },
+      {
+       "label": "EBITDA",
+       "v": 897000,
+       "note": "Net income plus taxes of $8,370, interest of $79,000 and depreciation of $260,000"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Senior review"
+    },
+    {
+     "t": "p",
+     "x": "Numbers can all tie and the memo can still be wrong. Senior review asks different questions. Does the repayment source make sense for this loan? Is each [[add-back]] supported? Is the bad news stated as plainly as the good? Does the proposed [[risk-rating|rating]] follow from the facts? Would this bank's policy treat anything here as a [[policy-exception|policy exception]]? The senior reviewer should be able to defend the memo to the bank's credit officer without the maker in the room."
+    },
+    {
+     "t": "h",
+     "x": "Error logs"
+    },
+    {
+     "t": "p",
+     "x": "Every error found, at any layer, goes in a log: what it was, who found it, at which layer, what caused it and what changed so it does not recur. The log is not for blame. It shows where the process leaks. If most errors are debt schedule mistakes, the fix is a better debt schedule template, not a lecture."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Example error log for one quarter, by type",
+     "fmt": "num",
+     "cap": "Example figures. The tallest bar says which template or checklist to fix first",
+     "items": [
+      {
+       "label": "Debt schedule and payment errors",
+       "v": 9,
+       "tone": "d"
+      },
+      {
+       "label": "Wrong period or mislabeled column",
+       "v": 5,
+       "tone": "n"
+      },
+      {
+       "label": "Add-back without support",
+       "v": 4,
+       "tone": "n"
+      },
+      {
+       "label": "Typing and transposition",
+       "v": 3,
+       "tone": "n"
+      },
+      {
+       "label": "Policy threshold misapplied",
+       "v": 2,
+       "tone": "n"
+      },
+      {
+       "label": "Other",
+       "v": 1,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "How much is caught before the bank sees it",
+     "x": "Example quarter: 60 files and the 24 errors in the chart",
+     "inputs": [
+      {
+       "id": "files",
+       "label": "Files delivered",
+       "v": 60,
+       "fmt": "num"
+      },
+      {
+       "id": "checker",
+       "label": "Errors caught by the checker",
+       "v": 15,
+       "fmt": "num",
+       "min": 0,
+       "max": 30,
+       "step": 1
+      },
+      {
+       "id": "senior",
+       "label": "Errors caught in senior review",
+       "v": 6,
+       "fmt": "num",
+       "min": 0,
+       "max": 30,
+       "step": 1
+      },
+      {
+       "id": "bank",
+       "label": "Errors found by the bank after delivery",
+       "v": 3,
+       "fmt": "num",
+       "min": 0,
+       "max": 30,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "total",
+       "label": "Errors logged",
+       "f": "checker + senior + bank",
+       "fmt": "num",
+       "expect": 24
+      },
+      {
+       "label": "Caught before delivery",
+       "f": "(checker + senior) / total",
+       "fmt": "pct",
+       "key": true,
+       "expect": 0.875,
+       "test": {
+        "op": ">=",
+        "v": 0.9,
+        "pass": "Meets an example 90% target",
+        "fail": "Below an example 90% target"
+       }
+      },
+      {
+       "label": "Errors reaching the bank per 100 files",
+       "f": "bank / files * 100",
+       "fmt": "num1",
+       "expect": 5
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Banks care most about the last line: errors that got through. Report it to them. A vendor that shares its error rate, and what it changed in response, is easier to trust than one that claims to have none."
+    },
+    {
+     "t": "h",
+     "x": "Inside the bank's policy and templates"
+    },
+    {
+     "t": "p",
+     "x": "Quality is measured against the client bank's rules, not the analyst's habits. One bank counts distributions in coverage and another does not. One wants a 5% vacancy floor, another 7%. One uses eight risk grades, another ten. The outside analyst works in the bank's spread format and memo template, applies the bank's definitions, and keeps a one-page summary of each client's [[credit-policy|credit policy]] thresholds beside the file."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Three habits that defeat review",
+     "x": "Checking your own work and calling it a second review. Fixing an error in the memo but not in the spread behind it, so the two disagree. Changing a number after review without sending it back through. Each one breaks the chain that lets the bank rely on the file."
+    }
+   ],
+   "terms": [
+    "spread",
+    "credit-memo",
+    "add-back",
+    "distributions",
+    "credit-policy",
+    "policy-exception",
+    "risk-rating",
+    "ebitda"
+   ],
+   "quiz": [
+    {
+     "q": "In a quarter a firm logs 40 errors: 26 caught by the checker, 10 in senior review and 4 by the bank. What share was caught before delivery?",
+     "choices": [
+      "65%",
+      "90%",
+      "10%",
+      "96%"
+     ],
+     "answer": 1,
+     "why": "26 plus 10 is 36, and 36 divided by 40 is 90%. The 65% answer counts the checker alone and forgets senior review."
+    },
+    {
+     "q": "A maker finishes a memo at 6 pm, rereads it carefully at 8 pm and marks it 'checked'. Is this maker and checker?",
+     "choices": [
+      "No: a second pass by the same person is not an independent check",
+      "Yes: two passes were made",
+      "Yes, as long as two hours passed"
+     ],
+     "answer": 0,
+     "why": "People repeat their own misreadings. The control depends on a different person who did not make the original choices."
+    },
+    {
+     "q": "Every tie-out passes, but the memo treats a $60,000 'one-time' repair as an add-back in each of three years. Which layer is built to catch this?",
+     "choices": [
+      "The balance sheet tie-out",
+      "A typing check",
+      "Senior review of the judgment"
+     ],
+     "answer": 2,
+     "why": "The arithmetic is right; the judgment is wrong. An expense that recurs every year is not one-time, and only a reviewer reading for sense will see it."
+    },
+    {
+     "q": "The error log shows 9 of 24 errors are in debt schedules. What is the best response?",
+     "choices": [
+      "Tell analysts to be more careful",
+      "Change the debt schedule template and add it to the checker's list",
+      "Stop logging debt errors"
+     ],
+     "answer": 1,
+     "why": "A cluster of the same error is a process problem. Changing the tool fixes it for everyone; asking for care fixes it for a week."
+    }
+   ],
+   "practice": "Run the three tests from the tie-out sheet on Larkfield's FY2024 column in the case file. Do assets equal liabilities plus equity? Does equity roll forward from FY2023? Does EBITDA rebuild from net income? Write each as one line of arithmetic.",
+   "deeper": []
+  },
+  {
+   "id": "m32-l5",
+   "big": "Most disappointment with outside work comes from a fuzzy order. Agree in writing what will be delivered, what documents it needs, when the clock starts and what done means, before anyone opens a return.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A lender who says 'can you look at this deal' may want a two-page screen or a forty-page memo. The analyst who guesses wrong wastes days. Scoping is the short step that prevents it: name the product, list the inputs, set the turnaround and define done. Three products cover most outside credit work."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three common products",
+     "cap": "Each one contains the one to its left, plus more judgment",
+     "cols": [
+      {
+       "h": "Spread and analysis",
+       "x": "Numbers without the narrative",
+       "tone": "a",
+       "items": [
+        "Statements and returns in the bank's spread format",
+        "Ratios, cash flow and coverage",
+        "Global cash flow if guarantors are included",
+        "A short list of findings and questions"
+       ]
+      },
+      {
+       "h": "Annual review",
+       "x": "An existing loan, one year on",
+       "tone": "b",
+       "items": [
+        "Updated spread against last year and against underwriting",
+        "Covenant tests",
+        "Collateral and guarantor update",
+        "Rating affirmed, or a change proposed with reasons"
+       ]
+      },
+      {
+       "h": "Full credit memo",
+       "x": "A new request or a major change",
+       "tone": "c",
+       "items": [
+        "Everything in a spread and analysis",
+        "Borrower, industry, management, structure, collateral",
+        "Risks, mitigants and policy exceptions",
+        "Recommendation and proposed rating in the bank's template"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The trap in a spread-only order",
+     "x": "The analyst sees the numbers but is not asked to conclude, and a lender may treat a clean [[spread]] as a clean credit. Deliver findings with every spread: what moved, what does not tie, what you would ask the borrower."
+    },
+    {
+     "t": "h",
+     "x": "Inputs: the file must be complete"
+    },
+    {
+     "t": "p",
+     "x": "An analysis is only as current as its documents. Before work starts, the analyst checks the package against a list and sends back one consolidated request for what is missing. Starting with half a file produces a memo full of 'pending' and a second round of work when the rest arrives."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "What each product needs",
+     "cap": "Ask for everything in the column before the clock starts",
+     "corner": "Document",
+     "xs": [
+      "Spread and analysis",
+      "Annual review",
+      "Full credit memo"
+     ],
+     "ys": [
+      "Business returns or statements, three years",
+      "Interim statement and the prior-year interim",
+      "Debt schedule",
+      "Personal returns and financial statements",
+      "Prior memo, covenants and rating",
+      "Request details, sources and uses",
+      "Collateral documents"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Latest year",
+        "tone": "c"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "If global is ordered",
+        "tone": "c"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "No",
+        "tone": "n"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       {
+        "x": "If an existing customer",
+        "tone": "c"
+       }
+      ],
+      [
+       {
+        "x": "No",
+        "tone": "n"
+       },
+       {
+        "x": "No",
+        "tone": "n"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "No",
+        "tone": "n"
+       },
+       {
+        "x": "Updates only",
+        "tone": "c"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Turnaround"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "When the clock runs (example of a memo order)",
+     "cap": "The promise is working days from a complete file, not from the first email",
+     "items": [
+      {
+       "when": "Day 0",
+       "h": "Order received",
+       "x": "Product, bank template and deadline confirmed",
+       "tone": "n"
+      },
+      {
+       "when": "Day 0 to 1",
+       "h": "Completeness check",
+       "x": "One list of missing items sent to the lender",
+       "tone": "n"
+      },
+      {
+       "when": "Clock starts",
+       "h": "File complete",
+       "x": "Turnaround is counted from here",
+       "tone": "d"
+      },
+      {
+       "when": "Working days",
+       "h": "Make, check, senior review",
+       "x": "The agreed number of business days for the product",
+       "tone": "a"
+      },
+      {
+       "when": "Delivery",
+       "h": "Draft to the bank",
+       "x": "With open questions listed",
+       "tone": "b"
+      },
+      {
+       "when": "After delivery",
+       "h": "One round of revisions",
+       "x": "Bank comments answered within the agreed time",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "State turnaround per product, say what pauses it (a missing K-1, an unanswered question) and say what a rush changes. A rush file skips the queue, not the checker. If a deadline cannot be met without skipping review, the right answer is to say so on day one."
+    },
+    {
+     "t": "h",
+     "x": "What done means"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Every figure traces to a source document in the package",
+      "The spread ties out and is in the bank's format",
+      "Each policy threshold is tested and each exception named",
+      "Open items are listed with who must supply them",
+      "The recommendation and proposed rating are stated with reasons",
+      "Checker and senior reviewer have signed",
+      "The bank's comments from one review round are resolved"
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A scope sheet",
+     "cap": "One page, agreed before work starts. The highlighted lines are the ones most often skipped",
+     "doc": "Scope sheet (example)",
+     "sub": "Filled in for the Larkfield request",
+     "rows": [
+      {
+       "label": "Product",
+       "v": "Full credit memo",
+       "note": "One of the three, or a custom one written out"
+      },
+      {
+       "label": "Borrower and request",
+       "v": "Three loans, $2,830,000",
+       "note": "From the lender's request summary"
+      },
+      {
+       "label": "Entities to spread",
+       "v": "2 companies, 2 guarantors",
+       "note": "Each extra entity adds work, so count them up front",
+       "hl": true
+      },
+      {
+       "label": "Template and policy",
+       "v": "The bank's own",
+       "note": "Memo template, spread format and policy summary on hand"
+      },
+      {
+       "label": "Inputs",
+       "v": "Complete, with the date",
+       "note": "The date the turnaround clock starts"
+      },
+      {
+       "label": "Turnaround",
+       "v": "Agreed business days",
+       "note": "Counted from the complete file"
+      },
+      {
+       "label": "Done means",
+       "v": "Checklist attached",
+       "note": "The seven points above"
+      },
+      {
+       "label": "Out of scope",
+       "v": "Appraisal review, site visit",
+       "note": "Said plainly, so no one assumes it was done",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Scope creep and scope gaps",
+     "x": "Creep is the extra entity, the second structure, the 'while you are in there' projection. Price it or schedule it; do not absorb it silently. A gap is worse: the thing each side thought the other was doing, such as verifying liquidity or reviewing the appraisal. The out of scope line exists to close gaps."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Which product?",
+       "x": "Spread, [[annual-review|annual review]] or full [[credit-memo|memo]], and in whose template."
+      },
+      {
+       "h": "Who is in it?",
+       "x": "Every borrower, affiliate and guarantor to be spread, and whether [[global-cash-flow|global cash flow]] is wanted."
+      },
+      {
+       "h": "Is the file complete?",
+       "x": "Check it against the list and send one request for what is missing."
+      },
+      {
+       "h": "When is it due?",
+       "x": "Business days from the complete file, and who answers questions meanwhile."
+      },
+      {
+       "h": "What is left out?",
+       "x": "Write the out of scope line and have the lender confirm it."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "credit-memo",
+    "annual-review",
+    "spread",
+    "global-cash-flow",
+    "covenant",
+    "risk-rating",
+    "policy-exception",
+    "sources-and-uses"
+   ],
+   "quiz": [
+    {
+     "q": "A lender orders a full memo on Monday. The last missing documents arrive Thursday. Agreed turnaround is five business days from a complete file. What is the earliest fair due date?",
+     "choices": [
+      "The following Monday",
+      "The following Thursday",
+      "This Friday"
+     ],
+     "answer": 1,
+     "why": "The clock starts Thursday, when the file is complete. Five business days later is the next Thursday. Counting from Monday's order charges the analyst for days spent waiting on documents."
+    },
+    {
+     "q": "A bank orders 'a spread' on a borrower with two affiliates and three guarantors, but supplies only the main company's returns. What is the best first step?",
+     "choices": [
+      "Confirm in writing which entities are in scope and whether global cash flow is wanted",
+      "Spread what arrived and deliver it",
+      "Spread every entity you can find records for"
+     ],
+     "answer": 0,
+     "why": "The order is ambiguous in a way that changes the work several times over. One question now prevents delivering the wrong product."
+    },
+    {
+     "q": "On Friday afternoon a lender asks for a memo by Monday morning. The only way to make it is to skip the checker. You:",
+     "choices": [
+      "Skip the check this once",
+      "Deliver it marked final and fix errors later",
+      "Say now what can be delivered fully reviewed by Monday, and what cannot"
+     ],
+     "answer": 2,
+     "why": "The bank relies on reviewed work. An honest partial delivery, such as a reviewed spread with the memo to follow, protects both sides better than an unreviewed memo that looks finished."
+    },
+    {
+     "q": "After delivery the bank asks, 'Who verified the guarantor's cash balances?' Neither side did. Which line of the scope sheet would have prevented this?",
+     "choices": [
+      "Turnaround",
+      "Out of scope",
+      "Product"
+     ],
+     "answer": 1,
+     "why": "A gap is a task each side assumed the other had. Writing what is excluded forces the question while it can still be assigned."
+    }
+   ],
+   "practice": "Write a scope sheet for an annual review of the Larkfield relationship one year after closing. List the documents you would request, three covenants you would test, the entities to spread and your definition of done.",
+   "deeper": []
+  },
+  {
+   "id": "m32-l6",
+   "big": "Software can read, sort and draft faster than any analyst, and it can be confidently wrong. Use it for the reading and the first draft, keep people on the judgment, and leave a trail from every number to its page.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Much of underwriting is reading: finding the same forty lines on every tax return, the same boxes on every personal financial statement. Software that reads documents has improved quickly, and language models can now draft plain paragraphs from a table of numbers. Used well, this takes hours of typing out of a file. Used carelessly, it puts an invented number into a credit decision. This lesson draws the line between the two."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Where software helps and where a person decides",
+     "cap": "Read down the last column: the further down the list, the more the work is judgment",
+     "corner": "Task",
+     "xs": [
+      "Software does a first pass",
+      "A person checks",
+      "A person decides"
+     ],
+     "ys": [
+      "Sorting and naming documents",
+      "Pulling figures from returns and statements",
+      "Spreading into standard rows",
+      "Computing ratios and coverage",
+      "Drafting descriptive paragraphs",
+      "Choosing add-backs and adjustments",
+      "Rating, exceptions and recommendation"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       "A sample",
+       {
+        "x": "Nothing to decide",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       "Every key figure",
+       {
+        "x": "Nothing to decide",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       "Tie-outs and row mapping",
+       "Where unusual items go"
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       "Inputs and the bank's definitions",
+       {
+        "x": "Nothing to decide",
+        "tone": "n"
+       }
+      ],
+      [
+       {
+        "x": "Yes",
+        "tone": "a"
+       },
+       "Every sentence against the numbers",
+       "Emphasis and tone"
+      ],
+      [
+       {
+        "x": "Can list candidates",
+        "tone": "c"
+       },
+       "The support for each",
+       {
+        "x": "Yes, the analyst",
+        "tone": "d"
+       }
+      ],
+      [
+       {
+        "x": "No",
+        "tone": "n"
+       },
+       "Senior review",
+       {
+        "x": "Analyst proposes, bank decides",
+        "tone": "d"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Where it helps"
+    },
+    {
+     "t": "p",
+     "x": "Three jobs suit software. Reading: finding the line for officer compensation or depreciation on a scanned return and returning the figure with its page. Spreading: mapping those figures into the bank's standard rows and computing totals. Drafting: turning a finished [[spread]] into first-draft sentences such as 'revenue rose {{opco.fy2025.salesGrowth|pct}} in FY2025'. In each, the output is easy to check against something fixed: a page, a formula, a table."
+    },
+    {
+     "t": "h",
+     "x": "Where a person must decide"
+    },
+    {
+     "t": "p",
+     "x": "Judgment is different. Whether a repair is truly one-time, whether a guarantor's stated liquidity is believable, whether a 7% drop in sales is likely for this customer, what [[risk-rating|rating]] fits: these depend on context the documents do not hold and on accountability a tool cannot carry. Software may gather the evidence. A named analyst weighs it, and the bank's officers decide. Under [[regulation-b|Regulation B]] the bank must be able to state the real reasons for a decline, which it cannot do if no person understood them."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "A figure's path from page to decision",
+     "cap": "Software appears once, and nothing it produces skips the next box",
+     "nodes": [
+      {
+       "h": "Document",
+       "x": "The borrower's return or statement, as received",
+       "tone": "n"
+      },
+      {
+       "h": "Extraction",
+       "x": "Software reads the figure and records page and line",
+       "tone": "b"
+      },
+      {
+       "h": "Verification",
+       "x": "A person compares the figure with the page",
+       "tone": "a"
+      },
+      {
+       "h": "Analysis",
+       "x": "The analyst adjusts, interprets and concludes",
+       "tone": "a"
+      },
+      {
+       "h": "Review",
+       "x": "Checker and senior reviewer",
+       "tone": "c"
+      },
+      {
+       "h": "Decision",
+       "x": "The bank's officers",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Citations and checks"
+    },
+    {
+     "t": "p",
+     "x": "The control that makes AI usable in credit work is the citation: every extracted figure carries where it came from, so a person can check it in seconds. A figure with no source is treated as missing. Checks then run at three levels: a person verifying key figures against the page, the arithmetic tie-outs that catch a wrong or dropped line, and the reviewer reading the draft against the spread for claims the numbers do not support."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "One cited figure in the working papers",
+     "cap": "If the two highlighted lines are empty, the figure is not ready to use",
+     "doc": "Working paper entry (example)",
+     "sub": "What a reviewer needs to see behind each key number",
+     "rows": [
+      {
+       "label": "Figure",
+       "v": "Depreciation, FY2025: $260,000",
+       "note": "The value as it appears in the spread"
+      },
+      {
+       "label": "Source",
+       "v": "2025 business tax return",
+       "note": "Document, page and line, so anyone can open it",
+       "hl": true
+      },
+      {
+       "label": "Read by",
+       "v": "Software",
+       "note": "Says whether a tool or a person captured it"
+      },
+      {
+       "label": "Verified by",
+       "v": "Analyst's initials and date",
+       "note": "A person looked at the page and agreed",
+       "hl": true
+      },
+      {
+       "label": "Adjusted",
+       "v": "No",
+       "note": "If yes, the reason and the support"
+      },
+      {
+       "label": "Used in",
+       "v": "EBITDA and coverage",
+       "note": "Where an error would flow"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Why a sample is not enough for key figures",
+     "x": "Example: a tool that reads 98% of figures correctly",
+     "inputs": [
+      {
+       "id": "acc",
+       "label": "Share of figures read correctly",
+       "v": 0.98,
+       "fmt": "pct",
+       "min": 0.9,
+       "max": 0.995,
+       "step": 0.005
+      },
+      {
+       "id": "lines",
+       "label": "Figures in one full spread",
+       "v": 150,
+       "fmt": "num",
+       "min": 50,
+       "max": 300,
+       "step": 10
+      }
+     ],
+     "outs": [
+      {
+       "label": "Expected wrong figures per file",
+       "f": "lines * (1 - acc)",
+       "fmt": "num1",
+       "key": true,
+       "expect": 3
+      },
+      {
+       "label": "Chance a file has no wrong figure",
+       "f": "pow(acc, lines)",
+       "fmt": "pct",
+       "expect": 0.0483
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "At 98% accuracy, which sounds excellent, a 150 figure spread has about three wrong numbers and only one file in twenty is clean. That is why the figures that drive the decision are verified one by one, and why tie-outs matter: they catch errors no one thought to look for."
+    },
+    {
+     "t": "h",
+     "x": "The record a reviewer needs"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Which tool was used, for which steps, on which date",
+      "The source documents exactly as received",
+      "Each key figure with its citation and who verified it",
+      "Every change a person made to the tool's output, and why",
+      "Who wrote the judgments and who reviewed them",
+      "Confirmation that borrower data stayed inside approved systems"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "As of December 2026",
+     "x": "No banking agency has issued guidance written for generative AI in underwriting, and the 2026 [[model-risk|model risk]] guidance (SR 26-2) leaves generative and agentic AI out of its scope. General duties still apply: safe and sound operation, the [[third-party-risk|third-party]] guidance when a tool or firm is outside the bank, and the specific reasons rule. Expect this to change, and date anything you write about it."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Four ways AI goes wrong in a credit file",
+     "x": "It reads a figure from the wrong year's column. It fills a blank with a plausible number that is on no page. It writes a fluent sentence the spread does not support. It is given borrower data through a tool the bank never approved. The first three are caught by citations and checks. The fourth is prevented only by rules about which tools may touch a file."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Telling the bank",
+     "x": "Banks ask vendors whether and how they use AI. Answer plainly: which steps, which tools, where data goes, who checks, what record is kept. A bank can approve a process it understands. It cannot approve one it discovers later."
+    }
+   ],
+   "terms": [
+    "spread",
+    "regulation-b",
+    "model-risk",
+    "third-party-risk",
+    "add-back",
+    "risk-rating",
+    "adverse-action",
+    "safety-and-soundness"
+   ],
+   "quiz": [
+    {
+     "q": "A tool reads 97% of figures correctly and a spread has 200 figures. About how many are wrong?",
+     "choices": [
+      "About 6",
+      "About 3",
+      "About 30",
+      "None, since 97% rounds to all"
+     ],
+     "answer": 0,
+     "why": "3% of 200 is 6. A high accuracy rate still leaves several wrong numbers in every file, and you do not know which ones without checking."
+    },
+    {
+     "q": "A draft memo says, 'The decline in gross margin was due to a one-time supplier dispute.' The spread shows the margin fell. Nothing in the file mentions a dispute. What do you do?",
+     "choices": [
+      "Keep it; the tool probably found it somewhere",
+      "Remove it or find the evidence before it stays",
+      "Soften it to 'possibly due to a dispute'"
+     ],
+     "answer": 1,
+     "why": "A cause with no source is an invention, however fluent. Softening it keeps an unsupported claim in a document the bank will rely on."
+    },
+    {
+     "q": "Which task should not be left to software even with review?",
+     "choices": [
+      "Finding line items on a return",
+      "Computing coverage from verified inputs",
+      "Deciding the proposed risk rating"
+     ],
+     "answer": 2,
+     "why": "The first two can be checked against a page or a formula. A rating is a judgment that a named person must make and defend."
+    },
+    {
+     "q": "An analyst pastes a borrower's tax return into a free public chatbot to summarize it faster. What is the main problem?",
+     "choices": [
+      "The summary may be too short",
+      "Confidential borrower data went to a tool the bank never approved",
+      "Chatbots cannot read numbers"
+     ],
+     "answer": 1,
+     "why": "The bank's duty to protect customer information follows the data. Speed and accuracy are beside the point once the data has left approved systems."
+    },
+    {
+     "q": "A figure in the spread has no source citation. A reviewer should treat it as:",
+     "choices": [
+      "Unverified, until someone traces it to a page",
+      "Probably right, since the totals tie",
+      "Something for the bank to catch"
+     ],
+     "answer": 0,
+     "why": "Totals can tie around a wrong figure when two errors offset or when the figure is not part of a tested total. Only a source settles it."
+    }
+   ],
+   "practice": "Take the case file's FY2025 column (or page one of any business tax return) and build a citation table for ten key figures: the figure, its source page and line, who read it and who verified it. Then change one figure on purpose and see which tie-out from the quality control lesson catches it, and which would not.",
+   "deeper": [
+    {
+     "label": "Federal Reserve SR 26-2",
+     "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm",
+     "x": "The 2026 model risk guidance and what it leaves out of scope"
+    },
+    {
+     "label": "OCC Bulletin 2026-13",
+     "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html",
+     "x": "The OCC's issuance of the same revised guidance"
+    }
+   ]
+  }
+ ]
+}

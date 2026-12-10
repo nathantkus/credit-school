@@ -1,0 +1,737 @@
+{
+ "id": "m21",
+ "viz": { "kind": "matrix", "title": "Six specialty borrowers at a glance", "cap": "Lessons 6 and 7 cover two structures, letters of credit and participations, that can sit on top of any of them", "corner": "Borrower",
+  "xs": ["What repays the loan", "The document to read", "The main risk"],
+  "ys": ["Farm", "Nonprofit", "Practice", "Contractor", "Franchise", "Real estate investor"],
+  "cells": [
+   ["The crop, once a year", "Schedule F and two balance sheets", "Yield, price and weather"],
+   ["Program fees and unrestricted gifts", "Form 990 and the audit", "Lost funding, with no guarantors"],
+   ["Collections by the providers", "Production and collections reports", "One provider leaving"],
+   ["Profit on jobs in progress", "Work in progress schedule", "A bad estimate on one job"],
+   ["Unit cash flow after royalties", "Franchise agreement and disclosure document", "The brand or the contract ending"],
+   ["Rents plus outside income", "Schedule of real estate owned", "Thin cash spread over many loans"]
+  ] },
+ "lessons": [
+  {
+   "id": "m21-l1",
+   "big": "A farm spends all year and is paid at harvest. The operating line follows the crop, and the cash-basis tax return can hide a good or bad year until the lender adjusts it for inventory, prepaid costs and unpaid bills.",
+   "blocks": [
+    { "t": "p", "x": "Farming breaks two habits you have built so far. Cash does not arrive monthly: a grower pays for water, fertilizer, bees and labor for most of a year and is paid after harvest. And the tax return, which you have trusted as the base record, is usually kept on a [[cash-basis|cash basis]] that farmers are allowed to manage. This lesson follows one example, a 200 acre almond orchard, through its line of credit, its Schedule F and its long-term debt." },
+    { "t": "viz", "kind": "cycle", "title": "The crop year and the operating line", "center": "One crop, one line", "cap": "The line rises with the crop and should return to zero when the crop is sold",
+      "nodes": [
+       { "h": "Budget and commit", "x": "The bank sizes the line from the crop budget" },
+       { "h": "Draw for inputs", "x": "Water, fertilizer, bees, spraying, labor" },
+       { "h": "Harvest", "x": "The largest draws come just before income" },
+       { "h": "Sell the crop", "x": "The buyer pays, sometimes in installments" },
+       { "h": "Pay the line down", "x": "Crop proceeds go to the line first" }
+      ] },
+    { "t": "h", "x": "Operating lines and the crop cycle" },
+    { "t": "p", "x": "An operating line is a [[line-of-credit|line of credit]] sized to one year's growing costs and repaid from that year's crop. The bank asks for a crop budget: acres, expected yield, expected price, and costs by month. The line should fall to zero, or close to it, after the crop is sold. If it does not, last year's costs are being carried into this year. Lenders call that carryover debt, and it is the first sign of a farm in trouble." },
+    { "t": "viz", "kind": "line", "title": "Brooks Orchards: line balance through the crop year", "fmt": "usd", "zero": true, "xname": "Month", "cap": "Example. Draws build to harvest in August and September, then crop payments clear the line by year end",
+      "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "series": [ { "name": "Operating line balance", "tone": "a", "vals": [60000, 140000, 190000, 250000, 310000, 370000, 430000, 500000, 500000, 320000, 150000, 0] } ],
+      "ref": { "v": 600000, "label": "Line limit" } },
+    { "t": "calc", "title": "Does the crop cover its costs", "x": "The crop budget behind the line: 200 acres of bearing almonds",
+      "inputs": [
+       { "id": "acres", "label": "Bearing acres", "v": 200, "fmt": "num" },
+       { "id": "yld", "label": "Pounds per acre", "v": 2200, "fmt": "num", "min": 1200, "max": 3000, "step": 100, "hint": "A frost or a dry year shows up here" },
+       { "id": "price", "label": "Price per pound", "v": 2, "fmt": "usd2", "min": 1.2, "max": 3, "step": 0.05 },
+       { "id": "cost", "label": "Growing and harvest cost per acre", "v": 3000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "rev", "label": "Crop revenue", "f": "acres * yld * price", "fmt": "usd", "expect": 880000 },
+       { "id": "costs", "label": "Growing and harvest costs", "f": "acres * cost", "fmt": "usd", "expect": 600000 },
+       { "label": "Left for loan payments, family living and taxes", "f": "rev - costs", "fmt": "usd", "key": true, "expect": 280000, "test": { "op": ">=", "v": 0, "pass": "The crop repays its own costs", "fail": "The crop does not repay the line" } },
+       { "label": "Breakeven price per pound", "f": "costs / (acres * yld)", "fmt": "usd2", "expect": 1.3636 }
+      ] },
+    { "t": "h", "x": "Reading Schedule F" },
+    { "t": "p", "x": "A farmer who is a [[sole-proprietor|sole proprietor]] reports on [[schedule-f|Schedule F]] of the personal return. Four lines do most of the work for a lender. Notice what is missing: there is no line for the owner's pay. The family lives on what is left, so you must subtract [[living-expenses|living expenses]] yourself." },
+    { "t": "viz", "kind": "anatomy", "doc": "Schedule F (Form 1040)", "sub": "Example: Brooks Orchards, tax year 2025, cash method", "fmt": "usd", "title": "A Schedule F, read by a lender", "cap": "Line 34 is cash in less cash out. It is not what the farm earned",
+      "rows": [
+       { "line": "9", "label": "Gross income", "v": 820000, "note": "Cash received in 2025. Part of it is the 2024 crop, paid late", "hl": true },
+       { "line": "14", "label": "Depreciation and section 179 expense", "v": 95000, "note": "Not cash. Trees and equipment written off over time. Add back", "hl": true },
+       { "line": "21a", "label": "Interest: mortgage (paid to banks, etc.)", "v": 70000, "note": "Interest on the land loan. Add back, then count the full payment as debt service" },
+       { "line": "21b", "label": "Interest: other", "v": 28000, "note": "Operating line and equipment notes" },
+       { "line": "33", "label": "Total expenses", "v": 760000, "note": "Includes fertilizer bought in December for next year's crop" },
+       { "line": "34", "label": "Net farm profit or (loss)", "v": 60000, "note": "Line 9 less line 33. It carries to Schedule 1, line 6", "hl": true, "tone": "a" }
+      ] },
+    { "t": "h", "x": "Accrual adjustments" },
+    { "t": "p", "x": "Under the cash method, income counts when the check arrives and expenses count when they are paid. A grower can hold a crop and sell it in January, or prepay next year's fertilizer in December, and move profit from one tax year to the next. That is legal and common. It also means line 34 may say little about what the farm earned. The fix is to restate the year on an [[accrual-basis|accrual basis]], using what changed on the balance sheet between the start and the end of the year." },
+    { "t": "table", "head": ["Balance sheet item", "Start of year", "End of year", "Effect on income"], "fmt": "usd",
+      "rows": [
+       ["Crop on hand and amounts due from the buyer", 180000, 260000, 80000],
+       ["Prepaid fertilizer and supplies", 40000, 70000, 30000],
+       ["Accounts payable", 30000, 55000, -25000],
+       { "cells": ["Total adjustment", "", "", 85000], "total": true }
+      ],
+      "note": "An increase in an asset means income was earned but not yet shown. An increase in unpaid bills means a cost was incurred but not yet shown." },
+    { "t": "viz", "kind": "waterfall", "title": "From cash-basis profit to accrual-adjusted income", "fmt": "usd", "cap": "Example. Each step is the change between two year-end balance sheets, so you need both",
+      "items": [
+       { "label": "Net farm profit, line 34", "v": 60000, "kind": "start" },
+       { "label": "Crop on hand and due from buyer rose", "v": 80000, "kind": "add" },
+       { "label": "Prepaid inputs rose", "v": 30000, "kind": "add" },
+       { "label": "Unpaid bills rose", "v": 25000, "kind": "sub" },
+       { "label": "Accrual-adjusted net farm income", "v": 145000, "kind": "total" }
+      ] },
+    { "t": "calc", "title": "Coverage, with and without the adjustment", "x": "Debt service is the land loan at $120,000, equipment notes at $45,000 and line interest of $20,000",
+      "inputs": [
+       { "id": "profit", "label": "Net farm profit, line 34", "v": 60000, "fmt": "usd" },
+       { "id": "adj", "label": "Accrual adjustment", "v": 85000, "fmt": "usd", "min": -150000, "max": 150000, "step": 5000, "hint": "Set this to zero to see the cash-basis answer" },
+       { "id": "dep", "label": "Depreciation, line 14", "v": 95000, "fmt": "usd" },
+       { "id": "int", "label": "Interest, lines 21a and 21b", "v": 98000, "fmt": "usd" },
+       { "id": "living", "label": "Family living draws", "v": 90000, "fmt": "usd", "min": 40000, "max": 160000, "step": 5000 },
+       { "id": "taxes", "label": "Income taxes", "v": 15000, "fmt": "usd" },
+       { "id": "ds", "label": "Yearly debt service", "v": 185000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "inc", "label": "Accrual-adjusted net farm income", "f": "profit + adj", "fmt": "usd", "expect": 145000 },
+       { "id": "cash", "label": "Cash available for debt service", "f": "inc + dep + int - living - taxes", "fmt": "usd", "expect": 233000 },
+       { "label": "Coverage", "f": "cash / ds", "fmt": "x", "key": true, "expect": 1.2595, "test": { "op": ">=", "v": 1.25, "pass": "Meets a 1.25x minimum", "fail": "Below a 1.25x minimum" } }
+      ] },
+    { "t": "h", "x": "Land, equipment and a permanent crop" },
+    { "t": "p", "x": "Long-term farm debt follows the asset. Land loans run long, often 20 to 25 years, at a modest [[ltv|loan to value]]: many banks lend 50% to 65% of appraised value on farmland. Equipment loans run 5 to 7 years. Both are repaid from what the crop leaves after the operating line is cleared. An orchard is a permanent crop. The trees are planted once and bear for decades, and that adds a risk annual crops do not have." },
+    { "t": "viz", "kind": "timeline", "title": "The life of an almond orchard", "cap": "Example ages. They vary by variety, rootstock and region",
+      "items": [
+       { "when": "Years 1 to 3", "h": "Planting and development", "x": "Costs every year and no crop. Someone must fund the wait", "tone": "d" },
+       { "when": "Years 4 to 6", "h": "First crops", "x": "Yields climb toward full production", "tone": "c" },
+       { "when": "Years 7 to 25", "h": "Full bearing", "x": "The years that repay the debt", "tone": "a" },
+       { "when": "After", "h": "Decline and replanting", "x": "Old trees come out and the wait begins again", "tone": "n" }
+      ] },
+    { "t": "p", "x": "For the lender this means three things. A loan to plant an orchard needs interest-only years or another source of income, because there is nothing to sell. The trees are part of the land's appraised value, and they lose value fast if water is cut or they are neglected for a season. And the loan must be repaid well before the trees wear out." },
+    { "t": "callout", "kind": "job", "h": "Crop insurance", "x": "[[crop-insurance|Crop insurance]] pays when yield or revenue falls below a set share of the farm's own history. It turns a disaster into a bad year. Lenders usually require it on the financed crop and take an assignment of the payout, so the check comes to the bank first. Read the coverage level. A policy that covers 70% of normal revenue leaves a 30% hole, and the operating line still has to be repaid." },
+    { "t": "steps", "items": [
+      { "h": "Build the line from the crop budget", "x": "Month by month, with the peak and the month it should reach zero." },
+      { "h": "Ask for balance sheets at two year ends", "x": "With crop on hand, amounts due from buyers, prepaid inputs and unpaid bills listed separately." },
+      { "h": "Restate Schedule F on an accrual basis", "x": "Add increases in assets and subtract increases in payables. Show the cash-basis figure next to it." },
+      { "h": "Subtract family living and taxes, then test coverage", "x": "Count every term payment plus interest on the line." },
+      { "h": "Check that last year's line cleared", "x": "Any balance carried over needs its own explanation and its own repayment plan." },
+      { "h": "Confirm crop insurance and its assignment", "x": "Note the coverage level and what it leaves uncovered." }
+     ] }
+   ],
+   "terms": ["cash-basis", "accrual-basis", "schedule-f", "line-of-credit", "sole-proprietor", "living-expenses", "crop-insurance", "ltv"],
+   "quiz": [
+    { "q": "A Schedule F shows net farm profit of $40,000. During the year crop on hand rose $90,000, prepaid expenses fell $10,000 and accounts payable rose $20,000. What is accrual-adjusted income?", "choices": ["$100,000", "$140,000", "$160,000", "$40,000"], "answer": 0, "why": "Start at $40,000, add the $90,000 rise in crop on hand, subtract the $10,000 fall in prepaid expenses and subtract the $20,000 rise in payables: $100,000. The $160,000 answer adds every change without asking its direction." },
+    { "q": "An operating line peaked at $500,000. After the whole crop was sold and paid for, $180,000 was still owed. What does that tell you?", "choices": ["Nothing, lines often carry a balance", "The line limit is too low", "Last year's crop did not cover last year's costs, and the shortfall is now carryover debt"], "answer": 2, "why": "An operating line is meant to be repaid by the crop it financed. A balance left after the crop is sold is a loss that has been financed, and it will sit on top of next year's costs." },
+    { "q": "A grower's Schedule F shows a loss, but his year-end balance sheet shows $300,000 more crop in storage than a year earlier. What is the best reading?", "choices": ["The farm lost money", "The loss is mostly timing: the crop was grown but not yet sold, so accrual income is higher", "The return is wrong and should be rejected"], "answer": 1, "why": "On the cash method, an unsold crop is invisible to the return. The accrual adjustment adds the increase in crop on hand. You would still check the stored crop's price and condition." },
+    { "q": "Why does a loan to plant a new orchard need a different structure from a loan on a bearing orchard?", "choices": ["Young trees are worth more as collateral", "There is no crop to sell for several years, so payments must come from another source or be deferred", "Crop insurance is not allowed on orchards"], "answer": 1, "why": "A new planting has years of cost before any income. The loan needs interest-only years or outside income to carry it, and the lender is exposed for longer before the trees prove themselves." }
+   ],
+   "practice": "Brooks Orchards budgets 2,200 pounds an acre at $2.00. Rework the crop budget at 1,800 pounds and $1.70. Does revenue still cover the $600,000 of growing costs, and what is left for loan payments and living? Then suppose crop insurance guarantees 70% of the original $880,000 revenue plan. How much would it pay? Write what you would ask the grower.",
+   "deeper": [
+    { "label": "Schedule F, tax year 2025", "url": "https://www.irs.gov/pub/irs-prior/f1040sf--2025.pdf", "x": "Find lines 9, 14, 21a, 21b and 34 on the real form" },
+    { "label": "Farm Service Agency guaranteed farm loans", "url": "https://www.fsa.usda.gov/resources/loans/guaranteed-farm-loans", "x": "The guarantee many farm operating lines carry" }
+   ]
+  },
+  {
+   "id": "m21-l2",
+   "big": "A nonprofit has no owners, so nobody guarantees the loan and nobody can add capital. Repayment rests on revenue the organization can count on, and on money that donors have not restricted to something else.",
+   "blocks": [
+    { "t": "p", "x": "A nonprofit can be a fine borrower: a clinic, a school, a food bank with steady funding and a building it needs. It is also unlike every borrower so far. Nobody owns it. Profit is not its goal. Part of its money comes with strings. You read a different form, the [[form-990|Form 990]], and you ask different questions. The example here is a community health clinic." },
+    { "t": "viz", "kind": "compare", "title": "A business and a nonprofit, as borrowers", "cap": "The right column removes two supports a lender usually leans on: owners' equity and guaranties",
+      "cols": [
+       { "h": "For-profit business", "x": "Owned by people", "tone": "n", "items": ["Owners hold the equity", "Owners guarantee the loan", "Revenue is sales", "Profit can be paid out", "Files a business tax return"] },
+       { "h": "Nonprofit", "x": "Owned by nobody", "tone": "b", "items": ["A board governs, and holds no stake", "No guarantors", "Revenue is program fees plus gifts and grants", "Any surplus stays in the organization", "Files Form 990, which the public can read"] }
+      ] },
+    { "t": "h", "x": "Reading Form 990" },
+    { "t": "viz", "kind": "anatomy", "doc": "Form 990", "sub": "Example: Riverbend Community Health Center, tax year 2025", "fmt": "usd", "title": "A Form 990, read by a lender", "cap": "Part I gives the summary. Part IX holds the two add-backs",
+      "rows": [
+       { "sec": "Part I, Summary" },
+       { "line": "8", "label": "Contributions and grants", "v": 1400000, "note": "Gifts and government grants. Ask how much is restricted and how much repeats", "hl": true, "tone": "c" },
+       { "line": "9", "label": "Program service revenue", "v": 3900000, "note": "Fees earned for the mission: patient visits paid by insurers and patients", "hl": true, "tone": "a" },
+       { "label": "Investment income and other revenue", "v": 100000 },
+       { "line": "12", "label": "Total revenue", "v": 5400000 },
+       { "line": "18", "label": "Total expenses", "v": 5220000, "note": "Includes depreciation and interest, which are broken out in Part IX" },
+       { "line": "19", "label": "Revenue less expenses", "v": 180000, "note": "The nonprofit's version of net income", "hl": true },
+       { "line": "22", "label": "Net assets or fund balances", "v": 3000000, "note": "The nonprofit's version of equity. Also on Part X, line 32" },
+       { "sec": "Part IX, Statement of Functional Expenses" },
+       { "line": "20", "label": "Interest", "v": 60000, "note": "Add back to find cash available for debt service" },
+       { "line": "22", "label": "Depreciation, depletion, and amortization", "v": 240000, "note": "Not cash. Add back" }
+      ] },
+    { "t": "p", "x": "Form 990 is required when gross receipts reach $200,000 or total assets reach $500,000. Smaller organizations file shorter versions. Because the form is public, you can read several years before the first meeting. For a loan of any size, also ask for [[audit|audited financial statements]], which show the split of net assets that the summary page does not." },
+    { "t": "h", "x": "Contributions versus program revenue" },
+    { "t": "viz", "kind": "segbar", "title": "Where Riverbend's $5,400,000 comes from", "fmt": "usd", "cap": "Example. Nearly three quarters is earned, which is steadier than gifts",
+      "segs": [
+       { "label": "Program service revenue", "v": 3900000, "tone": "a" },
+       { "label": "Contributions and grants", "v": 1400000, "tone": "c" },
+       { "label": "Investment and other", "v": 100000, "tone": "n" }
+      ] },
+    { "t": "p", "x": "Program revenue is earned by delivering the service, like sales, and it tends to repeat. Contributions depend on donors and on government budgets, and one lost grant can remove a tenth of revenue overnight. Ask for a list of the largest funders, how many years each has given, and when each grant ends. A nonprofit that lives on one grant has the same [[concentration]] risk as a company with one customer." },
+    { "t": "h", "x": "With and without donor restrictions" },
+    { "t": "p", "x": "When a donor gives money for a stated purpose or a future period, the nonprofit must hold it for that use. Accounting splits net assets in two: without donor restrictions, which the board can spend on anything including loan payments, and with donor restrictions, which it cannot. Cash follows the same split. A balance sheet can show $1,500,000 in the bank and still have little that is free to pay you." },
+    { "t": "viz", "kind": "stack", "title": "Riverbend's net assets of $3,000,000", "fmt": "usd", "scale": true, "share": true, "cap": "Example. Only the top layer supports a loan",
+      "layers": [
+       { "h": "Without donor restrictions", "x": "Free for operations and debt service, though much of it is tied up in the building", "v": 2100000, "tone": "a" },
+       { "h": "With donor restrictions", "x": "Held for a purpose or a period the donor named. Not available to the bank", "v": 900000, "tone": "c" }
+      ] },
+    { "t": "h3", "x": "Pledges" },
+    { "t": "p", "x": "A pledge is a donor's written promise to give later, often over three to five years in a building campaign. It sits on the balance sheet as a receivable. Banks do lend against pledges, usually as a bridge loan repaid as the gifts arrive. Treat them like any receivable: who owes it, how firm is the promise, and what is the donor's history? A signed pledge from a foundation is strong. A verbal intention is not collateral. Lenders typically advance on only a share of the signed pledges." },
+    { "t": "h", "x": "Coverage with no owners behind it" },
+    { "t": "calc", "title": "Cash available for debt service", "x": "Riverbend asks for $900,000 over 20 years to add exam rooms",
+      "inputs": [
+       { "id": "surplus", "label": "Revenue less expenses, line 19", "v": 180000, "fmt": "usd" },
+       { "id": "dep", "label": "Depreciation, Part IX line 22", "v": 240000, "fmt": "usd" },
+       { "id": "int", "label": "Interest, Part IX line 20", "v": 60000, "fmt": "usd" },
+       { "id": "restricted", "label": "Restricted gifts counted in revenue", "v": 150000, "fmt": "usd", "min": 0, "max": 600000, "step": 10000, "hint": "A building campaign year can make this large" },
+       { "id": "ds", "label": "Existing debt service", "v": 150000, "fmt": "usd" },
+       { "id": "loan", "label": "New loan", "v": 900000, "fmt": "usd", "min": 0, "max": 2000000, "step": 50000 },
+       { "id": "rate", "label": "Rate", "v": 0.07, "fmt": "pct2" }
+      ],
+      "outs": [
+       { "id": "cash", "label": "Cash available for debt service", "f": "surplus + dep + int - restricted", "fmt": "usd", "expect": 330000 },
+       { "id": "newds", "label": "Payments on the new loan", "f": "pmt(rate, 12, 240, loan) * 12", "fmt": "usd", "expect": 83732 },
+       { "id": "total", "label": "Total debt service", "f": "ds + newds", "fmt": "usd", "expect": 233732 },
+       { "label": "Coverage", "f": "cash / total", "fmt": "x", "key": true, "expect": 1.4119, "test": { "op": ">=", "v": 1.2, "pass": "Meets a 1.20x minimum", "fail": "Below a 1.20x minimum" } }
+      ] },
+    { "t": "p", "x": "After removing $150,000 of restricted campaign gifts from revenue, Riverbend has $330,000 of cash against $233,732 of payments: 1.41x. Without that adjustment coverage would look like 2.05x, on money the clinic is not allowed to spend on the loan." },
+    { "t": "callout", "kind": "key", "h": "No owners and no guarantors", "x": "With no [[guarantor]] and no owner to add cash, the bank leans on other supports: a lien on the building, a [[covenant]] on coverage and one on days of cash on hand, and the quality of the board and management. Riverbend holds about $820,000 of unrestricted cash against cash expenses of $4,980,000 a year, which is about 60 days. Many lenders look for at least 60 to 90 days. Ask also who would step in if the organization failed. Often nobody would." },
+    { "t": "steps", "items": [
+      { "h": "Read three years of Form 990 and the audits", "x": "Track lines 8, 9, 12, 18 and 19 across the years." },
+      { "h": "Split revenue into earned and contributed", "x": "List the largest funders and when each commitment ends." },
+      { "h": "Remove restricted gifts and one-time grants", "x": "What is left is the revenue that can pay a loan." },
+      { "h": "Compute coverage and days of unrestricted cash", "x": "Use cash expenses, which are total expenses less depreciation." },
+      { "h": "Set covenants in place of guaranties", "x": "Minimum coverage, minimum [[liquidity]], and yearly audited statements." }
+     ] }
+   ],
+   "terms": ["form-990", "audit", "concentration", "guarantor", "covenant", "liquidity", "depreciation"],
+   "quiz": [
+    { "q": "A nonprofit's Form 990 shows revenue less expenses of $90,000, depreciation of $110,000 and interest of $40,000. Revenue included a $120,000 grant restricted to buying a van. Debt service is $100,000. What is coverage?", "choices": ["2.40x", "1.20x", "0.90x"], "answer": 1, "why": "Add back depreciation and interest to get $240,000, then remove the $120,000 that can only buy a van: $120,000 of cash against $100,000 of payments is 1.20x. The 2.40x answer counts money the borrower may not use for debt." },
+    { "q": "A nonprofit shows $2,000,000 of cash, of which $1,600,000 carries donor restrictions. Its cash expenses are $10,000 a day. How many days of cash support operations?", "choices": ["200 days", "160 days", "40 days"], "answer": 2, "why": "Only the $400,000 without restrictions can pay bills, and $400,000 divided by $10,000 a day is 40 days. Using all the cash gives 200 days and a false sense of comfort." },
+    { "q": "Which revenue base better supports a 20 year loan?", "choices": ["75% program fees from thousands of patients and several insurers", "80% from one state grant renewed each year", "90% from an annual gala"], "answer": 0, "why": "Earned revenue from many payers repeats and is spread out. A single grant renewed yearly is a concentration with a renewal risk every twelve months." },
+    { "q": "A building campaign has $1,000,000 of pledges: $600,000 signed by two foundations and payable over three years, and $400,000 promised verbally by individuals. What can support a bridge loan?", "choices": ["The full $1,000,000", "A share of the $600,000 in signed pledges", "Nothing, because pledges are never collateral"], "answer": 1, "why": "Signed pledges from established donors are receivables a bank can lend against at a discount. Verbal intentions are not enforceable and should not be counted." }
+   ],
+   "practice": "Find the latest Form 990 of a nonprofit you know. The forms are public. From Part I write down lines 8, 9, 12, 18, 19 and 22, and from Part IX lines 20 and 22. Compute cash available for debt service before any adjustment for restrictions, then list three questions you would ask about the contributions line.",
+   "deeper": [
+    { "label": "Form 990, tax year 2025", "url": "https://www.irs.gov/pub/irs-prior/f990--2025.pdf", "x": "Part I is on page 1. Part IX is the expense statement" }
+   ]
+  },
+  {
+   "id": "m21-l3",
+   "big": "A practice's assets walk out the door every evening. Repayment comes from what the providers collect, so you underwrite collections, who pays, who produces, and what happens if one person stops.",
+   "blocks": [
+    { "t": "p", "x": "Doctors, dentists, veterinarians, accountants and lawyers borrow to buy equipment, build out offices and buy into practices. Banks like these loans: incomes are high and defaults are low. But a practice has few hard assets. Its value is the providers, their patients and the stream of payments. This lesson uses a two-dentist practice as the example." },
+    { "t": "viz", "kind": "waterfall", "title": "From charges to cash the owners can take", "fmt": "usd", "cap": "Example: Cedar Ridge Family Dentistry. Collections are the practice's real revenue",
+      "items": [
+       { "label": "Gross charges at list prices", "v": 2000000, "kind": "start" },
+       { "label": "Insurer discounts and write-offs", "v": 520000, "kind": "sub" },
+       { "label": "Never collected", "v": 80000, "kind": "sub" },
+       { "label": "Collections", "v": 1400000, "kind": "total" },
+       { "label": "Overhead: staff, rent, supplies, lab", "v": 840000, "kind": "sub" },
+       { "label": "Left for the owner dentists", "v": 560000, "kind": "total" }
+      ] },
+    { "t": "h", "x": "Collections and payer mix" },
+    { "t": "p", "x": "A practice bills at list prices that almost nobody pays. Insurers pay contracted rates, government programs pay less, and some patients do not pay at all. So production, the amount billed, is not revenue. Collections are. Ask for both, month by month, and watch the ratio between them. Then ask who pays. Each kind of payer has its own rate, its own delay and its own risk of change." },
+    { "t": "viz", "kind": "segbar", "title": "Cedar Ridge collections by payer", "fmt": "pct0", "total": false, "cap": "Example. A practice that leans on one payer inherits that payer's rate decisions",
+      "segs": [
+       { "label": "Private insurance", "v": 0.55, "tone": "a" },
+       { "label": "Patients paying directly", "v": 0.25, "tone": "b" },
+       { "label": "Medicaid and other government programs", "v": 0.15, "tone": "c" },
+       { "label": "Other", "v": 0.05, "tone": "n" }
+      ] },
+    { "t": "table", "head": ["Payer", "What to ask"],
+      "rows": [
+       ["Private insurance", "Which plans, what share each, and when the contracts renew"],
+       ["Government programs", "Share of collections and any recent change in rates"],
+       ["Patients paying directly", "Collected at the visit, or billed and chased"],
+       ["Any payer above a quarter of collections", "What happens if the practice leaves that network"]
+      ] },
+    { "t": "h", "x": "Provider dependence" },
+    { "t": "viz", "kind": "bars", "title": "Who produces the collections", "fmt": "usd", "cap": "Example. The largest producer is the one who is selling",
+      "items": [
+       { "label": "Dr. Frost, the selling owner", "v": 620000, "tone": "d" },
+       { "label": "Dr. Tanaka, buying in", "v": 480000, "tone": "a" },
+       { "label": "Two hygienists", "v": 300000, "tone": "n" }
+      ] },
+    { "t": "p", "x": "In most businesses the machines keep running if the owner takes a month off. In a practice, collections stop when the provider does. Look at production by provider. If one person brings in most of it, the loan depends on that person's health, license and willingness to stay. Lenders respond with life and disability insurance assigned to the bank, a check of each provider's license and record, and agreements that keep a selling doctor working through a handover." },
+    { "t": "h", "x": "Practice buy-ins and goodwill" },
+    { "t": "p", "x": "A buy-in is a loan to an individual to purchase a share of a practice. Here Dr. Tanaka buys Dr. Frost's 50% for $450,000. About $90,000 of that is her share of the equipment. The other $360,000 is [[goodwill]]: the patients' habit of coming back. Goodwill cannot be repossessed, so the loan is repaid from her share of the practice's income, and the bank's protection is everything that keeps patients in the chairs." },
+    { "t": "calc", "title": "Can the buy-in loan be carried", "x": "The buyer's personal cash flow after the purchase, with a 10 year loan",
+      "inputs": [
+       { "id": "owners", "label": "Practice income left for owners", "v": 560000, "fmt": "usd", "min": 300000, "max": 700000, "step": 10000, "hint": "Lower this to see what losing some of the seller's patients does" },
+       { "id": "share", "label": "Buyer's share", "v": 0.5, "fmt": "pct0" },
+       { "id": "tax", "label": "Income tax, estimated", "v": 0.3, "fmt": "pct0" },
+       { "id": "living", "label": "Living expenses", "v": 84000, "fmt": "usd" },
+       { "id": "other", "label": "Student loan payments, yearly", "v": 24000, "fmt": "usd" },
+       { "id": "loan", "label": "Buy-in loan", "v": 450000, "fmt": "usd", "min": 200000, "max": 800000, "step": 10000 },
+       { "id": "rate", "label": "Rate", "v": 0.08, "fmt": "pct2" }
+      ],
+      "outs": [
+       { "id": "inc", "label": "Buyer's share of practice income", "f": "owners * share", "fmt": "usd", "expect": 280000 },
+       { "id": "after", "label": "Cash after tax and living costs", "f": "inc * (1 - tax) - living", "fmt": "usd", "expect": 112000 },
+       { "id": "pay", "label": "Buy-in loan payments, yearly", "f": "pmt(rate, 12, 120, loan) * 12", "fmt": "usd", "expect": 65517 },
+       { "label": "Personal coverage", "f": "after / (pay + other)", "fmt": "x", "key": true, "expect": 1.2512, "test": { "op": ">=", "v": 1.2, "pass": "Meets a 1.20x minimum", "fail": "Below a 1.20x minimum" } }
+      ] },
+    { "t": "viz", "kind": "compare", "title": "What protects a loan that is mostly goodwill", "cap": "None of these is collateral in the usual sense. Together they are the structure",
+      "cols": [
+       { "h": "Keeps patients coming", "x": "Protects the income", "tone": "a", "items": ["The seller stays on and introduces the buyer", "The seller agrees not to compete nearby", "The buyer already treats many of the patients", "Staff and location do not change"] },
+       { "h": "Covers the provider", "x": "Protects against one person stopping", "tone": "b", "items": ["Life insurance assigned to the bank", "Disability insurance that covers the loan payment", "License and malpractice history checked"] },
+       { "h": "Collateral, such as it is", "x": "Protects a little", "tone": "n", "items": ["Lien on equipment and receivables", "Pledge of the ownership interest", "Personal guaranty of the buyer"] }
+      ] },
+    { "t": "h", "x": "Equipment and build-out" },
+    { "t": "p", "x": "Practices also borrow for imaging machines, dental chairs and the build-out of leased space. Equipment has a resale market, so match the term to its [[useful-life|useful life]], often 5 to 7 years. A build-out is different. These [[tenant-improvements|tenant improvements]] (walls, plumbing, cabinets) become part of the landlord's building and are worth little to anyone else. The loan should end before the lease does, counting only renewal options the practice controls. A new practice also needs [[working-capital|working capital]] for the months before insurers start paying." },
+    { "t": "callout", "kind": "watch", "h": "Signs a practice is weaker than its income suggests", "x": "Collections falling while production holds, which means payers are paying less or billing has slipped. Receivables older than 90 days growing. One provider producing most of the revenue with no associate behind them. Owners taking out more than the practice earns. A lease that ends before the loan." },
+    { "t": "steps", "items": [
+      { "h": "Get production and collections by month and by provider", "x": "Two or three years, so you can see the trend and the dependence." },
+      { "h": "Break collections down by payer", "x": "Flag any payer above a quarter of the total." },
+      { "h": "Size the owners' income after overhead", "x": "Then subtract a fair pay for each owner's clinical work if you are testing the practice's own debt." },
+      { "h": "For a buy-in, test the buyer personally", "x": "Share of income, less taxes and living costs, against the new loan and existing debts." },
+      { "h": "List what keeps patients and what insures the provider", "x": "Put each item in the approval as a condition, not a hope." }
+     ] }
+   ],
+   "terms": ["goodwill", "useful-life", "tenant-improvements", "working-capital", "accounts-receivable", "guaranty"],
+   "quiz": [
+    { "q": "A practice bills $3,000,000 at list prices and collects $2,100,000. Overhead is 65% of collections. How much is left for the owners?", "choices": ["$1,050,000", "$735,000", "$900,000"], "answer": 1, "why": "Overhead is measured against what was collected: 35% of $2,100,000 is $735,000. The $1,050,000 answer applies 35% to billings, which is money the practice never received." },
+    { "q": "One of three physicians produces 60% of collections and plans to retire in two years. The practice asks for a 10 year loan. What is the best response?", "choices": ["Approve on the strength of current income", "Decline, because practices are too risky", "Structure around the handover: a named successor, insurance, and a term or paydown that fits the transition"], "answer": 2, "why": "The income is real but rests on a person who is leaving. The loan can work if the transition is planned and the bank's structure follows it. Ignoring the dependence and refusing all such loans are both mistakes." },
+    { "q": "A dental office lease has 6 years left and one 5 year renewal that the landlord must approve. What is the longest sensible term for the build-out loan?", "choices": ["6 years or less", "11 years", "15 years, the life of the cabinets"], "answer": 0, "why": "The improvements are worth something only while the practice is in the space. A renewal the landlord can refuse is not in the borrower's control, so it does not count." },
+    { "q": "Why can goodwill be worth paying for and still be weak collateral?", "choices": ["Because it is always overpriced", "Because it produces income while patients stay, but cannot be seized and sold if they leave", "Because banks are not allowed to finance it"], "answer": 1, "why": "Goodwill is the expectation that patients return, and that has real value to a buyer. It has no value to a bank after default, when the patients have usually already gone." }
+   ],
+   "practice": "Dr. Tanaka's buy-in works at $450,000. Rework the calculator at a price of $600,000, and again with practice income for owners falling to $480,000 because some of Dr. Frost's patients drift away. Does personal coverage hold at 1.20x in either case? Name the two protections from the comparison figure you would insist on, and why.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Commercial Loans booklet covers loans that depend on a few key people" }
+   ]
+  },
+  {
+   "id": "m21-l4",
+   "big": "A contractor's income statement is an estimate. Revenue is booked as jobs progress, so you read the work in progress schedule job by job: how complete, how profitable, and whether billings run ahead of the work or behind it.",
+   "blocks": [
+    { "t": "p", "x": "A builder signs a contract for a fixed price, does the work over months, and learns the real profit only at the end. Until then every number on its statements rests on an estimate of what each job will finally cost. Contractors fail faster than most borrowers, often while reporting profits. The tool that lets you see it coming is the [[wip-schedule|work in progress schedule]], or WIP." },
+    { "t": "h", "x": "Percentage of completion" },
+    { "t": "viz", "kind": "formula", "title": "How revenue is earned on an unfinished job", "cap": "Example: the medical office job at Granite Peak Builders",
+      "parts": [
+       { "h": "Cost to date", "x": "What has been spent on the job so far", "v": 1350000, "fmt": "usd", "tone": "d" },
+       { "h": "Estimated total cost", "x": "Management's current estimate of the final cost", "v": 2700000, "fmt": "usd", "op": "÷", "tone": "n" },
+       { "h": "Contract price", "x": "What the customer will pay in total", "v": 3000000, "fmt": "usd", "op": "×", "tone": "a" }
+      ],
+      "result": { "h": "Revenue earned", "x": "Half the cost is in, so half the price is earned", "v": 1500000, "fmt": "usd" } },
+    { "t": "p", "x": "This is the percentage of completion method. If half of the expected cost has been spent, the job is treated as half done and half the contract price is counted as revenue, whatever has been billed. Everything hangs on the estimated total cost. If the estimate is too low, the job looks further along and more profitable than it is, and the correction arrives all at once." },
+    { "t": "h", "x": "The work in progress schedule" },
+    { "t": "viz", "kind": "anatomy", "doc": "Work in progress schedule", "sub": "Example: Granite Peak Builders, medical office job, December 31", "fmt": "usd", "title": "One job on the schedule, line by line", "cap": "Three inputs, contract, estimated cost and cost to date, produce everything else",
+      "rows": [
+       { "label": "Contract price", "v": 3000000, "note": "Including approved change orders" },
+       { "label": "Estimated total cost", "v": 2700000, "note": "The most important estimate on the page", "hl": true },
+       { "label": "Estimated gross profit", "v": 300000, "note": "10% of the contract. Compare it with the profit expected at bid" },
+       { "sec": "Progress" },
+       { "label": "Cost to date", "v": 1350000 },
+       { "label": "Percent complete", "v": "50%", "note": "Cost to date divided by estimated total cost" },
+       { "label": "Revenue earned", "v": 1500000, "note": "Percent complete times the contract price", "hl": true },
+       { "sec": "Billing" },
+       { "label": "Billed to date", "v": 1350000 },
+       { "label": "Underbilling", "v": 150000, "note": "Earned more than billed. On the balance sheet as costs and estimated earnings in excess of billings", "hl": true, "tone": "d" }
+      ] },
+    { "t": "table", "head": ["Job", "Contract", "Complete", "Earned", "Billed", "Over (under) billed"], "fmt": "usd",
+      "rows": [
+       ["School gym", 2000000, "60%", 1200000, 1300000, 100000],
+       ["Medical office", 3000000, "50%", 1500000, 1350000, -150000],
+       ["Warehouse", 1500000, "20%", 300000, 330000, 30000],
+       { "cells": ["Total", 6500000, "", 3000000, 2980000, -20000], "total": true }
+      ],
+      "note": "Example. Estimated total costs are $1,700,000, $2,700,000 and $1,350,000. Overbillings of $130,000 are a liability and underbillings of $150,000 are an asset. They are shown separately on the balance sheet and are not netted." },
+    { "t": "h", "x": "Underbillings and overbillings" },
+    { "t": "viz", "kind": "compare", "title": "Two kinds of billing gap", "cap": "Both are normal in small amounts. The right column is where losses hide",
+      "cols": [
+       { "h": "Overbilling", "x": "Billed more than earned", "tone": "a", "items": ["A liability: the contractor owes work", "The customer's cash is funding the job", "Healthy in moderation", "Danger: cash from new jobs paying for old ones"] },
+       { "h": "Underbilling", "x": "Earned more than billed", "tone": "d", "items": ["An asset: revenue counted but not invoiced", "The contractor is funding the job", "Sometimes only slow paperwork", "Danger: cost overruns or disputed work that will never be billed"] }
+      ] },
+    { "t": "p", "x": "Underbillings deserve the hardest look. An honest one is a timing gap: the work is done and the invoice goes out next week. A bad one is profit that does not exist. The job has cost more than planned, management has not raised the estimated total cost, and the schedule shows revenue the customer will never agree to pay. For each underbilled job ask why, and when it will be billed." },
+    { "t": "calc", "title": "Profit fade on one job", "x": "The medical office job. Raise the cost estimate and watch what was already reported shrink",
+      "inputs": [
+       { "id": "price", "label": "Contract price", "v": 3000000, "fmt": "usd" },
+       { "id": "est", "label": "Estimated total cost", "v": 2700000, "fmt": "usd", "min": 2500000, "max": 3200000, "step": 25000, "hint": "Try $2,850,000, then $3,000,000" },
+       { "id": "cost", "label": "Cost to date", "v": 1350000, "fmt": "usd" },
+       { "id": "billed", "label": "Billed to date", "v": 1350000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "pct", "label": "Percent complete", "f": "cost / est", "fmt": "pct", "expect": 0.5 },
+       { "id": "earned", "label": "Revenue earned", "f": "pct * price", "fmt": "usd", "expect": 1500000 },
+       { "label": "Underbilling (overbilling)", "f": "earned - billed", "fmt": "usd", "expect": 150000 },
+       { "label": "Estimated gross profit at completion", "f": "price - est", "fmt": "usd", "expect": 300000 },
+       { "label": "Gross profit recognized so far", "f": "earned - cost", "fmt": "usd", "key": true, "expect": 150000 }
+      ] },
+    { "t": "h", "x": "Backlog" },
+    { "t": "p", "x": "Backlog is signed work not yet earned: contract price less revenue earned. It is the contractor's future revenue. Granite Peak has $3,500,000 of backlog, about 14 months of work at this year's pace of $3,000,000. Too little, and overhead will eat cash while crews wait. Too much, too fast, and the firm may be taking work it cannot staff or finance. Look at the profit in the backlog as well. Here it is $390,000, about 11%." },
+    { "t": "viz", "kind": "bars", "title": "Backlog by job", "fmt": "usd", "cap": "Example. Contract price less revenue earned. The warehouse has barely started",
+      "items": [
+       { "label": "School gym", "v": 800000, "tone": "n" },
+       { "label": "Medical office", "v": 1500000, "tone": "n" },
+       { "label": "Warehouse", "v": 1200000, "tone": "n" }
+      ] },
+    { "t": "h", "x": "Bonding and retainage" },
+    { "t": "p", "x": "Public owners and many private ones require a [[surety-bond|surety bond]]: a guarantee from an insurance company that the job will be finished and the subcontractors paid. The surety underwrites the contractor much as a bank does and sets a limit on how much work it will bond. That limit is a second opinion worth asking for. Know the catch, though. If the surety has to step in, it has rights to the payments on bonded jobs that can come ahead of the bank's lien on receivables." },
+    { "t": "p", "x": "[[retainage|Retainage]] is the slice of each invoice the customer holds back until the job is finished, commonly 5% to 10%. It is a receivable, but a slow and conditional one. It is paid only after the work is accepted, and a dispute can hold it for months. Most banks leave retainage out of a [[borrowing-base|borrowing base]] or advance very little on it." },
+    { "t": "callout", "kind": "watch", "h": "How contractors fail", "x": "One bad job can erase a year of profit. Watch for finished jobs that keep coming in below their estimated profit, underbillings that grow, overbillings from new jobs covering losses on old ones, a surety cutting its limit, and payables to subcontractors stretching. Compare last year's schedule with this year's for the same jobs. Profit that shrinks as a job nears completion is called fade, and repeated fade tells you the estimates cannot be trusted." },
+    { "t": "steps", "items": [
+      { "h": "Get the schedule for open and completed jobs", "x": "At each year end and the latest quarter. Completed jobs show how good past estimates were." },
+      { "h": "Recompute each open job", "x": "Percent complete, revenue earned, and over or under billing, from the three inputs." },
+      { "h": "Tie the totals to the balance sheet", "x": "Underbillings to the asset, overbillings to the liability, earned revenue to the income statement." },
+      { "h": "Compare each job with the prior schedule", "x": "A falling profit estimate on the same job is fade. Ask what changed." },
+      { "h": "Size the backlog and its profit against overhead", "x": "Then ask what is being bid and at what margins." },
+      { "h": "Ask about bonding and take out retainage", "x": "Get the surety's limit and what is in use, and keep retainage out of the borrowing base." }
+     ] }
+   ],
+   "terms": ["wip-schedule", "surety-bond", "retainage", "borrowing-base", "gross-profit", "accounts-receivable"],
+   "quiz": [
+    { "q": "A job has a $4,000,000 contract and an estimated total cost of $3,600,000. Cost to date is $900,000 and $1,200,000 has been billed. Where does it stand?", "choices": ["Underbilled by $300,000", "Overbilled by $200,000", "Overbilled by $300,000"], "answer": 1, "why": "Cost to date is 25% of the estimate, so $1,000,000 of revenue is earned. Billings of $1,200,000 are $200,000 ahead. The $300,000 answer compares billings with cost instead of with revenue earned." },
+    { "q": "On the same job, the estimated total cost is raised to $4,000,000 while cost to date stays at $900,000. What are revenue earned and gross profit to date now?", "choices": ["$900,000 and nothing", "$1,000,000 and $100,000", "$900,000 and $100,000"], "answer": 0, "why": "The job is now 22.5% complete, so $900,000 is earned against $900,000 of cost. The $100,000 of profit reported under the old estimate has faded to zero." },
+    { "q": "A contractor's underbillings grew from $150,000 to $900,000 in a year while revenue stayed flat. Which explanation should worry you most?", "choices": ["Invoices went out a week late at year end", "Customers are paying faster", "Costs are running over and the estimates have not been raised"], "answer": 2, "why": "A jump that large on flat revenue is unlikely to be paperwork. It usually means revenue has been counted that will not be billed, because costs overran or change orders were never approved." },
+    { "q": "Why do most banks leave retainage out of a contractor's borrowing base?", "choices": ["It is paid only after the job is accepted, and disputes can delay or reduce it", "It is not a receivable", "It belongs to the surety"], "answer": 0, "why": "Retainage is a real receivable, but collection depends on finishing the job to the owner's satisfaction. A borrowing base is meant to hold assets that turn to cash quickly and reliably." }
+   ],
+   "practice": "Using the three-job table, rework the warehouse job as if its estimated total cost rose from $1,350,000 to $1,500,000, with cost to date still $270,000 and billings still $330,000. Find the new percent complete, revenue earned, over or under billing, and the profit left in the job. Then write the one question you would put to the contractor.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Commercial Loans and Accounts Receivable and Inventory Financing booklets touch on contractor lending" }
+   ]
+  },
+  {
+   "id": "m21-l5",
+   "big": "A franchise loan is a bet on two parties: the operator who runs the unit and the brand that sets the rules. The franchise agreement, the royalty and the unit's own numbers tell you whether both can hold up.",
+   "blocks": [
+    { "t": "p", "x": "A franchisee buys the right to run a business under someone else's name and system: a restaurant, a gym, a repair shop. For a lender this has a clear benefit, a tested model with a track record across many units. It also adds a party you never meet, the franchisor, whose contract can end the business. The example is a quick-service restaurant." },
+    { "t": "viz", "kind": "graph", "title": "Who is tied to whom", "cap": "The bank lends to the franchisee, but the franchisor and the landlord each hold a contract the business cannot live without",
+      "nodes": [
+       { "id": "fr", "h": "Franchisor", "x": "Owns the brand and the system", "col": 2, "row": 1, "tone": "c" },
+       { "id": "fe", "h": "Franchisee", "x": "Your borrower. Owns and runs the unit", "col": 2, "row": 2, "tone": "a" },
+       { "id": "bank", "h": "Bank", "x": "Lends to the franchisee", "col": 1, "row": 2, "tone": "b" },
+       { "id": "land", "h": "Landlord", "x": "Leases the site", "col": 3, "row": 2, "tone": "n" },
+       { "id": "cust", "h": "Customers", "x": "Come for the brand", "col": 2, "row": 3, "tone": "n" }
+      ],
+      "edges": [
+       { "from": "fr", "to": "fe", "label": "license and royalties", "both": true },
+       { "from": "bank", "to": "fe", "label": "loan" },
+       { "from": "fe", "to": "land", "label": "lease" },
+       { "from": "cust", "to": "fe", "label": "sales" }
+      ] },
+    { "t": "h", "x": "The franchise agreement and its term" },
+    { "t": "p", "x": "The franchise agreement is the contract that lets the borrower operate. Read it like a lease. It has a [[term]], often 10 to 20 years, renewal conditions, required remodels, a territory, and a list of defaults that let the franchisor terminate. Without the agreement the borrower owns kitchen equipment and a sign it may no longer display." },
+    { "t": "viz", "kind": "bars", "title": "The loan against the contracts it depends on", "fmt": "yrs", "cap": "Example. The lease runs out before the loan does. That gap has to be closed before closing",
+      "items": [
+       { "label": "Loan term requested", "v": 10, "tone": "d" },
+       { "label": "Left on the franchise agreement", "v": 12, "tone": "c" },
+       { "label": "Left on the lease, with options the tenant controls", "v": 8, "tone": "n" }
+      ] },
+    { "t": "callout", "kind": "rule", "h": "The shortest contract sets the term", "x": "The loan should mature before the franchise agreement and the lease expire, counting only renewal options the borrower controls. Check too whether the franchisor must consent to the bank's [[lien]] and to a sale of the unit after a default. Many franchisors sign a short agreement with the lender that covers this." },
+    { "t": "h", "x": "Royalties and unit economics" },
+    { "t": "viz", "kind": "waterfall", "title": "One restaurant, from sales to cash", "fmt": "usd", "cap": "Example. The royalty and marketing fee, 8% of sales here, is owed whether or not the store earns a profit",
+      "items": [
+       { "label": "Sales", "v": 1200000, "kind": "start" },
+       { "label": "Food and paper", "v": 360000, "kind": "sub" },
+       { "label": "Labor", "v": 336000, "kind": "sub" },
+       { "label": "Rent and occupancy", "v": 120000, "kind": "sub" },
+       { "label": "Royalty and brand marketing fund", "v": 96000, "kind": "sub" },
+       { "label": "Other operating costs", "v": 108000, "kind": "sub" },
+       { "label": "Store-level cash flow", "v": 180000, "kind": "total" }
+      ] },
+    { "t": "p", "x": "Royalties are charged on sales, not on profit. In the example the brand takes 8 cents of every dollar before the operator covers rent or debt. So a franchise has less room for a sales decline than an independent business with the same costs. Unit economics means this single-store picture: sales, the main cost lines as a percent of sales, and the cash left. Compare the borrower's store with the brand's averages." },
+    { "t": "calc", "title": "How far can sales fall", "x": "The example store, with $120,000 a year of loan payments",
+      "inputs": [
+       { "id": "sales", "label": "Sales", "v": 1200000, "fmt": "usd", "min": 800000, "max": 1500000, "step": 20000 },
+       { "id": "varpct", "label": "Food, paper and labor, share of sales", "v": 0.58, "fmt": "pct0", "hint": "Treated here as moving with sales" },
+       { "id": "royalty", "label": "Royalty and marketing fund", "v": 0.08, "fmt": "pct0", "min": 0.04, "max": 0.12, "step": 0.01 },
+       { "id": "fixed", "label": "Rent and other fixed costs", "v": 228000, "fmt": "usd" },
+       { "id": "ds", "label": "Yearly loan payments", "v": 120000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "cash", "label": "Store-level cash flow", "f": "sales * (1 - varpct - royalty) - fixed", "fmt": "usd", "expect": 180000 },
+       { "label": "Coverage", "f": "cash / ds", "fmt": "x", "key": true, "expect": 1.5, "test": { "op": ">=", "v": 1.25, "pass": "Meets a 1.25x minimum", "fail": "Below a 1.25x minimum" } },
+       { "id": "be", "label": "Sales at which cash only just covers payments", "f": "(fixed + ds) / (1 - varpct - royalty)", "fmt": "usd", "expect": 1023529 },
+       { "label": "Drop in sales that gets there", "f": "1 - be / sales", "fmt": "pct", "expect": 0.1471 }
+      ] },
+    { "t": "h", "x": "Franchisor strength" },
+    { "t": "p", "x": "The brand's health is part of your credit. The franchisor must give buyers a [[franchise-disclosure|Franchise Disclosure Document]]. Three of its items matter most to a lender: Item 19, where the franchisor may show what units earn; Item 20, which counts units opened, closed and transferred; and Item 21, the franchisor's own audited financial statements. A brand that is closing units or losing money cannot support its operators. For a Small Business Administration (SBA) loan, also confirm the brand is on the SBA's Franchise Directory, which returned in June 2025." },
+    { "t": "viz", "kind": "compare", "title": "Signs in the disclosure document", "cap": "Read three years of Item 20 before you read the borrower's projections",
+      "cols": [
+       { "h": "A healthy system", "x": "Growing on its units' results", "tone": "a", "items": ["More units opening than closing", "Few terminations and transfers", "Unit sales figures disclosed and steady", "Franchisor profitable with modest debt"] },
+       { "h": "A strained system", "x": "Growing on new franchise sales, or shrinking", "tone": "d", "items": ["Closures and transfers rising", "Lawsuits between franchisees and the franchisor", "No unit performance figures given", "Franchisor losing money or heavily indebted"] }
+      ] },
+    { "t": "h", "x": "Multi-unit operators" },
+    { "t": "viz", "kind": "bars", "title": "Four stores, one operator", "fmt": "usd", "cap": "Example. The total is $400,000. One store earns nearly half of it and one loses money",
+      "items": [
+       { "label": "Store 1", "v": 180000, "tone": "a" },
+       { "label": "Store 2", "v": 150000, "tone": "a" },
+       { "label": "Store 3", "v": 90000, "tone": "c" },
+       { "label": "Store 4", "v": -20000, "tone": "d" }
+      ] },
+    { "t": "p", "x": "An operator with several units gives you diversification and a management team, and the weak stores hide inside the total. Ask for a profit and loss statement for every unit. Then subtract what the stores do not show: the operator's office, area managers and the owner's pay. Here the four stores produce $400,000, overhead above the stores takes $120,000, and $280,000 is left against $200,000 of payments, a coverage of 1.40x. Ask too about development agreements, which can oblige the operator to open new units on a schedule." },
+    { "t": "steps", "items": [
+      { "h": "Read the franchise agreement and the lease", "x": "Term, renewal, required remodels and the defaults that allow termination." },
+      { "h": "Read Items 19, 20 and 21 of the disclosure document", "x": "Unit results, unit counts and the franchisor's own statements." },
+      { "h": "Build unit economics for each store", "x": "Sales, the main costs as a percent of sales, royalty, and cash left." },
+      { "h": "Subtract above-store overhead and test coverage", "x": "Use all the operator's debt, not only the new loan." },
+      { "h": "Find the breakeven", "x": "State the drop in sales that takes coverage to 1.00x. This is the [[stress-test|stress test]] that matters for a restaurant." }
+     ] }
+   ],
+   "terms": ["franchise-disclosure", "term", "lien", "dscr", "breakeven", "stress-test", "sba-7a"],
+   "quiz": [
+    { "q": "A franchised store has sales of $1,000,000. Food, paper and labor take 60%, royalty and marketing take 9%, and fixed costs are $200,000. What is store-level cash flow?", "choices": ["$200,000", "$110,000", "$310,000"], "answer": 1, "why": "Costs that move with sales take 69%, leaving $310,000. Subtract $200,000 of fixed costs and $110,000 is left. The $310,000 answer stops before the fixed costs." },
+    { "q": "A franchisee asks for a 10 year loan. The franchise agreement has 7 years left, and renewal is at the franchisor's discretion. What should the lender do?", "choices": ["Lend for 10 years, since renewals are routine", "Decline, because the agreement will expire", "Keep the loan inside the 7 years, or get the renewal settled in writing first"], "answer": 2, "why": "A renewal the borrower does not control cannot be counted. The loan should mature while the right to operate is certain, unless the franchisor commits to the extension before closing." },
+    { "q": "An operator's five stores show combined cash flow of $500,000 and coverage of 1.5x. What do you ask for next?", "choices": ["A profit and loss statement for each store, and the overhead above the stores", "Nothing more, since coverage is strong", "The franchisor's guaranty"], "answer": 0, "why": "A strong total can hide a losing store and leaves out the operator's office costs and pay. Franchisors do not guarantee their franchisees' loans." },
+    { "q": "You want to know whether a brand is shrinking. Where in the Franchise Disclosure Document do you look first?", "choices": ["Item 19, unit earnings", "Item 20, units opened, closed and transferred", "The cover page"], "answer": 1, "why": "Item 20 is the count of outlets over three years. Item 19 tells you what units earn, if the franchisor chooses to say, but it does not show closures." }
+   ],
+   "practice": "Pick a franchise brand you know and find its Franchise Disclosure Document, which several state regulators post online. From Item 20, write down units opened and closed in each of the last three years. Note whether Item 19 reports unit sales and whether Item 21 shows a profit. Then write three sentences on what that means for a loan to one of its operators.",
+   "deeper": [
+    { "label": "SBA Standard Operating Procedure 50 10", "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs", "x": "How the SBA treats franchise agreements and its Franchise Directory" }
+   ]
+  },
+  {
+   "id": "m21-l6",
+   "big": "A letter of credit is the bank's promise to pay a third party if its customer does not. No money moves at first, but the bank is committed for the full amount, so it is underwritten like a loan.",
+   "blocks": [
+    { "t": "p", "x": "Sometimes a customer does not need money. It needs someone to trust it. A supplier overseas will not ship without assurance of payment. A landlord or a city wants security that an obligation will be met. A [[letter-of-credit|letter of credit]] lends the bank's name in place of the customer's: the bank promises a named party that it will pay, up to a set amount, when stated conditions are met." },
+    { "t": "viz", "kind": "graph", "title": "Three parties, three separate promises", "cap": "The bank's promise stands on its own. It must pay on a proper demand even if its customer objects",
+      "nodes": [
+       { "id": "app", "h": "Applicant", "x": "The bank's customer, who asks for the letter", "col": 1, "row": 2, "tone": "a" },
+       { "id": "bank", "h": "Issuing bank", "x": "Promises to pay the beneficiary", "col": 2, "row": 1, "tone": "b" },
+       { "id": "ben", "h": "Beneficiary", "x": "The supplier, landlord or agency that can draw", "col": 3, "row": 2, "tone": "c" }
+      ],
+      "edges": [
+       { "from": "app", "to": "bank", "label": "must reimburse" },
+       { "from": "bank", "to": "ben", "label": "promise to pay" },
+       { "from": "app", "to": "ben", "label": "underlying contract", "dash": true }
+      ] },
+    { "t": "h", "x": "Standby and commercial" },
+    { "t": "viz", "kind": "compare", "title": "Two kinds of letter of credit", "cap": "A commercial letter is drawn when things go right. A standby is drawn when they go wrong",
+      "cols": [
+       { "h": "Commercial", "x": "A way to pay", "tone": "b", "items": ["Used to buy goods, often from abroad", "Expected to be drawn", "Bank pays when shipping documents match the letter", "Usually short, 30 to 180 days", "Each draw is a purchase the customer planned"] },
+       { "h": "Standby", "x": "A safety net", "tone": "d", "items": ["Backs an obligation: rent, a contract, an insurance program", "Not expected to be drawn", "Bank pays on a written statement that the customer failed to perform", "Often one year, renewing automatically", "A draw usually means the customer is in trouble"] }
+      ] },
+    { "t": "h", "x": "When they are drawn" },
+    { "t": "viz", "kind": "timeline", "title": "A commercial letter of credit, start to finish", "cap": "Example timing. The bank is exposed from the day it issues, not the day it pays",
+      "items": [
+       { "when": "Day 0", "h": "Customer orders goods", "x": "The supplier asks for a letter of credit", "tone": "n" },
+       { "when": "Day 5", "h": "Bank issues the letter", "x": "It lists the documents the supplier must present", "tone": "b" },
+       { "when": "Day 40", "h": "Goods ship", "x": "The supplier presents the invoice and shipping documents", "tone": "n" },
+       { "when": "Day 45", "h": "Bank checks the documents and pays", "x": "It looks at the paper, not the goods", "tone": "d" },
+       { "when": "Day 45 or later", "h": "Customer reimburses the bank", "x": "From cash, or with a draw on its line of credit", "tone": "a" }
+      ] },
+    { "t": "p", "x": "Two points follow. First, the bank deals in documents. If the papers match the letter, the bank must pay, even if the goods turn out to be wrong. That dispute is between buyer and seller. Second, a standby works the other way round: silence is success. When a standby is drawn, the customer has usually failed at something, and the bank is paying out at the worst possible moment to collect." },
+    { "t": "h", "x": "Underwriting them as loans" },
+    { "t": "p", "x": "Until it is drawn, a letter of credit is an [[off-balance-sheet|off-balance-sheet]] [[contingent-liability|contingent liability]] of the bank. The day it is drawn, it becomes a loan to the customer. So the question at approval is the loan question: if we pay the full amount tomorrow, how are we repaid? The amount counts against the bank's [[exposure]] to the customer and its lending limits, the same as a funded loan." },
+    { "t": "p", "x": "Suppose a paper mill asks Larkfield Packaging for a $150,000 standby letter of credit before it will sell on 60 day terms. Most banks would issue it under the line of credit as a sublimit, so it uses availability even though no cash moves. Larkfield's line of {{collateral.borrowingBase.commitment|usd}} has {{collateral.borrowingBase.outstanding|usd}} drawn. The letter would leave $3,481 of room. The request is really a request for a larger line, and it should be analyzed as one." },
+    { "t": "calc", "title": "A standby letter of credit under Larkfield's line", "x": "Case file figures for the line, with an example letter and fee",
+      "inputs": [
+       { "id": "commit", "label": "Line commitment", "v": 750000, "fmt": "usd" },
+       { "id": "drawn", "label": "Loans outstanding", "v": 596519, "fmt": "usd" },
+       { "id": "lc", "label": "Standby letter of credit", "v": 150000, "fmt": "usd", "min": 0, "max": 300000, "step": 10000 },
+       { "id": "fee", "label": "Yearly fee, example", "v": 0.02, "fmt": "pct2" }
+      ],
+      "outs": [
+       { "label": "Availability before the letter", "f": "commit - drawn", "fmt": "usd", "expect": 153481 },
+       { "label": "Availability after the letter", "f": "commit - drawn - lc", "fmt": "usd", "key": true, "expect": 3481, "test": { "op": ">=", "v": 0, "pass": "Fits under the line", "fail": "Does not fit under the line" } },
+       { "label": "Total exposure under the line", "f": "drawn + lc", "fmt": "usd", "expect": 746519 },
+       { "label": "Fee for the year", "f": "lc * fee", "fmt": "usd", "expect": 3000 }
+      ] },
+    { "t": "viz", "kind": "stack", "title": "Larkfield's $750,000 line after the letter is issued", "fmt": "usd", "share": true, "cap": "The letter takes a fifth of the line without a dollar being borrowed",
+      "layers": [
+       { "h": "Loans outstanding", "x": "Cash already borrowed", "v": 596519, "tone": "d" },
+       { "h": "Standby letter of credit", "x": "Nothing borrowed, but committed", "v": 150000, "tone": "c" },
+       { "h": "Still available", "x": "What is left to draw", "v": 3481, "tone": "a" }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Four things to read in the letter", "x": "The expiry date, and whether the letter renews automatically unless the bank gives notice, which makes it an [[evergreen]] commitment. The exact documents or statement needed to draw. Whether partial and multiple draws are allowed. And who the beneficiary is, since the bank is promising to pay that party directly and must know who it is dealing with." },
+    { "t": "steps", "items": [
+      { "h": "Ask what obligation the letter backs", "x": "A purchase, a lease, a contract. Read the underlying agreement." },
+      { "h": "Underwrite the full amount as a loan", "x": "Assume it is drawn, and name the source of repayment." },
+      { "h": "Reserve it against the line or approve a separate facility", "x": "Either way it counts in total exposure and in the borrowing base math." },
+      { "h": "Set the expiry, the renewal terms and the fee", "x": "An automatic renewal needs a date by which the bank must object." },
+      { "h": "Put the dates on a tickler", "x": "A missed notice date renews the bank's promise for another year. A [[tickler]] prevents it." }
+     ] }
+   ],
+   "terms": ["letter-of-credit", "contingent-liability", "off-balance-sheet", "exposure", "line-of-credit", "commitment", "evergreen", "tickler"],
+   "quiz": [
+    { "q": "A customer has a $500,000 line with $320,000 of loans outstanding and $100,000 of standby letters of credit issued under it. How much can it still draw?", "choices": ["$180,000", "$80,000", "$400,000"], "answer": 1, "why": "Letters of credit issued under a line use its availability: $500,000 less $320,000 less $100,000 leaves $80,000. The $180,000 answer forgets that the bank is already committed on the letters." },
+    { "q": "Documents presented under a commercial letter of credit match its terms exactly. The customer calls to say the goods are defective and asks the bank not to pay. What must the bank do?", "choices": ["Pay. The dispute about the goods is between buyer and seller", "Refuse until the goods are inspected", "Pay half"], "answer": 0, "why": "The bank's promise runs to the beneficiary and depends on documents alone. That independence is what makes a letter of credit worth having to a seller." },
+    { "q": "A landlord draws the full $200,000 on a standby that backs a tenant's lease. What does that tell the bank?", "choices": ["The lease was renewed", "Nothing, since standbys are drawn routinely", "The tenant has probably defaulted, and the bank now holds a $200,000 loan to a customer in trouble"], "answer": 2, "why": "A standby is drawn when the customer fails to perform. The bank must pay the landlord and then collect from a borrower whose problems have just surfaced." },
+    { "q": "Why is a one year standby with an automatic renewal clause a longer commitment than it looks?", "choices": ["Because fees double each year", "Because it renews unless the bank gives notice in time, so the exposure continues until the bank acts", "Because it cannot be drawn in the first year"], "answer": 1, "why": "If the bank misses the notice date, it is bound for another year. In practice the bank can only exit on its own initiative, and the beneficiary may draw if it is told the letter will not renew." }
+   ],
+   "practice": "Open the case file. Larkfield's line shows loans of {{collateral.borrowingBase.outstanding|usd}} and unused room of {{collateral.borrowingBase.excess|usd}}. Decide whether you would issue a $150,000 standby under the existing line, raise the line, or decline. Write the three sentences you would put in the memo, including how the bank is repaid if the letter is drawn.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Trade Finance and Services booklet covers letters of credit in depth" }
+   ]
+  },
+  {
+   "id": "m21-l7",
+   "big": "A participation lets one bank sell pieces of a loan to others. The lead keeps the customer and the paperwork. Each buyer takes a share of the risk and must underwrite the loan itself, as if it had made it.",
+   "blocks": [
+    { "t": "p", "x": "Banks share loans. A community bank lands a customer whose needs are bigger than its limits, so it keeps part of the loan and sells the rest. Another bank with money to lend and too few borrowers buys a piece. The sale is called a [[participation|loan participation]]. Done well, it spreads risk. Done carelessly, it lets a buyer own a loan it never understood." },
+    { "t": "viz", "kind": "graph", "title": "Who deals with whom", "cap": "Participants have no contract with the borrower. Everything reaches them through the lead",
+      "nodes": [
+       { "id": "bor", "h": "Borrower", "x": "Signs one note, with the lead", "col": 1, "row": 2, "tone": "n" },
+       { "id": "lead", "h": "Lead bank", "x": "Makes and services the loan, holds the documents", "col": 2, "row": 2, "tone": "b" },
+       { "id": "pa", "h": "Participant A", "x": "Buys a share", "col": 3, "row": 1, "tone": "c" },
+       { "id": "pb", "h": "Participant B", "x": "Buys a share", "col": 3, "row": 3, "tone": "a" }
+      ],
+      "edges": [
+       { "from": "bor", "to": "lead", "label": "note and payments" },
+       { "from": "lead", "to": "pa", "label": "sells a share" },
+       { "from": "lead", "to": "pb", "label": "sells a share" }
+      ] },
+    { "t": "h", "x": "Lead and participant" },
+    { "t": "p", "x": "The most common reason to sell is the [[legal-lending-limit|legal lending limit]]. A national bank may lend one borrower no more than 15% of its capital and surplus, plus another 10% if that part is fully secured by readily marketable collateral. State banks follow their own state's limits. A bank also sells to hold down a [[concentration]], or to keep a customer it would otherwise lose to a bigger bank." },
+    { "t": "calc", "title": "How much must the lead sell", "x": "Example: a customer needs more than one bank can hold",
+      "inputs": [
+       { "id": "capital", "label": "Lead bank's capital and surplus", "v": 40000000, "fmt": "usd", "min": 10000000, "max": 100000000, "step": 5000000 },
+       { "id": "loan", "label": "Loan the customer needs", "v": 10000000, "fmt": "usd", "min": 1000000, "max": 20000000, "step": 500000 },
+       { "id": "house", "label": "Bank's own in-house limit", "v": 0.1, "fmt": "pct0", "min": 0.05, "max": 0.15, "step": 0.01, "hint": "Many banks set a house limit below the legal one" }
+      ],
+      "outs": [
+       { "id": "legal", "label": "Legal limit at 15%", "f": "capital * 0.15", "fmt": "usd", "expect": 6000000 },
+       { "label": "Least it must sell to stay legal", "f": "max(loan - legal, 0)", "fmt": "usd", "expect": 4000000 },
+       { "id": "hl", "label": "House limit", "f": "capital * house", "fmt": "usd", "expect": 4000000 },
+       { "id": "sell", "label": "Amount to sell at the house limit", "f": "max(loan - hl, 0)", "fmt": "usd", "key": true, "expect": 6000000 },
+       { "label": "Share the lead keeps", "f": "(loan - sell) / loan", "fmt": "pct0", "expect": 0.4 }
+      ] },
+    { "t": "viz", "kind": "segbar", "title": "A $10,000,000 loan, shared three ways", "fmt": "usd", "cap": "Example. Each bank's share of payments, losses and collateral follows these proportions",
+      "segs": [
+       { "label": "Lead bank keeps", "v": 4000000, "tone": "b" },
+       { "label": "Participant A", "v": 3500000, "tone": "c" },
+       { "label": "Participant B", "v": 2500000, "tone": "a" }
+      ] },
+    { "t": "viz", "kind": "compare", "title": "What each side does", "cap": "The participant carries the same credit risk as the lead, with less information and less control",
+      "cols": [
+       { "h": "Lead bank", "x": "Sells and services", "tone": "b", "items": ["Owns the customer relationship", "Holds the note, the liens and the file", "Collects payments and passes on each share", "Monitors covenants and reports to participants", "Often earns a fee for servicing"] },
+       { "h": "Participant", "x": "Buys and monitors", "tone": "c", "items": ["Has no direct claim on the borrower", "Receives its share of each payment from the lead", "Depends on the lead for information", "Shares losses in proportion, with no recourse to the lead", "Must do its own credit analysis"] }
+      ] },
+    { "t": "h", "x": "Independent underwriting by each buyer" },
+    { "t": "p", "x": "Regulators expect a bank that buys a participation to underwrite it as if it were making the loan itself. That means getting the full package from the lead (financial statements, the lead's memo, the appraisal, the loan documents) and writing its own analysis against its own policy. The lead's memo is a sales document as much as a credit document. Reading it and signing is how banks end up with other banks' problems." },
+    { "t": "list", "items": [
+      "Its own written analysis and approval, under its own policy",
+      "Its own risk rating, reviewed at least once a year",
+      "Current financial statements, received from the lead on a schedule",
+      "A reading of the participation agreement by someone who understands it",
+      "Knowledge of the lead bank: its record, its condition and its ability to service"
+     ] },
+    { "t": "h", "x": "The participation agreement" },
+    { "t": "viz", "kind": "anatomy", "doc": "Participation agreement", "sub": "The clauses a buyer reads first", "title": "A participation agreement, clause by clause", "cap": "A participation is only as good as this document and the bank on the other side of it",
+      "rows": [
+       { "sec": "The share" },
+       { "label": "Percentage and amount purchased", "note": "Fixes the buyer's share of every payment, fee and loss" },
+       { "label": "Sale without recourse", "note": "The lead does not guarantee the loan. If it promises to buy the share back, the deal may not count as a true sale and can still count against the lead's lending limit", "hl": true },
+       { "sec": "Money" },
+       { "label": "Sharing of payments", "note": "In proportion is standard. Watch for a structure where one bank is paid first" },
+       { "label": "Sharing of collateral and expenses", "note": "Collection costs are shared in the same proportion" },
+       { "sec": "Control" },
+       { "label": "Servicing standard", "note": "The lead services the loan with the care it gives its own" },
+       { "label": "Decisions that need the participant's consent", "note": "Usually changes to amount, rate, maturity, collateral or guarantors", "hl": true },
+       { "label": "Default and workout", "note": "Who decides on foreclosure or a restructure, and what happens when the banks disagree" },
+       { "sec": "Information" },
+       { "label": "Reporting", "note": "Statements, covenant checks and notices of default, with deadlines" },
+       { "label": "If the lead fails", "note": "The agreement should make clear that the buyer owns its share outright", "hl": true }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Where participations go wrong", "x": "The buyer relies on the lead's analysis. Financial statements stop arriving and nobody asks. The lead agrees to a [[modification]] without consent. The loan defaults and the two banks want different workouts. The lead itself gets into trouble. Each of these is covered by something in the agreement, if it was read before the purchase." },
+    { "t": "p", "x": "Banks also buy whole loans and pools of loans from other lenders. The same rule applies: know what you are buying. With a pool you cannot underwrite every loan by hand, so you review the seller's underwriting standards, test a sample of files, and check that the seller stands behind its statements about the loans. A purchased loan you cannot explain to an examiner is a loan you should not own." },
+    { "t": "steps", "items": [
+      { "h": "Get the full credit package", "x": "Statements, tax returns, appraisal and documents, not only the lead's summary." },
+      { "h": "Underwrite and rate the loan under your own policy", "x": "If it would not pass as your own loan, it does not pass as a participation." },
+      { "h": "Read the agreement", "x": "Consent rights, recourse, sharing and reporting come first." },
+      { "h": "Review the lead bank", "x": "Its condition and its record of servicing loans for others." },
+      { "h": "Schedule the follow-up", "x": "Dates for statements and the [[annual-review|annual review]], the same as for a loan you made yourself." }
+     ] }
+   ],
+   "terms": ["participation", "legal-lending-limit", "concentration", "risk-rating", "annual-review", "modification", "due-diligence"],
+   "quiz": [
+    { "q": "A national bank has capital and surplus of $60,000,000. A customer needs $12,000,000, not secured by marketable collateral. What is the least the bank must sell?", "choices": ["$3,000,000", "$6,000,000", "Nothing"], "answer": 0, "why": "The limit is 15% of $60,000,000, or $9,000,000. The bank must place at least $3,000,000 with others. The extra 10% applies only to the part fully secured by readily marketable collateral." },
+    { "q": "A participant holds 25% of a loan. The loan defaults, and the loss after collateral is $2,000,000. With a standard agreement, what is the participant's loss?", "choices": ["Nothing, the lead absorbs it", "$500,000", "$2,000,000"], "answer": 1, "why": "Losses are shared in proportion and the sale is without recourse, so the participant bears 25%, which is $500,000. Expecting the lead to make the buyer whole is the costly misunderstanding." },
+    { "q": "A small bank is offered 20% of a loan by a large, respected bank, with a thorough credit memo attached. What must the small bank do before buying?", "choices": ["Rely on the memo, since the lead is experienced", "Ask the lead for a guaranty", "Do its own analysis under its own policy, from the underlying documents"], "answer": 2, "why": "Each buyer is expected to underwrite as if it were making the loan. The lead's memo is a starting point written by the party that wants to sell." },
+    { "q": "The lead modifies the loan by releasing a guarantor without asking the participants. Which part of the agreement matters now?", "choices": ["The clause listing decisions that need the participant's consent", "The servicing fee", "The purchase percentage"], "answer": 0, "why": "Releasing a guarantor is normally on the list of changes that need consent. If the agreement did not include it, the participant has little to stand on, which is why the clause is read before buying." }
+   ],
+   "practice": "Suppose your bank is offered 30% of Larkfield's real estate loan of {{request.cre.amount|usd}} by another bank. List the documents you would ask the lead for, the three numbers you would recompute yourself from the case file, and the two clauses of the participation agreement you would read first.",
+   "deeper": [
+    { "label": "Lending limits for national banks", "url": "https://www.ecfr.gov/current/title-12/section-32.3", "x": "The 15% and 10% limits in the regulation's own words" }
+   ]
+  },
+  {
+   "id": "m21-l8",
+   "big": "An investor with many properties is one borrower with one pool of cash. List every property on a schedule, measure cash flow and debt for the whole portfolio, then fold it into a global cash flow with the owner's income.",
+   "blocks": [
+    { "t": "p", "x": "A person buys a rental house, then another. By the fourth, the houses are a business, and each new loan depends on all the others. The properties were bought at different times, with different lenders, and the owner's tax return shows losses on most of them. This lesson shows how to see the whole picture, using an individual with four rental houses who wants to buy a fifth." },
+    { "t": "h", "x": "The schedule of real estate owned" },
+    { "t": "table", "head": ["Property", "Value", "Loan", "Rent collected", "Operating costs", "Loan payments"], "fmt": "usd",
+      "rows": [
+       ["House 1", 420000, 250000, 31200, 9000, 19800],
+       ["House 2", 380000, 240000, 28800, 8400, 18600],
+       ["House 3", 450000, 150000, 32400, 9600, 13200],
+       ["House 4", 350000, 280000, 19800, 8400, 22800],
+       { "cells": ["Portfolio", 1600000, 920000, 112200, 35400, 74400], "total": true }
+      ],
+      "note": "Example: Marisol Reyes, a pharmacist with four rental houses. Yearly figures. House 4 sat empty for three months. A full schedule also names the owner of record, the lender, the rate and the maturity of each loan." },
+    { "t": "p", "x": "This table is the schedule of real estate owned. It is the first thing to ask an investor for, and the first thing to check. Tie each row to the [[schedule-e|Schedule E]] of the tax return, to the mortgage statements and to the leases. Properties held in a company will not be on Schedule E. They reach the owner through a [[k-1|Schedule K-1]] instead. A property on the return but missing from the schedule is a question. So is a loan on the credit report that matches no property." },
+    { "t": "h", "x": "From Schedule E to cash" },
+    { "t": "viz", "kind": "anatomy", "doc": "Schedule E (Form 1040), Part I", "sub": "Example: House 1, tax year 2025", "fmt": "usd", "title": "One rental house, from tax loss to cash", "cap": "A loss on the return and positive cash are both true. The lender wants the cash",
+      "rows": [
+       { "line": "3", "label": "Rents received", "v": 31200 },
+       { "line": "12", "label": "Mortgage interest paid to banks, etc.", "v": 15000, "note": "Add back. The full payment is counted later as debt service", "hl": true },
+       { "line": "18", "label": "Depreciation expense or depletion", "v": 10000, "note": "Not cash. Add back", "hl": true },
+       { "label": "All other expense lines", "v": 9000, "note": "Taxes, insurance, repairs, management. Real cash costs" },
+       { "line": "20", "label": "Total expenses", "v": 34000 },
+       { "line": "21", "label": "Income or (loss) for the property", "v": -2800, "note": "A loss on paper", "tone": "d" },
+       { "sec": "The lender's version" },
+       { "label": "Line 21 plus lines 12 and 18", "v": 22200, "note": "Cash before debt service. The same as rents less operating costs", "hl": true, "tone": "a" },
+       { "label": "Less principal and interest paid", "v": -19800 },
+       { "label": "Cash left from this house", "v": 2400 }
+      ] },
+    { "t": "h", "x": "Portfolio cash flow and leverage" },
+    { "t": "viz", "kind": "bars", "title": "Coverage, house by house", "fmt": "x", "cap": "Example. One strong house carries three thin ones, and the vacancy at House 4 nearly erases the margin",
+      "ref": { "v": 1.2, "label": "A common minimum" },
+      "items": [
+       { "label": "House 1", "v": 1.12, "tone": "n" },
+       { "label": "House 2", "v": 1.1, "tone": "n" },
+       { "label": "House 3", "v": 1.73, "tone": "a" },
+       { "label": "House 4", "v": 0.5, "tone": "d" },
+       { "label": "All four together", "v": 1.03, "tone": "b" }
+      ] },
+    { "t": "viz", "kind": "tiles", "title": "The portfolio in four numbers", "cap": "Asset rich and cash thin: $680,000 of equity leaves $2,400 a year after loan payments",
+      "items": [
+       { "v": 680000, "fmt": "usd", "label": "Equity", "note": "Value of $1,600,000 less loans of $920,000", "tone": "a" },
+       { "v": 0.575, "fmt": "pct", "label": "Loan to value", "tone": "n" },
+       { "v": 1.03, "fmt": "x", "label": "Portfolio coverage", "note": "$76,800 of net operating income over $74,400 of payments", "tone": "d" },
+       { "v": 2400, "fmt": "usd", "label": "Cash left after loan payments", "tone": "d" }
+      ] },
+    { "t": "p", "x": "Here is the pattern to recognize. [[leverage|Leverage]] looks moderate at 57.5% [[ltv|loan to value]], and net worth looks large. But the properties barely pay for themselves, and one vacancy turns the year negative. Equity does not make loan payments. An investor like this depends on outside income and on rising values, and each added property makes the dependence larger." },
+    { "t": "h", "x": "Global cash flow with many properties" },
+    { "t": "calc", "title": "Global cash flow, before and after a fifth house", "x": "Example: a $400,000 house with a $300,000 loan at 7.50% over 30 years",
+      "inputs": [
+       { "id": "wages", "label": "Wages", "v": 140000, "fmt": "usd" },
+       { "id": "taxes", "label": "Income taxes", "v": 38000, "fmt": "usd" },
+       { "id": "living", "label": "Living expenses", "v": 60000, "fmt": "usd" },
+       { "id": "noi", "label": "Net operating income, four houses", "v": 76800, "fmt": "usd", "min": 50000, "max": 90000, "step": 1200, "hint": "Each step is about two weeks of rent on one house" },
+       { "id": "propds", "label": "Loan payments, four houses", "v": 74400, "fmt": "usd" },
+       { "id": "persds", "label": "Home mortgage and car payments", "v": 36000, "fmt": "usd" },
+       { "id": "newnoi", "label": "Fifth house: rent less operating costs", "v": 21000, "fmt": "usd", "min": 0, "max": 30000, "step": 1000 },
+       { "id": "newds", "label": "Fifth house: loan payments", "v": 25172, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "cash4", "label": "Global cash available today", "f": "wages - taxes - living + noi", "fmt": "usd", "expect": 118800 },
+       { "id": "ds4", "label": "All debt service today", "f": "propds + persds", "fmt": "usd", "expect": 110400 },
+       { "label": "Global coverage today", "f": "cash4 / ds4", "fmt": "x", "expect": 1.0761 },
+       { "id": "cash5", "label": "Global cash with the fifth house", "f": "cash4 + newnoi", "fmt": "usd", "expect": 139800 },
+       { "id": "ds5", "label": "All debt service with the fifth house", "f": "ds4 + newds", "fmt": "usd", "expect": 135572 },
+       { "label": "Global coverage with the fifth house", "f": "cash5 / ds5", "fmt": "x", "key": true, "expect": 1.0312, "test": { "op": ">=", "v": 1.2, "pass": "Meets a 1.20x global minimum", "fail": "Below a 1.20x global minimum" } }
+      ] },
+    { "t": "p", "x": "Global coverage is 1.08x today and falls to 1.03x with the fifth house, which does not cover its own payments. Notice what the [[global-cash-flow|global]] view did. It counted her salary once, counted every property and every loan, and showed that the wages are subsidizing the real estate. Underwriting the fifth house alone, on its appraisal and a 75% loan to value, would have missed all of it." },
+    { "t": "h", "x": "1031 exchanges" },
+    { "t": "p", "x": "Investors often sell one property and buy another through a like-kind exchange under Section 1031 of the tax code. If the seller identifies a replacement within 45 days and closes within 180, with the sale proceeds held by an independent intermediary in between, the tax on the gain is deferred. It is deferred, not forgiven: the old property's low tax [[basis]] carries into the new one. This is general background, not tax advice." },
+    { "t": "viz", "kind": "timeline", "title": "A 1031 exchange on the lender's calendar", "cap": "The deadlines are fixed by tax law, so the borrower has no room for a slow approval",
+      "items": [
+       { "when": "Day 0", "h": "Old property sells", "x": "Proceeds go to the intermediary, not to the borrower", "tone": "n" },
+       { "when": "By day 45", "h": "Replacement identified", "x": "In writing. The choice is now narrow", "tone": "c" },
+       { "when": "By day 180", "h": "Replacement must close", "x": "The loan has to fund on time or the tax comes due", "tone": "d" }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "What an exchange means for the bank", "x": "Cash held by the intermediary is not [[liquidity]] the borrower can spend. The deadline pressures everyone to close, including you. And the equity on the personal financial statement is overstated by the tax that would come due on a plain sale. Suppose House 3 cost $200,000 and has been depreciated to $140,000. Sold for $450,000 without an exchange, $310,000 of gain would be taxed." },
+    { "t": "steps", "items": [
+      { "h": "Get the schedule of real estate owned", "x": "Tie it to Schedule E, to K-1s for properties held in companies, and to mortgage statements." },
+      { "h": "Convert each property to cash before debt service", "x": "Net income plus depreciation plus interest, or rents less operating costs." },
+      { "h": "Compute coverage and loan to value", "x": "For each property and for the portfolio. Note which properties carry the others." },
+      { "h": "Build the global cash flow", "x": "Wages, less taxes and living costs, plus property cash, against every payment the borrower owes." },
+      { "h": "Add the new property and stress it", "x": "Two months of vacancy per house and a higher rate on any loan that resets soon." },
+      { "h": "List the maturities", "x": "Several loans coming due in the same year is a refinancing risk of its own." }
+     ] }
+   ],
+   "terms": ["schedule-e", "k-1", "leverage", "ltv", "global-cash-flow", "basis", "liquidity", "investor-real-estate", "noi"],
+   "quiz": [
+    { "q": "A rental's Schedule E shows rents of $24,000 and total expenses of $27,000, including $9,000 of mortgage interest and $7,000 of depreciation. Principal and interest payments are $13,000 a year. What are cash before debt service and coverage?", "choices": ["A $3,000 loss, so there is no coverage", "$13,000 and 1.00x", "$16,000 and 1.23x"], "answer": 1, "why": "The paper loss is $3,000. Add back $9,000 of interest and $7,000 of depreciation to get $13,000 of cash, exactly equal to the payments. Stopping at the tax loss is the common error." },
+    { "q": "An investor owns $3,000,000 of property with $1,500,000 of debt. The properties produce $120,000 of net operating income against $125,000 of loan payments. Which statement is right?", "choices": ["Loan to value of 50% makes this a strong borrower", "The portfolio does not carry itself, so repayment depends on the owner's other income", "Net worth of $1,500,000 will cover any shortfall"], "answer": 1, "why": "Equity is real but it does not make payments. With coverage under 1.00x the owner must add cash every year, so the global cash flow decides the loan." },
+    { "q": "A borrower in the middle of a 1031 exchange lists $400,000 of cash on a personal financial statement. The money is held by the exchange intermediary. How should you treat it?", "choices": ["As liquidity, since it is cash", "As income for the year", "As committed to the replacement purchase, not as liquidity"], "answer": 2, "why": "The borrower cannot touch the funds without losing the tax deferral, and they are about to become the down payment. Count them as part of the transaction, not as a reserve." },
+    { "q": "The request is a loan on house five. Why underwrite all five houses and the owner's wages?", "choices": ["Because all the properties draw on the same pool of cash, and a weak one can drain the rest", "Because regulations forbid single-property loans", "Because the appraisal requires it"], "answer": 0, "why": "The owner is one borrower. A vacancy or a rate reset on any house is paid from the same wages and rents that are supposed to pay the new loan." }
+   ],
+   "practice": "Luis Serrano owns one rental house. From the case file: rents of {{owners.luis.rentalRents|usd}}, operating expenses of {{owners.luis.rentalExpenses|usd}}, mortgage interest of {{owners.luis.rentalInterest|usd}}, depreciation of {{owners.luis.rentalDepreciation|usd}}, and loan payments of {{owners.luis.debts.1.annual|usd}} a year. Compute the Schedule E net income, the cash before debt service and the house's coverage. Then say what three months of vacancy would do.",
+   "deeper": [
+    { "label": "Schedule E, tax year 2025", "url": "https://www.irs.gov/pub/irs-prior/f1040se--2025.pdf", "x": "Find lines 3, 12, 18, 20 and 21 on the real form" }
+   ]
+  }
+ ]
+}

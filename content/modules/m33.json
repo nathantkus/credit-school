@@ -1,0 +1,3917 @@
+{
+ "id": "m33",
+ "viz": {
+  "kind": "flow",
+  "title": "Four files and a plan",
+  "cap": "Each capstone asks you to do the step first and read the worked answer second",
+  "nodes": [
+   {
+    "h": "Larkfield: analysis",
+    "x": "Spread, ratios, cash flow, global coverage",
+    "tone": "a"
+   },
+   {
+    "h": "Larkfield: structure and memo",
+    "x": "Collateral, covenants, rating, write-up",
+    "tone": "a"
+   },
+   {
+    "h": "24 unit apartment building",
+    "x": "Rent roll, value, sizing, stress",
+    "tone": "b"
+   },
+   {
+    "h": "Business bought with a 7(a) loan",
+    "x": "Recast earnings, injection, shortfall",
+    "tone": "c"
+   },
+   {
+    "h": "Where to go next",
+    "x": "Self-test, courses, a reading habit",
+    "tone": "n"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "m33-l1",
+   "big": "Take Larkfield from raw documents to four coverage numbers: the company, the property, each owner and everyone together. Do each step on paper before you read the answer.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This is the first full file. Everything you need is on the Case file page. The request, received in November 2026, is for three loans totaling {{request.total|usd}} to two related companies owned by the same two people. In this lesson you do the analysis. In the next you structure it, rate it and write it up. Work each step on paper, then compare with the worked answer below it."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "The relationship on one page",
+     "cap": "Two borrowers, two guarantors, three loans, and one source of cash: the packaging company",
+     "nodes": [
+      {
+       "id": "own",
+       "h": "Dana Whitlock 60%, Luis Serrano 40%",
+       "x": "Own both companies and guarantee all three loans",
+       "col": 2,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "op",
+       "h": "Larkfield Packaging, Inc.",
+       "x": "S corporation, makes corrugated boxes, 41 employees",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "prop",
+       "h": "Larkfield Industrial Holdings, LLC",
+       "x": "Owns the 42,000 square foot plant",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "line",
+       "h": "Line of credit, $750,000",
+       "x": "Receivables and inventory",
+       "col": 1,
+       "row": 3,
+       "tone": "d"
+      },
+      {
+       "id": "eq",
+       "h": "Equipment loan, $480,000",
+       "x": "New converting line",
+       "col": 2,
+       "row": 3,
+       "tone": "d"
+      },
+      {
+       "id": "re",
+       "h": "Real estate loan, $1,600,000",
+       "x": "Refinance, roof and dock doors",
+       "col": 3,
+       "row": 3,
+       "tone": "d"
+      }
+     ],
+     "edges": [
+      {
+       "from": "own",
+       "to": "op",
+       "label": "own"
+      },
+      {
+       "from": "own",
+       "to": "prop",
+       "label": "own"
+      },
+      {
+       "from": "op",
+       "to": "prop",
+       "label": "pays rent"
+      },
+      {
+       "from": "op",
+       "to": "line",
+       "label": "borrows"
+      },
+      {
+       "from": "op",
+       "to": "eq",
+       "label": "borrows"
+      },
+      {
+       "from": "prop",
+       "to": "re",
+       "label": "borrows"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Document",
+      "Period",
+      "What you take from it"
+     ],
+     "rows": [
+      [
+       "Business tax returns, Larkfield Packaging",
+       "FY2023 to FY2025",
+       "Income statement and balance sheet for the spread"
+      ],
+      [
+       "Company-prepared interim statements",
+       "Nine months to 9/30/2026 and 9/30/2025",
+       "Current trend and the trailing twelve months"
+      ],
+      [
+       "Tax returns, Larkfield Industrial Holdings",
+       "FY2023 to FY2025",
+       "Rent, expenses and net operating income"
+      ],
+      [
+       "Lease and appraisal",
+       "Lease through 2035, appraisal of October 2026",
+       "Rent, value and cap rate"
+      ],
+      [
+       "Personal returns and financial statements",
+       "Both owners",
+       "Personal cash flow, liquidity and net worth"
+      ],
+      [
+       "Receivable aging and inventory report",
+       "9/30/2026",
+       "The borrowing base, used in the next lesson"
+      ],
+      [
+       "Debt schedule and payoff letters",
+       "Current",
+       "Existing payments and the debt being refinanced"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The order of work matters. Company first, because it is the only place cash is made. Property second, because its rent is the company's expense. Owners third, because they live on what the company pays them. Then the [[global-cash-flow|global]] view, which is the one that decides this file. At each step write the number, its source and its period before you write an opinion."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 1, your turn: spread the company and read the trend",
+     "x": "From the three returns and the interim statements, write down revenue, gross margin, EBITDA, net income and distributions for each period. Then compute the [[ttm|trailing twelve months]] to September 30, 2026: full year 2025, plus nine months of 2026, less nine months of 2025."
+    },
+    {
+     "t": "table",
+     "head": [
+      "",
+      "FY2023",
+      "FY2024",
+      "FY2025",
+      "Trailing 12 months"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "Revenue",
+       6800000,
+       7600000,
+       8900000,
+       9510000
+      ],
+      [
+       "Gross margin",
+       "28.8%",
+       "29.6%",
+       "30.5%",
+       "30.3%"
+      ],
+      [
+       "EBITDA",
+       439400,
+       615800,
+       897000,
+       984790
+      ],
+      [
+       "EBITDA margin",
+       "6.5%",
+       "8.1%",
+       "10.1%",
+       "10.4%"
+      ],
+      [
+       "Net income",
+       188529,
+       329778,
+       549630,
+       611478
+      ],
+      [
+       "Distributions",
+       250000,
+       300000,
+       380000,
+       400000
+      ]
+     ],
+     "note": "Trailing revenue is $8,900,000 plus $7,150,000 less $6,540,000. Every trailing line is built the same way."
+    },
+    {
+     "t": "viz",
+     "kind": "line",
+     "title": "Both margins widened as sales grew",
+     "fmt": "pct",
+     "xname": "Period",
+     "cap": "Sales rose 40% from FY2023 to the trailing year and more of each dollar stayed in the company",
+     "x": [
+      "FY2023",
+      "FY2024",
+      "FY2025",
+      "Trailing 12 months"
+     ],
+     "series": [
+      {
+       "name": "Gross margin",
+       "tone": "a",
+       "vals": [
+        0.288,
+        0.296,
+        0.305,
+        0.303
+       ]
+      },
+      {
+       "name": "EBITDA margin",
+       "tone": "b",
+       "vals": [
+        0.0646,
+        0.081,
+        0.1008,
+        0.1036
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Read it before moving on. Revenue grew {{opco.fy2024.salesGrowth|pct}} and then {{opco.fy2025.salesGrowth|pct}}, and the trailing figure shows it continuing. Margins widened as volume spread over fixed costs, and [[ebitda|EBITDA]] more than doubled. The owners raised [[distributions]] every year but took less than the company earned in 2024 and 2025. One caution on the source: the annual figures are tax returns and the interims are [[company-prepared]], so no outside accountant has reviewed any of it."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 2, your turn: ratios, and where the cash went",
+     "x": "Compute the current ratio, receivable, inventory and payable days, the [[cash-cycle|cash cycle]], debt to tangible net worth and debt to EBITDA at each year end and at September 30, 2026. Then answer one question: if the company is this profitable, why does it keep borrowing more on its line?"
+    },
+    {
+     "t": "table",
+     "head": [
+      "",
+      "FY2023",
+      "FY2024",
+      "FY2025",
+      "9/30/2026"
+     ],
+     "fmt": "num",
+     "rows": [
+      [
+       "Current ratio",
+       "1.71",
+       "1.55",
+       "1.51",
+       "1.53"
+      ],
+      [
+       "Receivable days",
+       44,
+       46,
+       47,
+       49
+      ],
+      [
+       "Inventory days",
+       50,
+       53,
+       55,
+       56
+      ],
+      [
+       "Payable days",
+       34,
+       35,
+       37,
+       36
+      ],
+      {
+       "cells": [
+        "Cash cycle, days",
+        60,
+        64,
+        65,
+        69
+       ],
+       "total": true
+      },
+      [
+       "Debt to tangible net worth",
+       "0.98x",
+       "1.16x",
+       "1.27x",
+       "1.16x"
+      ],
+      [
+       "Debt to EBITDA",
+       "2.14x",
+       "1.88x",
+       "1.52x",
+       "1.36x"
+      ]
+     ],
+     "note": "The case treats the $150,000 subordinated note as equity in debt to tangible net worth, and annualizes nine months of EBITDA for the 2026 column."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "The line of credit balance at each period end",
+     "fmt": "usd",
+     "xname": "Period end",
+     "cap": "The balance more than doubled while the cash cycle grew by nine days on much higher sales",
+     "cats": [
+      "FY2023",
+      "FY2024",
+      "FY2025",
+      "9/30/2026"
+     ],
+     "series": [
+      {
+       "name": "Line of credit balance",
+       "tone": "d",
+       "vals": [
+        270232,
+        417956,
+        504529,
+        596519
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Liquidity is adequate and steady, and [[leverage]] is moderate and falling against earnings. The story is in the activity ratios. Customers pay five days slower than in 2023 and inventory sits six days longer, on sales that are 40% higher. Every one of those days has to be financed, and the line did it: from {{opco.fy2023.line|usd}} to {{opco.ytd2026.line|usd}}. That is a healthy reason to borrow. It also means the line will not pay down to zero by itself, and the request to raise it to {{request.line.amount|usd}} follows from the trend."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 3, your turn: cash flow",
+     "x": "Open the FY2025 [[uca-cash-flow|UCA cash flow]] in the case file. Start at net cash after operations and walk down to cash after debt amortization. Then say how the company paid for its capital spending."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "FY2025: from operations to what is left after lenders and owners",
+     "fmt": "usd",
+     "cap": "Operations paid interest, owners and scheduled principal, with $78,427 to spare",
+     "items": [
+      {
+       "label": "Net cash after operations",
+       "v": 682427,
+       "kind": "start"
+      },
+      {
+       "label": "Interest paid",
+       "v": 79000,
+       "kind": "sub"
+      },
+      {
+       "label": "Distributions",
+       "v": 380000,
+       "kind": "sub"
+      },
+      {
+       "label": "Net cash income",
+       "v": 223427,
+       "kind": "total"
+      },
+      {
+       "label": "Current maturities paid",
+       "v": 145000,
+       "kind": "sub"
+      },
+      {
+       "label": "Cash after debt amortization",
+       "v": 78427,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Operations produced {{opco.uca2025.netCashAfterOperations|usd}} in cash, well below EBITDA of {{opco.fy2025.ebitda|usd}}, because growth absorbed the difference in receivables and inventory. After interest, distributions and scheduled principal, {{opco.uca2025.cashAfterDebtAmortization|usd}} was left. [[capex|Capital spending]] was {{opco.fy2025.capex|usd}} and $25,000 went to other investments. The gap of $366,573 was met with {{opco.uca2025.newTermDebt|usd}} of new equipment notes and {{opco.uca2025.lineChange|usd}} more on the line, and cash fell by $20,000. The company pays its lenders from operations and borrows to grow. Both statements belong in the memo."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 4, your turn: coverage on the proposed debt",
+     "x": "Rebuild [[debt-service|debt service]] as it will be after closing: the existing equipment notes, the new equipment loan at its level payment, and interest on the line as if fully drawn. Then compute [[dscr|coverage]] on FY2025 cash, before and after distributions."
+    },
+    {
+     "t": "calc",
+     "title": "Company coverage after closing",
+     "x": "Build the bottom from the loan terms, then divide",
+     "inputs": [
+      {
+       "id": "ebitda",
+       "label": "EBITDA, FY2025",
+       "v": 897000,
+       "fmt": "usd",
+       "min": 500000,
+       "max": 1200000,
+       "step": 1000
+      },
+      {
+       "id": "taxes",
+       "label": "Taxes paid by the company",
+       "v": 8370,
+       "fmt": "usd"
+      },
+      {
+       "id": "dist",
+       "label": "Distributions",
+       "v": 380000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 700000,
+       "step": 5000
+      },
+      {
+       "id": "existing",
+       "label": "Existing equipment notes, yearly payments",
+       "v": 209415,
+       "fmt": "usd"
+      },
+      {
+       "id": "equip",
+       "label": "New equipment loan, 7 years",
+       "v": 480000,
+       "fmt": "usd"
+      },
+      {
+       "id": "rate",
+       "label": "Equipment loan rate",
+       "v": 0.0725,
+       "fmt": "pct2"
+      },
+      {
+       "id": "line",
+       "label": "Line of credit commitment",
+       "v": 750000,
+       "fmt": "usd"
+      },
+      {
+       "id": "lrate",
+       "label": "Line rate",
+       "v": 0.0775,
+       "fmt": "pct2"
+      }
+     ],
+     "outs": [
+      {
+       "id": "eq",
+       "label": "New equipment loan, yearly payments",
+       "f": "pmt(rate, 12, 84, equip) * 12",
+       "fmt": "usd",
+       "expect": 87639
+      },
+      {
+       "id": "li",
+       "label": "Line interest if fully drawn",
+       "f": "line * lrate",
+       "fmt": "usd",
+       "expect": 58125
+      },
+      {
+       "id": "ds",
+       "label": "Proposed debt service",
+       "f": "existing + eq + li",
+       "fmt": "usd",
+       "expect": 355179
+      },
+      {
+       "label": "Coverage before distributions",
+       "f": "(ebitda - taxes) / ds",
+       "fmt": "x",
+       "expect": 2.5
+      },
+      {
+       "label": "Coverage after distributions",
+       "f": "(ebitda - taxes - dist) / ds",
+       "fmt": "x",
+       "key": true,
+       "expect": 1.43,
+       "test": {
+        "op": ">=",
+        "v": 1.25,
+        "pass": "Meets the 1.25x policy minimum",
+        "fail": "Below the 1.25x policy minimum"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Coverage after distributions is {{opco.coverage.proposedDscrAfterDist|x}} on FY2025. On the trailing twelve months, with EBITDA of {{opco.ttm.ebitda|usd}}, taxes of {{opco.ttm.taxes|usd}} and distributions of {{opco.ttm.distributions|usd}}, it is 1.62x. Both clear the {{opco.coverage.policyMinimum|x}} minimum. The cushion is thinner than it looks. With distributions held at {{opco.coverage.distributions|usd}}, a revenue drop of about {{opco.coverage.revenueDropToBreakeven|pct}} takes FY2025 coverage to 1.00x. The owners' draws are the swing factor, which points to a covenant in the next lesson."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 5, your turn: the property",
+     "x": "The property company reports [[noi|net operating income]] of {{propco.fy2025.noi|usd}}. Underwrite it the bank's way: 5% vacancy, a 3% management fee, reserves of $0.25 per square foot and the owner's expenses. Then test the {{request.cre.amount|usd}} request three ways: loan to value, coverage and debt yield."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Underwritten income for the plant",
+     "cap": "The bank's income is $28,398 below the owner's, and the loan is sized on the bank's",
+     "fmt": "usd",
+     "doc": "Larkfield Industrial Holdings: underwritten income",
+     "sub": "Triple net lease to Larkfield Packaging through 2035",
+     "rows": [
+      {
+       "label": "Gross rent",
+       "v": 228000,
+       "note": "The lease: about $5.43 per square foot on 42,000 square feet"
+      },
+      {
+       "label": "Vacancy allowance, 5%",
+       "v": -11400,
+       "note": "Applied even though the one tenant is in place"
+      },
+      {
+       "label": "Effective gross income",
+       "v": 216600,
+       "hl": true
+      },
+      {
+       "label": "Management fee, 3%",
+       "v": -6498,
+       "note": "The owners charge none; the bank assumes one"
+      },
+      {
+       "label": "Replacement reserves",
+       "v": -10500,
+       "note": "$0.25 per square foot"
+      },
+      {
+       "label": "Owner's expenses",
+       "v": -8000,
+       "note": "As reported for FY2025"
+      },
+      {
+       "label": "Underwritten net operating income",
+       "v": 191602,
+       "hl": true,
+       "note": "Against $220,000 reported"
+      },
+      {
+       "label": "Proposed debt service",
+       "v": 135702,
+       "note": "$1,600,000 at 7.00% over 25 years"
+      },
+      {
+       "label": "Coverage",
+       "v": 1.41,
+       "fmt": "x",
+       "hl": true,
+       "note": "1.19x if the rate were 2 points higher"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Three sizing tests on the property",
+     "x": "The loan is the smallest of the three answers",
+     "inputs": [
+      {
+       "id": "noi",
+       "label": "Underwritten net operating income",
+       "v": 191602,
+       "fmt": "usd"
+      },
+      {
+       "id": "value",
+       "label": "Appraised value",
+       "v": 2650000,
+       "fmt": "usd"
+      },
+      {
+       "id": "rate",
+       "label": "Rate",
+       "v": 0.07,
+       "fmt": "pct2",
+       "min": 0.05,
+       "max": 0.1,
+       "step": 0.0025
+      },
+      {
+       "id": "ask",
+       "label": "Requested loan",
+       "v": 1600000,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "byLtv",
+       "label": "Most at 75% loan to value",
+       "f": "value * 0.75",
+       "fmt": "usd",
+       "expect": 1987500
+      },
+      {
+       "id": "byDscr",
+       "label": "Most at 1.25x coverage, 25 year amortization",
+       "f": "pv(rate, 12, 300, noi / 1.25 / 12)",
+       "fmt": "usd",
+       "expect": 1807278
+      },
+      {
+       "id": "byDy",
+       "label": "Most at a 10% debt yield",
+       "f": "noi / 0.10",
+       "fmt": "usd",
+       "expect": 1916020
+      },
+      {
+       "id": "most",
+       "label": "Largest supportable loan",
+       "f": "min(byLtv, byDscr, byDy)",
+       "fmt": "usd",
+       "expect": 1807278
+      },
+      {
+       "label": "Room above the request",
+       "f": "most - ask",
+       "fmt": "usd",
+       "key": true,
+       "expect": 207278,
+       "test": {
+        "op": ">=",
+        "v": 0,
+        "pass": "The request fits all three tests",
+        "fail": "The request is too large"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The request fits with about $207,000 to spare under the tightest test, which is coverage. [[ltv|Loan to value]] is {{propco.underwritten.ltv|pct}} and [[debt-yield|debt yield]] {{propco.underwritten.debtYield|pct}}. But this is an [[owner-occupied]] property with one tenant, and that tenant is the borrower's sister company. The rent is only as good as Larkfield Packaging. Property coverage is close to a formality here. The real test is global."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 6, your turn: the owners, then everyone together",
+     "x": "For each owner, compute personal cash income less taxes and living expenses, without any distributions. Then build the global: company cash flow before distributions, plus the property's net operating income, plus the owners' net personal cash, over all debt service."
+    },
+    {
+     "t": "table",
+     "head": [
+      "",
+      "Dana Whitlock",
+      "Luis Serrano"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "Wages and other personal income",
+       301000,
+       212600
+      ],
+      [
+       "Personal taxes",
+       -172000,
+       -112000
+      ],
+      [
+       "Living expenses",
+       -132000,
+       -96000
+      ],
+      {
+       "cells": [
+        "Net personal cash before distributions",
+        -3000,
+        4600
+       ],
+       "total": true
+      },
+      [
+       "Personal debt payments",
+       58800,
+       65400
+      ],
+      [
+       "Liquid assets",
+       550000,
+       225000
+      ],
+      [
+       "Adjusted net worth",
+       1728000,
+       1160000
+      ]
+     ],
+     "note": "Personal taxes are high because they include tax on the company's profit. Neither owner could make personal debt payments from wages alone. Both depend on distributions."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Global coverage: FY2025 cash on proposed debt",
+     "cap": "Add the three sources to get $1,110,230, then divide by $615,081",
+     "parts": [
+      {
+       "h": "Company cash flow",
+       "x": "EBITDA less taxes, before distributions",
+       "v": 888630,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "Property income",
+       "x": "Reported net operating income",
+       "v": 220000,
+       "fmt": "usd",
+       "op": "+",
+       "tone": "b"
+      },
+      {
+       "h": "Owners' net personal cash",
+       "x": "A loss of $3,000 and a gain of $4,600",
+       "v": 1600,
+       "fmt": "usd",
+       "op": "+",
+       "tone": "c"
+      },
+      {
+       "h": "All debt service",
+       "x": "Company $355,179, property $135,702, personal $124,200",
+       "v": 615081,
+       "fmt": "usd",
+       "op": "÷",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "Global coverage",
+      "x": "With $495,149 left after every payment",
+      "v": 1.81,
+      "fmt": "x"
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Five coverage numbers against the minimum",
+     "fmt": "x",
+     "cap": "Only the property under a rate stress falls below the line, and the property does not stand alone",
+     "ref": {
+      "v": 1.25,
+      "label": "Policy minimum"
+     },
+     "items": [
+      {
+       "label": "Company, after distributions",
+       "v": 1.43,
+       "tone": "a"
+      },
+      {
+       "label": "Property, underwritten",
+       "v": 1.41,
+       "tone": "b"
+      },
+      {
+       "label": "Property, rate 2 points higher",
+       "v": 1.19,
+       "tone": "b"
+      },
+      {
+       "label": "Global",
+       "v": 1.81,
+       "tone": "c"
+      },
+      {
+       "label": "Global, company EBITDA down 20%",
+       "v": 1.51,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Global coverage is {{global.dscr|x}}, and it holds at {{global.stressedDscr|x}} if company EBITDA falls 20%. Notice what is not in the top: distributions and rent. Rent is already an expense of the company and the income of the property. Distributions are the company's cash moving to the owners. Adding them again is [[double-counting|double counting]] and would show {{global.wrongDscr|x}}, a number that looks better and is wrong."
+    },
+    {
+     "t": "h",
+     "x": "What you carry into the next lesson"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Profitable growth, with coverage after distributions of 1.43x on FY2025 and 1.62x trailing",
+      "A lengthening cash cycle financed by the line, which will not clean up",
+      "Owners who live on distributions, so coverage depends on their restraint",
+      "A property whose only tenant is the borrower: judge it globally",
+      "Global coverage of 1.81x, and 1.51x under stress",
+      "Tax return and company-prepared figures only, with no outside accountant's review"
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Check every total",
+       "x": "Each trailing figure, each debt service sum and the global top should rebuild from its parts on a calculator."
+      },
+      {
+       "h": "Check the periods",
+       "x": "Coverage uses FY2025 cash on debt as it will be after closing. Say so wherever the number appears."
+      },
+      {
+       "h": "Check against the case file",
+       "x": "Your figures should match the Case file page to the dollar. If one does not, find out why before you go on."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "ttm",
+    "ebitda",
+    "distributions",
+    "cash-cycle",
+    "uca-cash-flow",
+    "dscr",
+    "debt-service",
+    "noi",
+    "global-cash-flow",
+    "double-counting"
+   ],
+   "quiz": [
+    {
+     "q": "Larkfield's trailing twelve month EBITDA is $984,790, taxes are $9,312 and distributions $400,000. Proposed debt service is $355,179. What is coverage after distributions?",
+     "choices": [
+      "2.77x",
+      "1.62x",
+      "1.43x",
+      "2.75x"
+     ],
+     "answer": 1,
+     "why": "$984,790 less $9,312 less $400,000 is $575,478. Divided by $355,179 that is 1.62x. The 2.75x answer stops before distributions, and 1.43x is the FY2025 figure."
+    },
+    {
+     "q": "The company earned $549,630 in FY2025 and still borrowed $86,573 more on its line. What is the best one-sentence explanation?",
+     "choices": [
+      "The owners took too much out",
+      "Growth tied up cash in receivables and inventory, and capital spending exceeded what was left after debt payments",
+      "The company is losing money on a cash basis"
+     ],
+     "answer": 1,
+     "why": "Operations produced $682,427 and covered interest, distributions and principal with $78,427 left. The borrowing paid for a longer cash cycle on higher sales and for $420,000 of equipment. Distributions were below net income."
+    },
+    {
+     "q": "Property coverage is 1.41x underwritten. Why is that number not much comfort in this file?",
+     "choices": [
+      "Because 1.41x is below policy",
+      "Because the appraisal is old",
+      "Because the only tenant is the borrower's own operating company, so the rent depends on the same cash flow"
+     ],
+     "answer": 2,
+     "why": "The lease moves the company's cash to the property. If the company falters, the rent stops, so the property cannot be judged apart from it. 1.41x is above the 1.25x minimum and the appraisal is from October 2026."
+    },
+    {
+     "q": "An analyst builds the global top as $888,630 company cash flow, plus $220,000 property income, plus $1,600 personal net cash, plus $380,000 of company distributions the owners received. What is wrong?",
+     "choices": [
+      "Distributions are counted twice: they are already inside the company's cash flow",
+      "Nothing; owners do receive the distributions",
+      "Property income should be left out"
+     ],
+     "answer": 0,
+     "why": "Company cash flow is measured before distributions, so that cash is already in the top. Adding it again as owner income is the classic double count and inflates coverage."
+    },
+    {
+     "q": "Dana Whitlock's personal cash before distributions is a $3,000 shortfall. What does that tell the bank?",
+     "choices": [
+      "She is a weak guarantor and should be dropped",
+      "Her personal obligations are paid from distributions, so limits on distributions must leave room for them",
+      "Her wages should be raised"
+     ],
+     "answer": 1,
+     "why": "Her liquidity and net worth are sound. The point is dependence: a covenant that cut distributions to zero would leave her unable to pay taxes on the company's profit and her own debts."
+    }
+   ],
+   "practice": "Redo step 4 on the trailing twelve months and step 6 with the trailing company cash flow in place of FY2025 (leave the property and personal figures alone). Write both coverage numbers and one sentence on whether the newer period changes your view.",
+   "deeper": [
+    {
+     "label": "OCC Comptroller's Handbook index",
+     "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html",
+     "x": "The Commercial Loans and Rating Credit Risk booklets show how examiners read this same analysis"
+    }
+   ]
+  },
+  {
+   "id": "m33-l2",
+   "big": "Analysis says whether the borrower can repay. Structure, covenants and a rating say how the bank protects itself if the analysis proves wrong, and the memo puts all of it where an approver can act in ten minutes.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "You finished the last lesson with six findings about Larkfield. Now turn them into a deal. Every term you choose should answer one of those findings, and every sentence in the memo should rest on a number you have already checked. As before, do each step on paper and then read the worked answer. Yours may differ in places and still be sound, as long as you can say which risk each choice answers."
+    },
+    {
+     "t": "viz",
+     "kind": "balance",
+     "title": "Sources and uses at closing",
+     "fmt": "usd",
+     "cap": "Every dollar has a named purpose, and none goes to the owners",
+     "left": {
+      "h": "Uses",
+      "items": [
+       {
+        "h": "Pay off the existing mortgage",
+        "v": 1412000,
+        "tone": "b"
+       },
+       {
+        "h": "New roof and dock doors",
+        "v": 150000,
+        "tone": "b"
+       },
+       {
+        "h": "Closing costs",
+        "v": 38000,
+        "tone": "b"
+       },
+       {
+        "h": "New converting line",
+        "v": 600000,
+        "tone": "c"
+       },
+       {
+        "h": "Refinance the existing line of credit",
+        "v": 596519,
+        "tone": "a"
+       }
+      ]
+     },
+     "right": {
+      "h": "Sources",
+      "items": [
+       {
+        "h": "Real estate loan",
+        "v": 1600000,
+        "tone": "b"
+       },
+       {
+        "h": "Equipment loan",
+        "v": 480000,
+        "tone": "c"
+       },
+       {
+        "h": "Line of credit draw",
+        "v": 596519,
+        "tone": "a"
+       },
+       {
+        "h": "Borrower cash",
+        "v": 120000,
+        "tone": "n"
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "Read the [[sources-and-uses|sources and uses]] by color. The real estate loan pays off {{propco.existing.balance|usd}} that matures in March 2027, plus the roof and costs: $1,412,000, $150,000 and $38,000 make $1,600,000. The equipment loan funds 80% of a $600,000 machine and the company's $120,000 is its equity. The line opens drawn at {{collateral.borrowingBase.outstanding|usd}}, leaving {{sourcesUses.lineUnused|usd}} unused."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 1, your turn: collateral",
+     "x": "For each loan, name the collateral and the lien, compute [[lendable-value|lendable value]] at the bank's [[advance-rate|advance rate]] and compare it with the loan. For the line, build the [[borrowing-base|borrowing base]] from the September 30, 2026 aging and inventory report: 80% of eligible receivables, plus 50% of eligible inventory capped at $300,000."
+    },
+    {
+     "t": "calc",
+     "title": "Borrowing base for the line",
+     "x": "From the September 30, 2026 aging and inventory report",
+     "inputs": [
+      {
+       "id": "ar",
+       "label": "Total receivables",
+       "v": 1279817,
+       "fmt": "usd"
+      },
+      {
+       "id": "inel",
+       "label": "Ineligible: over 90 days and contra accounts",
+       "v": 96789,
+       "fmt": "usd",
+       "min": 0,
+       "max": 600000,
+       "step": 1000
+      },
+      {
+       "id": "inv",
+       "label": "Eligible inventory",
+       "v": 898418,
+       "fmt": "usd"
+      },
+      {
+       "id": "cap",
+       "label": "Inventory cap",
+       "v": 300000,
+       "fmt": "usd"
+      },
+      {
+       "id": "commit",
+       "label": "Commitment",
+       "v": 750000,
+       "fmt": "usd"
+      },
+      {
+       "id": "out",
+       "label": "Outstanding at closing",
+       "v": 596519,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "elig",
+       "label": "Eligible receivables",
+       "f": "ar - inel",
+       "fmt": "usd",
+       "expect": 1183028
+      },
+      {
+       "id": "arAv",
+       "label": "Receivables at 80%",
+       "f": "elig * 0.8",
+       "fmt": "usd",
+       "expect": 946422
+      },
+      {
+       "id": "invAv",
+       "label": "Inventory at 50%, up to the cap",
+       "f": "min(inv * 0.5, cap)",
+       "fmt": "usd",
+       "expect": 300000
+      },
+      {
+       "id": "base",
+       "label": "Borrowing base",
+       "f": "arAv + invAv",
+       "fmt": "usd",
+       "expect": 1246422
+      },
+      {
+       "id": "avail",
+       "label": "Availability: lesser of base and commitment",
+       "f": "min(base, commit)",
+       "fmt": "usd",
+       "expect": 750000
+      },
+      {
+       "label": "Unused availability",
+       "f": "avail - out",
+       "fmt": "usd",
+       "key": true,
+       "expect": 153481,
+       "test": {
+        "op": ">=",
+        "v": 0,
+        "pass": "The line is within its formula",
+        "fail": "Over-advanced"
+       }
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Loan",
+      "Collateral and lien",
+      "Value",
+      "Advance rate",
+      "Lendable value",
+      "Loan"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "Line of credit",
+       "Receivables and inventory, first UCC-1",
+       "Borrowing base",
+       "80% and 50%",
+       1246422,
+       750000
+      ],
+      [
+       "Equipment loan",
+       "New converting line, purchase-money lien",
+       600000,
+       "80%",
+       480000,
+       480000
+      ],
+      [
+       "Real estate loan",
+       "Plant, first deed of trust and assignment of rents",
+       2650000,
+       "75%",
+       1987500,
+       1600000
+      ],
+      {
+       "cells": [
+        "Total",
+        "",
+        "",
+        "",
+        3713922,
+        2830000
+       ],
+       "total": true
+      }
+     ],
+     "note": "Lendable value covers the three loans 1.31 times. A blanket lien on the company's other equipment adds support behind the existing equipment notes: liquidation value of $900,000 less prior liens of $581,000 leaves about $319,000."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Lendable value against each loan",
+     "fmt": "usd",
+     "cap": "The line and the real estate loan have cushions. The equipment loan has none on day one",
+     "items": [
+      {
+       "label": "Line: borrowing base",
+       "v": 1246422,
+       "tone": "a"
+      },
+      {
+       "label": "Line: commitment",
+       "v": 750000,
+       "tone": "d"
+      },
+      {
+       "label": "Equipment: lendable value",
+       "v": 480000,
+       "tone": "a"
+      },
+      {
+       "label": "Equipment: loan",
+       "v": 480000,
+       "tone": "d"
+      },
+      {
+       "label": "Real estate: lendable value",
+       "v": 1987500,
+       "tone": "a"
+      },
+      {
+       "label": "Real estate: loan",
+       "v": 1600000,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Collateral is good where it matters most. The base supports the full line with room, though the inventory cap is doing real work: without it inventory would add $449,209. The plant is at {{collateral.realEstate.ltv|pct}} of value. The equipment loan is lent to the limit, protected by a [[pmsi|purchase-money lien]] and by principal that starts falling in month one. Because one company feeds all three loans, the bank ties them together with [[cross-collateral|cross-collateralization]] and [[cross-default|cross-default]], so strength in one supports the others."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 2, your turn: structure",
+     "x": "For each loan decide the [[term]], the [[amortization]], the rate type and the repayment source, and say which risk each choice answers. Then compute what the real estate loan will still owe at its 10 year [[maturity]], and whether that balance could be refinanced at a higher rate."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three loans, three structures",
+     "cap": "Each loan's life matches the life of what it finances",
+     "cols": [
+      {
+       "h": "Line of credit",
+       "x": "$750,000",
+       "tone": "a",
+       "items": [
+        "12 months, renewable, interest monthly",
+        "Prime plus 0.50%, floating",
+        "Borrowing base with monthly certificate and agings",
+        "Repaid by collecting receivables",
+        "Short-term assets, short-term debt"
+       ]
+      },
+      {
+       "h": "Equipment loan",
+       "x": "$480,000",
+       "tone": "c",
+       "items": [
+        "7 years, fully amortizing",
+        "7.25%, payments of $7,303 a month",
+        "80% of invoice, purchase-money lien",
+        "Repaid from company cash flow",
+        "Paid off inside the machine's useful life"
+       ]
+      },
+      {
+       "h": "Real estate loan",
+       "x": "$1,600,000",
+       "tone": "b",
+       "items": [
+        "10 year term, 25 year amortization",
+        "7.00%, payments of $11,308 a month",
+        "First deed of trust, 60% loan to value",
+        "Repaid from rent, which is company cash flow",
+        "Balloon of $1,258,134 at maturity"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "The balloon and its refinance risk",
+     "x": "What is owed in year 10, and whether it could be refinanced",
+     "inputs": [
+      {
+       "id": "amt",
+       "label": "Real estate loan",
+       "v": 1600000,
+       "fmt": "usd"
+      },
+      {
+       "id": "rate",
+       "label": "Note rate",
+       "v": 0.07,
+       "fmt": "pct2"
+      },
+      {
+       "id": "value",
+       "label": "Property value at maturity",
+       "v": 2650000,
+       "fmt": "usd",
+       "min": 1800000,
+       "max": 3200000,
+       "step": 50000
+      },
+      {
+       "id": "newrate",
+       "label": "Rate at refinance",
+       "v": 0.09,
+       "fmt": "pct2",
+       "min": 0.06,
+       "max": 0.11,
+       "step": 0.0025
+      },
+      {
+       "id": "noi",
+       "label": "Underwritten net operating income",
+       "v": 191602,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "bal10",
+       "label": "Balance after 120 payments",
+       "f": "bal(rate, 12, 300, amt, 120)",
+       "fmt": "usd",
+       "expect": 1258134
+      },
+      {
+       "label": "Loan to value at maturity",
+       "f": "bal10 / value",
+       "fmt": "pct",
+       "expect": 0.4748
+      },
+      {
+       "id": "newds",
+       "label": "Yearly payments if refinanced over 25 years",
+       "f": "pmt(newrate, 12, 300, bal10) * 12",
+       "fmt": "usd",
+       "expect": 126699
+      },
+      {
+       "label": "Coverage on today's income",
+       "f": "noi / newds",
+       "fmt": "x",
+       "key": true,
+       "expect": 1.51,
+       "test": {
+        "op": ">=",
+        "v": 1.25,
+        "pass": "Refinance looks workable",
+        "fail": "Refinance would be tight"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The structure follows the purpose of each loan. The line is short and revolving because receivables turn into cash in weeks. The equipment loan is fully paid in seven years, inside the machine's working life. The real estate loan carries a [[balloon]], which is normal, and the test shows it is manageable: 47% of today's value, and 1.51x coverage even if the remaining balance were refinanced at 9.00%. Floating rate on the line is acceptable because the balance turns over."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 3, your turn: covenants, reporting and conditions",
+     "x": "Propose two or three [[financial-covenant|financial covenants]] with levels, the reports the bank should receive, and the conditions to clear before closing. Tie each one to a finding from the analysis."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Covenant",
+      "Level",
+      "Where Larkfield stands",
+      "Finding it answers"
+     ],
+     "rows": [
+      [
+       "Minimum coverage after distributions, tested yearly",
+       "1.25x",
+       "1.43x on FY2025",
+       "Owners' draws are the swing factor"
+      ],
+      [
+       "No distribution that would take coverage below the minimum",
+       "1.25x after the payment",
+       "Room for about $444,656 on FY2025 cash",
+       "Turns the analysis into a rule"
+      ],
+      [
+       "Maximum debt to tangible net worth",
+       "2.00x",
+       "1.16x now, about 1.43x after the equipment loan",
+       "Keeps growth from being financed only with debt"
+      ],
+      [
+       "Borrowing base",
+       "Advances within the formula",
+       "$153,481 unused at closing",
+       "Ties the line to collectable assets"
+      ]
+     ],
+     "note": "The 1.43x leverage figure adds the $480,000 equipment loan to September 30, 2026 liabilities and treats the $150,000 subordinated note as equity, as the case does. Levels are one reasonable answer, set with headroom below today's results."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Reporting calendar",
+     "cap": "Reports are how the bank learns of trouble before a payment is missed",
+     "items": [
+      {
+       "when": "Monthly",
+       "h": "Borrowing base certificate",
+       "x": "With receivable and payable agings and an inventory report",
+       "tone": "a"
+      },
+      {
+       "when": "Quarterly",
+       "h": "Company-prepared statements",
+       "x": "Both companies, with a compliance certificate",
+       "tone": "b"
+      },
+      {
+       "when": "Yearly",
+       "h": "CPA-reviewed statements and tax returns",
+       "x": "A step up from today's tax returns only",
+       "tone": "d"
+      },
+      {
+       "when": "Yearly",
+       "h": "Guarantors' statements and returns",
+       "x": "Liquidity verified with account statements",
+       "tone": "c"
+      },
+      {
+       "when": "Yearly",
+       "h": "Annual review and line renewal",
+       "x": "Covenants tested, rating affirmed or changed",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "Unlimited guaranties of both owners on all three loans",
+      "Cross-default and cross-collateralization among the three loans",
+      "Subordination and standby of the $150,000 subordinated note",
+      "Payoff letters and lien releases from the current mortgage and line lenders",
+      "Appraisal review, environmental report, title insurance and flood determination",
+      "Hazard insurance naming the bank, and the final equipment invoice before funding",
+      "No further loans to owners: $85,000 is already due from them"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The list above holds the [[condition-precedent|conditions]] and the other terms. Two deserve a sentence. First, requiring CPA-reviewed annual statements answers the weakest part of this file: every number so far comes from tax returns and the company's own interims. Second, the distribution test does not stop the owners from being paid. It leaves room for {{opco.coverage.maxDistributionsAtPolicy|usd}} on FY2025 cash, more than the {{opco.coverage.distributions|usd}} they took, and well above what they need for taxes and personal debts."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 4, your turn: risk rating",
+     "x": "Grade each factor from the rating module strong, satisfactory or weak, with the evidence. Then propose an overall [[risk-rating|grade]] and write one sentence on what would move it down."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Rating worksheet for the relationship",
+     "cap": "Nothing is weak, and two factors keep it out of the top grades",
+     "corner": "Factor",
+     "xs": [
+      "Evidence",
+      "Read"
+     ],
+     "ys": [
+      "Cash flow coverage",
+      "Leverage",
+      "Liquidity",
+      "Collateral",
+      "Guarantors",
+      "Management and trend",
+      "Quality of information"
+     ],
+     "cells": [
+      [
+       "1.43x company, 1.81x global, 1.51x stressed",
+       {
+        "x": "Satisfactory",
+        "tone": "good"
+       }
+      ],
+      [
+       "Debt to EBITDA 1.4x, debt to tangible net worth 1.16x",
+       {
+        "x": "Strong",
+        "tone": "good"
+       }
+      ],
+      [
+       "Current ratio 1.53, line usage rising with sales",
+       {
+        "x": "Satisfactory",
+        "tone": "good"
+       }
+      ],
+      [
+       "Lendable value 1.31 times the loans, plant at 60%",
+       {
+        "x": "Strong",
+        "tone": "good"
+       }
+      ],
+      [
+       "Combined liquid assets $775,000, both live on distributions",
+       {
+        "x": "Satisfactory, with a caution",
+        "tone": "warn"
+       }
+      ],
+      [
+       "In business since 2009, three years of profitable growth",
+       {
+        "x": "Strong",
+        "tone": "good"
+       }
+      ],
+      [
+       "Tax returns and company-prepared interims only",
+       {
+        "x": "Satisfactory, with a caution",
+        "tone": "warn"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Put together this is a solid [[pass]] credit: on a typical eight or ten grade scale, a middle pass grade, not a top one. It is held back by the thin cushion once distributions are counted, one company carrying all three loans, and unreviewed statements. It would move down on coverage after distributions under 1.25x, a fully drawn line against a shrinking base, or late reporting. Scales differ by bank, so the memo states the grade in the client bank's own terms. No [[policy-exception|policy exception]] appears against the policy terms in the case file."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 5, your turn: the memo",
+     "x": "Outline the [[credit-memo|credit memo]] using the sections from the memo module, with one line on what each must say for this file. Then write the [[executive-summary|executive summary]] in under 150 words."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Memo outline for the Larkfield request",
+     "cap": "An approver reads the two highlighted sections first and the rest only where they doubt you",
+     "doc": "Credit memo: Larkfield relationship",
+     "sub": "Each section and the one thing it must say",
+     "rows": [
+      {
+       "label": "Executive summary",
+       "note": "Who, what, how repaid, strengths, weaknesses, recommendation",
+       "hl": true
+      },
+      {
+       "label": "Request, sources and uses",
+       "note": "Three loans, $2,830,000 committed, $2,796,519 used at closing"
+      },
+      {
+       "label": "Borrowers, ownership, management",
+       "note": "Two companies formed 2009 and 2017, two owners at 60% and 40%"
+      },
+      {
+       "label": "Business and industry",
+       "note": "Corrugated packaging for food processors and regional shippers"
+      },
+      {
+       "label": "Financial analysis",
+       "note": "Growth, wider margins, a longer cash cycle, UCA cash flow"
+      },
+      {
+       "label": "Repayment and coverage",
+       "note": "1.43x company, 1.41x property, 1.81x global, with stress cases"
+      },
+      {
+       "label": "Collateral",
+       "note": "Borrowing base, equipment at 80%, real estate at 60%"
+      },
+      {
+       "label": "Guarantors",
+       "note": "Liquidity, adjusted net worth, dependence on distributions"
+      },
+      {
+       "label": "Structure, covenants, conditions",
+       "note": "From steps 2 and 3, each tied to a risk"
+      },
+      {
+       "label": "Risks and mitigants",
+       "note": "Each real risk with a specific answer, and what remains"
+      },
+      {
+       "label": "Policy exceptions and risk rating",
+       "note": "None identified; the grade and its reasons"
+      },
+      {
+       "label": "Recommendation",
+       "note": "Approve as structured, subject to the conditions",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Risk",
+      "Mitigant",
+      "What remains"
+     ],
+     "rows": [
+      [
+       "Owners' distributions erode coverage",
+       "Coverage covenant and distribution test",
+       "The bank must test it every year"
+      ],
+      [
+       "Growth keeps absorbing cash",
+       "Borrowing base, monthly reporting, a line sized to the trend",
+       "The line is unlikely to clean up"
+      ],
+      [
+       "One company supports all three loans",
+       "Cross-default, guaranties, plant at 60% of value",
+       "No second source of rent"
+      ],
+      [
+       "Largest customer is 22% of receivables",
+       "Monthly agings, concentration watched in the base",
+       "Losing that customer would cut sales"
+      ],
+      [
+       "Unreviewed financial statements",
+       "Covenant for CPA-reviewed annual statements",
+       "The first reviewed year is still ahead"
+      ],
+      [
+       "Balloon in year 10",
+       "47% of today's value at maturity",
+       "Rates at refinance are unknown"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Worked answer: executive summary",
+     "x": "Larkfield Packaging, a corrugated box maker formed in 2009, and its affiliated property company request three loans totaling {{request.total|usd}}: a {{request.line.amount|usd}} line of credit, a {{request.equip.amount|usd}} equipment loan and a {{request.cre.amount|usd}} real estate loan, guaranteed by owners Dana Whitlock and Luis Serrano. Repayment comes from the packaging company's cash flow. Coverage after distributions is {{opco.coverage.proposedDscrAfterDist|x}} on FY2025 and global coverage is {{global.dscr|x}} ({{global.stressedDscr|x}} with EBITDA down 20%). Lendable collateral covers the loans 1.31 times. Strengths: three years of profitable growth, moderate leverage, strong collateral. Weaknesses: the owners depend on distributions, the cash cycle is lengthening, and statements are not CPA-reviewed. Recommend approval as structured, with covenants on coverage, distributions and leverage."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Before you call it finished",
+     "x": "Check that every number agrees with itself across sections: the request total, coverage, loan to value. Check that each weakness in the summary has a mitigant later, and that no strength is claimed without a figure. Then read only the summary and the recommendation, as an approver would, and ask whether you could decide from them."
+    }
+   ],
+   "terms": [
+    "sources-and-uses",
+    "borrowing-base",
+    "lendable-value",
+    "advance-rate",
+    "cross-collateral",
+    "cross-default",
+    "balloon",
+    "financial-covenant",
+    "risk-rating",
+    "executive-summary"
+   ],
+   "quiz": [
+    {
+     "q": "Eligible inventory is $898,418 and the advance rate is 50%, but the borrowing base counts only $300,000 for inventory. Why?",
+     "choices": [
+      "The inventory cap limits how much of the line may rest on inventory",
+      "An arithmetic error",
+      "Inventory over 90 days old was removed"
+     ],
+     "answer": 0,
+     "why": "50% of $898,418 is $449,209, and the cap holds it to $300,000. Banks cap inventory because it is slower and less certain to turn into cash than receivables."
+    },
+    {
+     "q": "At the end of year 10 the real estate loan will owe $1,258,134. If the plant were then worth $2,000,000, what would loan to value be?",
+     "choices": [
+      "47%",
+      "63%",
+      "80%",
+      "60%"
+     ],
+     "answer": 1,
+     "why": "$1,258,134 divided by $2,000,000 is 63%. The 47% answer uses today's $2,650,000 value. Even after a 25% fall in value the balloon would be inside a 75% policy."
+    },
+    {
+     "q": "The owners object to the distribution test, saying they need distributions to pay tax on the company's profit. What is the best reply?",
+     "choices": [
+      "Drop the covenant",
+      "Offer a lower interest rate instead",
+      "The test allows about $444,656 on FY2025 cash, more than they took, so taxes and personal debts are covered"
+     ],
+     "answer": 2,
+     "why": "The covenant limits draws only when they would push coverage under 1.25x. On current results it leaves more room than the owners used. Dropping it removes the bank's answer to the main risk in the file."
+    },
+    {
+     "q": "Which finding most justifies requiring CPA-reviewed annual statements?",
+     "choices": [
+      "Every figure in the analysis comes from tax returns or company-prepared statements",
+      "The plant was built in 1998",
+      "The line of credit floats with Prime"
+     ],
+     "answer": 0,
+     "why": "On $2,830,000 of exposure, no outside accountant has looked at the numbers the decision rests on. The covenant fixes that from the next fiscal year."
+    },
+    {
+     "q": "A reviewer finds coverage shown as 1.43x in the summary and 1.47x in the repayment section. What should happen?",
+     "choices": [
+      "Nothing; the difference is small",
+      "Use the higher one in both places",
+      "Find which is right, correct the other and recheck every figure built on it"
+     ],
+     "answer": 2,
+     "why": "Two values for one number tell the approver that at least one calculation is wrong, and they will wonder what else is. Trace it to the spread before the memo goes out."
+    }
+   ],
+   "practice": "Write the full recommendation section for this memo in under 200 words: the three loans with amount, term and rate, the guaranties, the covenants with levels, and the conditions. Then hand it to someone who has not seen the file and ask what they would still want to know.",
+   "deeper": [
+    {
+     "label": "OCC Comptroller's Handbook index",
+     "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html",
+     "x": "Rating Credit Risk gives the regulators' own description of pass and criticized grades"
+    }
+   ]
+  },
+  {
+   "id": "m33-l3",
+   "big": "An investor wants 75% financing on a 24 unit apartment building. The seller's numbers say yes and the bank's say no. Rebuild the income, size the loan three ways, stress it and recommend what the property can carry.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This file is an example built for this lesson. Maple Court Apartments is not a real property and Helen Ostrowski is not a real person. The numbers are round on purpose so you can check every total by hand. Unlike Larkfield's plant, this building has 24 unrelated tenants, so the property's own income is the repayment source and the analysis starts with the [[rent-roll|rent roll]]."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Example: the request in five numbers",
+     "cap": "The buyer is an experienced local investor buying through a new single-purpose LLC",
+     "items": [
+      {
+       "v": 24,
+       "fmt": "num",
+       "label": "Units",
+       "note": "Built 1988, two buildings",
+       "tone": "n"
+      },
+      {
+       "v": 3500000,
+       "fmt": "usd",
+       "label": "Purchase price",
+       "note": "$145,833 a unit",
+       "tone": "a"
+      },
+      {
+       "v": 3600000,
+       "fmt": "usd",
+       "label": "Appraised value",
+       "note": "At a 6.5% cap rate",
+       "tone": "a"
+      },
+      {
+       "v": 2625000,
+       "fmt": "usd",
+       "label": "Loan requested",
+       "note": "75% of the price",
+       "tone": "d"
+      },
+      {
+       "v": 0.07,
+       "fmt": "pct2",
+       "label": "Rate offered",
+       "note": "10 year term, 25 year amortization",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Document",
+      "What you take from it"
+     ],
+     "rows": [
+      [
+       "Purchase contract",
+       "Price of $3,500,000 and estimated closing costs of $50,000"
+      ],
+      [
+       "Rent roll, current month",
+       "Unit mix, rents, vacancy and lease dates"
+      ],
+      [
+       "Seller's operating statement, trailing 12 months",
+       "Collected rent, other income and expenses"
+      ],
+      [
+       "Appraisal",
+       "Value, cap rate, market rents and expense comparisons"
+      ],
+      [
+       "Tax bill and insurance quote",
+       "What these costs will be for the new owner"
+      ],
+      [
+       "Guarantor's financial statement and tax returns",
+       "Liquidity, other properties and personal cash flow"
+      ]
+     ],
+     "note": "The bank's policy for this example: 75% of the lower of price or appraised value, 1.25x coverage and a 9% debt yield."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 1, your turn: from rent roll to income",
+     "x": "From the unit mix below, compute monthly rent if every unit were leased, then gross potential rent for a year. Compare it with what is leased today and with what the seller collected over twelve months. Add other income to reach [[egi|effective gross income]]."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The rent roll, summarized",
+     "cap": "Three ways to measure the same rent: potential, in place and collected",
+     "fmt": "usd",
+     "doc": "Maple Court Apartments: rent roll summary (example)",
+     "sub": "Current month, 23 of 24 units leased",
+     "rows": [
+      {
+       "sec": "Monthly rent by unit type"
+      },
+      {
+       "label": "8 one-bedroom units at $1,150",
+       "v": 9200,
+       "note": "All leased"
+      },
+      {
+       "label": "12 two-bedroom units at $1,425",
+       "v": 17100,
+       "note": "One vacant, being repainted"
+      },
+      {
+       "label": "4 three-bedroom units at $1,675",
+       "v": 6700,
+       "note": "All leased"
+      },
+      {
+       "label": "Monthly rent if full",
+       "v": 33000,
+       "hl": true
+      },
+      {
+       "sec": "Yearly"
+      },
+      {
+       "label": "Gross potential rent",
+       "v": 396000,
+       "note": "$33,000 times 12",
+       "hl": true
+      },
+      {
+       "label": "In-place rent",
+       "v": 378900,
+       "note": "Potential less the vacant unit at $1,425 a month"
+      },
+      {
+       "label": "Collected, trailing 12 months",
+       "v": 376200,
+       "note": "95.0% of potential"
+      },
+      {
+       "label": "Laundry and fees",
+       "v": 7800,
+       "note": "From the seller's statement"
+      },
+      {
+       "label": "Effective gross income",
+       "v": 384000,
+       "note": "Collected rent plus other income",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The three measures agree closely, which is what you hope to see. Occupancy is 23 of 24 units, or 95.8%. Collections over the year were 95.0% of potential, so a 5% allowance for [[vacancy|vacancy and collection loss]] matches the building's own record. Had the rent roll shown $396,000 and collections only $340,000, the question would be which one is true, and the bank statements would decide."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 2, your turn: rebuild the expenses",
+     "x": "The seller reports expenses of $106,800 and [[noi|net operating income]] of $277,200. The seller manages the building personally, pays taxes on an old assessment and sets nothing aside for replacements. Restate each line for a new owner, then compute the bank's net operating income and the expense ratio."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Expense",
+      "Seller",
+      "Bank",
+      "Why it changes"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "Property taxes",
+       39600,
+       46800,
+       "Reassessed after a sale at $3,500,000"
+      ],
+      [
+       "Insurance",
+       15600,
+       18000,
+       "The buyer's quote"
+      ],
+      [
+       "Utilities",
+       28800,
+       28800,
+       "Twelve months of bills support it"
+      ],
+      [
+       "Repairs and maintenance",
+       16800,
+       24000,
+       "$1,000 a unit for a 1988 building"
+      ],
+      [
+       "Management",
+       0,
+       19200,
+       "5% of effective gross income"
+      ],
+      [
+       "Administrative",
+       6000,
+       6000,
+       "No change"
+      ],
+      [
+       "Replacement reserves",
+       0,
+       7200,
+       "$300 a unit"
+      ],
+      {
+       "cells": [
+        "Total expenses",
+        106800,
+        150000,
+        "28% of income becomes 39%"
+       ],
+       "total": true
+      },
+      {
+       "cells": [
+        "Net operating income",
+        277200,
+        234000,
+        "$43,200 lower"
+       ],
+       "total": true
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "From the seller's income to the bank's",
+     "fmt": "usd",
+     "cap": "Five adjustments, each with a reason an appraiser or examiner would accept",
+     "items": [
+      {
+       "label": "Seller's net operating income",
+       "v": 277200,
+       "kind": "start"
+      },
+      {
+       "label": "Taxes after reassessment",
+       "v": 7200,
+       "kind": "sub"
+      },
+      {
+       "label": "Insurance at the new quote",
+       "v": 2400,
+       "kind": "sub"
+      },
+      {
+       "label": "Repairs at $1,000 a unit",
+       "v": 7200,
+       "kind": "sub"
+      },
+      {
+       "label": "Management at 5%",
+       "v": 19200,
+       "kind": "sub"
+      },
+      {
+       "label": "Reserves at $300 a unit",
+       "v": 7200,
+       "kind": "sub"
+      },
+      {
+       "label": "Underwritten net operating income",
+       "v": 234000,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "The bank's income, line by line",
+     "x": "Example figures. Move vacancy or the cap rate to see what value rests on",
+     "inputs": [
+      {
+       "id": "gpr",
+       "label": "Gross potential rent",
+       "v": 396000,
+       "fmt": "usd"
+      },
+      {
+       "id": "vac",
+       "label": "Vacancy and collection loss",
+       "v": 0.05,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 0.2,
+       "step": 0.01
+      },
+      {
+       "id": "other",
+       "label": "Other income",
+       "v": 7800,
+       "fmt": "usd"
+      },
+      {
+       "id": "fixed",
+       "label": "Taxes, insurance, utilities, repairs and administrative",
+       "v": 123600,
+       "fmt": "usd"
+      },
+      {
+       "id": "mgmt",
+       "label": "Management fee",
+       "v": 0.05,
+       "fmt": "pct0"
+      },
+      {
+       "id": "units",
+       "label": "Units",
+       "v": 24,
+       "fmt": "num"
+      },
+      {
+       "id": "res",
+       "label": "Reserves per unit",
+       "v": 300,
+       "fmt": "usd"
+      },
+      {
+       "id": "cap",
+       "label": "Cap rate",
+       "v": 0.065,
+       "fmt": "pct2",
+       "min": 0.05,
+       "max": 0.09,
+       "step": 0.0025
+      }
+     ],
+     "outs": [
+      {
+       "id": "egi",
+       "label": "Effective gross income",
+       "f": "gpr * (1 - vac) + other",
+       "fmt": "usd",
+       "expect": 384000
+      },
+      {
+       "id": "exp",
+       "label": "Total expenses",
+       "f": "fixed + egi * mgmt + units * res",
+       "fmt": "usd",
+       "expect": 150000
+      },
+      {
+       "id": "noi",
+       "label": "Net operating income",
+       "f": "egi - exp",
+       "fmt": "usd",
+       "key": true,
+       "expect": 234000
+      },
+      {
+       "label": "Expense ratio",
+       "f": "exp / egi",
+       "fmt": "pct",
+       "expect": 0.3906
+      },
+      {
+       "label": "Value at the cap rate",
+       "f": "noi / cap",
+       "fmt": "usd",
+       "expect": 3600000
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The bank's income is $234,000, not $277,200. Nothing here accuses the seller of anything: an owner who manages for free and defers replacements really does keep more. But the bank lends against what the building earns for any owner, including itself after a foreclosure. Expenses of $6,250 a unit and an expense ratio of 39% are in a believable range for an older garden building, and the appraiser's [[cap-rate|cap rate]] of 6.5% on the same $234,000 gives the appraised $3,600,000."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 3, your turn: size the loan",
+     "x": "Test the $2,625,000 request against all three policy limits: [[ltv|loan to value]] on the lower of price or appraisal, [[dscr|coverage]] of 1.25x at 7.00% over 25 years, and a 9% [[debt-yield|debt yield]]. The loan is the smallest of the three answers."
+    },
+    {
+     "t": "calc",
+     "title": "Three limits and the request",
+     "x": "Example figures. The binding limit is the one with the smallest answer",
+     "inputs": [
+      {
+       "id": "price",
+       "label": "Purchase price",
+       "v": 3500000,
+       "fmt": "usd"
+      },
+      {
+       "id": "appr",
+       "label": "Appraised value",
+       "v": 3600000,
+       "fmt": "usd"
+      },
+      {
+       "id": "noi",
+       "label": "Underwritten net operating income",
+       "v": 234000,
+       "fmt": "usd",
+       "min": 180000,
+       "max": 290000,
+       "step": 1000
+      },
+      {
+       "id": "rate",
+       "label": "Rate",
+       "v": 0.07,
+       "fmt": "pct2",
+       "min": 0.05,
+       "max": 0.1,
+       "step": 0.0025
+      },
+      {
+       "id": "ask",
+       "label": "Loan requested",
+       "v": 2625000,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "basis",
+       "label": "Lower of price or appraisal",
+       "f": "min(price, appr)",
+       "fmt": "usd",
+       "expect": 3500000
+      },
+      {
+       "id": "byLtv",
+       "label": "Most at 75% loan to value",
+       "f": "basis * 0.75",
+       "fmt": "usd",
+       "expect": 2625000
+      },
+      {
+       "id": "byDscr",
+       "label": "Most at 1.25x coverage",
+       "f": "pv(rate, 12, 300, noi / 1.25 / 12)",
+       "fmt": "usd",
+       "expect": 2207196
+      },
+      {
+       "id": "byDy",
+       "label": "Most at a 9% debt yield",
+       "f": "noi / 0.09",
+       "fmt": "usd",
+       "expect": 2600000
+      },
+      {
+       "label": "Coverage on the requested loan",
+       "f": "noi / (pmt(rate, 12, 300, ask) * 12)",
+       "fmt": "x",
+       "expect": 1.05,
+       "test": {
+        "op": ">=",
+        "v": 1.25,
+        "pass": "Meets 1.25x",
+        "fail": "Below 1.25x"
+       }
+      },
+      {
+       "label": "Largest supportable loan",
+       "f": "min(byLtv, byDscr, byDy)",
+       "fmt": "usd",
+       "key": true,
+       "expect": 2207196
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "What each limit allows",
+     "fmt": "usd",
+     "cap": "Coverage binds. The request passes on value and fails on income",
+     "ref": {
+      "v": 2625000,
+      "label": "Requested"
+     },
+     "items": [
+      {
+       "label": "75% loan to value",
+       "v": 2625000,
+       "tone": "n"
+      },
+      {
+       "label": "9% debt yield",
+       "v": 2600000,
+       "tone": "n"
+      },
+      {
+       "label": "1.25x coverage",
+       "v": 2207196,
+       "tone": "d"
+      },
+      {
+       "label": "Recommended loan",
+       "v": 2200000,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The request passes one test of three. At $2,625,000 the yearly payments are $222,635 and coverage is 1.05x: the building would pay its loan with almost nothing left. Coverage allows $2,207,196, so the recommended loan is $2,200,000. Run the seller's $277,200 through the same test and it supports about $2,615,000, which is how the request came to be made. The whole disagreement is the $43,200 of expenses."
+    },
+    {
+     "t": "calc",
+     "title": "The recommended loan",
+     "x": "Example figures at the offered rate and term",
+     "inputs": [
+      {
+       "id": "loan",
+       "label": "Loan",
+       "v": 2200000,
+       "fmt": "usd",
+       "min": 1800000,
+       "max": 2700000,
+       "step": 25000
+      },
+      {
+       "id": "rate",
+       "label": "Rate",
+       "v": 0.07,
+       "fmt": "pct2"
+      },
+      {
+       "id": "noi",
+       "label": "Underwritten net operating income",
+       "v": 234000,
+       "fmt": "usd"
+      },
+      {
+       "id": "price",
+       "label": "Purchase price",
+       "v": 3500000,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "pay",
+       "label": "Monthly payment",
+       "f": "pmt(rate, 12, 300, loan)",
+       "fmt": "usd",
+       "expect": 15549
+      },
+      {
+       "id": "ds",
+       "label": "Yearly debt service",
+       "f": "pay * 12",
+       "fmt": "usd",
+       "expect": 186590
+      },
+      {
+       "label": "Coverage",
+       "f": "noi / ds",
+       "fmt": "x",
+       "key": true,
+       "expect": 1.254,
+       "test": {
+        "op": ">=",
+        "v": 1.25,
+        "pass": "Meets 1.25x",
+        "fail": "Below 1.25x"
+       }
+      },
+      {
+       "label": "Loan to value on price",
+       "f": "loan / price",
+       "fmt": "pct",
+       "expect": 0.6286
+      },
+      {
+       "label": "Debt yield",
+       "f": "noi / loan",
+       "fmt": "pct",
+       "expect": 0.1064
+      },
+      {
+       "label": "Balance at the 10 year maturity",
+       "f": "bal(rate, 12, 300, loan, 120)",
+       "fmt": "usd",
+       "expect": 1729935
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "balance",
+     "title": "Sources and uses at $2,200,000",
+     "fmt": "usd",
+     "cap": "The smaller loan asks the buyer for $1,350,000 of cash, 38% of the total",
+     "left": {
+      "h": "Uses",
+      "items": [
+       {
+        "h": "Purchase price",
+        "v": 3500000,
+        "tone": "b"
+       },
+       {
+        "h": "Closing costs",
+        "v": 50000,
+        "tone": "n"
+       }
+      ]
+     },
+     "right": {
+      "h": "Sources",
+      "items": [
+       {
+        "h": "Bank loan",
+        "v": 2200000,
+        "tone": "d"
+       },
+       {
+        "h": "Buyer's cash",
+        "v": 1350000,
+        "tone": "a"
+       }
+      ]
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 4, your turn: stress it",
+     "x": "On the $2,200,000 loan, compute coverage if the rate were 9.00%, and if vacancy rose to 10%. Find the [[breakeven|breakeven occupancy]]: the share of potential rent the building must collect to pay expenses and the loan. Then value the building at a 7.5% cap rate and see what loan to value becomes."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Stress",
+      "What changes",
+      "Result"
+     ],
+     "rows": [
+      [
+       "Rate of 9.00%",
+       "Yearly payments rise from $186,590 to $221,548",
+       "Coverage 1.06x"
+      ],
+      [
+       "Vacancy of 10%",
+       "Net operating income falls to $215,190",
+       "Coverage 1.15x"
+      ],
+      [
+       "Breakeven occupancy",
+       "Expenses of $150,000 plus payments of $186,590, less $7,800 of other income, over $396,000",
+       "83%, or 20 of 24 units"
+      ],
+      [
+       "Cap rate of 7.5%",
+       "Value falls to $3,120,000",
+       "Loan to value 70.5%"
+      ],
+      [
+       "Balloon in year 10",
+       "$1,729,935 still owed",
+       "55% of the stressed value"
+      ]
+     ],
+     "note": "In the vacancy stress the management fee falls with income: $364,200 of income less $149,010 of expenses. The breakeven line holds expenses fixed, the usual shortcut."
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "How much rent the building must collect",
+     "cap": "Twelve points separate today's collections from the point where the loan is not covered",
+     "min": 0.7,
+     "max": 1,
+     "fmt": "pct0",
+     "zones": [
+      {
+       "to": 0.83,
+       "label": "Cannot pay the loan",
+       "tone": "bad"
+      },
+      {
+       "to": 0.95,
+       "label": "Pays the loan, under 1.25x",
+       "tone": "warn"
+      },
+      {
+       "to": 1,
+       "label": "1.25x or better",
+       "tone": "good"
+      }
+     ],
+     "marks": [
+      {
+       "v": 0.83,
+       "label": "Breakeven"
+      },
+      {
+       "v": 0.95,
+       "label": "Underwritten"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "At $2,200,000 the loan survives each stress, though none comfortably: coverage stays above 1.00x at a 9% rate and at 10% vacancy, the building can lose four tenants before it runs short, and a value 13% below the appraisal still leaves the loan near 70%. Run the rate and vacancy stresses on the $2,625,000 request and coverage falls below 1.00x in both. That is the practical case for the smaller loan, and it belongs in the memo in those words."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 5, your turn: the guarantor",
+     "x": "Helen Ostrowski will guarantee the loan. From her statement, compute liquidity after she funds the purchase, and [[global-cash-flow|global coverage]]: the building's income plus her personal cash flow, over all her debt payments. Decide what you would verify before relying on any of it."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Guarantor (example)",
+      "Amount"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "Liquid assets before closing",
+       2150000
+      ],
+      [
+       "Cash into this purchase",
+       -1350000
+      ],
+      {
+       "cells": [
+        "Liquid assets after closing",
+        800000
+       ],
+       "total": true
+      },
+      [
+       "Wages",
+       240000
+      ],
+      [
+       "Net operating income of two other rental properties",
+       126000
+      ],
+      [
+       "Personal taxes",
+       -62000
+      ],
+      [
+       "Living expenses",
+       -84000
+      ],
+      [
+       "Debt service on the other rentals",
+       88000
+      ],
+      [
+       "Home mortgage payments",
+       42000
+      ]
+     ],
+     "note": "The other rentals cover their own loans 1.43 times. Liquid assets after closing equal about 4.3 years of payments on the new loan."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Global coverage with the new loan",
+     "cap": "Cash available of $454,000 over all payments of $316,590",
+     "parts": [
+      {
+       "h": "Maple Court income",
+       "x": "Underwritten net operating income",
+       "v": 234000,
+       "fmt": "usd",
+       "tone": "b"
+      },
+      {
+       "h": "Personal cash income",
+       "x": "Wages of $240,000 and other rentals of $126,000",
+       "v": 366000,
+       "fmt": "usd",
+       "op": "+",
+       "tone": "a"
+      },
+      {
+       "h": "Taxes and living",
+       "x": "$62,000 and $84,000",
+       "v": 146000,
+       "fmt": "usd",
+       "op": "-",
+       "tone": "c"
+      },
+      {
+       "h": "All debt service",
+       "x": "New loan $186,590, other rentals $88,000, home $42,000",
+       "v": 316590,
+       "fmt": "usd",
+       "op": "÷",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "Global coverage",
+      "x": "With $137,410 left after every payment",
+      "v": 1.43,
+      "fmt": "x"
+     }
+    },
+    {
+     "t": "p",
+     "x": "The guarantor adds real support: $800,000 of [[liquidity]] after closing and global coverage of 1.43x. Verify it before leaning on it. Ask for account statements for the cash, both for the $1,350,000 going in and the $800,000 staying, and for the rent rolls and loan statements on her other two properties. Read her [[contingent-liability|contingent liabilities]] too: guaranties on other loans do not show in the payments above."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "The rules from the regulation module, applied",
+     "x": "A 24 unit building is improved property, with a [[supervisory-ltv|supervisory limit]] of 85%, so 63% is far inside it. The loan is a commercial real estate transaction above $500,000, so a full [[appraisal]] by a certified appraiser is required, not an evaluation. It is investor real estate and counts toward the bank's 300% concentration screen. Existing income-producing property is not high volatility. A flood determination is needed on each building. Offering $2,200,000 against a request for $2,625,000 is a counteroffer, and [[regulation-b|Regulation B]] sets what the bank must tell the applicant and when."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 6, your turn: recommend",
+     "x": "Write the terms you would recommend, three strengths, three weaknesses, and the one sentence that explains to the lender why the loan is $425,000 smaller than the customer asked for."
+    },
+    {
+     "t": "list",
+     "items": [
+      "$2,200,000 first mortgage to the single-purpose LLC, 63% of price",
+      "7.00% for a 10 year term, 25 year amortization, payments of $15,549 a month",
+      "Full guaranty of Helen Ostrowski",
+      "First deed of trust and assignment of rents and leases",
+      "Minimum property coverage of 1.20x, tested yearly on the bank's method",
+      "Guarantor liquidity of at least $300,000, verified yearly",
+      "Yearly rent roll, operating statement, and the guarantor's statement and tax return",
+      "Before closing: appraisal review, Phase I report, title, flood determination, insurance, verified cash"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Worked answer: the recommendation",
+     "x": "Recommend approval of $2,200,000, a counteroffer to the $2,625,000 requested. Strengths: stable occupancy near 95% with collections to match, a building that carries the loan at 1.25x on bank-adjusted expenses, 38% cash equity, and a guarantor with $800,000 of liquidity after closing. Weaknesses: a 1988 building with deferred replacements, coverage with little room at 1.25x, and refinance risk in year 10. To the lender: on the seller's expenses the larger loan works, but those expenses leave out management, reserves and the tax reassessment, and on realistic expenses the building supports payments on $2,200,000."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Three mistakes this file invites",
+     "x": "Sizing on the seller's net operating income because it is the number in the offering package. Sizing on loan to value alone because 75% is 'policy', when coverage is the limit that binds. Letting a strong guarantor excuse a property that cannot pay its own loan: the guaranty is the second way out, not the first."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Check the rent roll",
+       "x": "$9,200 plus $17,100 plus $6,700 is $33,000 a month, and $396,000 a year."
+      },
+      {
+       "h": "Check the expenses",
+       "x": "The seven bank lines add to $150,000, and $384,000 less $150,000 is $234,000."
+      },
+      {
+       "h": "Check the waterfall",
+       "x": "The five adjustments add to $43,200, the gap between $277,200 and $234,000."
+      },
+      {
+       "h": "Check the uses",
+       "x": "$3,500,000 plus $50,000 equals $2,200,000 plus $1,350,000."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "rent-roll",
+    "egi",
+    "vacancy",
+    "noi",
+    "cap-rate",
+    "dscr",
+    "debt-yield",
+    "breakeven",
+    "ltv",
+    "global-cash-flow"
+   ],
+   "quiz": [
+    {
+     "q": "The seller's statement shows no management fee because the seller runs the building. Why does the bank add $19,200?",
+     "choices": [
+      "To lower the appraised value on purpose",
+      "Because the income must hold for any owner, including a lender after foreclosure, and a manager would have to be paid",
+      "Because the buyer has agreed to hire a manager"
+     ],
+     "answer": 1,
+     "why": "Underwritten income is what the property earns under ordinary professional operation. Free labor from one owner is real to that owner and does not transfer with the building."
+    },
+    {
+     "q": "Underwritten net operating income is $234,000. At a 10% debt yield instead of 9%, the most the bank could lend on that test is:",
+     "choices": [
+      "$2,340,000",
+      "$2,600,000",
+      "$2,106,000",
+      "$2,574,000"
+     ],
+     "answer": 0,
+     "why": "$234,000 divided by 0.10 is $2,340,000. A higher required debt yield means a smaller loan. $2,600,000 is the answer at 9%, and $2,106,000 multiplies by 9 instead of dividing."
+    },
+    {
+     "q": "The request passes loan to value at 75% but coverage is 1.05x. What does that combination usually tell you?",
+     "choices": [
+      "The appraisal is wrong",
+      "The price is high for the income the building produces at today's rate, so income is the binding limit",
+      "The loan should be approved on collateral"
+     ],
+     "answer": 1,
+     "why": "Value reflects a cap rate of 6.5% while the loan costs 7.00% with principal on top. When borrowing costs more than the property yields, coverage binds before value does."
+    },
+    {
+     "q": "With expenses held at $150,000, other income of $7,800 and debt service of $186,590, potential rent is $396,000. Roughly how many of the 24 units must pay rent to break even?",
+     "choices": [
+      "16",
+      "18",
+      "20",
+      "23"
+     ],
+     "answer": 2,
+     "why": "$150,000 plus $186,590 less $7,800 is $328,790, which is 83% of $396,000. 83% of 24 is just under 20 units, so the building can carry about four empty units."
+    },
+    {
+     "q": "Helen Ostrowski shows $2,150,000 of liquid assets today. Which figure belongs in the guarantor section as her liquidity?",
+     "choices": [
+      "$2,150,000",
+      "$800,000, what is left after the $1,350,000 she puts into the purchase",
+      "$1,350,000"
+     ],
+     "answer": 1,
+     "why": "Cash that goes into the building at closing is no longer liquid. What supports the guaranty is what remains afterward, verified with statements."
+    }
+   ],
+   "practice": "Suppose the appraiser had used market rents $50 a unit higher than the rent roll. Recompute potential rent, effective gross income at 5% vacancy, net operating income with the 5% management fee and the other bank expenses unchanged, and the loan that 1.25x coverage supports at 7.00% over 25 years. Then say whether you would size on in-place or market rents, and why.",
+   "deeper": [
+    {
+     "label": "Interagency guidelines for real estate lending policies",
+     "url": "https://www.law.cornell.edu/cfr/text/12/appendix-A_to_subpart_A_of_part_365",
+     "x": "The supervisory loan to value limits by property type"
+    },
+    {
+     "label": "Interagency appraisal and evaluation guidelines (2010)",
+     "url": "https://www.occ.gov/news-issuances/bulletins/2010/bulletin-2010-42.html",
+     "x": "What the bank's review of this appraisal should cover"
+    }
+   ]
+  },
+  {
+   "id": "m33-l4",
+   "big": "A manager wants to buy the company she could run. Most of the price is goodwill, so collateral falls far short and the loan rests on cash flow and an SBA guaranty. Work the file as an SBA lender would.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This file is an example built for this lesson. Tidewell Mechanical, Renee Calloway and Frank Adeyemi are invented, and the numbers are round so you can check them. The rules are real: they come from the SBA's lender handbook, SOP 50 10 8.1, in effect since October 1, 2026. The loan is a business acquisition under the [[sba-7a|7(a) program]], and because the buyer is new to ownership of this company the SBA calls it an Initial Acquisition."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "Example: the deal in five numbers",
+     "cap": "A commercial heating and cooling service company with about 140 customers under maintenance contracts",
+     "items": [
+      {
+       "v": 2700000,
+       "fmt": "usd",
+       "label": "Revenue, FY2025",
+       "note": "Up from $2,400,000 in FY2023",
+       "tone": "a"
+      },
+      {
+       "v": 1500000,
+       "fmt": "usd",
+       "label": "Purchase price",
+       "note": "Asset purchase from the retiring founder",
+       "tone": "b"
+      },
+      {
+       "v": 1150000,
+       "fmt": "usd",
+       "label": "Goodwill in the price",
+       "note": "Equipment $300,000, inventory $50,000",
+       "tone": "d"
+      },
+      {
+       "v": 1400000,
+       "fmt": "usd",
+       "label": "7(a) loan requested",
+       "note": "10 years, fully amortizing",
+       "tone": "c"
+      },
+      {
+       "v": 150000,
+       "fmt": "usd",
+       "label": "Buyer's cash",
+       "note": "Plus a $150,000 seller note",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Document",
+      "What you take from it"
+     ],
+     "rows": [
+      [
+       "Seller's business tax returns, three years",
+       "Revenue, costs, owner pay and depreciation"
+      ],
+      [
+       "Broker's offering summary",
+       "The seller's claimed earnings of $525,000"
+      ],
+      [
+       "Purchase agreement and price allocation",
+       "Price, what is bought, the seller note and its terms"
+      ],
+      [
+       "Equipment list and vehicle titles",
+       "The only hard collateral in the business"
+      ],
+      [
+       "Buyer's resume, financial statement and returns",
+       "Experience, cash to inject, home equity, personal cash flow"
+      ],
+      [
+       "Buyer's projections",
+       "What she expects, to test against history"
+      ],
+      [
+       "Proposed lease for the shop",
+       "Rent and a term at least as long as the loan"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 1, your turn: recast the seller's earnings",
+     "x": "The FY2025 return shows [[ebitda|EBITDA]] of $245,000 after officer pay of $220,000. The broker adds back all of the owner's pay, $20,000 of personal costs and $40,000 of 'one-time' repairs to claim $525,000. The buyer will pay herself $130,000. Repairs of about $40,000 appear in each of the three years. Decide which [[add-back|add-backs]] survive."
+    },
+    {
+     "t": "table",
+     "head": [
+      "",
+      "FY2023",
+      "FY2024",
+      "FY2025"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "Revenue",
+       2400000,
+       2550000,
+       2700000
+      ],
+      [
+       "Reported EBITDA",
+       195000,
+       222000,
+       245000
+      ],
+      [
+       "Owner pay above the buyer's $130,000",
+       85000,
+       88000,
+       90000
+      ],
+      [
+       "Seller's personal costs run through the company",
+       20000,
+       20000,
+       20000
+      ],
+      {
+       "cells": [
+        "Underwritten EBITDA",
+        300000,
+        330000,
+        355000
+       ],
+       "total": true
+      }
+     ],
+     "note": "FY2025 reported EBITDA is net income of $190,000 plus interest of $10,000 and depreciation of $45,000. The seller's officer pay was $215,000, $218,000 and $220,000."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "From the broker's number to the bank's, FY2025",
+     "fmt": "usd",
+     "cap": "Two corrections remove a third of the claimed earnings",
+     "items": [
+      {
+       "label": "Broker's claimed earnings",
+       "v": 525000,
+       "kind": "start"
+      },
+      {
+       "label": "The buyer's own salary",
+       "v": 130000,
+       "kind": "sub"
+      },
+      {
+       "label": "Repairs that recur every year",
+       "v": 40000,
+       "kind": "sub"
+      },
+      {
+       "label": "Underwritten EBITDA",
+       "v": 355000,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The broker's figure answers a different question: how much one working owner takes home in total. A lender needs what is left after someone is paid to run the company, so only the pay above the buyer's $130,000 comes back. The personal costs are a fair add-back if the invoices prove them. The repairs are not one-time: a cost that appears every year is a cost. On the bank's figure the price is 4.2 times EBITDA, not the 2.9 times the offering summary implies."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 2, your turn: sources, uses and the injection",
+     "x": "Total the project. Then test the [[equity-injection|equity injection]]: an Initial Acquisition needs 10% of total project costs, and at most half of that may come from limited sources such as a seller note on [[standby-debt|full standby]]. Does $150,000 of cash plus a $150,000 seller note pass?"
+    },
+    {
+     "t": "viz",
+     "kind": "balance",
+     "title": "Sources and uses",
+     "fmt": "usd",
+     "cap": "The loan pays for 82% of the project. The fee to the SBA is financed in the loan",
+     "left": {
+      "h": "Uses",
+      "items": [
+       {
+        "h": "Purchase price",
+        "v": 1500000,
+        "tone": "b"
+       },
+       {
+        "h": "Working capital",
+        "v": 120000,
+        "tone": "a"
+       },
+       {
+        "h": "Closing costs",
+        "v": 43125,
+        "tone": "n"
+       },
+       {
+        "h": "SBA guaranty fee",
+        "v": 36875,
+        "tone": "n"
+       }
+      ]
+     },
+     "right": {
+      "h": "Sources",
+      "items": [
+       {
+        "h": "7(a) loan",
+        "v": 1400000,
+        "tone": "c"
+       },
+       {
+        "h": "Buyer's cash",
+        "v": 150000,
+        "tone": "a"
+       },
+       {
+        "h": "Seller note on full standby",
+        "v": 150000,
+        "tone": "d"
+       }
+      ]
+     }
+    },
+    {
+     "t": "calc",
+     "title": "Does the injection meet the rule?",
+     "x": "Example figures against the SOP 50 10 8.1 test for an Initial Acquisition",
+     "inputs": [
+      {
+       "id": "project",
+       "label": "Total project costs",
+       "v": 1700000,
+       "fmt": "usd"
+      },
+      {
+       "id": "cash",
+       "label": "Buyer's cash",
+       "v": 150000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 400000,
+       "step": 5000
+      },
+      {
+       "id": "note",
+       "label": "Seller note on full standby",
+       "v": 150000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 300000,
+       "step": 5000
+      }
+     ],
+     "outs": [
+      {
+       "id": "need",
+       "label": "Injection required: 10% of project costs",
+       "f": "project * 0.10",
+       "fmt": "usd",
+       "expect": 170000
+      },
+      {
+       "id": "half",
+       "label": "Most that may come from limited sources",
+       "f": "need / 2",
+       "fmt": "usd",
+       "expect": 85000
+      },
+      {
+       "id": "counted",
+       "label": "Injection that counts",
+       "f": "cash + min(note, half)",
+       "fmt": "usd",
+       "expect": 235000
+      },
+      {
+       "label": "Over or short of the requirement",
+       "f": "counted - need",
+       "fmt": "usd",
+       "key": true,
+       "expect": 65000,
+       "test": {
+        "op": ">=",
+        "v": 0,
+        "pass": "Meets the 10% rule",
+        "fail": "Short of the 10% rule"
+       }
+      },
+      {
+       "label": "Buyer's cash as a share of the project",
+       "f": "cash / project",
+       "fmt": "pct",
+       "expect": 0.0882
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "It passes. The requirement is $170,000. The seller note counts for only $85,000 of it however large it is, and the buyer's $150,000 covers the rest with $65,000 to spare. Full standby means the seller receives no principal and no interest for the life of the 7(a) loan, and the note is subordinated in writing. Verify the buyer's cash with statements showing it is hers and not borrowed. A price that depends on future results, an earnout, is not allowed, and this contract has none."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 3, your turn: payment and coverage",
+     "x": "The rate floats at Prime plus 2.75%. With Prime at an example 7.25%, that is 10.00%, inside the SBA's cap of Prime plus 3.00% for a loan this size. Compute the payment over 10 years and [[dscr|coverage]] on each year's underwritten EBITDA. An Initial Acquisition needs 1.25x on historical figures."
+    },
+    {
+     "t": "calc",
+     "title": "Payment and coverage on the 7(a) loan",
+     "x": "Example figures. Move the spread or EBITDA to see the room",
+     "inputs": [
+      {
+       "id": "loan",
+       "label": "Loan",
+       "v": 1400000,
+       "fmt": "usd"
+      },
+      {
+       "id": "prime",
+       "label": "Prime rate (example)",
+       "v": 0.0725,
+       "fmt": "pct2",
+       "min": 0.05,
+       "max": 0.1,
+       "step": 0.0025
+      },
+      {
+       "id": "spread",
+       "label": "Spread over Prime",
+       "v": 0.0275,
+       "fmt": "pct2",
+       "min": 0,
+       "max": 0.03,
+       "step": 0.0025
+      },
+      {
+       "id": "ebitda",
+       "label": "Underwritten EBITDA",
+       "v": 355000,
+       "fmt": "usd",
+       "min": 200000,
+       "max": 500000,
+       "step": 5000
+      }
+     ],
+     "outs": [
+      {
+       "id": "rate",
+       "label": "Note rate",
+       "f": "prime + spread",
+       "fmt": "pct2",
+       "expect": 0.1
+      },
+      {
+       "id": "pay",
+       "label": "Monthly payment, 120 payments",
+       "f": "pmt(rate, 12, 120, loan)",
+       "fmt": "usd",
+       "expect": 18501
+      },
+      {
+       "id": "ds",
+       "label": "Yearly debt service",
+       "f": "pay * 12",
+       "fmt": "usd",
+       "expect": 222013
+      },
+      {
+       "label": "Coverage",
+       "f": "ebitda / ds",
+       "fmt": "x",
+       "key": true,
+       "expect": 1.6,
+       "test": {
+        "op": ">=",
+        "v": 1.25,
+        "pass": "Meets the 1.25x minimum",
+        "fail": "Below the 1.25x minimum"
+       }
+      },
+      {
+       "id": "floor",
+       "label": "EBITDA needed for 1.25x",
+       "f": "ds * 1.25",
+       "fmt": "usd",
+       "expect": 277517
+      },
+      {
+       "label": "How far EBITDA can fall before 1.25x",
+       "f": "1 - floor / ebitda",
+       "fmt": "pct",
+       "expect": 0.2183
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Coverage on the new loan, history and stress",
+     "fmt": "x",
+     "cap": "Every historical year clears 1.25x. One stress case does not",
+     "ref": {
+      "v": 1.25,
+      "label": "SBA minimum, historical"
+     },
+     "items": [
+      {
+       "label": "FY2023 earnings",
+       "v": 1.35,
+       "tone": "a"
+      },
+      {
+       "label": "FY2024 earnings",
+       "v": 1.49,
+       "tone": "a"
+      },
+      {
+       "label": "FY2025 earnings",
+       "v": 1.6,
+       "tone": "a"
+      },
+      {
+       "label": "Rate 2 points higher",
+       "v": 1.47,
+       "tone": "c"
+      },
+      {
+       "label": "Sales down 10%",
+       "v": 1.21,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Coverage is 1.60x on FY2025 and at least 1.35x in each of three years, so the SBA's historical test is met without leaning on projections. The seller note adds nothing to [[debt-service|debt service]] because it is on standby. Two stresses matter. The rate floats, and at 12.00% coverage is 1.47x. A 10% fall in sales at the company's 32% gross margin removes $86,400 of profit and takes coverage to 1.21x. Sales would need to fall about 15% before the loan was not covered at all."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 4, your turn: projections and the global view",
+     "x": "The buyer projects 10% growth in year one. Set her case beside a flat base case and a downside. Then compute global coverage: the business, plus her salary and her spouse's income, less personal taxes and living costs, over the new loan and her personal debts. The SBA requires at least 1.00x globally."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Year one",
+      "Buyer's projection",
+      "Bank base case",
+      "Bank downside"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "Revenue",
+       2970000,
+       2700000,
+       2430000
+      ],
+      [
+       "Gross profit",
+       980100,
+       864000,
+       777600
+      ],
+      [
+       "Cash operating costs, with her $130,000 salary",
+       525000,
+       509000,
+       509000
+      ],
+      {
+       "cells": [
+        "EBITDA",
+        455100,
+        355000,
+        268600
+       ],
+       "total": true
+      },
+      [
+       "Debt service",
+       222013,
+       222013,
+       222013
+      ],
+      [
+       "Coverage",
+       "2.05x",
+       "1.60x",
+       "1.21x"
+      ]
+     ],
+     "note": "The base case is FY2025 repeated: 32% gross margin, rent of $72,000, her salary and $307,000 of other costs. The bank decides on the base case and prices the risk on the downside."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Global coverage, base case",
+     "cap": "Cash available of $415,000 over payments of $258,013",
+     "parts": [
+      {
+       "h": "Business EBITDA",
+       "x": "After the buyer's salary",
+       "v": 355000,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "Household income",
+       "x": "Her salary of $130,000 and her spouse's $68,000",
+       "v": 198000,
+       "fmt": "usd",
+       "op": "+",
+       "tone": "b"
+      },
+      {
+       "h": "Taxes and living",
+       "x": "$66,000 and $72,000",
+       "v": 138000,
+       "fmt": "usd",
+       "op": "-",
+       "tone": "c"
+      },
+      {
+       "h": "All debt service",
+       "x": "7(a) loan $222,013, home $30,000, car $6,000",
+       "v": 258013,
+       "fmt": "usd",
+       "op": "÷",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "Global coverage",
+      "x": "Against a minimum of 1.00x",
+      "v": 1.61,
+      "fmt": "x"
+     }
+    },
+    {
+     "t": "p",
+     "x": "The buyer's projection may come true, but nothing in three years of history shows 10% growth in a single year, and a change of owner is when customers are most likely to leave. The base case assumes she holds what she is buying. [[global-cash-flow|Global coverage]] is 1.61x. Her liquid assets fall from $210,000 to $60,000 after the injection, which is thin. That is why $120,000 of working capital is inside the loan: the business, not the owner, must carry the first slow month."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 5, your turn: collateral and the shortfall",
+     "x": "The business's equipment and vehicles are worth $300,000 and the bank discounts used equipment to 50%. The buyer's home is worth $620,000 with a $380,000 mortgage. Compute the adjusted value of each, the shortfall against the loan, and decide whether the SBA's rules require a lien on the home."
+    },
+    {
+     "t": "calc",
+     "title": "Collateral against the loan",
+     "x": "Example values. The 50% discount on used equipment is this lender's own figure",
+     "inputs": [
+      {
+       "id": "loan",
+       "label": "Loan",
+       "v": 1400000,
+       "fmt": "usd"
+      },
+      {
+       "id": "equip",
+       "label": "Equipment and vehicles, market value",
+       "v": 300000,
+       "fmt": "usd"
+      },
+      {
+       "id": "disc",
+       "label": "Lender's rate on used equipment",
+       "v": 0.5,
+       "fmt": "pct0",
+       "min": 0.25,
+       "max": 0.75,
+       "step": 0.05
+      },
+      {
+       "id": "home",
+       "label": "Home, market value",
+       "v": 620000,
+       "fmt": "usd",
+       "min": 400000,
+       "max": 900000,
+       "step": 10000
+      },
+      {
+       "id": "mort",
+       "label": "Mortgage on the home",
+       "v": 380000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 700000,
+       "step": 10000
+      }
+     ],
+     "outs": [
+      {
+       "id": "eqAdj",
+       "label": "Equipment, adjusted",
+       "f": "equip * disc",
+       "fmt": "usd",
+       "expect": 150000
+      },
+      {
+       "label": "Home equity as a share of value",
+       "f": "(home - mort) / home",
+       "fmt": "pct",
+       "expect": 0.3871,
+       "test": {
+        "op": ">=",
+        "v": 0.25,
+        "pass": "25% or more: the lender must take a lien",
+        "fail": "Under 25%: no lien required"
+       }
+      },
+      {
+       "id": "homeAdj",
+       "label": "Home at 85%, less the mortgage",
+       "f": "max(0, home * 0.85 - mort)",
+       "fmt": "usd",
+       "expect": 147000
+      },
+      {
+       "id": "total",
+       "label": "Total adjusted collateral",
+       "f": "eqAdj + homeAdj",
+       "fmt": "usd",
+       "expect": 297000
+      },
+      {
+       "label": "Shortfall",
+       "f": "loan - total",
+       "fmt": "usd",
+       "key": true,
+       "expect": 1103000
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "What stands behind $1,400,000",
+     "fmt": "usd",
+     "cap": "Collateral covers about a fifth of the loan. The rest rests on cash flow",
+     "scale": true,
+     "share": true,
+     "layers": [
+      {
+       "h": "Equipment and vehicles, adjusted",
+       "x": "First lien on all business assets",
+       "v": 150000,
+       "tone": "a"
+      },
+      {
+       "h": "Home equity, adjusted",
+       "x": "Second lien behind the mortgage",
+       "v": 147000,
+       "tone": "b"
+      },
+      {
+       "h": "Not covered by collateral",
+       "x": "Goodwill has no value in a liquidation",
+       "v": 1103000,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A standard 7(a) loan must be secured by all available fixed assets, and where that leaves a shortfall the lender must take available equity in personal real estate, unless the equity is under 25% of the property's value. Here it is 39%, so the lien on the home is required and adds $147,000. The spouse signs that lien as a co-owner of the home. The loan is still $1,103,000 short. Whether to lend is the bank's credit decision, and it rests on coverage, the buyer and the guaranty."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Who bears a loss on the $1,400,000",
+     "fmt": "usd",
+     "cap": "The guaranty covers the bank's loss, not the borrower's debt. It can be denied if the lender did not follow the rules",
+     "segs": [
+      {
+       "label": "SBA guaranty, 75%",
+       "v": 1050000,
+       "tone": "a"
+      },
+      {
+       "label": "Bank's own exposure, 25%",
+       "v": 350000,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "The guaranty and its fee",
+     "x": "Fiscal year 2027 fee schedule for loans over $700,000",
+     "inputs": [
+      {
+       "id": "loan",
+       "label": "Loan",
+       "v": 1400000,
+       "fmt": "usd",
+       "min": 750000,
+       "max": 5000000,
+       "step": 50000
+      },
+      {
+       "id": "pct",
+       "label": "Guaranty share",
+       "v": 0.75,
+       "fmt": "pct0"
+      }
+     ],
+     "outs": [
+      {
+       "id": "g",
+       "label": "Guaranteed portion",
+       "f": "loan * pct",
+       "fmt": "usd",
+       "expect": 1050000
+      },
+      {
+       "label": "Bank's unguaranteed exposure",
+       "f": "loan - g",
+       "fmt": "usd",
+       "expect": 350000
+      },
+      {
+       "label": "Upfront fee: 3.5% of the first $1,000,000 guaranteed, 3.75% above",
+       "f": "min(g, 1000000) * 0.035 + max(0, g - 1000000) * 0.0375",
+       "fmt": "usd",
+       "key": true,
+       "expect": 36875
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Step 6, your turn: the SBA checklist and the recommendation",
+     "x": "List each SBA requirement this file must meet and whether it does. Then name the three risks that matter most, the mitigant for each, and your recommendation."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "SBA requirements against this file",
+     "cap": "As of December 2026. The highlighted lines are the ones that most often sink an acquisition file",
+     "doc": "7(a) eligibility and credit checklist (example)",
+     "sub": "SOP 50 10 8.1, Initial Acquisition",
+     "rows": [
+      {
+       "sec": "Eligibility"
+      },
+      {
+       "label": "Loan size",
+       "v": "$1,400,000",
+       "note": "Under the $5,000,000 maximum"
+      },
+      {
+       "label": "Owner citizenship",
+       "v": "Met",
+       "note": "Every owner a US citizen or national living in the US"
+      },
+      {
+       "label": "Credit elsewhere",
+       "v": "Reason named",
+       "note": "The memo states why the bank would not lend without the guaranty",
+       "hl": true
+      },
+      {
+       "label": "No earnout",
+       "v": "Met",
+       "note": "The price is fixed in the contract"
+      },
+      {
+       "sec": "Credit"
+      },
+      {
+       "label": "Equity injection",
+       "v": "$235,000 counted",
+       "note": "$170,000 needed, at most half from the standby note",
+       "hl": true
+      },
+      {
+       "label": "Historical coverage",
+       "v": "1.60x",
+       "note": "1.25x needed for an Initial Acquisition"
+      },
+      {
+       "label": "Global coverage",
+       "v": "1.61x",
+       "note": "1.00x needed"
+      },
+      {
+       "label": "Guaranty",
+       "v": "Unlimited",
+       "note": "From every owner of 20% or more: here, the buyer"
+      },
+      {
+       "label": "Collateral",
+       "v": "All available taken",
+       "note": "Business assets and the home, with the shortfall documented",
+       "hl": true
+      },
+      {
+       "sec": "Documents"
+      },
+      {
+       "label": "Forms 1919 and 413",
+       "v": "In file",
+       "note": "Borrower information, and a personal financial statement within 90 days"
+      },
+      {
+       "label": "Tax transcripts",
+       "v": "Before first disbursement",
+       "note": "Requested with IRS Form 4506-C and matched to the seller's returns"
+      },
+      {
+       "label": "Quality of earnings report",
+       "v": "Not required",
+       "note": "Required at a price of $3,000,000 or more"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Risk",
+      "Mitigant",
+      "What remains"
+     ],
+     "rows": [
+      [
+       "Customers leave when the founder does",
+       "140 maintenance contracts, a paid transition period, a non-compete from the seller",
+       "The first year is the test"
+      ],
+      [
+       "First-time owner",
+       "12 years managing operations at a larger contractor in the same trade",
+       "She has run crews, not a balance sheet"
+      ],
+      [
+       "Collateral covers 21% of the loan",
+       "75% SBA guaranty, home lien, coverage of 1.60x",
+       "The bank holds $350,000 of risk"
+      ],
+      [
+       "Floating rate",
+       "Coverage of 1.47x with rates 2 points higher",
+       "A sales drop and a rate rise together"
+      ],
+      [
+       "Thin personal liquidity after closing",
+       "$120,000 of working capital in the loan, seller note on standby",
+       "Little room for a second injection"
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Worked answer: the recommendation",
+     "x": "Recommend approval of a $1,400,000 SBA 7(a) loan, 10 years fully amortizing at Prime plus 2.75%, with a 75% guaranty. Repayment is from the acquired company's cash flow: underwritten EBITDA of $355,000 covers payments 1.60x on FY2025 and at least 1.35x in each of three years, and global coverage is 1.61x. The buyer injects $150,000 and the seller carries $150,000 on full standby. Collateral is a first lien on business assets and a second lien on the buyer's home, leaving a documented shortfall of $1,103,000. Credit is not available on conventional terms because of that shortfall and the 10 year maturity. Conditions: the standby agreement, verified injection, tax transcripts, a lease at least as long as the loan, and life insurance on the buyer, which many lenders require."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Where acquisition files go wrong",
+     "x": "Using the broker's earnings. Counting the whole seller note as equity. Letting the seller be paid while the note is called standby. Underwriting to the buyer's projection because history looks too thin. Treating the guaranty as the repayment source: the SBA can reduce or deny it when the lender has not followed the handbook, and this lesson is teaching, not a substitute for reading the current SOP."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Check the recast",
+       "x": "$245,000 plus $90,000 plus $20,000 is $355,000, and $525,000 less $130,000 less $40,000 is the same."
+      },
+      {
+       "h": "Check the project",
+       "x": "Uses of $1,500,000, $120,000, $43,125 and $36,875 make $1,700,000, equal to the three sources."
+      },
+      {
+       "h": "Check the fee",
+       "x": "3.5% of $1,000,000 is $35,000 and 3.75% of $50,000 is $1,875."
+      },
+      {
+       "h": "Check the global",
+       "x": "$355,000 plus $198,000 less $138,000 is $415,000, over $258,013."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "sba-7a",
+    "equity-injection",
+    "standby-debt",
+    "seller-note",
+    "add-back",
+    "ebitda",
+    "dscr",
+    "global-cash-flow",
+    "goodwill"
+   ],
+   "quiz": [
+    {
+     "q": "Project costs are $2,000,000. The buyer brings $90,000 of cash and a $250,000 seller note on full standby. Does the injection meet the Initial Acquisition rule?",
+     "choices": [
+      "Yes, $340,000 is well over 10%",
+      "No: $200,000 is needed, the note counts for at most $100,000, so only $190,000 counts",
+      "Yes, a standby note can cover all of it"
+     ],
+     "answer": 1,
+     "why": "10% of $2,000,000 is $200,000 and at most half may come from limited sources. $90,000 of cash plus $100,000 of the note is $190,000, which is $10,000 short. The buyer needs $100,000 of her own cash."
+    },
+    {
+     "q": "A seller's return shows officer pay of $300,000. The buyer will take a $120,000 salary. How much of the seller's pay is a fair add-back?",
+     "choices": [
+      "$300,000",
+      "$120,000",
+      "$180,000",
+      "Nothing"
+     ],
+     "answer": 2,
+     "why": "Someone must still be paid to run the company. Only the $180,000 above the buyer's own salary returns to cash flow. Adding back all $300,000 assumes the new owner works for free."
+    },
+    {
+     "q": "Yearly debt service is $222,013. What is the least EBITDA that meets a 1.25x minimum?",
+     "choices": [
+      "$177,610",
+      "$222,013",
+      "$277,517",
+      "$355,000"
+     ],
+     "answer": 2,
+     "why": "$222,013 times 1.25 is $277,517. The first choice divides by 1.25 instead of multiplying, which gives a figure that would not even cover the payments."
+    },
+    {
+     "q": "A guarantor's home is worth $500,000 with a $400,000 mortgage, and the loan has a collateral shortfall. Do the SBA's rules require a lien on the home?",
+     "choices": [
+      "Yes, any equity must be taken",
+      "No, equity of 20% is under the 25% threshold",
+      "Only if the guarantor offers it"
+     ],
+     "answer": 1,
+     "why": "Equity is $100,000, or 20% of value. The requirement to take personal real estate applies unless equity is under 25%, so here it is not required."
+    },
+    {
+     "q": "The seller asks for interest-only payments on the $150,000 note while the bank counts it toward the injection. What is the problem?",
+     "choices": [
+      "Nothing, interest is not principal",
+      "To count as injection the note must be on full standby: no principal and no interest for the life of the 7(a) loan",
+      "The note is too small to matter"
+     ],
+     "answer": 1,
+     "why": "Full standby means no payments of any kind. A note that pays interest is ordinary debt: it cannot count toward the injection and its payments belong in debt service."
+    }
+   ],
+   "practice": "Rework the file with a price of $1,700,000 and everything else unchanged: the loan rises to $1,600,000 and project costs to about $1,900,000. Recompute the required injection, whether $150,000 of cash plus the standby note still passes, the payment at 10.00% over 10 years, and coverage on FY2025's $355,000 and on FY2023's $300,000. What has changed in your recommendation?",
+   "deeper": [
+    {
+     "label": "SBA SOP 50 10, lender and development company loan programs",
+     "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs",
+     "x": "The handbook itself: version 8.1, in effect since October 1, 2026"
+    },
+    {
+     "label": "SBA Form 1919, borrower information form",
+     "url": "https://legacy.sba.gov/document/sba-form-1919-borrower-information-form",
+     "x": "What every applicant signs, with the ownership certifications"
+    }
+   ]
+  },
+  {
+   "id": "m33-l5",
+   "big": "You have worked every part of a credit file at least once. Skill comes from repetition: find your weak spots, add outside training where it pays, and read real files every week.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Finishing this course means you can follow a file from tax return to recommendation and explain each number on the way. It does not yet mean speed, or the judgment that comes from seeing fifty borrowers and not three. This last lesson is a plan for the next six months: test yourself honestly, choose outside training with care and build one habit."
+    },
+    {
+     "t": "h",
+     "x": "Rate yourself by skill"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Skill",
+      "Where it was taught",
+      "You are ready when you can"
+     ],
+     "rows": [
+      [
+       "Spreading",
+       "Modules 10 and 13",
+       "Spread a business return in under an hour with every tie-out passing"
+      ],
+      [
+       "Cash flow and coverage",
+       "Module 9",
+       "Build debt service from a debt schedule and explain coverage before and after distributions"
+      ],
+      [
+       "Global cash flow",
+       "Modules 11 and 12",
+       "Combine two entities and two owners without counting any dollar twice"
+      ],
+      [
+       "Income property",
+       "Modules 14 to 16",
+       "Go from a rent roll to a sized loan and name the binding limit"
+      ],
+      [
+       "Collateral and structure",
+       "Modules 23 to 25",
+       "Match term, amortization and covenants to a stated risk"
+      ],
+      [
+       "Risk rating and writing",
+       "Modules 26 and 27",
+       "Write a summary an approver could decide from in ten minutes"
+      ],
+      [
+       "Rules",
+       "Module 31",
+       "Say which rule applies to a given loan and where to check its current text"
+      ]
+     ],
+     "note": "Mark each row strong, working or weak. Redo one lesson and its practice for each weak row before buying any course."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "The honest test",
+     "x": "Take a clean copy of the case file and redo capstone one from a blank page, with no lessons open. Time it. Then compare every figure with the worked answers. The steps where you were slow or wrong are your real list, and they are usually not the ones you would have guessed."
+    },
+    {
+     "t": "h",
+     "x": "Outside courses and credentials"
+    },
+    {
+     "t": "p",
+     "x": "No single public program covers everything a commercial analyst does. The options below were checked in December 2026 against each provider's own page. Prices and dates change, so open the link before paying. Two questions decide value: does it use United States bank practice and tax returns, and does someone review your work? A course that only lectures repeats what you have just done here."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Four kinds of outside training",
+     "cap": "Pick by the gap you found in the table above, not by the size of the catalog",
+     "cols": [
+      {
+       "h": "Broad certificate",
+       "x": "Self-paced, bank-specific",
+       "tone": "a",
+       "items": [
+        "ABA Certificate in Business and Commercial Lending",
+        "About 34 hours",
+        "Covers borrowers, statements, tax returns, structure and the write-up",
+        "Best first purchase for breadth"
+       ]
+      },
+      {
+       "h": "Tax return depth",
+       "x": "Cases reviewed live",
+       "tone": "b",
+       "items": [
+        "Lenders Online Training: Tax Return and Financial Statement Analysis",
+        "Cohorts of 4 or 8 weeks",
+        "Personal and business returns into cash flow",
+        "Best for the skill used on every file"
+       ]
+      },
+      {
+       "h": "Long skill path",
+       "x": "One course at a time",
+       "tone": "c",
+       "items": [
+        "Shockproof credit analyst path",
+        "Corporate Finance Institute analyst certification",
+        "A year or more of steady study",
+        "Best for filling specific gaps"
+       ]
+      },
+      {
+       "h": "Government guaranteed",
+       "x": "Only if you do this work",
+       "tone": "d",
+       "items": [
+        "Coleman and NAGGL training for SBA 7(a)",
+        "Case-based underwriting practice",
+        "Rules change often, so check the date",
+        "Best before a first SBA file"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Credentials come later. The best known for credit work, the Credit Risk Certification from ProSight (formerly RMA), requires three years of credit risk experience before you can sit for the exam, so it is a goal and not a starting point. Live schools such as ProSight's Commercial Lending School and the ICBA Credit Analyst Institute are worth a look once you know which topics you want taught in person."
+    },
+    {
+     "t": "h",
+     "x": "A habit of reading files"
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "One file a week",
+     "cap": "An hour or two each week does more than a weekend course once a year",
+     "center": "Read real files",
+     "nodes": [
+      {
+       "h": "Pick a file",
+       "x": "A real return, memo or public filing"
+      },
+      {
+       "h": "Predict",
+       "x": "Guess coverage before you calculate"
+      },
+      {
+       "h": "Work it",
+       "x": "Spread, ratios, cash flow, coverage"
+      },
+      {
+       "h": "Compare",
+       "x": "Against the answer or a reviewer"
+      },
+      {
+       "h": "Log it",
+       "x": "One line on what you missed"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Free material is enough to keep the habit going. The regulators publish the same handbooks their examiners use, and they show how a file is judged from the other side of the table. Every insured bank's financial reports are public, which lets you practice reading a bank before you call on it."
+    },
+    {
+     "t": "list",
+     "items": [
+      "[OCC Comptroller's Handbook](https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html): booklets on commercial loans, real estate and rating credit risk",
+      "[FDIC examination policies manual](https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/): section 3.2 on loans",
+      "[FDIC BankFind](https://banks.data.fdic.gov/bankfind-suite/): look up any insured bank and its size",
+      "[SBA SOP 50 10](https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs): the current handbook for 7(a) and 504 loans",
+      "[Senior Loan Officer Opinion Survey](https://www.federalreserve.gov/data/sloos.htm): how banks say their standards are moving each quarter"
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "This week",
+       "x": "Fill in the skills table and redo capstone one from a blank page."
+      },
+      {
+       "h": "This month",
+       "x": "Redo the lessons for your two weakest rows and start the weekly file."
+      },
+      {
+       "h": "Within three months",
+       "x": "Choose one outside course that matches your biggest gap and has someone review your work."
+      },
+      {
+       "h": "Within six months",
+       "x": "Finish 20 files, keep the log and reread it. The same mistake three times is your next lesson."
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "What good looks like after six months",
+     "x": "You open a new file and know the order of work without a checklist. You notice what is missing before you start. Your numbers tie the first time more often than not, and when a reviewer asks why, you can point to the page. Speed follows from that, not the other way round."
+    }
+   ],
+   "terms": [
+    "spread",
+    "dscr",
+    "global-cash-flow",
+    "credit-memo",
+    "risk-rating",
+    "sba-7a"
+   ],
+   "quiz": [
+    {
+     "q": "You have a limited budget and found that your weakest skill is turning business and personal tax returns into cash flow. Which kind of training fits best?",
+     "choices": [
+      "A course with case work on tax returns that someone reviews",
+      "A general banking podcast",
+      "A credential exam that requires three years of experience",
+      "An SBA rules course"
+     ],
+     "answer": 0,
+     "why": "Match the training to the gap, and prefer courses where your work is checked. The credential is not open to you yet and the SBA course answers a different need."
+    },
+    {
+     "q": "Why predict coverage before calculating it when you practice on a file?",
+     "choices": [
+      "To save time on the calculation",
+      "Because the gap between your guess and the answer shows what your reading of the file missed",
+      "Because approvers expect a guess"
+     ],
+     "answer": 1,
+     "why": "Prediction turns practice into feedback. If you expected 1.5x and found 1.1x, something in the documents should have warned you, and finding it is the lesson."
+    },
+    {
+     "q": "What is the main reason to read the regulators' examination handbooks?",
+     "choices": [
+      "They replace bank policy",
+      "They are required for every loan",
+      "They show how the people who judge a bank's files think about credit"
+     ],
+     "answer": 2,
+     "why": "The handbooks describe what examiners look for. A memo that answers those questions before they are asked is a better memo. Bank policy still governs the file."
+    }
+   ],
+   "practice": "Fill in the skills table for yourself today, marking each row strong, working or weak. Then schedule the blank-page redo of capstone one within seven days and write down the time it took and the three figures that gave you the most trouble.",
+   "deeper": [
+    {
+     "label": "ABA Certificate in Business and Commercial Lending",
+     "url": "https://www.aba.com/training-events/online-training/certificate-in-business-and-commercial-lending",
+     "x": "Course list and current price"
+    },
+    {
+     "label": "Lenders Online Training",
+     "url": "https://www.lendersonlinetraining.com/enroll-plus/",
+     "x": "Cohort dates for tax return and financial statement analysis"
+    },
+    {
+     "label": "Shockproof credit analyst path",
+     "url": "https://www.shockprooftraining.com/credit-analyst-ci",
+     "x": "The 21 course sequence for commercial analysts"
+    }
+   ]
+  }
+ ]
+}

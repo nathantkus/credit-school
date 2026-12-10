@@ -1,0 +1,2899 @@
+{
+ "id": "m11",
+ "viz": {
+  "kind": "flow",
+  "title": "From the owner's documents to an opinion of the guarantor",
+  "cap": "Three documents feed two tests: can the household carry itself, and what stands behind the guaranty",
+  "nodes": [
+   {
+    "h": "Form 1040",
+    "x": "Lesson 1. The summary page and what recurs",
+    "tone": "a"
+   },
+   {
+    "h": "Schedule C",
+    "x": "Lesson 2. A business with no return of its own",
+    "tone": "a"
+   },
+   {
+    "h": "Schedule E",
+    "x": "Lessons 3 and 4. Rentals, then K-1 income swapped for distributions",
+    "tone": "a"
+   },
+   {
+    "h": "Personal financial statement",
+    "x": "Lesson 5. Liquidity and adjusted net worth",
+    "tone": "b"
+   },
+   {
+    "h": "Credit report",
+    "x": "Lesson 7. Payment habits and debts left off the statement",
+    "tone": "c"
+   },
+   {
+    "h": "Personal cash flow",
+    "x": "Lesson 6. Income less taxes and living costs, against personal debt",
+    "tone": "d"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "m11-l1",
+   "big": "Form 1040 is a summary page. Each line points to a schedule behind it, and your job is to sort every line into cash that will come again, cash that will not, and numbers that are not cash at all.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The owners of a small company are almost always [[guarantor|guarantors]] of its loans, so the bank reads their personal tax returns too. The personal return is [[form-1040|Form 1040]]. Its first two pages are a summary: about thirty lines, most of them fed by a schedule further back. Dana Whitlock and her spouse file jointly. Here are the lines of their 2025 return that the case file lets you fill in."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Dana's Form 1040, the lines a lender reads",
+     "cap": "Green is cash income, red is taxable but not cash, or cash that leaves. Blank lines have no figure in the case file",
+     "doc": "Form 1040, pages 1 and 2",
+     "sub": "Dana Whitlock, married filing jointly, tax year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Income, page 1"
+      },
+      {
+       "line": "1a",
+       "label": "Total amount from Form(s) W-2, box 1",
+       "v": 292000,
+       "note": "Dana's $220,000 from Larkfield plus her spouse's $72,000",
+       "tone": "a"
+      },
+      {
+       "line": "1z",
+       "label": "Add lines 1a through 1h",
+       "v": 292000
+      },
+      {
+       "line": "2b, 3b",
+       "label": "Taxable interest and ordinary dividends",
+       "v": 9000,
+       "note": "Two lines on the form. The case file gives one total",
+       "tone": "a"
+      },
+      {
+       "line": "4b",
+       "label": "IRA distributions, taxable amount",
+       "note": "Blank here. Money drawn from savings, not earned",
+       "tone": "n"
+      },
+      {
+       "line": "5b",
+       "label": "Pensions and annuities, taxable amount"
+      },
+      {
+       "line": "6b",
+       "label": "Social security benefits, taxable amount"
+      },
+      {
+       "line": "7a",
+       "label": "Capital gain or (loss)",
+       "note": "Blank here. Usually one-time. Was line 7 before tax year 2025",
+       "tone": "n"
+      },
+      {
+       "line": "8",
+       "label": "Additional income from Schedule 1, line 10",
+       "v": 376200,
+       "note": "All of it is K-1 income from the two companies. Taxable, not cash",
+       "tone": "d"
+      },
+      {
+       "line": "9",
+       "label": "Total income",
+       "v": 677200
+      },
+      {
+       "line": "11a",
+       "label": "Adjusted gross income",
+       "note": "Total income less adjustments. Repeated as line 11b on page 2. Was line 11",
+       "tone": "n"
+      },
+      {
+       "sec": "Tax, page 2"
+      },
+      {
+       "line": "12e",
+       "label": "Standard deduction or itemized deductions",
+       "note": "Was line 12",
+       "tone": "n"
+      },
+      {
+       "line": "13a",
+       "label": "Qualified business income deduction",
+       "note": "A tax break for pass-through owners. Not a cash cost. Was line 13",
+       "tone": "n"
+      },
+      {
+       "line": "15",
+       "label": "Taxable income"
+      },
+      {
+       "line": "24",
+       "label": "Total tax",
+       "note": "Federal income tax for the year. A real cash cost to subtract",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Three lines carry the story. Wages on line 1a are {{owners.dana.wages|usd}} from Larkfield and {{owners.dana.spouseWages|usd}} from her spouse's job. Interest and dividends add {{owners.dana.interestDividends|usd}}. Line 8 is more than half of total income, and none of it is a paycheck. To see what it is, you follow it back."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "What sits behind line 8",
+     "cap": "Schedule 1 gathers income that has no line of its own on page one",
+     "root": {
+      "h": "Form 1040, line 8",
+      "v": 376200,
+      "fmt": "usd",
+      "tone": "d",
+      "kids": [
+       {
+        "h": "Schedule 1, line 10",
+        "x": "Total additional income",
+        "tone": "n",
+        "kids": [
+         {
+          "edge": "Line 3",
+          "h": "Business income",
+          "x": "From Schedule C. None for Dana",
+          "tone": "n"
+         },
+         {
+          "edge": "Line 5",
+          "h": "Rentals and pass-through entities",
+          "x": "From Schedule E",
+          "v": 376200,
+          "fmt": "usd",
+          "tone": "d",
+          "kids": [
+           {
+            "h": "Larkfield Packaging K-1",
+            "v": 334800,
+            "fmt": "usd",
+            "tone": "d"
+           },
+           {
+            "h": "Larkfield Industrial Holdings K-1",
+            "v": 41400,
+            "fmt": "usd",
+            "tone": "d"
+           }
+          ]
+         },
+         {
+          "edge": "Line 6",
+          "h": "Farm income",
+          "x": "From Schedule F",
+          "tone": "n"
+         },
+         {
+          "edge": "Lines 7 to 9",
+          "h": "Unemployment and other income",
+          "x": "Often one-time",
+          "tone": "n"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "What recurs and what does not"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Sort every line into one of three piles",
+     "cap": "Only the first pile is cash you can count on next year",
+     "cols": [
+      {
+       "h": "Likely to recur",
+       "tone": "a",
+       "items": [
+        "Wages from a steady job",
+        "Interest and dividends on assets still held",
+        "Pensions and social security",
+        "Rent under a lease"
+       ]
+      },
+      {
+       "h": "May not recur",
+       "tone": "c",
+       "items": [
+        "Capital gains from a sale",
+        "Withdrawals from retirement accounts",
+        "Bonuses and one-time other income",
+        "Unemployment compensation"
+       ]
+      },
+      {
+       "h": "Not cash at all",
+       "tone": "d",
+       "items": [
+        "K-1 income, until it is distributed",
+        "A rental's net income after depreciation",
+        "A state tax refund reported as income"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Two years of returns side by side make the sorting easier. A capital gain that appears once is an event, which makes it a [[non-recurring|non-recurring item]]. Wages that hold steady, and interest that tracks the account balances on the personal financial statement, are income. For [[k-1|K-1]] income the test is different: you set it aside and count the cash each company actually paid, which Lesson 4 covers."
+    },
+    {
+     "t": "p",
+     "x": "One more sorting question: who pays the wage? Dana's {{owners.dana.wages|usd}} comes from Larkfield, the borrower. It is real income to her, and it is also the company's officer pay. If the business fails, the wage stops with it. Her spouse's {{owners.dana.spouseWages|usd}} comes from somewhere else and would continue."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "Dana's total income by source, 2025",
+     "cap": "More than half is profit of the two companies, taxed to her but not necessarily paid to her",
+     "fmt": "usd",
+     "segs": [
+      {
+       "label": "W-2 wages",
+       "v": 292000,
+       "tone": "a"
+      },
+      {
+       "label": "Interest and dividends",
+       "v": 9000,
+       "tone": "b"
+      },
+      {
+       "label": "K-1 income, Larkfield Packaging",
+       "v": 334800,
+       "tone": "d"
+      },
+      {
+       "label": "K-1 income, Larkfield Industrial Holdings",
+       "v": 41400,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Adjusted gross income and total tax"
+    },
+    {
+     "t": "p",
+     "x": "[[agi|Adjusted gross income]] (AGI) is total income less a short list of adjustments, such as retirement contributions. Lenders rarely use it as a measure of cash, because it includes K-1 income that was never paid and leaves out the add-backs. It is a quick check on size and on the trend from year to year. Line 24, total tax, is different: it is cash the household paid. Add the state income tax from the state return to get the full bill. The case file puts Dana's household income taxes at {{owners.dana.taxes|usd}}."
+    },
+    {
+     "t": "calc",
+     "title": "From total income to cash income",
+     "x": "Dana's 2025 figures. Take K-1 income out, put distributions in",
+     "inputs": [
+      {
+       "id": "total",
+       "label": "Line 9, total income",
+       "v": 677200,
+       "fmt": "usd"
+      },
+      {
+       "id": "k1",
+       "label": "K-1 income inside line 8",
+       "v": 376200,
+       "fmt": "usd"
+      },
+      {
+       "id": "dist",
+       "label": "Distributions the two companies paid her",
+       "v": 270000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 400000,
+       "step": 5000
+      }
+     ],
+     "outs": [
+      {
+       "id": "outside",
+       "label": "Income from outside the companies' profits",
+       "f": "total - k1",
+       "fmt": "usd",
+       "expect": 301000
+      },
+      {
+       "label": "Cash income",
+       "f": "outside + dist",
+       "fmt": "usd",
+       "key": true,
+       "expect": 571000
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Line numbers moved in tax year 2025",
+     "x": "On 2024 and earlier returns, capital gain is line 7, adjusted gross income is line 11, the deduction is line 12 and the qualified business income deduction is line 13. On the 2025 form they are 7a, 11a, 12e and 13a, and taxable income, still line 15, sits on page 2."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Whose income is it",
+     "x": "A joint return mixes the income of two people. If only one of them guarantees the loan, decide whether you are counting income that belongs to someone with no duty to pay. Under [[regulation-b|Regulation B]] a bank may not require a spouse's signature when the applicant qualifies alone, with exceptions such as jointly owned property and community property."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Check the basics",
+       "x": "Tax year, names, filing status, and that it is the signed copy that was filed."
+      },
+      {
+       "h": "List the sources on lines 1 to 9",
+       "x": "Write the amount beside each and the schedule it comes from."
+      },
+      {
+       "h": "Open each schedule",
+       "x": "Schedule 1 first, then [[schedule-c|Schedule C]], [[schedule-e|Schedule E]] or Schedule F as it directs you."
+      },
+      {
+       "h": "Sort into the three piles",
+       "x": "Recurring, not recurring, not cash."
+      },
+      {
+       "h": "Take the taxes",
+       "x": "Line 24 plus state income tax."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "form-1040",
+    "agi",
+    "k-1",
+    "schedule-e",
+    "schedule-c",
+    "guarantor",
+    "regulation-b",
+    "non-recurring"
+   ],
+   "quiz": [
+    {
+     "q": "A guarantor's return shows wages of $150,000, a $200,000 capital gain from selling a rental house, and $90,000 of K-1 income on which $30,000 was distributed. What is recurring cash income?",
+     "choices": [
+      "$440,000",
+      "$240,000",
+      "$180,000",
+      "$150,000"
+     ],
+     "answer": 2,
+     "why": "Wages of $150,000 plus the $30,000 actually distributed is $180,000. The capital gain happened once, and the other $60,000 of K-1 income never reached the owner. The $240,000 answer counts K-1 income as if it were paid."
+    },
+    {
+     "q": "Adjusted gross income is $480,000 and total tax is $95,000. Why not use AGI as the cash the household has?",
+     "choices": [
+      "AGI counts K-1 income that may never have been paid, and it is before taxes",
+      "AGI leaves out wages",
+      "AGI is after living expenses"
+     ],
+     "answer": 0,
+     "why": "AGI is a tax figure. It includes pass-through profit whether or not it was distributed, and the tax bill has not come out of it. Wages are in AGI and living expenses are not, so the other two answers describe it wrongly."
+    },
+    {
+     "q": "Larkfield's cash flow was measured after deducting $400,000 of officer pay. Do you count Dana's $220,000 wage in her personal cash flow?",
+     "choices": [
+      "No, that counts it twice",
+      "Yes. It left the company as an expense and arrived as her income, so it is counted once, on her side",
+      "Only half of it"
+     ],
+     "answer": 1,
+     "why": "The company's cash flow is already lower by the wage. Counting it as her income puts it in exactly one place. It would be counted twice only if the company's cash flow had been measured before officer pay."
+    },
+    {
+     "q": "A 50-year-old guarantor shows $60,000 of retirement account withdrawals in each of the last two years. How do you treat them?",
+     "choices": [
+      "As recurring income",
+      "As a capital gain",
+      "As savings being spent, not income. Ask what the money covered"
+     ],
+     "answer": 2,
+     "why": "A withdrawal moves the owner's own money from one pocket to another and shrinks the retirement account on the financial statement. Two years of it suggests the household is short of income. It repeats, which is why it can pass for income."
+    }
+   ],
+   "practice": "Build the top of Luis Serrano's 2025 Form 1040 from the Case file: line 1a, lines 2b and 3b together, line 8 and line 9. His line 8 is the net income on his rental, {{owners.luis.scheduleENet|usd}}, plus his K-1 income from both companies. Then sort each amount into one of the three piles.",
+   "deeper": [
+    {
+     "label": "Form 1040 for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1040--2025.pdf",
+     "x": "Find lines 1a, 7a, 8, 9, 11a and 24"
+    },
+    {
+     "label": "Schedule 1 (Form 1040) for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1040s1--2025.pdf",
+     "x": "Lines 3, 5 and 6 point to Schedules C, E and F"
+    }
+   ]
+  },
+  {
+   "id": "m11-l2",
+   "big": "A sole proprietor has no separate business return. Schedule C is the whole business on two pages, and its bottom line is both the company's profit and the owner's pay.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A [[sole-proprietor|sole proprietor]] and the business are one legal person. There is no corporate return and no K-1. The business appears as [[schedule-c|Schedule C]] inside the owner's Form 1040, and its bottom line flows to Schedule 1, line 3. Neither Larkfield owner files one, so this lesson uses an example: Marisol Vega, who runs Vega Mobile Welding from her home with two trucks and one employee."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A sole proprietor's whole business on one schedule",
+     "cap": "Example. Blue lines are added back. Line 31 is the owner's pay as well as the profit",
+     "doc": "Schedule C (Form 1040)",
+     "sub": "Example: Vega Mobile Welding, tax year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Income"
+      },
+      {
+       "line": "1",
+       "label": "Gross receipts or sales",
+       "v": 412000,
+       "note": "Compare with bank deposits and the prior year",
+       "tone": "n"
+      },
+      {
+       "line": "4",
+       "label": "Cost of goods sold",
+       "v": 148000
+      },
+      {
+       "line": "5",
+       "label": "Gross profit",
+       "v": 264000
+      },
+      {
+       "sec": "Expenses"
+      },
+      {
+       "label": "Car and truck expenses",
+       "v": 18600,
+       "note": "Ask whether it is mileage or actual cost, and how much driving is personal",
+       "tone": "c"
+      },
+      {
+       "line": "13",
+       "label": "Depreciation and section 179 expense deduction",
+       "v": 38000,
+       "note": "Add back. Section 179 is included here",
+       "tone": "b"
+      },
+      {
+       "line": "16a",
+       "label": "Interest: mortgage (paid to banks, etc.)"
+      },
+      {
+       "line": "16b",
+       "label": "Interest: other",
+       "v": 9400,
+       "note": "Add back, then count the loan payments instead",
+       "tone": "b"
+      },
+      {
+       "label": "Wages, insurance, supplies and the remaining lines",
+       "v": 96300
+      },
+      {
+       "line": "27b",
+       "label": "Other expenses (from line 48)",
+       "v": 7500,
+       "note": "Listed one by one on page 2. Was line 27a before tax year 2025",
+       "tone": "n"
+      },
+      {
+       "label": "Total expenses",
+       "v": 169800
+      },
+      {
+       "sec": "Result"
+      },
+      {
+       "line": "30",
+       "label": "Expenses for business use of your home",
+       "v": 4200,
+       "note": "A share of the owner's housing costs. Add back",
+       "tone": "b"
+      },
+      {
+       "line": "31",
+       "label": "Net profit or (loss)",
+       "v": 90000,
+       "note": "Goes to Schedule 1, line 3. The owner lives on this",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Because the business and the owner are one person, every business debt is a personal debt and the bank's borrower is Marisol Vega herself. There is no guaranty to sign. The return is read the same way as a company's, with three add-backs."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "From net profit to cash the household can use",
+     "cap": "Example. Three add-backs, each read from a numbered line",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Line 31 net profit",
+       "v": 90000,
+       "kind": "start"
+      },
+      {
+       "label": "Line 13 depreciation",
+       "v": 38000,
+       "kind": "add"
+      },
+      {
+       "label": "Line 16b interest",
+       "v": 9400,
+       "kind": "add"
+      },
+      {
+       "label": "Line 30 home office",
+       "v": 4200,
+       "kind": "add"
+      },
+      {
+       "label": "Cash before taxes, living costs and debt",
+       "v": 141600,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Net profit is the owner's pay"
+    },
+    {
+     "t": "p",
+     "x": "A corporation pays its owner a wage and reports profit after it. A sole proprietor cannot be an employee of herself, so nothing on Schedule C is her pay. Line 31 is what is left for her to live on, to pay income and self-employment tax, and to pay debts. That changes how you read the number: $90,000 on line 31 is a modest household income, not a company profit of $90,000 after a manager has been paid."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The same $90,000 means different things",
+     "cap": "Before comparing two applicants, put owner pay on the same footing",
+     "cols": [
+      {
+       "h": "Form 1120-S, line 22",
+       "x": "S corporation",
+       "tone": "a",
+       "items": [
+        "Profit after the owner's wage on line 7",
+        "The owner also has a W-2",
+        "Business and household are analyzed in two steps"
+       ]
+      },
+      {
+       "h": "Schedule C, line 31",
+       "x": "Sole proprietor",
+       "tone": "b",
+       "items": [
+        "Profit before the owner has been paid anything",
+        "No W-2 from the business",
+        "Business and household are one cash flow"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Add-backs: depreciation and interest"
+    },
+    {
+     "t": "p",
+     "x": "Line 13 is [[depreciation]], and on Schedule C it includes any [[section-179|Section 179]] write-off, so one line holds the whole [[add-back]]. Lines 16a and 16b are interest on business debt. Add the interest back and put the actual payments, principal and interest, into [[debt-service|debt service]]. As with any business, ask what Vega spends each year to keep her trucks and welders working, because that spending competes with the loan payment."
+    },
+    {
+     "t": "h",
+     "x": "Home office and vehicle"
+    },
+    {
+     "t": "p",
+     "x": "Line 30 is a share of the owner's rent or mortgage interest, utilities and insurance, claimed because part of the home is used for the business. Those bills are already in her [[living-expenses|living expenses]] and her personal debt payments. Leave the deduction in and you subtract the same housing cost twice, so most lenders add it back. The vehicle line raises the opposite question: a truck used for both work and family carries some personal cost that the business deducted."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Add back only what you can prove",
+     "x": "Owners often say that some Schedule C expenses were really personal and should be added back. Without receipts or a clear line on the return, leave the return as filed. An owner who tells the IRS one thing and the bank another has also told you something about how the books are kept."
+    },
+    {
+     "t": "calc",
+     "title": "Vega's household cash flow",
+     "x": "Example. Business and household in one sum, because they are one legal person",
+     "inputs": [
+      {
+       "id": "np",
+       "label": "Line 31, net profit",
+       "v": 90000,
+       "fmt": "usd",
+       "min": 40000,
+       "max": 160000,
+       "step": 2000
+      },
+      {
+       "id": "dep",
+       "label": "Line 13, depreciation",
+       "v": 38000,
+       "fmt": "usd"
+      },
+      {
+       "id": "int",
+       "label": "Line 16b, interest",
+       "v": 9400,
+       "fmt": "usd"
+      },
+      {
+       "id": "home",
+       "label": "Line 30, home office",
+       "v": 4200,
+       "fmt": "usd"
+      },
+      {
+       "id": "tax",
+       "label": "Income and self-employment tax (example)",
+       "v": 21000,
+       "fmt": "usd"
+      },
+      {
+       "id": "live",
+       "label": "Living expenses (example)",
+       "v": 54000,
+       "fmt": "usd"
+      },
+      {
+       "id": "debt",
+       "label": "All yearly debt payments, business and personal (example)",
+       "v": 48000,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "cash",
+       "label": "Cash from the business",
+       "f": "np + dep + int + home",
+       "fmt": "usd",
+       "expect": 141600
+      },
+      {
+       "id": "left",
+       "label": "After taxes and living expenses",
+       "f": "cash - tax - live",
+       "fmt": "usd",
+       "expect": 66600
+      },
+      {
+       "label": "Coverage of debt payments",
+       "f": "left / debt",
+       "fmt": "x",
+       "key": true,
+       "expect": 1.39,
+       "test": {
+        "op": ">=",
+        "v": 1.25,
+        "pass": "Above an example minimum of 1.25x",
+        "fail": "Below an example minimum of 1.25x"
+       }
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Two years, not one",
+     "x": "A sole proprietor's income moves more than a salary does. Many banks look at two or three years of Schedule C and use an average, or the lower recent year when the trend is down. Compare line 1 with the deposits on the business bank statements."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Read lines 1, 4 and 5",
+       "x": "Sales and margin, compared with the year before."
+      },
+      {
+       "h": "Pull lines 13, 16a, 16b and 30",
+       "x": "These are the add-backs."
+      },
+      {
+       "h": "Read page 2",
+       "x": "The list behind line 27b and the questions about the vehicle."
+      },
+      {
+       "h": "Combine with the household",
+       "x": "Add other income, subtract taxes and living expenses, then compare with all debt payments."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "schedule-c",
+    "sole-proprietor",
+    "depreciation",
+    "section-179",
+    "add-back",
+    "debt-service",
+    "living-expenses"
+   ],
+   "quiz": [
+    {
+     "q": "A Schedule C shows net profit of $60,000 on line 31, depreciation of $25,000 on line 13, other interest of $8,000 on line 16b and a home office deduction of $3,000 on line 30. What is cash before taxes, living costs and debt?",
+     "choices": [
+      "$60,000",
+      "$85,000",
+      "$93,000",
+      "$96,000"
+     ],
+     "answer": 3,
+     "why": "Add all three back to net profit: $60,000 plus $25,000 plus $8,000 plus $3,000 is $96,000. The $93,000 answer leaves out the home office, which is housing cost already counted in the household's own bills."
+    },
+    {
+     "q": "Applicant A shows $120,000 on Form 1120-S, line 22 after $90,000 of officer pay. Applicant B shows $120,000 on Schedule C, line 31. Who earned more before owner pay?",
+     "choices": [
+      "A, with $210,000 against B's $120,000",
+      "B",
+      "They are equal"
+     ],
+     "answer": 0,
+     "why": "A's profit is after a $90,000 wage, so the business earned $210,000 before paying its owner. B's $120,000 is before any pay at all. The matching bottom lines hide a $90,000 difference."
+    },
+    {
+     "q": "A home office deduction of $6,000 is on line 30, and the full mortgage payment is already in the owner's personal debt payments. What do you do with the $6,000?",
+     "choices": [
+      "Subtract it again",
+      "Add it back, so the housing cost is counted once",
+      "Ignore the mortgage payment instead"
+     ],
+     "answer": 1,
+     "why": "The deduction is a slice of housing costs the household pays anyway. Those costs are already in personal debt payments and living expenses. Leaving the deduction in counts them twice."
+    },
+    {
+     "q": "An owner says $30,000 of supplies on Schedule C was really a family trip and asks you to add it back. There is no documentation. What do you do?",
+     "choices": [
+      "Add it back",
+      "Add back half",
+      "Leave the return as filed and note the claim in the file"
+     ],
+     "answer": 2,
+     "why": "Without proof the filed return stands. Adding it back on the owner's word rewards a claim that the return was wrong, and it is a point about character worth recording."
+    }
+   ],
+   "practice": "Open the blank Schedule C from the link below and mark lines 1, 4, 5, 13, 16a, 16b, 27b, 30 and 31. Then rework the Vega example: suppose depreciation had been $60,000 and net profit $68,000. What is cash before taxes, living costs and debt, and why did it not change?",
+   "deeper": [
+    {
+     "label": "Schedule C (Form 1040) for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1040sc--2025.pdf",
+     "x": "The blank schedule, both pages"
+    },
+    {
+     "label": "Fannie Mae Form 1084, Cash Flow Analysis",
+     "url": "https://singlefamily.fanniemae.com/media/document/pdf/form-1084",
+     "x": "A mortgage worksheet that adds back depreciation and business use of home"
+    }
+   ]
+  },
+  {
+   "id": "m11-l3",
+   "big": "Schedule E, page one gives each rental its own column. Add depreciation and mortgage interest back to the bottom line, set the result against the real mortgage payment, and check every property against the owner's list of real estate.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Rental property that a person owns directly, not through a company, is reported on page one of [[schedule-e|Schedule E]]. Each property gets a column: rents at the top, fifteen expense lines, and a net figure at the bottom. Luis Serrano owns one rental house. It is small next to Larkfield, but the method is the same for one house or forty."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Luis's rental house on Schedule E",
+     "cap": "Blue lines are added back. Line 21 is taxable income, not cash flow",
+     "doc": "Schedule E (Form 1040), page 1",
+     "sub": "Luis Serrano, one rental house, tax year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "line": "3",
+       "label": "Rents received",
+       "v": 38400,
+       "note": "$3,200 a month. Tie it to the lease",
+       "tone": "a"
+      },
+      {
+       "label": "Operating expenses on lines 5 to 11, 13 to 17 and 19",
+       "v": 9800,
+       "note": "Insurance, repairs, taxes, management and the rest. The case file gives one total",
+       "tone": "n"
+      },
+      {
+       "line": "12",
+       "label": "Mortgage interest paid to banks, etc.",
+       "v": 11200,
+       "note": "Add back, then subtract the whole payment",
+       "tone": "b"
+      },
+      {
+       "line": "18",
+       "label": "Depreciation expense or depletion",
+       "v": 8700,
+       "note": "Add back. No cash left",
+       "tone": "b"
+      },
+      {
+       "line": "20",
+       "label": "Total expenses",
+       "v": 29700
+      },
+      {
+       "line": "21",
+       "label": "Income or (loss) for the property",
+       "v": 8700,
+       "note": "What the return taxes. Not cash flow",
+       "tone": "n"
+      },
+      {
+       "line": "22",
+       "label": "Deductible rental real estate loss after limitation",
+       "note": "Used only for a loss. The passive loss rules may cap it",
+       "tone": "n"
+      },
+      {
+       "line": "26",
+       "label": "Total rental real estate and royalty income or (loss)",
+       "v": 8700,
+       "note": "All properties together. Carries to line 41, then Schedule 1, line 5",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The expense lines run from 5 to 19. Two of them are not costs of running the house. Line 12 is interest on the mortgage, which is a financing cost. Line 18 is [[depreciation]], a write-off of the building's cost with no cash behind it. Those are the two [[add-back|add-backs]]. Everything else, from insurance on line 9 to repairs on line 14 and taxes on line 16, is a real operating cost and stays in."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "Luis's rental, from the return to cash",
+     "cap": "The house earns $8,700 on paper and leaves $9,400 in cash after the mortgage",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Line 21 net income",
+       "v": 8700,
+       "kind": "start"
+      },
+      {
+       "label": "Line 18 depreciation",
+       "v": 8700,
+       "kind": "add"
+      },
+      {
+       "label": "Line 12 mortgage interest",
+       "v": 11200,
+       "kind": "add"
+      },
+      {
+       "label": "Cash before the mortgage",
+       "v": 28600,
+       "kind": "total"
+      },
+      {
+       "label": "Mortgage payments",
+       "v": 19200,
+       "kind": "sub"
+      },
+      {
+       "label": "Cash left over",
+       "v": 9400,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Cash before the mortgage is {{owners.luis.rentalNet|usd}}. The mortgage costs {{owners.luis.debts.1.annual|usd}} a year, principal and interest, so the house covers its own loan about 1.49 times. The return shows only the interest part of the payment, {{owners.luis.rentalInterest|usd}}. The rest is principal, which is never deducted, so you take the payment from the [[credit-report|credit report]] or the loan statement."
+    },
+    {
+     "t": "calc",
+     "title": "Test the rental against an empty month",
+     "x": "Luis's rental house. Each vacant month removes $3,200 of rent",
+     "inputs": [
+      {
+       "id": "rent",
+       "label": "Rents for a full year",
+       "v": 38400,
+       "fmt": "usd"
+      },
+      {
+       "id": "vac",
+       "label": "Months vacant",
+       "v": 0,
+       "fmt": "num",
+       "min": 0,
+       "max": 6,
+       "step": 1
+      },
+      {
+       "id": "opex",
+       "label": "Operating expenses",
+       "v": 9800,
+       "fmt": "usd"
+      },
+      {
+       "id": "pay",
+       "label": "Mortgage payments, principal and interest",
+       "v": 19200,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "got",
+       "label": "Rent collected",
+       "f": "rent * (12 - vac) / 12",
+       "fmt": "usd",
+       "expect": 38400
+      },
+      {
+       "id": "cash",
+       "label": "Cash before the mortgage",
+       "f": "got - opex",
+       "fmt": "usd",
+       "expect": 28600
+      },
+      {
+       "label": "Coverage",
+       "f": "cash / pay",
+       "fmt": "x",
+       "key": true,
+       "expect": 1.49,
+       "test": {
+        "op": ">=",
+        "v": 1,
+        "pass": "The house pays its own mortgage",
+        "fail": "The owner must feed the house from other income"
+       }
+      },
+      {
+       "label": "Cash left over",
+       "f": "cash - pay",
+       "fmt": "usd",
+       "expect": 9400
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cash flow per property"
+    },
+    {
+     "t": "p",
+     "x": "With several properties, work each column by itself before you add them up. A total can hide a house that loses money every month. The example below is an individual with four rental houses."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Example",
+      "Rents, line 3",
+      "Net, line 21",
+      "Depreciation, line 18",
+      "Interest, line 12",
+      "Yearly payments"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "House A",
+       24000,
+       3000,
+       6000,
+       7000,
+       12000
+      ],
+      [
+       "House B",
+       21600,
+       -2400,
+       5500,
+       9900,
+       14400
+      ],
+      [
+       "House C",
+       27600,
+       6100,
+       7000,
+       0,
+       0
+      ],
+      [
+       "House D",
+       19200,
+       1500,
+       4800,
+       6200,
+       10800
+      ],
+      {
+       "cells": [
+        "All four",
+        92400,
+        8200,
+        23300,
+        23100,
+        37200
+       ],
+       "total": true
+      }
+     ],
+     "note": "Cash before the mortgage is the middle three columns added together: $16,000, $13,000, $13,100 and $12,500, or $54,600 in total."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Coverage of each house's own mortgage",
+     "cap": "Example. Together the houses look fine. House B falls $1,400 short each year, and House C has no loan",
+     "fmt": "x",
+     "ref": {
+      "v": 1,
+      "label": "Breakeven"
+     },
+     "items": [
+      {
+       "label": "House A",
+       "v": 1.33,
+       "tone": "a"
+      },
+      {
+       "label": "House B",
+       "v": 0.9,
+       "tone": "d"
+      },
+      {
+       "label": "House D",
+       "v": 1.16,
+       "tone": "a"
+      },
+      {
+       "label": "All four together",
+       "v": 1.47,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Tying to the schedule of real estate owned"
+    },
+    {
+     "t": "p",
+     "x": "A [[pfs|personal financial statement]] includes a schedule of real estate owned: each property with its value, its mortgage balance, its payment and its rent. Every property should appear in three places that agree with each other."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "One rental house on three documents",
+     "cap": "Luis's rental. A property that shows up on one document and not the others is your next question",
+     "cols": [
+      {
+       "h": "Schedule E, page 1",
+       "x": "The tax return",
+       "tone": "a",
+       "items": [
+        "Rents of $38,400",
+        "Mortgage interest of $11,200",
+        "Depreciation of $8,700"
+       ]
+      },
+      {
+       "h": "Personal financial statement",
+       "x": "The owner's own list",
+       "tone": "b",
+       "items": [
+        "Value of $465,000",
+        "Mortgage balance of $214,000"
+       ]
+      },
+      {
+       "h": "Credit report",
+       "x": "The lender's record",
+       "tone": "c",
+       "items": [
+        "A mortgage with a balance near $214,000",
+        "A payment of $1,600 a month"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "On the statement, not on Schedule E: vacant land, a second home, a recent purchase, or property held in an LLC",
+      "On Schedule E, not on the statement: a property sold during the year, or one left off",
+      "Interest on Schedule E with no mortgage on the credit report: a private loan or a loan in another name",
+      "Rent on the statement far above line 3: a hoped-for rent, not a collected one"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Losses and the passive loss rules",
+     "x": "A rental can show a loss that the owner is not allowed to deduct this year. Line 22 shows the allowed part, and the [[passive-loss|passive loss]] rules hold back the rest. Ignore the limit when you work out cash. Use line 21 with the add-backs, because the property made or lost that money whatever the tax rules allow."
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "Rents are not certain",
+     "x": "Many lenders count less than the full rent on a rental house, or subtract an allowance for [[vacancy|vacancy]], because one empty month is about 8% of the year. Practice varies by bank. State which approach you used."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Count the columns",
+       "x": "One per property. Page one has room for three, and more go on extra copies."
+      },
+      {
+       "h": "Rebuild each property",
+       "x": "Line 21, plus line 18, plus line 12."
+      },
+      {
+       "h": "Subtract each property's real payment",
+       "x": "From the credit report or the loan statement."
+      },
+      {
+       "h": "Match the three documents",
+       "x": "Schedule E, the schedule of real estate owned and the credit report."
+      },
+      {
+       "h": "Total the properties last",
+       "x": "Then carry the cash figure, not line 26, into the personal cash flow."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "schedule-e",
+    "depreciation",
+    "add-back",
+    "credit-report",
+    "pfs",
+    "passive-loss",
+    "vacancy"
+   ],
+   "quiz": [
+    {
+     "q": "A rental shows a loss of $4,000 on line 21, with depreciation of $10,000 and mortgage interest of $9,000. The mortgage payments total $13,000 a year. How much cash is left after the mortgage?",
+     "choices": [
+      "Negative $4,000",
+      "$2,000",
+      "$15,000",
+      "Negative $17,000"
+     ],
+     "answer": 1,
+     "why": "Add back depreciation and interest: negative $4,000 plus $10,000 plus $9,000 is $15,000 before the mortgage. Subtract the $13,000 of payments to get $2,000. Stopping at $15,000 forgets that the mortgage has to be paid."
+    },
+    {
+     "q": "A personal financial statement lists five rental houses. Schedule E, page 1 shows three. Which explanation should you check first?",
+     "choices": [
+      "The owner hid income from the IRS",
+      "The statement is simply wrong",
+      "The other two are held in an LLC and show on page 2 through a K-1, or were bought after year-end"
+     ],
+     "answer": 2,
+     "why": "Property owned through a partnership or S corporation is reported on Form 8825 and reaches the owner as a K-1 on page 2. A purchase after December would not be on the return yet. Both are ordinary, so check them before assuming the worst."
+    },
+    {
+     "q": "Four rentals together cover their mortgages 1.47 times, and one of them covers its own only 0.90 times. Why does the weak one matter?",
+     "choices": [
+      "It needs cash from the others every month, and that drain grows if its tenant leaves",
+      "It does not matter when the total is fine",
+      "It lowers the owner's credit score"
+     ],
+     "answer": 0,
+     "why": "Each house has its own loan and its own tenant. The weak one is carried by the rest, and the owner may one day let it go or pour cash into it. A total above breakeven does not tell you that."
+    },
+    {
+     "q": "Schedule E shows $11,200 of mortgage interest for the year on a rental. What do you use as the yearly debt payment?",
+     "choices": [
+      "$11,200",
+      "$11,200 plus depreciation",
+      "Half the rent",
+      "The actual principal and interest paid, taken from the loan statement or credit report"
+     ],
+     "answer": 3,
+     "why": "Principal is never deducted, so no tax form shows the whole payment. For Luis's house the payments are $19,200 against $11,200 of interest. Using interest alone overstates coverage."
+    }
+   ],
+   "practice": "Using the four-house example table, work out cash before the mortgage and coverage for each house and for all four. Then take Luis's rental: by how many dollars could the yearly rent fall before the house no longer covers its {{owners.luis.debts.1.annual|usd}} of payments?",
+   "deeper": [
+    {
+     "label": "Schedule E (Form 1040) for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1040se--2025.pdf",
+     "x": "Page 1 holds the rental columns. Find lines 3, 12, 18, 21 and 26"
+    }
+   ]
+  },
+  {
+   "id": "m11-l4",
+   "big": "Page two of Schedule E shows the profit an owner is taxed on from each partnership and S corporation. Replace it with the cash paid out, and never count one company's cash both in the business and in the owner.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Every [[k-1|K-1]] an individual receives from a partnership or an S corporation lands on page two of [[schedule-e|Schedule E]], Part II. Line 28 lists each entity by name with its income or loss, and line 32 adds them up. For a business owner this page is often the largest number on the whole return, and the one most often misread as income."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Dana's two companies on Schedule E",
+     "cap": "Red is taxable income that is not cash. The columns of line 28 tell you the owner's role",
+     "doc": "Schedule E (Form 1040), page 2, Part II",
+     "sub": "Dana Whitlock, tax year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "line": "28",
+       "label": "Larkfield Packaging, Inc. (S corporation)",
+       "v": 334800,
+       "note": "Column (k), nonpassive income from Schedule K-1. Dana runs this company",
+       "tone": "d"
+      },
+      {
+       "line": "28",
+       "label": "Larkfield Industrial Holdings, LLC (partnership)",
+       "v": 41400,
+       "note": "Rental income is usually passive, column (h). A building rented to the owner's own company may be shown as nonpassive. The cash is the same",
+       "tone": "d"
+      },
+      {
+       "line": "28 (g)",
+       "label": "Passive loss allowed",
+       "note": "Blank here. Only the part of a loss the rules let through",
+       "tone": "n"
+      },
+      {
+       "line": "28 (i)",
+       "label": "Nonpassive loss allowed",
+       "note": "Blank here. A loss in a business the owner runs. Ask who is funding it",
+       "tone": "n"
+      },
+      {
+       "line": "28 (j)",
+       "label": "Section 179 expense deduction",
+       "note": "Blank here. From the K-1. Depreciation, so not a cash cost",
+       "tone": "b"
+      },
+      {
+       "line": "32",
+       "label": "Total partnership and S corporation income or (loss)",
+       "v": 376200,
+       "note": "Taxed to Dana. She received $270,000 in cash",
+       "tone": "d"
+      },
+      {
+       "line": "41",
+       "label": "Total income or (loss)",
+       "v": 376200,
+       "note": "Page 1 rentals plus page 2. Goes to Schedule 1, line 5",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Passive and nonpassive"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two kinds of K-1 income on line 28",
+     "cap": "The column tells you the owner's role. It does not tell you how much cash was paid",
+     "cols": [
+      {
+       "h": "Nonpassive",
+       "x": "Columns (i) and (k)",
+       "tone": "a",
+       "items": [
+        "The owner works in the business in a real way",
+        "Losses are generally deductible in full",
+        "Tells you the guarantor runs this company",
+        "Typical for an owner-operator's main business"
+       ]
+      },
+      {
+       "h": "Passive",
+       "x": "Columns (g) and (h)",
+       "tone": "b",
+       "items": [
+        "The owner is an investor, or the activity is a rental",
+        "Losses can be held back until there is passive income",
+        "A loss may be missing from the return and still cost cash",
+        "Typical for real estate partnerships and minority stakes"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The label matters to you for two reasons. It shows whether the [[guarantor]] controls the company or only holds a stake in it, and you can count on distributions only from a company the guarantor controls or one with a long record of paying. And under the [[passive-loss|passive loss]] rules a loss can be held back from the return. The entity still lost the money, so ask for the K-1 itself, not only the amount on line 28."
+    },
+    {
+     "t": "h",
+     "x": "Replacing K-1 income with actual distributions"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Dana's 2025 K-1s",
+      "K-1 income",
+      "Cash distributed",
+      "Where the cash is shown"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "Larkfield Packaging",
+       334800,
+       228000,
+       "K-1 box 16, code D"
+      ],
+      [
+       "Larkfield Industrial Holdings",
+       41400,
+       42000,
+       "K-1 box 19, code A"
+      ],
+      {
+       "cells": [
+        "Both companies",
+        376200,
+        270000,
+        "Sum of the two"
+       ],
+       "total": true
+      }
+     ],
+     "note": "The operating company kept part of its profit. The property company paid out slightly more than it earned."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "The swap",
+     "cap": "Dana's 2025 return. The result is the cash income her household received",
+     "parts": [
+      {
+       "h": "Total income",
+       "x": "Form 1040, line 9",
+       "v": 677200,
+       "fmt": "usd",
+       "tone": "n"
+      },
+      {
+       "h": "K-1 income",
+       "x": "Schedule E, line 32",
+       "v": 376200,
+       "fmt": "usd",
+       "op": "-",
+       "tone": "d"
+      },
+      {
+       "h": "Distributions received",
+       "x": "From both K-1s",
+       "v": 270000,
+       "fmt": "usd",
+       "op": "+",
+       "tone": "a"
+      }
+     ],
+     "result": {
+      "h": "Cash income",
+      "x": "Before taxes and living expenses",
+      "v": 571000,
+      "fmt": "usd"
+     }
+    },
+    {
+     "t": "h",
+     "x": "Do not count the same cash twice"
+    },
+    {
+     "t": "p",
+     "x": "There are two sound ways to treat a company the guarantor owns. In the first, business and owner are analyzed apart: the company's coverage is measured after [[distributions]], and the owner's cash flow counts the distributions received. In the second, a [[global-cash-flow|global cash flow]], you put the company's whole cash flow before distributions in one pot with the owner's outside income. Then the distributions must stay out, because they are already in the pot."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "The Larkfield global ratio, counted once and counted twice",
+     "cap": "Adding distributions on top of the companies' own cash flow counts the same dollars twice",
+     "fmt": "x",
+     "ref": {
+      "v": 1.25,
+      "label": "A common minimum"
+     },
+     "items": [
+      {
+       "label": "Done right",
+       "v": 1.81,
+       "tone": "a"
+      },
+      {
+       "label": "Distributions double counted",
+       "v": 2.54,
+       "tone": "bad"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "One company, one count",
+     "x": "Pick one method per company and say which. Either the company's cash flow is in your numbers, or the owner's distributions from it are. [[double-counting|Double counting]] turned Larkfield's {{global.dscr|x}} into {{global.wrongDscr|x}}, and nothing about the borrower had changed."
+    },
+    {
+     "t": "h",
+     "x": "Income on paper and no cash"
+    },
+    {
+     "t": "p",
+     "x": "Some K-1s show income and no distribution at all. The owner then owes tax on money that never arrived, and the cash effect is negative. A common mortgage-lending standard counts K-1 income only when it was actually distributed or the business has adequate [[liquidity]]. Commercial lenders apply the same idea to minority stakes: with no control and no record of distributions, the income counts as zero and the tax on it counts as a cost."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Cash can also flow the other way",
+     "x": "An owner may have put money into an entity during the year to cover its losses or its loan payments. A partnership K-1 shows this in item L as capital contributed. Subtract it from the owner's cash flow, and ask whether the entity will need more next year."
+    },
+    {
+     "t": "calc",
+     "title": "A stake that costs money",
+     "x": "Example: a 10% interest in a partnership that keeps all its profit",
+     "inputs": [
+      {
+       "id": "k1",
+       "label": "K-1 income",
+       "v": 80000,
+       "fmt": "usd"
+      },
+      {
+       "id": "dist",
+       "label": "Distributions received",
+       "v": 0,
+       "fmt": "usd",
+       "min": 0,
+       "max": 80000,
+       "step": 4000
+      },
+      {
+       "id": "rate",
+       "label": "Tax rate on the income (example)",
+       "v": 0.35,
+       "fmt": "pct0",
+       "min": 0.2,
+       "max": 0.5,
+       "step": 0.01
+      }
+     ],
+     "outs": [
+      {
+       "id": "tax",
+       "label": "Tax owed on the K-1 income",
+       "f": "k1 * rate",
+       "fmt": "usd",
+       "expect": 28000
+      },
+      {
+       "label": "Cash effect on the owner",
+       "f": "dist - tax",
+       "fmt": "usd",
+       "key": true,
+       "expect": -28000,
+       "test": {
+        "op": ">=",
+        "v": 0,
+        "pass": "The stake pays for its own tax",
+        "fail": "The owner pays tax on income never received"
+       }
+      }
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "List every entity on line 28",
+       "x": "Name, type and whether the income sits in a passive or nonpassive column."
+      },
+      {
+       "h": "Get each K-1",
+       "x": "You need the ownership percent, the income boxes, the distributions and any capital contributed."
+      },
+      {
+       "h": "Replace income with cash",
+       "x": "Distributions in, K-1 income out. Subtract any cash the owner put in."
+      },
+      {
+       "h": "Decide how each entity enters the analysis",
+       "x": "On its own with the owner counting distributions, or inside a global cash flow at the owner's share."
+      },
+      {
+       "h": "Ask for returns of the large ones",
+       "x": "Any entity that is big, losing money or carrying debt the owner guaranteed."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "schedule-e",
+    "k-1",
+    "distributions",
+    "double-counting",
+    "global-cash-flow",
+    "passive-loss",
+    "guarantor",
+    "liquidity"
+   ],
+   "quiz": [
+    {
+     "q": "Total income on line 9 is $500,000, of which $260,000 is K-1 income on Schedule E, line 32. The K-1s show $140,000 of cash distributions. What is cash income?",
+     "choices": [
+      "$380,000",
+      "$500,000",
+      "$640,000",
+      "$240,000"
+     ],
+     "answer": 0,
+     "why": "Take the K-1 income out and put the distributions in: $500,000 less $260,000 plus $140,000 is $380,000. Stopping at $240,000 removes the paper income and forgets the cash that was really paid."
+    },
+    {
+     "q": "A global cash flow already includes the operating company's $888,630 of cash flow before distributions. The analyst then adds the owners' $380,000 of distributions to their personal income. What is the effect?",
+     "choices": [
+      "None",
+      "Coverage is understated",
+      "Coverage is overstated, because the $380,000 is already inside the $888,630"
+     ],
+     "answer": 2,
+     "why": "Distributions are paid out of the company's cash flow. Counting the cash flow before distributions and then the distributions again counts the same dollars twice. For Larkfield that mistake lifts the global ratio from 1.81x to 2.54x."
+    },
+    {
+     "q": "A guarantor owns 10% of a partnership. Her K-1 has shown about $90,000 of income and no distributions for three years. How much do you count in her cash flow?",
+     "choices": [
+      "$90,000",
+      "Nothing, and you subtract the tax she pays on it",
+      "$9,000"
+     ],
+     "answer": 1,
+     "why": "She cannot make the partnership pay, and it has not paid in three years. The income is not cash, and she still owes tax on it, so the stake costs her money each year. The $90,000 is already her share, so taking 10% of it means nothing."
+    },
+    {
+     "q": "Schedule E, page 2 shows a nonpassive loss of $70,000 from an S corporation the guarantor owns outright. What do you ask first?",
+     "choices": [
+      "Whether the loss can be carried forward",
+      "Whether the IRS will audit it",
+      "What the tax rate is",
+      "Who is funding the losses, and for that company's return"
+     ],
+     "answer": 3,
+     "why": "A company that loses money needs cash from somewhere, and the usual source is its owner. That drain belongs in the guarantor's cash flow, and the company's own return shows how deep it runs. The tax treatment of the loss is a side issue."
+    }
+   ],
+   "practice": "Do the swap for Luis Serrano with the Case file. His total income on line 9 is $443,500. Take out his K-1 income from both companies and add his distributions from both. Compare your result with his income outside the companies, {{owners.luis.cashIncome|usd}}, plus the same distributions. The two differ by $19,900. Which two lines of his rental explain the gap?",
+   "deeper": [
+    {
+     "label": "Schedule E (Form 1040) for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1040se--2025.pdf",
+     "x": "Page 2, Part II. Find line 28, its columns (g) to (k), and lines 32 and 41"
+    },
+    {
+     "label": "Fannie Mae Selling Guide: income reported on a Schedule K-1",
+     "url": "https://selling-guide.fanniemae.com/sel/b3-3.3-07/income-or-loss-reported-irs-form-1065-or-irs-form-1120s-schedule-k-1",
+     "x": "The distribution and liquidity test used in mortgage lending"
+    }
+   ]
+  },
+  {
+   "id": "m11-l5",
+   "big": "A personal financial statement is the owner's own list of what they own and owe. Your job is to prove the cash, mark down what cannot be sold, and add the debts they have promised to pay for someone else.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A tax return shows a guarantor's income. A [[pfs|personal financial statement]] shows what stands behind the [[guaranty]]: a balance sheet for a person. The owner fills it in and signs it. Nobody audits it. Most of the values are the owner's own estimates, so the work is to decide which numbers you can prove and which ones would still be there on a bad day. Here is Dana Whitlock's."
+    },
+    {
+     "t": "viz",
+     "kind": "balance",
+     "title": "Dana's personal financial statement",
+     "cap": "More than half of her assets is her own estimate of the two Larkfield companies",
+     "fmt": "usd",
+     "left": {
+      "h": "Assets",
+      "items": [
+       {
+        "h": "Cash",
+        "v": 240000,
+        "tone": "a"
+       },
+       {
+        "h": "Marketable securities",
+        "v": 310000,
+        "tone": "a"
+       },
+       {
+        "h": "Retirement accounts",
+        "v": 620000,
+        "tone": "b"
+       },
+       {
+        "h": "Residence",
+        "v": 1450000,
+        "tone": "b"
+       },
+       {
+        "h": "Vehicles and personal property",
+        "v": 150000,
+        "tone": "n"
+       },
+       {
+        "h": "Larkfield Packaging, 60%",
+        "v": 2400000,
+        "tone": "c"
+       },
+       {
+        "h": "Larkfield Industrial Holdings, 60%",
+        "v": 700000,
+        "tone": "c"
+       }
+      ]
+     },
+     "right": {
+      "h": "Liabilities and net worth",
+      "items": [
+       {
+        "h": "Home mortgage",
+        "v": 610000,
+        "tone": "d"
+       },
+       {
+        "h": "Auto loan",
+        "v": 28000,
+        "tone": "d"
+       },
+       {
+        "h": "Credit cards",
+        "v": 6000,
+        "tone": "d"
+       },
+       {
+        "h": "Net worth",
+        "x": "Assets less liabilities",
+        "v": 5226000,
+        "tone": "a"
+       }
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "Assets, liabilities and net worth"
+    },
+    {
+     "t": "p",
+     "x": "Net worth is assets less liabilities: {{owners.dana.pfs.totalAssets|usd}} less {{owners.dana.pfs.totalLiabilities|usd}} leaves {{owners.dana.pfs.netWorth|usd}}. That figure is the owner's claim, not the bank's conclusion. A lender asks two harder questions. How much of this could be turned into cash within days? And how much would be left if the business the loan depends on had failed?"
+    },
+    {
+     "t": "h",
+     "x": "Verifying liquidity with statements"
+    },
+    {
+     "t": "p",
+     "x": "[[liquidity|Liquidity]] is cash plus securities that can be sold at once on a public market. Dana lists {{owners.dana.pfs.cash|usd}} of cash and {{owners.dana.pfs.securities|usd}} of securities, so {{owners.dana.pfs.liquidAssets|usd}}. You do not take that on her word. Ask for the latest statement of every bank and brokerage account behind the figure, and read each one for five things."
+    },
+    {
+     "t": "list",
+     "items": [
+      "The name on the account: hers, joint with a spouse, a trust, or one of her companies",
+      "The date and the balance, compared with the figure on her statement",
+      "Large deposits just before the statement date, which may be borrowed or moved from the business",
+      "A margin loan or a pledge against the account",
+      "The kind of account: a retirement account is not liquid, because early withdrawals bring taxes and penalties"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Cash that is not hers to spend",
+     "x": "An account in a company's name is the company's cash and is already on its balance sheet. An account held jointly with a spouse who is not a guarantor may be only partly within reach. Count what the guarantor alone can pledge or spend."
+    },
+    {
+     "t": "h",
+     "x": "Discounting what cannot be sold"
+    },
+    {
+     "t": "p",
+     "x": "Three kinds of assets are marked down. Stock in a company with no public market, called closely held stock, is worth what a buyer would pay, and there may be no buyer. When the company is the borrower itself, its value depends on the same cash flow as the loan, so it will be worth least on the day the guaranty is called. Personal property such as cars and furniture sells for little. Retirement accounts lose a share to taxes and penalties. What remains is [[adjusted-net-worth|adjusted net worth]]."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "From stated net worth to adjusted net worth",
+     "cap": "Dana Whitlock. The two companies come out in full, and so does personal property",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Stated net worth",
+       "v": 5226000,
+       "kind": "start"
+      },
+      {
+       "label": "Larkfield Packaging stock",
+       "v": 2400000,
+       "kind": "sub"
+      },
+      {
+       "label": "Larkfield Industrial Holdings interest",
+       "v": 700000,
+       "kind": "sub"
+      },
+      {
+       "label": "Vehicles and personal property",
+       "v": 150000,
+       "kind": "sub"
+      },
+      {
+       "label": "40% of retirement accounts",
+       "v": 248000,
+       "kind": "sub"
+      },
+      {
+       "label": "Adjusted net worth",
+       "v": 1728000,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Adjusted net worth against the guaranty",
+     "x": "Dana's statement. Change the retirement discount to see how much rests on that one choice",
+     "inputs": [
+      {
+       "id": "nw",
+       "label": "Stated net worth",
+       "v": 5226000,
+       "fmt": "usd"
+      },
+      {
+       "id": "co",
+       "label": "Value placed on the two companies",
+       "v": 3100000,
+       "fmt": "usd"
+      },
+      {
+       "id": "pers",
+       "label": "Vehicles and personal property",
+       "v": 150000,
+       "fmt": "usd"
+      },
+      {
+       "id": "ret",
+       "label": "Retirement accounts",
+       "v": 620000,
+       "fmt": "usd"
+      },
+      {
+       "id": "disc",
+       "label": "Discount on retirement accounts",
+       "v": 0.4,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 1,
+       "step": 0.05
+      },
+      {
+       "id": "guar",
+       "label": "Debt she will guarantee",
+       "v": 2830000,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "adj",
+       "label": "Adjusted net worth",
+       "f": "nw - co - pers - ret * disc",
+       "fmt": "usd",
+       "key": true,
+       "expect": 1728000
+      },
+      {
+       "label": "Adjusted net worth per dollar guaranteed",
+       "f": "adj / guar",
+       "fmt": "num2",
+       "expect": 0.61
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "The discounts are policy, not law",
+     "x": "This course takes out the related companies and personal property in full and 40% of retirement accounts. Each bank sets its own discounts. Some also mark down real estate to a tax-assessed value or a recent appraisal. State the discounts you used beside the result."
+    },
+    {
+     "t": "h",
+     "x": "Contingent liabilities"
+    },
+    {
+     "t": "p",
+     "x": "A [[contingent-liability|contingent liability]] is a debt that becomes yours only if someone else fails to pay: a guaranty, a loan you co-signed, a lawsuit against you. It is not in the liabilities column, so it does not reduce net worth. The statement has a separate section for it, and owners often leave it blank. If this request is approved, Dana and Luis will each guarantee all {{request.total|usd}}, so each lists the full amount."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "What Dana promises against what she has",
+     "cap": "Stated net worth covers the guaranty almost twice. The parts a bank can count on do not cover it once",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Debt she will guarantee",
+       "v": 2830000,
+       "tone": "d"
+      },
+      {
+       "label": "Stated net worth",
+       "v": 5226000,
+       "tone": "n"
+      },
+      {
+       "label": "Adjusted net worth",
+       "v": 1728000,
+       "tone": "a"
+      },
+      {
+       "label": "Liquid assets",
+       "v": 550000,
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "That gap is normal for the owner of a small company, whose wealth is mostly the company. It tells you what the guaranty is worth: it ties the owners to the loan and gives the bank a claim on about {{owners.dana.pfs.adjustedNetWorth|usd}} of outside assets from Dana. It does not repay {{request.total|usd}}. The loan still has to be repaid by the business."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Luis's statement with an underwriter's marks",
+     "cap": "Green is proven with a statement, gold is discounted, red is taken out or added",
+     "doc": "Personal financial statement",
+     "sub": "Luis Serrano, single",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Assets"
+      },
+      {
+       "label": "Cash",
+       "v": 130000,
+       "note": "Verify with bank statements",
+       "tone": "a"
+      },
+      {
+       "label": "Marketable securities",
+       "v": 95000,
+       "note": "Verify with the brokerage statement. Look for a margin loan",
+       "tone": "a"
+      },
+      {
+       "label": "Retirement accounts",
+       "v": 410000,
+       "note": "Not liquid. Counted at 60%",
+       "tone": "c"
+      },
+      {
+       "label": "Residence",
+       "v": 980000,
+       "note": "His estimate. Compare with the assessed value or nearby sales",
+       "tone": "n"
+      },
+      {
+       "label": "Other real estate",
+       "v": 465000,
+       "note": "The rental house. Ties to Schedule E and the credit report",
+       "tone": "n"
+      },
+      {
+       "label": "Vehicles and personal property",
+       "v": 90000,
+       "note": "Taken out",
+       "tone": "d"
+      },
+      {
+       "label": "Larkfield Packaging, 40%",
+       "v": 1600000,
+       "note": "Taken out. Its value rests on the loan being repaid",
+       "tone": "d"
+      },
+      {
+       "label": "Larkfield Industrial Holdings, 40%",
+       "v": 460000,
+       "note": "Taken out. The building is already the bank's collateral",
+       "tone": "d"
+      },
+      {
+       "label": "Total assets",
+       "v": 4230000
+      },
+      {
+       "sec": "Liabilities"
+      },
+      {
+       "label": "Home mortgage",
+       "v": 520000
+      },
+      {
+       "label": "Rental house mortgage",
+       "v": 214000
+      },
+      {
+       "label": "Auto loan",
+       "v": 22000
+      },
+      {
+       "label": "Total liabilities",
+       "v": 756000,
+       "note": "Compare each debt with the credit report",
+       "tone": "n"
+      },
+      {
+       "label": "Net worth",
+       "v": 3474000
+      },
+      {
+       "sec": "Contingent liabilities"
+      },
+      {
+       "label": "Guaranties of the Larkfield loans",
+       "v": 2830000,
+       "note": "Added by the underwriter if the owner left it blank",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "SBA loans set a rule for the statement",
+     "x": "For an SBA 7(a) loan, every owner of 20% or more and every guarantor gives the lender SBA Form 413, or the lender's own equivalent form, dated within 90 days. Other loans follow each bank's policy, and many banks ask for a new statement every year."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Check the date and the signature",
+       "x": "A statement more than a few months old describes a different balance sheet."
+      },
+      {
+       "h": "Prove the liquid assets",
+       "x": "One statement for every bank and brokerage account, in the guarantor's own name."
+      },
+      {
+       "h": "Tie the debts",
+       "x": "Each liability to the credit report, each property to Schedule E, each company to its K-1."
+      },
+      {
+       "h": "Discount",
+       "x": "Take out the related companies and personal property, and mark down retirement accounts."
+      },
+      {
+       "h": "Add contingent liabilities",
+       "x": "Guaranties from this request, from K-1 item K1 and from the other entities' returns."
+      },
+      {
+       "h": "Compare",
+       "x": "Liquid assets and adjusted net worth against the debt guaranteed."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "pfs",
+    "liquidity",
+    "adjusted-net-worth",
+    "contingent-liability",
+    "guaranty",
+    "guarantor",
+    "credit-report"
+   ],
+   "quiz": [
+    {
+     "q": "A statement shows assets of $3,000,000, including $1,800,000 for the owner's own company and $100,000 of personal property, and liabilities of $500,000. There are no retirement accounts. What is adjusted net worth?",
+     "choices": [
+      "$2,500,000",
+      "$600,000",
+      "$1,100,000",
+      "$700,000"
+     ],
+     "answer": 1,
+     "why": "Stated net worth is $2,500,000. Take out the company and the personal property: $2,500,000 less $1,800,000 less $100,000 is $600,000. The $700,000 answer leaves the personal property in."
+    },
+    {
+     "q": "A guarantor lists $400,000 of cash. The bank statement she provides shows $400,000 in an account titled in the name of her company. How much personal liquidity do you count from it?",
+     "choices": [
+      "$400,000",
+      "$200,000",
+      "None. It is the company's cash and is already on the company's balance sheet"
+     ],
+     "answer": 2,
+     "why": "The name on the account decides whose money it is. Counting it for her as well would count the same cash twice. The balance matches her figure, which is why it is easy to wave through."
+    },
+    {
+     "q": "Why is the borrower's own stock taken out of its owner's net worth when you size up a guaranty?",
+     "choices": [
+      "Its value depends on the same business the loan depends on, so it is worth least when the guaranty is called",
+      "Stock in a private company can never be sold",
+      "Tax law requires it"
+     ],
+     "answer": 0,
+     "why": "A guaranty matters only if the business cannot pay. On that day the stock of that business has little value. Private stock can be sold in good times, and no tax rule is involved. The discount is about timing."
+    },
+    {
+     "q": "An SBA 7(a) file holds a guarantor's personal financial statement dated 14 months ago. What do you do?",
+     "choices": [
+      "Use it, since net worth changes slowly",
+      "Subtract 10% for age",
+      "Average it with the tax return",
+      "Ask for a current signed statement. The SBA expects one dated within 90 days"
+     ],
+     "answer": 3,
+     "why": "The SBA rule is a statement within 90 days, and any lender wants a current one. Fourteen months is long enough for cash to be spent and new debts to appear. No haircut repairs stale data."
+    }
+   ],
+   "practice": "Work out Luis Serrano's adjusted net worth from the Case file with the same discounts used for Dana. You should reach {{owners.luis.pfs.adjustedNetWorth|usd}}. Then compare his liquid assets, {{owners.luis.pfs.liquidAssets|usd}}, with the {{request.total|usd}} he will guarantee, and list the statements you would ask him for.",
+   "deeper": []
+  },
+  {
+   "id": "m11-l6",
+   "big": "Personal cash flow asks whether a household can pay its own way: cash income, less income taxes and living expenses, set against personal debt payments. For most business owners the answer depends on distributions.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The last four lessons turned a tax return into cash income. This one finishes the job. A [[guarantor]] can support a loan only with money left after the household has paid its taxes, fed and housed itself, and made its own loan payments. The sum is short, and every line comes from a document you have already read."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "The personal cash flow",
+     "cap": "Dana Whitlock's household, FY2025",
+     "parts": [
+      {
+       "h": "Cash income",
+       "x": "Wages, interest, rental cash and distributions",
+       "v": 571000,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "Income taxes",
+       "x": "Federal and state",
+       "v": 172000,
+       "fmt": "usd",
+       "op": "-",
+       "tone": "d"
+      },
+      {
+       "h": "Living expenses",
+       "x": "What the household spends to live",
+       "v": 132000,
+       "fmt": "usd",
+       "op": "-",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "Cash available for personal debt",
+      "v": 267000,
+      "fmt": "usd"
+     }
+    },
+    {
+     "t": "h",
+     "x": "Cash income"
+    },
+    {
+     "t": "p",
+     "x": "Cash income is what actually arrived: wages, interest and dividends, the cash a rental produces before its mortgage, and [[distributions]] from the companies in place of K-1 income. For Dana that is {{owners.dana.cashIncome|usd}} from outside the companies' profits plus $270,000 of distributions. Leave out anything that will not come again."
+    },
+    {
+     "t": "table",
+     "head": [
+      "FY2025",
+      "Dana",
+      "Luis"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "Wages, household",
+       292000,
+       180000
+      ],
+      [
+       "Interest and dividends",
+       9000,
+       4000
+      ],
+      [
+       "Rental cash before the mortgage",
+       0,
+       28600
+      ],
+      [
+       "Distributions from both companies",
+       270000,
+       180000
+      ],
+      {
+       "cells": [
+        "Cash income",
+        571000,
+        392600
+       ],
+       "total": true
+      },
+      [
+       "Income taxes",
+       172000,
+       112000
+      ],
+      [
+       "Living expenses",
+       132000,
+       96000
+      ],
+      {
+       "cells": [
+        "Cash available for personal debt",
+        267000,
+        184600
+       ],
+       "total": true
+      },
+      [
+       "Personal debt payments",
+       58800,
+       65400
+      ],
+      {
+       "cells": [
+        "Left over",
+        208200,
+        119200
+       ],
+       "total": true
+      }
+     ],
+     "note": "Luis's rental mortgage is inside his personal debt payments, so the rental is counted before its mortgage."
+    },
+    {
+     "t": "h",
+     "x": "Taxes"
+    },
+    {
+     "t": "p",
+     "x": "Use the taxes the household really paid: total tax on Form 1040, line 24, plus state income tax. Dana's {{owners.dana.taxes|usd}} looks heavy against {{owners.dana.cashIncome|usd}} of wages and interest. It is heavy because she also pays the tax on her share of both companies' profits. That is the reason the companies send her distributions, and the reason you cannot judge her household without them."
+    },
+    {
+     "t": "h",
+     "x": "Living expense guidelines"
+    },
+    {
+     "t": "p",
+     "x": "No tax form reports what a family spends on food, utilities, insurance, tuition and travel. Lenders call the total [[living-expenses|living expenses]] and have to estimate it. Three methods are in common use."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three ways to estimate living expenses",
+     "cap": "Banks differ on the method. Whichever you use, name it",
+     "cols": [
+      {
+       "h": "Stated by the owner",
+       "tone": "a",
+       "items": [
+        "A budget or a line on the financial statement",
+        "Quick, and the owner knows best",
+        "Tends to come in low"
+       ]
+      },
+      {
+       "h": "A bank guideline",
+       "tone": "b",
+       "items": [
+        "A set percent of income, or a set amount by household size",
+        "The same for every applicant",
+        "Misses a household that spends far more or less than most"
+       ]
+      },
+      {
+       "h": "Backed out of the numbers",
+       "tone": "c",
+       "items": [
+        "Cash income, less taxes and debt payments, less the change in savings",
+        "Uses what really happened",
+        "Needs two dated financial statements or a year of bank statements"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "Set a floor",
+     "x": "A household that earns $500,000 and reports $30,000 of living costs is not believable. Policy varies by bank, but most use the higher of the stated figure and a guideline. The case file uses {{owners.dana.living|usd}} for Dana's household and {{owners.luis.living|usd}} for Luis."
+    },
+    {
+     "t": "h",
+     "x": "Coverage and debt to income"
+    },
+    {
+     "t": "p",
+     "x": "Two ratios sum up the result. Personal debt service coverage divides cash available by personal debt payments: Dana's is {{owners.dana.cashWithDistributions|usd}} over {{owners.dana.debtService|usd}}, or {{owners.dana.personalDscr|x}}. Debt to income ([[dti|DTI]]) divides the same payments by cash income before taxes and living costs. Hers is about 10%. DTI comes from consumer lending. It ignores taxes and living costs, so a household can pass a DTI test and still run short of cash. Commercial lenders lean on coverage."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "Dana's household, from cash income to what is left",
+     "cap": "FY2025. Taxes and living costs take more than half before any debt is paid",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Cash income",
+       "v": 571000,
+       "kind": "start"
+      },
+      {
+       "label": "Income taxes",
+       "v": 172000,
+       "kind": "sub"
+      },
+      {
+       "label": "Living expenses",
+       "v": 132000,
+       "kind": "sub"
+      },
+      {
+       "label": "Cash available",
+       "v": 267000,
+       "kind": "total"
+      },
+      {
+       "label": "Personal debt payments",
+       "v": 58800,
+       "kind": "sub"
+      },
+      {
+       "label": "Left over",
+       "v": 208200,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Personal coverage and debt to income",
+     "x": "Dana's household. Slide the distributions down and watch what holds still",
+     "inputs": [
+      {
+       "id": "out",
+       "label": "Cash income from outside the companies' profits",
+       "v": 301000,
+       "fmt": "usd"
+      },
+      {
+       "id": "dist",
+       "label": "Distributions received",
+       "v": 270000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 400000,
+       "step": 10000,
+       "hint": "The tax bill does not fall with them. It follows K-1 income, not cash"
+      },
+      {
+       "id": "tax",
+       "label": "Income taxes",
+       "v": 172000,
+       "fmt": "usd"
+      },
+      {
+       "id": "live",
+       "label": "Living expenses",
+       "v": 132000,
+       "fmt": "usd",
+       "min": 60000,
+       "max": 250000,
+       "step": 6000
+      },
+      {
+       "id": "debt",
+       "label": "Personal debt payments",
+       "v": 58800,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "inc",
+       "label": "Cash income",
+       "f": "out + dist",
+       "fmt": "usd",
+       "expect": 571000
+      },
+      {
+       "id": "avail",
+       "label": "Cash available for personal debt",
+       "f": "inc - tax - live",
+       "fmt": "usd",
+       "expect": 267000
+      },
+      {
+       "label": "Personal debt service coverage",
+       "f": "avail / debt",
+       "fmt": "x",
+       "key": true,
+       "expect": 4.54,
+       "test": {
+        "op": ">=",
+        "v": 1,
+        "pass": "The household carries its own debts",
+        "fail": "The household cannot carry its own debts"
+       }
+      },
+      {
+       "label": "Debt to income",
+       "f": "debt / inc",
+       "fmt": "pct",
+       "expect": 0.103
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Personal coverage with and without distributions",
+     "cap": "Take the distributions away and neither household covers its own debts",
+     "fmt": "x",
+     "ref": {
+      "v": 1,
+      "label": "Breakeven"
+     },
+     "items": [
+      {
+       "label": "Dana, with distributions",
+       "v": 4.54,
+       "tone": "a"
+      },
+      {
+       "label": "Dana, without",
+       "v": -0.05,
+       "tone": "bad"
+      },
+      {
+       "label": "Luis, with distributions",
+       "v": 2.82,
+       "tone": "a"
+      },
+      {
+       "label": "Luis, without",
+       "v": 0.07,
+       "tone": "bad"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "The owners and the company are one story",
+     "x": "Before distributions Dana's household is short by $3,000 a year, and Luis clears {{owners.luis.netCash|usd}}. Neither is in trouble: both leave profit in the company and draw what they need. It does mean that a limit on distributions lands on their kitchen tables. Size any such limit with this page beside you."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Count the distributions in one place",
+     "x": "This page counts distributions as the owners' income. A [[global-cash-flow|global cash flow]] that already holds the companies' cash flow before distributions must leave them out. Module 12 combines business, property and households without counting anything twice."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Build cash income",
+       "x": "Wages, interest and dividends, rental cash before the mortgage, and distributions."
+      },
+      {
+       "h": "Subtract income taxes",
+       "x": "Form 1040, line 24, plus the state return."
+      },
+      {
+       "h": "Subtract living expenses",
+       "x": "Stated or guideline, whichever is higher under your bank's policy."
+      },
+      {
+       "h": "List personal debt payments",
+       "x": "From the credit report and the financial statement, principal and interest for a year."
+      },
+      {
+       "h": "Work out both ratios",
+       "x": "Coverage and debt to income, with and without distributions."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "living-expenses",
+    "dti",
+    "distributions",
+    "guarantor",
+    "global-cash-flow",
+    "debt-service",
+    "k-1"
+   ],
+   "quiz": [
+    {
+     "q": "A household has cash income of $300,000, income taxes of $80,000, living expenses of $100,000 and personal debt payments of $60,000. What is personal debt service coverage?",
+     "choices": [
+      "5.00x",
+      "3.67x",
+      "1.20x",
+      "2.00x"
+     ],
+     "answer": 3,
+     "why": "Cash available is $300,000 less $80,000 less $100,000, or $120,000. Divided by $60,000 of payments that is 2.00x. The 5.00x answer divides gross income by payments and skips taxes and living costs."
+    },
+    {
+     "q": "For the same household, what is debt to income?",
+     "choices": [
+      "20%",
+      "50%",
+      "27%"
+     ],
+     "answer": 0,
+     "why": "Debt to income is payments over cash income before taxes and living costs: $60,000 over $300,000 is 20%. The 50% answer divides by cash available, which turns the coverage ratio upside down."
+    },
+    {
+     "q": "An owner with $600,000 of cash income states living expenses of $24,000 a year. What do you do?",
+     "choices": [
+      "Accept the figure, since the owner knows best",
+      "Use the higher figure your bank's guideline gives, or test the claim against bank statements, and say which you did",
+      "Decline the loan"
+     ],
+     "answer": 1,
+     "why": "Stated figures tend to be low, and this one is not believable for that income. A guideline floor or a check against actual spending gives a number you can defend. Declining over one soft input skips the analysis."
+    },
+    {
+     "q": "Before distributions, Dana's household cash flow is negative $3,000. What does that tell you?",
+     "choices": [
+      "She is insolvent",
+      "The case numbers are wrong",
+      "Her household relies on distributions, largely to pay the tax on the companies' profits, so the companies must be able to keep paying them",
+      "Her wages should be left out"
+     ],
+     "answer": 2,
+     "why": "Her taxes include tax on $376,200 of K-1 income, and only distributions supply the cash for that. With them her coverage is 4.54x. A shortfall before distributions is common for pass-through owners and is not insolvency."
+    }
+   ],
+   "practice": "Build Luis Serrano's personal cash flow from the Case file. Start with wages, interest and dividends and {{owners.luis.rentalNet|usd}} of rental cash, add his distributions, then subtract taxes and living expenses. Divide by his {{owners.luis.debtService|usd}} of personal debt payments. You should reach {{owners.luis.personalDscr|x}}. Then work out his debt to income.",
+   "deeper": []
+  },
+  {
+   "id": "m11-l7",
+   "big": "A credit report is the lending industry's record of how a person has handled debt. Read it for payment habits, for how much of their credit they use, and for debts missing from the personal financial statement.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Lenders report their customers' accounts to credit bureaus every month: the balance, the limit, the payment and whether it was on time. A [[credit-report|credit report]] gathers those records for one person. A business lender orders one on each [[guarantor]], for two reasons. It shows how this person has treated past promises to pay, and it is a list of debts that the guarantor did not write."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The parts of a credit report",
+     "cap": "Laid out with Dana's debts from the case file. Real reports differ in layout by provider",
+     "doc": "Credit report, summary view",
+     "sub": "Dana Whitlock",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Score"
+      },
+      {
+       "label": "Credit score",
+       "v": 782,
+       "fmt": "num",
+       "note": "A summary of everything below. Check it against your bank's minimum",
+       "tone": "a"
+      },
+      {
+       "sec": "Accounts"
+      },
+      {
+       "label": "Home mortgage, balance",
+       "v": 610000,
+       "note": "Payment of $3,900 a month. Ties to her financial statement",
+       "tone": "n"
+      },
+      {
+       "label": "Auto loan, balance",
+       "v": 28000,
+       "note": "Payment of $800 a month",
+       "tone": "n"
+      },
+      {
+       "label": "Credit cards, balance",
+       "v": 6000,
+       "note": "Revolving. Compare the balance with the limits",
+       "tone": "c"
+      },
+      {
+       "sec": "History and records"
+      },
+      {
+       "label": "Payment history",
+       "note": "Each account shows months paid on time and any 30, 60 or 90 days late",
+       "tone": "d"
+      },
+      {
+       "label": "Inquiries",
+       "note": "Lenders that pulled the report after an application for credit",
+       "tone": "n"
+      },
+      {
+       "label": "Public records and collections",
+       "note": "Bankruptcies, and accounts sent to collection agencies",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Scores"
+    },
+    {
+     "t": "p",
+     "x": "A [[credit-score|credit score]] boils the report down to one number. On the most widely used model, the FICO score, it runs from 300 to 850 and higher is better. Dana's is {{owners.dana.creditScore|num}} and Luis's is {{owners.luis.creditScore|num}}. Each bank sets its own minimum for guarantors. The score was built to predict whether a consumer will fall seriously behind. It knows nothing about income, assets or the business."
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "Where the two owners fall",
+     "cap": "Bands as FICO describes its general score. A bank's own cut-off may sit anywhere",
+     "min": 300,
+     "max": 850,
+     "fmt": "num",
+     "zones": [
+      {
+       "to": 580,
+       "label": "Poor",
+       "tone": "bad"
+      },
+      {
+       "to": 670,
+       "label": "Fair",
+       "tone": "warn"
+      },
+      {
+       "to": 740,
+       "label": "Good",
+       "tone": "n"
+      },
+      {
+       "to": 800,
+       "label": "Very good",
+       "tone": "good"
+      },
+      {
+       "to": 850,
+       "label": "Exceptional",
+       "tone": "good"
+      }
+     ],
+     "marks": [
+      {
+       "v": 741,
+       "label": "Luis"
+      },
+      {
+       "v": 782,
+       "label": "Dana"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What to read behind the score"
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "What goes into a FICO score",
+     "cap": "Weights FICO publishes for its general score. Paying on time and balances owed make up about two thirds",
+     "fmt": "pct0",
+     "items": [
+      {
+       "label": "Payment history",
+       "v": 0.35,
+       "tone": "a"
+      },
+      {
+       "label": "Amounts owed, including utilization",
+       "v": 0.3,
+       "tone": "b"
+      },
+      {
+       "label": "Length of credit history",
+       "v": 0.15,
+       "tone": "n"
+      },
+      {
+       "label": "New credit, including inquiries",
+       "v": 0.1,
+       "tone": "n"
+      },
+      {
+       "label": "Mix of credit types",
+       "v": 0.1,
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "Payment history: any late payment, how late, how recent and on which account. One 30-day slip years ago is noise. A recent 90-day mortgage delinquency is not",
+      "Utilization: balances on cards and lines as a share of their limits. Cards near their limits suggest a household living on credit",
+      "Inquiries: several in a few months mean the person is seeking credit. Ask what for",
+      "Public records and collections: a [[bankruptcy]] or a collection account needs a written explanation in the file"
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Utilization",
+     "x": "Dana's card balance against an example total limit",
+     "inputs": [
+      {
+       "id": "bal",
+       "label": "Balances on revolving accounts",
+       "v": 6000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 40000,
+       "step": 1000
+      },
+      {
+       "id": "lim",
+       "label": "Total limits on those accounts (example)",
+       "v": 40000,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "label": "Utilization",
+       "f": "bal / lim",
+       "fmt": "pct0",
+       "key": true,
+       "expect": 0.15,
+       "test": {
+        "op": "<=",
+        "v": 0.3,
+        "pass": "Light use of available credit",
+        "fail": "Above an example watch level of 30%"
+       }
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Tying reported debts to the personal financial statement"
+    },
+    {
+     "t": "p",
+     "x": "Put the report beside the [[pfs|personal financial statement]] and match every debt: lender, balance and payment. The report gives monthly payments, which you multiply by twelve for the personal cash flow. Here is the match for Luis."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Luis's debts",
+      "Balance on his statement",
+      "Monthly payment on the report",
+      "Yearly payment"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "Home mortgage",
+       520000,
+       3200,
+       38400
+      ],
+      [
+       "Rental house mortgage",
+       214000,
+       1600,
+       19200
+      ],
+      [
+       "Auto loan",
+       22000,
+       650,
+       7800
+      ],
+      {
+       "cells": [
+        "All three",
+        756000,
+        5450,
+        65400
+       ],
+       "total": true
+      }
+     ],
+     "note": "The yearly total is the personal debt payment figure used in his cash flow."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "When the two lists do not match",
+     "cap": "A mismatch is a question, not a verdict. Most have ordinary answers",
+     "cols": [
+      {
+       "h": "On the report, not on the statement",
+       "tone": "d",
+       "items": [
+        "A debt opened after the statement was signed",
+        "A loan co-signed for a child or a partner",
+        "A card balance the owner thought too small to list",
+        "A debt left off on purpose"
+       ]
+      },
+      {
+       "h": "On the statement, not on the report",
+       "tone": "b",
+       "items": [
+        "A loan from a relative or a seller",
+        "A loan in a company's name that the owner pays",
+        "A lender that does not report to the bureaus",
+        "A loan too new to appear"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A good score is not capacity",
+     "x": "A score of 790 says the guarantor pays on time. It does not say there is cash to support this loan. Read the score for character and the personal cash flow for capacity, and do not let one stand in for the other."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Permissible purpose",
+     "x": "Under the Fair Credit Reporting Act ([[fcra|FCRA]]) a lender may obtain a person's credit report only for a purpose the law permits, such as a credit application that person is part of. In practice banks have every guarantor sign an authorization before ordering one, and keep it in the file."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Confirm the authorization",
+       "x": "Signed by the person whose report it is."
+      },
+      {
+       "h": "Note the score and the date",
+       "x": "Compare it with your bank's minimum."
+      },
+      {
+       "h": "Read the history",
+       "x": "Late payments, collections, public records and recent inquiries. Ask about each."
+      },
+      {
+       "h": "Match the debts",
+       "x": "Every account on the report against the financial statement, and the reverse."
+      },
+      {
+       "h": "Carry the payments forward",
+       "x": "Monthly payments times twelve go into the personal cash flow."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "credit-report",
+    "credit-score",
+    "pfs",
+    "guarantor",
+    "fcra",
+    "bankruptcy"
+   ],
+   "quiz": [
+    {
+     "q": "A guarantor's credit cards show balances of $18,000 against limits of $24,000. What is utilization?",
+     "choices": [
+      "25%",
+      "75%",
+      "133%"
+     ],
+     "answer": 1,
+     "why": "Utilization is balances over limits: $18,000 over $24,000 is 75%. The 25% answer is the unused share, and 133% turns the fraction over. At 75% this household is leaning hard on its cards."
+    },
+    {
+     "q": "The credit report shows a $45,000 personal loan opened three months ago. It is not on the financial statement the guarantor signed last month. What do you do?",
+     "choices": [
+      "Ignore it as too small to matter",
+      "Decline the request",
+      "Add the debt and its payment to the analysis and ask why it was left off",
+      "Lower the credit score"
+     ],
+     "answer": 2,
+     "why": "The debt is real, so its payment belongs in the personal cash flow. Why it was left off is a separate question about care or candor. Declining before asking treats a question as a verdict."
+    },
+    {
+     "q": "A guarantor has a score of 790 and personal debt service coverage of 0.80x. How do the two fit together?",
+     "choices": [
+      "The score outweighs the weak coverage",
+      "The score shows habits and the coverage shows capacity. The shortfall stands",
+      "They average out to acceptable"
+     ],
+     "answer": 1,
+     "why": "A score measures past payment behavior, not money available. A household at 0.80x is spending savings or borrowing to keep current, which a high score cannot reveal. The two measures answer different questions."
+    },
+    {
+     "q": "When may a bank order an individual guarantor's credit report?",
+     "choices": [
+      "When it has a purpose the Fair Credit Reporting Act permits, in practice with the guarantor's signed authorization",
+      "Whenever it wants background on a person",
+      "Only after the loan has closed",
+      "Only when the guarantor is also an employee of the borrower"
+     ],
+     "answer": 0,
+     "why": "The law limits who may obtain a report and why. A credit application the person is part of is a permitted purpose, and banks document it with a signed authorization. Curiosity is not one."
+    }
+   ],
+   "practice": "List Dana Whitlock's three debts from the Case file with the balance and yearly payment of each. Turn each yearly payment into the monthly payment you would expect to see on her credit report. Then name two debts that could appear on a credit report and be missing from a financial statement, and what you would ask about each.",
+   "deeper": []
+  }
+ ]
+}

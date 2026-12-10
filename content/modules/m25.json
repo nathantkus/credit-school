@@ -1,0 +1,2790 @@
+{
+ "id": "m25",
+ "viz": {
+  "kind": "flow",
+  "title": "From a known borrower to a finished set of terms",
+  "cap": "Each lesson adds one layer of the structure. The last one puts all of them on a single page for the case",
+  "nodes": [
+   {
+    "h": "Match structure to risk",
+    "x": "Amount, term, payments, collateral, support"
+   },
+   {
+    "h": "Price it",
+    "x": "Cost of funds, expected loss, overhead, return"
+   },
+   {
+    "h": "Financial covenants",
+    "x": "Levels set with headroom, tested on dates"
+   },
+   {
+    "h": "Other covenants and reporting",
+    "x": "What the borrower must do, must not do and must send"
+   },
+   {
+    "h": "Conditions",
+    "x": "What must be true before closing and funding"
+   },
+   {
+    "h": "Who is paid first",
+    "x": "Subordination and intercreditor terms"
+   },
+   {
+    "h": "Exceptions and final terms",
+    "x": "Named, mitigated, approved and tracked"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "m25-l1",
+   "big": "Every term of a loan answers a risk. Amount, term, payment schedule, collateral and support each close one way the loan could go wrong. A term that does not fit the risk becomes a risk itself.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "By this point you know the borrower: its cash flow, its balance sheet, its owners and its collateral. Structuring is the step where that knowledge turns into terms. You are not filling in a form. You are deciding how much to lend, for how long, repaid how, secured by what and backed by whom, so that each thing that could go wrong has an answer written into the loan."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Each risk and the part of the structure that answers it",
+     "cap": "Read across a row. The green cell is the main answer and the others help",
+     "corner": "What could go wrong",
+     "xlabel": "The part of the structure",
+     "ylabel": "The risk",
+     "xs": [
+      "Amount",
+      "Term and payments",
+      "Collateral",
+      "Support"
+     ],
+     "ys": [
+      "Cash flow falls short of payments",
+      "The asset wears out before the loan is repaid",
+      "Receivables and inventory prove worth less",
+      "Owners take the cash out",
+      "The balloon cannot be refinanced",
+      "Other lenders are paid ahead of the bank"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Size payments so coverage stays above 1.25x",
+        "tone": "a"
+       },
+       "A longer payback lowers each payment",
+       "A second way out if cash fails",
+       "Guaranties and a coverage covenant"
+      ],
+      [
+       "Lend less than cost",
+       {
+        "x": "Repay inside the useful life",
+        "tone": "a"
+       },
+       "Lien on the asset itself",
+       "Insurance on the asset"
+      ],
+      [
+       {
+        "x": "A borrowing base caps what can be drawn",
+        "tone": "a"
+       },
+       "A 12 month term forces a yearly look",
+       "First lien on receivables and inventory",
+       "Monthly agings and certificates"
+      ],
+      [
+       "Little effect",
+       "Little effect",
+       "Little effect",
+       {
+        "x": "A limit on distributions and personal guaranties",
+        "tone": "a"
+       }
+      ],
+      [
+       "A low loan to value leaves room",
+       {
+        "x": "Amortization brings the balance down first",
+        "tone": "a"
+       },
+       "First lien on the property",
+       "A lease that outlasts the loan"
+      ],
+      [
+       "Little effect",
+       "Little effect",
+       {
+        "x": "First lien, filed and checked",
+        "tone": "a"
+       },
+       "Subordination of owner loans"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Five levers"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Lever",
+      "The question it answers",
+      "A common starting point"
+     ],
+     "rows": [
+      [
+       "Amount",
+       "How much does the purpose need, and how much can cash flow and collateral carry?",
+       "The smallest of the need, the cash flow limit and the collateral limit"
+      ],
+      [
+       "Term",
+       "When must the last dollar be repaid?",
+       "No longer than the life of what the loan pays for"
+      ],
+      [
+       "Amortization",
+       "How fast does the balance fall along the way?",
+       "Level payments, with a balloon only on real estate"
+      ],
+      [
+       "Collateral",
+       "What can the bank sell if payments stop?",
+       "The asset financed, plus a general lien on business assets"
+      ],
+      [
+       "Support",
+       "Who else stands behind the loan, and what rules keep it sound?",
+       "Owner guaranties, covenants and reporting"
+      ]
+     ],
+     "note": "Starting points are common practice. Each bank's credit policy sets its own."
+    },
+    {
+     "t": "p",
+     "x": "[[term|Term]] and [[amortization]] are two different numbers. The term is when the loan comes due. The amortization is the schedule the payments are figured on. When the amortization is longer than the term, a balance is still owed at [[maturity]]. That balance is the [[balloon]]."
+    },
+    {
+     "t": "h",
+     "x": "Three loans, each matched to its purpose"
+    },
+    {
+     "t": "table",
+     "head": [
+      "The loan",
+      "Line of credit",
+      "Equipment loan",
+      "Real estate loan"
+     ],
+     "rows": [
+      [
+       "Pays for",
+       "Receivables and inventory",
+       "A new converting line",
+       "The plant: payoff, roof and dock doors"
+      ],
+      [
+       "Amount",
+       "$750,000",
+       "$480,000, 80% of cost",
+       "$1,600,000, 60.4% of value"
+      ],
+      [
+       "Repaid from",
+       "Collecting receivables",
+       "Business cash flow over 7 years",
+       "Rent from the operating company"
+      ],
+      [
+       "Term",
+       "12 months, renewable",
+       "7 years",
+       "10 years"
+      ],
+      [
+       "Payments",
+       "Interest only",
+       "Level, fully repaid",
+       "25 year schedule, $1,258,134 balloon"
+      ],
+      [
+       "Collateral",
+       "Receivables and inventory",
+       "The new machine",
+       "First deed of trust"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The oldest rule in lending is to match the loan to the asset. Receivables turn into cash in weeks, so they are financed with a [[revolver|revolving line]] that rises and falls. A machine earns its keep over years, so it is financed with a [[term-loan|term loan]] repaid over those years. A building lasts decades, so its loan is repaid on a long schedule. Break the match and the loan stops repaying itself."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three ways to get the match wrong",
+     "cap": "In each case the borrower may be healthy. The structure creates the trouble",
+     "cols": [
+      {
+       "h": "A line pays for a machine",
+       "x": "Short loan, long asset",
+       "tone": "d",
+       "items": [
+        "The line never comes back down",
+        "No scheduled principal, so the debt is permanent",
+        "At renewal the bank must convert it to a term loan or demand it",
+        "Room meant for receivables and inventory is used up"
+       ]
+      },
+      {
+       "h": "A term loan runs too long",
+       "x": "The loan outlives the asset",
+       "tone": "c",
+       "items": [
+        "Payments look easy",
+        "The machine wears out with debt still owed",
+        "Late in the loan the collateral is worth less than the balance",
+        "The next machine needs a second loan on top"
+       ]
+      },
+      {
+       "h": "A term loan runs too short",
+       "x": "Payments outrun the cash",
+       "tone": "b",
+       "items": [
+        "The asset is fine and the payment is not",
+        "Coverage falls below the minimum",
+        "The borrower leans on the line to make payments",
+        "A sound loan is declined or defaults for no good reason"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Change the term, watch coverage",
+     "x": "The $480,000 equipment loan at 7.25%, against Larkfield's FY2025 cash flow",
+     "inputs": [
+      {
+       "id": "months",
+       "label": "Number of monthly payments",
+       "v": 84,
+       "fmt": "num",
+       "min": 36,
+       "max": 120,
+       "step": 12,
+       "hint": "Try 36 and 48"
+      },
+      {
+       "id": "rate",
+       "label": "Rate",
+       "v": 0.0725,
+       "fmt": "pct2"
+      },
+      {
+       "id": "amount",
+       "label": "Loan amount",
+       "v": 480000,
+       "fmt": "usd"
+      },
+      {
+       "id": "other",
+       "label": "Other yearly debt service",
+       "v": 267540,
+       "fmt": "usd",
+       "hint": "Existing notes $209,415 plus line interest $58,125"
+      },
+      {
+       "id": "cash",
+       "label": "Cash flow after distributions",
+       "v": 508630,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "pay",
+       "label": "Monthly payment",
+       "f": "pmt(rate, 12, months, amount)",
+       "fmt": "usd2",
+       "expect": 7303.29
+      },
+      {
+       "id": "yearly",
+       "label": "Yearly payments on this loan",
+       "f": "pay * 12",
+       "fmt": "usd",
+       "expect": 87639
+      },
+      {
+       "label": "Coverage after distributions",
+       "f": "cash / (other + yearly)",
+       "fmt": "x",
+       "key": true,
+       "expect": 1.43,
+       "test": {
+        "op": ">=",
+        "v": 1.25,
+        "pass": "Meets a 1.25x minimum",
+        "fail": "Below a 1.25x minimum"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "At 84 payments the loan fits: coverage is {{opco.coverage.proposedDscrAfterDist|x}}. Cut the term to 48 months and coverage sits right on the floor. At 36 months it is 1.14x, and the same loan to the same borrower fails. Stretch it to 120 months and coverage looks better, but the bank would still be owed money on a ten year old machine. Seven years is short enough for the asset and long enough for the cash flow."
+    },
+    {
+     "t": "h",
+     "x": "Two mismatches already in this file"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "The real estate loan against the lease that repays it",
+     "cap": "The lease ends before the loan does. That gap is a structure problem with an easy fix",
+     "items": [
+      {
+       "when": "Early 2027",
+       "h": "Loans close",
+       "x": "The old mortgage, due March 2027, is paid off",
+       "tone": "n"
+      },
+      {
+       "when": "2034",
+       "h": "Equipment loan repaid",
+       "x": "After 84 payments of $7,303.29",
+       "tone": "n"
+      },
+      {
+       "when": "2035",
+       "h": "Lease to the operating company ends",
+       "x": "This rent is what pays the real estate loan",
+       "tone": "warn"
+      },
+      {
+       "when": "Early 2037",
+       "h": "Real estate loan matures",
+       "x": "$1,258,134 is still owed as a balloon",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The real estate loan runs ten years, to early 2037. The lease that produces the rent runs through 2035. For the last stretch of the loan the bank would have no signed lease behind its [[primary-repayment|primary source of repayment]]. Both companies have the same owners, so the answer is simple: require the lease to be extended past the loan's maturity before closing."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "The line of credit balance at each statement date",
+     "cap": "It has risen at every date and has not returned to zero. Part of this debt is permanent",
+     "cats": [
+      "FY2023",
+      "FY2024",
+      "FY2025",
+      "Sep 2026"
+     ],
+     "fmt": "usd",
+     "series": [
+      {
+       "name": "Line balance",
+       "tone": "a",
+       "vals": [
+        270232,
+        417956,
+        504529,
+        596519
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "A line that only goes up",
+     "x": "Sales grew {{opco.fy2025.salesGrowth|pct}} in FY2025, and receivables and inventory grew with them. That is a fair reason for the line to rise. But a line that never falls is not being repaid by collections. It is long-term debt with a 12 month maturity. The structure has to admit that: a [[borrowing-base|borrowing base]] that ties every dollar drawn to a dollar of [[collateral]], monthly reporting, and a fresh decision at each renewal."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Write the purpose in one sentence",
+       "x": "Name what the money buys and when that thing turns back into cash."
+      },
+      {
+       "h": "Pick the loan type from the purpose",
+       "x": "Trading assets get a line. Equipment gets a term loan inside its useful life. Real estate gets a long schedule."
+      },
+      {
+       "h": "Size the amount three ways",
+       "x": "What the purpose needs, what cash flow covers at the policy minimum, and what collateral supports at policy advance rates. Take the smallest."
+      },
+      {
+       "h": "List each risk and its answer",
+       "x": "If a risk has no answer in the terms, add one or say plainly that it is unanswered."
+      },
+      {
+       "h": "Check every date against every other date",
+       "x": "Loan maturity, lease expiry, useful life and the date of the next statement."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "amortization",
+    "term",
+    "maturity",
+    "balloon",
+    "revolver",
+    "term-loan",
+    "primary-repayment",
+    "borrowing-base",
+    "collateral",
+    "useful-life"
+   ],
+   "quiz": [
+    {
+     "q": "A company asks to use its line of credit to buy a $200,000 machine and to 'pay it down over time'. What is the main structural problem?",
+     "choices": [
+      "The rate on a line is too high for equipment",
+      "Nothing in a line forces the debt to be repaid as the machine wears out",
+      "A machine cannot be collateral for a line"
+     ],
+     "answer": 1,
+     "why": "A line has no scheduled principal, so the machine debt becomes permanent and uses up room meant for receivables and inventory. The rate may be higher or lower. It is not the issue."
+    },
+    {
+     "q": "A borrower has $300,000 of cash flow after distributions and $150,000 of existing yearly payments. A new loan would add $100,000 a year over 5 years, or $75,000 a year over 7 years. The minimum coverage is 1.25x. Which term works?",
+     "choices": [
+      "Both terms",
+      "Only 5 years",
+      "Only 7 years",
+      "Neither term"
+     ],
+     "answer": 2,
+     "why": "Over 5 years, $300,000 divided by $250,000 is 1.20x, which fails. Over 7 years, $300,000 divided by $225,000 is 1.33x, which passes. The shorter term looks safer but breaks the cash flow test."
+    },
+    {
+     "q": "A real estate loan matures in 2037 and the only tenant's lease ends in 2035. Which change deals with that risk most directly?",
+     "choices": [
+      "Require the lease to be extended past the loan's maturity before closing",
+      "Raise the interest rate",
+      "Order a second appraisal"
+     ],
+     "answer": 0,
+     "why": "The risk is that the rent stops before the loan is repaid. Extending the lease removes the gap. A higher rate pays the bank for a risk it could simply close."
+    },
+    {
+     "q": "Sizing a loan three ways gives: the purpose needs $600,000, cash flow supports $700,000 and collateral supports $480,000. How much should the bank lend?",
+     "choices": [
+      "$600,000",
+      "$700,000",
+      "$593,000, the average",
+      "$480,000"
+     ],
+     "answer": 3,
+     "why": "Take the smallest of the three. Collateral is the binding limit, so the borrower brings the other $120,000. Lending the $600,000 the purpose needs would leave the loan under-secured from day one."
+    }
+   ],
+   "practice": "Take the three Larkfield loans in the case file. For each one write a single line: what it pays for, when that asset turns back into cash, and the term. Then write the one sentence you would put in the approval to close the gap between the lease and the real estate loan.",
+   "deeper": [
+    {
+     "label": "OCC Comptroller's Handbook index",
+     "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html",
+     "x": "The Commercial Loans booklet covers purpose, repayment source and structure"
+    }
+   ]
+  },
+  {
+   "id": "m25-l2",
+   "big": "A loan's rate must cover what the money costs the bank, the loss it expects, the cost of running the loan, and a return on the capital behind it. Fees and deposits count toward the same total.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The rate on a loan is not a guess, and it is not only what the bank down the street charges. It is a sum. The bank pays for the money it lends, expects to lose a little on loans like this one, pays people to make and watch the loan, and must earn a return for the owners whose [[capital]] absorbs surprises. [[pricing|Pricing]] is the work of checking that the rate covers all four."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "The four parts of a rate",
+     "cap": "Example costs for one bank on the $480,000 equipment loan. Every bank's own numbers differ",
+     "parts": [
+      {
+       "h": "Cost of funds",
+       "x": "What the bank pays for money of the same length",
+       "v": 0.0475,
+       "fmt": "pct2",
+       "tone": "d"
+      },
+      {
+       "h": "Expected loss",
+       "x": "Average yearly loss on loans like this one",
+       "v": 0.0045,
+       "fmt": "pct2",
+       "op": "+",
+       "tone": "c"
+      },
+      {
+       "h": "Operating cost",
+       "x": "People, systems and monitoring",
+       "v": 0.01,
+       "fmt": "pct2",
+       "op": "+",
+       "tone": "n"
+      },
+      {
+       "h": "Return on capital",
+       "x": "What is left for the bank's owners",
+       "v": 0.0105,
+       "fmt": "pct2",
+       "op": "+",
+       "tone": "a"
+      }
+     ],
+     "result": {
+      "h": "Rate charged",
+      "x": "Fixed for seven years",
+      "v": 0.0725,
+      "fmt": "pct2"
+     }
+    },
+    {
+     "t": "h",
+     "x": "Cost of funds"
+    },
+    {
+     "t": "p",
+     "x": "A bank funds its loans with [[deposit|deposits]] and borrowings. The [[cost-of-funds|cost of funds]] for one loan is what it would cost to raise money for the same length of time. A loan fixed for years is matched against a rate of similar length, often close to the [[treasury-yield|Treasury yield]] for that term. A [[floating-rate|floating]] loan is matched against a short-term rate and is usually quoted as an [[index]] plus a [[spread-over-index|spread]]."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Case loan",
+      "Rate",
+      "How it is set",
+      "Market rate beside it"
+     ],
+     "rows": [
+      [
+       "Line of credit",
+       "7.75% floating",
+       "Prime of 7.25% plus 0.50%",
+       "Moves whenever prime moves"
+      ],
+      [
+       "Equipment loan",
+       "7.25% fixed for 7 years",
+       "Fixed at closing",
+       "5 year Treasury at 4.78%"
+      ],
+      [
+       "Real estate loan",
+       "7.00% fixed for 10 years",
+       "Fixed at closing",
+       "10 year Treasury at 4.92%"
+      ]
+     ],
+     "note": "Treasury yields are from December 9, 2026. The case uses a prime rate of 7.25% for December 2026. The equipment loan sits 2.47 points over the 5 year Treasury and the real estate loan 2.08 points over the 10 year."
+    },
+    {
+     "t": "h",
+     "x": "Expected loss"
+    },
+    {
+     "t": "p",
+     "x": "Some loans of every kind go bad. The bank cannot know which, but it can estimate the average. [[expected-loss|Expected loss]] multiplies two estimates: the chance the borrower defaults in a year ([[probability-of-default|probability of default]]) and the share of the balance the bank would lose if that happened ([[loss-given-default|loss given default]]). Good collateral lowers the second number. A better [[risk-rating|risk rating]] lowers the first."
+    },
+    {
+     "t": "calc",
+     "title": "Price the equipment loan",
+     "x": "Example costs. Change any of them and see what is left for capital",
+     "inputs": [
+      {
+       "id": "rate",
+       "label": "Rate charged",
+       "v": 0.0725,
+       "fmt": "pct2",
+       "min": 0.05,
+       "max": 0.1,
+       "step": 0.0025
+      },
+      {
+       "id": "cof",
+       "label": "Cost of funds",
+       "v": 0.0475,
+       "fmt": "pct2",
+       "min": 0.03,
+       "max": 0.06,
+       "step": 0.0025
+      },
+      {
+       "id": "pd",
+       "label": "Chance of default in a year",
+       "v": 0.015,
+       "fmt": "pct2",
+       "min": 0.0025,
+       "max": 0.06,
+       "step": 0.0025
+      },
+      {
+       "id": "lgd",
+       "label": "Loss if it defaults",
+       "v": 0.3,
+       "fmt": "pct0",
+       "min": 0.1,
+       "max": 0.6,
+       "step": 0.05
+      },
+      {
+       "id": "opcost",
+       "label": "Operating cost",
+       "v": 0.01,
+       "fmt": "pct2"
+      },
+      {
+       "id": "capital",
+       "label": "Capital held against the loan",
+       "v": 0.1,
+       "fmt": "pct0"
+      }
+     ],
+     "outs": [
+      {
+       "id": "el",
+       "label": "Expected loss",
+       "f": "pd * lgd",
+       "fmt": "pct2",
+       "expect": 0.0045
+      },
+      {
+       "id": "margin",
+       "label": "Left for capital",
+       "f": "rate - cof - el - opcost",
+       "fmt": "pct2",
+       "expect": 0.0105
+      },
+      {
+       "label": "Return on capital",
+       "f": "margin / capital",
+       "fmt": "pct",
+       "key": true,
+       "expect": 0.105,
+       "test": {
+        "op": ">=",
+        "v": 0.12,
+        "pass": "Clears a 12% example target",
+        "fail": "Short of a 12% example target"
+       }
+      },
+      {
+       "label": "Rate that would reach the target",
+       "f": "cof + el + opcost + 0.12 * capital",
+       "fmt": "pct2",
+       "expect": 0.074
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "Where a year of interest goes",
+     "cap": "The same example in dollars on $480,000, before the balance pays down",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Interest at 7.25%",
+       "v": 34800,
+       "kind": "start"
+      },
+      {
+       "label": "Cost of funds",
+       "v": 22800,
+       "kind": "sub"
+      },
+      {
+       "label": "Expected loss",
+       "v": 2160,
+       "kind": "sub"
+      },
+      {
+       "label": "Operating cost",
+       "v": 4800,
+       "kind": "sub"
+      },
+      {
+       "label": "Left for capital",
+       "v": 5040,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Of $34,800 in first-year interest, about $5,040 is left after the three costs. The example bank holds $48,000 of its own capital against this loan, so the return is 10.5%. Its target is 12%. On the loan alone the price is a little short. A rate of 7.40% would close the gap. So would other income from the same customer."
+    },
+    {
+     "t": "h",
+     "x": "Fees and deposits"
+    },
+    {
+     "t": "p",
+     "x": "Interest is not the only income. An [[origination-fee|origination fee]] is earned once, at closing. A line of credit may carry a fee on the unused part of the [[commitment]]. A fixed-rate loan often carries a [[prepayment-penalty|prepayment penalty]], because the bank arranged its funding for the full term. And the borrower's operating account is worth money: a balance that earns little or no interest is cheap funding for the bank."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Return on capital as more of the relationship is counted",
+     "cap": "Example values. The deposit account moves the answer more than the fee does",
+     "fmt": "pct",
+     "ref": {
+      "v": 0.12,
+      "label": "Example target"
+     },
+     "items": [
+      {
+       "label": "Loan interest alone",
+       "v": 0.105,
+       "tone": "n"
+      },
+      {
+       "label": "With a 0.50% origination fee",
+       "v": 0.1175,
+       "note": "$2,400, spread over about four years",
+       "tone": "n"
+      },
+      {
+       "label": "With the operating account as well",
+       "v": 0.21125,
+       "note": "$150,000 valued at 3.00% a year",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A 0.50% fee on $480,000 is $2,400. Spread over the roughly four years the average dollar of this loan is outstanding, it adds $600 a year. Larkfield keeps about {{opco.ytd2026.cash|usd}} in its operating account. If the bank values that balance at 3.00% a year, it adds $4,500. The total is $10,140 on $48,000 of capital, or 21.1%."
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "Relationship pricing",
+     "x": "Banks price the customer, not the loan. A thin spread on one loan can be right if deposits, fees and the other loans make the whole relationship pay. The risk is giving the price first and never getting the deposits. Put it in the terms: the borrower keeps its main operating account at the bank."
+    },
+    {
+     "t": "h",
+     "x": "Risk and price move together"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Example grade",
+      "Chance of default in a year",
+      "Expected loss at a 30% loss if default"
+     ],
+     "rows": [
+      [
+       "3, good",
+       "0.50%",
+       "0.15%"
+      ],
+      [
+       "4, satisfactory",
+       "1.50%",
+       "0.45%"
+      ],
+      [
+       "5, acceptable",
+       "3.00%",
+       "0.90%"
+      ],
+      [
+       "6, watch",
+       "7.00%",
+       "2.10%"
+      ]
+     ],
+     "note": "Example figures. A bank builds its own from its loss history. The next module covers the grades."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "How banks really set a rate",
+     "x": "Practice varies widely. Many community banks start from what competitors quote and check the result against a simple spread target. Larger banks run every loan through a model that computes return on capital after expected loss. Either way the four parts are the same, and an analyst who can name them can explain why a rate is too thin."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Three pricing mistakes",
+     "x": "Matching a competitor's rate without knowing its structure. Pricing a ten year fixed rate from today's short-term cost of money. Cutting the rate for deposits that are promised and never arrive."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Name the index or the matching market rate",
+       "x": "Prime or SOFR for a floating loan, a Treasury yield of similar length for a fixed one."
+      },
+      {
+       "h": "Estimate expected loss from the grade and the collateral",
+       "x": "Chance of default times loss if default."
+      },
+      {
+       "h": "Subtract the costs from the rate",
+       "x": "What is left, divided by the capital held, is the return."
+      },
+      {
+       "h": "Add fees and deposits",
+       "x": "Count only what is written into the terms."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "pricing",
+    "cost-of-funds",
+    "expected-loss",
+    "probability-of-default",
+    "loss-given-default",
+    "capital",
+    "spread-over-index",
+    "index",
+    "origination-fee",
+    "prepayment-penalty"
+   ],
+   "quiz": [
+    {
+     "q": "A bank's cost of funds is 4.50%, expected loss is 0.60% and operating cost is 1.00%. It holds capital equal to 10% of the loan and wants a 12% return on that capital. What rate does it need?",
+     "choices": [
+      "6.10%",
+      "7.30%",
+      "18.10%",
+      "7.10%"
+     ],
+     "answer": 1,
+     "why": "A 12% return on 10% capital is 1.20% of the loan. 4.50% plus 0.60% plus 1.00% plus 1.20% is 7.30%. The 6.10% answer covers the costs and leaves nothing for capital."
+    },
+    {
+     "q": "A $1,000,000 loan has a 2% chance of default in a year and the bank would lose 25% of the balance if it defaulted. What is the expected loss for the year?",
+     "choices": [
+      "$5,000",
+      "$20,000",
+      "$250,000",
+      "$50,000"
+     ],
+     "answer": 0,
+     "why": "2% times 25% is 0.50%, and 0.50% of $1,000,000 is $5,000. The $20,000 answer uses the chance of default alone and forgets that most of a defaulted loan is still recovered."
+    },
+    {
+     "q": "Two loans go to the same borrower. One is secured by real estate at 60% of value. The other is unsecured. Which part of the price should differ?",
+     "choices": [
+      "Cost of funds",
+      "Chance of default",
+      "Loss if default",
+      "Operating cost"
+     ],
+     "answer": 2,
+     "why": "The borrower is the same, so the chance of default is the same. Collateral changes how much is lost if default happens, and that changes expected loss."
+    },
+    {
+     "q": "A lender wants to cut a rate by 0.25% because the borrower will move its deposits to the bank. What should the approval say?",
+     "choices": [
+      "Nothing. Deposits are a courtesy",
+      "The rate applies only while the main operating account is kept at the bank",
+      "Raise the origination fee by 0.25% instead"
+     ],
+     "answer": 1,
+     "why": "The lower rate is being paid for with deposits, so the deposits belong in the terms. A promise outside the documents is the most common way relationship pricing fails."
+    }
+   ],
+   "practice": "Price the real estate loan the same way. Use {{request.cre.rate|pct2}} as the rate and the 10 year Treasury yield of 4.92% as a stand-in for cost of funds. Choose your own loss if default for a loan at {{collateral.realEstate.ltv|pct}} of value, and say why it should be lower than the 30% used for the equipment loan.",
+   "deeper": [
+    {
+     "label": "Federal Reserve H.15 selected interest rates",
+     "url": "https://www.federalreserve.gov/releases/h15/",
+     "x": "Daily Treasury yields and the bank prime rate"
+    }
+   ]
+  },
+  {
+   "id": "m25-l3",
+   "big": "A financial covenant is a promise with a number and a test date. Set it close enough to actual results to trip before real trouble, and far enough to survive a normal bad year. Define every word in it.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A loan can go bad long before a payment is missed. A [[financial-covenant|financial covenant]] gives the bank a right to act at that earlier point. The borrower promises to keep a measure, such as [[dscr|coverage]], above or below a stated level. Fail the test and the loan is in default even if every payment was made on time. The bank can then [[waiver|waive]] the breach, change the terms or, in the worst case, call the loan."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three families of financial covenant",
+     "cap": "Each one watches a different way a borrower gets into trouble",
+     "cols": [
+      {
+       "h": "Minimum coverage",
+       "x": "Is cash flow still paying the debt?",
+       "tone": "a",
+       "items": [
+        "Debt service coverage ratio",
+        "[[fccr|Fixed charge coverage ratio]]",
+        "Tests the income statement",
+        "The one most loans carry"
+       ]
+      },
+      {
+       "h": "Maximum leverage",
+       "x": "Is debt growing faster than the business?",
+       "tone": "d",
+       "items": [
+        "[[debt-to-ebitda|Debt to EBITDA]]",
+        "Debt to tangible net worth",
+        "Tests the balance sheet against earnings or equity",
+        "Catches new borrowing and losses"
+       ]
+      },
+      {
+       "h": "Minimum liquidity or net worth",
+       "x": "Is the cushion still there?",
+       "tone": "b",
+       "items": [
+        "Minimum [[tangible-net-worth|tangible net worth]]",
+        "Minimum current ratio or working capital",
+        "Minimum liquid assets, often for guarantors",
+        "Catches cash leaving the company"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Set the level with headroom"
+    },
+    {
+     "t": "p",
+     "x": "Start with the number the borrower actually produces. Then decide how far it may fall before you want a call. That gap is the headroom. Too little and one slow quarter causes a default nobody meant. Too much and the test passes while the business slides. Many banks aim for a cushion of roughly 15% to 25% below expected results, and never set the level below the minimum in [[credit-policy|credit policy]]."
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "Larkfield's coverage against a 1.25x covenant",
+     "cap": "Coverage after distributions, on proposed debt service of $355,179",
+     "min": 0.75,
+     "max": 2,
+     "fmt": "x",
+     "zones": [
+      {
+       "to": 1,
+       "label": "Cash does not cover payments",
+       "tone": "bad"
+      },
+      {
+       "to": 1.25,
+       "label": "Covenant breached",
+       "tone": "warn"
+      },
+      {
+       "to": 2,
+       "label": "In compliance",
+       "tone": "good"
+      }
+     ],
+     "marks": [
+      {
+       "v": 1.43,
+       "label": "FY2025"
+      },
+      {
+       "v": 1.62,
+       "label": "Trailing 12 months"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Measure the headroom",
+     "x": "How far can Larkfield's cash flow fall before the test fails?",
+     "inputs": [
+      {
+       "id": "cash",
+       "label": "Cash flow after distributions, FY2025",
+       "v": 508630,
+       "fmt": "usd",
+       "min": 300000,
+       "max": 700000,
+       "step": 1000
+      },
+      {
+       "id": "ds",
+       "label": "Proposed yearly debt service",
+       "v": 355179,
+       "fmt": "usd"
+      },
+      {
+       "id": "level",
+       "label": "Covenant level",
+       "v": 1.25,
+       "fmt": "x",
+       "min": 1,
+       "max": 1.5,
+       "step": 0.05
+      }
+     ],
+     "outs": [
+      {
+       "label": "Actual coverage",
+       "f": "cash / ds",
+       "fmt": "x",
+       "expect": 1.43
+      },
+      {
+       "id": "need",
+       "label": "Cash flow needed to pass",
+       "f": "ds * level",
+       "fmt": "usd",
+       "expect": 443974
+      },
+      {
+       "id": "room",
+       "label": "Dollars of room",
+       "f": "cash - need",
+       "fmt": "usd",
+       "expect": 64656
+      },
+      {
+       "label": "Headroom",
+       "f": "room / cash",
+       "fmt": "pct",
+       "key": true,
+       "expect": 0.1271,
+       "test": {
+        "op": ">=",
+        "v": 0.15,
+        "pass": "A cushion of 15% or more",
+        "fail": "Thinner than a 15% cushion"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Headroom of 12.7% is thin. A fall of $64,656 in cash flow breaks the covenant. Two facts soften that. On the trailing twelve months coverage is 1.62x, a cushion of about 23%. And the owners took {{opco.coverage.distributions|usd}} in distributions: before those, coverage is {{opco.coverage.proposedDscr|x}}. The test is tight because of a choice the owners control, which is the reason this covenant is measured after distributions."
+    },
+    {
+     "t": "h",
+     "x": "Covenants for the case"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Covenant",
+      "Level",
+      "Actual",
+      "Headroom"
+     ],
+     "rows": [
+      [
+       "Coverage after distributions, operating company",
+       "1.25x minimum",
+       "1.43x",
+       "12.7%"
+      ],
+      [
+       "Total debt to EBITDA, operating company",
+       "2.75x maximum",
+       "2.02x",
+       "26.7%"
+      ],
+      [
+       "Tangible net worth plus subordinated owner loans",
+       "$1,500,000 minimum",
+       "$1,774,116",
+       "15.5%"
+      ],
+      [
+       "Property coverage, property company",
+       "1.20x minimum",
+       "1.62x",
+       "26.0%"
+      ]
+     ],
+     "note": "Actual figures use FY2025 results with the proposed debt and the September 30, 2026 balance sheet. Headroom is the fall in cash flow, EBITDA, net worth or property income that would fail the test. Total debt after closing is $1,807,519: the line at $596,519, existing equipment notes of $581,000, the new $480,000 loan and $150,000 of owner loans. Property coverage is the FY2025 net operating income of $220,000 over new payments of $135,702. The bank's own underwriting shows 1.41x because it also deducts vacancy and reserves."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Headroom under each covenant",
+     "cap": "Coverage is the tight one. The other three give warning without tripping in an ordinary year",
+     "fmt": "pct",
+     "ref": {
+      "v": 0.15,
+      "label": "Low end of a common range"
+     },
+     "items": [
+      {
+       "label": "Coverage after distributions",
+       "v": 0.127,
+       "tone": "d"
+      },
+      {
+       "label": "Debt to EBITDA",
+       "v": 0.267,
+       "tone": "a"
+      },
+      {
+       "label": "Net worth",
+       "v": 0.155,
+       "tone": "a"
+      },
+      {
+       "label": "Property coverage",
+       "v": 0.26,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Test dates"
+    },
+    {
+     "t": "p",
+     "x": "A covenant is only as good as the date it is tested and the statement it is tested on. Yearly tests on the fiscal year-end statement are common for smaller loans. Riskier loans are tested every quarter on the trailing twelve months. The trade is simple: more tests catch trouble sooner and cost both sides more work."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "How late a yearly test can be",
+     "cap": "Trouble that starts in early 2027 may not fail a test until spring 2028",
+     "items": [
+      {
+       "when": "January 2027",
+       "h": "Fiscal year begins",
+       "x": "A weak year could start here",
+       "tone": "n"
+      },
+      {
+       "when": "December 31, 2027",
+       "h": "Fiscal year ends",
+       "x": "The test date",
+       "tone": "n"
+      },
+      {
+       "when": "Late April 2028",
+       "h": "Statements are due",
+       "x": "120 days after year end",
+       "tone": "n"
+      },
+      {
+       "when": "May 2028",
+       "h": "The bank tests the covenants",
+       "x": "Up to 16 months after the weakness began",
+       "tone": "warn"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "That lag is the reason the Larkfield structure also asks for quarterly statements and a monthly [[borrowing-base-certificate|borrowing base certificate]]. They are not covenant tests, but they show the direction long before the yearly test does."
+    },
+    {
+     "t": "h",
+     "x": "Define every word"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A covenant section, line by line",
+     "cap": "Model wording for teaching. The notes show what each line settles",
+     "doc": "Loan agreement, Section 6: Financial covenants",
+     "sub": "Borrower: Larkfield Packaging, Inc., the operating company",
+     "rows": [
+      {
+       "sec": "6.1 Debt service coverage"
+      },
+      {
+       "line": "6.1",
+       "label": "Borrower shall maintain a Debt Service Coverage Ratio of not less than",
+       "v": "1.25 to 1.00",
+       "note": "The level",
+       "hl": true
+      },
+      {
+       "label": "Tested as of each fiscal year end",
+       "v": "First test 12/31/2027",
+       "note": "The date"
+      },
+      {
+       "label": "Cash Flow means EBITDA, less income taxes paid, less Distributions",
+       "note": "After distributions. Leave this out and FY2025 shows 2.50x"
+      },
+      {
+       "label": "Debt Service means scheduled principal plus interest expense for the period",
+       "note": "Settles whether line interest counts. Here it does"
+      },
+      {
+       "label": "EBITDA means net income plus interest, taxes, depreciation and amortization, less gains that will not recur",
+       "note": "Names what may and may not be added back"
+      },
+      {
+       "sec": "6.2 Leverage"
+      },
+      {
+       "line": "6.2",
+       "label": "Total Debt to EBITDA shall not exceed",
+       "v": "2.75 to 1.00",
+       "note": "Total Debt means all borrowed money, including owner loans and leases",
+       "hl": true
+      },
+      {
+       "sec": "6.3 Net worth"
+      },
+      {
+       "line": "6.3",
+       "label": "Tangible Net Worth plus Subordinated Debt shall be not less than",
+       "v": "$1,500,000",
+       "note": "Equity, less intangibles and amounts due from owners",
+       "hl": true
+      },
+      {
+       "sec": "6.4 Basis of calculation"
+      },
+      {
+       "line": "6.4",
+       "label": "All tests use the annual statements delivered under Section 5",
+       "v": "CPA-reviewed",
+       "note": "Names the source, so both sides compute from the same page"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Same name, different math",
+     "x": "Ask three bankers to compute debt service coverage and you may get three answers. Before or after distributions? With or without the line's interest? On last year's payments or next year's? A covenant that only says 1.25x coverage will be argued about on the day it matters. Write the formula into the agreement and run it once on real numbers before closing."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "What happens on a breach",
+     "x": "Most breaches end in a written waiver, often with a fee, a tighter term or more reporting. That is the covenant working: it forced a conversation while the borrower could still fix the problem. A breach that is neither waived nor acted on is the worst outcome, because silence can weaken the bank's rights later."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Start from the risk",
+       "x": "Choose two or three measures that would move first if this borrower got into trouble."
+      },
+      {
+       "h": "Compute each on actual numbers",
+       "x": "Use the last full year with the proposed debt, then the trailing twelve months."
+      },
+      {
+       "h": "Set the level",
+       "x": "Check it against policy, then measure the headroom in dollars and in percent."
+      },
+      {
+       "h": "Write the definition",
+       "x": "Every defined word gets a formula a stranger could follow."
+      },
+      {
+       "h": "Name the test date and the statement",
+       "x": "Then put the date in the [[tickler]] system."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "financial-covenant",
+    "dscr",
+    "fccr",
+    "debt-to-ebitda",
+    "tangible-net-worth",
+    "waiver",
+    "credit-policy",
+    "borrowing-base-certificate",
+    "tickler",
+    "covenant-default"
+   ],
+   "quiz": [
+    {
+     "q": "A borrower's cash flow after distributions is $600,000 and its debt service is $400,000. The covenant is 1.20x. How far can cash flow fall before a breach?",
+     "choices": [
+      "$120,000, or 20%",
+      "$200,000, or 33%",
+      "$80,000, or 13%",
+      "$100,000, or 17%"
+     ],
+     "answer": 0,
+     "why": "The test needs $400,000 times 1.20, or $480,000. That is $120,000 below today's $600,000, a 20% fall. The $200,000 answer measures the distance to 1.00x, where payments stop being covered, not to the covenant."
+    },
+    {
+     "q": "Why is Larkfield's coverage covenant defined after distributions?",
+     "choices": [
+      "Regulators require that definition",
+      "Distributions are the largest use of cash the owners control, and coverage before them hides that",
+      "Distributions lower the company's taxes"
+     ],
+     "answer": 1,
+     "why": "Before distributions coverage is 2.50x and after them it is 1.43x. A test that ignored distributions would pass while the owners drained the cushion. No regulation sets the definition. Each bank writes its own."
+    },
+    {
+     "q": "A loan has one coverage test a year, on statements due 120 days after year end. Sales collapse in February 2027. When is the earliest the covenant can fail?",
+     "choices": [
+      "March 2027",
+      "At the end of the first quarter",
+      "Spring 2028, when the 2027 statements arrive"
+     ],
+     "answer": 2,
+     "why": "The test date is December 31, 2027 and the statements arrive about 120 days later. That is roughly 14 months after the collapse. Interim statements and borrowing base reports exist to fill that gap."
+    },
+    {
+     "q": "Actual coverage is 1.80x and the policy minimum is 1.25x. A lender proposes a covenant of 1.10x so the borrower is never bothered. What is wrong with that?",
+     "choices": [
+      "Nothing. Looser is kinder to the borrower",
+      "It is below the policy minimum, and it would pass through most of a serious decline",
+      "It is too tight"
+     ],
+     "answer": 1,
+     "why": "At 1.10x the borrower could lose almost 40% of its cash flow before the bank had any right to act, and the level sits under the bank's own floor. A covenant that cannot fail gives no warning."
+    }
+   ],
+   "practice": "Using the case file, recompute the coverage covenant on the trailing twelve months: EBITDA {{opco.ttm.ebitda|usd}}, taxes {{opco.ttm.taxes|usd}}, distributions {{opco.ttm.distributions|usd}} and debt service {{opco.coverage.proposedDebtService|usd}}. Then work out the most the owners could have distributed over those twelve months and still passed at 1.25x.",
+   "deeper": [
+    {
+     "label": "OCC Comptroller's Handbook index",
+     "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html",
+     "x": "The Commercial Loans booklet discusses loan agreements and covenants"
+    }
+   ]
+  },
+  {
+   "id": "m25-l4",
+   "big": "Beyond the ratios, a loan agreement says what the borrower must do, what it must not do, and what it must send the bank and when. These rules keep cash, collateral and information where the bank expects them.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Financial covenants measure results. The rest of the [[covenant|covenants]] govern behavior. Some are [[affirmative-covenant|affirmative covenants]], promises to act: keep the insurance in force, pay taxes, send statements. Some are [[negative-covenant|negative covenants]], promises not to act without the bank's consent: borrow more, pledge assets to someone else, pay the owners more than the business can spare. Together they keep the borrower looking like the company the bank approved."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Two kinds of promise",
+     "cap": "Affirmative covenants keep things in place. Negative covenants stop cash and collateral from leaving",
+     "cols": [
+      {
+       "h": "Affirmative: the borrower shall",
+       "tone": "a",
+       "items": [
+        "Deliver financial statements and tax returns on time",
+        "Keep insurance on the collateral, with the bank named",
+        "Pay taxes when due",
+        "Keep its main operating account at the bank",
+        "Allow inspections and collateral exams",
+        "Stay in good standing in its state"
+       ]
+      },
+      {
+       "h": "Negative: the borrower shall not, without consent",
+       "tone": "d",
+       "items": [
+        "Take on more debt",
+        "Give a lien to another lender",
+        "Pay distributions beyond the limit",
+        "Lend to owners or affiliates",
+        "Sell assets outside the normal course of business",
+        "Change owners, managers or the line of business"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Limits on distributions"
+    },
+    {
+     "t": "p",
+     "x": "Larkfield is an [[s-corporation|S corporation]], so its profit is taxed on the owners' returns and the owners need [[distributions]] at least large enough to pay that tax. Beyond the tax, distributions are a choice. In FY2025 the owners took {{opco.fy2025.distributions|usd}}. A limit turns the coverage covenant into a rule the owners can follow during the year: distributions are allowed only if coverage after them stays at 1.25x or better."
+    },
+    {
+     "t": "viz",
+     "kind": "segbar",
+     "title": "FY2025 cash flow of $888,630 under a 1.25x rule",
+     "cap": "The owners could have taken $444,656 and still passed. They took $380,000, which left $64,656 of room",
+     "fmt": "usd",
+     "segs": [
+      {
+       "label": "Debt service on the proposed loans",
+       "v": 355179,
+       "tone": "d"
+      },
+      {
+       "label": "Cushion the covenant keeps in the company",
+       "v": 88795,
+       "tone": "c"
+      },
+      {
+       "label": "Distributions taken",
+       "v": 380000,
+       "tone": "b"
+      },
+      {
+       "label": "Room left",
+       "v": 64656,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Distributions by another name",
+     "x": "The balance sheet shows {{opco.fy2025.dueFromOwner|usd}} due from an owner, up $25,000 in FY2025. A loan to an owner takes cash out of the company exactly as a distribution does, and it is rarely repaid. The same is true of rent raised above the market rate and of pay raises for the owners. A distribution limit needs a matching bar on loans and advances to owners and affiliates."
+    },
+    {
+     "t": "h",
+     "x": "Limits on added debt"
+    },
+    {
+     "t": "p",
+     "x": "Every new loan from someone else adds payments the bank did not underwrite and may put another lender's [[lien]] on assets. Larkfield took on $190,000 of new equipment debt in FY2024 and $260,000 in FY2025. That is normal for a growing plant, and a flat ban would only produce a stream of requests for consent. A workable limit allows a set amount of new equipment financing each year and requires consent above it."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Negative covenant",
+      "Model limit for Larkfield",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Distributions",
+       "Tax distributions at any time. Others only if coverage after them is 1.25x or better",
+       "Keeps the cushion in the company"
+      ],
+      [
+       "Loans to owners and affiliates",
+       "None beyond the $85,000 now on the books",
+       "Closes the side door"
+      ],
+      [
+       "Added debt",
+       "Up to $100,000 a year of new equipment financing. More needs consent",
+       "Lets the plant grow without surprise payments"
+      ],
+      [
+       "Liens",
+       "None, except on equipment bought with permitted debt",
+       "Protects the bank's place in line"
+      ],
+      [
+       "Change of ownership",
+       "Dana Whitlock and Luis Serrano keep control",
+       "The bank lent to these two people"
+      ]
+     ],
+     "note": "Model terms for teaching. Real amounts are set loan by loan."
+    },
+    {
+     "t": "h",
+     "x": "Reporting"
+    },
+    {
+     "t": "p",
+     "x": "A [[reporting-requirement|reporting requirement]] is a covenant too. It is the one that makes every other covenant testable. Each item needs three things: who sends it, how often, and how many days after the period ends. The [[compliance-certificate|compliance certificate]] is the borrower's own signed computation of the financial covenants."
+    },
+    {
+     "t": "table",
+     "head": [
+      "What",
+      "From",
+      "How often",
+      "Due"
+     ],
+     "rows": [
+      [
+       "Annual financial statements, CPA-reviewed",
+       "Operating company",
+       "Yearly",
+       "120 days after year end"
+      ],
+      [
+       "Compliance certificate",
+       "Operating company",
+       "With the annual statements",
+       "120 days after year end"
+      ],
+      [
+       "Company-prepared statements",
+       "Operating company",
+       "Quarterly",
+       "45 days after quarter end"
+      ],
+      [
+       "Borrowing base certificate with receivable and payable agings",
+       "Operating company",
+       "Monthly",
+       "20 days after month end"
+      ],
+      [
+       "Business tax returns",
+       "Both companies",
+       "Yearly",
+       "30 days after filing"
+      ],
+      [
+       "Personal financial statement and tax return",
+       "Each guarantor",
+       "Yearly",
+       "30 days after filing"
+      ],
+      [
+       "Proof of insurance",
+       "Both companies",
+       "At each renewal",
+       "Before the old policy ends"
+      ]
+     ],
+     "note": "Day counts are typical. Policy varies by bank and by the size and risk of the loan."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "A year of due dates for a December year end",
+     "cap": "Something is due in most months. Each date goes into the tickler system at closing",
+     "items": [
+      {
+       "when": "20th of each month",
+       "h": "Borrowing base certificate",
+       "x": "With agings for the month before",
+       "tone": "b"
+      },
+      {
+       "when": "Late April",
+       "h": "Annual statements and compliance certificate",
+       "x": "120 days after December 31",
+       "tone": "a"
+      },
+      {
+       "when": "May 15",
+       "h": "First quarter statements",
+       "x": "45 days after March 31",
+       "tone": "n"
+      },
+      {
+       "when": "August 14",
+       "h": "Second quarter statements",
+       "x": "45 days after June 30",
+       "tone": "n"
+      },
+      {
+       "when": "November 14",
+       "h": "Third quarter statements",
+       "x": "45 days after September 30",
+       "tone": "n"
+      },
+      {
+       "when": "After filing",
+       "h": "Tax returns and personal statements",
+       "x": "30 days after the returns are filed",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A compliance certificate, filled in",
+     "cap": "A dry run on FY2025 results with the proposed debt. The borrower does the math and signs. The bank checks it",
+     "doc": "Compliance certificate",
+     "sub": "Larkfield Packaging, Inc., for fiscal year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Debt service coverage"
+      },
+      {
+       "line": "1",
+       "label": "EBITDA",
+       "v": 897000
+      },
+      {
+       "line": "2",
+       "label": "Less income taxes paid",
+       "v": 8370
+      },
+      {
+       "line": "3",
+       "label": "Less distributions",
+       "v": 380000,
+       "note": "The line most often left off"
+      },
+      {
+       "line": "4",
+       "label": "Cash flow: line 1 less lines 2 and 3",
+       "v": 508630
+      },
+      {
+       "line": "5",
+       "label": "Debt service",
+       "v": 355179,
+       "note": "Principal and interest, with the line fully drawn"
+      },
+      {
+       "line": "6",
+       "label": "Ratio: line 4 divided by line 5",
+       "v": 1.43,
+       "fmt": "x",
+       "hl": true,
+       "note": "Required: 1.25x or more. In compliance"
+      },
+      {
+       "sec": "Leverage"
+      },
+      {
+       "line": "7",
+       "label": "Total debt",
+       "v": 1807519
+      },
+      {
+       "line": "8",
+       "label": "Ratio: line 7 divided by line 1",
+       "v": 2.02,
+       "fmt": "x",
+       "hl": true,
+       "note": "Required: 2.75x or less. In compliance"
+      },
+      {
+       "sec": "Net worth"
+      },
+      {
+       "line": "9",
+       "label": "Tangible net worth plus subordinated owner loans",
+       "v": 1774116,
+       "hl": true,
+       "note": "Required: $1,500,000 or more. In compliance"
+      },
+      {
+       "sec": "Statements by the borrower"
+      },
+      {
+       "line": "10",
+       "label": "No event of default exists",
+       "v": "True",
+       "note": "A false statement here is itself a default"
+      },
+      {
+       "line": "11",
+       "label": "Signed by an officer",
+       "v": "Dana Whitlock, President",
+       "note": "A named person stands behind the numbers"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Who watches the dates",
+     "x": "At most banks a [[portfolio-manager|portfolio manager]] or a credit administration group owns the [[tickler]] list. A statement that is 30 days late gets a call. One that is 90 days late is an [[early-warning|early warning sign]] in its own right: borrowers with good news send it early."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "List what could leave the company",
+       "x": "Cash to owners, cash to other lenders, assets to buyers, control to new owners. Write one negative covenant for each."
+      },
+      {
+       "h": "List what the bank must see",
+       "x": "One report for each financial covenant and each kind of collateral."
+      },
+      {
+       "h": "Set a due date for every item",
+       "x": "Count the days from the period end and check that the borrower's accountant can meet them."
+      },
+      {
+       "h": "Fill in the certificate once before closing",
+       "x": "If you cannot complete it from the file, the definitions are not finished."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "covenant",
+    "affirmative-covenant",
+    "negative-covenant",
+    "distributions",
+    "s-corporation",
+    "lien",
+    "reporting-requirement",
+    "compliance-certificate",
+    "tickler",
+    "early-warning"
+   ],
+   "quiz": [
+    {
+     "q": "A company has $700,000 of cash flow before distributions and $300,000 of debt service. Its covenant is 1.25x coverage after distributions. What is the most it can distribute?",
+     "choices": [
+      "$400,000",
+      "$375,000",
+      "$325,000",
+      "$250,000"
+     ],
+     "answer": 2,
+     "why": "The covenant needs $300,000 times 1.25, or $375,000, to stay in the company. $700,000 less $375,000 leaves $325,000. The $400,000 answer would leave coverage at exactly 1.00x."
+    },
+    {
+     "q": "A borrower stayed inside its distribution limit but lent $150,000 to another company owned by the same person. Which term would have caught this?",
+     "choices": [
+      "A bar on loans and advances to owners and affiliates",
+      "The distribution limit as written",
+      "The insurance covenant"
+     ],
+     "answer": 0,
+     "why": "A distribution limit counts only distributions. The cash left by another route, so the agreement needs a separate bar on loans and advances to owners and affiliates."
+    },
+    {
+     "q": "Quarterly statements are due 45 days after the quarter ends. For the quarter ending June 30, what is the due date?",
+     "choices": [
+      "July 30",
+      "August 14",
+      "August 30",
+      "September 13"
+     ],
+     "answer": 1,
+     "why": "July has 31 days, so 31 days takes you to July 31 and 14 more to August 14. Count the days. Do not assume a month and a half."
+    },
+    {
+     "q": "Annual statements are 75 days late and the lender says the borrower is just busy. What is the best reading?",
+     "choices": [
+      "Nothing can be done until the statements arrive",
+      "It is a reporting default and a warning sign that deserves a call and a note in the file",
+      "It is grounds to call the loan at once"
+     ],
+     "answer": 1,
+     "why": "Late statements are a breach of the agreement and often the first sign of bad news. The right response is measured: contact the borrower, record it and set a date. Calling the loan over late paperwork is out of proportion."
+    }
+   ],
+   "practice": "Fill in the compliance certificate above for the trailing twelve months to September 30, 2026, using the case file. Then write the distribution limit in one sentence that Dana Whitlock could apply herself in October, before taking a year-end distribution.",
+   "deeper": []
+  },
+  {
+   "id": "m25-l5",
+   "big": "An approval is a yes with strings. Conditions say what must be true before the documents are signed, before money moves, and for as long as the loan is open. Someone other than the lender confirms each one.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A credit approval is almost never a plain yes. It is yes, provided that certain things are done or proven first. Each of those is a [[condition-precedent|condition]]. Conditions let the approver close the gaps the analysis found without holding up the decision: approve now, verify before the money goes out. The borrower sees them in the [[commitment-letter|commitment letter]]."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "From approval to an open loan",
+     "cap": "Conditions attach at three points. The later a problem is found, the more it costs to fix",
+     "nodes": [
+      {
+       "h": "Approval",
+       "x": "The decision and its conditions are written down",
+       "tone": "n"
+      },
+      {
+       "h": "Commitment letter",
+       "x": "The conditions go to the borrower in writing",
+       "tone": "n"
+      },
+      {
+       "h": "Before closing",
+       "x": "Items that must be in hand before anyone signs",
+       "tone": "b"
+      },
+      {
+       "h": "Before funding",
+       "x": "Items that must be done before each dollar goes out",
+       "tone": "c"
+      },
+      {
+       "h": "After closing",
+       "x": "Promises that last for the life of the loan",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three kinds of condition",
+     "cap": "Closing conditions prove facts. Funding conditions control cash. Ongoing conditions are the covenants",
+     "cols": [
+      {
+       "h": "Before closing",
+       "x": "Proof",
+       "tone": "b",
+       "items": [
+        "Appraisal reviewed and accepted",
+        "Title commitment showing the bank's lien position",
+        "Entity documents and authority to borrow",
+        "Insurance in place",
+        "Payoff letters from lenders being replaced",
+        "Signed subordination agreements"
+       ]
+      },
+      {
+       "h": "Before funding",
+       "x": "Control of the money",
+       "tone": "c",
+       "items": [
+        "The borrower's own cash goes in first",
+        "Invoices for what is being bought",
+        "An inspection before each construction draw",
+        "Lien waivers from contractors",
+        "A current borrowing base certificate before a line draw"
+       ]
+      },
+      {
+       "h": "Ongoing",
+       "x": "Staying approved",
+       "tone": "a",
+       "items": [
+        "Financial and other covenants",
+        "Reporting on time",
+        "Insurance renewed",
+        "Operating account kept at the bank"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Conditions for the Larkfield loans"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Condition",
+      "The gap it closes",
+      "When",
+      "Who clears it"
+     ],
+     "rows": [
+      [
+       "Lease to the operating company extended past the loan's maturity",
+       "The lease ends in 2035 and the loan matures in 2037",
+       "Before closing",
+       "Closer, with bank counsel"
+      ],
+      [
+       "Payoff letters for the $1,412,000 mortgage and the $596,519 line",
+       "The bank must end up in first position",
+       "Before closing",
+       "Closer"
+      ],
+      [
+       "Title commitment, flood determination and proof of insurance",
+       "Liens, flood zone and coverage are facts to prove",
+       "Before closing",
+       "Closer"
+      ],
+      [
+       "Appraisal of $2,650,000 reviewed by someone independent of the lender",
+       "The value supports a 60.4% loan to value",
+       "Before closing",
+       "Appraisal reviewer"
+      ],
+      [
+       "Subordination agreement for the $150,000 of owner loans",
+       "Without it the owners can repay themselves first",
+       "Before closing",
+       "Closer, with bank counsel"
+      ],
+      [
+       "Lien search, then financing statements filed",
+       "Finds other lenders' claims on business assets",
+       "Before closing",
+       "Closer"
+      ],
+      [
+       "Vendor invoice for the converting line, and proof the borrower paid its $120,000",
+       "The bank lends 80% of the real cost",
+       "Before funding the equipment loan",
+       "Loan operations"
+      ],
+      [
+       "Roof and dock door money, $150,000, paid out against invoices and lien waivers",
+       "The money goes into the building",
+       "Before each draw",
+       "Loan operations"
+      ],
+      [
+       "Borrowing base certificate and agings no more than 30 days old",
+       "Collateral supports the first draw",
+       "Before funding the line",
+       "Portfolio manager"
+      ]
+     ],
+     "note": "Job titles differ by bank. What matters is that the person who clears a condition is not the person who sold the loan."
+    },
+    {
+     "t": "p",
+     "x": "Every line in that table traces back to something found in the analysis. The lease gap came from comparing dates. The subordination came from the balance sheet. The check on the borrower's cash came from the [[sources-and-uses|sources and uses]]. A condition with no finding behind it is boilerplate, and boilerplate trains everyone to stop reading the list."
+    },
+    {
+     "t": "viz",
+     "kind": "balance",
+     "title": "The real estate loan: what funds at closing and what waits",
+     "cap": "$1,450,000 goes out on day one. The $150,000 for the roof and doors is held until the work is billed",
+     "fmt": "usd",
+     "left": {
+      "h": "The loan",
+      "items": [
+       {
+        "h": "Real estate loan",
+        "v": 1600000,
+        "tone": "d"
+       }
+      ]
+     },
+     "right": {
+      "h": "Where it goes",
+      "items": [
+       {
+        "h": "Pay off the old mortgage",
+        "x": "At closing",
+        "v": 1412000,
+        "tone": "n"
+       },
+       {
+        "h": "New roof and dock doors",
+        "x": "Held back and paid as work is done",
+        "v": 150000,
+        "tone": "c"
+       },
+       {
+        "h": "Closing costs",
+        "x": "At closing",
+        "v": 38000,
+        "tone": "n"
+       }
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "Who clears them"
+    },
+    {
+     "t": "p",
+     "x": "The lender gathers the documents. A closer or a loan operations group checks each condition against the written approval and signs off. That split matters. The lender wants the loan to close, so the lender should not be the one to decide that a condition has been met."
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "A waived condition is a changed approval",
+     "x": "If a condition cannot be met, it goes back to the person or committee that set it. Only the authority that approved the loan can remove a condition, and the change is written into the file. A condition quietly dropped at the closing table is how a bank ends up holding a loan it never approved."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "One condition with a legal clock",
+     "x": "The bank's lien on the new converting line is a [[pmsi|purchase-money security interest]]. Under the Uniform Commercial Code, as most states have adopted it, that lien takes priority over an earlier lender's general lien on equipment if it is perfected within 20 days after the borrower receives the machine. Filing the [[ucc-1|financing statement]] before delivery removes the risk."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Open items after closing",
+     "x": "Some items are allowed to trail, such as the recorded deed of trust and the final title policy. Each gets a due date and an owner. A list of open items that only grows is a finding in every [[loan-review|loan review]] and every exam, because an unperfected lien tends to be discovered on the day the bank needs it."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Read your own analysis for the word 'assumes'",
+       "x": "Every assumption that can be proven becomes a condition."
+      },
+      {
+       "h": "Sort each condition by timing",
+       "x": "Before closing, before funding or ongoing."
+      },
+      {
+       "h": "Write it so a stranger can tell whether it is met",
+       "x": "'Satisfactory insurance' is weak. Name the coverage, the amount and who is named on the policy."
+      },
+      {
+       "h": "Name who clears it",
+       "x": "And who may waive it."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "condition-precedent",
+    "commitment-letter",
+    "sources-and-uses",
+    "pmsi",
+    "ucc-1",
+    "loan-review",
+    "closing-checklist",
+    "subordination"
+   ],
+   "quiz": [
+    {
+     "q": "An approval requires the borrower to put $120,000 of its own cash into an equipment purchase. When should that be checked?",
+     "choices": [
+      "At the first annual review",
+      "Before the bank funds the equipment loan",
+      "Only if the loan later defaults"
+     ],
+     "answer": 1,
+     "why": "It is a funding condition. Once the bank's money has gone out, the bank has lost the ability to insist. Checking at the annual review finds the problem a year too late."
+    },
+    {
+     "q": "At closing the title company finds a $40,000 contractor's lien ahead of the bank. The lender wants to close anyway and fix it later. Who can make that call?",
+     "choices": [
+      "The lender",
+      "The closer",
+      "The authority that approved the loan"
+     ],
+     "answer": 2,
+     "why": "First lien position was a condition of approval. Dropping or delaying it changes the approval, and only the approving authority can do that. The closer's job is to refuse to sign off, not to decide."
+    },
+    {
+     "q": "Which condition is written so that a stranger could tell whether it has been met?",
+     "choices": [
+      "Hazard insurance on the building for full replacement cost, with the bank named as mortgagee",
+      "Satisfactory evidence of insurance",
+      "Insurance acceptable to the bank"
+     ],
+     "answer": 0,
+     "why": "It names the kind of cover, the amount and the bank's status on the policy. The other two leave the test to someone's opinion on the day."
+    },
+    {
+     "q": "A new machine is delivered on June 1. The bank that financed it files its financing statement on June 28. Another lender already holds a general lien on all equipment. Who is first on the new machine?",
+     "choices": [
+      "The bank, because its loan paid for the machine",
+      "The earlier lender, because the bank filed more than 20 days after delivery",
+      "The two lenders share equally"
+     ],
+     "answer": 1,
+     "why": "Purchase-money priority over an earlier lien depends on perfecting within 20 days after the borrower takes possession. June 28 is 27 days. Paying for the machine is not enough without a timely filing."
+    }
+   ],
+   "practice": "Go through the case file and list three more facts the analysis relies on that have not yet been proven by a document. Turn each into a condition, with its timing and the person who clears it.",
+   "deeper": [
+    {
+     "label": "Uniform Commercial Code section 9-324",
+     "url": "https://www.law.cornell.edu/ucc/9/9-324",
+     "x": "Priority of purchase-money security interests"
+    }
+   ]
+  },
+  {
+   "id": "m25-l6",
+   "big": "When there is not enough to pay everyone, order decides who is paid. Subordination and intercreditor agreements fix that order in writing before trouble, so the bank's claim sits ahead of owners, sellers and junior lenders.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A company owes money to many parties at once: banks, equipment lenders, suppliers, sometimes its own owners. While it is healthy the order does not matter, because everyone is paid. When it fails, order is everything. Structuring includes deciding where the bank stands in that line and getting the other parties to agree in writing."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "Who is paid first at Larkfield Packaging after closing",
+     "cap": "Balances at September 30, 2026 plus the new equipment loan. The owners' $150,000 ranks below the other creditors only if they sign an agreement saying so",
+     "top": "Paid first",
+     "bottom": "Paid last",
+     "fmt": "usd",
+     "layers": [
+      {
+       "h": "Secured lenders",
+       "x": "The bank's line and equipment loan, and the existing equipment notes, each paid from its own collateral",
+       "v": 1657519,
+       "tone": "d"
+      },
+      {
+       "h": "Suppliers and accrued bills",
+       "x": "Unsecured. Paid from what the secured lenders leave",
+       "v": 885111,
+       "tone": "n"
+      },
+      {
+       "h": "Owner loans",
+       "x": "Subordinated",
+       "v": 150000,
+       "tone": "c"
+      },
+      {
+       "h": "Owners' equity",
+       "x": "Whatever remains",
+       "v": 1709116,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Subordinated owner debt"
+    },
+    {
+     "t": "p",
+     "x": "The owners have lent Larkfield {{opco.ytd2026.subDebt|usd}}, and the balance has not moved in three years. On paper that is [[subordinated-debt|subordinated debt]]. In practice it is only as subordinated as a signed agreement makes it. Without one, the owners can repay themselves whenever cash is on hand, which is exactly when the bank would want the cash to stay. With one, the bank can treat the loans as if they were [[equity]]."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "Why the agreement matters to the ratios",
+     "cap": "September 30, 2026. With a signed subordination the owner loans count toward net worth",
+     "parts": [
+      {
+       "h": "Equity",
+       "x": "From the balance sheet",
+       "v": 1709116,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "Due from owner",
+       "x": "An asset the bank does not count",
+       "v": 85000,
+       "fmt": "usd",
+       "op": "-",
+       "tone": "n"
+      },
+      {
+       "h": "Subordinated owner loans",
+       "x": "Debt that behaves like equity",
+       "v": 150000,
+       "fmt": "usd",
+       "op": "+",
+       "tone": "c"
+      }
+     ],
+     "result": {
+      "h": "Net worth the bank counts",
+      "x": "Tangible net worth plus subordinated debt",
+      "v": 1774116,
+      "fmt": "usd"
+     }
+    },
+    {
+     "t": "h",
+     "x": "Standby: how strict the wait is"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three levels of standby",
+     "cap": "The stricter the standby, the more the debt can be counted like equity",
+     "cols": [
+      {
+       "h": "Full standby",
+       "x": "Nothing is paid",
+       "tone": "a",
+       "items": [
+        "No principal and no interest while the bank is owed",
+        "A payment received by mistake is held for the bank",
+        "The holder cannot sue or take collateral",
+        "Counts as equity in the bank's ratios"
+       ]
+      },
+      {
+       "h": "Partial standby",
+       "x": "Interest only, with conditions",
+       "tone": "c",
+       "items": [
+        "Interest may be paid while there is no default",
+        "Payments stop the day a covenant is broken",
+        "Principal waits until the bank is repaid",
+        "Counts as debt for coverage, since interest is paid"
+       ]
+      },
+      {
+       "h": "No agreement",
+       "x": "Ordinary debt",
+       "tone": "d",
+       "items": [
+        "Paid whenever the company chooses",
+        "Competes with the bank for cash",
+        "Counts fully as debt",
+        "Often repaid just before trouble shows"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "For Larkfield the recommended term is full [[standby-debt|standby]] on the owner loans, signed by both owners before closing. The cost to them is small, since the balance has not been paid down in three years anyway."
+    },
+    {
+     "t": "h",
+     "x": "Seller debt"
+    },
+    {
+     "t": "p",
+     "x": "The same tool is used when a business is bought. The seller often takes part of the price as a [[seller-note|seller note]], and the bank lending the rest wants that note behind it. Take a business bought with an [[sba-7a|SBA 7(a) loan]]: project costs of $1,500,000 call for an [[equity-injection|equity injection]] of at least 10%, or $150,000."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Seller notes and the SBA injection",
+     "x": "Under the SBA's operating procedures effective October 1, 2026, a seller note can count toward the required injection only if it is on full standby, with no principal or interest paid for the life of the 7(a) loan. Even then, standby debt and similar limited sources can supply at most half of the injection. In the example that is $75,000 of the $150,000. A temporary exception, for loans approved from November 11, 2026 to September 30, 2027, lets these sources supply all of it where veterans own at least half of the business after closing."
+    },
+    {
+     "t": "h",
+     "x": "Second liens and shared collateral"
+    },
+    {
+     "t": "p",
+     "x": "The bank will hold a [[blanket-lien|blanket lien]] on all of Larkfield's business assets. On the existing machines that lien is second, because the lenders who financed those machines got there first. A second lien is worth only what is left after the first is paid in full."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "What the bank's second lien on existing equipment is worth",
+     "cap": "Start from liquidation value, not the book value of $1,385,000. The second position is worth $319,000 today",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Existing equipment at liquidation value",
+       "v": 900000,
+       "kind": "start"
+      },
+      {
+       "label": "Owed to first lien lenders",
+       "v": 581000,
+       "kind": "sub"
+      },
+      {
+       "label": "Left for the bank",
+       "v": 319000,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "When two lenders share a borrower, an [[intercreditor|intercreditor agreement]] settles the hard questions in advance:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Which lender is first on which collateral",
+      "Who may start a sale of collateral, and how long the other must wait",
+      "Whether the junior lender keeps receiving payments after a default",
+      "How the proceeds of a sale are split",
+      "Whether one lender may buy out the other's loan"
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Claims on Larkfield Packaging",
+     "cap": "Three groups hold claims. Written agreements set the order among them",
+     "nodes": [
+      {
+       "id": "bank",
+       "h": "The bank",
+       "x": "First on receivables, inventory and the new machine",
+       "col": 1,
+       "row": 1,
+       "tone": "d"
+      },
+      {
+       "id": "equip",
+       "h": "Existing equipment lenders",
+       "x": "First on the machines they financed",
+       "col": 3,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "opco",
+       "h": "Larkfield Packaging",
+       "x": "The borrower",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "own",
+       "h": "The owners",
+       "x": "Lent $150,000, on standby",
+       "col": 1,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "bank",
+       "to": "opco",
+       "label": "$1,076,519"
+      },
+      {
+       "from": "equip",
+       "to": "opco",
+       "label": "$581,000"
+      },
+      {
+       "from": "own",
+       "to": "opco",
+       "label": "$150,000"
+      },
+      {
+       "from": "bank",
+       "to": "equip",
+       "label": "second lien",
+       "dash": true
+      },
+      {
+       "from": "bank",
+       "to": "own",
+       "label": "subordination",
+       "dash": true
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Check that it is still there",
+     "x": "Subordinated debt has a way of shrinking. At each annual review, compare the balance with last year's. If owner loans fell while the company was short of cash, money went to the owners ahead of the bank and the agreement was broken."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "List every creditor and what each can seize",
+       "x": "Use the balance sheet, the debt schedule and a lien search."
+      },
+      {
+       "h": "Decide where the bank must stand on each asset",
+       "x": "First on what it finances. Second is acceptable only as extra support."
+      },
+      {
+       "h": "Put every junior claim in writing",
+       "x": "A subordination agreement for owner and seller debt, an intercreditor agreement with other lenders."
+      },
+      {
+       "h": "Count second liens at their net value",
+       "x": "Liquidation value less the first lien, never the full value."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "subordinated-debt",
+    "subordination",
+    "standby-debt",
+    "seller-note",
+    "sba-7a",
+    "equity-injection",
+    "blanket-lien",
+    "intercreditor",
+    "priority",
+    "equity"
+   ],
+   "quiz": [
+    {
+     "q": "A borrower's equipment has a liquidation value of $500,000. Another lender holds the first lien and is owed $420,000. What is the bank's second lien worth?",
+     "choices": [
+      "$500,000",
+      "$80,000",
+      "$420,000",
+      "$250,000"
+     ],
+     "answer": 1,
+     "why": "The first lien is paid in full before the second receives anything. $500,000 less $420,000 leaves $80,000. Counting the full $500,000 is the classic mistake."
+    },
+    {
+     "q": "A company has equity of $900,000, $100,000 due from its owner, and $200,000 of owner loans with no signed subordination. How much net worth should the bank count?",
+     "choices": [
+      "$1,100,000",
+      "$1,000,000",
+      "$800,000"
+     ],
+     "answer": 2,
+     "why": "Take out the $100,000 due from the owner to get $800,000. The owner loans can be added only when a signed subordination keeps them in place. With one, the figure would be $1,000,000."
+    },
+    {
+     "q": "An SBA 7(a) purchase has project costs of $2,000,000 and needs a $200,000 injection. The seller offers a $150,000 note on full standby for the life of the loan. For most buyers, how much of it counts toward the injection?",
+     "choices": [
+      "$100,000",
+      "$150,000",
+      "$200,000",
+      "None of it"
+     ],
+     "answer": 0,
+     "why": "Standby debt can supply at most half of the injection, and half of $200,000 is $100,000. The buyer must bring the other $100,000 from full sources such as cash."
+    },
+    {
+     "q": "At the annual review, owner loans have dropped from $150,000 to $90,000 while the line of credit rose. What is the most likely reading?",
+     "choices": [
+      "The company's finances improved",
+      "The owners repaid themselves $60,000, probably with borrowed money, in breach of the standby",
+      "The loans were written off"
+     ],
+     "answer": 1,
+     "why": "Subordinated debt on standby should not fall while the bank is owed. A drop alongside a rising line suggests the bank's own money repaid the owners. Ask at once and check the agreement."
+    }
+   ],
+   "practice": "From the September 30, 2026 balance sheet in the case file, list every creditor group of the operating company with its balance and the collateral, if any, it can reach. Mark where the bank will stand on each asset after closing.",
+   "deeper": []
+  },
+  {
+   "id": "m25-l7",
+   "big": "No loan fits every line of policy. An exception is fine when it is named exactly, answered by a mitigant that acts on the same risk, approved at the right level and tracked afterward. Hidden exceptions are the dangerous ones.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "[[credit-policy|Credit policy]] is the bank's own rulebook: minimum coverage, maximum loan to value, required statements and so on. A request that breaks one of those rules is a [[policy-exception|policy exception]]. Exceptions are allowed, because policy cannot foresee every sound loan. What is not allowed is an exception nobody wrote down."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "The life of an exception",
+     "cap": "Each step is a sentence in the memo or a field in the loan system",
+     "nodes": [
+      {
+       "h": "Find",
+       "x": "Test the request against every policy limit"
+      },
+      {
+       "h": "Name",
+       "x": "State the rule, the required level and the actual level"
+      },
+      {
+       "h": "Mitigate",
+       "x": "Give the fact or term that offsets this risk"
+      },
+      {
+       "h": "Approve",
+       "x": "At the level policy requires for exceptions"
+      },
+      {
+       "h": "Track",
+       "x": "Code it in the loan system and report it"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Find: test the case against policy"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Policy test at an example bank",
+      "Required",
+      "Larkfield",
+      "Result"
+     ],
+     "rows": [
+      [
+       "Business coverage after distributions",
+       "1.25x or more",
+       "1.43x",
+       "Meets"
+      ],
+      [
+       "Global coverage",
+       "1.25x or more",
+       "1.81x",
+       "Meets"
+      ],
+      [
+       "Real estate loan to value",
+       "75% or less",
+       "60.4%",
+       "Meets"
+      ],
+      [
+       "Property coverage, as underwritten",
+       "1.25x or more",
+       "1.41x",
+       "Meets"
+      ],
+      [
+       "Property coverage with the rate 2.00% higher",
+       "1.20x or more",
+       "1.19x",
+       "Exception"
+      ],
+      [
+       "Equipment advance",
+       "80% of cost or less",
+       "80%",
+       "Meets"
+      ],
+      [
+       "Annual statements for relationships over $2,000,000",
+       "CPA-reviewed",
+       "Tax returns and company-prepared",
+       "Exception"
+      ]
+     ],
+     "note": "The limits are an example policy written for this lesson. Every bank sets its own."
+    },
+    {
+     "t": "p",
+     "x": "Seven tests, two exceptions. Neither is large. Both still have to be named, because the approver is entitled to know every place the loan departs from the rules, and because the next reader of the file will check."
+    },
+    {
+     "t": "h",
+     "x": "Name and mitigate"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Weak and strong mitigants",
+     "cap": "A mitigant must act on the same risk as the exception, and it must be a fact or a term, not a compliment",
+     "cols": [
+      {
+       "h": "Weak",
+       "tone": "n",
+       "items": [
+        "Long-standing, well-regarded customer",
+        "Strong guarantors",
+        "Good collateral",
+        "Experienced management",
+        "The lender knows the borrower well"
+       ]
+      },
+      {
+       "h": "Strong",
+       "tone": "a",
+       "items": [
+        "The rate is fixed for the full ten year term, so the payment cannot rise",
+        "The loan is 60.4% of value against a 75% limit",
+        "Global coverage is 1.81x, and 1.51x if EBITDA falls 20%",
+        "Three years of results come from filed tax returns",
+        "Reviewed statements are required from the next fiscal year"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Model wording: exception 1",
+     "x": "Policy exception: property coverage at a stressed rate. Policy requires 1.20x with the rate 2.00% above the note rate. Larkfield Industrial Holdings shows 1.19x: net operating income of $191,602 against stressed payments of $161,126, a shortfall of $1,749 a year. Mitigants: the rate is fixed at 7.00% for the full ten year term, loan to value is 60.4% against a 75% limit, and global coverage is 1.81x. Not mitigated: refinancing the $1,258,134 balloon in 2037 if rates are higher then."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Model wording: exception 2",
+     "x": "Policy exception: statement quality. Policy requires CPA-reviewed annual statements for relationships above $2,000,000. Total exposure is $2,830,000, and the file holds tax returns for FY2023 to FY2025 and company-prepared interim statements. Mitigants: three years of filed returns show a steady trend, monthly agings and borrowing base certificates let the bank test receivables directly, and the loan agreement requires reviewed statements from the next fiscal year. Not mitigated: the September 30, 2026 figures have not been checked by an outside accountant."
+    },
+    {
+     "t": "h",
+     "x": "Approve and track"
+    },
+    {
+     "t": "p",
+     "x": "Many banks require an exception to be approved one level above the normal [[lending-authority|lending authority]], or by a senior credit officer. After approval the exception is coded in the loan system. Management and the board see the totals: how many loans carry exceptions, of what kind, from which lenders. A rising share is read as policy being ignored, or as policy that no longer fits the market."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Exceptions the regulators count",
+     "x": "Federal real estate lending standards set [[supervisory-ltv|supervisory loan to value limits]]: 85% for improved property such as the Larkfield plant. A bank may lend above them, but the total of such loans is capped at 100% of its capital, and the guidelines call for those loans to be identified and reported to the board at least quarterly. At 60.4% this loan is well inside the limit."
+    },
+    {
+     "t": "h",
+     "x": "Structure the case"
+    },
+    {
+     "t": "p",
+     "x": "Here is the whole structure in one place. Each line answers a risk found earlier in this module."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The recommended terms for the three Larkfield loans",
+     "cap": "A summary of terms is the one page the approver, the closer and the borrower all work from",
+     "doc": "Summary of terms",
+     "sub": "Larkfield relationship, $2,830,000 in three loans",
+     "rows": [
+      {
+       "sec": "Loan 1: Larkfield Packaging, Inc., revolving line of credit"
+      },
+      {
+       "label": "Amount and rate",
+       "v": "$750,000 at prime plus 0.50%, floating",
+       "note": "7.75% today"
+      },
+      {
+       "label": "Term and payments",
+       "v": "12 months, interest monthly",
+       "note": "A fresh decision every year"
+      },
+      {
+       "label": "Collateral",
+       "v": "First lien on receivables and inventory",
+       "note": "Borrowing base: 80% of eligible receivables, 50% of eligible inventory up to $300,000"
+      },
+      {
+       "sec": "Loan 2: Larkfield Packaging, Inc., equipment loan"
+      },
+      {
+       "label": "Amount and rate",
+       "v": "$480,000 at 7.25% fixed",
+       "note": "80% of the $600,000 cost. The borrower pays $120,000 first"
+      },
+      {
+       "label": "Term and payments",
+       "v": "84 payments of $7,303.29",
+       "note": "Fully repaid in seven years"
+      },
+      {
+       "label": "Collateral",
+       "v": "Purchase-money lien on the new line",
+       "note": "Financing statement filed before delivery"
+      },
+      {
+       "sec": "Loan 3: Larkfield Industrial Holdings, LLC, real estate loan"
+      },
+      {
+       "label": "Amount and rate",
+       "v": "$1,600,000 at 7.00% fixed",
+       "note": "60.4% of the $2,650,000 appraised value"
+      },
+      {
+       "label": "Term and payments",
+       "v": "10 years, $11,308.47 a month",
+       "note": "25 year schedule. Balloon of $1,258,134"
+      },
+      {
+       "label": "Collateral",
+       "v": "First deed of trust and assignment of rents",
+       "note": "$150,000 held back for the roof and dock doors"
+      },
+      {
+       "sec": "All three loans"
+      },
+      {
+       "label": "Guaranties",
+       "v": "Dana Whitlock and Luis Serrano, unlimited",
+       "note": "The operating company also guarantees the real estate loan"
+      },
+      {
+       "label": "Cross terms",
+       "v": "Cross-default and cross-collateral",
+       "note": "Trouble on one loan is trouble on all three"
+      },
+      {
+       "label": "Financial covenants",
+       "v": "Coverage 1.25x, debt to EBITDA 2.75x, net worth $1,500,000, property coverage 1.20x",
+       "note": "Business coverage is tested after distributions"
+      },
+      {
+       "label": "Other covenants",
+       "v": "Limits on distributions, owner loans and added debt",
+       "note": "Owner loans of $150,000 on full standby"
+      },
+      {
+       "label": "Conditions",
+       "v": "Lease extended past 2037, payoffs, title, subordination",
+       "note": "Cleared by the closer, not the lender"
+      },
+      {
+       "label": "Policy exceptions",
+       "v": "Two",
+       "note": "Stressed property coverage of 1.19x, and statement quality",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Run the policy checklist line by line",
+       "x": "Do it before writing the memo, so that exceptions shape the structure instead of surprising you."
+      },
+      {
+       "h": "Write each exception in three parts",
+       "x": "The rule, the actual figure and the size of the gap."
+      },
+      {
+       "h": "Pair it with a mitigant on the same risk",
+       "x": "Then say what is left unmitigated."
+      },
+      {
+       "h": "Check the approval level",
+       "x": "An exception can move a loan to a higher authority."
+      },
+      {
+       "h": "Code it at booking",
+       "x": "An exception that is approved but not coded disappears from every report."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "credit-policy",
+    "policy-exception",
+    "mitigant",
+    "lending-authority",
+    "supervisory-ltv",
+    "cross-default",
+    "cross-collateral",
+    "unlimited-guaranty",
+    "term-sheet"
+   ],
+   "quiz": [
+    {
+     "q": "Policy caps loan to value at 75%. A request is for $820,000 against a value of $1,000,000. Which statement names the exception properly?",
+     "choices": [
+      "Loan to value is slightly above policy",
+      "Loan to value is 82% against a 75% limit, which is $70,000 over the policy maximum of $750,000",
+      "Collateral coverage is adequate"
+     ],
+     "answer": 1,
+     "why": "A named exception gives the rule, the actual figure and the size of the gap. 'Slightly above' hides all three, and the approver cannot weigh what has not been measured."
+    },
+    {
+     "q": "The exception is coverage of 1.15x against a 1.25x minimum. Which mitigant acts on the same risk?",
+     "choices": [
+      "The owner has banked here for 20 years",
+      "The guarantor has a high credit score",
+      "A signed contract adds cash flow from next quarter, and coverage will be tested quarterly until it shows"
+     ],
+     "answer": 2,
+     "why": "The risk is thin cash flow. Only the third answer adds cash flow and gives the bank a way to check it. Loyalty and a credit score say nothing about whether payments will be covered."
+    },
+    {
+     "q": "A property has net operating income of $191,602. Payments at a rate 2.00% higher would be $161,126, and policy wants 1.20x on that basis. By how much does income fall short?",
+     "choices": [
+      "$1,749",
+      "$30,476",
+      "$38,320",
+      "There is no shortfall"
+     ],
+     "answer": 0,
+     "why": "1.20 times $161,126 is $193,351. Income is $191,602, so the gap is $1,749. The $30,476 answer is income less payments, which measures the surplus over 1.00x, not the gap to 1.20x."
+    },
+    {
+     "q": "One lender's loans carry policy exceptions three times as often as other lenders' loans. Every exception was approved. What should credit management conclude?",
+     "choices": [
+      "Nothing, since each one was approved",
+      "Either that lender's market needs a different policy or the lender is stretching. Both deserve a look",
+      "The lender should lose all authority at once"
+     ],
+     "answer": 1,
+     "why": "Tracking exists to show patterns that single approvals cannot. A cluster may mean the policy is wrong for that market or that standards are slipping. It is a question to answer, not yet a verdict."
+    }
+   ],
+   "practice": "Write the two Larkfield exceptions in your own words, each in three sentences: the rule and the gap, the mitigant, and what remains. Then test the case against one more rule of your own choosing: guarantor liquid assets of at least 10% of total loans. Combined liquid assets are $775,000 and total loans are {{request.total|usd}}.",
+   "deeper": [
+    {
+     "label": "Real estate lending standards, 12 CFR Part 365",
+     "url": "https://www.ecfr.gov/current/title-12/part-365",
+     "x": "The supervisory loan to value limits and how loans above them are treated"
+    }
+   ]
+  }
+ ]
+}

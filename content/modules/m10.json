@@ -1,0 +1,3747 @@
+{
+ "id": "m10",
+ "viz": {
+  "kind": "flow",
+  "title": "How to walk through a business tax return",
+  "cap": "The entity decides the form. After that the order is the same for every return",
+  "nodes": [
+   {
+    "h": "Name the entity",
+    "x": "Lesson 1. It decides which form you get",
+    "tone": "n"
+   },
+   {
+    "h": "Read page one",
+    "x": "Lessons 2, 5 and 7. Sales, owner pay, interest, depreciation, profit",
+    "tone": "a"
+   },
+   {
+    "h": "Follow profit to the owners",
+    "x": "Lesson 3. Schedule K and each K-1, and the cash actually paid out",
+    "tone": "d"
+   },
+   {
+    "h": "Check the balance sheet and equity",
+    "x": "Lesson 4. Schedules L, M-1 and M-2",
+    "tone": "c"
+   },
+   {
+    "h": "Rebuild rental income",
+    "x": "Lesson 6. Form 8825, plus depreciation and interest",
+    "tone": "a"
+   },
+   {
+    "h": "Add back depreciation",
+    "x": "Lesson 8. Form 4562 and where each kind lands",
+    "tone": "b"
+   },
+   {
+    "h": "Test the return",
+    "x": "Lesson 9. Seven traps and the IRS transcript",
+    "tone": "n"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "m10-l1",
+   "big": "The legal form of a business decides who pays the income tax, who is liable for the debts and which tax return lands in your file. Name the entity first and you know which pages to ask for.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Before you read a tax return you have to know which return to expect. A business can take one of five legal forms. Each form answers three questions differently: who pays the income tax, who is on the hook if the business cannot pay its debts, and what the owner receives. The answers decide which forms you request and where cash can leave before a lender is paid."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Five forms of business, side by side",
+     "cap": "Read across a row: the taxpayer, the liability and the return all change with the form",
+     "corner": "Form of business",
+     "xs": [
+      "Who pays the income tax",
+      "Owner's liability for business debts",
+      "Return filed",
+      "What the owner receives"
+     ],
+     "ys": [
+      "Sole proprietor",
+      "Partnership",
+      "Limited liability company (LLC)",
+      "S corporation",
+      "C corporation"
+     ],
+     "cells": [
+      [
+       "The owner",
+       "Unlimited and personal",
+       "Schedule C inside the owner's Form 1040",
+       "The profit itself"
+      ],
+      [
+       "The partners",
+       "General partners are liable. Limited partners are not",
+       "Form 1065",
+       "A Schedule K-1 and guaranteed payments"
+      ],
+      [
+       "Depends on how it chose to be taxed",
+       "Limited to what the owner put in",
+       "Schedule C, Form 1065, 1120-S or 1120",
+       "Depends on the tax choice"
+      ],
+      [
+       "The shareholders",
+       "Limited to what the owner put in",
+       "Form 1120-S",
+       "W-2 wages and a Schedule K-1"
+      ],
+      [
+       "The corporation, then the owners on dividends",
+       "Limited to what the owner put in",
+       "Form 1120",
+       "W-2 wages and dividends"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Who pays the tax"
+    },
+    {
+     "t": "p",
+     "x": "A [[c-corporation|C corporation]] pays income tax on its own profit. The other forms are [[pass-through|pass-through entities]]: the business reports its profit, and the owners pay the tax on their personal returns. An [[s-corporation|S corporation]] and a [[partnership]] still file a return. Its job is to measure the profit and split it among the owners on a form called a [[k-1|Schedule K-1]]. A [[sole-proprietor|sole proprietor]] skips even that and reports the business on a schedule inside the personal return."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "How a pass-through's profit reaches the tax collector",
+     "cap": "Larkfield Packaging, FY2025. The owners owe tax on all $558,000 whether or not the company pays it out",
+     "nodes": [
+      {
+       "h": "The company earns a profit",
+       "x": "Ordinary business income on its Form 1120-S",
+       "v": 558000,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "The return splits it",
+       "x": "A Schedule K-1 for each owner: 60% and 40%",
+       "tone": "n"
+      },
+      {
+       "h": "Owners report their share",
+       "x": "On Form 1040: Dana $334,800 and Luis $223,200",
+       "tone": "n"
+      },
+      {
+       "h": "Owners pay the tax",
+       "x": "From their own pockets",
+       "tone": "d"
+      },
+      {
+       "h": "The company sends them cash",
+       "x": "Distributions paid in the year",
+       "v": 380000,
+       "fmt": "usd",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Why the lender cares",
+     "x": "In a pass-through, the owners owe tax on profit they may never have received. So the company has to send them cash, called [[distributions]], at least big enough to cover that tax. Larkfield paid its owners {{opco.fy2025.distributions|usd}} in FY2025. That cash left before any lender was paid, which is why coverage is measured after distributions."
+    },
+    {
+     "t": "h",
+     "x": "Who is liable"
+    },
+    {
+     "t": "p",
+     "x": "A corporation and an LLC are separate legal persons. If the business fails, its lenders can reach the company's assets and not the owners' houses and savings. That wall is the reason banks ask the owners of a small company for a personal [[guaranty]]: a signed promise that puts the owner back on the hook. A sole proprietor has no wall at all. The business debts are the owner's debts, and the bank underwrites the person."
+    },
+    {
+     "t": "h",
+     "x": "An LLC is a legal wrapper, not a tax type"
+    },
+    {
+     "t": "p",
+     "x": "A limited liability company ([[llc|LLC]]) is created under state law. The tax code has no return called an LLC return. Each LLC is taxed as one of the other four forms, by default or by choice, so the letters on the letterhead never tell you which return to expect."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Which return an LLC files",
+     "cap": "Count the owners, then ask whether the LLC chose to be taxed as a corporation",
+     "root": {
+      "h": "LLC",
+      "x": "A state-law company with limited liability",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "One owner",
+        "h": "Single-member LLC",
+        "tone": "a",
+        "kids": [
+         {
+          "edge": "No election",
+          "h": "Owner's Form 1040",
+          "x": "Schedule C for a business, Schedule E for a rental",
+          "tone": "a"
+         },
+         {
+          "edge": "Elects corporate tax",
+          "h": "Form 1120-S or 1120",
+          "tone": "a"
+         }
+        ]
+       },
+       {
+        "edge": "Two or more owners",
+        "h": "Multi-member LLC",
+        "tone": "b",
+        "kids": [
+         {
+          "edge": "No election",
+          "h": "Form 1065",
+          "x": "Taxed as a partnership, with a K-1 for each member",
+          "tone": "b"
+         },
+         {
+          "edge": "Elects corporate tax",
+          "h": "Form 1120-S or 1120",
+          "tone": "b"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Ask how it is taxed",
+     "x": "Do not guess the return from the company's name. Ask how the entity is taxed, or read the form number printed at the top of page one. Then ask for the complete return: every page, every schedule and every K-1. Many banks ask for the three most recent years."
+    },
+    {
+     "t": "h",
+     "x": "Operating company and property company pairs"
+    },
+    {
+     "t": "p",
+     "x": "Owners of a small business often hold the building in one entity and run the business in another. The business pays rent to the property entity, and the same people own both. Lenders call this an [[opco-propco|operating company and property company]] pair. The split keeps the real estate away from the business's creditors, and it gives you two returns to read instead of one."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "The Larkfield relationship",
+     "cap": "Two people, two entities, two kinds of return. The same people sit on both sides of the rent",
+     "nodes": [
+      {
+       "id": "dana",
+       "h": "Dana Whitlock",
+       "x": "President. Files Form 1040",
+       "col": 2,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "opco",
+       "h": "Larkfield Packaging, Inc.",
+       "x": "S corporation. Files Form 1120-S",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "propco",
+       "h": "Larkfield Industrial Holdings, LLC",
+       "x": "Taxed as a partnership. Files Form 1065 with Form 8825",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "luis",
+       "h": "Luis Serrano",
+       "x": "Vice President. Files Form 1040",
+       "col": 2,
+       "row": 3,
+       "tone": "n"
+      }
+     ],
+     "edges": [
+      {
+       "from": "dana",
+       "to": "opco",
+       "label": "Owns 60%"
+      },
+      {
+       "from": "dana",
+       "to": "propco",
+       "label": "Owns 60%"
+      },
+      {
+       "from": "luis",
+       "to": "opco",
+       "label": "Owns 40%"
+      },
+      {
+       "from": "luis",
+       "to": "propco",
+       "label": "Owns 40%"
+      },
+      {
+       "from": "opco",
+       "to": "propco",
+       "label": "Rent $228,000"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Related-party rent",
+     "x": "The rent between the two Larkfield entities, {{opco.fy2025.rent|usd}} in FY2025, is a number the owners chose. Set it high and the property company looks strong while the business looks weak. Set it low and the reverse happens. Judge the two entities together, and compare the rent with what an outside tenant would pay."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Read the form number",
+       "x": "The top left corner of page one says 1120-S, 1065, 1120 or 1040. That is the tax type, whatever the letterhead says."
+      },
+      {
+       "h": "Count the K-1s",
+       "x": "A pass-through return carries one K-1 per owner. The ownership percentages should add to 100%."
+      },
+      {
+       "h": "Draw the map",
+       "x": "One box per person and per entity, with percent owned and any rent, loans or fees that move between them."
+      },
+      {
+       "h": "List what is missing",
+       "x": "Every guarantor needs a personal return in the file. So does every entity in which an owner holds a meaningful share."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "sole-proprietor",
+    "partnership",
+    "llc",
+    "s-corporation",
+    "c-corporation",
+    "pass-through",
+    "k-1",
+    "distributions",
+    "guaranty",
+    "opco-propco"
+   ],
+   "quiz": [
+    {
+     "q": "A company's letterhead reads \"Harlow Mechanical, LLC\". It has two owners and has made no tax election. Which return do you ask for?",
+     "choices": [
+      "Form 1120-S",
+      "Form 1065",
+      "Schedule C",
+      "Form 1120"
+     ],
+     "answer": 1,
+     "why": "An LLC with two or more owners and no election is taxed as a partnership and files Form 1065. Form 1120-S is tempting because many small companies use it, but that takes an election the owners did not make."
+    },
+    {
+     "q": "An S corporation earns $500,000 and pays its two equal owners no distributions. What does each owner face?",
+     "choices": [
+      "No tax, because no cash was received",
+      "Tax only on wages",
+      "Tax on $250,000 of profit, with no cash from the company to pay it"
+     ],
+     "answer": 2,
+     "why": "Profit passes through to the owners in the year it is earned. Each owes tax on a $250,000 share whether or not cash moved. The idea that tax follows cash is the natural mistake, and it is why lenders expect distributions."
+    },
+    {
+     "q": "Why does a bank ask the owners of a corporation or an LLC for a personal guaranty?",
+     "choices": [
+      "Because limited liability would otherwise keep the bank away from the owners' personal assets",
+      "Because the tax return requires it",
+      "Because corporations cannot sign notes"
+     ],
+     "answer": 0,
+     "why": "The entity is a separate legal person, so its debts stop at its own assets. A guaranty is the owner's separate promise to pay. A corporation can sign a note perfectly well. The issue is who stands behind it."
+    },
+    {
+     "q": "In an operating company and property company pair, the rent the business pays doubled last year. The same two people own both entities. What can you conclude?",
+     "choices": [
+      "The building is worth twice as much",
+      "Nothing about the market. The owners set the rent, so look at the two entities together",
+      "The business is failing",
+      "The property company can now support twice the debt"
+     ],
+     "answer": 1,
+     "why": "A related-party rent moves profit from one pocket to the other. Combined cash flow is unchanged. Treating the higher rent as proof of value or of debt capacity mistakes the owners' choice for a market fact."
+    }
+   ],
+   "practice": "Draw the ownership map for the case from the Case file page: two people, two entities, the percent each person owns and the rent that moves between the entities. Beside each box write the tax return it files. Then list every form and schedule you would request from all four.",
+   "deeper": [
+    {
+     "label": "Form 1120-S for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1120s--2025.pdf",
+     "x": "The S corporation return, to see the form number and layout"
+    },
+    {
+     "label": "Form 1065 for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1065--2025.pdf",
+     "x": "The partnership return"
+    }
+   ]
+  },
+  {
+   "id": "m10-l2",
+   "big": "Page one of Form 1120-S is the company's income statement in the order the IRS wants it. A handful of lines give you sales, margin, owner pay, rent, interest, depreciation and profit: everything a cash flow starts from.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Larkfield Packaging is an S corporation, so the return in its file is [[form-1120s|Form 1120-S]]. Page one is an income statement with numbered lines. The numbers are the same on every S corporation's return, so once you know where a few of them sit you can find the raw material for a cash flow in about a minute. Here is Larkfield's page one for tax year 2025, filled in from the case file."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Larkfield's page one, line by line",
+     "cap": "Green is where cash flow starts, blue is added back, gold is set by the owners",
+     "doc": "Form 1120-S, page 1",
+     "sub": "Larkfield Packaging, Inc., tax year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Income"
+      },
+      {
+       "line": "1a",
+       "label": "Gross receipts or sales",
+       "v": 8900000,
+       "note": "Sales. Compare with the company's own statement and with last year",
+       "tone": "n"
+      },
+      {
+       "line": "1c",
+       "label": "Balance",
+       "v": 8900000,
+       "note": "After returns and allowances. Use this as revenue",
+       "tone": "n"
+      },
+      {
+       "line": "2",
+       "label": "Cost of goods sold (attach Form 1125-A)",
+       "v": 6185500,
+       "note": "Detail is on Form 1125-A. Depreciation can hide in here",
+       "tone": "n"
+      },
+      {
+       "line": "3",
+       "label": "Gross profit",
+       "v": 2714500
+      },
+      {
+       "line": "4, 5",
+       "label": "Other income lines",
+       "v": 12000,
+       "note": "Ask what it is. A one-time item will not repeat",
+       "tone": "n"
+      },
+      {
+       "line": "6",
+       "label": "Total income (loss)",
+       "v": 2726500
+      },
+      {
+       "sec": "Deductions"
+      },
+      {
+       "line": "7",
+       "label": "Compensation of officers",
+       "v": 400000,
+       "note": "The owners' W-2 wages: $220,000 and $180,000",
+       "tone": "c"
+      },
+      {
+       "line": "8",
+       "label": "Salaries and wages",
+       "v": 667500
+      },
+      {
+       "line": "11",
+       "label": "Rents",
+       "v": 228000,
+       "note": "Paid to the owners' own property company",
+       "tone": "c"
+      },
+      {
+       "line": "13",
+       "label": "Interest",
+       "v": 79000,
+       "note": "Add back. The loan payments are counted separately",
+       "tone": "b"
+      },
+      {
+       "line": "14",
+       "label": "Depreciation from Form 4562",
+       "v": 260000,
+       "note": "Add back. No cash left the company",
+       "tone": "b"
+      },
+      {
+       "line": "20",
+       "label": "Other deductions (attach statement)",
+       "v": 534000,
+       "note": "Read the attached statement line by line",
+       "tone": "n"
+      },
+      {
+       "line": "21",
+       "label": "Total deductions",
+       "v": 2168500
+      },
+      {
+       "line": "22",
+       "label": "Ordinary business income (loss)",
+       "v": 558000,
+       "note": "Where cash flow starts. Was line 21 before tax year 2023",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Line 22 matches the profit before tax on Larkfield's own income statement, {{opco.fy2025.pretax|usd}}. The company's books then subtract {{opco.fy2025.taxes|usd}} of state tax to reach net income of {{opco.fy2025.netIncome|usd}}. In this file that state tax is not among the page one deductions, so the return's profit is a little higher than book net income. Lesson 4 shows the schedule that explains a gap like this."
+    },
+    {
+     "t": "h",
+     "x": "The lines that matter"
+    },
+    {
+     "t": "h3",
+     "x": "Sales and margin: lines 1a to 3"
+    },
+    {
+     "t": "p",
+     "x": "Line 1a is gross receipts. Line 1c is what is left after returns and allowances, and it is the revenue figure you use. Line 2 is [[cogs|cost of goods sold]], carried from line 8 of Form 1125-A, a one page schedule of materials, labor and other production costs. Line 3 is [[gross-profit|gross profit]]. Larkfield kept {{opco.fy2025.grossMargin|pct}} of each sales dollar after the cost of making its boxes."
+    },
+    {
+     "t": "h3",
+     "x": "Owner pay and rent: lines 7 and 11"
+    },
+    {
+     "t": "p",
+     "x": "Line 7 is [[officer-compensation|compensation of officers]], the owners' W-2 wages. When total receipts are $500,000 or more, Form 1125-E lists each officer by name, and its line 4 feeds line 7. Owners of an S corporation choose how much to take as wages and how much as [[distributions]], so always read line 7 together with distributions. Line 11 is rent. Larkfield's goes to the owners' own property company, which makes it another number the owners control."
+    },
+    {
+     "t": "h3",
+     "x": "Interest and depreciation: lines 13 and 14"
+    },
+    {
+     "t": "p",
+     "x": "Line 13 is interest expense. You add it back because the loan payments, interest included, go in the bottom of the coverage ratio. Line 14 is [[depreciation]]: the yearly write-off of equipment bought in the past. No cash leaves when it is recorded, so it is the classic [[add-back]]. Read the label closely. Line 14 holds only depreciation not already claimed on Form 1125-A or elsewhere, so a manufacturer may have more of it sitting inside line 2."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "From line 22 to EBITDA",
+     "cap": "Two add-backs turn the return's profit into the earnings figure the coverage ratio starts from",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Line 22 ordinary income",
+       "v": 558000,
+       "kind": "start"
+      },
+      {
+       "label": "Line 13 interest",
+       "v": 79000,
+       "kind": "add"
+      },
+      {
+       "label": "Line 14 depreciation",
+       "v": 260000,
+       "kind": "add"
+      },
+      {
+       "label": "EBITDA",
+       "v": 897000,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The result is earnings before interest, taxes, depreciation and amortization ([[ebitda|EBITDA]]): {{opco.fy2025.ebitda|usd}}, the same figure the coverage lesson in Module 9 started from. All of it came from three lines on one page."
+    },
+    {
+     "t": "calc",
+     "title": "Build cash available from page one",
+     "x": "Larkfield's 2025 return, plus the state tax from its books",
+     "inputs": [
+      {
+       "id": "ord",
+       "label": "Line 22, ordinary business income",
+       "v": 558000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 1000000,
+       "step": 1000
+      },
+      {
+       "id": "int",
+       "label": "Line 13, interest",
+       "v": 79000,
+       "fmt": "usd"
+      },
+      {
+       "id": "dep",
+       "label": "Line 14, depreciation",
+       "v": 260000,
+       "fmt": "usd"
+      },
+      {
+       "id": "sales",
+       "label": "Line 1c, net receipts",
+       "v": 8900000,
+       "fmt": "usd"
+      },
+      {
+       "id": "tax",
+       "label": "State tax paid, from the books",
+       "v": 8370,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "ebitda",
+       "label": "EBITDA",
+       "f": "ord + int + dep",
+       "fmt": "usd",
+       "expect": 897000
+      },
+      {
+       "label": "EBITDA as a share of sales",
+       "f": "ebitda / sales",
+       "fmt": "pct",
+       "expect": 0.1008
+      },
+      {
+       "label": "Cash available before distributions",
+       "f": "ebitda - tax",
+       "fmt": "usd",
+       "key": true,
+       "expect": 888630
+      }
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Other deductions: line 20"
+    },
+    {
+     "t": "p",
+     "x": "Line 20 is a catch-all, {{opco.fy2025.otherOpex|usd}} for Larkfield, and the detail is on a statement attached to the return. Read that statement line by line. It is where you find insurance, utilities, professional fees, amortization and anything unusual. If the statement is not in the file, the return is not complete."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The bottom of page one moved in tax year 2023",
+     "cap": "A new line 19 pushed three lines down by one. Check the year before you copy a number",
+     "cols": [
+      {
+       "h": "Tax year 2022 and earlier",
+       "tone": "n",
+       "items": [
+        "Line 19: other deductions",
+        "Line 20: total deductions",
+        "Line 21: ordinary business income"
+       ]
+      },
+      {
+       "h": "Tax year 2023 and later",
+       "tone": "a",
+       "items": [
+        "Line 19: energy efficient commercial buildings deduction (new)",
+        "Line 20: other deductions",
+        "Line 21: total deductions",
+        "Line 22: ordinary business income"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Three Larkfield returns side by side",
+     "cap": "Profit nearly tripled while owner pay rose slowly. All three years use the new line numbers",
+     "cats": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+     ],
+     "fmt": "usd",
+     "xname": "Tax year",
+     "series": [
+      {
+       "name": "Line 7 officer compensation",
+       "tone": "a",
+       "vals": [
+        360000,
+        380000,
+        400000
+       ]
+      },
+      {
+       "name": "Line 14 depreciation",
+       "tone": "b",
+       "vals": [
+        190000,
+        215000,
+        260000
+       ]
+      },
+      {
+       "name": "Line 22 ordinary business income",
+       "tone": "c",
+       "vals": [
+        191400,
+        334800,
+        558000
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "What line 22 does not tell you",
+     "x": "Line 22 is profit, not cash, and it says nothing about what the owners took out. Items such as interest income, charitable gifts and the Section 179 depreciation deduction skip page one and go straight to Schedule K. Distributions are not on page one at all. The next two lessons find them."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Confirm the form and the year",
+       "x": "The top of the page names the form, the tax year and the company. Line numbers depend on the year."
+      },
+      {
+       "h": "Take revenue and margin",
+       "x": "Lines 1c, 2 and 3. Divide line 3 by line 1c and compare the margin with the prior year."
+      },
+      {
+       "h": "Pull the owner lines",
+       "x": "Line 7 officer pay and line 11 rent. Note who receives each."
+      },
+      {
+       "h": "Pull the add-backs",
+       "x": "Line 13 interest and line 14 depreciation. Look in Form 1125-A for more depreciation."
+      },
+      {
+       "h": "Read the statement behind line 20",
+       "x": "List anything large, new or one-time."
+      },
+      {
+       "h": "Tie line 22 to the company's own statement",
+       "x": "Explain every dollar of difference before you build a cash flow on it."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "form-1120s",
+    "s-corporation",
+    "cogs",
+    "gross-profit",
+    "officer-compensation",
+    "depreciation",
+    "add-back",
+    "ebitda",
+    "distributions"
+   ],
+   "quiz": [
+    {
+     "q": "A 2025 Form 1120-S shows line 22 of $310,000, line 13 of $42,000 and line 14 of $95,000. What is EBITDA?",
+     "choices": [
+      "$310,000",
+      "$405,000",
+      "$447,000",
+      "$352,000"
+     ],
+     "answer": 2,
+     "why": "Add interest and depreciation back to ordinary business income: $310,000 plus $42,000 plus $95,000 is $447,000. The $405,000 answer adds back depreciation and forgets interest."
+    },
+    {
+     "q": "A file holds an S corporation's 2022 and 2024 returns. An analyst copies line 21 from both into the profit row of a spread. What went wrong?",
+     "choices": [
+      "On the 2024 return line 21 is total deductions, because profit moved to line 22 in tax year 2023",
+      "Nothing. Line 21 is profit in every year",
+      "Line 21 is gross profit on the 2022 return"
+     ],
+     "answer": 0,
+     "why": "A new line 19 was added for tax year 2023, which pushed other deductions, total deductions and ordinary business income down one line each. Line 21 is right for 2022 and wrong for 2024. Assuming line numbers never change is the easy mistake."
+    },
+    {
+     "q": "Officer compensation on line 7 fell from $300,000 to $120,000 and line 22 rose by $180,000. Sales and all other costs were flat. What happened to the company's earning power?",
+     "choices": [
+      "It rose by $180,000",
+      "It did not change. The owners moved pay from wages to profit",
+      "It fell, because the owners are paid less"
+     ],
+     "answer": 1,
+     "why": "Wages are deducted before line 22, so cutting them lifts line 22 dollar for dollar. Profit before owner pay is the same. Reading the higher line 22 as growth rewards a choice the owners made about labels."
+    },
+    {
+     "q": "Line 11 shows $228,000 of rent paid to an LLC owned by the same two people who own the company. What follows?",
+     "choices": [
+      "The rent can be ignored",
+      "The rent proves the building is worth more",
+      "The company's profit is overstated",
+      "The owners set the amount, so the business and the property have to be judged together"
+     ],
+     "answer": 3,
+     "why": "The same people sit on both sides of the lease, so the rent shifts profit between two entities they own. The rent is still a real cost to the business and cannot be ignored, but neither entity's result means much alone."
+    }
+   ],
+   "practice": "Open the Case file page and go to the Business tab. On a blank sheet, write Larkfield's FY2024 figures onto page one of Form 1120-S: lines 1a, 2, 3, 6, 7, 8, 11, 13, 14, 20, 21 and 22. Check that line 22 comes to {{opco.fy2024.pretax|usd}}, then add back lines 13 and 14 to reach FY2024 EBITDA.",
+   "deeper": [
+    {
+     "label": "Form 1120-S for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1120s--2025.pdf",
+     "x": "The blank form. Find each of these lines on page one"
+    },
+    {
+     "label": "Form 1125-E, Compensation of Officers (IRS)",
+     "url": "https://www.irs.gov/pub/irs-pdf/f1125e.pdf",
+     "x": "The schedule behind line 7"
+    },
+    {
+     "label": "Form 1125-A, Cost of Goods Sold (IRS)",
+     "url": "https://www.irs.gov/pub/irs-pdf/f1125a.pdf",
+     "x": "The schedule behind line 2"
+    }
+   ]
+  },
+  {
+   "id": "m10-l3",
+   "big": "Schedule K lists what passes through to the owners, and each K-1 gives one owner a share. Box 1 is profit the owner is taxed on. Box 16, code D is cash the owner received. They rarely match.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Page one ended with {{opco.fy2025.pretax|usd}} of ordinary business income, and Larkfield paid no federal income tax on it. The profit passes through to the two owners. Schedule K, a few pages into the return, totals everything that passes through. Then each owner gets a [[k-1|Schedule K-1]] showing a share of every Schedule K line, split by percent owned."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "One number, followed from the company to the owners",
+     "cap": "The same $558,000 appears on four pages. None of them says how much cash moved",
+     "nodes": [
+      {
+       "h": "Form 1120-S, page 1, line 22",
+       "x": "Ordinary business income",
+       "v": 558000,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "Schedule K, line 1",
+       "x": "The total that passes through",
+       "v": 558000,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "K-1, box 1, Dana (60%)",
+       "x": "Her share of the profit",
+       "v": 334800,
+       "fmt": "usd",
+       "tone": "b"
+      },
+      {
+       "h": "K-1, box 1, Luis (40%)",
+       "x": "His share of the profit",
+       "v": 223200,
+       "fmt": "usd",
+       "tone": "b"
+      },
+      {
+       "h": "Each owner's Schedule E, page 2",
+       "x": "Then Form 1040, where the tax is paid",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Schedule K: the company's totals"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "What passes through, and what was paid out",
+     "cap": "Lines 1 to 12 are taxable items. Lines 16d and 16e are cash to the owners",
+     "doc": "Schedule K (Form 1120-S)",
+     "sub": "Larkfield Packaging, Inc., tax year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "line": "1",
+       "label": "Ordinary business income (loss)",
+       "v": 558000,
+       "note": "From page 1, line 22. Profit, not cash",
+       "tone": "a"
+      },
+      {
+       "line": "2",
+       "label": "Net rental real estate income (loss)",
+       "note": "From Form 8825. Blank here because the building sits in a separate LLC",
+       "tone": "n"
+      },
+      {
+       "line": "4",
+       "label": "Interest income"
+      },
+      {
+       "line": "5a",
+       "label": "Ordinary dividends"
+      },
+      {
+       "line": "11",
+       "label": "Section 179 deduction",
+       "note": "Depreciation that skips page one. It lowers the owners' taxable income, not line 22",
+       "tone": "b"
+      },
+      {
+       "line": "12a to 12e",
+       "label": "Charitable contributions, investment interest and other deductions",
+       "note": "Line 12a was split in two in tax year 2024",
+       "tone": "n"
+      },
+      {
+       "line": "16d",
+       "label": "Distributions",
+       "v": 380000,
+       "note": "Cash paid to the owners in the year. The number to find",
+       "tone": "d"
+      },
+      {
+       "line": "16e",
+       "label": "Repayment of loans from shareholders",
+       "note": "More cash to the owners. Blank here: the $150,000 of owner loans did not change",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Two kinds of lines matter. Lines 1 to 12 are income and deductions the owners will report on their own returns. Lines 16d and 16e are cash that left the company for the owners. Line 16d is the first place to look for [[distributions]] on any S corporation return."
+    },
+    {
+     "t": "h",
+     "x": "The K-1: one owner's share"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Dana's K-1 from Larkfield Packaging",
+     "cap": "Every box is 60% of the Schedule K line with the same number",
+     "doc": "Schedule K-1 (Form 1120-S)",
+     "sub": "Dana Whitlock, 60% shareholder, tax year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "line": "1",
+       "label": "Ordinary business income (loss)",
+       "v": 334800,
+       "note": "60% of $558,000. Taxed to Dana whether or not she received it",
+       "tone": "a"
+      },
+      {
+       "line": "2",
+       "label": "Net rental real estate income (loss)"
+      },
+      {
+       "line": "4",
+       "label": "Interest income"
+      },
+      {
+       "line": "5a",
+       "label": "Ordinary dividends"
+      },
+      {
+       "line": "11",
+       "label": "Section 179 deduction"
+      },
+      {
+       "line": "16, code D",
+       "label": "Items affecting shareholder basis: distributions",
+       "v": 228000,
+       "note": "60% of $380,000. The cash Dana received",
+       "tone": "d"
+      },
+      {
+       "line": "16, code E",
+       "label": "Repayment of loans from shareholders",
+       "note": "Cash too, when there is any",
+       "tone": "d"
+      },
+      {
+       "line": "Item I",
+       "label": "Loans from shareholder, beginning and end of tax year",
+       "note": "What the company owes this owner. Compare the two dates",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Box 16 is headed \"items affecting shareholder basis\". [[basis|Basis]] is the tax record of what an owner has put into the company and left there, and a distribution lowers it. The letter codes are not explained on the K-1. They are printed only in the K-1 instructions, so box 16 may show a bare \"D\" beside an amount or point to an attached statement. The box numbers on this form have not changed since 2022."
+    },
+    {
+     "t": "h",
+     "x": "Why K-1 income is not cash to the owner"
+    },
+    {
+     "t": "p",
+     "x": "Dana is taxed on {{owners.dana.k1Income|usd}} of Larkfield's profit. The company paid her {{owners.dana.opcoDistributions|usd}}. The other $106,800 stayed in the company, where it paid for receivables, inventory and equipment as sales grew. She cannot spend it, and she still owes tax on it. Her wages of {{owners.dana.wages|usd}} are separate: they were deducted on page one, line 7, and reach her on a W-2."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Taxed on one number, paid another",
+     "cap": "Each owner's taxable share of profit against the cash the company sent, FY2025",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Dana, K-1 box 1",
+       "v": 334800,
+       "tone": "a"
+      },
+      {
+       "label": "Dana, distributions",
+       "v": 228000,
+       "tone": "d"
+      },
+      {
+       "label": "Luis, K-1 box 1",
+       "v": 223200,
+       "tone": "a"
+      },
+      {
+       "label": "Luis, distributions",
+       "v": 152000,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "The rule",
+     "x": "In an owner's personal cash flow, count the distribution and never the K-1 income. And if you have already counted the company's whole cash flow in a combined analysis, do not count the distribution a second time. That mistake is called [[double-counting|double counting]]."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Larkfield: profit passed through and cash paid out",
+     "cap": "In FY2023 the owners took out more than the company earned. Since then they have left more in",
+     "cats": [
+      "FY2023",
+      "FY2024",
+      "FY2025"
+     ],
+     "fmt": "usd",
+     "xname": "Tax year",
+     "series": [
+      {
+       "name": "Schedule K line 1, ordinary income",
+       "tone": "a",
+       "vals": [
+        191400,
+        334800,
+        558000
+       ]
+      },
+      {
+       "name": "Schedule K line 16d, distributions",
+       "tone": "b",
+       "vals": [
+        250000,
+        300000,
+        380000
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The gap can run either way. A growing company keeps profit to fund itself, so distributions trail income. A company can also pay out more than it earns, from past profits or from borrowed money. Larkfield did that in FY2023: {{opco.fy2023.distributions|usd}} of distributions on {{opco.fy2023.pretax|usd}} of income. One year of that is a question to ask. Several years in a row means the owners are shrinking the company's cushion."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Growth keeps profit in the company: it is tied up in receivables, inventory and equipment",
+      "Loan principal keeps profit in the company: it is paid from profit that was taxed, because principal is not deductible",
+      "A loan agreement can cap what the owners may take",
+      "Past profits or new borrowing can fund distributions larger than this year's income"
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Tax distributions",
+     "x": "Most pass-through owners plan on a distribution each quarter that covers their estimated tax on the company's profit. Lenders expect it. A [[financial-covenant|covenant]] that limits distributions will usually still allow enough for taxes. When you forecast, treat the tax distribution as a fixed cost of the business and anything above it as the owners' choice."
+    },
+    {
+     "t": "calc",
+     "title": "Does the distribution cover the owner's tax?",
+     "x": "Dana's 2025 K-1, with an example tax rate",
+     "inputs": [
+      {
+       "id": "k1",
+       "label": "K-1 box 1, ordinary income",
+       "v": 334800,
+       "fmt": "usd"
+      },
+      {
+       "id": "rate",
+       "label": "Owner's tax rate on that income (example)",
+       "v": 0.35,
+       "fmt": "pct0",
+       "min": 0.2,
+       "max": 0.5,
+       "step": 0.01
+      },
+      {
+       "id": "dist",
+       "label": "K-1 box 16, code D, distributions",
+       "v": 228000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 400000,
+       "step": 2000,
+       "hint": "Slide to zero to see an owner who owes tax and got no cash"
+      }
+     ],
+     "outs": [
+      {
+       "id": "tax",
+       "label": "Tax owed on the K-1 income",
+       "f": "k1 * rate",
+       "fmt": "usd",
+       "expect": 117180
+      },
+      {
+       "label": "Cash left after the tax",
+       "f": "dist - tax",
+       "fmt": "usd",
+       "key": true,
+       "expect": 110820,
+       "test": {
+        "op": ">=",
+        "v": 0,
+        "pass": "The distribution covers the tax",
+        "fail": "The owner pays the tax from other money"
+       }
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Cash to owners that is not called a distribution",
+     "x": "Owners can also take cash as a loan from the company. It shows on Schedule L, line 7, loans to shareholders. Larkfield's rose from {{opco.fy2024.dueFromOwner|usd}} to {{opco.fy2025.dueFromOwner|usd}} in FY2025. Treat an increase like a distribution: the cash is gone, and such loans are seldom repaid. The balance sheet calls this line [[due-from-owner|due from owner]]."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Schedule K, line 16d",
+       "x": "The total paid to all shareholders in the tax year."
+      },
+      {
+       "h": "Each K-1, box 16, code D",
+       "x": "One owner's share. In an S corporation the shares should follow the ownership percentages."
+      },
+      {
+       "h": "Schedule M-2, line 7",
+       "x": "The same total again, in the roll-forward of the company's equity account."
+      },
+      {
+       "h": "The balance sheet",
+       "x": "Last year's retained earnings, plus net income, less this year's retained earnings, should come close to the same figure."
+      },
+      {
+       "h": "Loans to shareholders",
+       "x": "Add any increase on Schedule L, line 7."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "k-1",
+    "pass-through",
+    "distributions",
+    "s-corporation",
+    "form-1120s",
+    "section-179",
+    "double-counting",
+    "due-from-owner",
+    "basis"
+   ],
+   "quiz": [
+    {
+     "q": "A K-1 from an S corporation shows $200,000 in box 1 and $60,000 in box 16 with code D. Apart from wages, how much cash did the owner get from the company?",
+     "choices": [
+      "$200,000",
+      "$260,000",
+      "$60,000",
+      "$140,000"
+     ],
+     "answer": 2,
+     "why": "Box 16, code D is the distribution: $60,000. Box 1 is the share of profit the owner is taxed on, and $140,000 of it stayed in the company. Adding the two boxes counts profit as if it were also cash."
+    },
+    {
+     "q": "Schedule K, line 16d shows $450,000 for an S corporation with three equal owners. What should each K-1 show in box 16, code D?",
+     "choices": [
+      "$150,000",
+      "$450,000",
+      "Any amount the owners agree on"
+     ],
+     "answer": 0,
+     "why": "Each K-1 carries the owner's share of the Schedule K line, and S corporation distributions should follow ownership, so each one-third owner shows $150,000. If the K-1s do not add up to line 16d, a K-1 is missing or something needs explaining."
+    },
+    {
+     "q": "Larkfield's FY2023 return shows $191,400 on Schedule K, line 1 and $250,000 on line 16d. What does that tell you?",
+     "choices": [
+      "The return has an error",
+      "The owners took out more than the company earned that year, so equity fell",
+      "The owners were paid $441,400"
+     ],
+     "answer": 1,
+     "why": "Distributions can exceed the year's profit when they are paid from earlier profits or from borrowing. The result is lower equity, which is worth a question. The two lines are not added together: one is taxable profit and the other is cash."
+    },
+    {
+     "q": "An analyst counts the company's full EBITDA in a combined cash flow and also adds each owner's K-1 box 1 income to personal income. What is wrong?",
+     "choices": [
+      "Nothing",
+      "K-1 income should be replaced by line 22",
+      "The same profit is counted twice, and K-1 income is not cash in any case",
+      "K-1 income is taxed, so only half should count"
+     ],
+     "answer": 2,
+     "why": "Box 1 is the owner's share of the profit already inside EBITDA. Adding it again double counts, and it was never cash to the owner to begin with. Swapping in line 22 would repeat the same error with a different label."
+    }
+   ],
+   "practice": "Fill in Luis Serrano's 2025 K-1 from Larkfield Packaging using the Case file: box 1 and box 16, code D. Then work out how much of his share of the profit stayed in the company. You should find {{owners.luis.k1Income|usd}}, {{owners.luis.opcoDistributions|usd}} and a difference of $71,200.",
+   "deeper": [
+    {
+     "label": "Schedule K-1 (Form 1120-S) for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1120ssk--2025.pdf",
+     "x": "The blank K-1. Find box 1, box 16 and item I"
+    },
+    {
+     "label": "Fannie Mae Selling Guide: income reported on a Schedule K-1",
+     "url": "https://selling-guide.fanniemae.com/sel/b3-3.3-07/income-or-loss-reported-irs-form-1065-or-irs-form-1120s-schedule-k-1",
+     "x": "How mortgage lenders test whether K-1 income was really distributed"
+    }
+   ]
+  },
+  {
+   "id": "m10-l4",
+   "big": "Three schedules near the end of the return give you a balance sheet, a bridge from book profit to tax profit, and a record of what the owners took out. Together they show whether return and statements agree.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Page one tells you what a company earned. It does not tell you what the company owns, what it owes or what happened to its [[equity]]. Three schedules near the end of Form 1120-S do. Form 1065 and Form 1120 carry the same three, with small differences. Many small-company files have no statements prepared by a CPA, so these pages may be the only balance sheet you get."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three schedules, three questions",
+     "cap": "Read them in this order: what is there, why profit differs, where equity went",
+     "cols": [
+      {
+       "h": "Schedule L",
+       "x": "The balance sheet, per the books",
+       "tone": "a",
+       "items": [
+        "Two columns: start and end of the tax year",
+        "Assets on lines 1 to 15",
+        "Liabilities and equity on lines 16 to 27",
+        "Shows loans to and from shareholders"
+       ]
+      },
+      {
+       "h": "Schedule M-1",
+       "x": "Book income to return income",
+       "tone": "b",
+       "items": [
+        "Starts at net income per books, line 1",
+        "Lists what the books and the return treat differently",
+        "Ends at the income on the return, line 8"
+       ]
+      },
+      {
+       "h": "Schedule M-2",
+       "x": "The equity roll-forward",
+       "tone": "c",
+       "items": [
+        "Starts with last year's ending balance",
+        "Adds this year's income",
+        "Line 7 takes out distributions",
+        "Line 8 is the ending balance"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Schedule L: the balance sheet"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "Larkfield's balance sheet as the return shows it",
+     "cap": "Line 15 equals line 27. The colored lines are the ones to read every year",
+     "doc": "Schedule L (Form 1120-S), end of tax year column",
+     "sub": "Larkfield Packaging, Inc., December 31, 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Assets"
+      },
+      {
+       "line": "1",
+       "label": "Cash",
+       "v": 140000
+      },
+      {
+       "line": "2a",
+       "label": "Trade notes and accounts receivable",
+       "v": 1146027
+      },
+      {
+       "line": "3",
+       "label": "Inventories",
+       "v": 932062
+      },
+      {
+       "label": "Other current assets",
+       "v": 60000
+      },
+      {
+       "line": "7",
+       "label": "Loans to shareholders",
+       "v": 85000,
+       "note": "Cash lent to an owner. Up from $60,000. Treat the increase like a distribution",
+       "tone": "d"
+      },
+      {
+       "line": "10a",
+       "label": "Buildings and other depreciable assets",
+       "v": 2880000
+      },
+      {
+       "line": "10b",
+       "label": "Less accumulated depreciation",
+       "v": 1495000,
+       "note": "Per the books. Small companies often keep their books on the tax basis",
+       "tone": "n"
+      },
+      {
+       "line": "15",
+       "label": "Total assets",
+       "v": 3748089
+      },
+      {
+       "sec": "Liabilities and equity"
+      },
+      {
+       "line": "16",
+       "label": "Accounts payable",
+       "v": 627023
+      },
+      {
+       "line": "17",
+       "label": "Mortgages, notes, bonds payable in less than 1 year",
+       "v": 669529,
+       "note": "The line of credit plus term debt due within a year",
+       "tone": "b"
+      },
+      {
+       "label": "Other current liabilities",
+       "v": 213600
+      },
+      {
+       "line": "19",
+       "label": "Loans from shareholders",
+       "v": 150000,
+       "note": "Owner loans. Debt, unless the owners agree to stand behind the bank",
+       "tone": "c"
+      },
+      {
+       "line": "20",
+       "label": "Mortgages, notes, bonds payable in 1 year or more",
+       "v": 540000,
+       "note": "Term debt due after a year",
+       "tone": "b"
+      },
+      {
+       "line": "22",
+       "label": "Capital stock",
+       "v": 50000
+      },
+      {
+       "label": "Additional paid-in capital",
+       "v": 200000
+      },
+      {
+       "line": "24",
+       "label": "Retained earnings",
+       "v": 1297937,
+       "note": "Should roll forward from last year. See Schedule M-2",
+       "tone": "a"
+      },
+      {
+       "line": "27",
+       "label": "Total liabilities and shareholders' equity",
+       "v": 3748089
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Every figure ties to Larkfield's own [[balance-sheet|balance sheet]] for {{opco.fy2025.end|text}}. Line 17 combines the line of credit, {{opco.fy2025.line|usd}}, with the term debt due within a year, {{opco.fy2025.cpltd|usd}}: the form has one line for all short-term borrowing. [[schedule-l|Schedule L]] has a beginning column too. It must equal the ending column of last year's return. When it does not, someone changed the books after filing, and you ask why."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Two lines to read every year",
+     "x": "Line 7, loans to shareholders, is cash the company lent its owners: {{opco.fy2025.dueFromOwner|usd}} here, up from {{opco.fy2024.dueFromOwner|usd}}. Most analysts subtract it from equity, because it is rarely collected. Line 19, loans from shareholders, is money the owners lent the company: {{opco.fy2025.subDebt|usd}}. It counts as debt unless the owners sign an agreement to be paid only after the bank, which makes it [[subordinated-debt|subordinated debt]]."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "When small filers leave them blank",
+     "x": "Schedule B of Form 1120-S, question 11, lets a corporation skip Schedules L and M-1 when its total receipts and its total assets are both under $250,000. Schedule M-2 is not excused. A partnership may skip Schedules L, M-1 and M-2 when receipts are under $250,000 and assets are under $1 million, if it also meets two filing conditions. When the schedules are blank, ask for a company-prepared balance sheet as of the same date."
+    },
+    {
+     "t": "h",
+     "x": "Schedule M-1: book income to return income"
+    },
+    {
+     "t": "p",
+     "x": "The books and the return follow different rules, so their profits differ. [[schedule-m1|Schedule M-1]] is the bridge. Line 1 is net income per the books. The lines in between list each difference. Line 8 is the income on the return, which also appears on Schedule K, line 18. Larkfield's bridge has one item."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "Larkfield's Schedule M-1, tax year 2025",
+     "cap": "The only difference is the state tax the books recorded. Most returns list several items",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Line 1 net income per books",
+       "v": 549630,
+       "kind": "start"
+      },
+      {
+       "label": "State tax on the books, not deducted here",
+       "v": 8370,
+       "kind": "add"
+      },
+      {
+       "label": "Line 8 income per return",
+       "v": 558000,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "On other returns the usual items are meals (the return deducts only part of the cost), fines and penalties (not deducted at all), life insurance premiums on the owners, and depreciation taken faster on the return than on the books. Each one tells you something. A cost the return could not deduct was still paid in cash. Faster tax depreciation lowers taxable income without lowering cash."
+    },
+    {
+     "t": "h",
+     "x": "Schedule M-2: where the equity went"
+    },
+    {
+     "t": "p",
+     "x": "[[schedule-m2|Schedule M-2]] rolls an S corporation's equity account forward by one year. Column (a) is the accumulated adjustments account: the running total of profit the owners have already been taxed on and have not yet taken out. Line 7 is distributions, {{opco.fy2025.distributions|usd}} for Larkfield, and line 8 is the balance at the end of the year. The case file does not give this account's balances, so the same roll-forward is shown here on book [[retained-earnings|retained earnings]]."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "The equity roll-forward on Larkfield's books",
+     "cap": "The ending figure is Schedule L, line 24. If the roll-forward misses it, something else moved equity",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Retained earnings, end of 2024",
+       "v": 1128307,
+       "kind": "start"
+      },
+      {
+       "label": "Net income, 2025",
+       "v": 549630,
+       "kind": "add"
+      },
+      {
+       "label": "Distributions, M-2 line 7",
+       "v": 380000,
+       "kind": "sub"
+      },
+      {
+       "label": "Retained earnings, end of 2025",
+       "v": 1297937,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Prove the equity",
+     "x": "If the last line is not zero, find out what else touched equity",
+     "inputs": [
+      {
+       "id": "beg",
+       "label": "Retained earnings, start of year",
+       "v": 1128307,
+       "fmt": "usd"
+      },
+      {
+       "id": "ni",
+       "label": "Net income per books",
+       "v": 549630,
+       "fmt": "usd"
+      },
+      {
+       "id": "dist",
+       "label": "Distributions",
+       "v": 380000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 700000,
+       "step": 5000
+      },
+      {
+       "id": "endre",
+       "label": "Retained earnings, end of year, Schedule L line 24",
+       "v": 1297937,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "roll",
+       "label": "Where equity should end",
+       "f": "beg + ni - dist",
+       "fmt": "usd",
+       "expect": 1297937
+      },
+      {
+       "label": "Unexplained change",
+       "f": "abs(endre - roll)",
+       "fmt": "usd",
+       "key": true,
+       "expect": 0,
+       "test": {
+        "op": "<=",
+        "v": 1,
+        "pass": "Equity rolls forward cleanly",
+        "fail": "Something else moved equity. Ask what"
+       }
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "What the three prove together",
+     "x": "If Schedule L balances, its beginning column matches last year, Schedule M-1 explains the gap between book profit and return profit, and the roll-forward lands on ending equity, then the return and the statements describe the same company. Any break in that chain is your next question for the borrower."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Check that Schedule L balances",
+       "x": "Line 15 must equal line 27, in both columns."
+      },
+      {
+       "h": "Match it to the statements",
+       "x": "Compare each line with the company's own balance sheet for the same date. Note every difference."
+      },
+      {
+       "h": "Match the beginning column to last year's return",
+       "x": "A change means the prior year was restated."
+      },
+      {
+       "h": "Read lines 7 and 19",
+       "x": "Track loans to and from shareholders from year to year."
+      },
+      {
+       "h": "Read M-1 between line 1 and line 8",
+       "x": "Name each reconciling item and decide whether it cost cash."
+      },
+      {
+       "h": "Take M-2, line 7",
+       "x": "It should equal Schedule K, line 16d, and the sum of the K-1s."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "schedule-l",
+    "schedule-m1",
+    "schedule-m2",
+    "balance-sheet",
+    "retained-earnings",
+    "due-from-owner",
+    "subordinated-debt",
+    "distributions",
+    "equity"
+   ],
+   "quiz": [
+    {
+     "q": "Retained earnings were $800,000 at the start of the year and $820,000 at the end. Net income was $150,000. If nothing else touched equity, how much was distributed?",
+     "choices": [
+      "$20,000",
+      "$130,000",
+      "$170,000",
+      "$150,000"
+     ],
+     "answer": 1,
+     "why": "Start plus income less distributions equals the end: $800,000 plus $150,000 less distributions is $820,000, so distributions were $130,000. The $20,000 answer is only the net change in equity."
+    },
+    {
+     "q": "An S corporation with $1.9 million of receipts hands you a return with Schedule L left blank. What do you conclude?",
+     "choices": [
+      "Small companies never fill it in",
+      "The company has no assets",
+      "The return is incomplete or wrongly prepared, because the exception needs receipts and assets both under $250,000"
+     ],
+     "answer": 2,
+     "why": "Only a corporation with receipts and assets both under $250,000 may skip Schedules L and M-1. At $1.9 million of receipts the schedule is required. Many tiny filers do leave it blank, which is why the first answer sounds right."
+    },
+    {
+     "q": "Schedule M-1 shows $400,000 on line 1 and $460,000 on line 8. Which explanation fits?",
+     "choices": [
+      "The books recorded $60,000 of costs the return does not deduct, such as penalties or part of meals",
+      "The return took $60,000 more depreciation than the books",
+      "The owners took $60,000 of distributions"
+     ],
+     "answer": 0,
+     "why": "Line 8 is higher than book income, so the return allowed fewer deductions than the books took. Extra tax depreciation would push line 8 below line 1. Distributions never appear on Schedule M-1."
+    },
+    {
+     "q": "Loans to shareholders on Schedule L, line 7 rose from $60,000 to $85,000 during the year. How do you treat the $25,000?",
+     "choices": [
+      "As a new asset that strengthens the balance sheet",
+      "As income to the company",
+      "As cash paid to an owner, much like a distribution, and as an amount to subtract from equity",
+      "Ignore it, because it is under 1% of assets"
+     ],
+     "answer": 2,
+     "why": "The cash left the company for an owner and is seldom repaid, so it behaves like a distribution and the receivable is not counted in net worth. On paper it is an asset, which is the trap."
+    }
+   ],
+   "practice": "Build Larkfield's Schedule L as of the end of 2024 from the Case file: put each balance sheet line on its Schedule L line and check that line 15 equals line 27 at {{opco.fy2024.totalAssets|usd}}. Then prove the 2024 equity roll-forward, starting from retained earnings of {{opco.fy2023.retained|usd}} at the end of 2023.",
+   "deeper": [
+    {
+     "label": "Form 1120-S for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1120s--2025.pdf",
+     "x": "Schedules L, M-1 and M-2 are on the last pages, and Schedule B question 11 is on page 2"
+    }
+   ]
+  },
+  {
+   "id": "m10-l5",
+   "big": "A partnership return reads like an S corporation's with three differences that matter to a lender: owners are paid through guaranteed payments instead of wages, and each K-1 shows a capital account and a share of the entity's debt.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A [[partnership]], and any LLC with two or more owners that has not chosen corporate tax, files [[form-1065|Form 1065]]. Larkfield Industrial Holdings is one. Its only activity is renting a building, so page one of its return is almost empty and the numbers sit on Form 8825, the subject of the next lesson. To see a full page one, this lesson uses an example: Halvorsen Okafor Engineering, LLC, a firm with two equal partners."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A partnership's page one",
+     "cap": "Example. Line 10 is the owners' pay, and the bottom three lines moved down one in tax year 2023",
+     "doc": "Form 1065, page 1",
+     "sub": "Example: Halvorsen Okafor Engineering, LLC, tax year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Income"
+      },
+      {
+       "line": "1a",
+       "label": "Gross receipts or sales",
+       "v": 1800000
+      },
+      {
+       "line": "1c",
+       "label": "Balance",
+       "v": 1800000,
+       "note": "Revenue after returns and allowances",
+       "tone": "n"
+      },
+      {
+       "line": "2",
+       "label": "Cost of goods sold (attach Form 1125-A)",
+       "note": "Blank for this service firm, so line 3 gross profit equals line 1c",
+       "tone": "n"
+      },
+      {
+       "line": "8",
+       "label": "Total income (loss)",
+       "v": 1800000
+      },
+      {
+       "sec": "Deductions"
+      },
+      {
+       "line": "9",
+       "label": "Salaries and wages (other than to partners)",
+       "v": 820000,
+       "note": "Employees only. Partners are not on the payroll",
+       "tone": "n"
+      },
+      {
+       "line": "10",
+       "label": "Guaranteed payments to partners",
+       "v": 300000,
+       "note": "The partners' pay for their work: $150,000 each",
+       "tone": "c"
+      },
+      {
+       "line": "13",
+       "label": "Rent",
+       "v": 96000
+      },
+      {
+       "line": "15",
+       "label": "Interest",
+       "v": 24000,
+       "note": "Add back",
+       "tone": "b"
+      },
+      {
+       "line": "16c",
+       "label": "Depreciation, net of amounts reported elsewhere",
+       "v": 60000,
+       "note": "Add back. Line 16a is the total and 16b the part claimed on Form 1125-A and elsewhere",
+       "tone": "b"
+      },
+      {
+       "line": "21",
+       "label": "Other deductions (attach statement)",
+       "v": 260000,
+       "note": "Was line 20 before tax year 2023",
+       "tone": "n"
+      },
+      {
+       "line": "22",
+       "label": "Total deductions",
+       "v": 1560000,
+       "note": "Was line 21",
+       "tone": "n"
+      },
+      {
+       "line": "23",
+       "label": "Ordinary business income (loss)",
+       "v": 240000,
+       "note": "Where cash flow starts. Was line 22 before tax year 2023",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Same job, different line",
+     "cap": "Near the bottom of page one, Form 1065 runs one line later than Form 1120-S",
+     "cols": [
+      {
+       "h": "Form 1120-S",
+       "x": "S corporation",
+       "tone": "a",
+       "items": [
+        "Owner pay: line 7, W-2 wages",
+        "Interest: line 13",
+        "Depreciation: line 14",
+        "Ordinary business income: line 22",
+        "Distributions: K-1 box 16, code D",
+        "Owner loans to the company: K-1 item I"
+       ]
+      },
+      {
+       "h": "Form 1065",
+       "x": "Partnership or multi-member LLC",
+       "tone": "b",
+       "items": [
+        "Owner pay: line 10, guaranteed payments",
+        "Interest: line 15",
+        "Depreciation: line 16c",
+        "Ordinary business income: line 23",
+        "Distributions: K-1 box 19, code A",
+        "Capital account and share of debt: K-1 items L and K1"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Guaranteed payments"
+    },
+    {
+     "t": "p",
+     "x": "Partners are not employees of their own firm and get no W-2. A partner who works in the business is paid through [[guaranteed-payments|guaranteed payments]]: fixed amounts owed whatever the profit turns out to be. They are deducted on line 10, so they lower line 23 the way [[officer-compensation|officer compensation]] lowers an S corporation's profit. To compare the firm with other companies, read line 23 and line 10 together. This firm earned $540,000 before paying its two owners."
+    },
+    {
+     "t": "h",
+     "x": "The partner's K-1"
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "One partner's K-1",
+     "cap": "Example. Three things an S corporation K-1 does not have: guaranteed payments, a share of debt and a capital account",
+     "doc": "Schedule K-1 (Form 1065)",
+     "sub": "Example: a 50% partner of Halvorsen Okafor Engineering, tax year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "line": "1",
+       "label": "Ordinary business income (loss)",
+       "v": 120000,
+       "note": "Half of line 23. Taxable, not cash",
+       "tone": "a"
+      },
+      {
+       "line": "2",
+       "label": "Net rental real estate income (loss)",
+       "note": "Blank here. A property LLC's profit shows in this box",
+       "tone": "n"
+      },
+      {
+       "line": "4a",
+       "label": "Guaranteed payments for services",
+       "v": 150000
+      },
+      {
+       "line": "4c",
+       "label": "Total guaranteed payments",
+       "v": 150000,
+       "note": "Cash pay, and taxable. Box 4b holds payments for the use of capital",
+       "tone": "c"
+      },
+      {
+       "line": "5",
+       "label": "Interest income"
+      },
+      {
+       "line": "19, code A",
+       "label": "Distributions: cash and marketable securities",
+       "v": 100000,
+       "note": "Cash the partner received on top of guaranteed payments",
+       "tone": "d"
+      },
+      {
+       "sec": "Information items"
+      },
+      {
+       "line": "Item K1",
+       "label": "Partner's share of liabilities: recourse",
+       "v": 200000,
+       "note": "Half of a $400,000 bank loan. Also lists nonrecourse debt and qualified nonrecourse financing. Was item K on older forms",
+       "tone": "d"
+      },
+      {
+       "line": "Item L",
+       "label": "Capital account: beginning",
+       "v": 180000
+      },
+      {
+       "line": "Item L",
+       "label": "Capital contributed during the year",
+       "v": 0
+      },
+      {
+       "line": "Item L",
+       "label": "Current year net income",
+       "v": 120000
+      },
+      {
+       "line": "Item L",
+       "label": "Withdrawals and distributions",
+       "v": 100000
+      },
+      {
+       "line": "Item L",
+       "label": "Capital account: ending",
+       "v": 200000,
+       "note": "Beginning, plus contributions, plus income, less withdrawals",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "What one partner is paid, in cash",
+     "cap": "Example. She is taxed on $270,000: box 1 of $120,000 plus box 4c of $150,000",
+     "parts": [
+      {
+       "h": "Guaranteed payments",
+       "x": "K-1 box 4c",
+       "v": 150000,
+       "fmt": "usd",
+       "tone": "c"
+      },
+      {
+       "h": "Distributions",
+       "x": "K-1 box 19, code A",
+       "v": 100000,
+       "fmt": "usd",
+       "op": "+",
+       "tone": "d"
+      }
+     ],
+     "result": {
+      "h": "Cash to the partner",
+      "x": "The figure for her personal cash flow",
+      "v": 250000,
+      "fmt": "usd"
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Not every code in box 19 is cash",
+     "x": "Code A is cash and marketable securities. Tax year 2025 added codes D, F and G. Code D is a deemed distribution: the tax law treats a drop in the partner's share of the firm's debt as if cash had been paid. No money moved, so leave it out of cash flow."
+    },
+    {
+     "t": "h",
+     "x": "Share of liabilities"
+    },
+    {
+     "t": "p",
+     "x": "Item K1 splits the partner's share of the entity's debt into three kinds. Recourse debt is debt the partner can be made to pay personally. Nonrecourse debt can be collected only from the property pledged for it. Qualified nonrecourse financing is a real estate loan from a lender such as a bank on which no partner is personally liable. For a lender, a recourse figure is a lead: it often means a personal guaranty, which belongs on the owner's list of [[contingent-liability|contingent liabilities]]."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "K-1s map what else the owner holds",
+     "x": "Each K-1 in a guarantor's personal return names an entity, a percent owned and a share of that entity's debt. List them all. For every entity that is large, loses money or carries recourse debt, ask for its return."
+    },
+    {
+     "t": "h",
+     "x": "Capital accounts"
+    },
+    {
+     "t": "p",
+     "x": "Item L is the partner's own slice of the firm's equity, rolled forward one year: beginning balance, plus money put in, plus the year's income, less withdrawals. A negative ending balance means the partner has taken out more than was put in and earned. That is common in real estate, where depreciation lowers income every year and a refinancing can pay cash out, but it is always a question to ask."
+    },
+    {
+     "t": "calc",
+     "title": "Roll a capital account forward",
+     "x": "The example partner's item L. Raise the withdrawals to see the account go negative",
+     "inputs": [
+      {
+       "id": "beg",
+       "label": "Beginning capital",
+       "v": 180000,
+       "fmt": "usd"
+      },
+      {
+       "id": "put",
+       "label": "Contributed during the year",
+       "v": 0,
+       "fmt": "usd",
+       "min": 0,
+       "max": 200000,
+       "step": 5000
+      },
+      {
+       "id": "inc",
+       "label": "Current year net income",
+       "v": 120000,
+       "fmt": "usd"
+      },
+      {
+       "id": "took",
+       "label": "Withdrawals and distributions",
+       "v": 100000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 500000,
+       "step": 10000
+      }
+     ],
+     "outs": [
+      {
+       "label": "Ending capital account",
+       "f": "beg + put + inc - took",
+       "fmt": "usd",
+       "key": true,
+       "expect": 200000,
+       "test": {
+        "op": ">=",
+        "v": 0,
+        "pass": "Positive: the partner has left money in",
+        "fail": "Negative: more taken out than put in and earned"
+       }
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "LLCs taxed as partnerships"
+    },
+    {
+     "t": "p",
+     "x": "Larkfield Industrial Holdings is an [[llc|LLC]] with two members, Dana at 60% and Luis at 40%, and it made no corporate election. So it files Form 1065, and each member gets a Schedule K-1 (Form 1065). The form calls them partners even though state law calls them members. Dana's [[k-1|K-1]] shows {{owners.dana.propcoK1|usd}} of rental income in box 2 and {{owners.dana.propcoDistributions|usd}} of [[distributions]] in box 19. There are no guaranteed payments, because neither owner is paid to work for the property company."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Small partnerships may leave schedules blank",
+     "x": "Schedule B of Form 1065, question 4, excuses a partnership from Schedules L, M-1 and M-2 and from item L on the K-1 when receipts are under $250,000, total assets are under $1 million, K-1s are filed on time and no Schedule M-3 is required. Larkfield Industrial Holdings collects {{propco.fy2025.rent|usd}} of rent, but its building cost {{propco.property.cost|usd}}, so its assets are over the limit and its schedules should be filled in."
+    }
+   ],
+   "terms": [
+    "form-1065",
+    "partnership",
+    "llc",
+    "guaranteed-payments",
+    "k-1",
+    "officer-compensation",
+    "distributions",
+    "contingent-liability"
+   ],
+   "quiz": [
+    {
+     "q": "A partnership's line 23 shows $90,000 after $240,000 of guaranteed payments to its two partners on line 10. What did the business earn before paying its owners?",
+     "choices": [
+      "$90,000",
+      "$330,000",
+      "$240,000",
+      "$150,000"
+     ],
+     "answer": 1,
+     "why": "Guaranteed payments are the owners' pay and were deducted to reach line 23. Add them back: $90,000 plus $240,000 is $330,000. Stopping at $90,000 treats the firm as if its owners worked for nothing."
+    },
+    {
+     "q": "A partner's capital account starts at $50,000. The year's income is $30,000, withdrawals are $110,000 and nothing is contributed. What is the ending balance?",
+     "choices": [
+      "$190,000",
+      "$80,000",
+      "Negative $30,000"
+     ],
+     "answer": 2,
+     "why": "$50,000 plus $30,000 less $110,000 is negative $30,000. The partner has taken out more than was put in and earned. The $190,000 answer adds the withdrawals instead of subtracting them."
+    },
+    {
+     "q": "A guarantor's K-1 from a real estate partnership shows $1,200,000 of recourse debt in item K1. Her personal financial statement lists no contingent liabilities. What do you do?",
+     "choices": [
+      "Ask what the debt is and whether she guaranteed it, then add it to her contingent liabilities",
+      "Nothing, because partnership debt is never personal",
+      "Subtract $1,200,000 from her income"
+     ],
+     "answer": 0,
+     "why": "Recourse means she can be made to pay, which usually points to a guaranty. It belongs with her contingent liabilities. It is a debt, not an expense, so it does not come out of income."
+    },
+    {
+     "q": "A 2025 K-1 shows $40,000 in box 19 with code D. How much cash did the partner receive from that entry?",
+     "choices": [
+      "$40,000",
+      "$20,000",
+      "None. Code D is a deemed distribution from a drop in the partner's share of debt",
+      "It depends on the capital account"
+     ],
+     "answer": 2,
+     "why": "Code A is cash. Code D, added in tax year 2025, records a distribution the tax law deems to happen when a partner's share of liabilities falls. No cash moved. Reading every box 19 amount as cash is the mistake."
+    }
+   ],
+   "practice": "Sketch Dana Whitlock's 2025 Schedule K-1 from Larkfield Industrial Holdings using the Case file. Fill in box 2 and box 19, code A. Then name three boxes or items you would expect to be blank for a company that only rents out one building, and say why.",
+   "deeper": [
+    {
+     "label": "Form 1065 for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1065--2025.pdf",
+     "x": "Page one, and Schedule B question 4"
+    },
+    {
+     "label": "Schedule K-1 (Form 1065) for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1065sk1--2025.pdf",
+     "x": "Find boxes 1, 2, 4a to 4c and 19, and items K1 and L"
+    }
+   ]
+  },
+  {
+   "id": "m10-l6",
+   "big": "Form 8825 is a rental property's income statement inside a partnership or S corporation return. Add depreciation and interest back to its bottom line and you have the income that is there to pay the mortgage.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "When a partnership or an S corporation owns rental real estate, the rents and expenses do not go on page one. They go on [[form-8825|Form 8825]], which has a column for each property. Larkfield Industrial Holdings owns one building, the plant it rents to Larkfield Packaging, so its form has one column. This is the return page a real estate lender reads first."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The property company's rental form",
+     "cap": "Blue lines are added back. The bottom line becomes box 2 on each owner's K-1",
+     "doc": "Form 8825 (December 2025 revision)",
+     "sub": "Larkfield Industrial Holdings, LLC, tax year 2025, one property",
+     "fmt": "usd",
+     "rows": [
+      {
+       "line": "2a",
+       "label": "Gross rents",
+       "v": 228000,
+       "note": "Tie to the lease. Was line 2 on the older form",
+       "tone": "a"
+      },
+      {
+       "line": "2c",
+       "label": "Total rental real estate income",
+       "v": 228000
+      },
+      {
+       "label": "Operating expenses the owner paid",
+       "v": 8000,
+       "note": "Spread over the expense lines. The case file gives one total",
+       "tone": "n"
+      },
+      {
+       "line": "8",
+       "label": "Interest",
+       "v": 97000,
+       "note": "Add back, then subtract the real mortgage payments",
+       "tone": "b"
+      },
+      {
+       "line": "10",
+       "label": "Real estate taxes",
+       "note": "Blank. The tenant pays them under this lease",
+       "tone": "n"
+      },
+      {
+       "line": "14",
+       "label": "Depreciation",
+       "v": 54000,
+       "note": "Add back. No cash left",
+       "tone": "b"
+      },
+      {
+       "line": "18",
+       "label": "Total rental real estate expenses",
+       "v": 159000
+      },
+      {
+       "line": "19",
+       "label": "Income or (loss) from each property",
+       "v": 69000
+      },
+      {
+       "line": "23",
+       "label": "Net rental real estate income (loss)",
+       "v": 69000,
+       "note": "Goes to Schedule K, line 2, then to K-1 box 2",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "[[triple-net|Triple net]] means the tenant pays the property taxes, the insurance and the upkeep, which is why the owner's expenses are only {{propco.fy2025.expenses|usd}}. Under a gross lease the same form would show large amounts on the tax, insurance and repair lines."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Item",
+      "2025 revision",
+      "2018 to 2024 form"
+     ],
+     "rows": [
+      [
+       "Gross rents",
+       "2a",
+       "2"
+      ],
+      [
+       "Interest",
+       "8",
+       "9"
+      ],
+      [
+       "Legal and other professional fees",
+       "9",
+       "8"
+      ],
+      [
+       "Real estate taxes",
+       "10",
+       "11"
+      ],
+      [
+       "Repairs",
+       "11",
+       "10"
+      ],
+      [
+       "Depreciation",
+       "14",
+       "14"
+      ],
+      [
+       "Other deductions",
+       "17",
+       "15"
+      ],
+      [
+       "Total expenses",
+       "18",
+       "16"
+      ],
+      [
+       "Income or loss per property",
+       "19",
+       "17"
+      ],
+      [
+       "Net rental real estate income",
+       "23",
+       "21"
+      ]
+     ],
+     "note": "The December 2025 revision applies to tax years beginning in 2025. Larkfield's 2023 and 2024 returns use the older form, so the same building's numbers sit on different lines from one year to the next."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Check the revision date",
+     "x": "Almost every line number on Form 8825 changed with the December 2025 revision. A template built on the older form will pull legal fees where it expects interest. The revision date is printed under the form number at the top of the page."
+    },
+    {
+     "t": "h",
+     "x": "Rebuilding net operating income"
+    },
+    {
+     "t": "p",
+     "x": "A real estate lender wants net operating income ([[noi|NOI]]): rent less the costs of running the building, before the mortgage and before [[depreciation]]. The return's bottom line is after both. So you start at line 23 and add back the two lines that are not operating costs. Each one is an [[add-back]] you can read straight off the form."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "From the return's bottom line to net operating income",
+     "cap": "Larkfield Industrial Holdings, tax year 2025",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Line 23 net rental income",
+       "v": 69000,
+       "kind": "start"
+      },
+      {
+       "label": "Line 14 depreciation",
+       "v": 54000,
+       "kind": "add"
+      },
+      {
+       "label": "Line 8 interest",
+       "v": 97000,
+       "kind": "add"
+      },
+      {
+       "label": "Net operating income",
+       "v": 220000,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Coverage from Form 8825",
+     "x": "The 2025 return against the existing mortgage payments",
+     "inputs": [
+      {
+       "id": "net",
+       "label": "Line 23, net rental income",
+       "v": 69000,
+       "fmt": "usd"
+      },
+      {
+       "id": "dep",
+       "label": "Line 14, depreciation",
+       "v": 54000,
+       "fmt": "usd"
+      },
+      {
+       "id": "int",
+       "label": "Line 8, interest",
+       "v": 97000,
+       "fmt": "usd"
+      },
+      {
+       "id": "pay",
+       "label": "Mortgage payments for the year, principal and interest",
+       "v": 138600,
+       "fmt": "usd",
+       "min": 100000,
+       "max": 200000,
+       "step": 100,
+       "hint": "From the loan statement, not from the return"
+      }
+     ],
+     "outs": [
+      {
+       "id": "noi",
+       "label": "Net operating income",
+       "f": "net + dep + int",
+       "fmt": "usd",
+       "expect": 220000
+      },
+      {
+       "label": "Debt service coverage",
+       "f": "noi / pay",
+       "fmt": "x",
+       "key": true,
+       "expect": 1.59,
+       "test": {
+        "op": ">=",
+        "v": 1.25,
+        "pass": "Above a common 1.25x minimum",
+        "fail": "Below a common 1.25x minimum"
+       }
+      },
+      {
+       "label": "Principal paid, which is not on the return",
+       "f": "pay - int",
+       "fmt": "usd",
+       "expect": 41600
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Principal is not on any tax form",
+     "x": "The return shows {{propco.fy2025.interest|usd}} of interest. The owners paid {{propco.fy2025.debtService|usd}} to the lender. The difference, $41,600, is loan principal, which is never an expense. Take the payment from the note or the loan statement. [[dscr|Coverage]] worked out on interest alone will always look better than it is."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Where line 23 goes next",
+     "cap": "Rental profit travels in box 2 of the K-1, apart from business profit in box 1",
+     "nodes": [
+      {
+       "h": "Form 8825, line 23",
+       "x": "Net rental real estate income",
+       "v": 69000,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "Schedule K, line 2",
+       "x": "On the entity's Form 1065 or 1120-S",
+       "v": 69000,
+       "fmt": "usd",
+       "tone": "a"
+      },
+      {
+       "h": "K-1, box 2, Dana (60%)",
+       "v": 41400,
+       "fmt": "usd",
+       "tone": "b"
+      },
+      {
+       "h": "K-1, box 2, Luis (40%)",
+       "v": 27600,
+       "fmt": "usd",
+       "tone": "b"
+      },
+      {
+       "h": "Each owner's Schedule E, page 2",
+       "x": "Taxable to the owner, not cash",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What the return's figure leaves out"
+    },
+    {
+     "t": "p",
+     "x": "NOI rebuilt from a return is what happened last year. It is not what a bank will lend on. The owner of this building has no vacancy, pays no manager and sets nothing aside for a new roof. A lender subtracts all three anyway, because the next owner may be the bank. That is why the case file's underwritten NOI is {{propco.underwritten.noi|usd}}, lower than the {{propco.fy2025.noi|usd}} on the return. Module 14 covers how that figure is built."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "One building, three income figures for 2025",
+     "cap": "Each answers a different question. Say which one you are using",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Net income on the return, line 23",
+       "v": 69000,
+       "tone": "n"
+      },
+      {
+       "label": "Net operating income rebuilt from the return",
+       "v": 220000,
+       "tone": "a"
+      },
+      {
+       "label": "Net operating income the bank underwrites",
+       "v": 191602,
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "One-time repairs or legal fees that will not repeat",
+      "Amortization of loan costs, which is added back like depreciation",
+      "Rent paid by a related tenant, which the owners set themselves",
+      "A separate column for each property: rebuild each one, then the total",
+      "The statement attached for other deductions on line 17"
+     ]
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Find every Form 8825 in the return",
+       "x": "One form holds several properties, and a return can hold several forms."
+      },
+      {
+       "h": "Rebuild NOI for each property",
+       "x": "Net income, plus depreciation, plus interest, plus any amortization."
+      },
+      {
+       "h": "Get the real payments",
+       "x": "Principal and interest from each loan statement."
+      },
+      {
+       "h": "Compare with the lease or rent roll",
+       "x": "Line 2a should match the rent the tenants owe."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "form-8825",
+    "noi",
+    "depreciation",
+    "add-back",
+    "triple-net",
+    "k-1",
+    "dscr",
+    "partnership"
+   ],
+   "quiz": [
+    {
+     "q": "Form 8825 shows net rental income of $35,000, depreciation of $60,000 and interest of $110,000. The owner paid $150,000 of principal and interest. What is coverage?",
+     "choices": [
+      "0.23x",
+      "1.37x",
+      "1.86x",
+      "0.63x"
+     ],
+     "answer": 1,
+     "why": "NOI is $35,000 plus $60,000 plus $110,000, or $205,000. Divide by the $150,000 of payments to get 1.37x. The 1.86x answer divides by interest alone and ignores principal."
+    },
+    {
+     "q": "A spreadsheet template pulls line 9 of Form 8825 as interest for 2023, 2024 and 2025. What happens in the 2025 column?",
+     "choices": [
+      "It works, because line 9 is interest in every year",
+      "It picks up depreciation",
+      "It picks up legal and other professional fees, because interest moved to line 8 on the December 2025 revision"
+     ],
+     "answer": 2,
+     "why": "On the 2018 to 2024 form interest is line 9 and legal fees are line 8. The December 2025 revision swapped them. The template is right for two years and wrong for the third, and the add-back comes out too small."
+    },
+    {
+     "q": "A property shows a loss of $20,000 on line 23, with $90,000 of depreciation and $70,000 of interest. Is the building losing cash before its mortgage payments?",
+     "choices": [
+      "No. Net operating income is $140,000",
+      "Yes, it lost $20,000",
+      "Yes, it lost $180,000"
+     ],
+     "answer": 0,
+     "why": "Add depreciation and interest back to the loss: negative $20,000 plus $90,000 plus $70,000 is $140,000 of NOI. A loss on the return is common for a healthy property, because depreciation is large and costs no cash."
+    },
+    {
+     "q": "Why is the NOI rebuilt from this building's tax return higher than the NOI the bank underwrites?",
+     "choices": [
+      "The return is wrong",
+      "The bank adds depreciation twice",
+      "The bank subtracts vacancy, management and reserves that this owner does not pay today",
+      "The bank uses a higher rent"
+     ],
+     "answer": 2,
+     "why": "The return records what the owner actually spent. The bank prices in costs any owner would face over time, so its figure is lower. Nothing is wrong with the return. It answers a different question."
+    }
+   ],
+   "practice": "Rebuild the property's net operating income for FY2023 and FY2024 from the Case file's Property tab: net income, plus depreciation, plus interest. Divide each by the {{propco.existing.annual|usd}} of mortgage payments. Beside each figure write the Form 8825 line it would come from, using the 2018 to 2024 line numbers. You should get {{propco.fy2023.noi|usd}} and {{propco.fy2024.noi|usd}}.",
+   "deeper": [
+    {
+     "label": "Form 8825 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-pdf/f8825.pdf",
+     "x": "The current revision. Compare its line numbers with an older return in a file"
+    }
+   ]
+  },
+  {
+   "id": "m10-l7",
+   "big": "A C corporation pays its own income tax, so its return ends in a tax bill instead of a K-1. The owners get cash two ways: wages, which the company deducts, and dividends, which it cannot.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A [[c-corporation|C corporation]] files [[form-1120|Form 1120]]. Page one looks like the S corporation's page one with more lines, and it ends differently: the corporation works out its own taxable income and pays its own tax. Nothing passes through and there are no K-1s. The case file has no C corporation, so this lesson uses an example: Brennan Tool and Die, Inc., owned by one person."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Pass-through or C corporation: what changes for the lender",
+     "cap": "The tax moves from the owners to the company, and so does the cash that pays it",
+     "cols": [
+      {
+       "h": "S corporation or partnership",
+       "x": "Pass-through",
+       "tone": "a",
+       "items": [
+        "Owners pay the income tax",
+        "Return ends in ordinary business income and K-1s",
+        "Owners need distributions to pay tax on the profit",
+        "Coverage is measured after distributions"
+       ]
+      },
+      {
+       "h": "C corporation",
+       "x": "Taxed itself",
+       "tone": "b",
+       "items": [
+        "The corporation pays the income tax",
+        "Return ends in taxable income and total tax",
+        "Dividends are optional and are taxed again to the owner",
+        "Coverage is measured after the corporation's tax"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A C corporation's page one",
+     "cap": "Example. The page ends with a tax bill on line 31, which no pass-through return has",
+     "doc": "Form 1120, page 1",
+     "sub": "Example: Brennan Tool and Die, Inc., tax year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Income"
+      },
+      {
+       "line": "1a",
+       "label": "Gross receipts or sales",
+       "v": 4200000
+      },
+      {
+       "line": "1c",
+       "label": "Balance",
+       "v": 4200000
+      },
+      {
+       "line": "2",
+       "label": "Cost of goods sold (attach Form 1125-A)",
+       "v": 2900000
+      },
+      {
+       "line": "3",
+       "label": "Gross profit",
+       "v": 1300000
+      },
+      {
+       "line": "11",
+       "label": "Total income",
+       "v": 1300000
+      },
+      {
+       "sec": "Deductions"
+      },
+      {
+       "line": "12",
+       "label": "Compensation of officers",
+       "v": 350000,
+       "note": "The owner's wages. Form 1125-E gives the detail",
+       "tone": "c"
+      },
+      {
+       "line": "13",
+       "label": "Salaries and wages",
+       "v": 420000
+      },
+      {
+       "line": "16",
+       "label": "Rents",
+       "v": 90000
+      },
+      {
+       "line": "17",
+       "label": "Taxes and licenses",
+       "v": 45000
+      },
+      {
+       "line": "18",
+       "label": "Interest",
+       "v": 35000,
+       "note": "Add back",
+       "tone": "b"
+      },
+      {
+       "line": "20",
+       "label": "Depreciation from Form 4562",
+       "v": 110000,
+       "note": "Add back",
+       "tone": "b"
+      },
+      {
+       "label": "Other deductions",
+       "v": 90000
+      },
+      {
+       "line": "27",
+       "label": "Total deductions",
+       "v": 1140000
+      },
+      {
+       "sec": "Tax"
+      },
+      {
+       "line": "28",
+       "label": "Taxable income before net operating loss deduction and special deductions",
+       "v": 160000,
+       "note": "This year's earnings, before old losses are used",
+       "tone": "a"
+      },
+      {
+       "line": "30",
+       "label": "Taxable income",
+       "v": 160000,
+       "note": "What the tax is figured on",
+       "tone": "n"
+      },
+      {
+       "line": "31",
+       "label": "Total tax",
+       "v": 33600,
+       "note": "A real cash cost. Subtract it",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Entity-level tax"
+    },
+    {
+     "t": "p",
+     "x": "For tax year 2025 the federal corporate rate is a flat 21%, so Brennan's tax on $160,000 is $33,600. State income tax is on top and is filed separately. For a [[pass-through|pass-through entity]] you subtract the owners' distributions to find the cash left for lenders. For a C corporation you subtract the corporation's own tax instead, then add back the usual two lines."
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "Brennan's cash flow from page one",
+     "cap": "Example. Start with taxable income, take out the tax, then add back depreciation and interest",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Line 30 taxable income",
+       "v": 160000,
+       "kind": "start"
+      },
+      {
+       "label": "Line 31 total tax",
+       "v": 33600,
+       "kind": "sub"
+      },
+      {
+       "label": "Line 20 depreciation",
+       "v": 110000,
+       "kind": "add"
+      },
+      {
+       "label": "Line 18 interest",
+       "v": 35000,
+       "kind": "add"
+      },
+      {
+       "label": "Cash before debt payments",
+       "v": 271400,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Officer pay"
+    },
+    {
+     "t": "p",
+     "x": "Line 12 is [[officer-compensation|compensation of officers]]. Wages are deducted, so every dollar paid to the owner as salary or bonus escapes the corporate tax. Owners of profitable C corporations often pay themselves until taxable income is close to zero. A return with tiny taxable income and large officer pay can describe a strong business. Read lines 12 and 28 together, across several years, before you judge earnings."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "How cash reaches the owner of a C corporation",
+     "cap": "Four paths. Only dividends are paid out of profit the corporation has already been taxed on",
+     "root": {
+      "h": "The corporation's cash",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "Wages",
+        "h": "Officer compensation",
+        "x": "Deducted on line 12. Taxed once, to the owner",
+        "tone": "a"
+       },
+       {
+        "edge": "Dividends",
+        "h": "Paid from after-tax profit",
+        "x": "Not deducted. Taxed again on the owner's Form 1040, line 3b",
+        "tone": "d"
+       },
+       {
+        "edge": "Rent",
+        "h": "On property the owner holds",
+        "x": "Deducted on line 16. Income to the owner or the owner's property company",
+        "tone": "b"
+       },
+       {
+        "edge": "Loans",
+        "h": "Loans to the shareholder",
+        "x": "On the balance sheet in Schedule L. Not income, and seldom repaid",
+        "tone": "c"
+       }
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "Dividends"
+    },
+    {
+     "t": "p",
+     "x": "A dividend is a payment of profit to shareholders. The corporation has already paid tax on that profit, and the owner pays tax on the dividend again. This double tax is why small C corporations pay few dividends. Brennan paid its owner $50,000 in 2025. Treat a dividend like one of a pass-through's [[distributions]]: cash that left before lenders were paid. The return shows dividends paid in the equity schedule near the end, and the owner's Form 1040 shows them received on line 3b."
+    },
+    {
+     "t": "calc",
+     "title": "Brennan before and after the owner is paid",
+     "x": "Example figures from the page one above",
+     "inputs": [
+      {
+       "id": "ti",
+       "label": "Line 30, taxable income",
+       "v": 160000,
+       "fmt": "usd"
+      },
+      {
+       "id": "tax",
+       "label": "Line 31, total tax",
+       "v": 33600,
+       "fmt": "usd"
+      },
+      {
+       "id": "dep",
+       "label": "Line 20, depreciation",
+       "v": 110000,
+       "fmt": "usd"
+      },
+      {
+       "id": "int",
+       "label": "Line 18, interest",
+       "v": 35000,
+       "fmt": "usd"
+      },
+      {
+       "id": "off",
+       "label": "Line 12, officer compensation",
+       "v": 350000,
+       "fmt": "usd"
+      },
+      {
+       "id": "div",
+       "label": "Dividends paid",
+       "v": 50000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 200000,
+       "step": 5000
+      }
+     ],
+     "outs": [
+      {
+       "id": "cf",
+       "label": "Cash before debt payments",
+       "f": "ti - tax + dep + int",
+       "fmt": "usd",
+       "expect": 271400
+      },
+      {
+       "label": "Cash after dividends",
+       "f": "cf - div",
+       "fmt": "usd",
+       "key": true,
+       "expect": 221400
+      },
+      {
+       "label": "Earnings before owner pay, interest, depreciation and tax",
+       "f": "ti + off + dep + int",
+       "fmt": "usd",
+       "expect": 655000
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Taxable income versus book income"
+    },
+    {
+     "t": "p",
+     "x": "Three things pull a C corporation's taxable income away from the profit on its books. First, federal income tax is an expense on the books and is not deductible on the return. Second, a net operating loss from an earlier year can be carried forward and used between line 28 and line 30, which shrinks this year's taxable income and tax. Third come the usual timing items, with depreciation the largest. [[schedule-m1|Schedule M-1]] of Form 1120 lists them, starting from net income per books and ending at line 28."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Old losses flatter the tax line",
+     "x": "When a loss carried forward is used, line 30 and the tax on line 31 are smaller than this year's earnings would produce. Judge the year on line 28. Then remember that the tax bill will jump when the old losses run out, and test coverage with a full tax charge."
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "The owner does not own the corporation's cash",
+     "x": "Profit kept inside a C corporation is not the owner's income. In a [[guarantor|guarantor's]] personal cash flow, count only what was paid out: wages and dividends. A common mortgage-lending worksheet goes further and counts a corporation's earnings for a borrower only when the borrower owns all of it."
+    }
+   ],
+   "terms": [
+    "c-corporation",
+    "form-1120",
+    "officer-compensation",
+    "pass-through",
+    "distributions",
+    "schedule-m1",
+    "guarantor",
+    "add-back",
+    "depreciation"
+   ],
+   "quiz": [
+    {
+     "q": "A Form 1120 shows taxable income of $200,000 on line 30, total tax of $42,000 on line 31, depreciation of $80,000 and interest of $30,000. What is cash before debt payments?",
+     "choices": [
+      "$268,000",
+      "$310,000",
+      "$158,000",
+      "$200,000"
+     ],
+     "answer": 0,
+     "why": "Taxable income less tax is $158,000. Add back $80,000 of depreciation and $30,000 of interest to reach $268,000. The $310,000 answer forgets that the corporation pays its own tax."
+    },
+    {
+     "q": "A C corporation has shown taxable income near zero for three years while paying its sole owner $600,000 a year in officer compensation. Is the business weak?",
+     "choices": [
+      "Yes, it earns nothing",
+      "It cannot be judged from a return",
+      "Not necessarily. The owner is taking the profit as deductible wages, so look at income before officer pay"
+     ],
+     "answer": 2,
+     "why": "Wages are deducted before taxable income, and paying profit out as wages avoids the corporate tax. The earning power is taxable income plus officer pay. Reading the near-zero bottom line alone misses most of the profit."
+    },
+    {
+     "q": "Line 28 shows $300,000 and line 30 shows $40,000. What explains the gap, and which line describes this year's earnings?",
+     "choices": [
+      "Depreciation, and line 30",
+      "A net operating loss carried from earlier years, and line 28",
+      "Dividends paid, and line 30"
+     ],
+     "answer": 1,
+     "why": "Line 28 is income before the net operating loss deduction. A loss carried forward was used to bring line 30 down. This year's earnings are on line 28. Depreciation and dividends do not sit between those two lines."
+    },
+    {
+     "q": "The sole owner of a C corporation asks the bank to count the company's $500,000 of retained profit as her personal income. No dividends were paid. What do you count?",
+     "choices": [
+      "All $500,000",
+      "Half of it",
+      "$500,000 less tax",
+      "Nothing from that profit. Count her wages and any dividends she was paid"
+     ],
+     "answer": 3,
+     "why": "The corporation is a separate taxpayer and the profit is still inside it. Her personal cash is what it paid her. The profit can support the company's own debt, which is where it should be counted."
+    }
+   ],
+   "practice": "Rework the Brennan example. Suppose the owner had taken $100,000 less in wages and $100,000 more in dividends. Recompute taxable income, the tax at 21%, cash before debt payments and cash after dividends. Is the bank's coverage better or worse, and by how much?",
+   "deeper": [
+    {
+     "label": "Form 1120 for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f1120--2025.pdf",
+     "x": "Page one, lines 12 to 31, and Schedules L, M-1 and M-2 near the end"
+    },
+    {
+     "label": "Fannie Mae Form 1084, Cash Flow Analysis",
+     "url": "https://singlefamily.fanniemae.com/media/document/pdf/form-1084",
+     "x": "The mortgage worksheet that counts corporate income only for a 100% owner"
+    }
+   ]
+  },
+  {
+   "id": "m10-l8",
+   "big": "Depreciation is the one large deduction that costs no cash in the year it is taken. Form 4562 shows how much and how fast, so you can add it back, then ask what the equipment really costs to keep up.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "When a business buys a machine, the cash leaves on the day of purchase, or over the life of the loan that paid for it. The tax deduction follows its own timetable. The law lets a company write the cost off over several years, or much faster, and [[form-4562|Form 4562]] is where the choice is recorded. A lender reads it for two reasons: to add the deduction back, and to see how the method bends the trend in taxable income."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Three speeds of write-off",
+     "cap": "All three deduct the same total cost. They differ only in which year gets the deduction",
+     "cols": [
+      {
+       "h": "Section 179",
+       "x": "Form 4562, Part I, line 12",
+       "tone": "a",
+       "items": [
+        "Deducts the cost in the year of purchase, up to a yearly limit",
+        "Limit for tax year 2025: $2,500,000",
+        "The limit shrinks once purchases pass $4,000,000",
+        "In a pass-through it goes to the owners on the K-1"
+       ]
+      },
+      {
+       "h": "Bonus depreciation",
+       "x": "Form 4562, Part II, line 14",
+       "tone": "b",
+       "items": [
+        "A set percent of the cost in the first year",
+        "100% for property acquired and placed in service after January 19, 2025",
+        "40% for property acquired before January 20, 2025 and placed in service in 2025",
+        "Stays on the entity's own return"
+       ]
+      },
+      {
+       "h": "Regular depreciation",
+       "x": "Form 4562, Part III, lines 17 and 19",
+       "tone": "c",
+       "items": [
+        "Spreads the cost over a set number of years",
+        "Line 17: assets from earlier years",
+        "Lines 19a to 19j: this year's assets by class",
+        "Buildings take decades, equipment a few years"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "The lines to find on Form 4562",
+     "cap": "The case file gives Larkfield's total only. Line 22 is the figure that reaches page one",
+     "doc": "Form 4562, Depreciation and Amortization",
+     "sub": "Larkfield Packaging, Inc., tax year 2025",
+     "fmt": "usd",
+     "rows": [
+      {
+       "sec": "Part I"
+      },
+      {
+       "line": "12",
+       "label": "Section 179 expense deduction",
+       "note": "Passes to the owners on Schedule K, line 11. Left out of line 22 for S corporations and partnerships",
+       "tone": "c"
+      },
+      {
+       "sec": "Part II"
+      },
+      {
+       "line": "14",
+       "label": "Special depreciation allowance for qualified property",
+       "note": "Bonus depreciation on this year's purchases",
+       "tone": "n"
+      },
+      {
+       "sec": "Part III"
+      },
+      {
+       "line": "17",
+       "label": "MACRS deductions for assets placed in service in earlier tax years",
+       "note": "The steady part. It falls as old assets finish their schedules",
+       "tone": "n"
+      },
+      {
+       "line": "19a to 19j",
+       "label": "Assets placed in service this year, by class",
+       "note": "Nonresidential real property moved from 19i to 19j in tax year 2025",
+       "tone": "n"
+      },
+      {
+       "sec": "Part IV"
+      },
+      {
+       "line": "22",
+       "label": "Total",
+       "v": 260000,
+       "note": "Ties to Form 1120-S, page 1, line 14. This is the add-back",
+       "tone": "b"
+      },
+      {
+       "sec": "Part VI"
+      },
+      {
+       "line": "42",
+       "label": "Amortization of costs that begin this year"
+      },
+      {
+       "line": "43",
+       "label": "Amortization of costs that began before this year"
+      },
+      {
+       "line": "44",
+       "label": "Total amortization",
+       "note": "Usually reported inside other deductions on page one. Add it back too",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The form calls regular depreciation MACRS, short for the Modified Accelerated Cost Recovery System. [[section-179|Section 179]] and [[bonus-depreciation|bonus depreciation]] are the two fast lanes, and both have changed almost every year. Always read the limits for the tax year of the return in your hand."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Tax year beginning in",
+      "Section 179 limit",
+      "Phase-out starts at"
+     ],
+     "fmt": "usd",
+     "rows": [
+      [
+       "2023",
+       1160000,
+       2890000
+      ],
+      [
+       "2024",
+       1220000,
+       3050000
+      ],
+      [
+       "2025",
+       2500000,
+       4000000
+      ],
+      [
+       "2026",
+       2560000,
+       4090000
+      ]
+     ],
+     "note": "The limit roughly doubled for 2025. Above the phase-out figure the limit shrinks as purchases grow."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Bonus depreciation by year",
+     "cap": "Two rates apply to 2025, depending on the day the property was acquired",
+     "items": [
+      {
+       "when": "2023",
+       "h": "80%",
+       "x": "Property placed in service in 2023",
+       "tone": "n"
+      },
+      {
+       "when": "2024",
+       "h": "60%",
+       "x": "Property placed in service in 2024",
+       "tone": "n"
+      },
+      {
+       "when": "2025, early purchases",
+       "h": "40%",
+       "x": "Acquired before January 20, 2025 and placed in service in 2025",
+       "tone": "c"
+      },
+      {
+       "when": "After January 19, 2025",
+       "h": "100%",
+       "x": "Acquired and placed in service after that date. Permanent under Public Law 119-21, enacted July 4, 2025",
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Why a big deduction does not hurt cash flow"
+    },
+    {
+     "t": "p",
+     "x": "Take a company that earns $500,000 before depreciation and interest, pays $30,000 of interest, and buys a $400,000 machine in March 2025. With regular depreciation it might deduct $40,000 in the first year. With 100% bonus it deducts all $400,000. Taxable income falls from $430,000 to $70,000. The company did not get worse. It sold the same goods and collected the same cash. Once you add depreciation back, both versions arrive at the same $500,000."
+    },
+    {
+     "t": "calc",
+     "title": "Slide the deduction, watch what moves",
+     "x": "Example company. The return's income swings and the cash figure does not",
+     "inputs": [
+      {
+       "id": "base",
+       "label": "Earnings before depreciation and interest (example)",
+       "v": 500000,
+       "fmt": "usd"
+      },
+      {
+       "id": "int",
+       "label": "Interest",
+       "v": 30000,
+       "fmt": "usd"
+      },
+      {
+       "id": "dep",
+       "label": "Depreciation taken this year",
+       "v": 400000,
+       "fmt": "usd",
+       "min": 40000,
+       "max": 400000,
+       "step": 20000,
+       "hint": "From $40,000 (regular) to $400,000 (100% bonus)"
+      }
+     ],
+     "outs": [
+      {
+       "id": "inc",
+       "label": "Income on the return",
+       "f": "base - int - dep",
+       "fmt": "usd",
+       "expect": 70000
+      },
+      {
+       "label": "Add back depreciation and interest",
+       "f": "inc + dep + int",
+       "fmt": "usd",
+       "key": true,
+       "expect": 500000
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Compare years on EBITDA, not on taxable income",
+     "x": "A year with a large first-year write-off shows low taxable income. The years after show high taxable income, because nothing is left to deduct. Neither swing is about the business. Add depreciation back before you compare one year with another. And remember that a machine written off in one year can show a book value of zero while still being worth real money."
+    },
+    {
+     "t": "h",
+     "x": "Where each kind lands"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "From Form 4562 to the page where you add it back",
+     "cap": "Section 179 takes a separate path in a pass-through, so it is easy to miss or to count twice",
+     "root": {
+      "h": "Form 4562",
+      "x": "All depreciation starts here",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "Part I, line 12",
+        "h": "Section 179",
+        "tone": "c",
+        "kids": [
+         {
+          "h": "Schedule K, line 11",
+          "x": "Then K-1 box 11 on Form 1120-S",
+          "tone": "c",
+          "kids": [
+           {
+            "h": "Owner's Schedule E, line 28, column (j)",
+            "x": "Deducted on the owner's return",
+            "tone": "c"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "edge": "Parts II and III",
+        "h": "Bonus and regular depreciation",
+        "tone": "b",
+        "kids": [
+         {
+          "h": "Form 4562, line 22",
+          "x": "The total, without Section 179 for pass-throughs",
+          "tone": "b",
+          "kids": [
+           {
+            "h": "Page one of the business return",
+            "x": "Line 14 on Form 1120-S, 16a on Form 1065, 20 on Form 1120",
+            "tone": "b"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Section 179 in a pass-through",
+     "x": "If you start a cash flow at line 22 of Form 1120-S, Section 179 was never subtracted, so there is nothing to add back. If you start from the owner's K-1 income after box 11, or from a book income statement that includes it as depreciation, you do add it back. Know your starting line before you add."
+    },
+    {
+     "t": "h",
+     "x": "The catch: equipment wears out"
+    },
+    {
+     "t": "p",
+     "x": "Adding back all the [[depreciation]] assumes the company never has to replace a machine. Larkfield added back {{opco.fy2025.depreciation|usd}} in FY2025 and spent {{opco.fy2025.capex|usd}} on equipment in the same year. Spending on long-lived assets is called [[capex|capital expenditures]]. The part a lender did not finance came out of the same cash that is meant to pay debt, which is why careful analysts subtract unfinanced capital spending."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Larkfield: depreciation added back against equipment bought",
+     "cap": "Spending ran ahead of depreciation in both years. A growing plant costs more than the add-back suggests",
+     "cats": [
+      "FY2024",
+      "FY2025"
+     ],
+     "fmt": "usd",
+     "xname": "Year",
+     "series": [
+      {
+       "name": "Depreciation",
+       "tone": "a",
+       "vals": [
+        215000,
+        260000
+       ]
+      },
+      {
+       "name": "Equipment bought",
+       "tone": "b",
+       "vals": [
+        310000,
+        420000
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Amortization"
+    },
+    {
+     "t": "p",
+     "x": "[[amortization-expense|Amortization]] is depreciation for assets you cannot touch: goodwill and customer lists bought with a business, loan fees, start-up costs. The cost is spread over a set number of years, with no cash leaving after the first. Part VI of Form 4562 lists it on lines 42 to 44. It usually reaches page one inside other deductions, so you find it on the attached statement and add it back by hand."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Four places depreciation hides",
+     "x": "The page one depreciation line. Cost of goods sold, through Form 1125-A. Form 8825, line 14, for rental property. And amortization inside other deductions. Compare Form 4562, line 22 with the page one line: any difference is sitting in one of the other places."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Find Form 4562 in each return",
+       "x": "A separate one may be attached for each activity, such as a rental building."
+      },
+      {
+       "h": "Read lines 12, 14 and 22",
+       "x": "Note how much of the year's deduction is a first-year write-off that will not repeat."
+      },
+      {
+       "h": "Trace the total to page one",
+       "x": "Find any depreciation that went to cost of goods sold or Form 8825 instead."
+      },
+      {
+       "h": "Add back amortization",
+       "x": "From line 44 or the statement behind other deductions."
+      },
+      {
+       "h": "Compare with equipment bought",
+       "x": "Use the change in fixed assets on Schedule L, and ask how the purchases were paid for."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "form-4562",
+    "section-179",
+    "bonus-depreciation",
+    "depreciation",
+    "amortization-expense",
+    "add-back",
+    "capex",
+    "ebitda"
+   ],
+   "quiz": [
+    {
+     "q": "A company's taxable income fell from $420,000 to $90,000. Sales, margins and costs were flat. Depreciation was $60,000 last year and $390,000 this year, mostly bonus depreciation on a new machine. What happened to earnings before depreciation?",
+     "choices": [
+      "They fell by $330,000",
+      "They were $480,000 in both years",
+      "They rose by $330,000"
+     ],
+     "answer": 1,
+     "why": "Add depreciation back: $420,000 plus $60,000 and $90,000 plus $390,000 both come to $480,000. The drop in taxable income is the write-off and nothing else. Reading it as a decline is the trap."
+    },
+    {
+     "q": "An S corporation deducted $200,000 under Section 179 in 2025. You begin your cash flow at page 1, line 22. Do you add the $200,000 back?",
+     "choices": [
+      "No. It was never subtracted from line 22. It passed to the owners on Schedule K, line 11",
+      "Yes, all depreciation is added back to line 22",
+      "Only half of it"
+     ],
+     "answer": 0,
+     "why": "Partnerships and S corporations leave Section 179 out of page one. It goes to the owners on the K-1. Adding it to line 22 would count a deduction that line 22 never took."
+    },
+    {
+     "q": "A company received one $200,000 press on January 10, 2025 and another $200,000 press on June 3, 2025. Each was acquired and placed in service on the day it arrived. How much bonus depreciation is available for 2025?",
+     "choices": [
+      "$400,000",
+      "$160,000",
+      "$280,000",
+      "$240,000"
+     ],
+     "answer": 2,
+     "why": "The first press was acquired before January 20, 2025, so it gets 40%, or $80,000. The second was acquired after January 19, 2025, so it gets 100%, or $200,000. Together that is $280,000. Applying 100% to both ignores the date test."
+    },
+    {
+     "q": "A company adds back $260,000 of depreciation and spent $420,000 of its own cash on equipment in the same year. What does the add-back overstate?",
+     "choices": [
+      "Taxable income",
+      "Cash free to pay debt, because the equipment spending used more than the add-back supplied",
+      "The value of the equipment"
+     ],
+     "answer": 1,
+     "why": "The add-back treats $260,000 as available for lenders, but the company spent $420,000 keeping and growing its plant. Unless that spending was financed, the cash is not there. The add-back has no effect on taxable income."
+    }
+   ],
+   "practice": "Using the Case file, compare Larkfield's depreciation with equipment bought in FY2024 and FY2025. In FY2025 new term debt was {{opco.uca2025.newTermDebt|usd}}. How much of that year's {{opco.fy2025.capex|usd}} of equipment was paid for without new term debt, and where did that cash come from?",
+   "deeper": [
+    {
+     "label": "Form 4562 for tax year 2025 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-prior/f4562--2025.pdf",
+     "x": "Find lines 12, 14, 17, 19, 22 and 44"
+    },
+    {
+     "label": "IRS Publication 946, How To Depreciate Property",
+     "url": "https://www.irs.gov/pub/irs-pdf/p946.pdf",
+     "x": "The rules behind each line"
+    },
+    {
+     "label": "Revenue Procedure 2025-32 (IRS)",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+     "x": "One of the sources for the Section 179 limits"
+    }
+   ]
+  },
+  {
+   "id": "m10-l9",
+   "big": "A tax return is written to pay the least tax the law allows, not to show a lender what the business can repay. Seven traps can mislead you. One IRS form checks that the return was really filed.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The preparer of a tax return has one client and one goal: the lowest lawful tax. Every choice that lowers taxable income also lowers the profit you see. Other items lift income for a single year, or sit outside the income lines where a quick reader misses them. None of this is wrong. It means a return has to be read with a short list of traps in mind. Working through that list is how you judge [[quality-of-earnings|quality of earnings]]."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Seven traps and what to do about each",
+     "cap": "The right column is your checklist for every business return",
+     "corner": "Trap",
+     "xs": [
+      "What it does to the return",
+      "What you do"
+     ],
+     "ys": [
+      "Cash-basis timing",
+      "Partial deductions",
+      "Related-party rent",
+      "Related-party loans",
+      "One-time gains",
+      "Missing schedules",
+      "Amended returns"
+     ],
+     "cells": [
+      [
+       "Income and costs land when cash moves, so a year-end can be shifted",
+       "Compare receivables and payables at both year-ends"
+      ],
+      [
+       "Some costs are only partly deducted, or not at all",
+       "Find the full cost on Schedule M-1"
+      ],
+      [
+       "The owners set the rent between their own entities",
+       "Judge the two entities together"
+      ],
+      [
+       "Cash reaches the owners outside the income lines",
+       "Track Schedule L, lines 7 and 19, from year to year"
+      ],
+      [
+       "A sale or a settlement lifts income once",
+       "Take it out of repeatable cash flow"
+      ],
+      [
+       "The pages with the answers are not in the file",
+       "Ask for the complete return as filed"
+      ],
+      [
+       "A later filing changed the numbers",
+       "Get the amended return and the reason for it"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Cash-basis timing"
+    },
+    {
+     "t": "p",
+     "x": "A company on the [[cash-basis|cash basis]] counts income when customers pay and costs when bills are paid. A company on the [[accrual-basis|accrual basis]] counts them when earned and owed. Each return states which method it uses. On the cash basis, an owner can hold December invoices until January or pay next year's bills early, and this year's income drops. Look at receivables and payables at the start and end of the year to see how much was moved."
+    },
+    {
+     "t": "calc",
+     "title": "Restate cash-basis income toward accrual",
+     "x": "Example company. Rising receivables mean income was earned and not yet counted",
+     "inputs": [
+      {
+       "id": "inc",
+       "label": "Income on the cash-basis return",
+       "v": 200000,
+       "fmt": "usd"
+      },
+      {
+       "id": "ar0",
+       "label": "Receivables, start of year",
+       "v": 150000,
+       "fmt": "usd"
+      },
+      {
+       "id": "ar1",
+       "label": "Receivables, end of year",
+       "v": 260000,
+       "fmt": "usd",
+       "min": 100000,
+       "max": 400000,
+       "step": 10000
+      },
+      {
+       "id": "ap0",
+       "label": "Payables, start of year",
+       "v": 80000,
+       "fmt": "usd"
+      },
+      {
+       "id": "ap1",
+       "label": "Payables, end of year",
+       "v": 70000,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "dar",
+       "label": "Change in income earned and not yet collected",
+       "f": "ar1 - ar0",
+       "fmt": "usd",
+       "expect": 110000
+      },
+      {
+       "id": "dap",
+       "label": "Change in costs owed and not yet paid",
+       "f": "ap1 - ap0",
+       "fmt": "usd",
+       "expect": -10000
+      },
+      {
+       "label": "Income on an accrual footing",
+       "f": "inc + dar - dap",
+       "fmt": "usd",
+       "key": true,
+       "expect": 320000
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Meals and other partial deductions"
+    },
+    {
+     "t": "p",
+     "x": "The return deducts only half the cost of most business meals. Fines and penalties are not deducted at all, and neither are life insurance premiums on an owner when the company is the beneficiary. The cash was spent in full. So income on the return is higher than cash profit by the part that could not be deducted. You find these on [[schedule-m1|Schedule M-1]], between book income and return income. Subtract them when you start a cash flow from the return."
+    },
+    {
+     "t": "h",
+     "x": "Related-party rent and loans"
+    },
+    {
+     "t": "p",
+     "x": "Larkfield Packaging deducts {{opco.fy2025.rent|usd}} of rent on line 11. The property company reports the same {{propco.fy2025.rent|usd}} on Form 8825, line 2a. The two figures must match, and the rent should be near what an outside tenant would pay. Loans are quieter. Money lent to an owner or borrowed from one never touches page one. It shows only as a change on Schedule L."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Cash Larkfield Packaging sent to its owners and their property company, FY2025",
+     "cap": "Only wages and rent are deducted on page one. Distributions and the new owner loan are found elsewhere",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Officer wages, page 1, line 7",
+       "v": 400000,
+       "tone": "a"
+      },
+      {
+       "label": "Distributions, Schedule K, line 16d",
+       "v": 380000,
+       "tone": "d"
+      },
+      {
+       "label": "Rent to the property company, line 11",
+       "v": 228000,
+       "tone": "b"
+      },
+      {
+       "label": "New loan to an owner, Schedule L, line 7",
+       "v": 25000,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "One-time gains"
+    },
+    {
+     "t": "p",
+     "x": "A gain on selling equipment, an insurance payout, a lawsuit settlement or a forgiven debt can add a large sum to one year. It will not come again, so it is a [[non-recurring|non-recurring item]] and comes out of the cash flow you rely on. Larkfield's other income has been small and steady, {{opco.fy2023.otherIncome|usd}}, {{opco.fy2024.otherIncome|usd}} and {{opco.fy2025.otherIncome|usd}}, which is what recurring looks like. A sudden jump is the signal to open the attached statement."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Example: a one-time gain dressed as growth",
+     "cap": "The return shows a strong third year. Without a $200,000 gain on a sale of trucks, profit barely moved",
+     "cats": [
+      "Year 1",
+      "Year 2",
+      "Year 3"
+     ],
+     "fmt": "usd",
+     "xname": "Example company",
+     "series": [
+      {
+       "name": "Income on the return",
+       "tone": "a",
+       "vals": [
+        300000,
+        310000,
+        520000
+       ]
+      },
+      {
+       "name": "Income without the one-time gain",
+       "tone": "b",
+       "vals": [
+        300000,
+        310000,
+        320000
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Missing schedules and amended returns"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Every numbered page, with Schedules K, L, M-1 and M-2",
+      "A K-1 for every owner",
+      "Form 1125-A for cost of goods sold and Form 1125-E for officer pay",
+      "Form 4562 for depreciation and Form 8825 for rental property",
+      "The statement attached for every line that says to attach one"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "That list is a complete business return. A return can also be corrected after filing with an amended return. If the file holds both, use the later one and ask why it changed. If the borrower has filed an extension and the latest year is not done, ask for proof of the extension and for interim statements. Be careful with any copy that is unsigned, marked as a draft or missing the preparer's details: it may not be what the IRS received."
+    },
+    {
+     "t": "h",
+     "x": "Verifying with IRS transcripts"
+    },
+    {
+     "t": "p",
+     "x": "[[form-4506c|Form 4506-C]] is the taxpayer's signed consent for a lender to receive a [[tax-transcript|tax transcript]]: the IRS's own record of what was filed. The lender must be enrolled in the IRS Income Verification Express Service. You compare the transcript's key lines with the return in the file. If they differ, the file copy is not the filed return, and nothing built on it can stand until the gap is explained."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "What goes on the request",
+     "cap": "One request covers one tax form for one taxpayer, so a business and its owners need separate requests",
+     "doc": "Form 4506-C",
+     "sub": "The taxpayer's consent for a lender to receive transcripts",
+     "fmt": "usd2",
+     "rows": [
+      {
+       "line": "6",
+       "label": "Transcript requested, with one tax form number per request",
+       "note": "A Return Transcript, an Account Transcript or a Record of Account",
+       "tone": "a"
+      },
+      {
+       "line": "7",
+       "label": "Wage and income transcripts",
+       "note": "W-2 and 1099 data, useful for checking wages",
+       "tone": "n"
+      },
+      {
+       "label": "Years covered",
+       "note": "The current year and three prior years",
+       "tone": "n"
+      },
+      {
+       "label": "Signature and date",
+       "note": "The IRS must receive the form within 120 days of the signature",
+       "tone": "d"
+      },
+      {
+       "label": "Fee per transcript",
+       "v": 4,
+       "note": "A small IRS charge on each request",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Checking the file copy against the IRS",
+     "cap": "On SBA 7(a) loans the transcript check is required before the first disbursement. Other loans follow each bank's policy",
+     "nodes": [
+      {
+       "h": "Borrower signs Form 4506-C",
+       "x": "One for each taxpayer and each form",
+       "tone": "n"
+      },
+      {
+       "h": "Lender submits it",
+       "x": "Through the Income Verification Express Service, within 120 days",
+       "tone": "n"
+      },
+      {
+       "h": "IRS returns the transcript",
+       "x": "Its record of the filed return",
+       "tone": "b"
+      },
+      {
+       "h": "Compare key lines",
+       "x": "Gross receipts, total income, ordinary business income",
+       "tone": "a"
+      },
+      {
+       "h": "Resolve any difference",
+       "x": "An amended return, a different year, or a return never filed",
+       "tone": "d"
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "cash-basis",
+    "accrual-basis",
+    "schedule-m1",
+    "non-recurring",
+    "quality-of-earnings",
+    "form-4506c",
+    "tax-transcript",
+    "opco-propco",
+    "due-from-owner"
+   ],
+   "quiz": [
+    {
+     "q": "A cash-basis return shows income of $120,000. Receivables rose from $40,000 to $130,000 during the year and payables did not change. About what did the company earn on an accrual footing?",
+     "choices": [
+      "$30,000",
+      "$120,000",
+      "$210,000",
+      "$250,000"
+     ],
+     "answer": 2,
+     "why": "Receivables grew by $90,000: income earned and not yet collected, so not on a cash-basis return. Add it to get $210,000. Subtracting the increase gives $30,000, which turns the adjustment the wrong way."
+    },
+    {
+     "q": "Income on a return is $400,000, including a $150,000 gain on the sale of a delivery fleet. Yearly debt payments are $220,000. Leaving add-backs aside, what is coverage on repeatable income?",
+     "choices": [
+      "1.82x",
+      "1.14x",
+      "0.68x"
+     ],
+     "answer": 1,
+     "why": "Take the one-time gain out: $250,000 of repeatable income over $220,000 of payments is 1.14x. The 1.82x answer leaves the gain in and makes a thin deal look comfortable."
+    },
+    {
+     "q": "The IRS transcript shows gross receipts of $2.1 million. The return in your file shows $2.6 million. What is the first step?",
+     "choices": [
+      "Stop relying on the file copy and ask the borrower and the preparer to explain the difference",
+      "Average the two figures",
+      "Use the larger figure, since it helps the borrower"
+     ],
+     "answer": 0,
+     "why": "The transcript is the IRS's record of what was filed. A gap means the copy in the file is not that return, or a later filing changed it. No analysis built on the copy holds until the gap is explained."
+    },
+    {
+     "q": "A company spent $40,000 on business meals and its return deducted $20,000. You start your cash flow from the return's income. What adjustment is needed?",
+     "choices": [
+      "Add back $20,000",
+      "None",
+      "Subtract $20,000, because that cash was spent and the return did not deduct it",
+      "Subtract $40,000"
+     ],
+     "answer": 2,
+     "why": "The return already took out $20,000. The other $20,000 also left the bank account, so cash profit is $20,000 lower than return income. Adding it back treats a real expense as if it were depreciation."
+    }
+   ],
+   "practice": "Run the seven-trap checklist on the Larkfield file. Write one line for each trap: what you checked and what you found. For related-party rent, compare line 11 of the operating company's return with line 2a of the property company's Form 8825 for FY2025. For related-party loans, compare loans to shareholders at the end of FY2024 and FY2025.",
+   "deeper": [
+    {
+     "label": "IRS Income Verification Express Service",
+     "url": "https://www.irs.gov/individuals/income-verification-express-service",
+     "x": "How lenders enroll and request transcripts"
+    },
+    {
+     "label": "Form 4506-C (IRS)",
+     "url": "https://www.irs.gov/pub/irs-pdf/f4506c.pdf",
+     "x": "The consent form. Read lines 6 and 7"
+    }
+   ]
+  }
+ ]
+}

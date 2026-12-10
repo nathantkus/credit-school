@@ -1,0 +1,555 @@
+{
+ "id": "m19",
+ "viz": { "kind": "flow", "title": "How this module builds",
+  "nodes": [
+   { "h": "Why a guaranty", "x": "Lesson 1: shared loss, credit elsewhere, a promise with conditions", "tone": "n" },
+   { "h": "The 7(a) loan", "x": "Lesson 2: the general-purpose loan and its limits", "tone": "b" },
+   { "h": "The 504 loan", "x": "Lesson 3: fixed assets in three layers", "tone": "c" },
+   { "h": "The SOP", "x": "Lesson 4: what the file must prove", "tone": "n" },
+   { "h": "A purchase", "x": "Lesson 5: one acquisition worked from price to collateral", "tone": "b" },
+   { "h": "USDA and farms", "x": "Lesson 6: the other federal guarantors", "tone": "a" }
+  ] },
+ "lessons": [
+  {
+   "id": "m19-l1",
+   "big": "A guaranty is the government promising to share a bank's loss on a loan the bank would not make alone. The bank still lends, still underwrites and still loses money if the loan fails or the rules were broken.",
+   "blocks": [
+    { "t": "p", "x": "Some sound small businesses cannot get a normal bank loan. The owner has too little collateral, the business is being bought with borrowed money, or the payments only fit over a longer term than the bank's policy allows. Congress created guaranty programs for these cases. An agency such as the Small Business Administration (SBA) promises to cover a set share of the bank's loss. In return the bank follows the agency's rulebook." },
+    { "t": "viz", "kind": "flow", "dir": "v", "title": "Who does what in a guaranteed loan", "cap": "The agency never hands money to the borrower. Its part is a promise to the bank",
+      "nodes": [
+       { "h": "The borrower applies to the bank", "x": "The bank is the lender of record and the only one the borrower deals with", "tone": "n" },
+       { "h": "The bank underwrites", "x": "Its own credit analysis, plus every test in the program's rules", "tone": "b" },
+       { "h": "The agency issues the guaranty", "x": "A promise to cover a set share of the loan if it defaults", "tone": "c" },
+       { "h": "The bank funds and services the loan", "x": "It collects payments, watches the borrower and keeps the file", "tone": "b" },
+       { "h": "If the loan fails", "x": "The bank liquidates collateral, then asks the agency to honor its share of the loss", "tone": "d" }
+      ] },
+    { "t": "h", "x": "The bank lends, the agency shares the loss" },
+    { "t": "p", "x": "On an [[sba-7a|SBA 7(a) loan]], as of December 2026, the guaranteed share is 85% for loans of $150,000 or less and 75% above that. The [[guaranty]] is a share of the loss, taken side by side with the bank. It is not the first dollars lost and not the last. Every dollar recovered and every dollar lost is split in the same proportion." },
+    { "t": "viz", "kind": "segbar", "title": "One $1,440,000 loan, two holders of the risk", "fmt": "usd", "cap": "Example: a 75% guaranty leaves the bank with 25% of every dollar lost",
+      "segs": [
+       { "label": "Guaranteed by the SBA", "v": 1080000, "tone": "b" },
+       { "label": "The bank's own risk", "v": 360000, "tone": "d" }
+      ] },
+    { "t": "calc", "title": "What the bank loses when a guaranteed loan fails", "x": "Example: the loan above defaults after some principal has been repaid",
+      "inputs": [
+       { "id": "owed", "label": "Balance owed at default", "v": 1200000, "fmt": "usd", "min": 200000, "max": 1440000, "step": 20000 },
+       { "id": "rec", "label": "Recovered from collateral", "v": 300000, "fmt": "usd", "min": 0, "max": 1200000, "step": 20000 },
+       { "id": "share", "label": "Guaranteed share", "v": 0.75, "fmt": "pct0", "min": 0.5, "max": 0.9, "step": 0.05 }
+      ],
+      "outs": [
+       { "id": "loss", "label": "Loss after collateral", "f": "max(owed - rec, 0)", "fmt": "usd", "expect": 900000 },
+       { "id": "agency", "label": "Paid by the agency", "f": "loss * share", "fmt": "usd", "expect": 675000 },
+       { "id": "bank", "label": "The bank's loss", "f": "loss - agency", "fmt": "usd", "key": true, "expect": 225000 },
+       { "label": "The bank's loss with no guaranty", "f": "loss", "fmt": "usd", "expect": 900000 }
+      ] },
+    { "t": "p", "x": "The guaranty cut the bank's loss from $900,000 to $225,000. It did nothing to the odds that the loan would fail. In credit terms it lowers [[loss-given-default|loss given default]] and leaves the chance of default where it was. A weak borrower with a guaranty is still a weak borrower, and the bank still writes off a quarter of the loss. That is why a guaranteed loan gets the same underwriting as any other." },
+    { "t": "h", "x": "Credit not available elsewhere" },
+    { "t": "p", "x": "A guaranty is meant for loans the market would not make on reasonable terms. So every SBA file answers one question in writing: why can this borrower not get this credit without the guaranty? This is the [[credit-elsewhere|credit elsewhere test]]. The lender certifies it and names the specific reason in the [[credit-memo|credit memo]]. The test also looks at the owners' own money: the [[liquidity]] of the business, of each owner of 20% or more, and of their spouses and minor children, after allowances for medical, education and retirement needs." },
+    { "t": "viz", "kind": "compare", "title": "Reasons that hold up and reasons that do not", "cap": "Examples of how lenders document the test. The memo must name the one that applies",
+      "cols": [
+       { "h": "A specific reason", "x": "The loan cannot be made on normal terms", "tone": "good", "items": ["The payment only works over 10 years and policy caps this loan type at 7", "Collateral is worth far less than the loan", "The loan buys a business that is mostly goodwill", "The company is too new to show a track record"] },
+       { "h": "Not a reason", "x": "The loan could be made without help", "tone": "bad", "items": ["The bank would make the loan anyway and wants less risk", "A box is checked and nothing is written", "The owners hold enough cash to fund the need themselves"] }
+      ] },
+    { "t": "callout", "kind": "job", "h": "Larkfield would not pass", "x": "Larkfield Packaging shows proposed coverage of {{opco.coverage.proposedDscrAfterDist|x}} after distributions, its loans are covered by collateral, and its owners hold {{owners.dana.pfs.liquidAssets|usd}} and {{owners.luis.pfs.liquidAssets|usd}} in liquid assets. A bank will lend to it on ordinary terms, so a guaranty has no job to do." },
+    { "t": "h", "x": "The guaranty can be lost" },
+    { "t": "p", "x": "The agency's promise has a condition. The lender must have followed the program's rules when it made, closed, serviced and liquidated the loan. If it did not, the agency can reduce what it pays or refuse to pay at all. For the SBA the rules live in the [[sop|Standard Operating Procedure]] (SOP). SOP 50 10 8.1 governs applications received on or after October 1, 2026." },
+    { "t": "table", "head": ["A slip in the file", "Why it can cost the guaranty"],
+      "rows": [
+       ["An ineligible business or owner", "The loan should never have been guaranteed"],
+       ["The buyer's cash injection was not verified", "The file cannot show the owner's money went in"],
+       ["A lien was not perfected", "Collateral the agency counted on is not there"],
+       ["Tax returns were not tied to IRS transcripts", "The numbers were never checked against what was filed"],
+       ["Proceeds went to another use", "The use that happened is not the use that was approved"]
+      ],
+      "note": "The guaranty is tested when the loan defaults, often years after closing. The file has to speak for itself by then." },
+    { "t": "callout", "kind": "key", "h": "Read every guaranteed loan twice", "x": "First: will this loan be repaid? Second: does the file prove each program rule was met, so that the guaranty will be honored if it is not? A loan can pass the first reading and fail the second." },
+    { "t": "steps", "items": [
+      { "h": "Write the credit elsewhere reason", "x": "One or two sentences that name the specific gap: term, collateral, age of the business or the nature of the purchase." },
+      { "h": "Size the bank's own share", "x": "Multiply the loan by the unguaranteed percent. That is the amount your bank can lose, and it is the exposure to approve." },
+      { "h": "List the program rules that apply", "x": "Eligibility, equity, coverage, collateral, guaranties and forms. The next lessons take them one at a time." },
+      { "h": "Keep the proof", "x": "For each rule, the file holds the document that shows it was met on the day of closing." }
+     ] }
+   ],
+   "terms": ["guaranty", "sba-7a", "credit-elsewhere", "sop", "loss-given-default", "liquidity", "credit-memo"],
+   "quiz": [
+    { "q": "A $600,000 loan with a 75% guaranty defaults with $500,000 still owed. The collateral sells for $140,000. How much does the bank lose?", "choices": ["$360,000", "$90,000", "$125,000", "Nothing"], "answer": 1, "why": "The loss after collateral is $360,000. The agency pays 75% of it, $270,000, and the bank keeps 25%, which is $90,000. The $125,000 answer takes 25% of the balance and forgets that the recovery is shared too." },
+    { "q": "Which note in a credit memo best supports the credit elsewhere test?", "choices": ["The borrower asked for an SBA loan", "The guaranty lowers the bank's risk on a loan it would approve anyway", "The business is being purchased, $900,000 of the price is goodwill, and collateral covers under a third of the loan"], "answer": 2, "why": "The test needs a specific reason the loan cannot be made on normal terms. A goodwill-heavy purchase with a large collateral gap is one. Wanting less risk on a loan the bank would make anyway is the opposite of the test." },
+    { "q": "A bank made a sound 7(a) loan but never verified that the buyer's cash went into the deal. Two years later a recession closes the business. What is the bank's main added risk?", "choices": ["The agency may reduce or deny the guaranty because a program rule was not documented", "None, because the default was caused by the economy", "The borrower can cancel the loan"], "answer": 0, "why": "The guaranty depends on the lender following the rules, and the file is reviewed when the loan defaults. The cause of the default does not cure a missing proof of injection." },
+    { "q": "A borrower's cash flow covers only 0.95 of its payments. The loan officer says a 75% guaranty makes the loan safe enough. What is wrong with that?", "choices": ["Nothing, the agency carries most of the loss", "Guaranties only apply to real estate", "The guaranty shrinks the loss but not the chance of default, and the bank still loses a quarter"], "answer": 2, "why": "A borrower that cannot cover its payments will probably default with or without a guaranty. The bank then loses 25% of the loss, and the program itself requires repayment ability from cash flow." }
+   ],
+   "practice": "Take Larkfield's equipment loan of {{request.equip.amount|usd}}. Suppose it carried a 75% guaranty, defaulted with $400,000 owed, and the equipment sold for $220,000. Work out the bank's loss with and without the guaranty. Then write two sentences on why Larkfield would not pass the credit elsewhere test.",
+   "deeper": [
+    { "label": "SBA lender and development company loan programs SOP", "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs", "x": "The rulebook itself. Skim the table of contents to see what a lender must document" },
+    { "label": "SBA page for lenders", "url": "https://www.sba.gov/sba-lenders", "x": "Notices and program updates, where rule changes appear first" }
+   ]
+  },
+  {
+   "id": "m19-l2",
+   "big": "The 7(a) loan is the SBA's general-purpose business loan: up to $5 million, 75% guaranteed above $150,000, with long terms, capped rates and a list of rules about who may borrow and how much of their own money goes in.",
+   "blocks": [
+    { "t": "p", "x": "Most guaranteed business loans in the United States are 7(a) loans, named for the section of the Small Business Act that created them. A bank makes the loan and the Small Business Administration (SBA) guarantees part of it. This lesson is the fact sheet: who qualifies, what the money can do, and the limits on size, term, rate and fees. Every figure is as of December 2026, under the Standard Operating Procedure, SOP 50 10 8.1. These numbers change, so check the current notice before you quote one." },
+    { "t": "viz", "kind": "tiles", "title": "The 7(a) loan in five numbers", "cap": "As of December 2026",
+      "items": [
+       { "v": 5000000, "fmt": "usd", "label": "Largest loan", "tone": "b" },
+       { "v": 3750000, "fmt": "usd", "label": "Largest guaranty", "note": "To one borrower and its affiliates", "tone": "b" },
+       { "v": 0.75, "fmt": "pct0", "label": "Guaranteed share above $150,000", "note": "85% at $150,000 or less", "tone": "b" },
+       { "v": 10, "fmt": "yrs", "label": "Longest term for most uses", "note": "25 years for real estate", "tone": "n" },
+       { "v": 0.1, "fmt": "pct0", "label": "Equity injection", "note": "For a start-up or a purchase", "tone": "a" }
+      ] },
+    { "t": "p", "x": "The borrower must be a for-profit operating business that is small and cannot get the credit elsewhere. Small is set industry by industry under a code system called NAICS. There is also an alternative test that most applicants pass easily: [[tangible-net-worth|tangible net worth]] of $20 million or less, and average net income after federal tax of $6.5 million or less over the two prior fiscal years, counting [[affiliate|affiliates]]." },
+    { "t": "viz", "kind": "compare", "title": "Eligible or not", "cap": "The right column is the list to check first. One match ends the application",
+      "cols": [
+       { "h": "Usually eligible", "x": "For-profit operating companies", "tone": "a", "items": ["Makers, shops, restaurants, service firms, practices", "A buyer acquiring an existing business", "A business buying the building it will occupy", "A start-up with a plan and 10% in"] },
+       { "h": "Not eligible", "x": "Named in the SBA's rules", "tone": "d", "items": ["Nonprofits", "Lenders and life insurance companies", "Passive holders of real estate", "Gambling above one third of revenue", "Illegal activity, including marijuana", "Speculation and lobbying", "A prior loss to the government, or an associate in prison or under indictment"] }
+      ] },
+    { "t": "callout", "kind": "law", "h": "Every owner, all the way up", "x": "Since March 1, 2026, every direct and indirect owner of the applicant, and every guarantor the SBA requires, must be a U.S. citizen or U.S. national whose principal residence is in the United States, its territories or possessions. Lawful permanent residents (green card holders), visa holders, refugees, asylees and recipients of Deferred Action for Childhood Arrivals (DACA) are ineligible persons. An ineligible owner within the past six months also blocks the loan unless that person has fully divested. Owners that are entities must be organized in the United States. The same rule applies to 504 loans." },
+    { "t": "viz", "kind": "timeline", "title": "How the ownership rule moved in two years", "cap": "Three versions since early 2025. Check the date on any guide you read",
+      "items": [
+       { "when": "March 7, 2025", "h": "Citizens, nationals or green card holders", "x": "Every owner had to be one of the three", "tone": "n" },
+       { "when": "January 1, 2026", "h": "5% foreign ownership allowed", "x": "A brief relaxation, later rescinded", "tone": "n" },
+       { "when": "March 1, 2026", "h": "100% citizens or nationals", "x": "The current rule. Green card holders are excluded", "tone": "d" },
+       { "when": "July 1, 2026", "h": "A federal watchdog weighs in", "x": "The Government Accountability Office found the notices were a rule never sent to Congress. No court order or repeal was found as of December 2026", "tone": "c" }
+      ] },
+    { "t": "h", "x": "What the money can do, and for how long" },
+    { "t": "p", "x": "Proceeds can pay for working capital, inventory, equipment, real estate the business occupies, and the purchase of a business. The term follows the use. A long term is the main thing a 7(a) loan gives a borrower: the same loan over 10 years instead of 5 has a much lower payment." },
+    { "t": "table", "head": ["Use of proceeds", "Longest maturity"],
+      "rows": [
+       ["Working capital, inventory, intangibles", "10 years"],
+       ["Equipment", "10 years, or 15 if the useful life supports it"],
+       ["Real estate", "25 years plus the construction period"],
+       ["Farm real estate", "20 years"],
+       ["Buying a business, apart from any real estate", "10 years"]
+      ],
+      "note": "As of December 2026." },
+    { "t": "h", "x": "Guaranty share, rates and fees" },
+    { "t": "table", "head": ["Loan size", "Most a variable rate can be"],
+      "rows": [
+       ["$50,000 or less", "Prime plus 6.5%"],
+       ["$50,001 to $250,000", "Prime plus 6.0%"],
+       ["$250,001 to $350,000", "Prime plus 4.5%"],
+       ["Above $350,000", "Prime plus 3.0%"]
+      ],
+      "note": "As of December 2026. Since March 1, 2026 a lender may use SOFR or the 5 or 10 year Treasury rate as the base, under the same cap. Fixed rates have their own cap, which the SBA publishes separately. A lender may not charge a prepayment fee of its own." },
+    { "t": "p", "x": "With the [[prime-rate|prime rate]] at {{request.rates.prime|pct2}} in the case file, the most a variable-rate loan above $350,000 can carry is 10.25%. The borrower also pays a one-time [[guaranty-fee|guaranty fee]] to the SBA, usually financed in the loan. For fiscal year 2027 (October 1, 2026 to September 30, 2027), on loans longer than 12 months, it is a percent of the guaranteed part." },
+    { "t": "table", "head": ["Loan amount", "Upfront fee on the guaranteed part"],
+      "rows": [
+       ["$150,000 or less", "2%"],
+       ["$150,001 to $700,000", "3%"],
+       ["$700,001 to $5,000,000", "3.5% on the first $1,000,000 guaranteed, 3.75% above"],
+       ["Any size, maturity of 12 months or less", "0.25%"]
+      ],
+      "note": "Fiscal year 2027. The fee is waived on loans of $700,000 or less to manufacturers, listed food supply chain businesses and businesses in a rural area. The lender also pays the SBA 0.55% a year on the guaranteed balance and may not pass that on to the borrower." },
+    { "t": "calc", "title": "Work out the guaranteed share and the fee", "x": "For a loan longer than 12 months with no fee waiver, fiscal year 2027",
+      "inputs": [
+       { "id": "loan", "label": "Loan amount", "v": 1440000, "fmt": "usd", "min": 50000, "max": 5000000, "step": 10000, "hint": "Cross $150,000 and $700,000 to watch the share and the fee change" }
+      ],
+      "outs": [
+       { "id": "pct", "label": "Guaranteed share", "f": "if(loan <= 150000, 0.85, 0.75)", "fmt": "pct0", "expect": 0.75 },
+       { "id": "g", "label": "Guaranteed amount", "f": "loan * pct", "fmt": "usd", "expect": 1080000 },
+       { "label": "The bank's own risk", "f": "loan - g", "fmt": "usd", "expect": 360000 },
+       { "label": "Upfront guaranty fee", "f": "if(loan <= 150000, 0.02 * g, if(loan <= 700000, 0.03 * g, 0.035 * min(g, 1000000) + 0.0375 * max(g - 1000000, 0)))", "fmt": "usd", "key": true, "expect": 38000 }
+      ] },
+    { "t": "h", "x": "Equity injection" },
+    { "t": "p", "x": "The SBA wants the owner's own money at risk. This is the [[equity-injection|equity injection]]. A start-up (in business one year or less) must put in at least 10% of total project costs. So must the buyer in a change of ownership. The SOP sorts purchases into four types, and the type decides whether the 10% can bend. The fourth is a purchase by the employees through an employee stock ownership plan (ESOP) or a cooperative." },
+    { "t": "viz", "kind": "matrix", "title": "Four kinds of ownership change", "cap": "As of December 2026. Name the type before you size the injection", "corner": "Type",
+      "xs": ["Who is buying", "Injection", "Can the lender reduce it"],
+      "ys": ["Initial acquisition", "Business expansion", "Owner buyout", "ESOP or cooperative"],
+      "cells": [
+       ["A new owner", "10%", "Never"],
+       ["An existing business buying another", "10%", "Yes, if liquidity is sufficient and net worth is not negative"],
+       ["An owner buying out another", "10%", "Yes, on the same two conditions"],
+       ["The employees", "10%", "No reduction stated"]
+      ] },
+    { "t": "p", "x": "Cash from the buyer is the plain case. Up to half of the injection may come from limited sources: [[standby-debt|standby debt]], a [[seller-note|seller note]] on full standby (no principal or interest paid for the life of the 7(a) loan), and equity from minority investors who hold under 20% and have no control. Where veterans own at least half of the business after closing, limited sources may supply all of it, for loans numbered from November 11, 2026 to September 30, 2027. Seller [[earnout|earnouts]] are prohibited." },
+    { "t": "callout", "kind": "watch", "h": "Three places this goes wrong", "x": "Money the buyer borrowed personally is shown as cash, and its payments are missing from the global cash flow. A seller note is called standby but starts paying in year three. An ownership chart stops at a holding company instead of the people behind it." },
+    { "t": "steps", "items": [
+      { "h": "Confirm the business and every owner are eligible", "x": "Check the ineligible list and the size test with affiliates. Ask for an ownership chart that runs down to every person and check each one. The lender certifies the result in the SBA's loan system, and the applicant signs a supplement to Form 1919." },
+      { "h": "Match each use to its longest term", "x": "A loan with mixed uses gets a blended term. Do not stretch working capital to a real estate maturity." },
+      { "h": "Check the rate against the cap for the loan size", "x": "Use the base rate on the day and the table above." },
+      { "h": "Compute the guaranty fee and add it to the uses", "x": "It is real money the loan usually funds, so it belongs in total project costs." },
+      { "h": "Prove the injection", "x": "Trace the buyer's cash through bank statements to closing. Read the seller note for the standby wording." }
+     ] }
+   ],
+   "terms": ["sba-7a", "sop", "guaranty-fee", "equity-injection", "standby-debt", "seller-note", "earnout", "affiliate", "tangible-net-worth", "prime-rate"],
+   "quiz": [
+    { "q": "A $900,000 7(a) loan with a 10 year term closes in fiscal year 2027 with no waiver. What is the upfront guaranty fee?", "choices": ["$31,500", "$23,625", "$20,250", "$27,000"], "answer": 1, "why": "The guaranteed part is 75% of $900,000, or $675,000. Loans above $700,000 pay 3.5% on the first $1,000,000 guaranteed: $23,625. The $31,500 answer applies 3.5% to the whole loan instead of the guaranteed part." },
+    { "q": "Prime is 7.25%. A lender quotes a variable rate of 12.00% on a $300,000 7(a) loan. Is that allowed as of December 2026?", "choices": ["Yes, the cap at this size is prime plus 6.0%", "Yes, 7(a) rates are not capped", "No, the cap at this size is prime plus 4.5%, which is 11.75%"], "answer": 2, "why": "Loans from $250,001 to $350,000 are capped at prime plus 4.5%. The prime plus 6.0% cap belongs to the band below, $50,001 to $250,000." },
+    { "q": "A buyer's holding company is owned 90% by a U.S. citizen and 10% by a green card holder who lives in Ohio. As of December 2026, is the applicant eligible?", "choices": ["No. Every direct and indirect owner must be a citizen or national", "Yes. Permanent residents qualify", "Yes. Owners under 20% are not counted"], "answer": 0, "why": "Since March 1, 2026 the rule covers 100% of owners, with no small-holder exception. The 20% line decides who must guarantee. It has nothing to do with who may own." },
+    { "q": "An initial acquisition has total project costs of $800,000. The buyer brings $30,000 in cash and the seller carries a $50,000 note on full standby. Does the injection meet the rule?", "choices": ["Yes. $80,000 is 10% of the project", "No. Standby debt can supply at most half of the injection, which is $40,000", "No. Seller notes never count as equity"], "answer": 1, "why": "The total is right but the mix is not. Limited sources can be at most half, so the buyer needs at least $40,000 in cash. A seller note on full standby does count, up to that half." }
+   ],
+   "practice": "Draft a one-page term summary for a $600,000 7(a) loan to buy ovens and mixers for a wholesale bakery. Give the guaranteed share, the bank's own share, the longest term, the highest variable rate allowed with prime at {{request.rates.prime|pct2}}, and the upfront fee. Then say whether the fee would be waived this fiscal year, and why.",
+   "deeper": [
+    { "label": "SBA SOP 50 10", "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs", "x": "Section B covers 7(a) terms, Appendix 15 covers changes of ownership" },
+    { "label": "7(a) fee notice for fiscal year 2027", "url": "https://legacy.sba.gov/sites/default/files/2026-09/Info%20Notice%20-%207(a)%20Fees%20FY%202027%20.pdf", "x": "The source for the fee table and the waivers" },
+    { "label": "Ownership, citizenship and residency notice", "url": "https://legacy.sba.gov/sites/default/files/2026-02/Procedural%20Notice%205000-876626%20-%20Revised%20Applicant%20Ownership%20Citizenship%20and%20Residency%20%20OFA%202.11.pdf", "x": "The March 1, 2026 rule in the SBA's own words" }
+   ]
+  },
+  {
+   "id": "m19-l3",
+   "big": "A 504 project is split three ways: a bank lends 50% with the first lien, a development company lends 40% behind it with an SBA-backed bond, and the borrower puts in 10%. It finances fixed assets only.",
+   "blocks": [
+    { "t": "p", "x": "A [[sba-504|504 loan]] is really two loans and a down payment that together finance one project. It is a program of the Small Business Administration (SBA), and it exists to help small businesses buy the buildings and heavy equipment they work in, at a long fixed rate and with little money down. The bank likes it for a different reason: it ends up with a first lien at half of the project's cost." },
+    { "t": "viz", "kind": "stack", "title": "A $1,900,000 project, split three ways", "fmt": "usd", "scale": true, "share": true, "top": "Paid first if the property is sold", "bottom": "Paid last", "cap": "Example: Hollis Machine Works buys and improves the building it will work in",
+      "layers": [
+       { "h": "Bank loan, first lien", "x": "The bank's own loan, with no SBA guaranty", "v": 950000, "tone": "b" },
+       { "h": "Development company loan, second lien", "x": "Funded by a debenture the SBA guarantees", "v": 760000, "tone": "c" },
+       { "h": "Borrower's equity", "x": "Cash down payment", "v": 190000, "tone": "a" }
+      ] },
+    { "t": "p", "x": "The second lender is a [[cdc|Certified Development Company]] (CDC), a nonprofit licensed by the SBA to promote local economic development. The CDC raises its money by issuing a [[debenture]], a bond that the SBA guarantees and that is sold to investors. The bank's half carries no guaranty at all. Its protection is position. With a [[first-lien|first lien]] at 50% of cost, the property's value can fall by half before the bank's loan is uncovered." },
+    { "t": "h", "x": "Fixed assets only" },
+    { "t": "p", "x": "A 504 project can buy land and buildings, build or improve them, and buy equipment with a long [[useful-life|useful life]]. It does not fund working capital or inventory, and it is not the tool for buying a business's goodwill. The borrower must use the property itself: at least 51% of an existing building, or 60% of one it builds. A landlord who rents out the whole building does not qualify." },
+    { "t": "viz", "kind": "matrix", "title": "How much the borrower puts in", "cap": "As of December 2026. Special-purpose means hard to convert to another use, such as a car wash", "xlabel": "The property", "ylabel": "The business",
+      "xs": ["Ordinary property", "Limited or special-purpose property"],
+      "ys": ["Established business", "New business, two years or less"],
+      "cells": [
+       ["10%", "15%"],
+       ["15%", "20%"]
+      ] },
+    { "t": "h", "x": "How the debenture is priced" },
+    { "t": "p", "x": "The CDC's loan is funded by a debenture sold to investors after the project is finished. The rate comes out of that sale and is then fixed for the whole term: 10, 20 or 25 years. That is rare for a small business, which usually gets a rate fixed for 5 or 10 years at most. The borrower's cost is the debenture rate plus yearly fees." },
+    { "t": "table", "head": ["Fee on the CDC's loan", "Amount"],
+      "rows": [
+       ["SBA upfront fee", "0.50%"],
+       ["SBA annual fee", "0.203% a year"],
+       ["CDC processing fee", "Up to 1.5%"],
+       ["CDC servicing fee", "0.625% to 2% a year"]
+      ],
+      "note": "Fiscal year 2027, as of December 2026. The two SBA fees are waived for manufacturers, food supply chain businesses and rural businesses. The bank prices its own half separately." },
+    { "t": "viz", "kind": "timeline", "title": "From approval to the debenture sale", "cap": "The bond is sold after the project is done, so someone has to carry the CDC's share in between",
+      "items": [
+       { "when": "Approval", "h": "Bank and CDC both approve", "x": "The SBA authorizes the debenture", "tone": "n" },
+       { "when": "Closing", "h": "The bank funds its half and an interim loan", "x": "The interim loan stands in for the CDC's share until the bond is sold", "tone": "d" },
+       { "when": "Project complete", "h": "Building bought or finished", "x": "Costs are documented and the borrower moves in", "tone": "n" },
+       { "when": "Debenture sale", "h": "Investors buy the debenture", "x": "The proceeds pay off the interim loan. The fixed rate is now known", "tone": "c" },
+       { "when": "After", "h": "Two loans, two payments", "x": "Bank in first position, CDC in second", "tone": "b" }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "The interim loan is the bank's risk", "x": "Until the debenture funds, the bank usually holds both pieces: its own half and the interim loan for the CDC's share. During that stretch the bank is at 90% of cost, not 50%. If construction stalls or the borrower weakens before the sale, the [[takeout]] can be delayed. Underwrite the interim period as its own exposure." },
+    { "t": "h", "x": "Jobs and policy goals" },
+    { "t": "p", "x": "The 504 program is an economic development program, so each project must show a public benefit. The standard test is jobs: one job created or kept for every $95,000 of debenture, or every $150,000 for small manufacturers and energy projects. A project can instead meet one of the program's listed community development or public policy goals, and the CDC documents which one applies. The debenture itself is capped at $5,000,000 per borrower, or $5,500,000 per project for small manufacturers and energy projects." },
+    { "t": "calc", "title": "Split a project and count the jobs", "x": "An established business buying an ordinary property: 50, 40 and 10",
+      "inputs": [
+       { "id": "cost", "label": "Total project cost", "v": 1900000, "fmt": "usd", "min": 500000, "max": 15000000, "step": 50000 },
+       { "id": "perjob", "label": "Debenture dollars per job", "v": 95000, "fmt": "usd", "hint": "Use $150,000 for a small manufacturer or an energy project" }
+      ],
+      "outs": [
+       { "label": "Bank loan, first lien", "f": "cost * 0.5", "fmt": "usd", "expect": 950000 },
+       { "id": "deb", "label": "CDC debenture, second lien", "f": "cost * 0.4", "fmt": "usd", "expect": 760000, "test": { "op": "<=", "v": 5000000, "pass": "Within the $5,000,000 debenture limit", "fail": "Above the $5,000,000 debenture limit" } },
+       { "label": "Borrower's equity", "f": "cost * 0.1", "fmt": "usd", "expect": 190000 },
+       { "label": "Jobs to create or keep", "f": "deb / perjob", "fmt": "num1", "key": true, "expect": 8 },
+       { "label": "Bank's exposure during the interim period", "f": "cost * 0.9", "fmt": "usd", "expect": 1710000 }
+      ] },
+    { "t": "callout", "kind": "law", "h": "Three rules that reach the 504", "x": "As of December 2026: the ownership and citizenship rule from the 7(a) lesson applies to 504 loans too. A 7(a) balance no longer reduces the 504 limit (since July 4, 2026). For projects of $5 million or more, the Standard Operating Procedure (SOP 50 10 8.1) calls for the bank's own credit memo in the file." },
+    { "t": "h", "x": "Choosing between the tools" },
+    { "t": "viz", "kind": "compare", "title": "7(a), 504 and a conventional loan", "cap": "SBA columns as of December 2026. Conventional terms are typical and vary by bank",
+      "cols": [
+       { "h": "7(a)", "x": "One loan, partly guaranteed", "tone": "b", "items": ["Working capital, equipment, real estate, buying a business", "Loan up to $5,000,000", "Up to 10 years, 25 for real estate", "Variable or fixed, capped by loan size", "10% in for start-ups and purchases", "Fee on the guaranteed part"] },
+       { "h": "504", "x": "A bank loan plus a CDC loan", "tone": "c", "items": ["Fixed assets the borrower uses", "Debenture up to $5,000,000, so projects can be larger", "Debenture fixed for 10, 20 or 25 years", "Bank's half priced by the bank", "10% to 20% from the borrower", "Jobs or a policy goal required"] },
+       { "h": "Conventional", "x": "One loan, no guaranty", "tone": "n", "items": ["Any business purpose within policy", "Limited by the bank's own lending limit", "Often a 5 to 10 year term on a longer amortization", "Priced by the bank", "Often 20% to 25% down on real estate", "No program rules or fees"] }
+      ] },
+    { "t": "steps", "items": [
+      { "h": "Confirm the project is all fixed assets", "x": "Strip out working capital and goodwill. Check the 51% or 60% occupancy test against the floor plan." },
+      { "h": "Set the borrower's share", "x": "Use the age of the business and the kind of property. A new business in a special-purpose building needs 20%." },
+      { "h": "Underwrite two exposures", "x": "The permanent one is the bank's half with both payments in coverage. The interim one is 90% of cost until the debenture funds." },
+      { "h": "Check the public benefit with the CDC", "x": "Divide the debenture by the job figure and ask the borrower where those jobs will come from." }
+     ] }
+   ],
+   "terms": ["sba-504", "cdc", "debenture", "first-lien", "useful-life", "takeout", "owner-occupied"],
+   "quiz": [
+    { "q": "An established business plans a $3,000,000 project in an ordinary building. What is the debenture, and about how many jobs does it need at $95,000 each?", "choices": ["$1,500,000 and about 16 jobs", "$1,200,000 and about 13 jobs", "$300,000 and about 3 jobs"], "answer": 1, "why": "The CDC's share is 40% of cost, $1,200,000. Divided by $95,000 that is 12.6 jobs. The $1,500,000 figure is the bank's half, which carries no job test." },
+    { "q": "Why is the bank's half of a 504 project attractive to the bank?", "choices": ["Its loan is half of cost with the first lien, so value can fall a long way before it is exposed", "The SBA guarantees the bank's loan", "The bank's rate is set by the debenture sale"], "answer": 0, "why": "The SBA's guaranty sits behind the debenture that funds the CDC's loan, not the bank's loan. The bank is protected by its position and its low loan to cost." },
+    { "q": "A brewery that opened one year ago wants to build a single-purpose brewing plant with a 504. How much must it put in?", "choices": ["10%", "15%", "20%"], "answer": 2, "why": "A new business adds 5 points and a special-purpose property adds 5 more. Either one alone would make it 15%. Both together make it 20%." },
+    { "q": "Which request does not fit a 504 project?", "choices": ["Buying the building the company rents today", "A $400,000 line of credit to carry inventory", "A $900,000 machining center with a 15 year life"], "answer": 1, "why": "The 504 finances fixed assets. Inventory is working capital, which belongs in a line of credit or a 7(a) loan. Long-lived equipment and an occupied building both fit." }
+   ],
+   "practice": "Larkfield Industrial Holdings already owns its plant. Suppose instead that Larkfield were buying a second plant for $2,400,000 and used a 504. Sketch the three layers in dollars, the jobs needed at the $150,000 manufacturer figure, and the bank's exposure during the interim period. Then name the one event you would worry about before the debenture sale.",
+   "deeper": [
+    { "label": "504 fee notice for fiscal year 2027", "url": "https://legacy.sba.gov/sites/default/files/2026-09/Information%20Notice%20-%20504%20Fees%20FY%202027.pdf", "x": "The source for the SBA fees on the debenture" },
+    { "label": "SBA SOP 50 10", "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs", "x": "Section C covers the 504 program" }
+   ]
+  },
+  {
+   "id": "m19-l4",
+   "big": "An SBA file must prove two things: the business can repay from cash flow, and every rule in the SOP was met. Coverage, size, collateral and guaranties each have a stated test, and the file must show the work.",
+   "blocks": [
+    { "t": "p", "x": "The Small Business Administration (SBA) publishes a Standard Operating Procedure ([[sop|SOP]]) that tells a lender what to analyze and what to keep in the file. Much of it is what a careful bank does anyway. The difference is that each item is a condition of the guaranty. This lesson walks the items in the order a credit memo meets them, using SOP 50 10 8.1, in force for applications from October 1, 2026." },
+    { "t": "viz", "kind": "flow", "title": "What the file has to prove", "cap": "Seven tests. Failing any one puts the guaranty at risk, however good the credit",
+      "nodes": [
+       { "h": "Eligible", "x": "Business type, size with affiliates, every owner's citizenship", "tone": "n" },
+       { "h": "Credit elsewhere", "x": "A specific written reason", "tone": "n" },
+       { "h": "Repayment", "x": "Coverage at or above the floor for this loan type", "tone": "a" },
+       { "h": "Equity", "x": "An injection of the right size from allowed sources", "tone": "a" },
+       { "h": "Collateral", "x": "Every available fixed asset, then personal real estate", "tone": "c" },
+       { "h": "Guaranties", "x": "Each owner of 20% or more, unlimited", "tone": "c" },
+       { "h": "Forms and proof", "x": "Signed forms, tax transcripts, use of proceeds", "tone": "b" }
+      ] },
+    { "t": "h", "x": "Repayment ability comes from cash flow" },
+    { "t": "p", "x": "Repayment has to come from the cash the business produces, measured by the [[dscr|debt service coverage ratio]] (the SOP writes it DSC). The floor depends on the kind of loan. For a standard 7(a) loan it is 1.15 on a historical or projected basis, and 1:1 on a [[global-cash-flow|global]] basis, meaning the business, its owners and their other obligations taken together." },
+    { "t": "viz", "kind": "bars", "title": "Coverage floors by loan type", "fmt": "x", "cap": "As of December 2026. Purchases are tested on historical figures, small and Express loans included",
+      "ref": { "v": 1, "label": "Global floor for all" },
+      "items": [
+       { "label": "7(a) Small, not a purchase", "v": 1.1, "note": "Term loans of $350,000 or less", "tone": "n" },
+       { "label": "Standard 7(a)", "v": 1.15, "tone": "b" },
+       { "label": "Purchase: business expansion", "v": 1.15, "tone": "c" },
+       { "label": "Purchase: initial acquisition", "v": 1.25, "tone": "c" },
+       { "label": "Purchase: owner buyout", "v": 1.25, "tone": "c" },
+       { "label": "Purchase: employee plan or cooperative", "v": 1.25, "tone": "c" }
+      ] },
+    { "t": "callout", "kind": "rule", "h": "Floors are not targets", "x": "These are the lowest numbers the SBA will accept, and they sit below the 1.20x to 1.25x many banks use for conventional loans. At 1.15x a 13% drop in cash flow puts the borrower at breakeven. Many banks set a higher minimum of their own for SBA loans and treat the SOP number as the outer wall." },
+    { "t": "p", "x": "A start-up has no history, and a business about to add a location will not look like its past. For these the SOP allows [[projections]]. A projection-based loan must reach 1.15 within two years of funding, or of the end of construction. Your job is to test whether the forecast deserves belief. A change of ownership is different. It is tested on the seller's historical figures, because the buyer's plan has not happened yet." },
+    { "t": "viz", "kind": "compare", "title": "Historical or projected: which one carries the file", "cap": "Pick the column first. It decides which numbers the coverage test runs on",
+      "cols": [
+       { "h": "Existing business, same plan", "x": "History carries it", "tone": "a", "items": ["Use tax returns tied to IRS transcripts", "Standard floor of 1.15", "Projections are a cross-check"] },
+       { "h": "Start-up or major change", "x": "Projections carry it", "tone": "c", "items": ["Must show 1.15 within two years of funding", "Test each assumption against the owner's record and the industry", "Fund enough working capital to reach breakeven"] },
+       { "h": "Change of ownership", "x": "The seller's history carries it", "tone": "b", "items": ["1.25 for a new owner, 1.15 for an expanding business", "Adjust for the buyer's salary and the new debt", "Quality of earnings report at a price of $3,000,000 or more"] }
+      ] },
+    { "t": "h", "x": "Affiliates and size" },
+    { "t": "p", "x": "Size is measured for the applicant together with its [[affiliate|affiliates]]: other businesses tied to it by common ownership or control. A small company owned by a large one is not small, so draw the ownership map first. Larkfield Packaging alone has tangible net worth of {{opco.fy2025.tnw|usd}} and earned {{opco.fy2024.netIncome|usd}} and {{opco.fy2025.netIncome|usd}} in its last two years. Even with its property company added, it is far below the alternative limits of $20 million and $6.5 million. Size would not keep Larkfield out of the program. Credit elsewhere would." },
+    { "t": "viz", "kind": "graph", "title": "Larkfield's affiliates, as a size test would count them", "cap": "Same two owners on both companies, so the two are measured as one",
+      "nodes": [
+       { "id": "dana", "h": "Dana Whitlock", "x": "Owner", "col": 1, "row": 1, "tone": "n" },
+       { "id": "luis", "h": "Luis Serrano", "x": "Owner", "col": 3, "row": 1, "tone": "n" },
+       { "id": "opco", "h": "Larkfield Packaging", "x": "The operating company", "col": 1, "row": 2, "tone": "a" },
+       { "id": "propco", "h": "Larkfield Industrial Holdings", "x": "Owns the plant", "col": 3, "row": 2, "tone": "b" }
+      ],
+      "edges": [
+       { "from": "dana", "to": "opco", "label": "60%" },
+       { "from": "luis", "to": "opco", "label": "40%" },
+       { "from": "dana", "to": "propco", "label": "60%" },
+       { "from": "luis", "to": "propco", "label": "40%" },
+       { "from": "opco", "to": "propco", "label": "pays rent", "dash": true }
+      ] },
+    { "t": "h", "x": "Collateral rules" },
+    { "t": "p", "x": "A standard 7(a) loan must be secured by all available fixed assets, valued with the SOP's discounts, up to the loan amount. New equipment counts at 75% of its value and improved real estate at 85%. If business assets fall short, the lender must take available equity in the owners' personal real estate. There is one exception: a property where equity is under 25% of [[fair-market-value|fair market value]] may be left alone. Loans of $50,000 or less under the 7(a) Small and Express programs need no collateral." },
+    { "t": "calc", "title": "Does the lender have to take the house", "x": "Example: a standard 7(a) loan that buys new equipment",
+      "inputs": [
+       { "id": "loan", "label": "Loan amount", "v": 800000, "fmt": "usd", "min": 100000, "max": 5000000, "step": 50000 },
+       { "id": "equip", "label": "New equipment bought", "v": 400000, "fmt": "usd", "min": 0, "max": 5000000, "step": 50000 },
+       { "id": "home", "label": "Home's fair market value", "v": 650000, "fmt": "usd", "min": 200000, "max": 1500000, "step": 10000 },
+       { "id": "mort", "label": "Mortgage on the home", "v": 400000, "fmt": "usd", "min": 0, "max": 1200000, "step": 10000, "hint": "Raise the mortgage until equity drops under 25%" }
+      ],
+      "outs": [
+       { "id": "biz", "label": "Equipment at the SOP's 75%", "f": "equip * 0.75", "fmt": "usd", "expect": 300000 },
+       { "label": "Shortfall after business assets", "f": "max(loan - biz, 0)", "fmt": "usd", "expect": 500000 },
+       { "id": "eq", "label": "Equity in the home", "f": "home - mort", "fmt": "usd", "expect": 250000 },
+       { "label": "Equity as a share of value", "f": "eq / home", "fmt": "pct", "key": true, "expect": 0.3846, "test": { "op": ">=", "v": 0.25, "pass": "25% or more: with a shortfall, the lien is required", "fail": "Under 25%: the lien may be left off" } }
+      ] },
+    { "t": "h", "x": "Guaranties, life insurance and personal resources" },
+    { "t": "p", "x": "Every owner of 20% or more gives an [[unlimited-guaranty|unlimited personal guaranty]]. A spouse's and minor children's shares are added to the owner's to see whether 20% is reached. If nobody holds 20%, at least one owner must still guarantee. Each individual [[guarantor]] gets a credit report and files a personal financial statement (SBA Form 413 or the lender's own form) dated within 90 days." },
+    { "t": "p", "x": "Personal resources have no separate test in the current SOP. They are part of [[credit-elsewhere|credit elsewhere]]: if the owners hold enough liquidity to fund the need themselves, the loan does not qualify. Life insurance is a judgment the lender must record. Where repayment rests on one person, lenders typically require a policy on that person, assigned to the lender, sized to the part of the loan that collateral does not cover. The SBA's wording on this has changed between SOP versions, so read the current text before you write the condition." },
+    { "t": "viz", "kind": "anatomy", "doc": "The forms in a 7(a) file", "sub": "As of December 2026, under SOP 50 10 8.1", "title": "Which form does what", "cap": "Two forms you will see in older files are gone. Do not ask a borrower for them",
+      "rows": [
+       { "sec": "From the applicant" },
+       { "line": "1919", "label": "Borrower Information Form", "note": "One per co-borrower. Ownership, affiliates and prior government debt. The citizenship certifications ride as a supplement", "hl": true },
+       { "line": "413", "label": "Personal Financial Statement", "note": "Each owner of 20% or more and each guarantor, dated within 90 days. The lender's own form may stand in" },
+       { "line": "4506-C", "label": "IRS transcript request", "note": "Tax returns are tied to IRS transcripts before the first disbursement. Form 8821 also works", "hl": true },
+       { "sec": "From the lender" },
+       { "line": "159", "label": "Fee Disclosure", "note": "Needed when an agent is paid, or when the lender's packaging fees pass $2,500" },
+       { "line": "1050", "label": "Settlement Sheet", "note": "Shows where the money went at first disbursement. Not required for Express or 7(a) Small loans" },
+       { "sec": "No longer used" },
+       { "line": "1920", "label": "Lender's Application for Guaranty", "note": "Retired August 1, 2023", "tone": "n" },
+       { "line": "912", "label": "Statement of Personal History", "note": "Dropped for 7(a) and 504 loans in 2024", "tone": "n" }
+      ] },
+    { "t": "callout", "kind": "job", "h": "Delegated or not", "x": "A lender in the [[plp|Preferred Lender Program]] decides eligibility and credit itself, and the SBA issues the loan number without a credit review. Other lenders send the file to the SBA's processing center, which decides. Either way the file must hold the same proof, because it is read again if the loan defaults. As of December 2026 the SBA is moving loan origination from its E-Tran system to a new one called iCAP." },
+    { "t": "steps", "items": [
+      { "h": "Name the loan type first", "x": "Standard, Small or Express, and which kind of ownership change if it is a purchase. The type sets the coverage floor and the injection rule." },
+      { "h": "Compute coverage three ways", "x": "Historical, projected where the SOP allows it, and global. Show each next to its floor." },
+      { "h": "Map owners and affiliates", "x": "Test size on the group, and list who must guarantee, adding spouses' shares." },
+      { "h": "List collateral at SOP values", "x": "Show the shortfall, then the personal real estate and its equity percentage." },
+      { "h": "Check the forms before closing", "x": "A missing transcript or settlement sheet is cheap to fix today and expensive to explain after a default." }
+     ] }
+   ],
+   "terms": ["sop", "dscr", "global-cash-flow", "projections", "affiliate", "fair-market-value", "unlimited-guaranty", "guarantor", "plp", "credit-elsewhere"],
+   "quiz": [
+    { "q": "A buyer who is new to ownership acquires a business. Historical cash flow after the buyer's salary is $260,000 and the new payments total $220,000 a year. Does it meet the SOP's coverage floor?", "choices": ["No. An initial acquisition needs 1.25 on historical figures", "Yes. 1.18 clears the 1.15 floor", "Yes, if projections show 1.25 by year two"], "answer": 0, "why": "Coverage is 1.18. That would pass a standard loan at 1.15, but an initial acquisition is held to 1.25 and is tested on history, not on the buyer's forecast." },
+    { "q": "A company is owned 75% by one founder, 15% by a second founder and 10% by the second founder's spouse. Who must give an unlimited guaranty?", "choices": ["Only the 75% owner", "The 75% owner and the second founder, whose share with the spouse's reaches 25%", "Nobody, because the business has collateral"], "answer": 1, "why": "A spouse's interest is combined with the owner's. Fifteen plus ten is 25%, above the 20% line. Reading the 15% alone is the tempting mistake." },
+    { "q": "A $500,000 standard 7(a) loan buys $200,000 of new equipment. The owner's home is worth $500,000 with a $400,000 mortgage. Must the lender take a lien on the home?", "choices": ["Yes. Any shortfall requires a lien on the home", "No. Homes are never taken on SBA loans", "No. Equity is 20% of value, under the 25% line"], "answer": 2, "why": "The equipment counts for $150,000, so there is a shortfall. The lender must then look to personal real estate, but equity of $100,000 on a $500,000 home is 20%, and the SOP excuses property with equity under 25%." },
+    { "q": "A start-up's projections show coverage of 0.90 in year one, 1.05 in year two and 1.30 in year three. How does it stand against the standard 7(a) test?", "choices": ["It passes because year three is above 1.15", "It fails: 1.15 must be reached within two years of funding", "It passes because the three year average is above 1.00"], "answer": 1, "why": "The SOP gives a projection-based loan two years from funding to reach 1.15. Year two shows 1.05. Year three being strong does not help." }
+   ],
+   "practice": "Using the case file, test Larkfield against the SOP as if it had applied for a standard 7(a) loan. Write one line each on size with affiliates, coverage against the 1.15 floor and the global 1:1 floor (global coverage is {{global.dscr|x}}), the guaranties required from {{owners.dana.name|text}} and {{owners.luis.name|text}}, and credit elsewhere. Name the one test it fails.",
+   "deeper": [
+    { "label": "SBA SOP 50 10", "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs", "x": "Section A covers eligibility, guaranties and collateral. Section B covers credit standards" },
+    { "label": "SBA Form 1919", "url": "https://legacy.sba.gov/document/sba-form-1919-borrower-information-form", "x": "Read the questions a borrower answers before you interview one" }
+   ]
+  },
+  {
+   "id": "m19-l5",
+   "big": "A 7(a) business purchase is five checks: what the price buys, 10% in from the buyer, a seller note that truly stands by, 1.25 coverage on the seller's history, and collateral taken even though it falls short.",
+   "blocks": [
+    { "t": "p", "x": "A change of ownership is the hardest loan in small business lending: the owner is leaving, most of the price is goodwill, and the buyer has never run it. In this example Tessa Marlow, an operations manager for nine years, buys Harbor Street Heating and Air from its retiring founder, Gordon Pike. She has never owned it, so the Small Business Administration's Standard Operating Procedure (the SOP) calls the deal an initial acquisition: a 10% [[equity-injection|injection]] that cannot be reduced, and coverage of 1.25 on historical figures. Rules are as of December 2026." },
+    { "t": "h", "x": "Price and what it buys" },
+    { "t": "viz", "kind": "balance", "title": "Sources and uses", "fmt": "usd", "cap": "Both sides total $1,600,000. That total is the project cost the 10% is measured against",
+      "left": { "h": "Uses", "items": [
+        { "h": "Purchase price", "x": "Paid to the seller", "v": 1450000, "tone": "n" },
+        { "h": "Working capital", "x": "Cash for the first slow season", "v": 90000, "tone": "n" },
+        { "h": "SBA guaranty fee", "v": 38000, "tone": "n" },
+        { "h": "Other closing costs", "v": 22000, "tone": "n" }
+       ] },
+      "right": { "h": "Sources", "items": [
+        { "h": "7(a) loan", "x": "10 years, 75% guaranteed", "v": 1440000, "tone": "d" },
+        { "h": "Buyer's cash", "v": 96000, "tone": "a" },
+        { "h": "Seller note on full standby", "v": 64000, "tone": "c" }
+       ] } },
+    { "t": "p", "x": "Read the [[sources-and-uses|uses]] first. Of the $1,450,000 price, about $300,000 is trucks and equipment. The other $1,150,000 is [[goodwill]]: the customer list, the name, the service contracts. Nobody can repossess goodwill. The $90,000 of [[working-capital|working capital]] matters more than it looks, because a new owner who runs short of cash in the first slow season has few places to turn." },
+    { "t": "h", "x": "The injection and the seller note" },
+    { "t": "p", "x": "Total project costs are $1,600,000, so the injection must be at least $160,000. Tessa brings $96,000 in cash. Gordon carries a $64,000 [[seller-note|seller note]] on full standby: no principal and no interest paid for as long as the 7(a) loan is outstanding. [[standby-debt|Standby debt]] counts toward the injection, but limited sources like it can supply at most half." },
+    { "t": "calc", "title": "Test the injection", "x": "Move cash down and the note up to see where the deal stops working",
+      "inputs": [
+       { "id": "cost", "label": "Total project costs", "v": 1600000, "fmt": "usd" },
+       { "id": "cash", "label": "Buyer's cash", "v": 96000, "fmt": "usd", "min": 0, "max": 300000, "step": 4000 },
+       { "id": "note", "label": "Seller note on full standby", "v": 64000, "fmt": "usd", "min": 0, "max": 300000, "step": 4000 }
+      ],
+      "outs": [
+       { "id": "need", "label": "Injection required at 10%", "f": "cost * 0.1", "fmt": "usd", "expect": 160000 },
+       { "id": "lim", "label": "Standby debt that can count", "f": "min(note, need * 0.5)", "fmt": "usd", "expect": 64000 },
+       { "id": "inj", "label": "Injection that counts", "f": "cash + lim", "fmt": "usd", "expect": 160000 },
+       { "label": "Above (below) the requirement", "f": "inj - need", "fmt": "usd", "key": true, "expect": 0, "test": { "op": ">=", "v": 0, "pass": "The injection meets the rule", "fail": "Short: more buyer cash is needed" } }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Read the note, not the term sheet", "x": "Full standby means the seller gets nothing until the bank's loan is gone. If the note lets payments start in year three, it is not full standby. It does not count as equity, and its payments belong in your coverage math. [[earnout|Earnouts]], where the price rises if the business does well, are prohibited." },
+    { "t": "h", "x": "Coverage on the seller's history" },
+    { "t": "viz", "kind": "waterfall", "title": "From the seller's tax return to cash for debt service", "fmt": "usd", "cap": "Add back what leaves with the seller, then subtract what the buyer must be paid",
+      "items": [
+       { "label": "Net income on the return", "v": 170000, "kind": "start" },
+       { "label": "Interest on debt paid off at closing", "v": 12000, "kind": "add" },
+       { "label": "Depreciation", "v": 48000, "kind": "add" },
+       { "label": "The seller's own pay", "v": 190000, "kind": "add" },
+       { "label": "Cash flow before any owner pay", "v": 420000, "kind": "total" },
+       { "label": "The buyer's salary", "v": 110000, "kind": "sub" },
+       { "label": "Cash available for debt service", "v": 310000, "kind": "total" }
+      ] },
+    { "t": "p", "x": "The loan is $1,440,000 over 10 years, the longest term for a purchase without real estate. At an example rate of 10.00% (prime plus 2.75%, inside the cap of prime plus 3.00%), the payment is $19,029.71 a month, or $228,356 a year. The seller note adds nothing while it stands by." },
+    { "t": "calc", "title": "Coverage on historical cash", "x": "Last year's adjusted cash flow against the new loan's payments",
+      "inputs": [
+       { "id": "cash", "label": "Cash available for debt service", "v": 310000, "fmt": "usd", "min": 150000, "max": 450000, "step": 5000, "hint": "Slide down to see how little room there is" },
+       { "id": "loan", "label": "7(a) loan", "v": 1440000, "fmt": "usd" },
+       { "id": "rate", "label": "Rate", "v": 0.1, "fmt": "pct2", "min": 0.07, "max": 0.1025, "step": 0.0025 }
+      ],
+      "outs": [
+       { "id": "pay", "label": "Monthly payment over 10 years", "f": "pmt(rate, 12, 120, loan)", "fmt": "usd2", "expect": 19029.71 },
+       { "id": "ds", "label": "Yearly debt service", "f": "pay * 12", "fmt": "usd", "expect": 228356 },
+       { "label": "Coverage", "f": "cash / ds", "fmt": "x", "key": true, "expect": 1.3575, "test": { "op": ">=", "v": 1.25, "pass": "Meets the 1.25 floor for an initial acquisition", "fail": "Below the 1.25 floor for an initial acquisition" } },
+       { "id": "need", "label": "Cash needed to hold 1.25", "f": "ds * 1.25", "fmt": "usd", "expect": 285446 },
+       { "label": "Drop in cash flow that reaches the floor", "f": "(cash - need) / cash", "fmt": "pct", "expect": 0.0792 }
+      ] },
+    { "t": "viz", "kind": "cols", "title": "Three years of cash available, against what 1.25 requires", "fmt": "usd", "xname": "Seller's fiscal year", "cap": "Example. Two of the three years clear the line, and the latest clears it by 8%",
+      "cats": ["2023", "2024", "2025"],
+      "series": [ { "name": "Cash available after the buyer's salary", "tone": "a", "vals": [268000, 296000, 310000] } ],
+      "ref": { "v": 285446, "label": "Needed for 1.25x" } },
+    { "t": "p", "x": "Coverage of 1.36x passes with a thin margin. If cash flow falls 8%, the loan is at the floor. Cash flow often does fall in the first year after a sale. Some customers were loyal to Gordon, a technician or two may leave, and Tessa will make first-year mistakes. Ask what ties the customers to the business. Service contracts and a trained crew stay. Personal relationships leave with the seller, unless he stays on through a transition." },
+    { "t": "table", "head": ["Global test, example household", "Per year"], "fmt": "usd",
+      "rows": [
+       ["Business cash available", 310000],
+       ["Tessa's salary from the business", 110000],
+       ["Spouse's wages", 85000],
+       ["Personal income taxes", -40000],
+       ["Living expenses", -75000],
+       { "cells": ["Global cash available", 390000], "total": true },
+       ["7(a) loan payments", 228356],
+       ["Home mortgage and car payments", 39600],
+       { "cells": ["Global debt service", 267956], "total": true },
+       { "cells": ["Global coverage", 1.46], "total": true, "fmt": "x" }
+      ],
+      "note": "The SOP asks for at least 1:1 globally. Tessa's salary is counted once: it was taken out of business cash and added back as household income." },
+    { "t": "h", "x": "The collateral shortfall" },
+    { "t": "p", "x": "A standard 7(a) loan must take all available fixed assets, then available equity in the owners' real estate. The business owns no building. The bank takes a first lien on all business assets and, by its own policy, values the used trucks and equipment at $150,000. Tessa's home is worth $700,000 with a $420,000 mortgage. Her equity is 40% of value, above the 25% line, so the lender must take a lien on it. At the SOP's 85% for improved real estate, less the mortgage ahead of the bank, the home adds $175,000." },
+    { "t": "viz", "kind": "bars", "title": "The loan against everything that can be pledged", "fmt": "usd", "cap": "The shortfall is the goodwill. No lien reaches it",
+      "items": [
+       { "label": "7(a) loan", "v": 1440000, "tone": "d" },
+       { "label": "Business equipment at the bank's value", "v": 150000, "tone": "c" },
+       { "label": "Home equity at the SOP's value", "v": 175000, "tone": "c" },
+       { "label": "Shortfall", "v": 1115000, "tone": "n" }
+      ] },
+    { "t": "callout", "kind": "key", "h": "Why the loan can still be made", "x": "The shortfall is $1,115,000, and no conventional lender would accept it. That gap is the credit elsewhere reason, and it is why the guaranty exists. What the lender must show is that it took every available asset the rule lists. The credit question stays where it started: will this business, under this buyer, keep producing $310,000 a year?" },
+    { "t": "steps", "items": [
+      { "h": "Classify the purchase", "x": "Initial acquisition, business expansion, owner buyout or employee purchase. The type sets the injection and the floor." },
+      { "h": "Build sources and uses", "x": "Include the fee, closing costs and working capital, then take 10% of the total." },
+      { "h": "Read the seller note", "x": "Look for the words that bar all payments for the life of the 7(a) loan." },
+      { "h": "Rebuild cash flow from the seller's returns", "x": "Add back what leaves with the seller and subtract a real salary for the buyer." },
+      { "h": "Test 1.25 and the global 1:1", "x": "Use the real rate and term, and state how far cash can fall before the floor." },
+      { "h": "List collateral and write down the shortfall", "x": "Show each asset at its SOP value and say plainly what is uncovered." }
+     ] }
+   ],
+   "terms": ["sba-7a", "equity-injection", "seller-note", "standby-debt", "goodwill", "sources-and-uses", "dscr", "global-cash-flow", "working-capital", "earnout"],
+   "quiz": [
+    { "q": "An initial acquisition has total project costs of $2,000,000. The buyer has $90,000 in cash and the seller offers a $150,000 note on full standby. Does the injection work?", "choices": ["Yes. $240,000 is more than 10%", "No. Only $100,000 of the note can count, so the injection is $190,000", "No. Seller notes cannot count at all"], "answer": 1, "why": "The requirement is $200,000 and limited sources can fill at most half of it. $90,000 of cash plus $100,000 of standby debt is $190,000, which is $10,000 short. Adding the whole note is the tempting error." },
+    { "q": "A seller's return shows net income of $120,000, depreciation of $30,000, interest of $10,000 and owner's pay of $150,000. The buyer needs a $90,000 salary. New payments are $170,000 a year. What is coverage?", "choices": ["1.82x", "0.94x", "1.29x", "1.24x"], "answer": 2, "why": "Add back depreciation, interest and the seller's pay to get $310,000, subtract the buyer's $90,000 salary to get $220,000, and divide by $170,000: 1.29x. The 1.82x answer forgets that the buyer has to be paid." },
+    { "q": "The seller note reads: interest only for two years, then principal and interest for five years. How do you treat it?", "choices": ["As ordinary debt: it is not equity, and its payments go into coverage", "As equity, because the seller is patient", "Ignore it, because it is behind the bank"], "answer": 0, "why": "Only a note with no payments for the life of the 7(a) loan is on full standby. This one pays from day one, so it is debt the business must service, and the buyer's cash must carry more of the injection." },
+    { "q": "Why is a collateral shortfall of $1,115,000 not, by itself, a reason to decline this loan?", "choices": ["Because goodwill can be repossessed", "Because the SOP asks the lender to take what is available, and repayment is judged on cash flow", "Because the seller guarantees the loan"], "answer": 1, "why": "A purchase that is mostly goodwill can never be fully covered. The rule is met by taking every available asset. The decision then rests on whether cash flow covers the payments with room to spare." }
+   ],
+   "practice": "Rework the deal at a price of $1,650,000. Keep working capital at $90,000 and treat the fee and closing costs as $60,000. The buyer injects exactly 10%, half in cash and half as a standby note. Find the new project cost and loan amount, the yearly payment at 10.00% over 10 years, and coverage on $310,000 of cash. Does it still clear 1.25, and what would you tell the buyer?",
+   "deeper": [
+    { "label": "SBA SOP 50 10", "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs", "x": "Appendix 15 sets the four types of ownership change" },
+    { "label": "Equity injection notice for veteran acquisitions", "url": "https://legacy.sba.gov/sites/default/files/2026-11/Procedural%20Notice%20-%205000-883564%20Equity%20Injection%20Flexibility%20for%20Veteran%20Business%20Acquisitions.pdf", "x": "The November 2026 exception to the half rule" }
+   ]
+  },
+  {
+   "id": "m19-l6",
+   "big": "The SBA is not the only guarantor. USDA Business and Industry guarantees back larger loans to rural businesses, and Farm Service Agency guarantees back loans to family farms. Each has its own borrower, limit and guaranteed share.",
+   "blocks": [
+    { "t": "p", "x": "Two other federal programs work the way the Small Business Administration's (SBA) program does: the bank lends and the agency guarantees most of the loss. Both sit inside the U.S. Department of Agriculture (USDA). One is for rural businesses of almost any kind. The other is for farmers. You need to know enough to recognize when a request belongs in one of them. Figures are as of December 2026." },
+    { "t": "viz", "kind": "tree", "title": "Which guaranty program fits", "cap": "Start from the borrower and the need. The program follows",
+      "root": { "h": "The borrower cannot get this loan on normal terms", "tone": "n", "kids": [
+        { "edge": "A farm", "h": "Is it a family farm the borrower operates", "tone": "n", "kids": [
+          { "edge": "Yes", "h": "Farm Service Agency guarantee", "x": "Up to $2,558,000, up to 90% guaranteed", "tone": "a" }
+         ] },
+        { "edge": "A business", "h": "What is the money for", "tone": "n", "kids": [
+          { "edge": "Fixed assets it will occupy", "h": "SBA 504", "x": "50, 40 and 10", "tone": "c" },
+          { "edge": "General needs up to $5,000,000", "h": "SBA 7(a)", "x": "75% guaranteed above $150,000", "tone": "b" },
+          { "edge": "A larger need in a rural place", "h": "USDA Business and Industry", "x": "Up to $25,000,000, 80% to 85% guaranteed", "tone": "d" }
+         ] }
+       ] } },
+    { "t": "h", "x": "USDA Business and Industry" },
+    { "t": "p", "x": "A [[usda-bi|Business and Industry]] (B&I) guarantee backs a loan to a business in a rural area, which the program defines as anywhere outside a city or town of more than 50,000 people. The business does not have to be a farm, and most are not: think of a sawmill, a cold storage plant or a small-town manufacturer. One borrower can have up to $25 million. That is five times the 7(a) limit, and it is the main reason a bank reaches for B&I." },
+    { "t": "viz", "kind": "tiles", "title": "Business and Industry in five numbers", "cap": "Fees are the last published rates, for fiscal year 2026. No fiscal year 2027 notice was found as of December 2026",
+      "items": [
+       { "v": 25000000, "fmt": "usd", "label": "Most one borrower can have", "tone": "d" },
+       { "v": 0.85, "fmt": "pct0", "label": "Guaranteed under $5,000,000", "note": "80% from $5,000,000 up", "tone": "d" },
+       { "v": 0.03, "fmt": "pct0", "label": "Initial guaranty fee", "tone": "n" },
+       { "v": 0.0055, "fmt": "pct2", "label": "Annual retention fee", "tone": "n" },
+       { "v": 50000, "fmt": "num", "label": "Population above which a place is not rural", "tone": "n" }
+      ] },
+    { "t": "p", "x": "The lender runs its own analysis of the [[five-cs|five Cs]]. The current rule sets no fixed percentage of balance sheet equity. An older version of the program required 10%, and you will still hear that figure. Discounted [[collateral]] must at least equal the loan, which is stricter than the 7(a) rule. Owners of 20% or more guarantee." },
+    { "t": "callout", "kind": "law", "h": "Check that the window is open", "x": "USDA stopped taking new B&I applications through its OneRD system on November 20, 2026, with a new lender portal due in January 2027. Wind and solar projects became ineligible in August 2025. Program access can change with little notice, so confirm the status before you promise a borrower anything." },
+    { "t": "h", "x": "Farm Service Agency guarantees" },
+    { "t": "p", "x": "The [[fsa|Farm Service Agency]] (FSA) guarantees loans to family farmers who cannot get credit without it. There are three kinds: farm ownership loans to buy land, operating loans for the yearly cost of growing a crop, and conservation loans. For fiscal year 2027 the limit is $2,558,000, alone or combined. The guaranty is up to 90%. It rises to 95% for beginning farmers, for loans made alongside FSA's down payment program, and for refinancing an FSA direct loan." },
+    { "t": "viz", "kind": "segbar", "title": "A $600,000 orchard operating line with a 90% guarantee", "fmt": "usd", "cap": "Example: an almond grower's line for one crop year",
+      "segs": [
+       { "label": "Guaranteed by the Farm Service Agency", "v": 540000, "tone": "a" },
+       { "label": "The bank's own risk", "v": 60000, "tone": "d" }
+      ] },
+    { "t": "h3", "x": "Who qualifies for a farm guarantee" },
+    { "t": "list", "items": [
+      "A U.S. citizen or legal resident alien",
+      "The operator of a family farm",
+      "Acceptable credit history and the legal capacity to borrow",
+      "Unable to get the credit without the guarantee",
+      "Not delinquent on any federal debt"
+     ] },
+    { "t": "p", "x": "Notice one difference from the SBA. FSA accepts legal resident aliens, while the SBA since March 2026 requires every owner to be a citizen or national. Since October 1, 2026, FSA's Preferred lenders certify creditworthiness, feasibility and collateral themselves, much as the SBA's preferred lenders decide their own credits." },
+    { "t": "viz", "kind": "compare", "title": "Three guarantors side by side", "cap": "As of December 2026. The borrower and the size of the need usually settle the choice",
+      "cols": [
+       { "h": "SBA 7(a)", "x": "Small for-profit businesses", "tone": "b", "items": ["Loan up to $5,000,000", "75% guaranteed, 85% at $150,000 or less", "Collateral: take what is available", "Every owner a citizen or national"] },
+       { "h": "USDA Business and Industry", "x": "Businesses in rural areas", "tone": "d", "items": ["Up to $25,000,000 per borrower", "85% under $5,000,000, 80% from there up", "Discounted collateral must equal the loan", "Guaranties from owners of 20% or more"] },
+       { "h": "Farm Service Agency", "x": "Family farms", "tone": "a", "items": ["Up to $2,558,000, alone or combined", "Up to 90%, 95% in listed cases", "Preferred lenders certify collateral themselves", "Citizens or legal resident aliens"] }
+      ] },
+    { "t": "callout", "kind": "key", "h": "Same discipline, different rulebook", "x": "Everything you learned about the SBA carries over. The guaranty covers a share of the loss and leaves the chance of default alone. The bank still holds the rest. And the guaranty is only as good as the file that proves the program's rules were followed." },
+    { "t": "steps", "items": [
+      { "h": "Place the borrower", "x": "Farm or business, rural or not, and how much is needed. The tree above gives the program." },
+      { "h": "Open the current program page", "x": "Limits and fees reset each federal fiscal year on October 1, and intake can pause." },
+      { "h": "Underwrite as if there were no guaranty", "x": "Cash flow first, then collateral, then the people." },
+      { "h": "Size the bank's own share", "x": "The unguaranteed percent of the loan is the exposure your bank approves." }
+     ] }
+   ],
+   "terms": ["usda-bi", "fsa", "guaranty", "five-cs", "collateral", "sba-7a", "sba-504"],
+   "quiz": [
+    { "q": "A furniture maker in a town of 12,000 people needs $9,000,000 to refinance debt, buy machines and fund working capital. Which program is the natural fit?", "choices": ["SBA 7(a)", "Farm Service Agency guarantee", "USDA Business and Industry"], "answer": 2, "why": "The need is above the $5,000,000 limit on a 7(a) loan, the town is rural, and the borrower is a business, not a farm. A 504 would not cover the refinancing and working capital." },
+    { "q": "A bank makes an $8,000,000 Business and Industry loan. How much of it is the bank's own risk?", "choices": ["$1,200,000", "$1,600,000", "$800,000"], "answer": 1, "why": "From $5,000,000 up the guaranty is 80%, so the bank holds 20%, which is $1,600,000. The $1,200,000 answer uses the 85% share that applies only under $5,000,000." },
+    { "q": "An almond grower who holds a green card operates a family orchard and cannot get an operating line without help. As of December 2026, which statement is right?", "choices": ["A Farm Service Agency guarantee can work, but an SBA 7(a) loan cannot", "Neither program can help", "Only the SBA can help, because FSA requires citizenship"], "answer": 0, "why": "FSA accepts legal resident aliens. The SBA's current rule requires every owner to be a citizen or national, so the 7(a) door is closed to this borrower." },
+    { "q": "A farmer already has a $1,800,000 guaranteed farm ownership loan and asks for a $900,000 guaranteed operating loan. Does it fit under the fiscal year 2027 limit?", "choices": ["Yes. Each loan type has its own limit", "No. The $2,558,000 limit applies to the loans combined", "Yes. Operating loans have no limit"], "answer": 1, "why": "The two loans total $2,700,000, above the combined limit. Treating each type as having a separate limit is the common mistake." }
+   ],
+   "practice": "Pick a town you know with fewer than 50,000 people, and one business in it. For a $3,000,000 expansion of that business, write which of the four programs in the tree could serve it and which could not, with one reason each. Then note which facts you would need to confirm on the agency's website before calling the owner.",
+   "deeper": [
+    { "label": "USDA Business and Industry guaranteed loans", "url": "https://www.rd.usda.gov/programs-services/business-programs/business-and-industry-guaranteed-loan", "x": "The program page, with current fees and intake status" },
+    { "label": "Farm Service Agency guaranteed farm loans", "url": "https://www.fsa.usda.gov/resources/loans/guaranteed-farm-loans", "x": "Loan types, limits and who qualifies" }
+   ]
+  }
+ ]
+}

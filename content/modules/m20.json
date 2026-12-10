@@ -1,0 +1,514 @@
+{
+ "id": "m20",
+ "viz": { "kind": "flow", "title": "A consumer loan, lesson by lesson",
+  "nodes": [
+   { "h": "Purpose", "x": "Lesson 1: consumer or business, and which rulebook applies", "tone": "n" },
+   { "h": "Capacity", "x": "Lesson 2: verified income and debt to income", "tone": "a" },
+   { "h": "Cushion", "x": "Lesson 3: home equity and combined loan to value", "tone": "c" },
+   { "h": "Willingness", "x": "Lesson 4: the credit score and what sits behind it", "tone": "b" },
+   { "h": "Rules", "x": "Lesson 5: seven laws, one line each", "tone": "d" },
+   { "h": "Other products", "x": "Lesson 6: cars, personal loans and handoffs to commercial", "tone": "n" }
+  ] },
+ "lessons": [
+  {
+   "id": "m20-l1",
+   "big": "What the money is for decides which rulebook applies. Credit for personal, family or household use is consumer credit: underwritten by formula, priced by tier, and wrapped in disclosure laws that business loans mostly escape.",
+   "blocks": [
+    { "t": "p", "x": "So far every loan in this course went to a business or to real estate held for income. Banks also lend to people for their own lives: a kitchen remodel, a car, a child's tuition. These are consumer loans. They are smaller, there are far more of them, and the law treats the borrower as someone who needs protection. That changes how the loan is underwritten and what the bank must hand the borrower along the way." },
+    { "t": "viz", "kind": "tree", "title": "The purpose test", "cap": "Ask what the money is mainly for before anything else. The answer routes the file",
+      "root": { "h": "What will the money mainly be used for", "tone": "n", "kids": [
+        { "edge": "Personal, family or household", "h": "Consumer credit", "x": "Consumer disclosure and repayment rules apply", "tone": "b", "kids": [
+          { "edge": "Secured by a home", "h": "The heaviest rule set", "x": "Disclosures, waiting periods, flood, often ability to repay", "tone": "b" },
+          { "edge": "Not secured by a home", "h": "A lighter rule set", "x": "Disclosures, fair lending, credit reporting", "tone": "b" }
+         ] },
+        { "edge": "Business, commercial or farm", "h": "Commercial credit", "x": "Most consumer disclosure rules do not apply", "tone": "a", "kids": [
+          { "edge": "Even if the borrower is a person", "h": "Purpose wins over the borrower's form", "x": "A plumber borrowing for a work van is a business borrower", "tone": "a" },
+          { "edge": "Even if a home is the collateral", "h": "Some rules still follow the home", "x": "Flood insurance and fair lending apply to every loan", "tone": "a" }
+         ] }
+       ] } },
+    { "t": "h", "x": "Purpose decides, not the borrower" },
+    { "t": "p", "x": "The test in the [[tila|Truth in Lending Act]] is the primary purpose of the credit. If the money is mainly for personal, family or household use, it is consumer credit. If it is mainly for a business, commercial or farm purpose, it is not, even when the borrower is an individual and even when a house secures the loan. Credit to buy or improve rental property the borrower does not live in is treated as business purpose." },
+    { "t": "viz", "kind": "matrix", "title": "Same borrower, same house, different rulebooks", "cap": "Example: three requests for an $80,000 loan secured by the same home", "corner": "The request",
+      "xs": ["Remodel the kitchen", "Buy equipment for the family business", "Buy a rental house"],
+      "ys": ["Purpose", "Truth in Lending disclosures", "Flood rule, if in a flood zone", "Fair lending and a notice of the decision"],
+      "cells": [
+       [{ "x": "Consumer", "tone": "b" }, { "x": "Business", "tone": "a" }, { "x": "Business", "tone": "a" }],
+       ["Apply", "Do not apply", "Do not apply"],
+       ["Applies", "Applies", "Applies"],
+       ["Apply", "Apply", "Apply"]
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Mixed and mislabeled purposes", "x": "When money is split between uses, the main use decides, and close calls go to the bank's compliance staff. The trap runs both ways. Calling a personal loan a business loan to skip disclosures is a violation. Running a true business loan through the consumer process wastes time and suggests rights the loan does not carry. Write the purpose in the file in the borrower's own words, and document where the money went." },
+    { "t": "h", "x": "Standardized underwriting versus judgment" },
+    { "t": "p", "x": "A commercial loan gets a memo because every business is different. A consumer loan is one of thousands that look alike, so banks underwrite them with a scorecard: a few measured inputs, fixed limits, and a price set by tier. The [[underwriter|underwriter's]] job shifts from building an argument to checking that the inputs are true and that the loan fits the box." },
+    { "t": "viz", "kind": "compare", "title": "Two ways to say yes", "cap": "Neither is better. Each fits the size and sameness of its loans",
+      "cols": [
+       { "h": "Consumer", "x": "Standardized", "tone": "b", "items": ["A few inputs: credit score, debt to income, loan to value", "Limits set in advance", "Decision in minutes or days", "Price read from a grid", "Exceptions are rare and tracked", "Risk managed across the whole pool"] },
+       { "h": "Commercial", "x": "Judgment", "tone": "a", "items": ["Full financial analysis and a memo", "Policy guides and the analyst argues the case", "Decision in weeks", "Price negotiated", "Exceptions approved one by one", "Risk managed loan by loan"] }
+      ] },
+    { "t": "viz", "kind": "flow", "title": "A consumer request in five moves", "cap": "The middle three boxes are the next three lessons",
+      "nodes": [
+       { "h": "Apply", "x": "Purpose, income, debts, collateral", "tone": "n" },
+       { "h": "Verify", "x": "Pay stubs, tax returns, credit report, value", "tone": "n" },
+       { "h": "Measure", "x": "Debt to income, combined loan to value, score", "tone": "b" },
+       { "h": "Compare with the grid", "x": "Inside the box, or a documented exception", "tone": "b" },
+       { "h": "Decide and notify", "x": "Approval with disclosures, or a notice with the reasons", "tone": "n" }
+      ] },
+    { "t": "h", "x": "Why consumer credit is rule-heavy" },
+    { "t": "p", "x": "There are three reasons. The borrower is one person facing an institution and often cannot judge a loan's cost without help, so the law requires standard disclosures. The loans are made by the thousand, so a small unfairness repeated across a portfolio becomes a large harm. And the collateral is often the family home, so a mistake can cost people the place they live. Lesson 5 takes the rules one at a time." },
+    { "t": "list", "items": [
+      "Tell the borrower the true cost before they commit",
+      "For most home loans, verify that they can repay",
+      "Treat applicants alike, and tell them the outcome and the reasons",
+      "Use credit reports only for a proper purpose, and say when one hurt the applicant",
+      "Require flood insurance where the map calls for it"
+     ] },
+    { "t": "callout", "kind": "job", "h": "Where a commercial analyst meets consumer rules", "x": "A business owner pledges a home to back a company loan. A guarantor's spouse is asked to sign. An individual buys a fifth rental house. Each is commercial credit that still touches a consumer-era rule: flood insurance, the limits on spousal signatures in [[regulation-b|Regulation B]], or an appraisal copy. Knowing where the line sits keeps you from tripping over it." },
+    { "t": "steps", "items": [
+      { "h": "Ask what the money is for and write it down", "x": "Use the borrower's words. If there are several uses, get the dollar amount of each." },
+      { "h": "Decide consumer or business purpose", "x": "The main use controls. Send close calls to compliance before the file moves." },
+      { "h": "Route the file", "x": "Consumer requests go through the standard process with its disclosures. Business requests go to commercial underwriting." },
+      { "h": "Carry over the rules that follow the collateral or the applicant", "x": "Flood insurance, fair lending and decision notices apply either way." }
+     ] }
+   ],
+   "terms": ["tila", "underwriter", "regulation-b", "dti", "cltv", "credit-score", "flood-insurance"],
+   "quiz": [
+    { "q": "A dentist borrows $120,000, secured by her home, to buy an imaging machine for her practice. How is the loan classified?", "choices": ["Business purpose, because the money is for the practice", "Consumer, because a home secures it", "Consumer, because the borrower is an individual"], "answer": 0, "why": "The primary purpose of the money decides. Neither the home as collateral nor the borrower being a person turns a business loan into consumer credit. Rules that follow the home, such as flood insurance, still apply." },
+    { "q": "An individual borrows to buy a duplex that he will rent out and never live in. Under the purpose test this is:", "choices": ["Consumer credit, because it is residential property", "Consumer credit, because he signs personally", "Business purpose credit"], "answer": 2, "why": "Credit to acquire rental property that the borrower does not occupy is treated as business purpose. The property being residential is the tempting distraction." },
+    { "q": "A consumer file comes in with debt to income two points above the bank's limit. In a standardized process, what should happen?", "choices": ["The underwriter approves it on instinct", "It is declined or sent through a documented exception", "The limit is rewritten for this borrower"], "answer": 1, "why": "Scorecard lending depends on limits that hold for everyone. A loan outside the box needs an exception that is recorded and tracked, with reasons, or it is declined." },
+    { "q": "A borrower wants $50,000: $35,000 to pay off personal credit cards and $15,000 for a side business. What is the primary purpose?", "choices": ["Business, because any business use controls", "Consumer, because most of the money is for personal use", "Neither, so no rules apply"], "answer": 1, "why": "The main use decides, and $35,000 of the $50,000 is personal. A mixed request like this is also a good one to confirm with compliance." }
+   ],
+   "practice": "List five loans that you or people you know have taken. For each, write the purpose in one line and mark it consumer or business. For any secured by a home, add which rows of the matrix in this lesson would have applied.",
+   "deeper": [
+    { "label": "Banking glossary for consumers", "url": "https://www.helpwithmybank.gov/glossary/index-glossary.html", "x": "Plain definitions of the consumer loan terms used in this module" },
+    { "label": "Regulation B, notifications", "url": "https://www.ecfr.gov/current/title-12/section-1002.9", "x": "The decision notice rule that applies to consumer and business credit alike" }
+   ]
+  },
+  {
+   "id": "m20-l2",
+   "big": "Consumer repayment is measured by debt to income: monthly debt payments divided by gross monthly income. The work is proving the income is real, stable and likely to continue, then checking what is left to live on.",
+   "blocks": [
+    { "t": "p", "x": "A business repays from cash flow. A person repays from a paycheck. The consumer version of coverage is the [[dti|debt to income ratio]] (DTI): how much of each month's gross income is already promised to lenders. Getting the ratio is arithmetic. Getting the income right is the job." },
+    { "t": "viz", "kind": "formula", "title": "Debt to income in one line", "cap": "Example: the Varga household after a new $80,000 home equity line",
+      "parts": [
+       { "h": "Monthly debt payments", "x": "Housing, loans and card minimums, plus the new loan", "v": 4294, "fmt": "usd", "tone": "d" },
+       { "h": "Gross monthly income", "x": "Before taxes, verified and stable", "v": 13000, "fmt": "usd", "op": "÷", "tone": "a" }
+      ],
+      "result": { "h": "Debt to income", "x": "Share of gross income already promised", "v": 0.33, "fmt": "pct0" } },
+    { "t": "h", "x": "Verifying wages" },
+    { "t": "p", "x": "For someone paid a salary or by the hour, income is the easy half. You want recent pay stubs showing year-to-date earnings, W-2 wage statements for the last two years, and often a call or a form to the employer. Compare them. Year-to-date pay should track the W-2s. If base pay is steady, use it. If part of the pay is overtime, bonus or commission, average it over two years, and use less if it is falling." },
+    { "t": "viz", "kind": "anatomy", "doc": "Pay stub", "sub": "Example: Elena Varga, registered nurse, pay period ending June 30", "fmt": "usd", "title": "A pay stub, read for income", "cap": "The year-to-date block is the check on the current block",
+      "rows": [
+       { "sec": "This pay period (twice a month)" },
+       { "label": "Regular pay", "v": 3750, "note": "Base salary. Two of these make $7,500 a month", "hl": true, "tone": "a" },
+       { "label": "Overtime", "v": 410, "note": "Varies. Count it only with a two year history" },
+       { "label": "Gross pay", "v": 4160 },
+       { "sec": "Year to date (six months)" },
+       { "label": "Regular pay", "v": 45000, "note": "Six months at $7,500. It matches the base rate", "hl": true, "tone": "a" },
+       { "label": "Overtime", "v": 2100, "note": "About $350 a month so far this year" },
+       { "label": "Gross pay", "v": 47100 }
+      ] },
+    { "t": "h", "x": "Verifying self-employment income" },
+    { "t": "p", "x": "A self-employed borrower has no pay stub. Income is what the tax return says, adjusted for expenses that did not cost cash. For a [[sole-proprietor|sole proprietor]] you start at the net profit line of [[schedule-c|Schedule C]], add back depreciation and any deduction for business use of the home, and subtract meals and travel the business paid for but could not deduct. Then you average two years. This is the method on the standard mortgage industry worksheet, and most banks follow it for consumer loans." },
+    { "t": "viz", "kind": "anatomy", "doc": "Schedule C (Form 1040)", "sub": "Example: Tomas Varga, electrician, tax year 2025", "fmt": "usd", "title": "A Schedule C, read for income", "cap": "Gross receipts are not income. Start at line 31 and add back what was not cash",
+      "rows": [
+       { "line": "1", "label": "Gross receipts or sales", "v": 182000, "note": "What customers paid. Never use this as income" },
+       { "line": "13", "label": "Depreciation and section 179 expense deduction", "v": 6000, "note": "Not a cash cost this year. Add it back", "hl": true },
+       { "line": "30", "label": "Expenses for business use of your home", "v": 0, "note": "Add back if claimed" },
+       { "line": "31", "label": "Net profit or (loss)", "v": 66000, "note": "The starting point, before the owner's income tax", "hl": true, "tone": "a" },
+       { "sec": "Qualifying income" },
+       { "label": "2025: line 31 plus line 13", "v": 72000 },
+       { "label": "2024: line 31 plus line 13", "v": 60000, "note": "$54,000 plus $6,000" },
+       { "label": "Two year average", "v": 66000, "note": "$5,500 a month. Rising income is averaged. Falling income needs an explanation", "hl": true, "tone": "a" }
+      ] },
+    { "t": "h", "x": "Stable and likely to continue" },
+    { "t": "p", "x": "Income counts only if it has a history and a future. A common test is two years of history and a reasonable expectation that it will last at least three more. Policy differs on the details." },
+    { "t": "table", "head": ["Income", "Usual treatment"],
+      "rows": [
+       ["Salary or hourly base pay", "Current rate, with a two year work history"],
+       ["Overtime, bonus, commission", "Two year average, if likely to continue"],
+       ["Self-employment", "Two year average from tax returns, after add-backs"],
+       ["Rental income", "From Schedule E or leases, after expenses"],
+       ["Alimony or child support", "Counted if the applicant chooses to list it and it will continue"],
+       ["Social Security, pension, disability", "Counted at the award amount"],
+       ["A job started last month", "Counted with an offer letter and a history in the same field"]
+      ],
+      "note": "Typical practice. Under Regulation B a lender may not discount income because it comes from part-time work, a pension, alimony or public assistance, though it may weigh how likely the income is to continue." },
+    { "t": "h", "x": "The ratio and what is left" },
+    { "t": "table", "head": ["Varga household, monthly", "Payment"], "fmt": "usd",
+      "rows": [
+       ["First mortgage with taxes and insurance", 2650],
+       ["Auto loan", 520],
+       ["Student loan", 280],
+       ["Credit card minimums", 150],
+       { "cells": ["Debts today", 3600], "total": true },
+       ["New home equity line, as if fully drawn", 694],
+       { "cells": ["Debts after the new loan", 4294], "total": true }
+      ],
+      "note": "The line is counted as if all $80,000 were drawn and repaid over 20 years at 8.50%: $694.26 a month. Using today's interest-only payment on a small draw would understate the debt." },
+    { "t": "calc", "title": "Debt to income, before and after", "x": "Example household: one salary, one self-employed income",
+      "inputs": [
+       { "id": "wages", "label": "Elena's monthly base pay", "v": 7500, "fmt": "usd" },
+       { "id": "self", "label": "Tomas's monthly qualifying income", "v": 5500, "fmt": "usd", "min": 0, "max": 9000, "step": 250, "hint": "Lower this to see what one bad year in the business does" },
+       { "id": "debts", "label": "Monthly debts today", "v": 3600, "fmt": "usd" },
+       { "id": "line", "label": "New home equity line", "v": 80000, "fmt": "usd", "min": 0, "max": 200000, "step": 5000 },
+       { "id": "rate", "label": "Rate", "v": 0.085, "fmt": "pct2" }
+      ],
+      "outs": [
+       { "id": "inc", "label": "Gross monthly income", "f": "wages + self", "fmt": "usd", "expect": 13000 },
+       { "label": "Debt to income today", "f": "debts / inc", "fmt": "pct", "expect": 0.2769 },
+       { "id": "pay", "label": "Payment on the line, fully drawn over 20 years", "f": "pmt(rate, 12, 240, line)", "fmt": "usd2", "expect": 694.26 },
+       { "label": "Debt to income after the new loan", "f": "(debts + pay) / inc", "fmt": "pct", "key": true, "expect": 0.3303, "test": { "op": "<=", "v": 0.43, "pass": "Within a 43% limit", "fail": "Above a 43% limit" } }
+      ] },
+    { "t": "viz", "kind": "scale", "title": "Where the Vargas fall", "min": 0, "max": 0.6, "fmt": "pct0", "cap": "Typical bands. Each bank sets its own limits, and some loan types allow more",
+      "zones": [
+       { "to": 0.36, "label": "Comfortable", "tone": "good" },
+       { "to": 0.43, "label": "A common upper limit", "tone": "warn" },
+       { "to": 0.6, "label": "Usually declined or an exception", "tone": "bad" }
+      ],
+      "marks": [ { "v": 0.277, "label": "Today" }, { "v": 0.33, "label": "After the new line" } ] },
+    { "t": "p", "x": "DTI has a blind spot. It treats a household earning $4,000 a month the same as one earning $40,000, yet 40% of each leaves very different amounts for groceries. Residual income fixes this: gross income, less taxes, less all debt payments, compared with what a household of that size needs for [[living-expenses|living expenses]]. The Vargas keep about $5,800 a month after an estimated $2,900 of taxes and $4,294 of debts. For a family of four that is comfortable." },
+    { "t": "callout", "kind": "law", "h": "Ability to repay", "x": "For most closed-end loans secured by a home, the federal [[ability-to-repay|ability to repay rule]] requires a good-faith determination that the borrower can repay, based on verified income or assets, employment, the payment on this loan and any loan made with it, other housing costs, existing debts, debt to income or residual income, and credit history. A [[heloc|home equity line of credit]] is outside that rule, but banks apply the same discipline to lines." },
+    { "t": "callout", "kind": "watch", "h": "Three income traps", "x": "Using gross receipts instead of net profit for a self-employed borrower. Counting a bonus that was paid once. Averaging when income is falling: if this year is lower than last, use the lower year or the year-to-date pace, and ask why." },
+    { "t": "steps", "items": [
+      { "h": "Collect the documents", "x": "Pay stubs and two years of W-2s for wages. Two years of signed tax returns for self-employment, checked against IRS transcripts where policy calls for it." },
+      { "h": "Set qualifying income", "x": "Base pay at the current rate, variable pay and business income at a two year average, each with a note on why it will continue." },
+      { "h": "List every monthly debt", "x": "Start with the credit report, then ask about debts that do not appear on it, such as support payments or a loan from a relative." },
+      { "h": "Add the new payment in full", "x": "Use the amortizing payment on the whole amount, not a teaser or interest-only figure." },
+      { "h": "Compute both measures", "x": "Debt to income against the policy limit, and residual income against the size of the household." }
+     ] }
+   ],
+   "terms": ["dti", "schedule-c", "sole-proprietor", "ability-to-repay", "heloc", "living-expenses", "regulation-b"],
+   "quiz": [
+    { "q": "A household has gross income of $9,000 a month. It pays $1,900 on a mortgage, $450 on a car and $150 on cards, and is applying for a loan with a $380 payment. What is debt to income after the new loan?", "choices": ["27.8%", "32.0%", "41.1%"], "answer": 1, "why": "Debts after the new loan are $2,880. Divided by $9,000 that is 32.0%. The 27.8% answer leaves out the new payment, which is the whole point of the test." },
+    { "q": "A sole proprietor's Schedule C shows line 31 of $60,000 for 2024 and $48,000 for 2025, with $4,000 of depreciation each year. Which yearly income should you use?", "choices": ["$52,000, the latest year, because income is falling", "$58,000, the two year average", "$64,000, the better year"], "answer": 0, "why": "Each year gets the depreciation add-back: $64,000 then $52,000. When income is declining, the average overstates what the borrower earns now, so the conservative figure is the latest year, and the decline needs an explanation." },
+    { "q": "Two households both show 40% debt to income. One earns $3,500 a month and the other $20,000. What does that tell you?", "choices": ["They are equally able to repay", "The lower earner has far less left to live on, so residual income should be checked", "The higher earner is the riskier one"], "answer": 1, "why": "The ratio is the same but the dollars left are not. After debts the first household has $2,100 before taxes and the second has $12,000. Residual income exists to catch this." },
+    { "q": "An applicant for a $100,000 home equity line plans to draw only $10,000 at first. Which payment belongs in debt to income?", "choices": ["Interest only on $10,000", "Nothing until the line is drawn", "A fully drawn, amortizing payment on $100,000"], "answer": 2, "why": "The borrower can draw the rest at any time and the payment will convert to principal and interest. Testing on today's small interest-only payment hides the debt the bank has agreed to provide." }
+   ],
+   "practice": "Using the case file, compute a consumer-style debt to income for Luis Serrano from his wages of {{owners.luis.wages|usd}} a year and his personal debt payments of {{owners.luis.debtService|usd}} a year. Then write two sentences on why a consumer underwriter would hesitate to count his K-1 income of {{owners.luis.k1Income|usd}} without first checking what the company actually paid out to him.",
+   "deeper": [
+    { "label": "Fannie Mae Form 1084, cash flow analysis", "url": "https://singlefamily.fanniemae.com/media/document/pdf/form-1084", "x": "The industry worksheet for turning tax returns into qualifying income" },
+    { "label": "Schedule C, tax year 2025", "url": "https://www.irs.gov/pub/irs-prior/f1040sc--2025.pdf", "x": "Find lines 13, 30 and 31 on the real form" }
+   ]
+  },
+  {
+   "id": "m20-l3",
+   "big": "A home equity loan borrows against the gap between a home's value and its first mortgage. The bank stands second in line, so it tests combined loan to value: all loans on the house, at full limits, over value.",
+   "blocks": [
+    { "t": "p", "x": "Most families' largest asset is the house, and most of them already have a mortgage on it. Home equity lending lets an owner borrow against what is left: the value above the first mortgage. The money is cheap compared with a credit card because the house secures it. The risk for the bank is that it stands behind another lender." },
+    { "t": "viz", "kind": "stack", "title": "The Varga home, layer by layer", "fmt": "usd", "scale": true, "share": true, "top": "Paid first in a foreclosure", "bottom": "Paid last", "cap": "Example: a home valued at $640,000",
+      "layers": [
+       { "h": "First mortgage, held by another lender", "x": "First lien. Paid in full before anyone else", "v": 352000, "tone": "n" },
+       { "h": "New home equity line", "x": "Second lien. Paid only from what the first leaves", "v": 80000, "tone": "d" },
+       { "h": "Owner's equity after the new loan", "x": "The cushion that absorbs a fall in value", "v": 208000, "tone": "a" }
+      ] },
+    { "t": "h", "x": "Two products: a loan or a line" },
+    { "t": "viz", "kind": "compare", "title": "Closed-end second mortgage or line of credit", "cap": "Same collateral and lien position. Different payment pattern and different rules",
+      "cols": [
+       { "h": "Closed-end second mortgage", "x": "Often called a home equity loan", "tone": "b", "items": ["One lump sum at closing", "Usually a fixed rate", "Level payments of principal and interest from month one", "Typical terms of 5 to 20 years", "Fits one known cost, such as a roof", "The ability to repay rule applies"] },
+       { "h": "Home equity line of credit", "x": "Often called a HELOC", "tone": "c", "items": ["Borrow, repay and borrow again up to a limit", "Usually a floating rate tied to prime", "Often interest only while the line is open", "A draw period, then a repayment period", "Fits costs spread over time, such as tuition", "Can be frozen if the home's value falls sharply"] }
+      ] },
+    { "t": "h", "x": "Draw and repayment periods" },
+    { "t": "viz", "kind": "timeline", "title": "The life of a typical line", "cap": "A common design. Draw and repayment lengths vary by bank and product",
+      "items": [
+       { "when": "Years 1 to 10", "h": "Draw period", "x": "Borrow as needed. The payment is often interest only on what is drawn", "tone": "c" },
+       { "when": "End of year 10", "h": "The line closes to new draws", "x": "Whatever is owed converts to an amortizing loan", "tone": "n" },
+       { "when": "Years 11 to 30", "h": "Repayment period", "x": "Principal and interest. The payment jumps", "tone": "d" }
+      ] },
+    { "t": "calc", "title": "The payment jump when the draw period ends", "x": "Example: the full line is owed and repays over 20 years",
+      "inputs": [
+       { "id": "owed", "label": "Balance at the end of the draw period", "v": 80000, "fmt": "usd", "min": 10000, "max": 200000, "step": 5000 },
+       { "id": "rate", "label": "Rate", "v": 0.085, "fmt": "pct2", "min": 0.05, "max": 0.12, "step": 0.0025, "hint": "A floating rate can also be higher by then" }
+      ],
+      "outs": [
+       { "id": "io", "label": "Interest-only payment", "f": "owed * rate / 12", "fmt": "usd2", "expect": 566.67 },
+       { "id": "am", "label": "Amortizing payment", "f": "pmt(rate, 12, 240, owed)", "fmt": "usd2", "expect": 694.26 },
+       { "label": "Increase in dollars", "f": "am - io", "fmt": "usd2", "expect": 127.59 },
+       { "label": "Increase in percent", "f": "am / io - 1", "fmt": "pct", "key": true, "expect": 0.2252 }
+      ] },
+    { "t": "p", "x": "A 23% jump is manageable. With a shorter repayment period it would be larger, and if rates rose during the [[draw|draw period]] the borrower meets both increases at once. That is why lesson 2 tested debt to income on the amortizing payment." },
+    { "t": "h", "x": "Combined loan to value" },
+    { "t": "p", "x": "[[ltv|Loan to value]] looks at one loan. [[cltv|Combined loan to value]] (CLTV) adds every loan secured by the house and divides by its value. For a line, use the full limit, not today's balance, because the borrower can draw the rest tomorrow. Many banks cap CLTV at 80% for home equity products. Some go to 85% or 90% for strong borrowers, at a higher price." },
+    { "t": "calc", "title": "Combined loan to value", "x": "The Varga request against an 80% limit",
+      "inputs": [
+       { "id": "value", "label": "Home value", "v": 640000, "fmt": "usd", "min": 400000, "max": 900000, "step": 10000, "hint": "Slide value down 15% and watch the cushion" },
+       { "id": "first", "label": "First mortgage balance", "v": 352000, "fmt": "usd" },
+       { "id": "line", "label": "New line, full limit", "v": 80000, "fmt": "usd", "min": 0, "max": 250000, "step": 5000 }
+      ],
+      "outs": [
+       { "label": "Loan to value, first mortgage alone", "f": "first / value", "fmt": "pct", "expect": 0.55 },
+       { "label": "Combined loan to value", "f": "(first + line) / value", "fmt": "pct", "key": true, "expect": 0.675, "test": { "op": "<=", "v": 0.8, "pass": "Within an 80% limit", "fail": "Above an 80% limit" } },
+       { "label": "Largest line at an 80% limit", "f": "value * 0.8 - first", "fmt": "usd", "expect": 160000 },
+       { "label": "Owner's equity left", "f": "value - first - line", "fmt": "usd", "expect": 208000 }
+      ] },
+    { "t": "viz", "kind": "scale", "title": "Where the request falls", "min": 0.4, "max": 1, "fmt": "pct0", "cap": "Typical zones. The limit and the price for going above it are set by each bank",
+      "zones": [
+       { "to": 0.8, "label": "Within a common limit", "tone": "good" },
+       { "to": 0.9, "label": "Exception or higher price", "tone": "warn" },
+       { "to": 1, "label": "Little or no cushion", "tone": "bad" }
+      ],
+      "marks": [ { "v": 0.55, "label": "First mortgage alone" }, { "v": 0.675, "label": "With the new line" } ] },
+    { "t": "h", "x": "Lien position and valuation" },
+    { "t": "p", "x": "A second [[lien]] is paid only after the first is paid in full. If the Varga home sold in foreclosure for $420,000 after costs, the first lender would take its $352,000 and the bank would get $68,000 of its $80,000. At $350,000 the bank would get nothing. Before closing, a title search confirms who is ahead of you and that nobody else is. Ask whether the first mortgage can grow: a first that is itself a line of credit can eat your cushion." },
+    { "t": "p", "x": "Value drives everything above, so how it is measured matters. Federal rules require an [[appraisal]] for residential loans above $400,000 and an [[evaluation]] below that. For smaller home equity loans banks often rely, by policy, on an automated valuation model, an exterior inspection or a tax assessment with adjustments. If the home sits in a [[flood-zone|special flood hazard area]], flood insurance is required on a second lien just as on a first." },
+    { "t": "callout", "kind": "job", "h": "The subordination request", "x": "When a borrower refinances the first mortgage, the new first lender will ask your bank to sign a [[subordination]] agreement so that its new loan stays ahead of your line. Before you sign, recheck the value and the combined loan to value, above all if the new first mortgage is larger than the old one. Signing without looking is how a 68% position becomes 90%." },
+    { "t": "callout", "kind": "watch", "h": "How second liens go wrong", "x": "Values fall and the second lien is the first to be wiped out. A borrower draws the whole line just before trouble shows. The draw period ends and the payment jumps on a household already stretched. A borrower uses the line to make payments on other debts, which hides the problem for a year. Watch for lines that go to the limit and stay there." },
+    { "t": "steps", "items": [
+      { "h": "Confirm the purpose and the product", "x": "A lump sum with a fixed payment, or a line the borrower draws on over time." },
+      { "h": "Get the value and the first mortgage balance", "x": "Use a valuation that fits policy and a current mortgage statement, not the borrower's estimate." },
+      { "h": "Compute combined loan to value on the full line", "x": "Then ask how far value could fall before the second lien is uncovered." },
+      { "h": "Test debt to income on the amortizing payment", "x": "Use the fully drawn amount, as in lesson 2." },
+      { "h": "Confirm lien position and flood status", "x": "Title search before closing, flood determination before approval." }
+     ] }
+   ],
+   "terms": ["heloc", "cltv", "ltv", "lien", "draw", "appraisal", "evaluation", "flood-zone", "subordination"],
+   "quiz": [
+    { "q": "A home is worth $500,000. The first mortgage is $290,000 and there is an existing line with a $60,000 limit, of which $10,000 is drawn. What is combined loan to value?", "choices": ["58%", "60%", "70%"], "answer": 2, "why": "Use the full limit of the line: $290,000 plus $60,000 is $350,000, or 70% of value. The 60% answer counts only the $10,000 drawn, and the borrower can draw the other $50,000 at any time." },
+    { "q": "A bank caps combined loan to value at 80%. The home is worth $450,000 and the first mortgage is $310,000. What is the largest line it can offer?", "choices": ["$140,000", "$50,000", "$90,000"], "answer": 1, "why": "80% of $450,000 is $360,000. Subtract the $310,000 first mortgage and $50,000 is left. The $140,000 answer is the owner's whole equity, with no cushion at all." },
+    { "q": "After a foreclosure sale and costs, $380,000 is available. The first mortgage is owed $340,000 and the second lien $70,000. What does the second lien holder receive?", "choices": ["$40,000", "$70,000", "About $65,000, a proportional share"], "answer": 0, "why": "Liens are paid in order, not in proportion. The first takes $340,000 and the second gets the $40,000 that remains, a $30,000 loss." },
+    { "q": "Why does a bank test debt to income on an amortizing payment when the line is interest only for ten years?", "choices": ["Because regulators forbid interest-only loans", "Because the payment will rise when the draw period ends, and the borrower must be able to carry it", "Because amortizing payments are always lower"], "answer": 1, "why": "The interest-only payment is temporary. The loan the bank is really making includes the repayment period, so that is the payment the borrower has to afford." }
+   ],
+   "practice": "Luis Serrano's home is valued at {{owners.luis.pfs.residence|usd}} with a mortgage of {{owners.luis.debts.0.balance|usd}}. Work out his loan to value today, the largest home equity line an 80% combined limit would allow, and both the interest-only and the 20 year amortizing payment on that line at 8.50%. Then say how far the home's value could fall before the line was uncovered.",
+   "deeper": [
+    { "label": "Appraisal thresholds in federal rules", "url": "https://www.ecfr.gov/current/title-12/section-323.3", "x": "Where the $400,000 residential threshold comes from" },
+    { "label": "Flood insurance rule", "url": "https://www.ecfr.gov/current/title-12/section-339.3", "x": "The requirement applies to second liens as well" }
+   ]
+  },
+  {
+   "id": "m20-l4",
+   "big": "A credit score predicts, from the credit report alone, how likely a person is to fall seriously behind. It sets the price tier, but it cannot see income, and the reasons behind it matter more than the number.",
+   "blocks": [
+    { "t": "p", "x": "A [[credit-score|credit score]] turns a person's [[credit-report|credit report]] into one number, most often on a scale from 300 to 850. A higher number means that past borrowers with a similar record went seriously late less often. Consumer lending runs on this number because it is fast, consistent and built the same way for every applicant. Your job is to know what moves it, what it leaves out, and when to look behind it." },
+    { "t": "viz", "kind": "segbar", "title": "What goes into the most common score", "fmt": "pct0", "cap": "Approximate weights published for the most widely used scoring model. Other models differ",
+      "segs": [
+       { "label": "Payment history", "v": 0.35, "tone": "a" },
+       { "label": "Amounts owed", "v": 0.3, "tone": "b" },
+       { "label": "Length of history", "v": 0.15, "tone": "c" },
+       { "label": "New credit", "v": 0.1, "tone": "d" },
+       { "label": "Mix of credit types", "v": 0.1, "tone": "n" }
+      ] },
+    { "t": "h", "x": "What drives a score" },
+    { "t": "table", "head": ["Driver", "What helps", "What hurts"],
+      "rows": [
+       ["Payment history", "Years of on-time payments", "Late payments, collections, bankruptcy, foreclosure"],
+       ["Amounts owed", "Card balances well below their limits", "Cards near their limits, even if paid on time"],
+       ["Length of history", "Old accounts kept open", "A file only a year or two old"],
+       ["New credit", "Few recent applications", "Several new accounts in a short time"],
+       ["Mix", "Installment loans and cards, both handled well", "Only one kind of credit"]
+      ],
+      "note": "Income, savings, employment and the value of a home are not on a credit report, so they are not in the score." },
+    { "t": "h", "x": "Score bands and pricing" },
+    { "t": "p", "x": "Banks group scores into bands and attach a price and a set of limits to each. Lower scores pay more and are allowed less: a lower combined loan to value, a lower debt to income, a smaller loan. This is risk-based [[pricing]]. The cutoffs and the price steps are each bank's own. The grid below shows the shape and is not a market quote." },
+    { "t": "viz", "kind": "scale", "title": "Example score bands", "min": 300, "max": 850, "fmt": "num", "cap": "Example bands. With two applicants, many banks price on the lower score",
+      "zones": [
+       { "to": 620, "label": "Usually declined", "tone": "bad" },
+       { "to": 680, "label": "Higher price, tighter limits", "tone": "warn" },
+       { "to": 720, "label": "Standard terms", "tone": "n" },
+       { "to": 850, "label": "Best price", "tone": "good" }
+      ],
+      "marks": [ { "v": 698, "label": "Tomas Varga" }, { "v": 742, "label": "Elena Varga" } ] },
+    { "t": "viz", "kind": "bars", "title": "Example pricing grid for a home equity line", "fmt": "pct2", "cap": "Example rates. Each step down costs more, and below the last band the answer is usually no",
+      "items": [
+       { "label": "720 and above", "v": 0.0825, "tone": "b" },
+       { "label": "680 to 719", "v": 0.085, "tone": "b" },
+       { "label": "660 to 679", "v": 0.09, "tone": "b" },
+       { "label": "640 to 659", "v": 0.0975, "tone": "b" },
+       { "label": "620 to 639", "v": 0.1075, "tone": "b" }
+      ] },
+    { "t": "p", "x": "The Vargas apply together. Elena's score is 742 and Tomas's is 698. Priced on the lower score, the line lands in the 680 to 719 band at 8.50%, the rate used in the last two lessons. Had Tomas scored 20 points lower, the rate would be 9.00% and the bank's limits would tighten." },
+    { "t": "h", "x": "Thin files" },
+    { "t": "p", "x": "Some applicants have little or no credit history: young adults, people new to the country, people who have always paid cash. The score is missing or rests on one or two accounts, and it says little. A thin file is not a bad file. Banks handle it with other evidence of paying on time, such as 12 months of rent, utility and phone payments, with a co-borrower, or with a smaller secured first loan. Whatever the method, it must be applied the same way to every applicant." },
+    { "t": "h", "x": "Explaining derogatory items" },
+    { "t": "p", "x": "A derogatory item is a serious negative mark: a payment 60 or 90 days late, a collection, a charged-off account, a repossession, a foreclosure, a bankruptcy. The score counts it. The underwriter asks what happened. A cluster of late payments during a documented illness three years ago, followed by clean history, is a different risk from late payments scattered every few months. Ask the borrower for a short written explanation and a document that supports it." },
+    { "t": "viz", "kind": "compare", "title": "Reading a derogatory item", "cap": "The same mark on a report can describe two very different borrowers",
+      "cols": [
+       { "h": "Less worrying", "x": "An event that ended", "tone": "a", "items": ["One event with a clear cause, such as illness or a layoff", "Happened years ago", "Clean payments since", "Debts settled or paid", "The explanation matches the dates on the report"] },
+       { "h": "More worrying", "x": "A habit that continues", "tone": "d", "items": ["Late payments scattered over time", "Recent, within the last year or two", "Balances still rising", "Collections left unpaid", "The explanation does not match the report"] }
+      ] },
+    { "t": "callout", "kind": "law", "h": "When the report hurts the applicant", "x": "Under the [[fcra|Fair Credit Reporting Act]], a lender may pull a report only for a permissible purpose, such as an application for credit. If the bank declines or gives worse terms because of what the report shows, it must tell the applicant, name the reporting agency, and explain the right to a free copy and to dispute errors. Reports do contain errors, so take a dispute seriously." },
+    { "t": "callout", "kind": "key", "h": "A score is one of three legs", "x": "The score measures willingness to pay. [[dti|Debt to income]] measures capacity. [[cltv|Combined loan to value]] measures the cushion if both fail. A high score with a 50% debt to income is still a weak loan, and the score cannot see it." },
+    { "t": "steps", "items": [
+      { "h": "Pull a report for every applicant", "x": "Note each score and which one policy says to use." },
+      { "h": "Read the report, not only the number", "x": "Check balances against limits, recent inquiries and any derogatory items." },
+      { "h": "Match the report to the application", "x": "Every debt on the report belongs in debt to income. A debt on the application but not on the report belongs there too." },
+      { "h": "Ask for explanations in writing", "x": "One paragraph from the borrower and one supporting document for each serious item." },
+      { "h": "Place the loan on the grid", "x": "Record the band, the price and any exception with its reason." }
+     ] }
+   ],
+   "terms": ["credit-score", "credit-report", "fcra", "dti", "cltv", "pricing", "adverse-action"],
+   "quiz": [
+    { "q": "Applicant A has a 780 score and 52% debt to income. Applicant B has a 700 score and 30% debt to income. Both have the same combined loan to value. Which statement is right?", "choices": ["A is the stronger applicant because the score is higher", "A's score cannot see the income problem, so capacity is the weak point", "Scores already include debt to income"], "answer": 1, "why": "A score is built from the credit report, which has no income on it. A borrower can pay everything on time today and still be carrying more debt than the income supports." },
+    { "q": "Which change is most likely to raise a score over the next few months?", "choices": ["Paying card balances down well below their limits", "Closing the oldest credit card", "Getting a raise at work"], "answer": 0, "why": "Amounts owed is the second largest driver. Closing an old account shortens history and cuts available credit, which tends to hurt. A raise never reaches the credit report." },
+    { "q": "Two people apply jointly with scores of 735 and 665. On the example grid, priced on the lower score, what rate applies?", "choices": ["8.25%", "8.50%", "9.00%"], "answer": 2, "why": "The lower score, 665, falls in the 660 to 679 band at 9.00%. Pricing on the higher score would give 8.25%, which is why the policy on which score to use matters." },
+    { "q": "A report shows four payments 30 to 90 days late in spring 2023 and nothing since. The borrower says she was in the hospital. What is the best next step?", "choices": ["Decline, because derogatory items are disqualifying", "Ask for a written explanation and a supporting document, then weigh the clean record since", "Ignore the items, because they are old"], "answer": 1, "why": "A single cluster with a cause, followed by years of clean payments, is the less worrying pattern. It still needs to be documented. Ignoring it and declining on sight are both wrong." }
+   ],
+   "practice": "The case file gives {{owners.dana.name|text}} a credit score of {{owners.dana.creditScore|num}} and {{owners.luis.name|text}} a score of {{owners.luis.creditScore|num}}. Place each on the example bands. Then list three facts about each owner's finances that matter to repayment and that no credit score would show.",
+   "deeper": [
+    { "label": "Banking glossary for consumers", "url": "https://www.helpwithmybank.gov/glossary/index-glossary.html", "x": "Look up credit report, credit score and adverse action" }
+   ]
+  },
+  {
+   "id": "m20-l5",
+   "big": "Seven laws shape every consumer loan. Each asks one main thing of the lender: disclose the cost, verify repayment, keep settlement honest, treat applicants alike, handle credit reports properly, report the data, and require flood insurance.",
+   "blocks": [
+    { "t": "p", "x": "Consumer lending law is long, and the people who master it work in compliance. An underwriter does not need to recite it. You need to know which law is speaking at each step of a loan, what it asks of you, and when to stop and call someone. This lesson gives each law one line and one picture. It is a map for a learner, not legal advice. Thresholds in these rules change, so check the current regulation." },
+    { "t": "viz", "kind": "timeline", "title": "Where each law speaks during a loan", "cap": "Every stage has a rule attached. Most problems are missed deadlines, not bad intent",
+      "items": [
+       { "when": "Before applying", "h": "Advertising and inquiries", "x": "Equal Credit Opportunity: do not discourage applicants. Truth in Lending: advertised terms must be accurate", "tone": "n" },
+       { "when": "Application", "h": "Taking the application", "x": "Fair Credit Reporting: a proper purpose to pull the report. Home Mortgage Disclosure: collect the data", "tone": "n" },
+       { "when": "Early disclosures", "h": "Telling the cost", "x": "Truth in Lending and the settlement rules: cost disclosures delivered on time", "tone": "b" },
+       { "when": "Underwriting", "h": "Deciding", "x": "Ability to repay on most closed-end home loans. Flood determination. Appraisal rules", "tone": "a" },
+       { "when": "Decision", "h": "Answering", "x": "Equal Credit Opportunity: notice within 30 days, with reasons if declined", "tone": "c" },
+       { "when": "Closing", "h": "Signing", "x": "Final disclosures. Three business days to cancel on many home-secured loans", "tone": "b" },
+       { "when": "After", "h": "Servicing and reporting", "x": "Accurate reporting to credit bureaus. Flood insurance kept in force. Yearly data filing", "tone": "n" }
+      ] },
+    { "t": "h", "x": "Seven laws, one line each" },
+    { "t": "table", "head": ["Law", "Regulation", "What it asks of a lender"],
+      "rows": [
+       ["Truth in Lending Act", "Z", "Disclose the cost of credit in a standard way, led by the annual percentage rate"],
+       ["Ability to repay rule", "Z", "Before most closed-end home loans, verify and document that the borrower can repay"],
+       ["Real Estate Settlement Procedures Act", "X", "Disclose settlement costs, pay no kickbacks for referrals, handle escrow and servicing by the rules"],
+       ["Equal Credit Opportunity Act", "B", "Do not discriminate on a prohibited basis, and give notice of the decision and the reasons"],
+       ["Fair Credit Reporting Act", "V", "Pull reports only for a proper purpose, tell applicants when a report hurt them, report accurately"],
+       ["Home Mortgage Disclosure Act", "C", "Collect and report data on home loan applications, if the lender is large enough to be covered"],
+       ["Flood Disaster Protection Act", "Agency rules", "Make no loan on a building in a special flood hazard area without flood insurance"]
+      ] },
+    { "t": "h", "x": "Truth in Lending and ability to repay" },
+    { "t": "p", "x": "The [[tila|Truth in Lending Act]] exists so a borrower can compare offers. Its main tool is the [[apr|annual percentage rate]] (APR), which folds the interest rate and most fees into one yearly cost. The law also sets timing: disclosures must arrive early enough to be used. And on many loans secured by a borrower's main home, other than a loan to buy it, the borrower has three business days after closing to cancel. The bank cannot fund until that time has passed." },
+    { "t": "viz", "kind": "bars", "title": "Two offers for the same $80,000, 15 year loan", "fmt": "pct2", "cap": "Example. Loan A has the lower rate and $3,200 of fees. Loan B has $400 of fees. The APR shows B is cheaper",
+      "items": [
+       { "label": "Loan A: interest rate", "v": 0.08, "tone": "n" },
+       { "label": "Loan A: annual percentage rate", "v": 0.0868, "tone": "d" },
+       { "label": "Loan B: interest rate", "v": 0.0825, "tone": "n" },
+       { "label": "Loan B: annual percentage rate", "v": 0.0833, "tone": "a" }
+      ] },
+    { "t": "list", "items": [
+      "Current or reasonably expected income or assets",
+      "Current employment status",
+      "The monthly payment on this loan",
+      "The monthly payment on any loan made at the same time",
+      "Monthly costs tied to the home: taxes, insurance, dues",
+      "Other debts, alimony and child support",
+      "Debt to income ratio or residual income",
+      "Credit history"
+     ] },
+    { "t": "callout", "kind": "law", "h": "The eight factors above", "x": "The [[ability-to-repay|ability to repay rule]] makes a lender consider those eight things, each verified with reasonably reliable third-party records. It applies to closed-end consumer loans secured by a dwelling. A [[heloc|home equity line of credit]], a reverse mortgage and a short bridge loan are outside it. A category called a qualified mortgage gives the lender legal protection when the loan meets set product and pricing standards. Those standards have been revised more than once, so read the current text." },
+    { "t": "p", "x": "The Real Estate Settlement Procedures Act (RESPA) polices what happens around the closing table. Borrowers must be told their settlement costs. Nobody may pay or receive a fee for merely referring settlement business, such as a title company paying a loan officer for sending customers. Escrow accounts for taxes and insurance are limited in size, and servicers must answer borrower complaints on a schedule. Which disclosures a home equity product needs differs between closed-end loans and lines, so the bank's forms system selects them, not the underwriter." },
+    { "t": "h", "x": "Fair treatment: Equal Credit Opportunity" },
+    { "t": "p", "x": "The [[ecoa|Equal Credit Opportunity Act]] and its [[regulation-b|Regulation B]] apply to every kind of credit, business loans included. A lender may not treat an applicant worse because of race, color, religion, national origin, sex, marital status or age, because income comes from public assistance, or because the applicant used a right under consumer credit law. Three parts of the regulation touch an underwriter every week." },
+    { "t": "viz", "kind": "compare", "title": "Regulation B in an underwriter's week", "cap": "As of December 2026. Since July 21, 2026 the regulation has no effects test, but the duty to give specific reasons is unchanged",
+      "cols": [
+       { "h": "Signatures", "x": "Who may be asked to sign", "tone": "a", "items": ["No spouse's signature when the applicant qualifies alone", "Exceptions for jointly owned collateral and community property", "A spouse may sign the document that pledges shared collateral"] },
+       { "h": "Notices", "x": "Telling the applicant the answer", "tone": "b", "items": ["Notice of the decision within 30 days of a complete application", "If declined, the specific reasons or the right to ask for them", "Business applicants have somewhat different notice rules"] },
+       { "h": "Appraisals", "x": "Sharing the valuation", "tone": "c", "items": ["A copy of the appraisal on a first-lien loan secured by a home", "Applies even when the loan has a business purpose"] }
+      ] },
+    { "t": "h", "x": "Credit reports, data and floods" },
+    { "t": "p", "x": "The [[fcra|Fair Credit Reporting Act]] governs the report behind the score. The bank needs a permissible purpose to pull one, and a signed application gives it. When a report leads to a denial or to worse terms, the [[adverse-action|adverse action notice]] must say so and point the applicant to the reporting agency. The bank must also report its own customers' payment histories accurately and investigate disputes." },
+    { "t": "p", "x": "The Home Mortgage Disclosure Act (HMDA) is a data law. Covered lenders record each application for a home-secured loan, including the applicant's race, ethnicity, sex and income, the loan terms and the outcome, and file the data each year. Regulators and the public use it to look for patterns in who gets credit. Whether a bank is covered depends on its size and loan volume, and the thresholds have moved several times." },
+    { "t": "viz", "kind": "flow", "title": "The flood rule in four steps", "cap": "It follows the building, so it applies to business loans as well as consumer loans",
+      "nodes": [
+       { "h": "Determine", "x": "Order a flood determination on the standard federal form for any loan secured by a building", "tone": "n" },
+       { "h": "Notify", "x": "If the building is in a special flood hazard area, tell the borrower in writing before closing", "tone": "c" },
+       { "h": "Insure", "x": "Coverage of at least the loan balance or the program maximum, whichever is less. Qualifying private policies must be accepted", "tone": "b" },
+       { "h": "Keep it in force", "x": "Check again whenever the loan is increased, extended or renewed", "tone": "d" }
+      ] },
+    { "t": "callout", "kind": "law", "h": "Flood, as of December 2026", "x": "Loans of $5,000 or less with a term of one year or less are exempt from the [[flood-insurance|flood insurance]] requirement. The National Flood Insurance Program needs Congress to renew it, and its authorization was set to expire on December 11, 2026. It lapsed in late 2025 and again briefly in February 2026. During a lapse new federal policies cannot be issued, which can stall closings in flood zones. Check the program's status before you schedule one." },
+    { "t": "callout", "kind": "key", "h": "When to stop and call compliance", "x": "The purpose of a loan is unclear. A spouse is being asked to sign. A file has waited three weeks without a decision. The collateral is in a flood zone and the policy is not in hand. A disclosure went out late or with a wrong figure. An applicant disputes a credit report. None of these is yours to solve alone." },
+    { "t": "steps", "items": [
+      { "h": "Identify the product", "x": "Closed-end or open-end, secured by a home or not, consumer or business purpose. That decides which laws apply." },
+      { "h": "Check the clock", "x": "Disclosure deadlines, the 30 day decision notice and any right to cancel all run from fixed dates." },
+      { "h": "Document repayment", "x": "For a covered loan, the file shows each of the eight factors and the record that verified it." },
+      { "h": "Order the flood determination early", "x": "Insurance can take time to place, and the loan cannot close without it." },
+      { "h": "Write reasons you could hand to the applicant", "x": "If you decline, your notes become the reasons in the notice. Make them specific and true." }
+     ] }
+   ],
+   "terms": ["tila", "apr", "ability-to-repay", "ecoa", "regulation-b", "adverse-action", "fcra", "flood-insurance", "flood-zone", "heloc"],
+   "quiz": [
+    { "q": "A bank declines a home equity application because the credit report shows recent collections. Which laws shape the notice the applicant receives?", "choices": ["Only the Truth in Lending Act", "Equal Credit Opportunity for the decision and reasons, and Fair Credit Reporting for naming the reporting agency", "The Home Mortgage Disclosure Act"], "answer": 1, "why": "Regulation B requires notice of the decision and the specific reasons. Because a credit report drove the decision, the Fair Credit Reporting Act adds the agency's name and the applicant's right to a copy. Truth in Lending is about cost disclosures." },
+    { "q": "A married applicant qualifies for an unsecured loan on her own income and credit. The loan officer asks her husband to co-sign because it is branch habit. What is the problem?", "choices": ["Nothing. More signatures are always safer", "Truth in Lending forbids co-signers", "Regulation B bars requiring a spouse's signature when the applicant qualifies alone"], "answer": 2, "why": "The spousal signature rule exists for exactly this case. With no joint collateral and an applicant who qualifies individually, asking for the spouse is a violation, however well meant." },
+    { "q": "A borrower can choose a $60,000 closed-end second mortgage or a $60,000 home equity line. Which is covered by the ability to repay rule?", "choices": ["The closed-end second mortgage only", "The line of credit only", "Neither, because both are second liens"], "answer": 0, "why": "The rule covers closed-end consumer loans secured by a dwelling and leaves lines of credit outside. Lien position does not matter. Banks still test repayment on lines as a matter of sound practice." },
+    { "q": "A bank renews a $40,000 business loan secured by a shop building in a special flood hazard area. Is flood insurance required?", "choices": ["No, the rule covers only consumer loans", "No, renewals are exempt", "Yes, the rule follows the building and applies at renewal"], "answer": 2, "why": "A bank may not make, increase, extend or renew a loan secured by a building in a flood hazard area without coverage. The only size exemption is for loans of $5,000 or less with a term of a year or less." },
+    { "q": "Loan A carries 8.00% with $3,200 of fees. Loan B carries 8.25% with $400 of fees. Both are $80,000 over 15 years. Why does the law make lenders quote an APR?", "choices": ["So the borrower can see that B, at 8.33%, costs less than A, at 8.68%", "So the lender can charge more fees", "Because the interest rate is not allowed to be disclosed"], "answer": 0, "why": "The APR folds fees into the yearly cost. Comparing interest rates alone would send the borrower to the more expensive loan." }
+   ],
+   "practice": "Take the Varga home equity line from lesson 3 and write a one-page compliance timeline. For application, disclosure, underwriting, decision and closing, name the law that speaks and what the file must show. Mark the two points where you would call compliance before going further.",
+   "deeper": [
+    { "label": "Regulation B, rules on signatures", "url": "https://www.ecfr.gov/current/title-12/section-1002.7", "x": "The spousal signature rule and its exceptions" },
+    { "label": "Regulation B, notifications", "url": "https://www.ecfr.gov/current/title-12/section-1002.9", "x": "Timing and content of the decision notice" },
+    { "label": "Flood insurance rule", "url": "https://www.ecfr.gov/current/title-12/section-339.3", "x": "The requirement in a few paragraphs" }
+   ]
+  },
+  {
+   "id": "m20-l6",
+   "big": "Outside the home, consumer loans are sorted by what backs them: a car that loses value, a deposit that does not, or only the borrower's promise. The weaker the collateral, the more score and income must carry.",
+   "blocks": [
+    { "t": "p", "x": "Home equity is one branch of consumer lending. The others are smaller per loan and faster to decide: car loans, personal loans with and without collateral, and a group that looks like consumer credit but is not, loans to individuals for a business or investment purpose. The same three measures apply to all of them: willingness (score), capacity (debt to income) and cushion (collateral). What changes is which one carries the weight." },
+    { "t": "viz", "kind": "compare", "title": "Four consumer loans, by what backs them", "cap": "Read across: as the collateral weakens, the rate rises and the term shortens",
+      "cols": [
+       { "h": "Secured personal loan", "x": "Backed by a deposit or securities", "tone": "a", "items": ["Collateral is easy to value and to reach", "Lowest rates in consumer lending", "Securities need a margin for price swings"] },
+       { "h": "Auto loan", "x": "Backed by the vehicle", "tone": "b", "items": ["Lien noted on the title", "Terms often 5 to 7 years", "Collateral loses value every year"] },
+       { "h": "Unsecured personal loan", "x": "Backed by nothing", "tone": "d", "items": ["Smaller amounts and shorter terms", "Higher rates", "Score and income carry everything"] },
+       { "h": "Credit card or overdraft line", "x": "Unsecured and revolving", "tone": "n", "items": ["Limit set by score and income", "Small minimum payment", "Balances can sit for years"] }
+      ] },
+    { "t": "h", "x": "Auto loans" },
+    { "t": "p", "x": "A car loan is secured by a [[lien]] noted on the vehicle's title. The [[collateral]] is easy to find and sell, but it loses value from the day it leaves the lot, and a long loan pays down slowly at first. For a stretch the borrower often owes more than the car is worth. If the car is wrecked or the borrower stops paying in that stretch, the bank takes a loss even after selling the car." },
+    { "t": "viz", "kind": "line", "title": "Loan balance against car value", "fmt": "usd", "xname": "Time since purchase", "zero": true, "cap": "Example: a $36,000 car, $38,000 financed over 84 months at 8%. The loan stays above the car's value for four years",
+      "x": ["New", "Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6", "Year 7"],
+      "series": [
+       { "name": "Loan balance", "tone": "a", "vals": [38000, 33780, 29210, 24261, 18901, 13096, 6809, 0] },
+       { "name": "Car value", "tone": "b", "vals": [36000, 28800, 24480, 20808, 17687, 15034, 12779, 10862] }
+      ] },
+    { "t": "calc", "title": "An auto loan in three numbers", "x": "Example: taxes, fees and an old loan balance are rolled into the new loan",
+      "inputs": [
+       { "id": "price", "label": "Vehicle price", "v": 36000, "fmt": "usd" },
+       { "id": "loan", "label": "Amount financed", "v": 38000, "fmt": "usd", "min": 20000, "max": 45000, "step": 500, "hint": "A down payment pulls this below the price" },
+       { "id": "rate", "label": "Rate", "v": 0.08, "fmt": "pct2" },
+       { "id": "months", "label": "Term in months", "v": 84, "fmt": "mos", "min": 36, "max": 84, "step": 12 },
+       { "id": "income", "label": "Gross monthly income", "v": 6500, "fmt": "usd" }
+      ],
+      "outs": [
+       { "label": "Loan to value at the start", "f": "loan / price", "fmt": "pct", "key": true, "expect": 1.0556 },
+       { "id": "pay", "label": "Monthly payment", "f": "pmt(rate, 12, months, loan)", "fmt": "usd2", "expect": 592.28 },
+       { "label": "Payment as a share of income", "f": "pay / income", "fmt": "pct", "expect": 0.0911 },
+       { "label": "Balance after three years", "f": "bal(rate, 12, months, loan, 36)", "fmt": "usd", "expect": 24261 }
+      ] },
+    { "t": "p", "x": "Three levers control this risk: a down payment, a shorter term, and a limit on [[ltv|loan to value]] at the start. Banks also cap the car payment as a share of income, separate from total debt to income. The policy numbers vary. The pattern does not: the longer the term and the smaller the down payment, the longer the borrower owes more than the car is worth." },
+    { "t": "h", "x": "Personal loans, secured and unsecured" },
+    { "t": "p", "x": "An unsecured personal loan has no collateral at all. If the borrower stops paying, the bank can report it, sue and collect on a judgment, which is slow and uncertain. So these loans are small, short and expensive, and approval leans on [[credit-score|score]] and [[dti|debt to income]]. Ask what the money is for. Consolidating card debt can help a borrower, but only if the cards are not run up again. Many banks pay the card issuers directly for that reason." },
+    { "t": "p", "x": "A secured personal loan flips the picture. A loan against the borrower's own savings account or certificate of deposit at the bank is nearly riskless: the bank holds the collateral and can apply it the day a payment is missed. Loans against stocks and bonds are similar, but prices move, so the bank lends only part of the value and can call for more collateral if prices fall. Loans made to buy securities carry their own federal margin rules. Ask compliance before making one." },
+    { "t": "viz", "kind": "bars", "title": "What a bank might lend against $100,000 of collateral", "fmt": "usd", "cap": "Example advance rates. Each bank sets its own, and the order matters more than the numbers",
+      "items": [
+       { "label": "Certificate of deposit at the bank", "v": 95000, "tone": "a" },
+       { "label": "Government bonds", "v": 85000, "tone": "a" },
+       { "label": "A diversified stock portfolio", "v": 65000, "tone": "c" },
+       { "label": "A single stock", "v": 50000, "tone": "d" }
+      ] },
+    { "t": "h", "x": "Loans to individuals for business or investment" },
+    { "t": "p", "x": "Some requests arrive at the consumer desk and do not belong there. A contractor wants a personal loan for a work truck. A teacher wants to buy a rental house. The borrower is a person, but the purpose is business, so consumer scorecards stop fitting. Repayment depends on the truck earning money or the house staying rented. That takes commercial underwriting: tax returns, a schedule of what the person owns and owes, and a look at the cash the venture produces." },
+    { "t": "viz", "kind": "tree", "title": "Where an individual's request should go", "cap": "The borrower is a person in every branch. The purpose picks the desk",
+      "root": { "h": "An individual applies for a loan", "tone": "n", "kids": [
+        { "edge": "Personal, family or household use", "h": "Consumer process", "x": "Scorecard, disclosures, standard pricing", "tone": "b" },
+        { "edge": "Work vehicle, tools, a side business", "h": "Small business process", "x": "Business purpose. Read Schedule C income and the asset's earning power", "tone": "a" },
+        { "edge": "Rental real estate", "h": "Commercial real estate process", "x": "Business purpose. Underwrite the rent and the owner's global cash flow", "tone": "c" },
+        { "edge": "Securities or another investment", "h": "Ask compliance first", "x": "Purpose and margin rules need a ruling before the file moves", "tone": "d" }
+       ] } },
+    { "t": "callout", "kind": "job", "h": "The handoff", "x": "An individual with four rental houses is the usual example. Each house may have started as a consumer mortgage. By the fourth, the person is running a small real estate business, and the bank should look at all four together with a [[global-cash-flow|global cash flow]]. The lesson on real estate investors in the specialty lending module works that example in full." },
+    { "t": "steps", "items": [
+      { "h": "Name the collateral and how fast it loses value", "x": "A deposit holds its value, a stock moves, a car only falls." },
+      { "h": "Fit the amount and term to the collateral", "x": "The loan should fall at least as fast as the thing securing it." },
+      { "h": "Check score and debt to income against the grid", "x": "Each product has its own bands. Unsecured loans have the tightest." },
+      { "h": "Confirm the purpose", "x": "If the money is for a business or a rental property, move the file to the desk that underwrites those." }
+     ] }
+   ],
+   "terms": ["lien", "collateral", "ltv", "credit-score", "dti", "advance-rate", "global-cash-flow"],
+   "quiz": [
+    { "q": "A borrower financed $33,000 on a $30,000 car. A year later the balance is $29,000 and the car is worth $24,000. The bank repossesses, sells for $24,000 and spends $2,000 doing it. What is the loss?", "choices": ["$5,000", "$7,000", "$3,000"], "answer": 1, "why": "The sale nets $22,000 after costs against $29,000 owed, a $7,000 loss. The $5,000 answer forgets the cost of repossessing and selling." },
+    { "q": "Which of these loans gives the bank the strongest cushion?", "choices": ["A $20,000 unsecured loan to a borrower with an 800 score", "A $20,000 loan secured by a $22,000 certificate of deposit held at the bank", "A $20,000 loan on a new $21,000 car"], "answer": 1, "why": "The deposit does not lose value and the bank already holds it. A high score lowers the chance of default but leaves nothing to collect from. The car is worth less than the loan within months." },
+    { "q": "A nurse applies for a $250,000 personal loan to buy a rental house she will not live in. Where does the request belong?", "choices": ["Commercial real estate underwriting, because the purpose is business", "The consumer scorecard, because she is an individual", "It cannot be made at all"], "answer": 0, "why": "Rental property the borrower will not occupy is a business purpose. Repayment depends on rent, so the file needs the property's income and her global cash flow, not a consumer grid." },
+    { "q": "A borrower wants an 84 month car loan with nothing down. What is the bank's main concern?", "choices": ["The payment will be too high", "The interest rate cannot be fixed", "The borrower will owe more than the car is worth for years"], "answer": 2, "why": "A long term lowers the payment, which is why borrowers ask for it. The cost is slow paydown against a fast-falling value, so a default in the early years leaves a loss after the car is sold." }
+   ],
+   "practice": "Take a car whose price you know. Build a table of loan balance and car value for a 72 month loan at 8% with nothing down, using a 20% drop in value in year one and 15% a year after that. In which year does the balance fall below the value? Repeat with 15% down and compare.",
+   "deeper": [
+    { "label": "Banking glossary for consumers", "url": "https://www.helpwithmybank.gov/glossary/index-glossary.html", "x": "Plain definitions of secured, unsecured and revolving credit" }
+   ]
+  }
+ ]
+}

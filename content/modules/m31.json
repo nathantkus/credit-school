@@ -1,0 +1,2879 @@
+{
+ "id": "m31",
+ "viz": {
+  "kind": "matrix",
+  "title": "Which rule bites which loan",
+  "cap": "Read across a row to see where a rule applies. Every loan meets at least three of them",
+  "corner": "Rule",
+  "xs": [
+   "Business loan, no real estate",
+   "Owner-occupied real estate",
+   "Investor real estate",
+   "Construction"
+  ],
+  "ys": [
+   "Supervisory loan to value limit",
+   "Appraisal or evaluation",
+   "Real estate concentration screens",
+   "Legal lending limit",
+   "Fair lending and notices",
+   "Flood determination",
+   "High volatility capital weight"
+  ],
+  "cells": [
+   [
+    {
+     "x": "No",
+     "tone": "n"
+    },
+    {
+     "x": "85%",
+     "tone": "a"
+    },
+    {
+     "x": "85%",
+     "tone": "a"
+    },
+    {
+     "x": "65% to 85% by type",
+     "tone": "a"
+    }
+   ],
+   [
+    {
+     "x": "No",
+     "tone": "n"
+    },
+    {
+     "x": "Evaluation up to $1,000,000",
+     "tone": "c"
+    },
+    {
+     "x": "Appraisal above $500,000",
+     "tone": "a"
+    },
+    {
+     "x": "Appraisal above $500,000",
+     "tone": "a"
+    }
+   ],
+   [
+    {
+     "x": "No",
+     "tone": "n"
+    },
+    {
+     "x": "Left out of both screens",
+     "tone": "n"
+    },
+    {
+     "x": "Counts toward 300%",
+     "tone": "a"
+    },
+    {
+     "x": "Counts toward 100% and 300%",
+     "tone": "a"
+    }
+   ],
+   [
+    {
+     "x": "Yes",
+     "tone": "a"
+    },
+    {
+     "x": "Yes",
+     "tone": "a"
+    },
+    {
+     "x": "Yes",
+     "tone": "a"
+    },
+    {
+     "x": "Yes",
+     "tone": "a"
+    }
+   ],
+   [
+    {
+     "x": "Yes",
+     "tone": "a"
+    },
+    {
+     "x": "Yes",
+     "tone": "a"
+    },
+    {
+     "x": "Yes",
+     "tone": "a"
+    },
+    {
+     "x": "Yes",
+     "tone": "a"
+    }
+   ],
+   [
+    {
+     "x": "No",
+     "tone": "n"
+    },
+    {
+     "x": "Each building",
+     "tone": "a"
+    },
+    {
+     "x": "Each building",
+     "tone": "a"
+    },
+    {
+     "x": "Each building",
+     "tone": "a"
+    }
+   ],
+   [
+    {
+     "x": "No",
+     "tone": "n"
+    },
+    {
+     "x": "No",
+     "tone": "n"
+    },
+    {
+     "x": "No, if existing and earning income",
+     "tone": "n"
+    },
+    {
+     "x": "150% unless 15% equity is in",
+     "tone": "c"
+    }
+   ]
+  ]
+ },
+ "lessons": [
+  {
+   "id": "m31-l1",
+   "big": "Every bank answers to a government supervisor that visits on a set cycle, grades the bank on six components and reads a sample of credit files. Your memo is written for the approver and, later, for the examiner.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A bank lends other people's deposits, and the government insures most of those deposits. In return the bank accepts a supervisor: an agency that writes rules, visits in person and grades what it finds. Which agency depends on the bank's charter, the license that lets it operate. Knowing who supervises your client bank tells you whose handbook its [[credit-policy|credit policy]] follows."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Who supervises which kind of institution",
+     "cap": "A state bank has two supervisors, one state and one federal, which often alternate or share exams",
+     "nodes": [
+      {
+       "id": "occ",
+       "h": "OCC",
+       "x": "Office of the Comptroller of the Currency",
+       "col": 1,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "fed",
+       "h": "Federal Reserve",
+       "x": "Also supervises bank holding companies",
+       "col": 2,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "fdic",
+       "h": "FDIC",
+       "x": "Also insures deposits at every bank",
+       "col": 3,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "ncua",
+       "h": "NCUA",
+       "x": "National Credit Union Administration",
+       "col": 4,
+       "row": 1,
+       "tone": "b"
+      },
+      {
+       "id": "nb",
+       "h": "National bank",
+       "x": "Federal charter",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "smb",
+       "h": "State member bank",
+       "x": "State charter, joined the Federal Reserve System",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "snb",
+       "h": "State nonmember bank",
+       "x": "State charter, did not join",
+       "col": 3,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "cu",
+       "h": "Credit union",
+       "x": "Federally insured, owned by its members",
+       "col": 4,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "state",
+       "h": "State banking department",
+       "x": "Charters state banks and examines them too",
+       "col": 2,
+       "row": 3,
+       "tone": "c"
+      }
+     ],
+     "edges": [
+      {
+       "from": "occ",
+       "to": "nb",
+       "label": "charters, examines"
+      },
+      {
+       "from": "fed",
+       "to": "smb",
+       "label": "examines"
+      },
+      {
+       "from": "fdic",
+       "to": "snb",
+       "label": "examines"
+      },
+      {
+       "from": "ncua",
+       "to": "cu",
+       "label": "insures, examines"
+      },
+      {
+       "from": "state",
+       "to": "smb",
+       "label": "charters"
+      },
+      {
+       "from": "state",
+       "to": "snb",
+       "label": "charters"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The three federal bank agencies, the [[occ|OCC]], the [[fdic|FDIC]] and the [[federal-reserve|Federal Reserve]], issue most credit guidance jointly, so the rules in this module read almost the same at any bank. Differences show up at the edges. As of December 2026, for example, the OCC and FDIC have withdrawn from the 2013 guidance on leveraged lending and the Federal Reserve has not. Credit unions follow the NCUA's separate rulebook."
+    },
+    {
+     "t": "h",
+     "x": "The exam cycle"
+    },
+    {
+     "t": "p",
+     "x": "Examiners review each bank on a schedule set by law: a full [[safety-and-soundness|safety and soundness]] exam every 12 months. Smaller, well-rated banks earn a longer cycle of 18 months. Since September 14, 2026 that longer cycle covers well-rated banks with under $6 billion in assets, up from $3 billion. Between exams the agency watches the quarterly [[call-report|call report]]."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "One exam, from first letter to follow-up",
+     "cap": "The loan sample is where your work gets read",
+     "center": "Every 12 or 18 months",
+     "nodes": [
+      {
+       "h": "Request list",
+       "x": "Policies, reports and a list of every loan"
+      },
+      {
+       "h": "Loan sample",
+       "x": "Large, new, insider, past due and criticized loans"
+      },
+      {
+       "h": "File review",
+       "x": "Each sampled file read against policy"
+      },
+      {
+       "h": "Discussion",
+       "x": "Examiners and lenders debate each downgrade"
+      },
+      {
+       "h": "Report",
+       "x": "Ratings and required fixes go to the board"
+      },
+      {
+       "h": "Follow-up",
+       "x": "Bank corrects, next exam checks"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "CAMELS: the bank's own report card"
+    },
+    {
+     "t": "p",
+     "x": "The exam ends in a [[camels|CAMELS rating]]: six components, each graded 1 (best) to 5 (worst), and one composite grade. The grade is confidential. A weak one brings more frequent exams, limits on growth and formal orders to fix what was found."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "The six components",
+     "cap": "Credit files feed asset quality directly, and weak files count against management too",
+     "layers": [
+      {
+       "h": "Capital",
+       "x": "The cushion against losses",
+       "tone": "n"
+      },
+      {
+       "h": "Asset quality",
+       "x": "Mostly the loan book: classified loans, underwriting and credit administration",
+       "tone": "a"
+      },
+      {
+       "h": "Management",
+       "x": "How well the board and officers identify and control risk",
+       "tone": "n"
+      },
+      {
+       "h": "Earnings",
+       "x": "Enough profit to absorb losses and build capital",
+       "tone": "n"
+      },
+      {
+       "h": "Liquidity",
+       "x": "Cash and funding to meet withdrawals and loan draws",
+       "tone": "n"
+      },
+      {
+       "h": "Sensitivity to market risk",
+       "x": "Mostly what a change in interest rates does to the bank",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "What changed in 2026",
+     "x": "The agencies revised the rating system on December 4, 2026. The six components and the 1 to 5 scale stay. Management no longer carries special weight in the composite, reputation risk is removed, and ratings are tied to material financial risk. No start date had been stated as of December 2026. Separately, since November 2, 2026 a rule for OCC and FDIC banks defines an unsafe or unsound practice as one contrary to prudent operation that is likely to materially harm the bank's financial condition, or already has."
+    },
+    {
+     "t": "h",
+     "x": "What examiners read in a credit file"
+    },
+    {
+     "t": "p",
+     "x": "Examiners do not re-underwrite every loan. They pull a sample and ask of each file: did the bank understand the risk when it lent, and does it understand the risk now? They answer from the file alone. If the reasoning is not written down, it did not happen. When they disagree with the bank's [[risk-rating|risk rating]] they assign their own, and a run of downgrades to [[classified|classified]] grades lowers the asset quality component."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A credit file through an examiner's eyes",
+     "cap": "Two highlighted lines cause the most findings: exceptions nobody named and ratings nobody revisited",
+     "doc": "Commercial credit file",
+     "sub": "What the examiner looks for on each page",
+     "rows": [
+      {
+       "sec": "Approval"
+      },
+      {
+       "label": "Credit memo",
+       "note": "Is the primary source of repayment named and tested with numbers"
+      },
+      {
+       "label": "Approval record",
+       "note": "Signed before funding by people with enough authority"
+      },
+      {
+       "label": "Policy exceptions",
+       "note": "Each one named, justified and approved, not discovered later",
+       "hl": true
+      },
+      {
+       "sec": "Analysis"
+      },
+      {
+       "label": "Financial statements and spread",
+       "note": "Current, complete and from the sources the policy requires"
+      },
+      {
+       "label": "Global cash flow",
+       "note": "Guarantors' other debts counted, no income counted twice"
+      },
+      {
+       "label": "Collateral value",
+       "note": "Appraisal or evaluation on file, reviewed and still valid"
+      },
+      {
+       "sec": "After closing"
+      },
+      {
+       "label": "Risk rating",
+       "note": "Does the grade match the facts today, with the reason written down",
+       "hl": true
+      },
+      {
+       "label": "Covenant tests and annual reviews",
+       "note": "Done on time, breaches waived in writing or acted on"
+      },
+      {
+       "label": "Lien and insurance documents",
+       "note": "Filed, recorded and not lapsed"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "For an outside analyst",
+     "x": "Your memo may be read years later by an examiner who never met the borrower. Cite the source and period for every figure, state each exception plainly, and write the rating reasons in full sentences. A file that explains itself protects the bank's asset quality grade."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Find the charter and the regulator",
+       "x": "The FDIC's public bank lookup shows both, along with total assets. That tells you which exam manual the bank lives by."
+      },
+      {
+       "h": "Read the bank's credit policy before the first file",
+       "x": "Minimum coverage, maximum loan to value, required statements and the rating scale all come from it."
+      },
+      {
+       "h": "Ask what reviewers have criticized",
+       "x": "The exam report itself is confidential and is not shared with vendors. The bank can still tell you which practices it wants tightened."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "occ",
+    "fdic",
+    "federal-reserve",
+    "camels",
+    "safety-and-soundness",
+    "call-report",
+    "risk-rating",
+    "classified",
+    "credit-policy"
+   ],
+   "quiz": [
+    {
+     "q": "A state-chartered bank that is not a member of the Federal Reserve System is making your client's loan. Which agencies examine it?",
+     "choices": [
+      "Its state banking department and the FDIC",
+      "The OCC alone",
+      "The Federal Reserve and the NCUA"
+     ],
+     "answer": 0,
+     "why": "A state nonmember bank is chartered by its state and has the FDIC as its federal supervisor. The OCC answer is tempting because it is the best-known bank regulator, but it supervises national banks only."
+    },
+    {
+     "q": "A well-rated bank has $4.5 billion in assets in December 2026. How often is a full exam due?",
+     "choices": [
+      "Every 12 months",
+      "Every 18 months",
+      "Every 24 months"
+     ],
+     "answer": 1,
+     "why": "Since September 14, 2026 the 18 month cycle covers well-rated banks under $6 billion. Twelve months would have been right under the old $3 billion line."
+    },
+    {
+     "q": "An examiner samples a loan. Coverage was strong at approval and payments are current, but the file holds no financial statements for the last two years and the rating was never revisited. What is the most likely result?",
+     "choices": [
+      "No finding, because the loan pays on time",
+      "An automatic Loss classification",
+      "A credit administration criticism and a possible downgrade"
+     ],
+     "answer": 2,
+     "why": "The bank cannot show that it knows the borrower's condition today, so the examiner cannot confirm the grade. Paying on time is evidence, but it does not replace current analysis."
+    },
+    {
+     "q": "A lender tells you the borrower's weak 2025 was caused by a one-time flood and asks you to leave the explanation out of the memo because everyone at the bank knows. What do you do?",
+     "choices": [
+      "Leave it out to keep the memo short",
+      "Write the cause, the evidence for it and its effect on coverage",
+      "Raise the proposed rating to offset the weak year"
+     ],
+     "answer": 1,
+     "why": "The examiner and next year's reviewer were not in the room. What is not in the file does not exist for them, so the cause and its support belong in writing."
+    }
+   ],
+   "practice": "Look up one bank you know on the [FDIC BankFind site](https://banks.data.fdic.gov/bankfind-suite/). Write down its charter type, its primary federal regulator and its total assets. Then say whether it would be on a 12 or an 18 month exam cycle if it is well rated.",
+   "deeper": [
+    {
+     "label": "FDIC Risk Management Manual of Examination Policies",
+     "url": "https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/",
+     "x": "Section 3.2, Loans, is what an examiner has open while reading a credit file"
+    },
+    {
+     "label": "Federal Reserve release on the revised rating system",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261204a.htm",
+     "x": "The December 4, 2026 revision of the CAMELS system"
+    }
+   ]
+  },
+  {
+   "id": "m31-l2",
+   "big": "Regulators cap how much a bank should lend against each kind of real estate, from 65% on raw land to 85% on finished buildings, and they watch how much of the bank's capital is tied up in commercial property.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Loans on real estate are the largest part of most community banks' loan books, and falling property values have been behind many bank failures. So the agencies require every bank to adopt a written real estate lending policy, and they publish guidelines for what it must hold. Two parts reach your desk: [[supervisory-ltv|supervisory loan to value limits]] for single loans, and [[cre-concentration|concentration]] screens for the whole portfolio."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Supervisory loan to value limits",
+     "fmt": "pct0",
+     "cap": "The less finished the property, the less a bank should lend against it",
+     "items": [
+      {
+       "label": "Raw land",
+       "v": 0.65,
+       "tone": "d"
+      },
+      {
+       "label": "Land development",
+       "v": 0.75,
+       "tone": "c"
+      },
+      {
+       "label": "Construction: commercial, multifamily, other nonresidential",
+       "v": 0.8,
+       "tone": "b"
+      },
+      {
+       "label": "Construction: 1 to 4 family homes",
+       "v": 0.85,
+       "tone": "b"
+      },
+      {
+       "label": "Improved property",
+       "v": 0.85,
+       "tone": "a"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Improved property means a finished building: the plant, the apartment house, the strip center. Owner-occupied homes have no limit, but a loan at 90% or more should carry extra support such as mortgage insurance. The limits are ceilings for the bank's policy, not targets. Most banks set their own lower, and 75% or 80% is a common policy maximum for commercial buildings. On a purchase, value means the lower of the price paid or the appraised value."
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "Larkfield's building against both limits",
+     "cap": "The $1,600,000 request on a $2,650,000 appraisal sits well inside the case bank's 75% policy",
+     "min": 0,
+     "max": 1,
+     "fmt": "pct0",
+     "zones": [
+      {
+       "to": 0.75,
+       "label": "Within a 75% bank policy",
+       "tone": "good"
+      },
+      {
+       "to": 0.85,
+       "label": "Policy exception, inside the supervisory limit",
+       "tone": "warn"
+      },
+      {
+       "to": 1,
+       "label": "Above the supervisory limit",
+       "tone": "bad"
+      }
+     ],
+     "marks": [
+      {
+       "v": 0.6038,
+       "label": "Larkfield request"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Loans above the limits"
+    },
+    {
+     "t": "p",
+     "x": "A bank may make a loan above a supervisory limit when the credit deserves it. But it must flag the loan in its records, report the total to its board at least quarterly, and keep the total inside two baskets measured against [[capital]]: all such loans within 100% of total capital, and the part that is not 1 to 4 family residential within 30%. The FDIC measures both against tier 1 capital plus the [[allowance|allowance for credit losses]]."
+    },
+    {
+     "t": "calc",
+     "title": "Is the basket full?",
+     "x": "Example bank with $80,000,000 of capital for this test",
+     "inputs": [
+      {
+       "id": "cap",
+       "label": "Capital base",
+       "v": 80000000,
+       "fmt": "usd",
+       "min": 20000000,
+       "max": 200000000,
+       "step": 5000000
+      },
+      {
+       "id": "comm",
+       "label": "Above-limit loans, commercial and other",
+       "v": 15000000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 60000000,
+       "step": 1000000
+      },
+      {
+       "id": "resi",
+       "label": "Above-limit loans, 1 to 4 family",
+       "v": 20000000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 100000000,
+       "step": 1000000
+      }
+     ],
+     "outs": [
+      {
+       "label": "Commercial and other, share of capital",
+       "f": "comm / cap",
+       "fmt": "pct",
+       "expect": 0.1875,
+       "test": {
+        "op": "<=",
+        "v": 0.3,
+        "pass": "Inside the 30% basket",
+        "fail": "Over the 30% basket"
+       }
+      },
+      {
+       "label": "All above-limit loans, share of capital",
+       "f": "(comm + resi) / cap",
+       "fmt": "pct",
+       "expect": 0.4375,
+       "test": {
+        "op": "<=",
+        "v": 1,
+        "pass": "Inside the 100% basket",
+        "fail": "Over the 100% basket"
+       }
+      },
+      {
+       "label": "Room left for commercial loans above the limits",
+       "f": "cap * 0.3 - comm",
+       "fmt": "usd",
+       "key": true,
+       "expect": 9000000
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "When your file is above a limit",
+     "x": "Say so in the memo. Give the loan to value, the limit, and why the loan still makes sense: strong coverage, extra collateral, a short path to paying down. The bank adds it to the quarterly board report. An above-limit loan that an examiner finds unreported is a far worse finding than the exception itself."
+    },
+    {
+     "t": "h",
+     "x": "The concentration screens"
+    },
+    {
+     "t": "p",
+     "x": "The second part looks at the portfolio. Guidance from 2006, still in force as of December 2026, gives examiners two screens for spotting banks with heavy commercial real estate exposure. They are screens, not limits. A bank over a screen is not breaking a rule. It is expected to prove that its risk management matches its exposure."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "The two screens",
+     "cap": "Owner-occupied buildings are left out, because the business repays those loans and not the rent",
+     "items": [
+      {
+       "v": "100%",
+       "label": "Construction, land development and land loans",
+       "note": "As a share of tier 1 capital plus the allowance",
+       "tone": "c"
+      },
+      {
+       "v": "300%",
+       "label": "All non-owner-occupied commercial real estate",
+       "note": "And the total grew 50% or more in the last 36 months",
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Run the screens",
+     "x": "Example bank, same $80,000,000 capital base",
+     "inputs": [
+      {
+       "id": "base",
+       "label": "Tier 1 capital plus allowance",
+       "v": 80000000,
+       "fmt": "usd"
+      },
+      {
+       "id": "cld",
+       "label": "Construction and land loans",
+       "v": 60000000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 160000000,
+       "step": 5000000
+      },
+      {
+       "id": "cre",
+       "label": "Non-owner-occupied commercial real estate today",
+       "v": 256000000,
+       "fmt": "usd",
+       "min": 80000000,
+       "max": 400000000,
+       "step": 8000000
+      },
+      {
+       "id": "old",
+       "label": "The same total 36 months ago",
+       "v": 160000000,
+       "fmt": "usd",
+       "min": 80000000,
+       "max": 400000000,
+       "step": 8000000
+      }
+     ],
+     "outs": [
+      {
+       "label": "Construction and land to capital",
+       "f": "cld / base",
+       "fmt": "pct0",
+       "expect": 0.75,
+       "test": {
+        "op": "<",
+        "v": 1,
+        "pass": "Under the first screen",
+        "fail": "At or over the first screen"
+       }
+      },
+      {
+       "label": "Commercial real estate to capital",
+       "f": "cre / base",
+       "fmt": "pct0",
+       "key": true,
+       "expect": 3.2,
+       "test": {
+        "op": "<",
+        "v": 3,
+        "pass": "Under 300%",
+        "fail": "At or over 300%: now check growth"
+       }
+      },
+      {
+       "label": "Growth over 36 months",
+       "f": "cre / old - 1",
+       "fmt": "pct0",
+       "expect": 0.6,
+       "test": {
+        "op": "<",
+        "v": 0.5,
+        "pass": "Growth under 50%",
+        "fail": "Growth of 50% or more"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "This bank trips the second screen: 320% of capital and 60% growth. Examiners will expect board-approved limits by property type, stress tests of the portfolio, market analysis and strong credit review. For you the effect is practical. A bank near a screen often tightens its underwriting of [[investor-real-estate|investor property]], prices it higher, or prefers owner-occupied deals. Larkfield's building is leased to the owners' own company, so it counts as [[owner-occupied]] and stays outside the 300% screen."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Three places analysts slip",
+     "x": "Using the purchase contract's price when the appraisal came in lower. Applying the 85% improved property limit to a building still under construction, where 80% applies. Calling a property owner-occupied when most of its rent comes from unrelated tenants."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Name the property stage",
+       "x": "Raw land, development, construction or improved. The stage sets the limit."
+      },
+      {
+       "h": "Compute loan to value on the right value",
+       "x": "The current [[appraisal]] or evaluation, or the price if that is lower on a purchase."
+      },
+      {
+       "h": "Compare with policy, then with the supervisory limit",
+       "x": "Over policy is a [[policy-exception|policy exception]]. Over the supervisory limit also goes in the board report."
+      },
+      {
+       "h": "Tag the loan for concentration reporting",
+       "x": "Owner-occupied or not, and the property type, so the bank can count it correctly."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "supervisory-ltv",
+    "cre-concentration",
+    "ltv",
+    "capital",
+    "allowance",
+    "owner-occupied",
+    "investor-real-estate",
+    "policy-exception",
+    "appraisal"
+   ],
+   "quiz": [
+    {
+     "q": "A bank is asked for $1,300,000 to buy land and develop it into finished lots. The value as developed is $1,600,000. Is the loan within the supervisory limit?",
+     "choices": [
+      "Yes, 81% is under 85%",
+      "No, 81% is over the 75% limit for land development",
+      "Yes, land loans have no limit"
+     ],
+     "answer": 1,
+     "why": "$1,300,000 divided by $1,600,000 is 81%. Land development carries a 75% limit. The 85% figure applies to finished buildings, which this is not."
+    },
+    {
+     "q": "A bank has $50,000,000 of capital for this test and already holds $13,000,000 of commercial loans above the supervisory limits. How much more above-limit commercial lending fits in the 30% basket?",
+     "choices": [
+      "$2,000,000",
+      "$37,000,000",
+      "$15,000,000",
+      "Nothing"
+     ],
+     "answer": 0,
+     "why": "30% of $50,000,000 is $15,000,000, and $13,000,000 is used, so $2,000,000 is left. $37,000,000 is the room in the 100% basket, which is not the one that binds for commercial loans."
+    },
+    {
+     "q": "A bank's non-owner-occupied commercial real estate equals 310% of its capital base and grew 20% in the last 36 months. What does the 2006 guidance say?",
+     "choices": [
+      "The bank must stop making real estate loans",
+      "The second screen is not met, because growth is under 50%",
+      "The bank has broken a legal limit"
+     ],
+     "answer": 1,
+     "why": "The second screen needs both 300% and 50% growth. Even when both are met the result is closer supervision of risk management, not a ban, because the screens are not limits."
+    },
+    {
+     "q": "The owners of a machine shop hold their building in a separate company that leases it only to the shop. For the concentration screens, the loan on the building is:",
+     "choices": [
+      "Investor real estate, because there is a lease",
+      "Construction lending",
+      "Owner-occupied, because the owners' own business pays the rent"
+     ],
+     "answer": 2,
+     "why": "Repayment comes from the operating business, not from unrelated tenants, so it is owner-occupied and outside the 300% screen. The lease between two companies with the same owners does not change that."
+    }
+   ],
+   "practice": "Using the case file, compute the loan to value of the {{request.cre.amount|usd}} request on the {{propco.property.appraised|usd}} appraisal. Then work out the largest loan the bank's 75% policy allows and the largest loan the 85% supervisory limit allows. How much room is there under each?",
+   "deeper": [
+    {
+     "label": "Real estate lending standards, 12 CFR Part 365",
+     "url": "https://www.ecfr.gov/current/title-12/part-365",
+     "x": "Appendix A holds the loan to value limits and the rules for loans above them"
+    },
+    {
+     "label": "2006 guidance on commercial real estate concentrations",
+     "url": "https://www.occ.gov/news-issuances/bulletins/2006/bulletin-2006-46.html",
+     "x": "The two screens and what examiners expect from a bank that trips one"
+    },
+    {
+     "label": "Federal Reserve SR 20-8",
+     "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr2008.htm",
+     "x": "Why the screens are now measured against tier 1 capital plus the allowance"
+    }
+   ]
+  },
+  {
+   "id": "m31-l3",
+   "big": "Above set dollar thresholds a real estate loan needs an appraisal by a licensed or certified appraiser. Below them it still needs a written evaluation. Either way, someone independent of the sale must order it and review it.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A real estate loan is only as good as the value behind it, and value is an opinion. After the savings and loan failures of the 1980s, Congress passed a law known as [[firrea|FIRREA]] that sets who may give that opinion for a federally regulated lender, and how. The agencies' appraisal rules come from it. They answer four questions: when is an [[appraisal]] required, what replaces it when it is not, who may order it, and who checks it."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Loan size above which an appraisal is required",
+     "fmt": "usd",
+     "cap": "At or below the line, a written evaluation is required instead. Unchanged as of December 2026",
+     "items": [
+      {
+       "label": "Residential real estate",
+       "v": 400000,
+       "tone": "a"
+      },
+      {
+       "label": "Commercial real estate",
+       "v": 500000,
+       "tone": "b"
+      },
+      {
+       "label": "Business loan not repaid mainly from real estate",
+       "v": 1000000,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The third bar is the one people miss. A loan to an operating business may be secured by real estate and still fall under the $1,000,000 line, as long as the sale or rental of real estate is not the main source of repayment. A $900,000 loan on a dental practice's own building, repaid from the practice's income, qualifies. A $900,000 loan on a rented retail building does not: its repayment is rent, so the $500,000 line applies."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Appraisal or evaluation?",
+     "cap": "Larkfield's $1,600,000 request is over every line, so the bank ordered an appraisal",
+     "root": {
+      "h": "Loan secured by real estate",
+      "kids": [
+       {
+        "edge": "Repaid mainly from rent or sale",
+        "h": "Commercial real estate",
+        "tone": "b",
+        "kids": [
+         {
+          "edge": "Over $500,000",
+          "h": "Appraisal",
+          "tone": "d"
+         },
+         {
+          "edge": "$500,000 or less",
+          "h": "Evaluation",
+          "tone": "a"
+         }
+        ]
+       },
+       {
+        "edge": "Repaid by an operating business",
+        "h": "Business loan",
+        "tone": "c",
+        "kids": [
+         {
+          "edge": "Over $1,000,000",
+          "h": "Appraisal",
+          "tone": "d"
+         },
+         {
+          "edge": "$1,000,000 or less",
+          "h": "Evaluation",
+          "tone": "a"
+         }
+        ]
+       },
+       {
+        "edge": "A home, 1 to 4 family",
+        "h": "Residential",
+        "tone": "n",
+        "kids": [
+         {
+          "edge": "Over $400,000",
+          "h": "Appraisal",
+          "tone": "d"
+         },
+         {
+          "edge": "$400,000 or less",
+          "h": "Evaluation",
+          "tone": "a"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "What an evaluation is"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Appraisal and evaluation side by side",
+     "cap": "An evaluation is a smaller document, not a missing one",
+     "cols": [
+      {
+       "h": "Appraisal",
+       "x": "Required above the thresholds",
+       "tone": "b",
+       "items": [
+        "Written by a state licensed or certified appraiser",
+        "Follows the appraisal profession's uniform standards",
+        "Gives market value and the approaches used to reach it",
+        "Engaged by the bank, never by the borrower"
+       ]
+      },
+      {
+       "h": "Evaluation",
+       "x": "Required at or below the thresholds",
+       "tone": "a",
+       "items": [
+        "Written by a competent person who is independent of the loan",
+        "Describes the property, its condition and its use",
+        "States the method, the data and a market value",
+        "An automated or tax value needs analysis behind it"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Many banks ask for more than the rule does. Policy may require an appraisal at a lower dollar amount, for any investor property, or whenever the loan is large for the bank. Policy also says how old a value may be. The rules set no fixed age. They ask whether the value is still valid given what has happened to the property and its market, and many banks recheck any value more than about a year old before relying on it."
+    },
+    {
+     "t": "h",
+     "x": "Independence"
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Who touches the value",
+     "cap": "The people paid when the loan closes do not choose, pressure or review the appraiser",
+     "nodes": [
+      {
+       "h": "Loan officer",
+       "x": "Gives the property facts and stays out of ordering",
+       "tone": "n"
+      },
+      {
+       "h": "Credit or appraisal desk",
+       "x": "Selects and engages the appraiser for the bank",
+       "tone": "b"
+      },
+      {
+       "h": "Appraiser",
+       "x": "Has no interest in the property or the deal",
+       "tone": "b"
+      },
+      {
+       "h": "Reviewer",
+       "x": "Independent of the sale, checks the report before the decision",
+       "tone": "a"
+      },
+      {
+       "h": "Approver",
+       "x": "Relies on the reviewed value",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "What the rules require",
+     "x": "The appraiser must be engaged directly by the bank or its agent and have no direct or indirect interest in the property or the transaction. An appraisal ordered by the borrower cannot be used. A bank may accept one prepared for another financial institution if it confirms the report meets the rules. In a small bank where one person does everything, the rules still expect safeguards, such as that person staying out of the vote."
+    },
+    {
+     "t": "h",
+     "x": "Appraisal review"
+    },
+    {
+     "t": "p",
+     "x": "Every appraisal and evaluation is reviewed before the credit decision. A basic review confirms the report meets the rules. A deeper one, used for larger or riskier loans, tests the reasoning. You will often do part of the second kind in your own analysis, because the appraiser's income figures should resemble yours."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Check the basics",
+       "x": "Right property, the bank named as client, a current date, and the right value type: [[as-is-value|as-is]], as-completed or as-stabilized."
+      },
+      {
+       "h": "Compare the income to your own",
+       "x": "Rent, vacancy and expenses should be close to your underwriting. Explain every large gap."
+      },
+      {
+       "h": "Test the sales and the cap rate",
+       "x": "Are the comparable sales recent, nearby and similar? Does the [[cap-rate|cap rate]] fit them?"
+      },
+      {
+       "h": "Recompute the value",
+       "x": "[[noi|Net operating income]] divided by the cap rate should land near the appraiser's [[income-approach|income approach]]."
+      },
+      {
+       "h": "Write the conclusion",
+       "x": "Accept, accept with comments, or send back with questions. Never ask for a number."
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Recompute Larkfield's value",
+     "x": "Your underwritten income at the appraiser's cap rate",
+     "inputs": [
+      {
+       "id": "noi",
+       "label": "Underwritten net operating income",
+       "v": 191602,
+       "fmt": "usd"
+      },
+      {
+       "id": "cap",
+       "label": "Cap rate",
+       "v": 0.0725,
+       "fmt": "pct2",
+       "min": 0.055,
+       "max": 0.1,
+       "step": 0.0025,
+       "hint": "Slide to 8.25% to see what one point costs"
+      },
+      {
+       "id": "appraised",
+       "label": "Appraised value, October 2026",
+       "v": 2650000,
+       "fmt": "usd"
+      },
+      {
+       "id": "loan",
+       "label": "Loan requested",
+       "v": 1600000,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "val",
+       "label": "Value on your income",
+       "f": "noi / cap",
+       "fmt": "usd",
+       "key": true,
+       "expect": 2642786
+      },
+      {
+       "label": "Gap to the appraised value",
+       "f": "val / appraised - 1",
+       "fmt": "pct",
+       "expect": -0.0027
+      },
+      {
+       "label": "Loan to value on your figure",
+       "f": "loan / val",
+       "fmt": "pct",
+       "expect": 0.6054,
+       "test": {
+        "op": "<=",
+        "v": 0.75,
+        "pass": "Within a 75% policy",
+        "fail": "Over a 75% policy"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Your figure lands within half a percent of the appraisal, so the value is supported by the income you underwrote. Slide the cap rate to 8.25% and the value falls by about $320,000, with loan to value near 69%. That sensitivity belongs in the memo. As of December 2026 the thresholds and independence rules above are unchanged: an executive order of March 13, 2026 directs the agencies to modernize appraisal rules, but no proposal has been issued."
+    }
+   ],
+   "terms": [
+    "appraisal",
+    "evaluation",
+    "firrea",
+    "as-is-value",
+    "income-approach",
+    "cap-rate",
+    "noi",
+    "ltv"
+   ],
+   "quiz": [
+    {
+     "q": "A plumbing contractor asks for $850,000 secured by its own shop, to be repaid from the business. What is the least the rules require for the property's value?",
+     "choices": [
+      "An appraisal, because the loan is over $500,000",
+      "An evaluation, because it is a business loan of $1,000,000 or less not repaid mainly from real estate",
+      "Nothing, because the business repays the loan"
+     ],
+     "answer": 1,
+     "why": "Repayment comes from the operating business, so the $1,000,000 line applies and an evaluation is enough. The $500,000 line is for loans repaid from rent or sale. Something in writing is always required."
+    },
+    {
+     "q": "A borrower hands you an appraisal she ordered last month from a certified appraiser. The bank may:",
+     "choices": [
+      "Not use it, because the bank must engage the appraiser",
+      "Use it, since the appraiser is certified",
+      "Use it if the value looks conservative"
+     ],
+     "answer": 0,
+     "why": "Independence turns on who engaged the appraiser, not on the credential or the number. The certified answer tempts because the credential is real, but the client was the borrower."
+    },
+    {
+     "q": "An appraisal values a building at $3,000,000 using net operating income of $240,000. Your underwriting, with a vacancy allowance and management fee the appraiser left out, gives $210,000. At the appraiser's own cap rate, what value does your income support?",
+     "choices": [
+      "$3,000,000",
+      "$2,790,000",
+      "$2,400,000",
+      "$2,625,000"
+     ],
+     "answer": 3,
+     "why": "The appraiser's cap rate is $240,000 divided by $3,000,000, or 8%. $210,000 divided by 8% is $2,625,000. The $2,400,000 and $2,790,000 answers cut the value by a guess instead of dividing the new income by the cap rate."
+    },
+    {
+     "q": "A loan officer emails the appraiser: 'We need this to come in at $2 million to make the deal work.' What is wrong?",
+     "choices": [
+      "Nothing, appraisers expect a target",
+      "It pressures the appraiser toward a value, which the independence rules forbid",
+      "The officer should have phoned instead"
+     ],
+     "answer": 1,
+     "why": "Loan production staff may give facts about the property. They may not suggest a value or make the assignment depend on one."
+    }
+   ],
+   "practice": "Open the case file and find the appraised value, its date and the cap rate. Recompute value from the reported FY2025 net operating income of {{propco.fy2025.noi|usd}} instead of the underwritten {{propco.underwritten.noi|usd}}. How far is each from {{propco.property.appraised|usd}}, and which income figure should the memo rely on?",
+   "deeper": [
+    {
+     "label": "Interagency Appraisal and Evaluation Guidelines (2010)",
+     "url": "https://www.occ.gov/news-issuances/bulletins/2010/bulletin-2010-42.html",
+     "x": "Independence, evaluation content and review, in the agencies' words"
+    },
+    {
+     "label": "Appraisal thresholds, 12 CFR 323.3",
+     "url": "https://www.ecfr.gov/current/title-12/section-323.3",
+     "x": "The FDIC's version of the dollar thresholds and exemptions"
+    }
+   ]
+  },
+  {
+   "id": "m31-l4",
+   "big": "A bank may lend one borrower only so much of its capital, counting related borrowers together. Loans to the bank's own insiders face extra limits and board approval, so nobody borrows on the strength of a title.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Two rules limit a loan no matter how good the credit is. One caps how much the bank may lend to any single borrower. The other governs loans to the people who run or own the bank. Neither is about the borrower's strength. Both protect the bank: the first from one large failure, the second from favors to its own people."
+    },
+    {
+     "t": "h",
+     "x": "The legal lending limit"
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "The limit at an example bank with $40,000,000 of capital and surplus",
+     "cap": "The rule for national banks. State banks follow their state's limit, which is often similar but not identical",
+     "parts": [
+      {
+       "h": "15% of capital and surplus",
+       "x": "The general limit for one borrower",
+       "v": 6000000,
+       "fmt": "usd",
+       "tone": "b"
+      },
+      {
+       "h": "10% more",
+       "x": "Only for the part fully secured by readily marketable collateral",
+       "v": 4000000,
+       "fmt": "usd",
+       "op": "+",
+       "tone": "c"
+      }
+     ],
+     "result": {
+      "h": "The most one borrower may owe",
+      "x": "25% of capital and surplus at the very top",
+      "v": 10000000,
+      "fmt": "usd"
+     }
+    },
+    {
+     "t": "p",
+     "x": "Capital and surplus here means tier 1 plus tier 2 [[capital]], plus any part of the [[allowance|allowance for credit losses]] not already counted in tier 2. For a bank using the community bank leverage ratio it is tier 1 plus the allowance. Readily marketable collateral means things with a quoted daily price, such as listed stocks and bonds. Real estate and equipment do not count. The limit covers the whole [[exposure]]: balances owed plus [[commitment|commitments]] the borrower can still draw."
+    },
+    {
+     "t": "h3",
+     "x": "One borrower can be several names"
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Why all three Larkfield loans count together",
+     "cap": "Same owners, and the property company's only tenant is the operating company: one exposure",
+     "nodes": [
+      {
+       "id": "own",
+       "h": "Dana Whitlock and Luis Serrano",
+       "x": "Own both companies, 60% and 40%",
+       "col": 2,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "op",
+       "h": "Larkfield Packaging",
+       "x": "Line of $750,000 and equipment loan of $480,000",
+       "col": 1,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "prop",
+       "h": "Larkfield Industrial Holdings",
+       "x": "Real estate loan of $1,600,000",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "tot",
+       "h": "One combined exposure",
+       "x": "$2,830,000 against the limit",
+       "col": 2,
+       "row": 3,
+       "tone": "d"
+      }
+     ],
+     "edges": [
+      {
+       "from": "own",
+       "to": "op",
+       "label": "own"
+      },
+      {
+       "from": "own",
+       "to": "prop",
+       "label": "own"
+      },
+      {
+       "from": "op",
+       "to": "prop",
+       "label": "pays rent"
+      },
+      {
+       "from": "op",
+       "to": "tot",
+       "label": "counts"
+      },
+      {
+       "from": "prop",
+       "to": "tot",
+       "label": "counts"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Loans to separate borrowers are added together when the proceeds of one benefit the other, or when the borrowers form a common enterprise: common control plus real financial dependence on each other. Larkfield Industrial Holdings has one tenant, and that tenant is Larkfield Packaging. The same two people own both. A bank treats the {{request.total|usd}} as a single exposure."
+    },
+    {
+     "t": "calc",
+     "title": "Does Larkfield fit?",
+     "x": "Example bank; lower the capital to see when the request stops fitting",
+     "inputs": [
+      {
+       "id": "capital",
+       "label": "Capital and surplus",
+       "v": 40000000,
+       "fmt": "usd",
+       "min": 10000000,
+       "max": 100000000,
+       "step": 1000000
+      },
+      {
+       "id": "exposure",
+       "label": "Total exposure to the Larkfield relationship",
+       "v": 2830000,
+       "fmt": "usd"
+      }
+     ],
+     "outs": [
+      {
+       "id": "limit",
+       "label": "General limit, 15%",
+       "f": "capital * 0.15",
+       "fmt": "usd",
+       "expect": 6000000
+      },
+      {
+       "label": "Extra with marketable collateral, 10%",
+       "f": "capital * 0.10",
+       "fmt": "usd",
+       "expect": 4000000
+      },
+      {
+       "label": "Share of the general limit used",
+       "f": "exposure / limit",
+       "fmt": "pct",
+       "key": true,
+       "expect": 0.4717,
+       "test": {
+        "op": "<=",
+        "v": 1,
+        "pass": "Inside the legal limit",
+        "fail": "Over the legal limit"
+       }
+      },
+      {
+       "label": "Room left",
+       "f": "limit - exposure",
+       "fmt": "usd",
+       "expect": 3170000
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "House limits and participations",
+     "x": "Most banks set an internal limit well below the legal one and require higher [[lending-authority|approval]] as exposure nears it. When a good customer outgrows the limit, the bank sells part of the loan to another bank as a [[participation]]. Your memo should state total exposure to the relationship, including existing loans and unused commitments, on its first page."
+    },
+    {
+     "t": "h",
+     "x": "Loans to insiders: Regulation O"
+    },
+    {
+     "t": "p",
+     "x": "[[regulation-o|Regulation O]] covers loans to a bank's executive officers, directors and principal shareholders, and to the companies they control. The idea is simple. An insider may borrow, but on the same terms and with the same underwriting as any comparable customer, within the lending limit, and with the board's knowledge."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Prior board approval under Regulation O",
+     "cap": "Until the proposal is final, the left column is the rule",
+     "cols": [
+      {
+       "h": "In force, December 2026",
+       "tone": "b",
+       "items": [
+        "Board approves in advance above the greater of $25,000 or 5% of capital and surplus",
+        "Always required above $500,000, whatever the bank's size",
+        "The insider leaves the room and does not vote",
+        "Terms no better than a comparable customer would get"
+       ]
+      },
+      {
+       "h": "Proposed in August 2026, not final",
+       "tone": "n",
+       "items": [
+        "The $500,000 figure would become $2,000,000",
+        "Thresholds would be indexed to rise over time",
+        "Published by the Federal Reserve and the FDIC"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "When must the board approve first?",
+     "x": "The trigger for one insider at banks of different sizes",
+     "inputs": [
+      {
+       "id": "capital",
+       "label": "Capital and surplus",
+       "v": 40000000,
+       "fmt": "usd",
+       "min": 400000,
+       "max": 100000000,
+       "step": 100000
+      },
+      {
+       "id": "loan",
+       "label": "Total credit to the insider and controlled companies",
+       "v": 350000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 1000000,
+       "step": 5000
+      }
+     ],
+     "outs": [
+      {
+       "id": "five",
+       "label": "5% of capital and surplus",
+       "f": "capital * 0.05",
+       "fmt": "usd",
+       "expect": 2000000
+      },
+      {
+       "id": "trig",
+       "label": "Prior approval needed above",
+       "f": "min(500000, max(25000, five))",
+       "fmt": "usd",
+       "key": true,
+       "expect": 500000
+      },
+      {
+       "label": "Room before board approval",
+       "f": "trig - loan",
+       "fmt": "usd",
+       "expect": 150000,
+       "test": {
+        "op": ">=",
+        "v": 0,
+        "pass": "No prior board approval needed",
+        "fail": "Board approves first, insider abstains"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "At a $40,000,000 bank the $500,000 ceiling bites long before 5% of capital. Set capital to $6,000,000 and the trigger drops to $300,000. Set it to $400,000 and the $25,000 floor takes over. For the analyst, an insider file gets the same spread, the same coverage test and the same rate sheet as any other, and the memo says so in plain words."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Affiliates, in brief",
+     "x": "A separate set of rules, Sections 23A and 23B of the Federal Reserve Act and Regulation W, covers a bank's dealings with its own affiliates, such as its holding company and sister companies. Loans to them are capped as a share of capital, must be well secured and must be on market terms. You will rarely underwrite one. Know that the word [[affiliate]] has this second meaning inside a bank, apart from a borrower's related companies."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Two questions to ask at intake",
+     "x": "Is any borrower, owner or guarantor a director, officer or large shareholder of the bank, or a company one of them controls? Does the bank already lend to any related company? Either answer changes who must approve, so ask before the analysis starts."
+    }
+   ],
+   "terms": [
+    "legal-lending-limit",
+    "regulation-o",
+    "capital",
+    "allowance",
+    "affiliate",
+    "participation",
+    "exposure",
+    "commitment",
+    "lending-authority"
+   ],
+   "quiz": [
+    {
+     "q": "A national bank has capital and surplus of $24,000,000. It already lends one customer $2,500,000. With no marketable collateral, what is the most it may add?",
+     "choices": [
+      "$3,600,000",
+      "$3,500,000",
+      "$1,100,000",
+      "$6,000,000"
+     ],
+     "answer": 2,
+     "why": "15% of $24,000,000 is $3,600,000. Less the $2,500,000 already lent leaves $1,100,000. The $3,500,000 answer uses 25%, which needs readily marketable collateral."
+    },
+    {
+     "q": "A bank lends $3,000,000 to a restaurant company. A separate company with the same owners, whose only tenant is the restaurant, asks for $2,000,000 on the building. For the lending limit the bank counts:",
+     "choices": [
+      "$2,000,000, since the borrowers are separate legal entities",
+      "$5,000,000, since the two form a common enterprise",
+      "$3,000,000, the larger of the two"
+     ],
+     "answer": 1,
+     "why": "Common control plus financial dependence makes one exposure. Separate legal entities matter for liability, not for how much of the bank's capital rides on one source of cash."
+    },
+    {
+     "q": "A director of a bank with $8,000,000 of capital and surplus asks for a $450,000 loan to a company he controls. He has no other credit at the bank. Is prior board approval required?",
+     "choices": [
+      "No, because it is under $500,000",
+      "Yes, because it is over 5% of capital and surplus, which is $400,000",
+      "Only if the rate is below market"
+     ],
+     "answer": 1,
+     "why": "The trigger is the greater of $25,000 or 5% of capital and surplus, here $400,000, and never more than $500,000. $450,000 is over $400,000. The $500,000 figure is a ceiling on the trigger, not a safe harbor."
+    },
+    {
+     "q": "A lender asks you to show a director's loan at half a point under the rate sheet, as a courtesy. Your memo should:",
+     "choices": [
+      "Show the rate a comparable customer would get, and say so",
+      "Use the courtesy rate, since the board will approve it",
+      "Leave the rate out of the memo"
+     ],
+     "answer": 0,
+     "why": "Regulation O requires terms no better than those for comparable customers. Board approval does not cure a preferential rate."
+    }
+   ],
+   "practice": "Take the Larkfield request of {{request.total|usd}} and an example bank with capital and surplus of $15,000,000. Compute the general legal limit and compare it with the request. What could the bank do to keep the relationship, and what would it have to do if the owners asked for another $1,000,000 next year?",
+   "deeper": [
+    {
+     "label": "Lending limits, 12 CFR 32.3",
+     "url": "https://www.ecfr.gov/current/title-12/section-32.3",
+     "x": "The 15% and 10% limits and their exceptions"
+    },
+    {
+     "label": "Regulation O, 12 CFR 215.4",
+     "url": "https://www.ecfr.gov/current/title-12/section-215.4",
+     "x": "Terms, prior approval and limits on insider loans"
+    },
+    {
+     "label": "Federal Reserve proposal to amend Regulation O",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20260731b.htm",
+     "x": "The proposed $2,000,000 threshold and indexing"
+    }
+   ]
+  },
+  {
+   "id": "m31-l5",
+   "big": "A lender may judge a business only on credit factors, may not demand a spouse's signature just because an owner is married, and must tell a declined applicant so, with the real reasons, within set deadlines.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The [[ecoa|Equal Credit Opportunity Act]] bars discrimination in any credit transaction, and business credit is covered. [[regulation-b|Regulation B]] turns the law into working rules. A lender may not treat an applicant worse because of race, color, religion, national origin, sex, marital status or age, because income comes from public assistance, or because the applicant used a consumer protection right. Three of its rules land on commercial files every week: signatures, notices and appraisal copies."
+    },
+    {
+     "t": "h",
+     "x": "Spousal signatures"
+    },
+    {
+     "t": "p",
+     "x": "If an applicant qualifies for the loan alone, the bank may not require a spouse to sign the note or a [[guaranty]]. The same goes for a [[guarantor|guarantor's]] spouse. Banks require guaranties from owners because they are owners. Asking an owner's husband or wife to sign as well, only because they are married, is the classic violation."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "May the bank ask for the spouse's signature?",
+     "cap": "Community property states add a further exception, so ask counsel there",
+     "root": {
+      "h": "Does the applicant or guarantor qualify alone?",
+      "kids": [
+       {
+        "edge": "Yes",
+        "h": "No signature on the debt",
+        "x": "Not the note and not a guaranty",
+        "tone": "a",
+        "kids": [
+         {
+          "edge": "Unless",
+          "h": "Collateral is jointly owned",
+          "x": "The spouse may sign the lien document only, so the lien is valid",
+          "tone": "c"
+         }
+        ]
+       },
+       {
+        "edge": "No",
+        "h": "More support is needed",
+        "x": "The applicant picks who: any creditworthy person, not necessarily the spouse",
+        "tone": "b"
+       },
+       {
+        "edge": "Either way",
+        "h": "A spouse who is an owner or officer",
+        "x": "Signs like any other owner, because of the role and not the marriage",
+        "tone": "n"
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "Dana Whitlock is married and lives in California, a community property state. The bank requires her unlimited guaranty because she owns {{owners.dana.share|pct0}} of the borrower. Whether her spouse signs anything depends on what the bank relies on and on state property law, which is a question for the bank's counsel. Your memo records what each guarantor owns alone and what is held jointly, so that question can be answered."
+    },
+    {
+     "t": "h",
+     "x": "Adverse action"
+    },
+    {
+     "t": "p",
+     "x": "[[adverse-action|Adverse action]] means the bank refuses the credit, or offers materially less or worse than requested and the applicant does not accept the offer. Once an application is complete, meaning the bank has what it normally needs to decide, the clock starts."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "From a complete application to a notice",
+     "cap": "The analyst writes the reasons and the bank sends the notice",
+     "nodes": [
+      {
+       "h": "Application complete",
+       "x": "The bank has what it normally needs to decide",
+       "tone": "n"
+      },
+      {
+       "h": "Decision",
+       "x": "Approve, counteroffer or decline",
+       "tone": "n"
+      },
+      {
+       "h": "Notice within 30 days",
+       "x": "Counted from the complete application",
+       "tone": "d"
+      },
+      {
+       "h": "Specific reasons",
+       "x": "The real ones, in plain words, given or offered",
+       "tone": "d"
+      },
+      {
+       "h": "Record kept",
+       "x": "Application, notice and reasons stay in the file",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The notice depends on the size of the business",
+     "cap": "Revenue is measured over the prior fiscal year",
+     "cols": [
+      {
+       "h": "Revenue of $1,000,000 or less",
+       "tone": "a",
+       "items": [
+        "Notice within 30 days",
+        "May be given orally or in writing",
+        "Reasons given, or the right to request them disclosed",
+        "Many banks send a written form anyway"
+       ]
+      },
+      {
+       "h": "Revenue above $1,000,000",
+       "x": "Larkfield is here",
+       "tone": "b",
+       "items": [
+        "Notice within a reasonable time",
+        "May be given orally or in writing",
+        "Written reasons if the applicant asks within 60 days",
+        "Many banks use one written process for every size"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "rule",
+     "h": "Write reasons a borrower could act on",
+     "x": "'Did not meet policy' is not a reason. 'Cash flow covers the proposed payments 0.92 times against a required 1.25 times' is. Name the factor that drove the decision: coverage, collateral value, time in business, payment history. The duty to give specific reasons did not change in 2026, and it applies whether a person, a scorecard or software did the analysis."
+    },
+    {
+     "t": "h",
+     "x": "Appraisal copies"
+    },
+    {
+     "t": "p",
+     "x": "When a loan will be secured by a first lien on a dwelling (a house, a condominium, a 1 to 4 unit residence), the applicant gets a free copy of every [[appraisal]] or written valuation, promptly. Business purpose does not exempt the loan. A contractor's line of credit secured by a first [[deed-of-trust|deed of trust]] on a rental house is covered. A loan on Larkfield's plant is not, because a plant is not a dwelling."
+    },
+    {
+     "t": "h",
+     "x": "Small business data collection"
+    },
+    {
+     "t": "p",
+     "x": "[[section-1071|Section 1071]] requires lenders to collect and report data on small business credit applications, much as mortgage lenders report home loan data. The rule was rewritten in 2026 and is far narrower than the original. It now leaves out merchant cash advances, agricultural loans and loans of $1,000 or less, and it drops data points such as pricing and denial reasons."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Regulation B dates to know",
+     "cap": "As of December 2026. Nothing is collected under Section 1071 before 2028",
+     "items": [
+      {
+       "when": "May 1, 2026",
+       "h": "New Section 1071 rule published",
+       "x": "Covers lenders with 1,000 or more covered originations in each of the two prior years, up from 100",
+       "tone": "b"
+      },
+      {
+       "when": "June 30, 2026",
+       "h": "New rule takes effect",
+       "x": "A small business now means revenue of $1 million or less, down from $5 million",
+       "tone": "b"
+      },
+      {
+       "when": "July 21, 2026",
+       "h": "Regulation B amended",
+       "x": "Effects test removed, discouragement narrowed, special purpose credit programs restricted",
+       "tone": "d"
+      },
+      {
+       "when": "January 1, 2028",
+       "h": "Single compliance date",
+       "x": "Covered lenders begin collecting",
+       "tone": "b"
+      },
+      {
+       "when": "June 1, 2029",
+       "h": "First data filing",
+       "x": "Covering 2028 applications",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Many smaller banks will fall under the 1,000 loan test and outside the rule altogether. Larkfield, with revenue of {{opco.fy2025.revenue|usdm}}, is not a small business under it in any case. A bank that is covered collects the data at application, and keeps it away from the people who underwrite where it can."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "What changed in July 2026, and what did not",
+     "x": "Since July 21, 2026, Regulation B no longer includes the effects test, under which a neutral policy could violate the rule through unequal results (often called disparate impact). The rule on discouraging applicants was narrowed and special purpose credit programs were restricted. Treating an applicant differently on a prohibited basis is still illegal, and the signature, notice and reasons rules all stand."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "For the analyst",
+     "x": "Base every recommendation on documented credit factors. Never note an applicant's race, religion, origin, marital status or age as a factor, and do not suggest a spouse's guaranty by habit. When you recommend a decline or a smaller amount, write the two or three specific reasons in the memo so the bank can lift them into its notice."
+    }
+   ],
+   "terms": [
+    "ecoa",
+    "regulation-b",
+    "adverse-action",
+    "section-1071",
+    "guarantor",
+    "guaranty",
+    "deed-of-trust",
+    "appraisal"
+   ],
+   "quiz": [
+    {
+     "q": "A sole owner applies for a $300,000 equipment loan. Her income and assets, all in her own name, meet every policy test. The lender wants her husband, who has no role in the business, to guarantee the loan 'because we always do'. Under Regulation B this is:",
+     "choices": [
+      "Fine, because guaranties are standard",
+      "A violation: she qualifies alone, so his signature cannot be required",
+      "Fine as long as he agrees"
+     ],
+     "answer": 1,
+     "why": "The bank may require owners to guarantee. It may not require a spouse to sign when the applicant qualifies alone. A routine habit is exactly what the rule targets."
+    },
+    {
+     "q": "A bank declines a request from a business with $700,000 of revenue. The application was complete on day 0 and the decision was made on day 12. What is the latest day for giving notice?",
+     "choices": [
+      "Day 30",
+      "Day 42",
+      "Day 60",
+      "There is no deadline for business credit"
+     ],
+     "answer": 0,
+     "why": "The 30 days run from the complete application, not from the decision. Day 42 adds 30 days to the decision date, which is the common miscount."
+    },
+    {
+     "q": "A company with $9,500,000 of revenue is declined by phone. Three weeks later it asks in writing for the reasons. The bank must:",
+     "choices": [
+      "Do nothing, since larger businesses get no reasons",
+      "Send the full credit memo",
+      "Give written reasons, since the request came within 60 days"
+     ],
+     "answer": 2,
+     "why": "For businesses above $1,000,000 in revenue, written reasons are owed when requested within 60 days. The bank owes the reasons, not its internal memo."
+    },
+    {
+     "q": "A $250,000 business line of credit will be secured by a first deed of trust on the owner's rental duplex, and the bank obtains an appraisal. Who must receive a copy?",
+     "choices": [
+      "No one, because it is a business loan",
+      "The applicant, because the loan is secured by a first lien on a dwelling",
+      "Only the bank's reviewer"
+     ],
+     "answer": 1,
+     "why": "The copy rule follows the collateral, not the purpose. A duplex is a dwelling and the lien is a first lien."
+    },
+    {
+     "q": "Which decline reason meets the duty to be specific?",
+     "choices": [
+      "Credit committee decision",
+      "Does not meet bank guidelines",
+      "Collateral value supports 62% of the amount requested against a required 100%"
+     ],
+     "answer": 2,
+     "why": "It names the factor and the gap, so the applicant knows what would have to change. The other two restate that the answer was no."
+    }
+   ],
+   "practice": "Larkfield's proposed coverage after distributions is {{opco.coverage.proposedDscrAfterDist|x}} against a minimum of {{opco.coverage.policyMinimum|x}}, which passes. Suppose it had come in at 1.10x and the bank declined the equipment loan. Write the specific reason the bank could put in its notice. Then write a vague version of the same reason and say what the borrower could not learn from it.",
+   "deeper": [
+    {
+     "label": "Regulation B, rules on signatures, 12 CFR 1002.7",
+     "url": "https://www.ecfr.gov/current/title-12/section-1002.7",
+     "x": "When a spouse's or other person's signature may be required"
+    },
+    {
+     "label": "Regulation B, notifications, 12 CFR 1002.9",
+     "url": "https://www.ecfr.gov/current/title-12/section-1002.9",
+     "x": "Timing and content of notices, including the business credit rules"
+    },
+    {
+     "label": "Section 1071 final rule, May 1, 2026",
+     "url": "https://www.federalregister.gov/documents/2026/05/01/2026-08494/small-business-lending-under-the-equal-credit-opportunity-act-regulation-b",
+     "x": "The narrowed small business data collection rule"
+    }
+   ]
+  },
+  {
+   "id": "m31-l6",
+   "big": "Before a bank lends, it must know who it is really dealing with: the legal customer, the people who own and control it, and whether any of them is under sanctions. What looks wrong gets reported, quietly.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "The [[bsa-aml|Bank Secrecy Act]] makes banks part of the government's defense against money laundering, fraud and sanctions evasion. Most of the work sits with a compliance team, not with credit. But a loan file is where a business explains its owners, its money and its purpose in more detail than anywhere else in the bank. An analyst who reads it closely is one of the bank's best sensors."
+    },
+    {
+     "t": "viz",
+     "kind": "stack",
+     "title": "Layers of knowing a customer",
+     "cap": "The first three happen before closing. The last three never stop",
+     "top": "First contact",
+     "bottom": "Life of the loan",
+     "layers": [
+      {
+       "h": "Identify the customer",
+       "x": "Legal name, address, tax ID and formation documents, checked against records",
+       "tone": "b"
+      },
+      {
+       "h": "Identify the beneficial owners",
+       "x": "Each person with 25% or more, plus one person in control",
+       "tone": "b"
+      },
+      {
+       "h": "Screen for sanctions",
+       "x": "Borrower, owners and guarantors against the OFAC lists",
+       "tone": "d"
+      },
+      {
+       "h": "Understand the business",
+       "x": "What it does, where money comes from, what normal activity looks like",
+       "tone": "a"
+      },
+      {
+       "h": "Monitor",
+       "x": "Does actual activity still match the story",
+       "tone": "a"
+      },
+      {
+       "h": "Report",
+       "x": "Suspicious activity goes to the BSA officer, who decides on filing",
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The first layer is the [[cip|customer identification program]]: collect identifying facts and verify them. The layers after it are often called [[kyc|know your customer]] or customer [[due-diligence|due diligence]]. In a commercial file they overlap with documents you already use: articles of organization, the operating agreement, the ownership chart, tax returns that list shareholders."
+    },
+    {
+     "t": "h",
+     "x": "Beneficial owners"
+    },
+    {
+     "t": "p",
+     "x": "A [[beneficial-owner|beneficial owner]] is a real person behind a legal entity. The rule looks for two kinds: every individual who owns 25% or more of the equity, directly or through other companies, and one individual with significant responsibility to control or manage it, such as a president or managing member. A company can have up to four of the first kind and always has one of the second."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "Finding owners through a holding company (example)",
+     "cap": "Multiply down the chain: 50% of 60% is 30%, so Maria Okafor is a beneficial owner",
+     "nodes": [
+      {
+       "id": "maria",
+       "h": "Maria Okafor",
+       "x": "Owns 50% of the holding company",
+       "col": 1,
+       "row": 1,
+       "tone": "d"
+      },
+      {
+       "id": "two",
+       "h": "Two other members",
+       "x": "25% of the holding company each",
+       "col": 2,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "ben",
+       "h": "Ben Tran",
+       "x": "Owns 40% of the borrower directly",
+       "col": 3,
+       "row": 1,
+       "tone": "d"
+      },
+      {
+       "id": "hold",
+       "h": "Okafor Holdings LLC",
+       "x": "Owns 60% of the borrower",
+       "col": 1,
+       "row": 2,
+       "tone": "n"
+      },
+      {
+       "id": "bor",
+       "h": "Ridgeway Foods LLC",
+       "x": "The borrower",
+       "col": 2,
+       "row": 3,
+       "tone": "a"
+      }
+     ],
+     "edges": [
+      {
+       "from": "maria",
+       "to": "hold",
+       "label": "50%"
+      },
+      {
+       "from": "two",
+       "to": "hold",
+       "label": "25% each"
+      },
+      {
+       "from": "hold",
+       "to": "bor",
+       "label": "60%"
+      },
+      {
+       "from": "ben",
+       "to": "bor",
+       "label": "40%"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Multiply down the chain",
+     "x": "Indirect ownership of the example borrower",
+     "inputs": [
+      {
+       "id": "top",
+       "label": "Person's share of the holding company",
+       "v": 0.5,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 1,
+       "step": 0.05
+      },
+      {
+       "id": "mid",
+       "label": "Holding company's share of the borrower",
+       "v": 0.6,
+       "fmt": "pct0",
+       "min": 0,
+       "max": 1,
+       "step": 0.05
+      }
+     ],
+     "outs": [
+      {
+       "label": "Indirect ownership of the borrower",
+       "f": "top * mid",
+       "fmt": "pct0",
+       "key": true,
+       "expect": 0.3,
+       "test": {
+        "op": ">=",
+        "v": 0.25,
+        "pass": "Beneficial owner: 25% or more",
+        "fail": "Under 25% by ownership"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Set the first slider to 25% and you get the other two members: 15% each, under the line. Larkfield is simpler. Dana Whitlock owns {{owners.dana.share|pct0}} and Luis Serrano {{owners.luis.share|pct0}} of both companies, so both are beneficial owners by ownership, and Dana, as President, is the control person. The harder files have trusts, layers of companies or owners abroad. Draw the chart before you spread anything."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "As of December 2026",
+     "x": "The duty to identify beneficial owners stands. A FinCEN order of February 13, 2026 lets banks do it at a customer's first account opening, and again only when facts cast doubt on what they hold or their own risk procedures call for it, instead of at every new account. A rule proposed November 19, 2026 would make that permanent. Separately, domestic companies no longer file ownership reports with FinCEN under the Corporate Transparency Act, so a bank must collect this information itself."
+    },
+    {
+     "t": "h",
+     "x": "Sanctions"
+    },
+    {
+     "t": "p",
+     "x": "[[ofac|OFAC]] is the Treasury office that runs US sanctions. No US person may do business with a listed party, and there is no size threshold. Banks screen the borrower, guarantors and beneficial owners, and often sellers and others who will receive loan proceeds. A possible match stops the file until compliance clears it. Most hits are false matches on a common name, but that call is not the analyst's to make."
+    },
+    {
+     "t": "h",
+     "x": "Suspicious activity"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Red flags an analyst can see, by where they show up",
+     "cap": "One flag is a question. Several together are a reason to escalate",
+     "cols": [
+      {
+       "h": "Bank statements",
+       "tone": "a",
+       "items": [
+        "Large round cash deposits this kind of business would not have",
+        "Money in and straight out to unrelated accounts",
+        "Deposits far above reported sales"
+       ]
+      },
+      {
+       "h": "Ownership documents",
+       "tone": "b",
+       "items": [
+        "Layers of companies with no business reason",
+        "An owner who will not be named or documented",
+        "Frequent, unexplained ownership changes"
+       ]
+      },
+      {
+       "h": "The deal itself",
+       "tone": "c",
+       "items": [
+        "Down payment wired from an unrelated third party",
+        "A loan purpose that keeps changing",
+        "An offer to pay off early from an unknown source"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Escalate, do not investigate, and do not tell",
+     "x": "If something does not fit, write down what you saw and send it to the person the bank names, usually the BSA officer. Do not question the borrower about it, and never tell the borrower a report may be made. The bank decides whether to file a suspicious activity report, and the law keeps that filing secret. An outside analyst reports through the channel set in the bank's contract."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Draw the ownership chart down to real people",
+       "x": "Open every entity until you reach individuals, with percentages."
+      },
+      {
+       "h": "List who must be identified and screened",
+       "x": "Owners at 25% or more, the control person, the [[guarantor|guarantors]] and the borrower itself."
+      },
+      {
+       "h": "Tie deposits to sales",
+       "x": "Bank statement deposits should roughly match revenue on the returns. Explain large gaps."
+      },
+      {
+       "h": "Trace the equity",
+       "x": "Know where the down payment or [[equity-injection|equity injection]] comes from, and see it in an account statement."
+      },
+      {
+       "h": "Pass on what does not fit",
+       "x": "In writing, to the named contact, the same day."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "bsa-aml",
+    "cip",
+    "kyc",
+    "beneficial-owner",
+    "ofac",
+    "guarantor",
+    "due-diligence",
+    "equity-injection"
+   ],
+   "quiz": [
+    {
+     "q": "Sam owns 40% of Alder Group, which owns 50% of the borrower. Sam also owns 10% of the borrower directly. Is Sam a beneficial owner by ownership?",
+     "choices": [
+      "No, 20% is under 25%",
+      "Yes, 20% indirect plus 10% direct is 30%",
+      "No, only direct ownership counts"
+     ],
+     "answer": 1,
+     "why": "40% of 50% is 20% held through Alder Group. Add the 10% held directly and Sam owns 30%, which is over the line. Stopping at the indirect share alone misses him."
+    },
+    {
+     "q": "A borrower has five equal owners at 20% each. How many individuals must the bank identify as beneficial owners?",
+     "choices": [
+      "Five",
+      "None",
+      "One: the control person"
+     ],
+     "answer": 2,
+     "why": "Nobody reaches 25%, so no one qualifies by ownership. The rule still requires one individual who controls or manages the company."
+    },
+    {
+     "q": "A buyer's 10% down payment arrives by wire from a company that appears nowhere else in the file. What is your first step?",
+     "choices": [
+      "Record what you saw and send it to the bank's named contact",
+      "Count it as equity, since it reached the account",
+      "Tell the borrower a report may be filed"
+     ],
+     "answer": 0,
+     "why": "Unexplained third-party funds are both a credit question and a possible red flag. You escalate in writing and let the bank decide. Telling the borrower about a possible report is prohibited."
+    },
+    {
+     "q": "Screening flags a guarantor's name as a possible OFAC match. The lender says it is obviously a different person. You:",
+     "choices": [
+      "Continue, since the lender knows the customer",
+      "Stop until the bank's compliance staff clear it",
+      "Remove the guarantor from the file"
+     ],
+     "answer": 1,
+     "why": "Clearing a possible match is a compliance decision with its own record. The lender is probably right, but the file needs the clearance, not the opinion."
+    }
+   ],
+   "practice": "Draw the ownership chart for both Larkfield companies from the case file. Mark each beneficial owner and the control person. Then list every party the bank would screen against the OFAC lists before closing, including anyone who receives loan proceeds (look at the sources and uses for the payees).",
+   "deeper": [
+    {
+     "label": "Beneficial ownership rule, 31 CFR 1010.230",
+     "url": "https://www.ecfr.gov/current/title-31/section-1010.230",
+     "x": "Who counts as a beneficial owner of a legal entity customer"
+    },
+    {
+     "label": "FinCEN order of February 13, 2026",
+     "url": "https://www.fincen.gov/system/files/2026-02/FinCEN-Order-CCDExceptiveRelief.pdf",
+     "x": "When banks must identify and verify beneficial owners again"
+    },
+    {
+     "label": "FinCEN beneficial ownership information page",
+     "url": "https://www.fincen.gov/boi",
+     "x": "Current status of company reporting under the Corporate Transparency Act"
+    }
+   ]
+  },
+  {
+   "id": "m31-l7",
+   "big": "Three rules sit under every real estate file: a building in a flood zone must be insured before the loan is made, environmental checks must follow a recognized standard, and riskier loans cost the bank more capital.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "None of these rules changes whether the borrower can repay. Each changes what the bank must do before closing, or what the loan costs the bank to hold. Miss the first and the bank faces penalties. Miss the second and it may end up owning a contaminated site. Miss the third and a profitable-looking loan earns less than it seems."
+    },
+    {
+     "t": "h",
+     "x": "Flood"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "The flood decision on any loan secured by a building",
+     "cap": "The determination is ordered every time. Insurance depends on the answer",
+     "root": {
+      "h": "Order the flood determination",
+      "x": "On FEMA's standard form, for every building taken as collateral",
+      "kids": [
+       {
+        "edge": "Not in a special flood hazard area",
+        "h": "No insurance required by the rule",
+        "x": "Keep the form in the file",
+        "tone": "a"
+       },
+       {
+        "edge": "In a special flood hazard area",
+        "h": "Notify the borrower",
+        "x": "In time to buy coverage before closing",
+        "tone": "c",
+        "kids": [
+         {
+          "edge": "Then",
+          "h": "Insurance in place before funding",
+          "x": "From the national program or a qualifying private insurer",
+          "tone": "d"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "A [[flood-zone|special flood hazard area]] is land FEMA maps as having a high flood risk. A bank may not make, increase, extend or renew a loan secured by a building there without [[flood-insurance|flood insurance]]. The amount must be at least the lesser of the loan balance or the most coverage the national program offers for that kind of building. Banks must accept private policies that meet the rule's tests. Loans of $5,000 or less with a term of one year or less are exempt."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "The program can lapse",
+     "x": "The National Flood Insurance Program runs on short authorizations from Congress. It lapsed from October 1 to November 12, 2025 and again from February 1 to 3, 2026. As of December 9, 2026 its authorization was due to expire on December 11, 2026, with no extension yet enacted. Check the current status before any closing that needs a new policy. Private coverage may be the only route during a lapse."
+    },
+    {
+     "t": "h",
+     "x": "Environmental"
+    },
+    {
+     "t": "p",
+     "x": "A lender that forecloses on contaminated land can inherit the problem, and a borrower hit with cleanup costs may stop paying. So banks screen real estate collateral before lending. The usual tool is a [[phase-i|Phase I environmental site assessment]]: a records search, a site visit and interviews, with no drilling or sampling. To count as proper inquiry under federal law, it has to follow a standard the Environmental Protection Agency recognizes."
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "The standards the EPA recognizes, as of December 2026",
+     "cap": "Check the standard named on the report's cover, since an old one does not give the same protection",
+     "items": [
+      {
+       "v": "E1527-21",
+       "label": "Phase I for most commercial property",
+       "note": "The earlier E1527-13 stopped qualifying on February 13, 2024",
+       "tone": "a"
+      },
+      {
+       "v": "E2247-23",
+       "label": "Phase I for forestland and rural property",
+       "note": "The earlier E2247-16 stopped qualifying on June 24, 2025",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Bank policy decides which loans get a full Phase I and which get a lighter screen, such as a questionnaire or a database search. Size, property type and history drive it: a former gas station or dry cleaner gets the full report at any size. If the Phase I finds a recognized environmental condition, the next step is usually a Phase II with sampling, before the bank decides."
+    },
+    {
+     "t": "h",
+     "x": "High volatility commercial real estate"
+    },
+    {
+     "t": "p",
+     "x": "Banks hold [[capital]] against every loan in proportion to its risk weight. Most business and real estate loans carry 100%. A loan to acquire, develop or build commercial real estate is [[hvcre|high volatility commercial real estate]] and carries 150%, unless it fits an exclusion. The main exclusion is one the underwriter controls through structure."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "The test that keeps a construction loan out of the 150% bucket",
+     "cap": "Also excluded: 1 to 4 family homes, agricultural land, community development projects, existing income-producing property and loans made before 2015",
+     "nodes": [
+      {
+       "h": "Loan to value within the supervisory limit",
+       "x": "80% for commercial construction",
+       "tone": "n"
+      },
+      {
+       "h": "Borrower puts in 15%",
+       "x": "Cash or land worth 15% of the as-completed value, before the bank funds",
+       "tone": "a"
+      },
+      {
+       "h": "Equity stays in",
+       "x": "Until the loan is reclassified as permanent",
+       "tone": "a"
+      },
+      {
+       "h": "Not high volatility",
+       "x": "100% risk weight",
+       "tone": "good"
+      }
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Does the medical office loan pass?",
+     "x": "Example: a medical office built from the ground",
+     "inputs": [
+      {
+       "id": "value",
+       "label": "As-completed value",
+       "v": 5000000,
+       "fmt": "usd"
+      },
+      {
+       "id": "loan",
+       "label": "Construction loan",
+       "v": 3900000,
+       "fmt": "usd",
+       "min": 3000000,
+       "max": 4500000,
+       "step": 50000
+      },
+      {
+       "id": "equity",
+       "label": "Cash and land contributed before funding",
+       "v": 800000,
+       "fmt": "usd",
+       "min": 0,
+       "max": 1500000,
+       "step": 50000
+      }
+     ],
+     "outs": [
+      {
+       "label": "Loan to value",
+       "f": "loan / value",
+       "fmt": "pct",
+       "expect": 0.78,
+       "test": {
+        "op": "<=",
+        "v": 0.8,
+        "pass": "Within the 80% limit",
+        "fail": "Over the 80% limit"
+       }
+      },
+      {
+       "id": "need",
+       "label": "Equity needed: 15% of as-completed value",
+       "f": "value * 0.15",
+       "fmt": "usd",
+       "expect": 750000
+      },
+      {
+       "label": "Equity over the minimum",
+       "f": "equity - need",
+       "fmt": "usd",
+       "expect": 50000,
+       "test": {
+        "op": ">=",
+        "v": 0,
+        "pass": "Meets the 15% test",
+        "fail": "Short of the 15% test"
+       }
+      },
+      {
+       "label": "Risk-weighted amount",
+       "f": "loan * if(loan / value <= 0.8, if(equity >= need, 1, 1.5), 1.5)",
+       "fmt": "usd",
+       "key": true,
+       "expect": 3900000
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Capital basics"
+    },
+    {
+     "t": "p",
+     "x": "Why should an analyst care about risk weights? Because capital is the scarce thing a bank lends against. If a bank aims to hold $10 of capital for every $100 of risk-weighted loans (an example target), a $3,900,000 loan at 100% ties up $390,000 and the same loan at 150% ties up $585,000. The second must earn more to give the bank's owners the same return, which is why high volatility loans are priced higher or restructured to pass the test."
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "The community bank leverage ratio, since July 1, 2026",
+     "cap": "The requirement fell from 9% and the grace period doubled from two quarters",
+     "min": 0.05,
+     "max": 0.12,
+     "fmt": "pct0",
+     "zones": [
+      {
+       "to": 0.07,
+       "label": "No grace period",
+       "tone": "bad"
+      },
+      {
+       "to": 0.08,
+       "label": "Grace period, up to four quarters",
+       "tone": "warn"
+      },
+      {
+       "to": 0.12,
+       "label": "Qualifies: above 8%",
+       "tone": "good"
+      }
+     ],
+     "marks": [
+      {
+       "v": 0.08,
+       "label": "Must be greater than 8%"
+      },
+      {
+       "v": 0.09,
+       "label": "Old requirement"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A bank with under $10 billion in assets may skip risk weights entirely by choosing the community bank leverage ratio: tier 1 capital divided by average assets, kept above 8%. Such a bank does not compute the 150% weight at all, though sound practice still calls for real borrower [[equity]] in construction loans. Capital proposals issued March 27, 2026 would change several risk weights. They were still pending in December 2026 and are not law."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Flood",
+       "x": "Confirm a determination on the standard form for each building, and insurance where required, before funding and at every renewal or increase."
+      },
+      {
+       "h": "Environmental",
+       "x": "Confirm the screen the bank's policy requires, the standard named on the report and what it found."
+      },
+      {
+       "h": "Capital",
+       "x": "For any acquisition, development or construction loan, show [[ltv|loan to value]] and the borrower's contributed equity against 15% of [[as-completed-value|as-completed value]]."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "flood-zone",
+    "flood-insurance",
+    "phase-i",
+    "hvcre",
+    "capital",
+    "as-completed-value",
+    "supervisory-ltv",
+    "ltv",
+    "equity"
+   ],
+   "quiz": [
+    {
+     "q": "A $900,000 loan will be secured by a warehouse in a special flood hazard area. The most coverage the national program offers for the building is less than the loan. The minimum flood insurance is:",
+     "choices": [
+      "$900,000",
+      "The program maximum, because it is the lesser figure",
+      "None, since full coverage is not available"
+     ],
+     "answer": 1,
+     "why": "The rule asks for the lesser of the loan balance or the program maximum. Many banks ask for more through private coverage, but that is policy, not the rule."
+    },
+    {
+     "q": "A project's as-completed value is $8,000,000 and the construction loan is $6,000,000. Before funding, the borrower contributed land worth $700,000 and $400,000 of cash. Is the loan high volatility commercial real estate?",
+     "choices": [
+      "No, loan to value of 75% is enough by itself",
+      "No, any equity above 10% qualifies",
+      "Yes, equity of $1,100,000 is short of the $1,200,000 needed"
+     ],
+     "answer": 2,
+     "why": "15% of $8,000,000 is $1,200,000 and the borrower has put in $1,100,000. Passing the loan to value test is necessary but not enough: both conditions must hold."
+    },
+    {
+     "q": "A Phase I report dated March 2026 on a small retail building says it follows ASTM E1527-13. What is the problem?",
+     "choices": [
+      "Nothing, any Phase I will do",
+      "That standard stopped being recognized in February 2024, so the report may not give the protection the bank wants",
+      "Phase I reports are only for rural land"
+     ],
+     "answer": 1,
+     "why": "The EPA recognizes E1527-21 for this kind of property. A report written to the expired standard should go back to the consultant."
+    },
+    {
+     "q": "A bank targets $10 of capital per $100 of risk-weighted assets. How much more capital does a $2,000,000 loan need at a 150% risk weight than at 100%?",
+     "choices": [
+      "$100,000",
+      "$300,000",
+      "$1,000,000",
+      "$50,000"
+     ],
+     "answer": 0,
+     "why": "At 100% the loan needs $200,000. At 150% it counts as $3,000,000 and needs $300,000. The difference is $100,000. $300,000 is the total at 150%, not the increase."
+    }
+   ],
+   "practice": "The Larkfield real estate loan is secured by a plant built in {{propco.property.built|text}}. List what the bank must have in the file before closing for flood and for environmental risk, and say how the loan is treated for capital and why. For each, say whether the case file gives you enough to conclude or what you would ask for.",
+   "deeper": [
+    {
+     "label": "Flood insurance rule, 12 CFR 339.3",
+     "url": "https://www.ecfr.gov/current/title-12/section-339.3",
+     "x": "The requirement to have insurance and the small loan exemption"
+    },
+    {
+     "label": "EPA on all appropriate inquiries",
+     "url": "https://www.epa.gov/brownfields/brownfields-all-appropriate-inquiries",
+     "x": "Which assessment standards the agency recognizes"
+    },
+    {
+     "label": "FDIC letter on the community bank leverage ratio",
+     "url": "https://www.fdic.gov/news/financial-institution-letters/2026/final-rule-revisions-community-bank-leverage-ratio-cblr",
+     "x": "The 2026 change to 8% and the longer grace period"
+    }
+   ]
+  },
+  {
+   "id": "m31-l8",
+   "big": "A bank may hire others and use software, but cannot hand off responsibility. As of December 2026 no banking rule is written for generative AI in underwriting, so general duties apply: know your vendor, check the work, explain the decision.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "This lesson covers the rules about how a bank gets its work done: through outside firms, through models and, more and more, through AI. They matter twice to an outside analyst. They shape what the client bank must do, and they describe how the bank must treat you."
+    },
+    {
+     "t": "h",
+     "x": "Third-party risk management"
+    },
+    {
+     "t": "p",
+     "x": "The governing text on [[third-party-risk|third-party risk]] is the interagency guidance on third-party relationships issued in June 2023, with a plain-language guide for community banks added in May 2024. Its core idea is short: using a third party does not reduce the bank's responsibility to operate safely and to follow the law. Everything else describes how a bank shows it stayed in charge."
+    },
+    {
+     "t": "viz",
+     "kind": "cycle",
+     "title": "The life of a third-party relationship",
+     "cap": "Five stages from the 2023 guidance, with the bank accountable at every one",
+     "center": "The bank stays accountable",
+     "nodes": [
+      {
+       "h": "Planning",
+       "x": "Why outsource, and what could go wrong"
+      },
+      {
+       "h": "Due diligence",
+       "x": "Check the firm before signing"
+      },
+      {
+       "h": "Contract",
+       "x": "Duties, data, audit rights and exit"
+      },
+      {
+       "h": "Ongoing monitoring",
+       "x": "Test the work and the controls"
+      },
+      {
+       "h": "Termination",
+       "x": "Get data back and move the work"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The guidance scales with risk. A relationship that supports a critical activity, one whose failure would hurt the bank or its customers, gets deeper [[due-diligence|due diligence]], tighter contracts and closer watching. Credit underwriting support usually lands in or near that group, because it feeds lending decisions and handles confidential borrower data. Module 32 walks through what that looks like from the vendor's side."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "As of December 2026",
+     "x": "The 2023 guidance and the 2024 guide are in force. On September 15, 2026 the agencies proposed to rescind and replace them, with comments due December 16, 2026. Until a replacement is final, banks and their vendors work to the 2023 text. Bank questionnaires may change once a final version appears."
+    },
+    {
+     "t": "h",
+     "x": "Model risk"
+    },
+    {
+     "t": "p",
+     "x": "A model, in bank language, is a quantitative method that turns inputs into an estimate used for decisions: a credit score, a loss forecast, an automated valuation. From 2011 the standard for [[model-risk|model risk management]] was a guidance letter known as SR 11-7. It is no longer the standard. On April 17, 2026 the agencies replaced it with revised guidance: SR 26-2 at the Federal Reserve and Bulletin 2026-13 at the OCC."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The 2026 model risk guidance",
+     "cap": "Narrower than the text it replaced, and silent on the newest tools",
+     "cols": [
+      {
+       "h": "What it is",
+       "tone": "b",
+       "items": [
+        "Guidance, not a binding rule",
+        "Aimed at banks with over $30 billion in assets",
+        "Uses a narrower definition of a model than before",
+        "Replaces SR 11-7 and OCC Bulletin 2011-12"
+       ]
+      },
+      {
+       "h": "What it leaves out",
+       "tone": "c",
+       "items": [
+        "Generative AI is out of scope",
+        "Agentic AI, software that takes actions by itself, is out of scope",
+        "No other agency guidance fills that gap yet"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Community banks got relief earlier. An OCC bulletin of October 6, 2025 said they need not validate their models every year. The principles still make sense at any size, and well-run banks keep them: know what each model is for, test it against real outcomes, have someone independent challenge it, and do not use it outside the job it was built for."
+    },
+    {
+     "t": "h",
+     "x": "What the rules say about AI in underwriting"
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "How the ground moved",
+     "cap": "Dates as of December 2026",
+     "items": [
+      {
+       "when": "2011",
+       "h": "SR 11-7",
+       "x": "The model risk standard for the next 15 years",
+       "tone": "n"
+      },
+      {
+       "when": "June 2023",
+       "h": "Third-party guidance",
+       "x": "Still in force",
+       "tone": "b"
+      },
+      {
+       "when": "May 12, 2025",
+       "h": "Two CFPB circulars withdrawn",
+       "x": "They addressed adverse action reasons when complex algorithms decide",
+       "tone": "c"
+      },
+      {
+       "when": "October 6, 2025",
+       "h": "OCC relief for community banks",
+       "x": "No annual model validation requirement",
+       "tone": "n"
+      },
+      {
+       "when": "April 17, 2026",
+       "h": "SR 26-2 replaces SR 11-7",
+       "x": "Generative and agentic AI out of scope",
+       "tone": "d"
+      },
+      {
+       "when": "September 15, 2026",
+       "h": "Replacement proposed for the third-party guidance",
+       "x": "Comments due December 16, 2026",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Which duty reaches which use of software",
+     "cap": "No cell says software may decide alone and unexplained",
+     "corner": "Use",
+     "xs": [
+      "Third-party guidance",
+      "Model risk guidance",
+      "Regulation B reasons",
+      "Safety and soundness"
+     ],
+     "ys": [
+      "Vendor tool that reads documents",
+      "Scorecard that decides or prices",
+      "Generative AI that drafts a memo",
+      "Outside analyst firm that uses AI"
+     ],
+     "cells": [
+      [
+       {
+        "x": "Yes, it is a vendor",
+        "tone": "a"
+       },
+       {
+        "x": "Unlikely to be a model",
+        "tone": "n"
+       },
+       {
+        "x": "Not directly",
+        "tone": "n"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "If bought from a vendor",
+        "tone": "a"
+       },
+       {
+        "x": "Yes, where the guidance applies",
+        "tone": "a"
+       },
+       {
+        "x": "Yes, reasons must be specific",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "If bought from a vendor",
+        "tone": "a"
+       },
+       {
+        "x": "Out of scope",
+        "tone": "n"
+       },
+       {
+        "x": "Yes, if it shapes a decline",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ],
+      [
+       {
+        "x": "Yes, the firm is a third party",
+        "tone": "a"
+       },
+       {
+        "x": "Out of scope",
+        "tone": "n"
+       },
+       {
+        "x": "The bank still owes real reasons",
+        "tone": "a"
+       },
+       {
+        "x": "Yes",
+        "tone": "a"
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "So the honest summary for December 2026 has two halves. No agency has issued guidance written for generative AI in credit underwriting, and the model risk guidance expressly leaves it out. But nothing exempts it either. A bank that uses AI, or hires a firm that does, still answers for the result under general [[safety-and-soundness|safety and soundness]] principles, the third-party guidance and [[regulation-b|Regulation B]]. The withdrawal of the two consumer bureau circulars in May 2025 did not change the duty to give specific reasons for an [[adverse-action|adverse action]]."
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "What this means at the desk",
+     "x": "Treat AI output as a draft from a fast junior analyst who sometimes misreads. A named person checks each figure against its source, makes the judgment calls and signs the work. The bank's officers make the credit decision. Keep a record of what the software did and what a person verified, so an examiner or auditor can follow it."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Which steps of the credit process use it, and which never do",
+      "Who checks its output, and how that check is recorded",
+      "Where borrower data goes and who can see it",
+      "What happens when it is wrong",
+      "Who approved its use, and when that approval is reviewed"
+     ]
+    }
+   ],
+   "terms": [
+    "third-party-risk",
+    "model-risk",
+    "safety-and-soundness",
+    "regulation-b",
+    "adverse-action",
+    "due-diligence"
+   ],
+   "quiz": [
+    {
+     "q": "In December 2026 a compliance officer says, 'Our AI drafting tool is fine because it is validated under SR 11-7.' What is off?",
+     "choices": [
+      "Nothing",
+      "SR 11-7 was superseded in April 2026, and its replacement leaves generative AI out of scope",
+      "SR 11-7 only ever applied to credit unions"
+     ],
+     "answer": 1,
+     "why": "The cited standard no longer governs, and the guidance that replaced it does not cover generative AI. The bank needs its own controls under general principles, not a label from a retired letter."
+    },
+    {
+     "q": "A bank hires a firm to prepare credit memos. One memo contains a wrong coverage figure and the bank approves the loan on it. Who answers to the examiner?",
+     "choices": [
+      "The bank",
+      "The outside firm",
+      "The software maker"
+     ],
+     "answer": 0,
+     "why": "Using a third party does not reduce the bank's responsibility. The firm answers to the bank under its contract, but the examiner's finding lands on the bank."
+    },
+    {
+     "q": "A scorecard declines a small business and the bank's notice says only 'score too low'. Is that enough, now that the CFPB circulars on algorithms have been withdrawn?",
+     "choices": [
+      "Yes, the circulars were the only source of the duty",
+      "No, Regulation B still requires the specific reasons behind the result",
+      "Yes, business credit never needs reasons"
+     ],
+     "answer": 1,
+     "why": "The circulars explained an existing duty. Withdrawing them left the regulation in place, so the bank must still be able to name the factors that drove the score."
+    },
+    {
+     "q": "Which statement about generative AI in underwriting is accurate as of December 2026?",
+     "choices": [
+      "It is banned in credit decisions",
+      "It is covered in detail by SR 26-2",
+      "No agency guidance is written for it, and general duties still apply"
+     ],
+     "answer": 2,
+     "why": "SR 26-2 puts generative and agentic AI out of scope and nothing else fills the gap. That is not a ban and not a free pass: safety and soundness, third-party and fair lending duties all still reach it."
+    }
+   ],
+   "practice": "Pick one step of your own credit work where software helps: reading a tax return, spreading or drafting. Write five lines: what the software does, what a person checks, how the check is recorded, where the borrower's data goes, and what you would say to an examiner who asked, 'How do you know this number is right?'",
+   "deeper": [
+    {
+     "label": "Federal Reserve SR 26-2",
+     "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm",
+     "x": "The revised model risk guidance of April 17, 2026"
+    },
+    {
+     "label": "Interagency guidance on third-party relationships (2023)",
+     "url": "https://www.occ.gov/news-issuances/bulletins/2023/bulletin-2023-17.html",
+     "x": "The life cycle and what a bank should expect of a vendor"
+    },
+    {
+     "label": "Third-party risk management guide for community banks (2024)",
+     "url": "https://www.occ.gov/news-issuances/bulletins/2024/bulletin-2024-11.html",
+     "x": "The same ideas in plainer language, with examples"
+    }
+   ]
+  }
+ ]
+}

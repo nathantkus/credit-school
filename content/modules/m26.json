@@ -1,0 +1,2253 @@
+{
+ "id": "m26",
+ "viz": {
+  "kind": "cycle",
+  "title": "A grade is set, watched, moved and tested",
+  "cap": "The lessons follow the loop: why grades exist, the scale and its definitions, the worksheet, what a grade does to the bank's own books, and how grades move",
+  "center": "The grade",
+  "nodes": [
+   {
+    "h": "Assign at approval",
+    "x": "Worksheet, scale and definitions"
+   },
+   {
+    "h": "Monitor",
+    "x": "Statements, covenants and payments"
+   },
+   {
+    "h": "Regrade",
+    "x": "On events, not on the calendar"
+   },
+   {
+    "h": "Reserve and report",
+    "x": "Allowance, accrual and board totals"
+   },
+   {
+    "h": "Test",
+    "x": "Loan review and examiners check it"
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "id": "m26-l1",
+   "big": "A risk rating is one grade that says how likely a loan is to cause a loss. It gives everyone the same word for the same risk, and it is only useful if it is right and current.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A bank holds thousands of loans. Nobody can read every file, so each loan carries a [[risk-rating|risk rating]]: a single grade that sums up the analysis. The lender who made the loan, the officer who approved it, the accountant who sets [[allowance|reserves]], the board and the bank examiner all read that one grade and understand the same thing by it."
+    },
+    {
+     "t": "viz",
+     "kind": "graph",
+     "title": "One grade, many readers",
+     "cap": "The grade is set once and used everywhere. An error in it travels to every box",
+     "nodes": [
+      {
+       "id": "len",
+       "h": "Lender and analyst",
+       "x": "Propose it",
+       "col": 1,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "app",
+       "h": "Credit officer",
+       "x": "Approves it",
+       "col": 2,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "rev",
+       "h": "Loan review",
+       "x": "Tests it later",
+       "col": 3,
+       "row": 1,
+       "tone": "n"
+      },
+      {
+       "id": "g",
+       "h": "The grade",
+       "x": "One number for each loan",
+       "col": 2,
+       "row": 2,
+       "tone": "a"
+      },
+      {
+       "id": "pm",
+       "h": "Portfolio manager",
+       "x": "Watches weak grades more often",
+       "col": 3,
+       "row": 2,
+       "tone": "b"
+      },
+      {
+       "id": "pri",
+       "h": "Pricing",
+       "x": "Riskier grades pay more",
+       "col": 1,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "all",
+       "h": "Allowance",
+       "x": "Riskier grades carry more reserve",
+       "col": 2,
+       "row": 3,
+       "tone": "b"
+      },
+      {
+       "id": "brd",
+       "h": "Board and examiners",
+       "x": "Judge the whole loan book by it",
+       "col": 3,
+       "row": 3,
+       "tone": "b"
+      }
+     ],
+     "edges": [
+      {
+       "from": "len",
+       "to": "g",
+       "label": "proposes"
+      },
+      {
+       "from": "app",
+       "to": "g",
+       "label": "approves"
+      },
+      {
+       "from": "rev",
+       "to": "g",
+       "label": "tests"
+      },
+      {
+       "from": "g",
+       "to": "pm"
+      },
+      {
+       "from": "g",
+       "to": "pri"
+      },
+      {
+       "from": "g",
+       "to": "all"
+      },
+      {
+       "from": "g",
+       "to": "brd"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Who uses the grade"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Reader",
+      "What the grade decides"
+     ],
+     "rows": [
+      [
+       "Approver",
+       "How much authority is needed and how hard to look"
+      ],
+      [
+       "Pricing",
+       "The spread: a weaker grade means a higher expected loss"
+      ],
+      [
+       "Finance",
+       "The reserve held against the loan"
+      ],
+      [
+       "Portfolio manager",
+       "How often the loan is reviewed"
+      ],
+      [
+       "Board",
+       "Whether the loan book is getting safer or riskier"
+      ],
+      [
+       "Examiners",
+       "Whether the bank sees its own risk clearly"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The grade belongs to the bank, not to the lender. The lender or [[credit-analyst|analyst]] proposes it, a credit officer or committee approves it, and [[loan-review|loan review]] tests it later without asking the lender's permission. That separation exists because the person who brought in the loan is the person least able to see it turning."
+    },
+    {
+     "t": "viz",
+     "kind": "cols",
+     "title": "Example: a $400 million commercial loan book by grade",
+     "cap": "Most dollars sit in the middle pass grades. The board watches the right-hand tail and whether it is growing",
+     "cats": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8 to 10"
+     ],
+     "fmt": "usdm",
+     "xname": "Grade",
+     "series": [
+      {
+       "name": "Balance",
+       "tone": "a",
+       "vals": [
+        4000000,
+        20000000,
+        96000000,
+        168000000,
+        72000000,
+        20000000,
+        10000000,
+        10000000
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Accuracy"
+    },
+    {
+     "t": "p",
+     "x": "A grade is accurate when a stranger with the same file would reach the same grade using the bank's written definitions. It is a statement about the loan as it is today. It is not a forecast of how things will look once the new contract comes in, and it is not a reward for a borrower who has always paid."
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "The same loan, graded on time and graded late",
+     "cap": "The loss may be the same either way. What changes is how many choices the bank still has",
+     "cols": [
+      {
+       "h": "Downgraded when coverage first slipped",
+       "tone": "a",
+       "items": [
+        "Reviewed every quarter from that point",
+        "Borrower asked for a plan while cash remained",
+        "Reserve built a little at a time",
+        "More collateral or a paydown negotiated",
+        "Examiners agree with the grade"
+       ]
+      },
+      {
+       "h": "Downgraded after payments stopped",
+       "tone": "d",
+       "items": [
+        "Reviewed once a year until the default",
+        "The first hard talk happens in a crisis",
+        "Reserve taken all at once, against one quarter's earnings",
+        "Collateral already sold or pledged elsewhere",
+        "Examiners question every other grade too"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Timeliness"
+    },
+    {
+     "t": "p",
+     "x": "Grades go stale. A grade set at approval reflects the statements in hand that day. Every new fact is a reason to look again."
+    },
+    {
+     "t": "viz",
+     "kind": "timeline",
+     "title": "Moments that call for a fresh look at the grade",
+     "cap": "The yearly review is the least of them. Events do not wait for the calendar",
+     "items": [
+      {
+       "when": "At approval",
+       "h": "First grade",
+       "x": "Set with the credit memo",
+       "tone": "n"
+      },
+      {
+       "when": "New statements",
+       "h": "Annual and interim results",
+       "x": "Coverage and leverage are recomputed",
+       "tone": "n"
+      },
+      {
+       "when": "Covenant test",
+       "h": "A breach or a waiver",
+       "x": "Why it happened matters more than the waiver",
+       "tone": "c"
+      },
+      {
+       "when": "Payments",
+       "h": "30 days late",
+       "x": "Or an overdraft that keeps coming back",
+       "tone": "c"
+      },
+      {
+       "when": "News",
+       "h": "A lost customer, a lawsuit, an owner's illness",
+       "x": "Anything that changes the source of repayment",
+       "tone": "d"
+      },
+      {
+       "when": "Renewal",
+       "h": "A line matures or a loan changes",
+       "x": "A full new underwriting",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Grade the loan you have",
+     "x": "Rate what the file shows today. If the grade depends on something that has not happened yet, the grade is too high. Upgrades are for improvement that has already shown up in the numbers."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "The pull toward optimism",
+     "x": "Lenders are often paid on growth and judged on problem loans, so a downgrade feels like an admission. Good banks remove the sting: a lender who downgrades early is treated as doing the job, and a lender whose loans are downgraded by loan review or examiners is asked why they did not see it first."
+    },
+    {
+     "t": "p",
+     "x": "Larkfield will receive its first grade when the three loans are approved. Later lessons score it on a ten grade example scale. The grade will be looked at again when the FY2026 statements arrive, and at each renewal of the line."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Read the definition of the grade, not its name",
+       "x": "Banks use the same words for different things."
+      },
+      {
+       "h": "Find the date of the newest statement in the file",
+       "x": "If it is more than a year old, the grade is resting on old facts."
+      },
+      {
+       "h": "Recompute coverage yourself",
+       "x": "Use the method in the bank's policy, after distributions."
+      },
+      {
+       "h": "Ask what has happened since",
+       "x": "Payment history, covenant tests, line usage and news."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "risk-rating",
+    "allowance",
+    "credit-analyst",
+    "loan-review",
+    "pricing",
+    "portfolio-manager",
+    "expected-loss"
+   ],
+   "quiz": [
+    {
+     "q": "A borrower's coverage fell from 1.50x to 1.05x. A large new contract is expected next quarter, and the lender wants to hold the grade until then. What is right?",
+     "choices": [
+      "Hold the grade, since the contract will fix the problem",
+      "Downgrade now on today's numbers, and upgrade when the contract shows up in results",
+      "Wait for the annual review"
+     ],
+     "answer": 1,
+     "why": "A grade describes the loan as it is. The contract is a hope until it produces cash. Holding the grade means the bank's reports, reserves and attention are all set for a borrower that no longer exists."
+    },
+    {
+     "q": "Why does loan review test grades without relying on the lender?",
+     "choices": [
+      "The person who made the loan has the most reason to see it favorably",
+      "Lenders are not trained to grade loans",
+      "Lenders are not allowed to propose grades"
+     ],
+     "answer": 0,
+     "why": "Lenders do propose grades and usually know the borrower best. The issue is incentive and closeness, not skill. An independent check catches the cases where hope has replaced analysis."
+    },
+    {
+     "q": "Two banks each hold $10 million of loans that will end as losses. Bank A downgraded them two years before default. Bank B downgraded them in the quarter they defaulted. Which statement is most accurate?",
+     "choices": [
+      "Both banks are in the same position",
+      "Bank B is better off because it showed higher earnings for longer",
+      "Bank A had time to build reserves and to act while the borrowers still had choices"
+     ],
+     "answer": 2,
+     "why": "Early grading does not prevent every loss, but it spreads the reserve over time and opens options such as more collateral or an orderly exit. Bank B's earlier earnings were overstated, not better."
+    },
+    {
+     "q": "In the example loan book, grades 7 and worse total $20 million out of $400 million. What share of the book is criticized?",
+     "choices": [
+      "2.5%",
+      "5%",
+      "10%",
+      "20%"
+     ],
+     "answer": 1,
+     "why": "$20 million divided by $400 million is 5%. The 2.5% answer counts only one of the two bars."
+    }
+   ],
+   "practice": "Use Larkfield, or any loan you can read about. Write down five facts from the file that a grade should rest on, each with its date. Circle any fact that is more than twelve months old.",
+   "deeper": [
+    {
+     "label": "OCC Comptroller's Handbook index",
+     "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html",
+     "x": "The Rating Credit Risk booklet explains what examiners expect of a rating system"
+    }
+   ]
+  },
+  {
+   "id": "m26-l2",
+   "big": "Most banks use eight to ten grades. The top grades are all pass and differ by degree. The bottom four are the regulators' categories. Watch sits between: still pass, but under a closer eye.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "There is no official scale for good loans. Each bank writes its own, with as many [[pass]] grades as it finds useful. The bad end is different: every bank must be able to sort troubled loans into the four categories the regulators use. A typical scale joins the two, with the bank's own pass grades on top and the regulators' categories at the bottom."
+    },
+    {
+     "t": "viz",
+     "kind": "scale",
+     "title": "A ten grade scale",
+     "cap": "An example layout. Grade 1 is the safest. Some banks use eight grades, some twelve, and a few number them the other way",
+     "min": 1,
+     "max": 10,
+     "fmt": "num",
+     "zones": [
+      {
+       "to": 5.5,
+       "label": "Pass, grades 1 to 5",
+       "tone": "good"
+      },
+      {
+       "to": 6.5,
+       "label": "Watch, 6",
+       "tone": "c"
+      },
+      {
+       "to": 7.5,
+       "label": "Special mention, 7",
+       "tone": "warn"
+      },
+      {
+       "to": 10,
+       "label": "Classified, 8 to 10",
+       "tone": "bad"
+      }
+     ],
+     "marks": [
+      {
+       "v": 4,
+       "label": "Larkfield at approval, grade"
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Grade",
+      "Name",
+      "What it looks like"
+     ],
+     "rows": [
+      [
+       "1",
+       "Minimal risk",
+       "Secured by cash on deposit at the bank"
+      ],
+      [
+       "2",
+       "Strong",
+       "Large, liquid company with audited statements and coverage above 2.00x every year"
+      ],
+      [
+       "3",
+       "Good",
+       "Coverage of 1.50x or better, low leverage, steady results over several years"
+      ],
+      [
+       "4",
+       "Satisfactory",
+       "Coverage above the policy minimum with a cushion, average leverage, sound collateral"
+      ],
+      [
+       "5",
+       "Acceptable",
+       "Meets policy with little room, or has a short history, thin collateral or uneven results"
+      ],
+      [
+       "6",
+       "Watch",
+       "Still pass, but a negative trend or event needs closer follow-up"
+      ],
+      [
+       "7",
+       "Special mention",
+       "Potential weaknesses that deserve management's close attention"
+      ],
+      [
+       "8",
+       "Substandard",
+       "A well-defined weakness that puts repayment in jeopardy"
+      ],
+      [
+       "9",
+       "Doubtful",
+       "Substandard, and collection in full is highly questionable"
+      ],
+      [
+       "10",
+       "Loss",
+       "Uncollectible. Charged off"
+      ]
+     ],
+     "note": "Grades 1 to 6 are an example. The wording of grades 7 to 10 follows the regulators' definitions, which the next lesson quotes in full."
+    },
+    {
+     "t": "h",
+     "x": "Three words that sort the scale"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Pass, criticized and classified",
+     "cap": "Classified loans are a subset of criticized loans. Special mention is criticized but not classified",
+     "root": {
+      "h": "All commercial loans",
+      "tone": "n",
+      "kids": [
+       {
+        "h": "Pass",
+        "x": "Grades 1 to 6",
+        "tone": "good",
+        "kids": [
+         {
+          "h": "Watch",
+          "x": "Grade 6. The bank's own label, still pass",
+          "tone": "c"
+         }
+        ]
+       },
+       {
+        "h": "Criticized",
+        "x": "Grades 7 to 10",
+        "tone": "warn",
+        "kids": [
+         {
+          "h": "Special mention",
+          "x": "Grade 7. Not classified",
+          "tone": "warn"
+         },
+         {
+          "h": "Classified",
+          "x": "Grades 8 to 10",
+          "tone": "bad",
+          "kids": [
+           {
+            "h": "Substandard",
+            "x": "Grade 8",
+            "tone": "bad"
+           },
+           {
+            "h": "Doubtful",
+            "x": "Grade 9",
+            "tone": "bad"
+           },
+           {
+            "h": "Loss",
+            "x": "Grade 10",
+            "tone": "bad"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "[[criticized|Criticized]] means special mention or worse. [[classified|Classified]] means substandard or worse. Both totals go to the board, and examiners compare classified loans with the bank's capital and reserves. A [[watch-list|watch]] grade is the bank's own invention: a pass loan that someone should look at more often."
+    },
+    {
+     "t": "h",
+     "x": "What separates one grade from the next"
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "The same five questions, answered grade by grade",
+     "cap": "Moving right, the answer in the first row changes from yes, to yes for now, to no",
+     "corner": "Question",
+     "xlabel": "Grade",
+     "ylabel": "What the analyst asks",
+     "xs": [
+      "Grades 3 and 4",
+      "Grade 5",
+      "Grade 6, watch",
+      "Grade 7, special mention",
+      "Grade 8, substandard"
+     ],
+     "ys": [
+      "Does cash flow cover the payments?",
+      "Is the cushion intact?",
+      "Would collateral repay the loan?",
+      "Is the information current?",
+      "What does the bank do?"
+     ],
+     "cells": [
+      [
+       "Yes, with room",
+       "Yes, with little room",
+       "Yes, but the trend is down",
+       "Yes today, with a threat in sight",
+       "No, or only by draining reserves"
+      ],
+      [
+       "Equity and liquidity are sound",
+       "Thin but stable",
+       "Shrinking",
+       "Shrinking, with no plan to stop it",
+       "Largely gone"
+      ],
+      [
+       "Yes, at lendable value",
+       "Yes, at market value",
+       "Probably",
+       "Uncertain, or poorly controlled",
+       "Some loss is a distinct possibility if nothing changes"
+      ],
+      [
+       "Yes",
+       "Yes",
+       "Late or lower in quality",
+       "Stale or incomplete",
+       "Often unreliable"
+      ],
+      [
+       "Yearly review",
+       "Yearly review",
+       "Quarterly review",
+       "Written action plan",
+       "Workout plan, often with a specialist"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Between pass grades the difference is one of degree: more cushion or less. The step from 6 to 7 is different in kind. It needs a potential weakness you can name. The step from 7 to 8 needs a weakness that is no longer potential: it is visible in the numbers and it threatens repayment. The exact words come in the next lesson."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "Example: chance of default within a year, by grade",
+     "cap": "Invented figures in a realistic shape. Risk does not rise in even steps. Each grade down at least doubles it",
+     "fmt": "pct",
+     "items": [
+      {
+       "label": "Grade 2",
+       "v": 0.001,
+       "tone": "a"
+      },
+      {
+       "label": "Grade 3",
+       "v": 0.005,
+       "tone": "a"
+      },
+      {
+       "label": "Grade 4",
+       "v": 0.015,
+       "tone": "a"
+      },
+      {
+       "label": "Grade 5",
+       "v": 0.03,
+       "tone": "a"
+      },
+      {
+       "label": "Grade 6",
+       "v": 0.07,
+       "tone": "c"
+      },
+      {
+       "label": "Grade 7",
+       "v": 0.15,
+       "tone": "d"
+      },
+      {
+       "label": "Grade 8",
+       "v": 0.3,
+       "tone": "d"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Watch is not special mention, and neither is a parking place",
+     "x": "Watch is a pass grade for a loan that needs more attention. [[special-mention|Special mention]] is a regulatory category for a loan with a named potential weakness. Do not hold a loan in watch because special mention would have to be reported, and do not use special mention as a compromise for a loan that already meets the definition of [[substandard]]."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "Read the bank's own scale",
+     "x": "Scales differ in length, in direction and in names. One bank's 4 is another bank's 5. Some split grades with a plus and a minus. On the first day at any bank, read the grade definitions in the credit policy and ask to see two files at each pass grade."
+    },
+    {
+     "t": "p",
+     "x": "Where does Larkfield sit? Coverage after distributions is {{opco.coverage.proposedDscrAfterDist|x}} against a 1.25x minimum, leverage is modest and the collateral is sound. That reads like the grade 4 line of the table. The worksheet two lessons on tests that first impression factor by factor."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Find the line between pass and criticized",
+       "x": "On this scale it falls between 6 and 7."
+      },
+      {
+       "h": "Read the pass grades from the bottom up",
+       "x": "The lowest pass grade tells you the least the bank will accept on a new loan."
+      },
+      {
+       "h": "Note what moves a loan one step",
+       "x": "Good definitions name a measure, such as coverage, and a level."
+      },
+      {
+       "h": "Match a real file to the words",
+       "x": "Use the definition, not your feeling about the borrower."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "risk-rating",
+    "pass",
+    "watch-list",
+    "criticized",
+    "classified",
+    "special-mention",
+    "substandard",
+    "doubtful",
+    "loss",
+    "probability-of-default"
+   ],
+   "quiz": [
+    {
+     "q": "A bank reports $12 million of special mention loans, $9 million substandard and $1 million doubtful. What are its criticized and classified totals?",
+     "choices": [
+      "Criticized $22 million, classified $10 million",
+      "Criticized $12 million, classified $10 million",
+      "Criticized $22 million, classified $22 million",
+      "Criticized $10 million, classified $22 million"
+     ],
+     "answer": 0,
+     "why": "Criticized is special mention and worse: $12 million plus $9 million plus $1 million. Classified leaves out special mention: $9 million plus $1 million. The second answer forgets that classified loans are also criticized."
+    },
+    {
+     "q": "A loan pays as agreed and coverage is 1.30x. The latest statements came two months late and showed one soft quarter. On the example scale, which grade fits best?",
+     "choices": [
+      "4, satisfactory",
+      "6, watch",
+      "8, substandard"
+     ],
+     "answer": 1,
+     "why": "Nothing threatens repayment yet, so the loan is still pass. But there is a negative signal that deserves more frequent review, which is what watch is for. Leaving it at 4 ignores the signal. Substandard needs a well-defined weakness."
+    },
+    {
+     "q": "What has to be true to move a loan from grade 7 to grade 8 on this scale?",
+     "choices": [
+      "Any payment is late",
+      "The collateral value has fallen",
+      "The weakness is no longer potential: it is well defined and puts repayment in jeopardy"
+     ],
+     "answer": 2,
+     "why": "The line between special mention and substandard is the line between a potential weakness and a well-defined one. Late payments and lower collateral values are evidence, but neither is the test by itself."
+    },
+    {
+     "q": "Using the example default rates, about how much more likely to default is a grade 6 loan than a grade 4 loan?",
+     "choices": [
+      "About 2 times",
+      "About 5 times",
+      "About 20 times"
+     ],
+     "answer": 1,
+     "why": "7% divided by 1.5% is about 4.7. Two grades down is not twice the risk. The steps get steeper toward the bottom of the scale."
+    }
+   ],
+   "practice": "Write one sentence for each of grades 3, 4, 5 and 6 that names a coverage level, in your own words, as if you were drafting a bank's policy. Then say which sentence Larkfield's {{opco.coverage.proposedDscrAfterDist|x}} falls under, and what result next year would move it down one grade.",
+   "deeper": []
+  },
+  {
+   "id": "m26-l3",
+   "big": "Four definitions are the same at every bank: special mention, substandard, doubtful and loss. Each turns on a few exact words. Learn the words, and start every rating from whether the borrower can repay from its own cash flow.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Banks write their own pass grades. They do not write the bottom four. The federal bank regulators use one set of definitions when they examine loans, and banks adopt the same words so that their grades and the examiners' grades can be compared line by line. The definitions below are quoted from the [[fdic|FDIC]] examination manual. The [[occ|OCC]] uses the same text with the word bank in place of institution."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "dir": "v",
+     "title": "The ladder down",
+     "cap": "Each rung adds one idea to the rung above it",
+     "nodes": [
+      {
+       "h": "Pass",
+       "x": "Repayment as agreed is expected. No weakness needs special attention",
+       "tone": "good"
+      },
+      {
+       "h": "Special mention",
+       "x": "Potential weaknesses. Not yet a threat to repayment",
+       "tone": "warn"
+      },
+      {
+       "h": "Substandard",
+       "x": "A well-defined weakness. A distinct possibility of some loss if it is not corrected",
+       "tone": "bad"
+      },
+      {
+       "h": "Doubtful",
+       "x": "Substandard, and collection in full is highly questionable and improbable",
+       "tone": "bad"
+      },
+      {
+       "h": "Loss",
+       "x": "Uncollectible. Of so little value that it should be written off now",
+       "tone": "bad"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Special mention"
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "The definition",
+     "x": "\"A Special Mention asset has potential weaknesses that deserve management's close attention. If left uncorrected, these potential weaknesses may result in deterioration of the repayment prospects for the asset or in the institution's credit position at some future date. Special Mention assets are not adversely classified and do not expose an institution to sufficient risk to warrant adverse classification.\""
+    },
+    {
+     "t": "p",
+     "x": "The word that does the work is *potential*. The borrower can still pay. Something has appeared that could change that if nobody acts: a falling trend, a lost customer, a covenant breach, statements the bank cannot get. [[special-mention|Special mention]] is not a classification. It is a flag that says management must pay attention now."
+    },
+    {
+     "t": "h",
+     "x": "Substandard"
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "The definition",
+     "x": "\"Substandard loans are inadequately protected by the current sound worth and paying capacity of the obligor or of the collateral pledged, if any. Loans so classified must have a well-defined weakness or weaknesses that jeopardize the liquidation of the debt. They are characterized by the distinct possibility that the institution will sustain some loss if the deficiencies are not corrected.\""
+    },
+    {
+     "t": "p",
+     "x": "Three phrases matter. *Paying capacity of the obligor* is the borrower's own ability to pay. *Well-defined weakness* means you can point to it in the file today, such as coverage below 1.00x. *Distinct possibility of some loss* describes [[substandard]] loans as a group. It does not say this loan will lose money. Many substandard loans are repaid in full, and many are current on their payments."
+    },
+    {
+     "t": "h",
+     "x": "Doubtful and loss"
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Doubtful",
+     "x": "\"Loans classified Doubtful have all the weaknesses inherent in those classified Substandard with the added characteristic that the weaknesses make collection or liquidation in full, on the basis of currently known facts, conditions, and values, highly questionable and improbable.\""
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Loss",
+     "x": "\"Loans classified Loss are considered uncollectible and of such little value that their continuance as bankable assets is not warranted. This classification does not mean that the loan has absolutely no recovery or salvage value but rather it is not practical or desirable to defer writing off this basically worthless asset even though partial recovery may be effected in the future.\""
+    },
+    {
+     "t": "p",
+     "x": "[[doubtful|Doubtful]] is substandard plus one fact: on what is known today, the bank will probably not collect everything. It is typically used while a pending event, such as a sale of the business or the collateral, keeps the size of the loss from being known, and it is meant to be a short stay. [[loss|Loss]] does not mean the bank stops collecting. It means the bank stops carrying the amount as an asset. The balance is [[charge-off|charged off]], and anything recovered later is a bonus."
+    },
+    {
+     "t": "h",
+     "x": "Telling them apart"
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Which category? A path through the definitions",
+     "cap": "Start with the borrower's own ability to pay. Collateral and guarantors enter at the later questions",
+     "root": {
+      "h": "Can normal cash flow repay the loan as agreed?",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "Yes",
+        "h": "Is there a potential weakness that needs close attention?",
+        "tone": "n",
+        "kids": [
+         {
+          "edge": "No",
+          "h": "Pass",
+          "tone": "good"
+         },
+         {
+          "edge": "Yes",
+          "h": "Special mention",
+          "tone": "warn"
+         }
+        ]
+       },
+       {
+        "edge": "No, or in real doubt",
+        "h": "A well-defined weakness. Is collection in full highly questionable?",
+        "tone": "n",
+        "kids": [
+         {
+          "edge": "No",
+          "h": "Substandard",
+          "tone": "bad"
+         },
+         {
+          "edge": "Yes",
+          "h": "Is the amount of loss still unknown?",
+          "tone": "n",
+          "kids": [
+           {
+            "edge": "Yes",
+            "h": "Doubtful",
+            "tone": "bad"
+           },
+           {
+            "edge": "No",
+            "h": "Loss",
+            "x": "Charge off the uncollectible part",
+            "tone": "bad"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Four example borrowers",
+     "cap": "Invented cases. Notice that the first two are both current on their payments",
+     "cols": [
+      {
+       "h": "Special mention",
+       "x": "A regional trucking firm",
+       "tone": "warn",
+       "items": [
+        "Lost a contract worth 15% of sales",
+        "Coverage fell from 1.60x to 1.15x",
+        "Still pays from its own cash flow",
+        "Replacement work is being bid, not signed"
+       ]
+      },
+      {
+       "h": "Substandard",
+       "x": "A machine shop",
+       "tone": "bad",
+       "items": [
+        "Coverage of 0.85x for two years running",
+        "Payments are made from the owner's savings",
+        "The line is fully drawn and no longer revolves",
+        "Collateral would cover the balance today"
+       ]
+      },
+      {
+       "h": "Doubtful",
+       "x": "A restaurant group",
+       "tone": "bad",
+       "items": [
+        "Closed, and payments have stopped",
+        "The building is under contract to sell",
+        "If the sale closes, most of the loan is repaid",
+        "If it fails, the shortfall is large"
+       ]
+      },
+      {
+       "h": "Loss",
+       "x": "The same group, later",
+       "tone": "bad",
+       "items": [
+        "The sale closed and the proceeds were applied",
+        "$120,000 remains unpaid",
+        "The guarantor has filed bankruptcy",
+        "The $120,000 is charged off"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Repayment capacity comes first"
+    },
+    {
+     "t": "p",
+     "x": "Examiners begin with the borrower's ability to repay from operations, because that is how a loan is meant to be repaid. [[collateral|Collateral]] and [[guarantor|guarantors]] are weighed next. Strong support can limit how far a grade falls, and a guarantor who is actually making the payments counts. But collateral alone rarely earns a pass for a business that cannot pay. When collateral clearly covers only part of a troubled loan, examiners may split it: the covered part substandard, the rest doubtful or loss."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Three things the definitions do not say",
+     "x": "They do not mention days past due: a loan can be substandard and current. They do not say a loss will happen on this loan. And they are not the same as [[nonaccrual]], which is an accounting status with its own test. Keep the three ideas apart."
+    },
+    {
+     "t": "p",
+     "x": "Test Larkfield against the words. Can it repay from normal cash flow? Yes: coverage after distributions is {{opco.coverage.proposedDscrAfterDist|x}}. Is there a potential weakness that deserves close attention? Thin headroom and a rising line are risks to watch, but they are answered in the structure and nothing is deteriorating. The loans are pass. If FY2026 showed coverage of 1.05x while the owners kept drawing, the same question would get a different answer."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Ask the cash flow question first",
+       "x": "Use the newest statements, after distributions, against scheduled payments."
+      },
+      {
+       "h": "Name the weakness in one sentence",
+       "x": "If you cannot name one, the loan is pass. If you can, decide whether it is potential or already visible in the numbers."
+      },
+      {
+       "h": "Then weigh the support",
+       "x": "Collateral at liquidation value, and guarantors who can and will pay."
+      },
+      {
+       "h": "Quote the definition in your write-up",
+       "x": "Use its exact words and show which fact in the file meets each one."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "special-mention",
+    "substandard",
+    "doubtful",
+    "loss",
+    "classified",
+    "charge-off",
+    "nonaccrual",
+    "collateral",
+    "guarantor",
+    "occ"
+   ],
+   "quiz": [
+    {
+     "q": "A borrower is current on every payment. Coverage has been 0.80x for two years, and the owner covers the gap from savings that are running down. Which category fits?",
+     "choices": [
+      "Pass, because the payments are current",
+      "Special mention",
+      "Substandard",
+      "Loss"
+     ],
+     "answer": 2,
+     "why": "The weakness is well defined: the business cannot pay from its own cash flow, and the outside support is running out. Being current does not make a loan pass. Special mention is for weaknesses that are still only potential."
+    },
+    {
+     "q": "Coverage is 1.30x. The borrower's largest customer, 40% of sales, has given notice that it will stop buying in six months. No replacement is signed. Which category fits best today?",
+     "choices": [
+      "Pass",
+      "Special mention",
+      "Doubtful"
+     ],
+     "answer": 1,
+     "why": "The borrower can pay today, so there is no well-defined weakness yet. But a named event will damage repayment if nothing changes. That is a potential weakness that deserves management's close attention."
+    },
+    {
+     "q": "A closed business owes $500,000. Its building is listed for sale and offers range from $300,000 to $520,000. What is the best classification today?",
+     "choices": [
+      "Doubtful: collection in full is highly questionable and the amount of loss depends on a pending sale",
+      "Loss: charge off all $500,000 now",
+      "Special mention"
+     ],
+     "answer": 0,
+     "why": "Full collection is improbable on today's facts, but the loss cannot be sized until the sale happens. An examiner might split the loan, rating the part covered by the lowest offer substandard. Charging off the whole balance ignores real collateral value."
+    },
+    {
+     "q": "A loan is classified loss and charged off. What does the bank do next about collecting?",
+     "choices": [
+      "It stops. The debt is forgiven",
+      "It keeps collecting. The charge-off removes the asset from the bank's books, not the borrower's obligation",
+      "It reverses the charge-off after 90 days"
+     ],
+     "answer": 1,
+     "why": "The definition itself says a loss loan may still have recovery value. The charge-off is an accounting step. The borrower and any guarantors still owe the money."
+    },
+    {
+     "q": "A business covers only 0.70x of its payments. The loan is secured by real estate at 40% of value, and the lender argues for a pass grade because the bank cannot lose. What is the best response?",
+     "choices": [
+      "Agree, since no loss is possible",
+      "Repayment capacity comes first. The weakness is well defined, so substandard is likely even if loss is unlikely",
+      "Rate it loss"
+     ],
+     "answer": 1,
+     "why": "Collateral limits the loss, but the borrower cannot repay as agreed and the way out is a sale of the property. That is a well-defined weakness. The strong collateral is a reason it is not doubtful."
+    }
+   ],
+   "practice": "Take the four example borrowers. For each one, underline the fact that decides the category and write beside it the phrase from the definition that it meets. Then change one fact in the machine shop example so that it becomes special mention instead.",
+   "deeper": [
+    {
+     "label": "FDIC examination manual, section 3.2, Loans",
+     "url": "https://www.fdic.gov/regulations/safety/manual/section3-2.pdf",
+     "x": "The source of the four definitions quoted here"
+    },
+    {
+     "label": "OCC Comptroller's Handbook index",
+     "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html",
+     "x": "See the Rating Credit Risk booklet"
+    },
+    {
+     "label": "Federal Reserve Commercial Bank Examination Manual",
+     "url": "https://www.federalreserve.gov/publications/supervision_cbem.htm",
+     "x": "Section 2008 covers classification of credits"
+    }
+   ]
+  },
+  {
+   "id": "m26-l4",
+   "big": "A rating worksheet scores the same factors on every loan: coverage, leverage, liquidity, collateral, guarantor and management. The score suggests a grade. Judgment can override it, but only with a written reason.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Definitions say what each grade means. A worksheet makes analysts reach the grade the same way every time. It lists the factors, gives each a score against written ranges, weights them and adds them up. The total points to a grade. Then a person decides whether the total tells the truth."
+    },
+    {
+     "t": "viz",
+     "kind": "anatomy",
+     "title": "A rating worksheet, filled in for the case",
+     "cap": "An example layout. The weight is in the left column and the score is in the note. 1 is the best score",
+     "doc": "Risk rating worksheet",
+     "sub": "Larkfield Packaging and Larkfield Industrial Holdings, at approval",
+     "rows": [
+      {
+       "sec": "Weight, factor and measure"
+      },
+      {
+       "line": "30%",
+       "label": "Repayment capacity: coverage after distributions",
+       "v": "1.43x",
+       "note": "Score 4. Above the 1.25x minimum with a 12.7% cushion",
+       "hl": true
+      },
+      {
+       "line": "20%",
+       "label": "Leverage: total debt to EBITDA after closing",
+       "v": "2.02x",
+       "note": "Score 3. Under 2.50x with the new loan included"
+      },
+      {
+       "line": "10%",
+       "label": "Liquidity: current ratio at September 30, 2026",
+       "v": "1.53",
+       "note": "Score 4. The quick ratio is 0.87"
+      },
+      {
+       "line": "15%",
+       "label": "Collateral: all three loans at policy advance rates",
+       "v": "Covered",
+       "note": "Score 3. Real estate at 60.4% of value. Borrowing base of $1,246,422 for a $750,000 line"
+      },
+      {
+       "line": "10%",
+       "label": "Guarantors: liquid assets and adjusted net worth",
+       "v": "$775,000 and $2,888,000",
+       "note": "Score 3. Credit scores of 782 and 741"
+      },
+      {
+       "line": "15%",
+       "label": "Management and information",
+       "v": "In business since 2009",
+       "note": "Score 4. Annual figures from tax returns, interim figures company-prepared"
+      },
+      {
+       "sec": "Result"
+      },
+      {
+       "label": "Weighted score",
+       "v": "3.55",
+       "note": "Rounds to grade 4"
+      },
+      {
+       "label": "Override",
+       "v": "None",
+       "note": "No fact calls for moving the grade up or down"
+      },
+      {
+       "label": "Risk rating",
+       "v": "4, satisfactory",
+       "note": "A pass grade",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Scoring each factor"
+    },
+    {
+     "t": "p",
+     "x": "Each factor is scored against ranges written into policy, so two analysts with the same numbers get the same score. The grid below is an example. The green cells show where Larkfield falls."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "An example scoring grid",
+     "cap": "Banks set their own ranges and often use separate grids for real estate, business and farm loans",
+     "corner": "Factor",
+     "xlabel": "Score",
+     "ylabel": "Factor",
+     "xs": [
+      "Score 3",
+      "Score 4",
+      "Score 5",
+      "Score 6"
+     ],
+     "ys": [
+      "Coverage after distributions",
+      "Total debt to EBITDA",
+      "Current ratio",
+      "Collateral",
+      "Guarantors",
+      "Management and information"
+     ],
+     "cells": [
+      [
+       "1.50x or more",
+       {
+        "x": "1.25x to 1.49x",
+        "tone": "a"
+       },
+       "1.10x to 1.24x",
+       "1.00x to 1.09x"
+      ],
+      [
+       {
+        "x": "Under 2.50x",
+        "tone": "a"
+       },
+       "2.50x to 3.49x",
+       "3.50x to 4.49x",
+       "4.50x or more"
+      ],
+      [
+       "1.75 or more",
+       {
+        "x": "1.25 to 1.74",
+        "tone": "a"
+       },
+       "1.00 to 1.24",
+       "Under 1.00"
+      ],
+      [
+       {
+        "x": "Covered at policy advance rates",
+        "tone": "a"
+       },
+       "Covered at market value only",
+       "Short at market value",
+       "Largely unsecured"
+      ],
+      [
+       {
+        "x": "Liquid, with net worth above the debt",
+        "tone": "a"
+       },
+       "Net worth mostly in the business",
+       "Little outside the business",
+       "No real support"
+      ],
+      [
+       "Deep team, reviewed or audited statements",
+       {
+        "x": "Proven owners, tax returns and internal statements",
+        "tone": "a"
+       },
+       "Short record or late statements",
+       "Turnover or unreliable numbers"
+      ]
+     ]
+    },
+    {
+     "t": "calc",
+     "title": "Add up the score",
+     "x": "Slide any factor and watch the grade move. Lower is better",
+     "inputs": [
+      {
+       "id": "cov",
+       "label": "Coverage, weight 30%",
+       "v": 4,
+       "fmt": "num",
+       "min": 1,
+       "max": 10,
+       "step": 1
+      },
+      {
+       "id": "lev",
+       "label": "Leverage, weight 20%",
+       "v": 3,
+       "fmt": "num",
+       "min": 1,
+       "max": 10,
+       "step": 1
+      },
+      {
+       "id": "liq",
+       "label": "Liquidity, weight 10%",
+       "v": 4,
+       "fmt": "num",
+       "min": 1,
+       "max": 10,
+       "step": 1
+      },
+      {
+       "id": "coll",
+       "label": "Collateral, weight 15%",
+       "v": 3,
+       "fmt": "num",
+       "min": 1,
+       "max": 10,
+       "step": 1
+      },
+      {
+       "id": "guar",
+       "label": "Guarantors, weight 10%",
+       "v": 3,
+       "fmt": "num",
+       "min": 1,
+       "max": 10,
+       "step": 1
+      },
+      {
+       "id": "mgmt",
+       "label": "Management and information, weight 15%",
+       "v": 4,
+       "fmt": "num",
+       "min": 1,
+       "max": 10,
+       "step": 1
+      }
+     ],
+     "outs": [
+      {
+       "id": "score",
+       "label": "Weighted score",
+       "f": "0.30 * cov + 0.20 * lev + 0.10 * liq + 0.15 * coll + 0.10 * guar + 0.15 * mgmt",
+       "fmt": "num2",
+       "expect": 3.55
+      },
+      {
+       "label": "Suggested grade",
+       "f": "round(score, 0)",
+       "fmt": "num",
+       "key": true,
+       "expect": 4,
+       "test": {
+        "op": "<=",
+        "v": 6,
+        "pass": "A pass grade",
+        "fail": "Criticized: test it against the regulators' definitions"
+       }
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Coverage carries the most weight because it measures the [[primary-repayment|primary source of repayment]]. Now move the coverage score to 6 and leave everything else alone. The total is 4.15 and still rounds to 4. That is the weakness of a pure score: good collateral and guarantors can average away a cash flow problem. Overrides exist to stop that. Try a borrower of your own in the full worksheet below."
+    },
+    {
+     "t": "widget",
+     "name": "riskRating"
+    },
+    {
+     "t": "h",
+     "x": "Overrides"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Example override rule",
+      "Effect"
+     ],
+     "rows": [
+      [
+       "Coverage below 1.00x in the latest year",
+       "The grade can be no better than 6"
+      ],
+      [
+       "Annual statements more than six months overdue",
+       "The grade can be no better than 6"
+      ],
+      [
+       "Any payment 30 days or more past due",
+       "The grade is reviewed within 10 days"
+      ],
+      [
+       "A fact meets one of the regulators' definitions",
+       "That category applies, whatever the score says"
+      ],
+      [
+       "The analyst's judgment",
+       "One grade up or down, with a written reason and approval"
+      ]
+     ],
+     "note": "Example rules. Each bank writes its own, and tracks how often scores are overridden and in which direction."
+    },
+    {
+     "t": "p",
+     "x": "The first four rows are caps: facts that limit the grade no matter how the other factors score. The last row is judgment. An override is not a flaw in the system. A pattern of overrides that all point upward is."
+    },
+    {
+     "t": "h",
+     "x": "Two grades instead of one"
+    },
+    {
+     "t": "p",
+     "x": "Many banks keep two ratings. The borrower rating answers how likely default is, and it is the same for every loan to that borrower. The facility rating answers how much would be lost if default happened, and it differs from loan to loan with the collateral. Multiply the two ideas and you have [[expected-loss|expected loss]], the number that feeds pricing and reserves."
+    },
+    {
+     "t": "viz",
+     "kind": "bars",
+     "title": "One borrower grade, three expected losses",
+     "cap": "Example: a 1.5% yearly chance of default for grade 4, times a loss if default of 10% for the real estate loan, 20% for the line and 30% for the equipment loan",
+     "fmt": "pct2",
+     "items": [
+      {
+       "label": "Real estate loan",
+       "v": 0.0015,
+       "tone": "a"
+      },
+      {
+       "label": "Line of credit",
+       "v": 0.003,
+       "tone": "b"
+      },
+      {
+       "label": "Equipment loan",
+       "v": 0.0045,
+       "tone": "c"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "One scale or two",
+     "x": "Smaller banks often use a single grade that blends both ideas and let strong collateral lift the grade a step. Banks with two-part ratings keep them apart, so that a weak borrower with good collateral shows up as exactly that. Know which system you are in before you argue about a grade."
+    },
+    {
+     "t": "h",
+     "x": "Rate the case"
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "Model rating rationale",
+     "x": "Risk rating 4, satisfactory. Repayment capacity is adequate: FY2025 cash flow after distributions covers proposed debt service 1.43x, and 2.50x before distributions. Leverage is moderate at 2.02x EBITDA after the new loan. Collateral covers all three loans at policy advance rates, and the guarantors hold $775,000 of liquid assets. The rating is held at 4 and not 3 because the cushion after distributions is 12.7%, the line has risen at every statement date and interim statements are company-prepared."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Compute the measures the worksheet asks for",
+       "x": "Use the bank's definitions, not your own, so that scores can be compared across loans."
+      },
+      {
+       "h": "Score each factor from the grid",
+       "x": "If a number sits on a line, take the weaker score."
+      },
+      {
+       "h": "Add the weighted total",
+       "x": "Then check the cap rules."
+      },
+      {
+       "h": "Decide whether to override",
+       "x": "Write the reason in one sentence that names a fact."
+      },
+      {
+       "h": "Write the rationale",
+       "x": "Three or four sentences that would let a reader rebuild the grade."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "risk-rating",
+    "primary-repayment",
+    "expected-loss",
+    "probability-of-default",
+    "loss-given-default",
+    "dscr",
+    "debt-to-ebitda",
+    "current-ratio",
+    "adjusted-net-worth",
+    "liquidity"
+   ],
+   "quiz": [
+    {
+     "q": "Using the lesson's weights, a borrower scores coverage 5, leverage 4, liquidity 4, collateral 3, guarantors 3 and management 4. What are the weighted score and the suggested grade?",
+     "choices": [
+      "Score 4.05, grade 4",
+      "Score 3.83, grade 4",
+      "Score 4.60, grade 5",
+      "Score 5.00, grade 5"
+     ],
+     "answer": 0,
+     "why": "1.50 plus 0.80 plus 0.40 plus 0.45 plus 0.30 plus 0.60 is 4.05, which rounds to 4. The 3.83 answer is the plain average of the six scores and ignores the weights."
+    },
+    {
+     "q": "A borrower's coverage is 0.90x and scores 7. Every other factor scores 2 or 3, so the weighted total is 4.0. An example cap says coverage below 1.00x cannot rate better than 6. What grade applies?",
+     "choices": [
+      "4, as the score says",
+      "6 or worse, and it should be tested against the substandard definition",
+      "5, as a compromise"
+     ],
+     "answer": 1,
+     "why": "The cap overrides the average. The borrower cannot pay from its own cash flow, which may be a well-defined weakness. Strong collateral and guarantors do not turn that into a mid pass grade."
+    },
+    {
+     "q": "A borrower rated 5 has a loan fully secured by cash on deposit at the bank. In a two-part rating system, what happens?",
+     "choices": [
+      "The borrower rating improves to 1",
+      "Both ratings become 5",
+      "The borrower rating stays 5, and the facility rating shows a very low loss if default"
+     ],
+     "answer": 2,
+     "why": "Cash collateral does not make the borrower less likely to default. It makes the loss close to nothing if default happens. Two-part ratings exist to keep those two facts apart."
+    },
+    {
+     "q": "Over a year, 40 worksheet scores were overridden: 37 upward and 3 downward. What does that suggest?",
+     "choices": [
+      "The grid is too harsh or lenders are pushing grades up. Either way credit management should look",
+      "Nothing. Overrides are allowed",
+      "Overrides should be banned"
+     ],
+     "answer": 0,
+     "why": "Overrides are a normal part of the system, but a one-way pattern means either the grid is wrong or judgment is being used to reach a wanted answer. Both need fixing. Banning overrides would only hide the pressure."
+    }
+   ],
+   "practice": "Score Larkfield again as if FY2026 came in with coverage after distributions of 1.12x and the line fully drawn at $750,000, with everything else unchanged. Use the example grid, compute the weighted score, and write a two sentence rationale. Say whether you would override the score and why.",
+   "deeper": []
+  },
+  {
+   "id": "m26-l5",
+   "big": "Two accounting consequences follow from credit quality. When full repayment is in doubt, the bank stops booking interest as income. And for every loan, good or bad, it holds a reserve for the losses it expects over the loan's life.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A grade describes risk. Two accounting rules turn that risk into numbers on the bank's own statements. [[nonaccrual|Nonaccrual]] decides whether interest the bank has not collected may be counted as income. The [[allowance]] for credit losses decides how much of the loan book the bank should assume it will never collect. An analyst feeds both, because both start from the facts in the credit file."
+    },
+    {
+     "t": "h",
+     "x": "When interest stops accruing"
+    },
+    {
+     "t": "p",
+     "x": "Normally a bank records interest as it is earned, day by day, whether or not the payment has arrived. That is fair only while the bank expects to be paid. The instructions for the [[call-report|Call Report]], the quarterly report every bank files, say when it must stop."
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "The nonaccrual rule",
+     "x": "A loan goes on nonaccrual when any one of three things is true: it is kept on a cash basis because the borrower's financial condition has deteriorated; payment in full of principal or interest is not expected; or principal or interest has been in default for 90 days or more, \"unless the asset is both well secured and in the process of collection.\" Source: Call Report Glossary, September 2026."
+    },
+    {
+     "t": "viz",
+     "kind": "tree",
+     "title": "Does this loan go on nonaccrual?",
+     "cap": "The 90 day test has an escape. The first test does not: doubt about full payment is enough on day one",
+     "root": {
+      "h": "Is payment in full of principal and interest expected?",
+      "tone": "n",
+      "kids": [
+       {
+        "edge": "No",
+        "h": "Nonaccrual",
+        "tone": "bad"
+       },
+       {
+        "edge": "Yes",
+        "h": "Is a payment 90 days or more past due?",
+        "tone": "n",
+        "kids": [
+         {
+          "edge": "No",
+          "h": "Keep accruing",
+          "tone": "good"
+         },
+         {
+          "edge": "Yes",
+          "h": "Well secured and in the process of collection?",
+          "tone": "n",
+          "kids": [
+           {
+            "edge": "Yes, both",
+            "h": "May keep accruing",
+            "tone": "warn"
+           },
+           {
+            "edge": "No",
+            "h": "Nonaccrual",
+            "tone": "bad"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "p",
+     "x": "Going on nonaccrual does three things. Interest that was booked but never collected is reversed out of income. No new interest is recorded. Payments that do arrive usually reduce [[principal]] until the bank is confident the rest will be collected. A loan generally returns to accrual when it is brought current and the bank again expects full repayment, which many banks test with about six months of steady payments."
+    },
+    {
+     "t": "calc",
+     "title": "What nonaccrual costs the bank's income",
+     "x": "Example: a $900,000 loan at 8.00% that has paid nothing for 90 days",
+     "inputs": [
+      {
+       "id": "loan",
+       "label": "Loan balance",
+       "v": 900000,
+       "fmt": "usd",
+       "min": 100000,
+       "max": 3000000,
+       "step": 50000
+      },
+      {
+       "id": "rate",
+       "label": "Rate",
+       "v": 0.08,
+       "fmt": "pct2"
+      },
+      {
+       "id": "days",
+       "label": "Unpaid interest",
+       "v": 90,
+       "fmt": "days",
+       "min": 30,
+       "max": 180,
+       "step": 30
+      }
+     ],
+     "outs": [
+      {
+       "label": "Accrued interest reversed from income",
+       "f": "loan * rate * days / 360",
+       "fmt": "usd",
+       "expect": 18000
+      },
+      {
+       "label": "Yearly interest no longer booked",
+       "f": "loan * rate",
+       "fmt": "usd",
+       "key": true,
+       "expect": 72000
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "The allowance, in plain words"
+    },
+    {
+     "t": "p",
+     "x": "Some share of every bank's loans will not be repaid. The allowance for credit losses is the bank's estimate of that share, held as a reserve against the loan balance. Under the accounting standard known as [[cecl|CECL]], which now applies to every bank, the estimate covers losses expected over the whole life of each loan and is made from the day the loan is booked. The older rule waited until a loss was probable."
+    },
+    {
+     "t": "viz",
+     "kind": "formula",
+     "title": "The reserve on a pool of similar loans",
+     "cap": "Example. Loans that share risk traits are reserved together, by type and by grade",
+     "parts": [
+      {
+       "h": "Balance of the pool",
+       "x": "Pass-rated equipment loans",
+       "v": 50000000,
+       "fmt": "usd",
+       "tone": "b"
+      },
+      {
+       "h": "Lifetime loss rate",
+       "x": "History, adjusted for today's conditions and a forecast",
+       "v": 0.011,
+       "fmt": "pct2",
+       "op": "×",
+       "tone": "c"
+      }
+     ],
+     "result": {
+      "h": "Allowance for the pool",
+      "x": "Held from day one",
+      "v": 550000,
+      "fmt": "usd"
+     }
+    },
+    {
+     "t": "viz",
+     "kind": "waterfall",
+     "title": "How the allowance moves in a year",
+     "cap": "Example bank. Provision is the expense that refills the reserve. Charge-offs use it up",
+     "fmt": "usd",
+     "items": [
+      {
+       "label": "Allowance at start of year",
+       "v": 5000000,
+       "kind": "start"
+      },
+      {
+       "label": "Provision expense",
+       "v": 600000,
+       "kind": "add"
+      },
+      {
+       "label": "Loans charged off",
+       "v": 450000,
+       "kind": "sub"
+      },
+      {
+       "label": "Recoveries",
+       "v": 50000,
+       "kind": "add"
+      },
+      {
+       "label": "Allowance at end of year",
+       "v": 5200000,
+       "kind": "total"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "The [[risk-rating|grade]] drives the loss rate. A pool of grade 4 loans carries a lower rate than a pool of grade 6 loans, so a downgrade raises the reserve and the provision expense that pays for it. That expense comes straight out of the bank's earnings. This is why a late downgrade hurts twice: the loss is the same, and it lands all at once."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Larkfield loan",
+      "Balance",
+      "Example pool rate",
+      "Reserve"
+     ],
+     "rows": [
+      [
+       "Real estate loan",
+       "$1,600,000",
+       "0.90%",
+       "$14,400"
+      ],
+      [
+       "Equipment loan",
+       "$480,000",
+       "1.10%",
+       "$5,280"
+      ],
+      [
+       "Line of credit, amount drawn",
+       "$596,519",
+       "1.10%",
+       "$6,562"
+      ],
+      {
+       "cells": [
+        "Total",
+        "$2,676,519",
+        "",
+        "$26,242"
+       ],
+       "total": true
+      }
+     ],
+     "note": "Example rates for pass-rated pools. A bank derives its own from its loss history and its outlook."
+    },
+    {
+     "t": "h",
+     "x": "Individually evaluated loans"
+    },
+    {
+     "t": "p",
+     "x": "A loan leaves its pool when it no longer behaves like the others in it. In practice that means larger loans on nonaccrual or headed for [[workout]]. The bank then estimates the loss on that one loan. When repayment is expected to come mainly from the collateral and the borrower is in financial difficulty, the measure is the collateral's fair value, less the cost of selling it if a sale is the plan."
+    },
+    {
+     "t": "calc",
+     "title": "Reserve on a collateral-dependent loan",
+     "x": "Example: the same $900,000 loan, now expected to be repaid by selling the building",
+     "inputs": [
+      {
+       "id": "loan",
+       "label": "Loan balance",
+       "v": 900000,
+       "fmt": "usd"
+      },
+      {
+       "id": "value",
+       "label": "Current appraised value",
+       "v": 850000,
+       "fmt": "usd",
+       "min": 500000,
+       "max": 1200000,
+       "step": 10000
+      },
+      {
+       "id": "cost",
+       "label": "Cost to sell",
+       "v": 0.08,
+       "fmt": "pct0",
+       "min": 0.04,
+       "max": 0.12,
+       "step": 0.01
+      }
+     ],
+     "outs": [
+      {
+       "id": "net",
+       "label": "Net value of the collateral",
+       "f": "value * (1 - cost)",
+       "fmt": "usd",
+       "expect": 782000
+      },
+      {
+       "label": "Reserve needed",
+       "f": "max(0, loan - net)",
+       "fmt": "usd",
+       "key": true,
+       "expect": 118000
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "law",
+     "h": "Troubled debt restructurings are gone",
+     "x": "For banks on CECL, the old accounting category of troubled debt restructuring no longer exists. An accounting update issued in 2022 removed it. Banks now disclose loan [[modification|modifications]] made to borrowers experiencing financial difficulty instead. Older textbooks and many loan policies still use the old term."
+    },
+    {
+     "t": "callout",
+     "kind": "watch",
+     "h": "Three labels, three tests",
+     "x": "Classified is a grade. Nonaccrual is an income rule. Individually evaluated is a way of measuring the reserve. They often arrive together, but they are decided separately. A substandard loan can still accrue interest, and a loan can be reserved on its own while still paying."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "When full repayment is in doubt, say so in writing",
+       "x": "Accounting staff decide accrual status from the credit file, so the file has to state the doubt."
+      },
+      {
+       "h": "Count the days past due",
+       "x": "At 90 days the loan needs both good collateral and active collection to keep accruing."
+      },
+      {
+       "h": "Get a current value",
+       "x": "An individually evaluated loan needs a fresh appraisal or evaluation, not the one from closing."
+      },
+      {
+       "h": "Show the arithmetic",
+       "x": "Value, less selling costs, compared with the balance."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "nonaccrual",
+    "allowance",
+    "cecl",
+    "call-report",
+    "charge-off",
+    "risk-rating",
+    "workout",
+    "principal",
+    "modification",
+    "appraisal"
+   ],
+   "quiz": [
+    {
+     "q": "A $600,000 loan at 7.50% goes on nonaccrual with 120 days of accrued, unpaid interest. Using a 360 day year, how much income is reversed?",
+     "choices": [
+      "$15,000",
+      "$45,000",
+      "$11,250",
+      "$3,750"
+     ],
+     "answer": 0,
+     "why": "$600,000 times 7.50% is $45,000 a year. 120 days is one third of 360, so $15,000. The $45,000 answer is the full year of interest the bank will stop booking, not the amount already booked and reversed."
+    },
+    {
+     "q": "A loan is 100 days past due. It is secured by real estate at 50% of value, and a foreclosure sale is set for next month. May it stay on accrual?",
+     "choices": [
+      "No. 90 days is an absolute limit",
+      "Possibly. It appears well secured and in the process of collection, and the rule requires both",
+      "Yes. Any secured loan may"
+     ],
+     "answer": 1,
+     "why": "The 90 day test has one exception, and it needs both halves: collateral that covers principal and interest, and collection under way that is expected to end soon. Security alone is not enough."
+    },
+    {
+     "q": "A collateral-dependent loan has a balance of $1,200,000. The collateral is worth $1,250,000 and would cost 8% to sell. A sale is expected. What reserve is needed?",
+     "choices": [
+      "Nothing, since value exceeds the balance",
+      "$100,000",
+      "$50,000",
+      "$96,000"
+     ],
+     "answer": 2,
+     "why": "Selling costs of 8% leave $1,150,000, which is $50,000 short of the balance. Comparing the balance with the gross value misses the cost of turning collateral into cash."
+    },
+    {
+     "q": "A borrower is current, but its newest statements show it cannot repay in full and has no way to refinance. The lender says nonaccrual can wait until the loan is 90 days late. Is that right?",
+     "choices": [
+      "Yes",
+      "No. When payment in full is not expected, the loan goes on nonaccrual whatever the days past due",
+      "Only if the loan is unsecured"
+     ],
+     "answer": 1,
+     "why": "The rule has three separate triggers. Doubt about full repayment is one of them and does not depend on the payment record. Waiting for 90 days overstates the bank's income in the meantime."
+    },
+    {
+     "q": "A bank starts the year with an allowance of $4,000,000. It charges off $700,000 and recovers $100,000. It needs $4,200,000 at year end. What provision expense must it record?",
+     "choices": [
+      "$200,000",
+      "$600,000",
+      "$800,000",
+      "$900,000"
+     ],
+     "answer": 2,
+     "why": "$4,000,000 less $700,000 plus $100,000 is $3,400,000. Getting to $4,200,000 takes $800,000. The $200,000 answer forgets that charge-offs emptied part of the reserve first."
+    }
+   ],
+   "practice": "A $750,000 loan at 7.75% has missed three monthly interest payments. The collateral was appraised last month at $700,000 and would cost 7% to sell. Work out the interest to reverse and the reserve if the loan is collateral-dependent. Then write one sentence saying whether it can stay on accrual, and why.",
+   "deeper": [
+    {
+     "label": "Call Report Glossary, September 2026",
+     "url": "https://www.fdic.gov/bank-financial-reports/031-041-926gloss-9-30-2026-final.pdf",
+     "x": "See the entry for nonaccrual status"
+    },
+    {
+     "label": "FASB Accounting Standards Update 2022-02",
+     "url": "https://storage.fasb.org/ASU%202022-02.pdf",
+     "x": "The update that ended troubled debt restructuring accounting for CECL adopters"
+    },
+    {
+     "label": "OCC Comptroller's Handbook index",
+     "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html",
+     "x": "See the Allowances for Credit Losses booklet"
+    }
+   ]
+  },
+  {
+   "id": "m26-l6",
+   "big": "Grades move. Each move has a trigger, and the pattern of moves across the loan book tells the bank whether its risk is rising. Loan review and examiners test whether the bank moved its grades soon enough.",
+   "blocks": [
+    {
+     "t": "p",
+     "x": "A rating is a snapshot. [[migration|Migration]] is the film: how grades change from one period to the next. A single downgrade tells you about one borrower. A hundred of them, counted by direction, tell the board where the loan book is heading before the losses arrive."
+    },
+    {
+     "t": "viz",
+     "kind": "matrix",
+     "title": "Example: where loans end up one year later",
+     "cap": "Invented figures in a realistic shape. Read across a row. Half of watch loans are still watch a year later, and about one in five has slipped into a criticized grade",
+     "corner": "Grade at start",
+     "xlabel": "Grade at the end of the year",
+     "ylabel": "Grade at the start of the year",
+     "xs": [
+      "Pass",
+      "Watch",
+      "Special mention",
+      "Classified",
+      "Paid off"
+     ],
+     "ys": [
+      "Pass",
+      "Watch",
+      "Special mention",
+      "Substandard"
+     ],
+     "cells": [
+      [
+       {
+        "x": "88%",
+        "tone": "a"
+       },
+       "4%",
+       "1%",
+       "1%",
+       "6%"
+      ],
+      [
+       "20%",
+       {
+        "x": "50%",
+        "tone": "c"
+       },
+       "15%",
+       "7%",
+       "8%"
+      ],
+      [
+       "8%",
+       "12%",
+       {
+        "x": "40%",
+        "tone": "c"
+       },
+       "30%",
+       "10%"
+      ],
+      [
+       "2%",
+       "3%",
+       "5%",
+       {
+        "x": "70%",
+        "tone": "d"
+       },
+       "20%"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "What triggers a move"
+    },
+    {
+     "t": "viz",
+     "kind": "compare",
+     "title": "Triggers in each direction",
+     "cap": "Downgrades follow events. Upgrades follow proof",
+     "cols": [
+      {
+       "h": "Downgrade",
+       "tone": "d",
+       "items": [
+        "Coverage below the covenant, or below 1.00x",
+        "A loss for the year, or two weak quarters",
+        "Line fully drawn while the borrowing base shrinks",
+        "Statements late or lower in quality",
+        "A major customer, owner or manager lost",
+        "Payments late or taxes unpaid"
+       ]
+      },
+      {
+       "h": "Upgrade",
+       "tone": "a",
+       "items": [
+        "Two or more periods of better results on reliable statements",
+        "Debt paid down from cash flow",
+        "New equity that stays in the company",
+        "A weakness fixed and tested, not just promised",
+        "Stronger collateral or guarantor, properly documented"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "What would move Larkfield",
+      "Today",
+      "Likely effect"
+     ],
+     "rows": [
+      [
+       "Coverage after distributions under 1.25x",
+       "1.43x",
+       "Covenant breach. Grade 5 or 6, depending on the cause"
+      ],
+      [
+       "Receivables over 60 days old, as a share of the total",
+       "14.0%",
+       "Above 20%, a closer look at the line"
+      ],
+      [
+       "Line balance against the borrowing base",
+       "$596,519 of $1,246,422",
+       "A balance near the base with no room left: watch"
+      ],
+      [
+       "Largest customer's share of receivables",
+       "22%",
+       "If that customer is lost, regrade at once"
+      ],
+      [
+       "Coverage above 1.75x for two years on reviewed statements",
+       "Not yet",
+       "A case for an upgrade to 3"
+      ]
+     ],
+     "note": "The thresholds are examples of what a portfolio manager might set for this borrower at approval."
+    },
+    {
+     "t": "h",
+     "x": "The watch list"
+    },
+    {
+     "t": "p",
+     "x": "The [[watch-list|watch list]] is the working list of loans that need more than a yearly look: usually everything graded watch or worse. Each loan on it has an owner, a written plan and a date. The list is reviewed in a regular meeting, monthly or quarterly, and the only acceptable updates are facts."
+    },
+    {
+     "t": "viz",
+     "kind": "flow",
+     "title": "Life on the watch list",
+     "cap": "A loan should leave the list in one of three ways. Staying on it unchanged for years is the fourth, and the worst",
+     "nodes": [
+      {
+       "h": "Added",
+       "x": "On a downgrade to watch or worse"
+      },
+      {
+       "h": "Plan written",
+       "x": "What must change, by when, and who follows up"
+      },
+      {
+       "h": "Reviewed",
+       "x": "Monthly or quarterly, against the plan"
+      },
+      {
+       "h": "Resolved",
+       "x": "Upgraded, paid off or moved to workout"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Who tests the grades"
+    },
+    {
+     "t": "p",
+     "x": "[[loan-review|Loan review]] is the bank's own check. It is independent of the lenders, reads a sample of files each year, regrades them and reports the differences to the board or its audit committee. Examiners then do the same from outside. Both care less about any single grade than about the pattern: did the bank find its own problems, or did someone else find them?"
+    },
+    {
+     "t": "viz",
+     "kind": "tiles",
+     "title": "How often the examiners come",
+     "cap": "Full-scope exam cycle for insured banks, under the rule in effect since September 14, 2026",
+     "items": [
+      {
+       "v": "18 months",
+       "label": "Well-rated banks under $6 billion in assets",
+       "note": "The size limit was $3 billion before",
+       "tone": "a"
+      },
+      {
+       "v": "12 months",
+       "label": "Other banks",
+       "tone": "n"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "key",
+     "h": "The count that matters",
+     "x": "Count the downgrades in a year and ask who made each one. If the lender or portfolio manager moved first in most cases, the rating system works. If loan review and examiners made most of them, the bank is learning about its risk from other people."
+    },
+    {
+     "t": "callout",
+     "kind": "job",
+     "h": "After an exam",
+     "x": "Examiners list the loans they graded lower than the bank did. The bank can argue its case during the exam, but once the report is final it adopts those grades, and each one raises reserves. A long list also brings a written criticism of how the bank identifies risk, which stays on management's record for years."
+    },
+    {
+     "t": "steps",
+     "items": [
+      {
+       "h": "Set triggers at approval",
+       "x": "For each borrower, write the two or three numbers that would make you look again."
+      },
+      {
+       "h": "Regrade on the event, not at the next review",
+       "x": "A customer lost in March is not an item for December."
+      },
+      {
+       "h": "Write the reason for every move",
+       "x": "One sentence, one fact, one date."
+      },
+      {
+       "h": "Upgrade slowly",
+       "x": "Wait for results on statements you trust."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    "migration",
+    "watch-list",
+    "loan-review",
+    "risk-rating",
+    "early-warning",
+    "criticized",
+    "covenant-default"
+   ],
+   "quiz": [
+    {
+     "q": "Using the example table, a bank starts the year with 200 watch loans. About how many should it expect to be special mention or classified a year later?",
+     "choices": [
+      "30",
+      "44",
+      "100",
+      "14"
+     ],
+     "answer": 1,
+     "why": "15% plus 7% is 22%, and 22% of 200 is 44. The 30 answer counts only the loans that move to special mention and misses those that fall further."
+    },
+    {
+     "q": "A special mention borrower reports one strong quarter on company-prepared statements and asks for better pricing. Should the grade go up?",
+     "choices": [
+      "Yes, the trend has turned",
+      "Yes, if the lender supports it",
+      "Not yet. One quarter on statements nobody has checked is not proof"
+     ],
+     "answer": 2,
+     "why": "Upgrades need improvement that has lasted and can be trusted. One unverified quarter is a good sign to note in the file. It is not yet a reason to change the grade or the price."
+    },
+    {
+     "q": "Last year 30 loans were downgraded to a criticized grade: 6 by lenders, 14 by loan review and 10 by examiners. What does this say?",
+     "choices": [
+      "The bank finds most of its problems late. The people closest to the loans moved first only one time in five",
+      "Loan review is too strict",
+      "The system works, since every loan was found"
+     ],
+     "answer": 0,
+     "why": "Six of 30 is 20%. Everything else was found by a second or third line of defense, after the fact. The loans were found, but late, and lateness is what costs options and money."
+    },
+    {
+     "q": "Larkfield's largest customer, 22% of receivables, files for bankruptcy in March. The annual review is due in June. When should the grade be looked at?",
+     "choices": [
+      "In June, at the review",
+      "Now",
+      "When the year-end statements arrive"
+     ],
+     "answer": 1,
+     "why": "The event changes both the collateral and the source of repayment today. A grade is supposed to reflect what is known. Waiting three months leaves the bank's reports wrong for a quarter."
+    }
+   ],
+   "practice": "For Larkfield, write three triggers you would record at approval: one from the income statement, one from the line of credit and one that is not a number. For each, say what grade you would consider if it happened.",
+   "deeper": [
+    {
+     "label": "Federal Reserve Commercial Bank Examination Manual",
+     "url": "https://www.federalreserve.gov/publications/supervision_cbem.htm",
+     "x": "Section 2011 covers credit risk review systems"
+    },
+    {
+     "label": "Examination frequency rule, 12 CFR 337.12",
+     "url": "https://www.ecfr.gov/current/title-12/section-337.12",
+     "x": "The 12 and 18 month exam cycles"
+    }
+   ]
+  }
+ ]
+}
