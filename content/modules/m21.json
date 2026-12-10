@@ -146,7 +146,7 @@
        { "line": "20", "label": "Interest", "v": 60000, "note": "Add back to find cash available for debt service" },
        { "line": "22", "label": "Depreciation, depletion, and amortization", "v": 240000, "note": "Not cash. Add back" }
       ] },
-    { "t": "p", "x": "Form 990 is required when gross receipts reach $200,000 or total assets reach $500,000. Smaller organizations file shorter versions. Because the form is public, you can read several years before the first meeting. For a loan of any size, also ask for [[audit|audited financial statements]], which show the split of net assets that the summary page does not." },
+    { "t": "p", "x": "Form 990 is required when gross receipts reach $200,000 or total assets reach $500,000. Smaller organizations file shorter versions. Because the form is public, you can read several years before the first meeting. For a loan of any size, also ask for [[audit|audited financial statements]]. The balance sheet in Part X splits net assets into those with and without donor restrictions, but only the notes to the audit say what each restriction is for and when it ends." },
     { "t": "h", "x": "Contributions versus program revenue" },
     { "t": "viz", "kind": "segbar", "title": "Where Riverbend's $5,400,000 comes from", "fmt": "usd", "cap": "Example. Nearly three quarters is earned, which is steadier than gifts",
       "segs": [
@@ -242,7 +242,7 @@
       ] },
     { "t": "p", "x": "In most businesses the machines keep running if the owner takes a month off. In a practice, collections stop when the provider does. Look at production by provider. If one person brings in most of it, the loan depends on that person's health, license and willingness to stay. Lenders respond with life and disability insurance assigned to the bank, a check of each provider's license and record, and agreements that keep a selling doctor working through a handover." },
     { "t": "h", "x": "Practice buy-ins and goodwill" },
-    { "t": "p", "x": "A buy-in is a loan to an individual to purchase a share of a practice. Here Dr. Tanaka buys Dr. Frost's 50% for $450,000. About $90,000 of that is her share of the equipment. The other $360,000 is [[goodwill]]: the patients' habit of coming back. Goodwill cannot be repossessed, so the loan is repaid from her share of the practice's income, and the bank's protection is everything that keeps patients in the chairs." },
+    { "t": "p", "x": "A buy-in is a loan to an individual to purchase a share of a practice. Here Dr. Tanaka buys half of Dr. Frost's practice for $450,000. About $90,000 of that is her share of the equipment. The other $360,000 is [[goodwill]]: the patients' habit of coming back. Goodwill cannot be repossessed, so the loan is repaid from her share of the practice's income, and the bank's protection is everything that keeps patients in the chairs." },
     { "t": "calc", "title": "Can the buy-in loan be carried", "x": "The buyer's personal cash flow after the purchase, with a 10 year loan",
       "inputs": [
        { "id": "owners", "label": "Practice income left for owners", "v": 560000, "fmt": "usd", "min": 300000, "max": 700000, "step": 10000, "hint": "Lower this to see what losing some of the seller's patients does" },
@@ -346,7 +346,8 @@
        { "label": "Gross profit recognized so far", "f": "earned - cost", "fmt": "usd", "key": true, "expect": 150000 }
       ] },
     { "t": "h", "x": "Backlog" },
-    { "t": "p", "x": "Backlog is signed work not yet earned: contract price less revenue earned. It is the contractor's future revenue. Granite Peak has $3,500,000 of backlog, about 14 months of work at this year's pace of $3,000,000. Too little, and overhead will eat cash while crews wait. Too much, too fast, and the firm may be taking work it cannot staff or finance. Look at the profit in the backlog as well. Here it is $390,000, about 11%." },
+    { "t": "p", "x": "Backlog is signed work not yet earned: contract price less revenue earned. It is the contractor's future revenue. Granite Peak has $3,500,000 of backlog. If its income statement shows about $3,000,000 of revenue a year, that is about 14 months of work. Divide by the year's revenue from the income statement, not by the earned column of the schedule, which counts only open jobs and can include work from earlier years." },
+    { "t": "p", "x": "Too little backlog, and overhead will eat cash while crews wait. Too much, too fast, and the firm may be taking work it cannot staff or finance. Look at the profit in the backlog as well. Here it is $390,000, about 11%." },
     { "t": "viz", "kind": "bars", "title": "Backlog by job", "fmt": "usd", "cap": "Example. Contract price less revenue earned. The warehouse has barely started",
       "items": [
        { "label": "School gym", "v": 800000, "tone": "n" },
@@ -501,8 +502,9 @@
       ] },
     { "t": "p", "x": "Two points follow. First, the bank deals in documents. If the papers match the letter, the bank must pay, even if the goods turn out to be wrong. That dispute is between buyer and seller. Second, a standby works the other way round: silence is success. When a standby is drawn, the customer has usually failed at something, and the bank is paying out at the worst possible moment to collect." },
     { "t": "h", "x": "Underwriting them as loans" },
-    { "t": "p", "x": "Until it is drawn, a letter of credit is an [[off-balance-sheet|off-balance-sheet]] [[contingent-liability|contingent liability]] of the bank. The day it is drawn, it becomes a loan to the customer. So the question at approval is the loan question: if we pay the full amount tomorrow, how are we repaid? The amount counts against the bank's [[exposure]] to the customer and its lending limits, the same as a funded loan." },
-    { "t": "p", "x": "Suppose a paper mill asks Larkfield Packaging for a $150,000 standby letter of credit before it will sell on 60 day terms. Most banks would issue it under the line of credit as a sublimit, so it uses availability even though no cash moves. Larkfield's line of {{collateral.borrowingBase.commitment|usd}} has {{collateral.borrowingBase.outstanding|usd}} drawn. The letter would leave $3,481 of room. The request is really a request for a larger line, and it should be analyzed as one." },
+    { "t": "p", "x": "Until it is drawn, a letter of credit is an [[off-balance-sheet|off-balance-sheet]] [[contingent-liability|contingent liability]] of the bank. The day it is drawn, it becomes a loan to the customer. So the question at approval is the loan question: if we pay the full amount tomorrow, how are we repaid?" },
+    { "t": "p", "x": "The amount counts against the bank's [[exposure]] to the customer, the same as a funded loan. For a national bank, a standby also counts against the legal lending limit from the day it is issued. A commercial letter does not count toward that limit until it is drawn." },
+    { "t": "p", "x": "Suppose a paper mill asks Larkfield Packaging for a $150,000 standby letter of credit before it will sell on 60 day terms. Most banks would issue it under the line of credit as a sublimit, so it uses availability even though no cash moves. Larkfield's proposed line of {{collateral.borrowingBase.commitment|usd}} would have {{collateral.borrowingBase.outstanding|usd}} drawn on the day it closes, after it pays off the line at the other bank. The letter would leave $3,481 of room. The request is really a request for a larger line, and it should be analyzed as one." },
     { "t": "calc", "title": "A standby letter of credit under Larkfield's line", "x": "Case file figures for the line, with an example letter and fee",
       "inputs": [
        { "id": "commit", "label": "Line commitment", "v": 750000, "fmt": "usd" },
@@ -538,7 +540,7 @@
     { "q": "A landlord draws the full $200,000 on a standby that backs a tenant's lease. What does that tell the bank?", "choices": ["The lease was renewed", "Nothing, since standbys are drawn routinely", "The tenant has probably defaulted, and the bank now holds a $200,000 loan to a customer in trouble"], "answer": 2, "why": "A standby is drawn when the customer fails to perform. The bank must pay the landlord and then collect from a borrower whose problems have just surfaced." },
     { "q": "Why is a one year standby with an automatic renewal clause a longer commitment than it looks?", "choices": ["Because fees double each year", "Because it renews unless the bank gives notice in time, so the exposure continues until the bank acts", "Because it cannot be drawn in the first year"], "answer": 1, "why": "If the bank misses the notice date, it is bound for another year. In practice the bank can only exit on its own initiative, and the beneficiary may draw if it is told the letter will not renew." }
    ],
-   "practice": "Open the case file. Larkfield's line shows loans of {{collateral.borrowingBase.outstanding|usd}} and unused room of {{collateral.borrowingBase.excess|usd}}. Decide whether you would issue a $150,000 standby under the existing line, raise the line, or decline. Write the three sentences you would put in the memo, including how the bank is repaid if the letter is drawn.",
+   "practice": "Open the case file. Larkfield's proposed line would show loans of {{collateral.borrowingBase.outstanding|usd}} and unused room of {{collateral.borrowingBase.excess|usd}} at closing. Decide whether you would issue a $150,000 standby under the proposed line, raise the line, or decline. Write the three sentences you would put in the memo, including how the bank is repaid if the letter is drawn.",
    "deeper": [
     { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Trade Finance and Services booklet covers letters of credit in depth" }
    ]
@@ -649,7 +651,8 @@
        { "cells": ["Portfolio", 1600000, 920000, 112200, 35400, 74400], "total": true }
       ],
       "note": "Example: Marisol Reyes, a pharmacist with four rental houses. Yearly figures. House 4 sat empty for three months. A full schedule also names the owner of record, the lender, the rate and the maturity of each loan." },
-    { "t": "p", "x": "This table is the schedule of real estate owned. It is the first thing to ask an investor for, and the first thing to check. Tie each row to the [[schedule-e|Schedule E]] of the tax return, to the mortgage statements and to the leases. Properties held in a company will not be on Schedule E. They reach the owner through a [[k-1|Schedule K-1]] instead. A property on the return but missing from the schedule is a question. So is a loan on the credit report that matches no property." },
+    { "t": "p", "x": "This table is the schedule of real estate owned. It is the first thing to ask an investor for, and the first thing to check. Tie each row to the [[schedule-e|Schedule E]] of the tax return, to the mortgage statements and to the leases. Properties held in a company do not get their own row in Part I of Schedule E. The owner's share reaches the return through a [[k-1|Schedule K-1]] and shows up as one line in Part II, so you need the company's own return to see each property." },
+    { "t": "p", "x": "A property on the return but missing from the schedule is a question. So is a loan on the credit report that matches no property." },
     { "t": "h", "x": "From Schedule E to cash" },
     { "t": "viz", "kind": "anatomy", "doc": "Schedule E (Form 1040), Part I", "sub": "Example: House 1, tax year 2025", "fmt": "usd", "title": "One rental house, from tax loss to cash", "cap": "A loss on the return and positive cash are both true. The lender wants the cash",
       "rows": [

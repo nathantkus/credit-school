@@ -1,6 +1,6 @@
 {
  "id": "m30",
- "viz": { "kind": "flow", "title": "The road a problem loan travels", "cap": "Most problem loans leave the road at the second or third stage. The later stages cost the most",
+ "viz": { "kind": "flow", "title": "The road a problem loan travels", "cap": "Many problem loans are settled at the second stage, with a changed loan or an agreed exit. Enforcement and bankruptcy take the longest and cost the most",
   "nodes": [
    { "h": "Recognize", "x": "Downgrade honestly and write an action plan" },
    { "h": "Choose a road", "x": "Change the loan and keep the borrower, or exit" },
@@ -23,7 +23,7 @@
        { "v": 0.79, "fmt": "x", "label": "Coverage now", "note": "$105,000 over $132,117", "tone": "bad" }
       ] },
     { "t": "h", "x": "Downgrade" },
-    { "t": "p", "x": "The first act is to tell the truth about the [[risk-rating|risk rating]]. Regulators define the weak grades in words every bank uses. Special mention loans are called [[criticized]]. Substandard, doubtful and loss are called [[classified]]." },
+    { "t": "p", "x": "The first act is to tell the truth about the [[risk-rating|risk rating]]. Regulators define the weak grades in words every bank uses. Substandard, doubtful and loss loans are called [[classified]]. Special mention and the classified grades together are called [[criticized]]." },
     { "t": "viz", "kind": "stack", "title": "The rating ladder", "top": "Stronger", "bottom": "Weaker", "cap": "Many banks add a watch grade inside pass. The four grades below pass are set by regulators",
       "layers": [
        { "h": "Pass", "x": "Repayment expected as agreed", "tone": "good" },
@@ -236,7 +236,7 @@
        { "label": "Net collected from collateral", "v": 1078000, "kind": "total" }
       ] },
     { "t": "h", "x": "Disclosure of modifications" },
-    { "t": "p", "x": "Until 2023 a concession to a troubled borrower was labeled a troubled debt restructuring and carried its own accounting. For banks on CECL that model is gone. Now a bank discloses each [[modification]] made to a borrower experiencing financial difficulty by type (principal forgiveness, rate reduction, significant payment delay, term extension) and reports how those loans perform afterward. The practical effect on you: when a change in terms is requested, record whether the borrower is in financial difficulty and why you think so." },
+    { "t": "p", "x": "Until 2023 a concession to a troubled borrower was labeled a troubled debt restructuring and carried its own accounting. For banks on CECL that model is gone. Now a bank discloses, in totals by class of loan, the [[modification|modifications]] it made to borrowers experiencing financial difficulty, by type (principal forgiveness, rate reduction, a payment delay that is more than insignificant, term extension), and reports how those loans perform afterward. The practical effect on you: when a change in terms is requested, record whether the borrower is in financial difficulty and why you think so." },
     { "t": "callout", "kind": "watch", "h": "Three mistakes examiners find", "x": "Keeping a loan on accrual because the borrower is paying, when the payments come from an interest reserve or the bank's own advances. Delaying a charge-off while waiting for a better appraisal. Treating a charge-off as forgiveness and stopping collection. Each one makes the bank's reported earnings and capital wrong." },
     { "t": "h3", "x": "If the bank ends up owning the property" },
     { "t": "p", "x": "Real estate taken in foreclosure becomes [[oreo|other real estate owned]]. It is generally booked at fair value less estimated costs to sell, which becomes its new cost. The bank then pays the taxes, insurance and upkeep until it sells, and the law limits how long a bank may hold such property. The limits depend on the bank's charter." }
@@ -390,7 +390,7 @@
        { "when": "After filing", "h": "Trustee reviews", "x": "Transfers inside the windows may be recovered for all creditors" }
       ] },
     { "t": "h", "x": "Cash collateral" },
-    { "t": "p", "x": "Cash, deposits, collections of pledged receivables and rents from pledged property are the bank's cash collateral. A debtor in Chapter 11 needs that cash to operate and may not spend it without the bank's consent or a court order. This is the bank's main point of influence early in a case. In exchange for consent the bank asks for adequate protection: a budget, regular reports, monthly payments, and liens on the new receivables and inventory that replace the old." },
+    { "t": "p", "x": "Cash and deposit accounts the bank holds a lien on or a right of setoff against, collections of pledged receivables, and rents from pledged property are the bank's cash collateral. A debtor in Chapter 11 needs that cash to operate and may not spend it without the bank's consent or a court order. This is the bank's main point of influence early in a case. In exchange for consent the bank asks for adequate protection: a budget, regular reports, monthly payments, and liens on the new receivables and inventory that replace the old." },
     { "t": "callout", "kind": "key", "h": "What underwriting decides years earlier", "x": "Bankruptcy rewards the lender with clean paper. A lien perfected at closing under the right name, a current appraisal, a properly signed guaranty and an [[assignment-of-rents|assignment of rents]] each convert directly into position in a case. A flaw in any of them can turn a secured claim into an unsecured one." },
     { "t": "callout", "kind": "watch", "h": "A map, not a manual", "x": "Deadlines in bankruptcy are short and strict, and local practice varies by court. An analyst's job after a filing is to stop collection, gather the documents, value the collateral and support counsel. This lesson is teaching, not legal advice." }
    ],
@@ -401,7 +401,7 @@
     { "q": "Sixty days before filing, a struggling borrower gave the bank a new lien on unpledged equipment to support an existing loan. No new money was advanced. What is the risk?", "choices": ["None, the lien was signed before the filing", "The guaranty becomes void", "The lien may be undone as a preference, since it was given for old debt inside the 90 day window"], "answer": 2, "why": "A transfer for old debt inside the look-back period can be avoided so that one creditor is not favored. Signing before the filing is not enough. This is why added collateral in a workout is worth more the longer the borrower stays out of bankruptcy." },
     { "q": "A Chapter 11 debtor wants to use collections from receivables pledged to the bank to make payroll. What does it need?", "choices": ["Nothing, the cash is its own", "The bank's consent or a court order, usually with protections for the bank", "Approval from its trade creditors"], "answer": 1, "why": "Collections of pledged receivables are the bank's cash collateral. The debtor may use them only with consent or a court order, and the bank can ask for adequate protection in return." }
    ],
-   "practice": "Suppose Larkfield Packaging filed Chapter 11 the day after closing. List the bank's three loans. For each, name the collateral, say from the case file's collateral values whether you expect the claim to be fully secured, and name the one document whose defect would hurt most. Then list which of the company's cash would be cash collateral.",
+   "practice": "Suppose Larkfield Packaging filed Chapter 11 the day after closing. List the bank's two loans to it, the line and the equipment loan. For each, name the collateral, say from the case file's collateral values whether you expect the claim to be fully secured, and name the one document whose defect would hurt most. Then say how the filing still touches the real estate loan to Larkfield Industrial Holdings, whose only tenant is the debtor, and list which of Packaging's cash would be cash collateral.",
    "deeper": []
   },
   {

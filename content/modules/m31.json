@@ -3,7 +3,7 @@
  "viz": {
   "kind": "matrix",
   "title": "Which rule bites which loan",
-  "cap": "Read across a row to see where a rule applies. Every loan meets at least three of them",
+  "cap": "Read across a row to see where a rule applies. Every loan meets at least two of them, and every real estate loan at least five",
   "corner": "Rule",
   "xs": [
    "Business loan, no real estate",
@@ -694,7 +694,7 @@
      "t": "viz",
      "kind": "tiles",
      "title": "The two screens",
-     "cap": "Owner-occupied buildings are left out, because the business repays those loans and not the rent",
+     "cap": "Finished owner-occupied buildings are left out, because the business repays those loans and not the rent",
      "items": [
       {
        "v": "100%",
@@ -704,7 +704,7 @@
       },
       {
        "v": "300%",
-       "label": "All non-owner-occupied commercial real estate",
+       "label": "All non-owner-occupied commercial real estate, construction and land included",
        "note": "And the total grew 50% or more in the last 36 months",
        "tone": "d"
       }
@@ -732,7 +732,7 @@
       },
       {
        "id": "cre",
-       "label": "Non-owner-occupied commercial real estate today",
+       "label": "Non-owner-occupied commercial real estate today, construction included",
        "v": 256000000,
        "fmt": "usd",
        "min": 80000000,
@@ -797,7 +797,7 @@
      "t": "callout",
      "kind": "watch",
      "h": "Three places analysts slip",
-     "x": "Using the purchase contract's price when the appraisal came in lower. Applying the 85% improved property limit to a building still under construction, where 80% applies. Calling a property owner-occupied when most of its rent comes from unrelated tenants."
+     "x": "Using the purchase contract's price when the appraisal came in lower. Applying the 85% improved property limit to a commercial building still under construction, where 80% applies. Calling a property owner-occupied when most of its rent comes from unrelated tenants."
     },
     {
      "t": "steps",
@@ -1443,7 +1443,7 @@
        "items": [
         "Board approves in advance above the greater of $25,000 or 5% of capital and surplus",
         "Always required above $500,000, whatever the bank's size",
-        "The insider leaves the room and does not vote",
+        "The interested insider abstains from the vote, directly or indirectly",
         "Terms no better than a comparable customer would get"
        ]
       },
@@ -1514,7 +1514,7 @@
     },
     {
      "t": "p",
-     "x": "At a $40,000,000 bank the $500,000 ceiling bites long before 5% of capital. Set capital to $6,000,000 and the trigger drops to $300,000. Set it to $400,000 and the $25,000 floor takes over. For the analyst, an insider file gets the same spread, the same coverage test and the same rate sheet as any other, and the memo says so in plain words."
+     "x": "At a bank with $40,000,000 of capital and surplus, the $500,000 ceiling bites long before 5% of capital. Set capital to $6,000,000 and the trigger drops to $300,000. Set it to $400,000 and the $25,000 floor takes over. For the analyst, an insider file gets the same spread, the same coverage test and the same rate sheet as any other, and the memo says so in plain words."
     },
     {
      "t": "callout",
@@ -1684,8 +1684,8 @@
        "tone": "n"
       },
       {
-       "h": "Notice within 30 days",
-       "x": "Counted from the complete application",
+       "h": "Notice on time",
+       "x": "Within 30 days if revenue is $1,000,000 or less, a reasonable time if more",
        "tone": "d"
       },
       {
@@ -2066,7 +2066,7 @@
      "t": "callout",
      "kind": "law",
      "h": "As of December 2026",
-     "x": "The duty to identify beneficial owners stands. A FinCEN order of February 13, 2026 lets banks do it at a customer's first account opening, and again only when facts cast doubt on what they hold or their own risk procedures call for it, instead of at every new account. A rule proposed November 19, 2026 would make that permanent. Separately, domestic companies no longer file ownership reports with FinCEN under the Corporate Transparency Act, so a bank must collect this information itself."
+     "x": "The duty to identify beneficial owners stands. A FinCEN order of February 13, 2026 lets banks do it at a customer's first account opening, and again only when facts cast doubt on what they hold or their own risk procedures call for it, instead of at every new account. A rule proposed November 19, 2026 would make that permanent. Separately, domestic companies no longer file ownership reports with FinCEN under the Corporate Transparency Act. That does not change the bank's work: it has always collected this information from the customer itself."
     },
     {
      "t": "h",
@@ -2310,7 +2310,7 @@
     },
     {
      "t": "p",
-     "x": "Banks hold [[capital]] against every loan in proportion to its risk weight. Most business and real estate loans carry 100%. A loan to acquire, develop or build commercial real estate is [[hvcre|high volatility commercial real estate]] and carries 150%, unless it fits an exclusion. The main exclusion is one the underwriter controls through structure."
+     "x": "Banks hold [[capital]] against every loan in proportion to its risk weight. Most business and commercial real estate loans carry 100%. A loan to acquire, develop or build commercial real estate is [[hvcre|high volatility commercial real estate]] and carries 150%, unless it fits an exclusion. The main exclusion is one the underwriter controls through structure."
     },
     {
      "t": "viz",
@@ -2794,6 +2794,10 @@
      "kind": "key",
      "h": "What this means at the desk",
      "x": "Treat AI output as a draft from a fast junior analyst who sometimes misreads. A named person checks each figure against its source, makes the judgment calls and signs the work. The bank's officers make the credit decision. Keep a record of what the software did and what a person verified, so an examiner or auditor can follow it."
+    },
+    {
+     "t": "p",
+     "x": "Before any AI tool touches a bank's credit files, have written answers to five questions. A client bank's vendor questionnaire, or an examiner, will ask them."
     },
     {
      "t": "list",

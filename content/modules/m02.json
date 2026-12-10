@@ -21,7 +21,7 @@
    "big": "Every credit decision answers four questions: who is borrowing, what the money is for, how it will be repaid, and what happens if that fails. Pin down the purpose first. It decides nearly everything else.",
    "blocks": [
     { "t": "p", "x": "A loan file can run to hundreds of pages. Underneath, the lender is asking four plain questions, always the same four. If you can answer each in a sentence, you understand the deal. If you cannot, no ratio will rescue the analysis." },
-    { "t": "viz", "kind": "flow", "title": "The four questions", "cap": "Asked in this order on every loan, from a truck to an office tower",
+    { "t": "viz", "kind": "flow", "title": "The four questions", "cap": "The same four on every loan, from a truck to an office tower. Purpose is the one to pin down first",
       "nodes": [
        { "h": "Who is borrowing", "x": "The legal borrower, its owners and its related companies" },
        { "h": "What is the money for", "x": "The purpose, down to where each dollar goes" },
@@ -46,7 +46,7 @@
       ] },
     { "t": "h", "x": "What is the money for" },
     { "t": "p", "x": "Purpose is the use of each dollar. A request for working capital, with nothing more said, is not yet a purpose. The way to pin it down is a [[sources-and-uses|sources and uses]] table: every dollar going out on one side, every dollar coming in on the other. The two sides must be equal. If they are not, either money is missing or some of it is going somewhere nobody mentioned." },
-    { "t": "viz", "kind": "balance", "title": "Sources and uses for the Larkfield request", "cap": "Each loan lines up with its own use. The owners add $120,000 of cash toward the machine", "fmt": "usd",
+    { "t": "viz", "kind": "balance", "title": "Sources and uses for the Larkfield request", "cap": "Each loan lines up with its own use. The borrower adds $120,000 of its own cash toward the machine", "fmt": "usd",
       "left": { "h": "Uses", "items": [
         { "h": "Pay off the existing mortgage", "v": 1412000, "tone": "b" },
         { "h": "New roof and dock doors", "v": 150000, "tone": "b" },
@@ -79,7 +79,7 @@
        ["Line of credit", "12 months, revolving", "Customers paying invoices"],
        ["Term loan", "Shorter than the machine's working life", "Earnings over several years"],
        ["Real estate loan", "A long payment schedule", "Rent, or the occupant's earnings"],
-       ["Term loan, often with an SBA guaranty", "Up to 10 years", "Earnings of the business bought"],
+       ["Term loan, often with a Small Business Administration (SBA) guaranty", "Up to 10 years", "Earnings of the business bought"],
        [{ "x": "None", "tone": "bad" }, { "x": "No end in sight", "tone": "bad" }, { "x": "Nothing: losses do not repay debt", "tone": "bad" }]
       ] },
     { "t": "callout", "kind": "key", "h": "A need with no repayment source is not a loan request", "x": "A business that needs cash to cover losses has a real need, but a loan does not fix it. Losses produce no cash to repay with, so the debt can only grow. Recognizing that row early is one of the most useful things an analyst does." },
@@ -114,7 +114,7 @@
        { "h": "Tertiary: guarantors", "x": "People who promised to pay if the borrower does not", "tone": "b" }
       ] },
     { "t": "h", "x": "Primary: cash flow" },
-    { "t": "p", "x": "The [[primary-repayment|primary source]] is the cash the loan's purpose produces. For Larkfield's business loans it is the company's own earnings: {{opco.coverage.cashAfterDistributions|usd}} of cash after owner distributions in FY2025, against {{opco.coverage.proposedDebtService|usd}} of payments on the proposed debt. That is {{opco.coverage.proposedDscrAfterDist|x}} coverage. The primary source is the only one that repays the loan on time, in full, with the customer still in business. Most of your analysis is spent on it for that reason." },
+    { "t": "p", "x": "The [[primary-repayment|primary source]] is the cash the loan's purpose produces. For Larkfield's business loans it is the company's own earnings: {{opco.coverage.cashAfterDistributions|usd}} of cash after owner distributions in FY2025, against {{opco.coverage.proposedDebtService|usd}} of yearly payments on all the company's debt once the new loans are in place: the existing equipment notes, the new equipment loan and interest on the line. That is {{opco.coverage.proposedDscrAfterDist|x}} coverage. The primary source is the only one that repays the loan on time, in full, with the customer still in business. Most of your analysis is spent on it for that reason." },
     { "t": "h", "x": "Secondary: collateral" },
     { "t": "p", "x": "The [[secondary-repayment|secondary source]] is [[collateral]]: property the bank can take and sell if payments stop. It is a real protection and a poor plan. Collateral brings less in a forced sale than its value on the books (the lower figure is its [[liquidation-value|liquidation value]]). Other lenders may be ahead of the bank. Selling takes months and legal fees. Larkfield's existing equipment shows how fast the number shrinks." },
     { "t": "viz", "kind": "waterfall", "title": "Larkfield's existing equipment as a way out", "cap": "From the case file. Under a quarter of the book value would reach the bank, before any cost of selling", "fmt": "usd",
@@ -156,7 +156,7 @@
        ["Building the borrower occupies", "Earnings of the business inside it", "The building"],
        ["Rental property", "Rent from tenants, after property expenses", "The building, sold or refinanced"],
        ["Construction loan", "Sale of the finished project, or a permanent loan that pays it off", "The project, finished or not"],
-       ["SBA 7(a) loan", "Business earnings", "Collateral, then the SBA's guaranty of part of the loss"]
+       ["[[sba-7a|Small Business Administration (SBA) 7(a) loan]]", "Business earnings", "Collateral, then the SBA's guaranty of part of the loss"]
       ],
       "note": "In every row the guarantors stand third. An SBA guaranty protects the lender, not the borrower, and only when the lender has followed the program's rules." },
     { "t": "callout", "kind": "watch", "h": "When the order is being bent", "x": "Be wary of a memo whose primary source is the sale of the collateral, a refinance by some other lender, or a guarantor's outside income. Each is legitimate in the right loan, such as a construction loan repaid by sale. In an ordinary business loan they are signs that the cash flow does not work." },
@@ -194,18 +194,18 @@
       ] },
     { "t": "viz", "kind": "tiles", "title": "The five Cs on Larkfield, one number each", "cap": "A number opens the conversation about each C. It does not close it",
       "items": [
-       { "v": "782 and 741", "label": "Character", "note": "Owners' credit scores. Running the company since 2009", "tone": "n" },
-       { "v": 1.43, "fmt": "x", "label": "Capacity", "note": "Coverage of proposed payments, after distributions", "tone": "a" },
+       { "v": "782 and 741", "label": "Character", "note": "Owners' credit scores. In business since 2009", "tone": "n" },
+       { "v": 1.43, "fmt": "x", "label": "Capacity", "note": "Coverage of all business debt payments after closing, after distributions", "tone": "a" },
        { "v": 1.42, "fmt": "x", "label": "Capital", "note": "Debt to worth at the end of FY2025", "tone": "b" },
        { "v": 0.6038, "fmt": "pct", "label": "Collateral", "note": "Loan to value on the plant", "tone": "c" },
        { "v": 0.22, "fmt": "pct0", "label": "Conditions", "note": "Largest customer's share of receivables", "tone": "d" }
       ] },
     { "t": "h3", "x": "Character" },
-    { "t": "p", "x": "Character comes first because nothing fixes its absence. A borrower who will mislead the bank makes every document in the file doubtful. The evidence is indirect: a [[credit-report|credit report]] showing debts paid as agreed, taxes filed on time, no hidden liens or lawsuits, straight answers to awkward questions. Larkfield's owners have [[credit-score|credit scores]] of {{owners.dana.creditScore|num}} and {{owners.luis.creditScore|num}} and have run the company since {{opco.formed|text}}. Those are good signs. They are not proof." },
+    { "t": "p", "x": "Character comes first because nothing fixes its absence. A borrower who will mislead the bank makes every document in the file doubtful. The evidence is indirect: a [[credit-report|credit report]] showing debts paid as agreed, taxes filed on time, no hidden liens or lawsuits, straight answers to awkward questions. Larkfield's owners have [[credit-score|credit scores]] of {{owners.dana.creditScore|num}} and {{owners.luis.creditScore|num}}, and the company has operated since {{opco.formed|text}}. Those are good signs. They are not proof." },
     { "t": "h3", "x": "Capacity" },
-    { "t": "p", "x": "Capacity is the ability to repay from cash flow, and it takes more of your hours than the other four together. It is measured by [[dscr|coverage]]: cash available divided by payments due. Larkfield's is {{opco.coverage.proposedDscrAfterDist|x}} on the proposed debt after owner distributions, and {{global.dscr|x}} once the property and the owners' households are added in, a view called [[global-cash-flow|global cash flow]]." },
+    { "t": "p", "x": "Capacity is the ability to repay from cash flow, and it takes more of your hours than the other four together. It is measured by [[dscr|coverage]]: cash available divided by payments due. Larkfield's is {{opco.coverage.proposedDscrAfterDist|x}} on all its business debt after closing, after owner distributions, and {{global.dscr|x}} once the property and the owners' households are added in, a view called [[global-cash-flow|global cash flow]]." },
     { "t": "h3", "x": "Capital" },
-    { "t": "p", "x": "Capital is the owners' own money in the business, their [[equity]]. It matters twice. It absorbs losses before lenders are hurt, and it gives the owners a reason to stay and fight when times are bad. The usual measure is [[debt-to-worth|debt to worth]]: total liabilities divided by equity. Larkfield's equity has grown every year, but its debts have grown faster." },
+    { "t": "p", "x": "Capital is the owners' own money in the business, their [[equity]]. It matters twice. It absorbs losses before lenders are hurt, and it gives the owners a reason to stay and fight when times are bad. The usual measure is [[debt-to-worth|debt to worth]]: total liabilities divided by equity. Through FY2025 Larkfield's equity grew every year, but its debts grew faster. By 9/30/2026 the ratio had eased back to {{opco.ytd2026.debtToWorth|x}}." },
     { "t": "viz", "kind": "cols", "title": "Capital at Larkfield: equity against everything owed", "cap": "Debt to worth rose from 1.15x to 1.34x to 1.42x. Profit paid out to owners never becomes capital", "fmt": "usd", "xname": "Year end",
       "cats": ["FY2023", "FY2024", "FY2025"],
       "series": [
@@ -362,7 +362,7 @@
        { "to": 1, "label": "Above the regulators' limit", "tone": "bad" }
       ],
       "marks": [ { "v": 0.6038, "label": "Larkfield plant" } ] },
-    { "t": "callout", "kind": "law", "h": "The outer limits on real estate", "x": "Federal real estate lending standards require a written policy and set [[supervisory-ltv|supervisory limits]] on loan to value: 65% for raw land, 75% for land development, 80% for commercial and multifamily construction and 85% for improved property. A bank may go above them only for a limited total, capped at 100% of its capital across all such loans." },
+    { "t": "callout", "kind": "law", "h": "The outer limits on real estate", "x": "Federal real estate lending standards require a written policy and set [[supervisory-ltv|supervisory limits]] on loan to value: 65% for raw land, 75% for land development, 80% for commercial and multifamily construction and 85% for improved property. A bank may go above them only for a limited total: all such loans together may not exceed 100% of its capital, and those on commercial, multifamily and other property that is not 1 to 4 family housing may not exceed 30%." },
     { "t": "h", "x": "Exceptions" },
     { "t": "p", "x": "A [[policy-exception|policy exception]] is a loan that misses a guideline and is approved anyway. That is allowed, and sometimes it is the right call: no policy can foresee every sound loan. What matters is the reason. A real reason is a [[mitigant]], a specific strength that offsets the specific weakness. Coverage of 1.15x where policy wants 1.25x can be offset by a guarantor holding cash equal to several years of payments. It is not offset by the borrower being well liked." },
     { "t": "viz", "kind": "matrix", "title": "An exception is not the same thing as a bad loan", "cap": "Policy is a floor for discussion, not a substitute for judgment in either direction", "corner": "",

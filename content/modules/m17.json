@@ -26,9 +26,9 @@
     { "t": "p", "x": "Each stage has a clock. [[days-inventory|Days inventory]] is how long goods sit before they are sold. [[days-receivable|Days receivable]] is how long customers take to pay. [[days-payable|Days payable]] is how long the company takes to pay its suppliers, which is financing it does not pay interest on. Add the first two and subtract the third to get the [[cash-cycle|cash conversion cycle]]." },
     { "t": "viz", "kind": "formula", "title": "Larkfield's cash cycle at September 30, 2026", "cap": "Interim figures are annualized: nine months of sales and costs are scaled up to twelve",
       "parts": [
-       { "h": "Days inventory", "x": "Inventory ÷ cost of goods sold × 365", "v": 56, "fmt": "days", "tone": "c" },
+       { "h": "Days inventory", "x": "Inventory ÷ cost of goods sold × 365", "v": 56, "fmt": "days", "tone": "a" },
        { "h": "Days receivable", "x": "Receivables ÷ sales × 365", "v": 49, "fmt": "days", "op": "+", "tone": "b" },
-       { "h": "Days payable", "x": "Payables ÷ cost of goods sold × 365", "v": 36, "fmt": "days", "op": "-", "tone": "a" }
+       { "h": "Days payable", "x": "Payables ÷ cost of goods sold × 365", "v": 36, "fmt": "days", "op": "-", "tone": "c" }
       ],
       "result": { "h": "Cash cycle", "x": "Days the company must fund itself", "v": 69, "fmt": "days" } },
     { "t": "viz", "kind": "line", "title": "Each clock at Larkfield, FY2023 to September 2026", "fmt": "num", "xname": "Days", "cap": "Inventory and receivables each slowed by five or six days. Payables barely moved, so the cycle grew from 60 days to 69",
@@ -128,9 +128,9 @@
        { "label": "Interest for a year if fully drawn", "f": "limit * rate", "fmt": "usd", "key": true, "expect": 58125 },
        { "label": "Unused commitment", "f": "limit - drawn", "fmt": "usd", "expect": 153481 }
       ] },
-    { "t": "p", "x": "Banks compute interest by the day, so a real bill will differ a little from one twelfth of a year. In coverage tests the bank assumes the line is fully drawn, which for Larkfield is {{request.line.annualInterest|usd}} a year, because the borrower can draw the rest at any time." },
+    { "t": "p", "x": "Banks compute interest by the day, so a real bill will differ a little from one twelfth of a year. In coverage tests many banks, and the case, assume the line is fully drawn, which for Larkfield is {{request.line.annualInterest|usd}} a year, because the borrower can draw the rest at any time." },
     { "t": "h", "x": "Seasonal need and permanent need" },
-    { "t": "viz", "kind": "line", "title": "Example: two lines with the same limit, month by month", "fmt": "usdk", "cap": "The first line returns to zero. The second only climbs, because there is no season to repay it",
+    { "t": "viz", "kind": "line", "title": "Example: two lines with the same limit, month by month", "fmt": "usdk", "cap": "The first line returns to zero. The second never comes down much and ends the year higher, because there is no season to repay it",
       "ref": { "v": 750000, "label": "Limit" },
       "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       "series": [
@@ -160,7 +160,7 @@
    "terms": ["line-of-credit", "commitment", "revolver", "interest-only", "renewal", "maturity", "working-capital", "cleanup", "evergreen", "borrowing-base"],
    "quiz": [
     { "q": "A landscaping supplier's line peaks at $400,000 in May and sits at $380,000 or more in every other month. How much of this need is seasonal?", "choices": ["All of it", "About $20,000", "About $380,000", "It cannot be known"], "answer": 1, "why": "The lowest balance of the year, $380,000, is permanent. Only the $20,000 swing above it is seasonal. Calling the whole line seasonal because the business is seasonal is the common mistake." },
-    { "q": "A $500,000 line at 8% averages $300,000 drawn over the year. Roughly what interest does the borrower pay, and what does the bank use in its coverage test?", "choices": ["Pays $40,000, test uses $40,000", "Pays $24,000, test uses $24,000", "Pays $24,000, test uses $40,000"], "answer": 2, "why": "Interest is charged on what is drawn: $300,000 at 8% is $24,000. The coverage test assumes the full $500,000 is drawn, or $40,000, because the borrower can take the rest at any time." },
+    { "q": "A $500,000 line at 8% averages $300,000 drawn over the year. Roughly what interest does the borrower pay, and what does a bank that tests the line fully drawn use in its coverage test?", "choices": ["Pays $40,000, test uses $40,000", "Pays $24,000, test uses $24,000", "Pays $24,000, test uses $40,000"], "answer": 2, "why": "Interest is charged on what is drawn: $300,000 at 8% is $24,000. A bank that tests the line fully drawn uses the full $500,000, or $40,000, because the borrower can take the rest at any time." },
     { "q": "Why is yearly renewal more than paperwork on a line of credit?", "choices": ["With no scheduled principal, renewal is the bank's one regular chance to decide the credit again", "Regulators cap every line at 12 months", "Rates can only change at renewal"], "answer": 0, "why": "A term loan shrinks every month whether or not anyone looks at it. A line does not, so the maturity date is what forces a fresh look at the borrower." },
     { "q": "A profitable borrower has been at 95% of its limit for three years and asks for a higher limit. What structure addresses the real need?", "choices": ["Raise the limit and renew", "Term out the permanent balance with amortization, and keep a smaller line for swings", "Require a clean-up next month"], "answer": 1, "why": "Three years at the limit is permanent working capital. A term loan gives it a repayment schedule. A clean-up demand sounds disciplined, but a borrower with a permanent need has no way to meet it." }
    ],
@@ -336,7 +336,7 @@
        { "id": "most", "label": "Most that may be owed", "f": "min(base, commit)", "fmt": "usd", "expect": 750000 },
        { "label": "Room to draw", "f": "most - owed", "fmt": "usd", "key": true, "expect": 153481, "test": { "op": ">=", "v": 0, "pass": "Within the formula", "fail": "Over-advanced: pay down the difference" } }
       ] },
-    { "t": "p", "x": "Three things stand out. The base is {{collateral.borrowingBase.base|usd}} against a commitment of {{collateral.borrowingBase.commitment|usd}}, so eligible collateral covers the full line about 1.7 times. The inventory cap is doing real work: without it, inventory would add $449,209. And the limit that binds is the commitment. Larkfield could lose about half of its eligible receivables before the formula, and not the commitment, set the ceiling." },
+    { "t": "p", "x": "Three things stand out. The base is {{collateral.borrowingBase.base|usd}} against a commitment of {{collateral.borrowingBase.commitment|usd}}, so the borrowing base covers the full line about 1.7 times. The inventory cap is doing real work: without it, inventory would add $449,209. And the limit that binds is the commitment. Larkfield could lose about half of its eligible receivables before the formula, and not the commitment, set the ceiling." },
     { "t": "callout", "kind": "key", "h": "What availability means", "x": "Availability is the lower of the borrowing base and the commitment, less what is already owed. It is the one number on the certificate the borrower can act on. When the base is above the commitment, as at Larkfield, the commitment is the limit and the extra collateral is cushion. When the base drops below the commitment, the base becomes the limit, and the line shrinks without the bank changing a word of the loan agreement." },
     { "t": "p", "x": "The calculator below works the same formula with every line open. Use it to test different agings, rates and caps." },
     { "t": "widget", "name": "borrowingBase" },
@@ -475,7 +475,7 @@
        { "h": "Full asset-based line", "x": "Lockbox, frequent reporting, regular field exams", "tone": "c" },
        { "h": "Factoring", "x": "The financer buys the invoices outright", "tone": "d" }
       ] },
-    { "t": "p", "x": "Where does Larkfield belong? Its earnings are strong: proposed [[dscr|coverage]] is {{opco.coverage.proposedDscr|x}} before distributions and {{opco.coverage.proposedDscrAfterDist|x}} after. That supports a cash flow loan. But the line has grown every year and never cleans up, so the bank wants to know the collateral is there. The answer is a cash flow underwrite with a monthly [[borrowing-base|borrowing base]] on top: the middle of the range. No lockbox and no weekly reporting, because the earnings do not call for them." },
+    { "t": "p", "x": "Where does Larkfield belong? Its earnings are strong: proposed [[dscr|coverage]] is {{opco.coverage.proposedDscr|x}} before distributions and {{opco.coverage.proposedDscrAfterDist|x}} after. That supports a cash flow loan. But the line has risen at every period end, and nothing in the file shows it ever cleaning up, so the bank wants to know the collateral is there. The answer is a cash flow underwrite with a monthly [[borrowing-base|borrowing base]] on top: the middle of the range. No lockbox and no weekly reporting, because the earnings do not call for them." },
     { "t": "h", "x": "When each one fits" },
     { "t": "viz", "kind": "matrix", "title": "Which approach fits which borrower", "xlabel": "Earnings", "ylabel": "Receivables and inventory", "cap": "Move right or down and the bank needs more control, until no amount of control is enough",
       "xs": ["Strong and steady", "Thin or volatile", "Losing money"],
@@ -483,7 +483,7 @@
       "cells": [
        [{ "x": "Cash flow line, light controls", "tone": "a" }, { "x": "Borrowing base or full asset-based line", "tone": "b" }, { "x": "Asset-based line with tight control", "tone": "c" }],
        [{ "x": "Cash flow line with a borrowing base", "tone": "a" }, { "x": "Asset-based line at lower advance rates", "tone": "c" }, { "x": "Usually declined by a bank", "tone": "d" }],
-       [{ "x": "Cash flow term debt with covenants", "tone": "a" }, { "x": "Hard to finance at a bank", "tone": "d" }, { "x": "Decline", "tone": "d" }]
+       [{ "x": "Unsecured cash flow line with covenants", "tone": "a" }, { "x": "Hard to finance at a bank", "tone": "d" }, { "x": "Decline", "tone": "d" }]
       ] },
     { "t": "p", "x": "Asset-based lending suits companies whose collateral is better than their income statement: fast growers that burn cash, seasonal businesses with big swings, companies in a turnaround, and thin-margin distributors. Done properly it is not a loan of last resort, but it only works with the full set of controls, including a regular [[field-exam|field exam]]. The common failure is a bank that takes on a weak-earnings borrower, calls the loan asset-based, and then monitors it like a cash flow loan." },
     { "t": "callout", "kind": "key", "h": "The trade", "x": "In cash flow lending the bank gives up control and relies on judgment about the future. In asset-based lending the bank gives up reliance on the future and pays for control: staff, systems, exams. A line with weak earnings and weak control has neither protection." },
@@ -493,7 +493,7 @@
        { "h": "Floor plan", "x": "Financing large inventory one unit at a time", "tone": "c", "items": ["Used by dealers of cars, boats, farm equipment and similar goods", "Each unit is financed when it arrives, by serial number", "The loan on a unit is repaid when that unit is sold", "Lender audits the lot to confirm unsold units are there", "A unit sold but not paid off is called sold out of trust"] },
        { "h": "Factoring", "x": "Selling invoices instead of borrowing against them", "tone": "d", "items": ["The factor buys invoices and advances most of the face amount", "The customer pays the factor directly", "The rest, less a fee, is paid when the invoice is collected", "Priced as a discount on each invoice, not as a loan rate", "Common for young or fast-growing firms banks will not yet finance"] }
       ] },
-    { "t": "p", "x": "Both are built on the same principle as the borrowing base: tie each dollar advanced to a specific asset, and get repaid when that asset turns into cash. Floor plan does it unit by unit. Factoring does it invoice by invoice. When you see either on a borrower's balance sheet, find out which assets are already pledged, because the bank's [[blanket-lien|blanket lien]] will sit behind them unless the lenders sign an [[intercreditor|intercreditor agreement]]." },
+    { "t": "p", "x": "Both rest on the same principle as the borrowing base: tie each dollar advanced to a specific asset, and get repaid when that asset turns into cash. Floor plan works unit by unit, factoring invoice by invoice. When you see either on a borrower's balance sheet, find out which assets are pledged or sold, and who filed first. A floor plan lender with purchase-money priority, or a factor that bought the invoices, can come ahead of the bank's [[blanket-lien|blanket lien]] on those assets. An [[intercreditor|intercreditor agreement]] sets which lender is paid first from which assets." },
     { "t": "steps", "items": [
       { "h": "Rate the earnings", "x": "Coverage, its trend, and how it holds up under stress." },
       { "h": "Rate the collateral", "x": "Quality, how easily it can be verified, and how fast it turns into cash." },

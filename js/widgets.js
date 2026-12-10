@@ -59,10 +59,10 @@ export const MATH = {
       debtToWorth: div(liab, equity), debtToTnw: div(liab - p.subDebt, equity - p.dueFromOwner + p.subDebt), debtToEbitda: div(debt, ebitda * yr), interestCoverage: div(ebitda, p.interest), ebitCoverage: div(ebit, p.interest),
       grossMargin: div(grossProfit, p.revenue), opMargin: div(operatingProfit, p.revenue), ebitdaMargin: div(ebitda, p.revenue), netMargin: div(netIncome, p.revenue), returnOnAssets: div(netIncome * yr, assets), returnOnEquity: div(netIncome * yr, equity) };
   },
-  // scores run 1 (strongest) to 5 (weakest), null where not scored yet. The weighted score maps straight onto grades 1 to 9
+  // scores run 1 (strongest) to 5 (weakest), null where not scored yet. Scores 1 to 4 land on grades 1, 3, 5 and 7; the last step spreads over 7 to 10, so a loan that meets policy (3) stays pass
   rating(scores, weights) {
     let w = 0, s = 0, scored = 0; scores.forEach((x, i) => { if (x >= 1 && x <= 5) { w += weights[i]; s += x * weights[i]; scored++; } });
-    const score = div(s, w), exact = 1 + (score - 1) * 2; return { score, exact, scored, grade: ok(exact) ? Math.min(9, Math.max(1, Math.round(exact))) : NaN };
+    const score = div(s, w), exact = score <= 4 ? 1 + (score - 1) * 2 : 7 + (score - 4) * 3; return { score, exact, scored, grade: ok(exact) ? Math.min(10, Math.max(1, Math.round(exact))) : NaN };
   },
 };
 
@@ -265,7 +265,7 @@ export const WIDGETS = {
         mark(); };
       show(0); } },
 
-  riskRating: { title: 'Risk rating worksheet', x: 'Score a loan on eight factors and see where it lands on a nine-grade scale.',
+  riskRating: { title: 'Risk rating worksheet', x: 'Score a loan on eight factors and see where it lands on a ten-grade scale.',
     mount(host, app) { const c = caseOf(host, app); if (!c) return; const { h, f, fig } = kit(app), o = c.opco, y = o.fy2025, cv = o.coverage, re = c.collateral.realEstate, own = Object.values(c.owners);
       const band = (v, cuts) => { const i = cuts.findIndex((t) => v >= t); return i < 0 ? 5 : i + 1; };
       // [factor, weight, what the case file shows, what each score from 1 to 5 means, starting score where the case gives a number]
@@ -277,20 +277,20 @@ export const WIDGETS = {
         ['Management', 10, `In business since ${o.formed}, ${o.employees} employees`, ['Deep team, long record, clear successor', 'Experienced, with a good record', 'Capable, but leans on one or two people', 'Thin, or new to this business', 'A record of missed plans or poor reporting'], null],
         ['Industry', 5, o.business, ['Steady demand, few failures', 'Stable, with mild swings', 'Moves with the economy', 'Sharp swings, or shrinking', 'In distress'], null],
         ['Trend', 10, `Sales grew ${f(y.salesGrowth, 'pct')} in ${y.label}. EBITDA was ${f(o.fy2024.ebitdaMargin, 'pct')} of sales the year before and ${f(y.ebitdaMargin, 'pct')} that year`, ['Sales and margins up three years running', 'Rising, with one flat year', 'Flat', 'Sales or margins falling', 'Losses, or a steep fall'], null]];
-      const GRADES = [['Exceptional', 'Almost no chance of loss'], ['Strong', 'Wide room on every test'], ['Good', 'Sound, and could take a bad year'], ['Satisfactory', 'Meets policy with some room'], ['Acceptable, watch', 'Meets policy with little room'], ['Special mention', 'Potential weaknesses that need close attention'],
+      const GRADES = [['Exceptional', 'Almost no chance of loss'], ['Strong', 'Wide room on every test'], ['Good', 'Sound, and could take a bad year'], ['Satisfactory', 'Meets policy with some room'], ['Acceptable', 'Meets policy with little room'], ['Watch', 'Still pass, but the trend needs a closer look'], ['Special mention', 'Potential weaknesses that need close attention'],
         ['Substandard', 'A well-defined weakness puts repayment at risk'], ['Doubtful', 'Collection in full is highly questionable'], ['Loss', 'Considered uncollectible']];
       const scores = FACTORS.map((x) => x[4]), weights = FACTORS.map((x) => x[1]), res = h('div', { class: 'card w-aside' });
-      // the scale runs from just above 0.5 to just under 9.5 so each grade gets an equal zone and the ends print as 1 and 9
+      // the scale runs from just above 0.5 to just under 10.5 so each grade gets an equal zone and the ends print as 1 and 10
       const paint = () => { const R = MATH.rating(scores, weights), g = GRADES[R.grade - 1];
         res.replaceChildren(h('div', { class: 'stat' }, h('em', null, g ? `Grade ${R.grade}` : '-'), h('b', null, g ? `${g[0]}. ${g[1]}` : 'Score a factor to see a grade')),
           h('p', { class: 'small muted' }, `Weighted score ${f(R.score, 'num2')} on ${R.scored} of ${FACTORS.length} factors. A score of 1 is strongest and 5 is weakest`),
-          fig({ kind: 'scale', title: 'Where it lands on the example scale', min: 0.51, max: 9.49, fmt: 'num', zones: GRADES.map((_, i) => ({ to: i === 8 ? 9.49 : i + 1.5, label: String(i + 1), tone: i < 5 ? 'good' : i === 5 ? 'warn' : 'bad' })), marks: [{ v: R.exact, label: 'This loan, grade' }] }, [R.exact], 'Score at least one factor to place the loan'),
+          fig({ kind: 'scale', title: 'Where it lands on the example scale', min: 0.51, max: 10.49, fmt: 'num', zones: GRADES.map((_, i) => ({ to: i === 9 ? 10.49 : i + 1.5, label: String(i + 1), tone: i < 5 ? 'good' : i === 5 ? 'c' : i === 6 ? 'warn' : 'bad' })), marks: [{ v: R.exact, label: 'This loan, grade' }] }, [R.exact], 'Score at least one factor to place the loan'),
           h('ol', { class: 'w-grades' }, GRADES.map(([name, x], i) => h('li', { 'aria-current': i + 1 === R.grade ? 'true' : null }, h('b', { class: 'num' }, i + 1), h('span', null, name + (i + 1 === R.grade ? ', this loan' : ''), h('small', null, x))))),
-          h('p', { class: 'small muted' }, 'Grades 6 to 9 use the names regulators give to problem loans. In a real bank those grades follow written definitions and judgment, not a score')); };
+          h('p', { class: 'small muted' }, 'Grade 6, watch, is the bank\'s own label for a pass loan that needs a closer look. Grades 7 to 10 use the names regulators give to problem loans. In a real bank those grades follow written definitions and judgment, not a score')); };
       const factors = FACTORS.map(([name, w, fact, words], i) => { const group = 'w' + ++seq, tiles = [], mark = () => tiles.forEach((t, k) => t.classList.toggle('on', scores[i] === k + 1));
         words.forEach((x, k) => { const id = `${group}-${k}`; tiles.push(h('label', { class: 'w-score', for: id }, h('input', { type: 'radio', name: group, id, value: k + 1, checked: scores[i] === k + 1, onchange: () => { scores[i] = k + 1; mark(); paint(); } }), h('b', { class: 'num' }, k + 1), h('span', null, x))); });
         mark(); return h('div', { class: 'card' }, h('fieldset', { class: 'w-set' }, h('legend', null, name, h('span', { class: 'chip' }, `Weight ${w}%`)), h('p', { class: 'small muted' }, 'Case file: ' + fact), h('div', { class: 'w-scores' }, tiles))); });
-      host.replaceChildren(h('aside', { class: 'callout t-c' }, h('b', null, 'This scale is an example for practice'), h('p', null, 'Every bank has its own rating scale, with its own grades, factors and weights. The nine grades, eight factors, weights and score bands here are made up for practice. They are not any bank\'s policy.')),
+      host.replaceChildren(h('aside', { class: 'callout t-c' }, h('b', null, 'This scale is an example for practice'), h('p', null, 'Every bank has its own rating scale, with its own grades, factors and weights. The ten grades follow the layout the course uses. The eight factors, weights and score bands are made up for practice. They are not any bank\'s policy.')),
         h('div', { class: 'w-rate' }, h('div', { class: 'w-factors' }, h('div', { class: 'w-head' }, h('span', { class: 'small muted' }, 'Pick one score for each factor. The first four start from the case numbers. The last four are yours to judge'),
           h('button', { class: 'btn btn-sm btn-quiet', type: 'button', onclick: () => WIDGETS.riskRating.mount(host, app) }, 'Reset')), factors), res));
       paint(); } },

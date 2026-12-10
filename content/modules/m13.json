@@ -113,7 +113,7 @@
       "doc": "Form 1120-S, page 1", "sub": "Larkfield Packaging, Inc., tax year 2025", "fmt": "usd",
       "rows": [
        { "sec": "Income" },
-       { "line": "1a", "label": "Gross receipts or sales", "v": 8900000, "note": "Sales", "tone": "a" },
+       { "line": "1a", "label": "Gross receipts or sales", "v": 8900000, "note": "Sales. If line 1b shows returns and allowances, use line 1c", "tone": "a" },
        { "line": "2", "label": "Cost of goods sold", "v": 6185500, "note": "Cost of goods sold. Open Form 1125-A for the detail", "tone": "a" },
        { "line": "3", "label": "Gross profit", "v": 2714500 },
        { "line": "5", "label": "Other income (loss)", "v": 12000, "note": "Other income, below operating profit", "tone": "c" },
@@ -128,10 +128,10 @@
        { "line": "21", "label": "Total deductions", "v": 2168500 },
        { "line": "22", "label": "Ordinary business income (loss)", "v": 558000, "note": "A total. It must equal the spread's profit before tax", "tone": "n" }
       ] },
-    { "t": "p", "x": "Notice that the order changes. The return lists deductions in the tax form's sequence, with interest in the middle. The spread groups them the way a lender reads: what it cost to make the product, what it cost to run the company, then financing and taxes. That grouping is what gives you [[gross-profit|gross profit]], [[operating-profit|operating profit]] and profit before tax as separate numbers you can compare across years." },
+    { "t": "p", "x": "Notice that the order changes. The return lists deductions in the tax form's sequence, with interest in the middle. The spread groups them the way a lender reads: what it cost to make the product, what it cost to run the company, then financing and taxes. That grouping is what gives you [[gross-profit|gross profit]], [[operating-profit|operating profit]] and profit before tax as separate numbers you can compare across years. Lines 9, 10, 12 and 15 to 18 are blank on this return. When they are filled, they go to other operating expenses." },
     { "t": "table", "head": ["Spread row", "Comes from", "FY2025"], "fmt": "usd",
       "rows": [
-       ["Sales", "Line 1a", 8900000],
+       ["Sales", "Line 1c (line 1a less returns and allowances)", 8900000],
        ["Cost of goods sold", "Line 2", 6185500],
        { "cells": ["Gross profit", "Computed, equals line 3", 2714500], "total": true },
        ["Payroll", "Line 8", 667500],
@@ -146,7 +146,7 @@
        ["Taxes paid by the company", "Company's income statement", 8370],
        { "cells": ["Net income", "Computed", 549630], "total": true }
       ],
-      "note": "An S corporation pays almost no income tax itself. The $8,370 is state tax taken from the company's own income statement, because page one does not show it as a separate line." },
+      "note": "An S corporation pays almost no income tax itself. In this file the $8,370 of state tax is not among the page one deductions, so it comes from the company's own income statement. On most real returns it sits inside line 12, taxes and licenses, and line 22 is already after it. Check before you subtract it a second time." },
     { "t": "callout", "kind": "law", "h": "Line numbers moved in tax year 2023", "x": "A new line 19 for an energy deduction pushed other deductions to line 20, total deductions to line 21 and ordinary business income to line 22. On a 2022 return those three are lines 19, 20 and 21. Larkfield's 2023, 2024 and 2025 returns all use the new numbers." },
     { "t": "h", "x": "Where judgment enters" },
     { "t": "p", "x": "Most of the page is copying. Five spots need a decision, and each one is a question you should be able to answer from the file." },
@@ -159,7 +159,7 @@
        ["One-time items", "Is there a gain, a settlement or a loss that will not repeat?", "None found. Other income is $12,000"]
       ] },
     { "t": "p", "x": "[[depreciation|Depreciation]] matters most, because you add it back to reach [[ebitda|EBITDA]]. A manufacturer may report part of it inside [[cogs|cost of goods sold]] on Form 1125-A. The label on line 14 says so: depreciation not claimed on Form 1125-A or elsewhere on the return. Spread only line 14 and you understate both depreciation and EBITDA. The cure is [[form-4562|Form 4562]], which shows the year's total on line 22. Move any depreciation found inside cost of goods sold to the depreciation row, and lower cost of goods sold by the same amount." },
-    { "t": "callout", "kind": "watch", "h": "A deduction that is not on page one", "x": "[[section-179|Section 179]] expense, the immediate write-off of equipment, never appears on page one of an S corporation or partnership return. It passes to the owners on Schedule K, line 11. Add it to the depreciation row. If you leave it out, net income is too high and equity will not roll forward. Larkfield claimed none in 2025." },
+    { "t": "callout", "kind": "watch", "h": "A deduction that is not on page one", "x": "[[section-179|Section 179]] expense, the immediate write-off of equipment, never appears on page one of an S corporation or partnership return. It passes to the owners on Schedule K: line 11 of Form 1120-S, line 12 of a partnership's Form 1065. Add it to the depreciation row. If you leave it out, net income is too high and equity will not roll forward. Once you add it, the spread's profit before tax equals line 22 less the Section 179 amount, so tie to that figure. Larkfield claimed none in 2025." },
     { "t": "viz", "kind": "tree", "title": "Sorting a line from the other deductions statement", "cap": "Reclassify what is mislabelled. Flag what is unusual. Change nothing else",
       "root": { "h": "A line in the statement attached to line 20", "x": "Larkfield's statement totals $534,000",
        "kids": [
@@ -263,7 +263,7 @@
       "rows": [
        ["Line of credit, at another bank", 504529, 504529, "Line of credit"],
        ["Equipment notes", 705000, 165000, "Current portion $165,000, long-term $540,000"],
-       ["Loans from the two owners", 150000, 0, "Subordinated debt"],
+       ["Loans from the two owners", 150000, 0, "Subordinated debt, once the agreement is signed"],
        { "cells": ["Total debt", 1359529, 669529, ""], "total": true }
       ],
       "note": "The middle column adds to $669,529, which is line 17 of Schedule L. That is the tie you are looking for." },
@@ -273,7 +273,7 @@
       "layers": [
        { "h": "Payables and accrued expenses", "x": "Suppliers, payroll and taxes owed", "v": 840623, "tone": "n" },
        { "h": "Senior debt", "x": "Line of credit and equipment notes", "v": 1209529, "tone": "d" },
-       { "h": "Subordinated owner loans", "x": "Waits until the bank is paid", "v": 150000, "tone": "c" },
+       { "h": "Subordinated owner loans", "x": "Waits until the bank is paid, once the agreement is signed", "v": 150000, "tone": "c" },
        { "h": "Equity", "x": "Stock, paid-in capital and retained earnings", "v": 1547937, "tone": "c" }
       ] },
     { "t": "h", "x": "Equity rows" },
@@ -341,7 +341,7 @@
        { "label": "Distributions", "v": 380000, "kind": "sub" },
        { "label": "Closing balance", "v": 1297937, "kind": "total" }
       ] },
-    { "t": "p", "x": "This check finds the most. If closing equity is not what the roll-forward predicts, something moved through equity without touching the income statement: a distribution nobody recorded, new capital put in, a correction to a prior year, or Section 179 expense that never reached page one. On an S corporation return, [[schedule-m2|Schedule M-2]] is the preparer's own roll-forward, and its line 7 shows [[distributions]]. The cash flow page gets the same treatment. The change in cash it computes must equal the change in cash on the balance sheet." },
+    { "t": "p", "x": "This check finds the most. If closing equity is not what the roll-forward predicts, something moved through equity without touching the income statement: a distribution nobody recorded, new capital put in, a prior-year correction, or Section 179 expense that never reached page one. On an S corporation return, [[schedule-m2|Schedule M-2]] rolls forward the accumulated adjustments account, a tax figure that can differ from retained earnings on Schedule L. Its line 7 shows [[distributions]]. Cash gets the same treatment: the cash flow page's change in cash must equal the change on the balance sheet." },
     { "t": "table", "head": ["Roll-forward", "FY2024", "FY2025"], "fmt": "usd",
       "rows": [
        ["Opening equity", 1348529, 1378307],
@@ -368,7 +368,7 @@
     { "t": "h", "x": "Check five: the same year agrees across documents" },
     { "t": "table", "head": ["2025 figure", "One document", "The other document", "Amount"], "fmt": "usd",
       "rows": [
-       ["Sales", "Form 1120-S, line 1a", "Company's income statement", 8900000],
+       ["Sales", "Form 1120-S, line 1c", "Company's income statement", 8900000],
        ["Officer pay", "Form 1120-S, line 7", "The two owners' Forms W-2", 400000],
        ["Rent", "Form 1120-S, line 11", "Property company's Form 8825, line 2a", 228000],
        ["Profit", "Form 1120-S, line 22", "Box 1 of the two K-1s, $334,800 and $223,200", 558000],
@@ -397,7 +397,7 @@
    "blocks": [
     { "t": "p", "x": "A [[guarantor]] is spread like a small company with two documents. The [[pfs|personal financial statement]] is the balance sheet: what the person owns and owes today, by their own estimate. The [[form-1040|Form 1040]] is the income statement: what they earned last year, by the tax code's rules. Neither is ready to use as it arrives. Luis Serrano, who owns 40% of both Larkfield companies, is the example." },
     { "t": "h", "x": "The personal financial statement rows" },
-    { "t": "viz", "kind": "anatomy", "title": "A personal financial statement, and what the bank does with each row", "cap": "The two largest assets are the owner's own estimates of his companies. They are the first to go",
+    { "t": "viz", "kind": "anatomy", "title": "A personal financial statement, and what the bank does with each row", "cap": "The largest asset is the owner's own estimate of his company. That stake and the property company stake, $2,060,000 of the $4,230,000, are the first to go",
       "doc": "Personal financial statement", "sub": "Luis Serrano, November 2026", "fmt": "usd",
       "rows": [
        { "sec": "Assets" },
@@ -569,7 +569,7 @@
     { "t": "p", "x": "The spread carries both columns. The first is history: what the owner collected and spent. The second is what a stranger would net if the bank had to take the building. So it allows 5% for vacancy though the building is full, a 3% management fee though the owners manage it for nothing, and [[replacement-reserves|reserves]] of $0.25 a square foot for the roof and paving. These rates are the case's assumptions. Each bank sets its own. The result is [[egi|effective gross income]] of {{propco.underwritten.egi|usd}} and [[noi|net operating income]] of {{propco.underwritten.noi|usd}}." },
     { "t": "h", "x": "The loan feeds the bottom" },
     { "t": "p", "x": "The last row is on neither document. It comes from the loan: twelve months of principal and interest on the debt the property will carry after closing, {{request.cre.annual|usd}} here. Never take [[debt-service|debt service]] from the return. The return shows only interest, {{propco.fy2025.interest|usd}} in 2025, and leaves out principal." },
-    { "t": "viz", "kind": "tiles", "title": "What the property spread produces", "cap": "The three tests that size a real estate loan all start from the net operating income row",
+    { "t": "viz", "kind": "tiles", "title": "What the property spread produces", "cap": "Coverage and debt yield start from the net operating income row. Loan to value starts from the appraisal",
       "items": [
        { "v": 191602, "fmt": "usd", "label": "Net operating income", "note": "The bank's figure", "tone": "b" },
        { "v": 1.41, "fmt": "x", "label": "Coverage", "note": "Income over yearly payments", "tone": "a" },
@@ -611,7 +611,7 @@
        { "h": "Read across", "x": "What grew, what shrank, what to ask", "tone": "c" }
       ] },
     { "t": "h", "x": "Move one: place the lines" },
-    { "t": "p", "x": "The exercise below hands you lines from the return. For each one, choose the row it belongs in. Some are totals that you never type. One must be split in two. If you would rather work on paper, write the lines of page one and [[schedule-l|Schedule L]] down the left side of a sheet and a row name beside each. Then compare your sheet with the table of common misses that follows." },
+    { "t": "p", "x": "The exercise below shows Larkfield's 2025 income statement and balance sheet as the company's accountant would lay them out, with a blank spread beside each. Type every amount into the row where it belongs. The totals are added for you, so you never type them. To practice on the return itself, write the lines of page one and [[schedule-l|Schedule L]] down the left side of a sheet and a row name beside each. Then compare your sheet with the table of common misses that follows." },
     { "t": "widget", "name": "spreadIt" },
     { "t": "table", "head": ["Return line", "Amount", "Tempting row", "Right row"], "fmt": "usd",
       "rows": [
@@ -621,18 +621,11 @@
        ["Schedule L, line 7, loans to shareholders", 85000, "Other current assets", "Due from owner, not current"],
        ["Schedule L, line 10b, accumulated depreciation", 1495000, "Depreciation expense", "Accumulated depreciation, on the balance sheet"],
        ["Schedule L, line 17, payable in less than 1 year", 669529, "Line of credit", "Line of credit $504,529, current portion $165,000"],
-       ["Schedule L, line 19, loans from shareholders", 150000, "Long-term debt", "Subordinated debt"]
+       ["Schedule L, line 19, loans from shareholders", 150000, "Long-term debt", "Subordinated debt, once the agreement is signed"]
       ],
       "note": "These seven account for most first-time errors on this return. Every other line has one obvious home." },
     { "t": "h", "x": "Move two: run the checks" },
-    { "t": "p", "x": "Before you trust a column, test it. The balance sheet must balance. The spread's profit before tax must equal line 22 of that year's return. Equity must roll forward from the year before, and so must cash. Larkfield's three columns pass every test that can be run. Two tests cannot be run on the first column, because the year before it is not in the file. That is one reason banks ask for three years: the second and third can be proved against the one before." },
-    { "t": "table", "head": ["Difference found", "FY2023", "FY2024", "FY2025"], "fmt": "usd",
-      "rows": [
-       ["Assets less liabilities and equity", 0, 0, 0],
-       ["Spread profit before tax less line 22", 0, 0, 0],
-       ["Closing equity less the roll-forward", "No prior year", 0, 0],
-       ["Change in cash less the cash flow page", "No prior year", 0, 0]
-      ] },
+    { "t": "p", "x": "Before you trust a column, test it. The balance sheet must balance. The spread's profit before tax must equal line 22 of that year's return. Equity must roll forward from the year before, and so must cash. Larkfield's FY2024 and FY2025 pass all four tests, and FY2023 the first two. On FY2023 the two roll-forward tests rest only on that return's own start-of-year figures, because no earlier return is in the file to confirm them. That is one reason banks ask for three years: the second and third can be proved against the one before." },
     { "t": "h", "x": "Move three: three years side by side" },
     { "t": "p", "x": "Here are the finished columns. Every total row is computed. Before you read them, look at what the layout has already done. Three returns of several dozen pages each have become two tables that fit on one screen. Officer pay, rent and depreciation each have a row of their own, so you can see what the owners take and what is not cash. Debt is in four rows, so you can see what is due this year." },
     { "t": "table", "head": ["Income statement", "FY2023", "FY2024", "FY2025"], "fmt": "usd",
@@ -654,8 +647,7 @@
        ["Distributions to owners", 250000, 300000, 380000],
        ["EBITDA", 439400, 615800, 897000]
       ],
-      "note": "Source for all three columns: Form 1120-S. EBITDA is profit before tax plus interest and depreciation." },
-    { "t": "p", "x": "The last two rows are not part of the income statement. Distributions come from Schedule K, line 16d, and [[ebitda|EBITDA]] is computed. Most spreads carry both at the foot of the page, because the first question a lender asks of any profit figure is how much of it stayed in the company." },
+      "note": "Source for all three columns: Form 1120-S, with state tax from the company's income statement. The last two rows are not part of the income statement. Distributions come from Schedule K, line 16d, and [[ebitda|EBITDA]] is profit before tax plus interest and depreciation. Most spreads carry both at the foot of the page, because the first question a lender asks of any profit figure is how much of it stayed in the company." },
     { "t": "table", "head": ["Balance sheet", "FY2023", "FY2024", "FY2025"], "fmt": "usd",
       "rows": [
        ["Cash", 185000, 160000, 140000],

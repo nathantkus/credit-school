@@ -56,14 +56,14 @@
       ] },
     { "t": "h", "x": "What a low ratio means for a line of credit" },
     { "t": "p", "x": "A [[line-of-credit|line of credit]] is itself a current liability. Every dollar drawn to buy inventory adds a dollar to both the top and the bottom of the ratio. When the ratio is above 1.00x, that pulls it down toward 1.00x. Try a $300,000 draw in the calculator: the current ratio falls from 1.51x to 1.42x with nothing wrong in the business. A borrower that funds its growth on a line will show a falling ratio for that reason alone." },
-    { "t": "p", "x": "So a low or falling ratio tells the line lender three things. The bank, not the owners, is paying for most of the working assets. There is little slack if a large customer pays late. And the line is unlikely to rest at zero at any point in the year." },
+    { "t": "p", "x": "So a low or falling ratio tells the line lender three things. Creditors (suppliers and the bank), not the owners, are paying for most of the working assets. There is little slack if a large customer pays late. And the line is unlikely to rest at zero at any point in the year." },
     { "t": "list", "items": [
       "Tie advances to a [[borrowing-base|borrowing base]] so the line follows good receivables and inventory",
       "Ask for a receivables aging and an inventory report every month",
       "Set a minimum current ratio or working capital as a [[financial-covenant|covenant]]",
       "Move permanent needs to a term loan so the line can rise and fall"
      ] },
-    { "t": "callout", "kind": "watch", "h": "One-day ratios can be dressed up", "x": "Paying down payables with cash just before year-end lifts a ratio that is above 1.00x. So does holding the books open to catch a few more collections. Ask for month-end balances through the year, not only the statement date." }
+    { "t": "callout", "kind": "watch", "h": "One-day ratios can be dressed up", "x": "Paying down payables with cash just before year-end lifts a ratio that is above 1.00x. So does holding the books open to record a few more sales, because receivables come in at selling price while inventory leaves at cost. Ask for month-end balances through the year, not only the statement date." }
    ],
    "terms": ["liquidity", "current-ratio", "quick-ratio", "working-capital", "line-of-credit", "borrowing-base", "financial-covenant"],
    "quiz": [
@@ -177,7 +177,7 @@
        { "label": "Owners: equity", "v": 1547937, "tone": "c" }
       ] },
     { "t": "h", "x": "Balance sheet leverage" },
-    { "t": "p", "x": "[[debt-to-worth|Debt to worth]], also called debt to equity, is total liabilities divided by equity. It counts everything owed, not only loans, because suppliers are creditors too. Larkfield's is {{opco.fy2025.debtToWorth|x}}. Read it as a cushion: equity is 41% of assets, so the assets could lose 41% of their book value before creditors as a group lost a dollar." },
+    { "t": "p", "x": "[[debt-to-worth|Debt to worth]] is total liabilities divided by net worth. It counts everything owed, not only loans, because suppliers are creditors too. Measured on book equity it is also called debt to equity, and Larkfield's is {{opco.fy2025.debtToWorth|x}}. Many banks use the same name for the tangible version described next, so check which one a report means. Read it as a cushion: equity is 41% of assets, so the assets could lose 41% of their book value before creditors as a group lost a dollar." },
     { "t": "p", "x": "Debt to [[tangible-net-worth|tangible net worth]] is the stricter version. It removes intangibles and amounts due from owners from equity. Many banks go one step further when owner loans are [[subordinated-debt|subordinated]] in writing: they take those loans out of liabilities and add them to net worth. The same balance sheet can give three answers, so always say which one you mean." },
     { "t": "calc", "title": "Three ways to state balance sheet leverage", "x": "Larkfield at December 31, 2025",
       "inputs": [
@@ -207,7 +207,7 @@
        { "name": "Liabilities to effective tangible net worth", "tone": "b", "vals": [0.98, 1.16, 1.27] }
       ] },
     { "t": "h3", "x": "Debt to capitalization" },
-    { "t": "p", "x": "A third measure looks only at borrowed money and leaves out payables and accruals. Total debt divided by total debt plus equity is debt to capitalization. Larkfield's borrowed money is {{opco.fy2025.totalDebt|usd}} and its equity is {{opco.fy2025.equity|usd}}, so lenders supply 47% of its capital and the owners 53%. You will see this one more often with larger companies." },
+    { "t": "p", "x": "A third measure looks only at borrowed money and leaves out payables and accruals. Total debt divided by total debt plus equity is debt to capitalization. Larkfield's borrowed money is {{opco.fy2025.totalDebt|usd}} and its equity is {{opco.fy2025.equity|usd}}, so debt is 47% of its capital and equity is 53%. The debt here includes the $150,000 the owners lent, so outside lenders supply about 42%. You will see this one more often with larger companies." },
     { "t": "h", "x": "Cash flow leverage" },
     { "t": "p", "x": "The measures so far compare debt with a balance. Loans are repaid from cash, so a second family compares debt with a year of cash earnings. [[debt-to-ebitda|Debt to EBITDA]] is total debt divided by [[ebitda|EBITDA]]: the years it would take to repay everything if every dollar earned went to lenders. Larkfield's is {{opco.fy2025.debtToEbitda|x}}. Senior debt to EBITDA leaves out the subordinated owner loans and counts only the debt that ranks first, {{opco.fy2025.seniorDebt|usd}}, which gives 1.35x." },
     { "t": "viz", "kind": "cols", "title": "Debt against a year of cash earnings", "cap": "Debt rose 45% in two years, but EBITDA doubled, so this measure improved", "fmt": "x", "xname": "Year",
@@ -217,7 +217,7 @@
        { "name": "Senior debt to EBITDA", "tone": "b", "vals": [1.8, 1.64, 1.35] }
       ] },
     { "t": "callout", "kind": "key", "h": "Two families, two answers", "x": "Larkfield's balance sheet leverage is rising while its cash flow leverage is falling. Both are true. The first says the owners are funding a smaller share of the business each year. The second says earnings are outrunning debt. The second holds only as long as the earnings do." },
-    { "t": "callout", "kind": "rule", "h": "Rules of thumb for cash flow leverage", "x": "Many lenders are comfortable with total debt under about 3x to 4x EBITDA for a stable company and treat more than that as a [[leveraged-loan|leveraged loan]]. As of December 2026 the OCC and the FDIC leave the definition of a leveraged loan to each bank's own policy. Cyclical or thin-margin businesses can carry less." },
+    { "t": "callout", "kind": "rule", "h": "Rules of thumb for cash flow leverage", "x": "Many lenders are comfortable with total debt under about 3x to 4x EBITDA for a stable company and treat more than that as a [[leveraged-loan|leveraged loan]]. As of December 2026 the OCC and the FDIC leave the definition of a leveraged loan to each bank's own policy, while the Federal Reserve still lists the 2013 interagency guidance, so the answer depends on a bank's regulator. Cyclical or thin-margin businesses can carry less." },
     { "t": "callout", "kind": "watch", "h": "Leverage that is not on this balance sheet", "x": "Larkfield's building belongs to a sister company with a mortgage of {{propco.existing.balance|usd}}. None of it appears in the ratios above, yet the same owners and the same rent support it. Leases and debts of affiliates sit outside the borrower's balance sheet, and a full view of an [[opco-propco|operating company and its property company]] adds them back." },
     { "t": "steps", "items": [
       { "h": "Compute total liabilities to equity", "x": "Three years and the latest interim." },
@@ -412,7 +412,7 @@
       ],
       "note": "Every value comes from the case file. Debt service coverage has its own lesson in module 9." },
     { "t": "h", "x": "Trend over level" },
-    { "t": "p", "x": "A level tells you where the borrower stands. A trend tells you which way it is heading, and that matters more. Larkfield's current ratio of 1.51x is acceptable, but it has fallen three years in a row. Its debt to EBITDA has improved three years in a row. A good ratio that keeps getting worse deserves more of your time than a middling one that holds steady. This is [[trend-analysis|trend analysis]], and it needs at least three year-ends plus the latest interim period." },
+    { "t": "p", "x": "A level tells you where the borrower stands. A trend tells you which way it is heading, and that matters more. Larkfield's current ratio of 1.51x is acceptable, but it has fallen in each of the last two years. Its debt to EBITDA has improved in each of the last two years. A good ratio that keeps getting worse deserves more of your time than a middling one that holds steady. This is [[trend-analysis|trend analysis]], and it needs at least three year-ends plus the latest interim period." },
     { "t": "viz", "kind": "matrix", "title": "Level and direction together", "cap": "The bottom right corner is where a memo has to spend its words", "corner": "Level", "xlabel": "three-year trend", "ylabel": "level against peers",
       "xs": ["Improving", "Steady", "Worsening"],
       "ys": ["Stronger than peers", "Near peers", "Weaker than peers"],

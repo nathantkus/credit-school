@@ -16,7 +16,7 @@
    "big": "Profit counts a sale when it is earned. Cash counts it when it is collected. In between, receivables, inventory and equipment soak up money, so a growing, profitable company can still run short of cash.",
    "blocks": [
     { "t": "p", "x": "In FY2025 Larkfield Packaging earned {{opco.fy2025.netIncome|usd}}, its best year yet. Its cash balance fell by $20,000. Nothing was stolen and the books are not wrong. Profit and cash measure different things, and a lender is repaid only in cash." },
-    { "t": "viz", "kind": "cols", "title": "Profit up, cash down", "cap": "Three years of rising profit and three years of falling cash", "fmt": "usd", "xname": "Year",
+    { "t": "viz", "kind": "cols", "title": "Profit up, cash down", "cap": "Profit rose each year and the cash balance fell each year", "fmt": "usd", "xname": "Year",
       "cats": ["FY2023", "FY2024", "FY2025"],
       "series": [
        { "name": "Cash at year end", "tone": "a", "vals": [185000, 160000, 140000] },
@@ -387,7 +387,7 @@
       ],
       "note": "In FY2024 operating cash did not cover interest, distributions and principal. In FY2025 it did, with $78,427 to spare." },
     { "t": "h", "x": "Reading it" },
-    { "t": "p", "x": "The lower half tells a plain story. Operations covered the lenders and the owners. What was left paid for 19% of the new equipment, and the rest was borrowed. The owners took $380,000 in a year when the company borrowed $346,573. That is a choice, and a lender can discuss it: lower distributions would have meant less debt. Net cash after operations over principal and interest is {{opco.uca2025.ucaCoverage|x}}, the strictest coverage measure in the next lesson." },
+    { "t": "p", "x": "The lower half tells a plain story. Operations covered the lenders and the owners. What was left paid for 19% of the new equipment, and the rest was borrowed. The owners took $380,000 in a year when the company borrowed $346,573. That is a choice, and a lender can discuss it: lower distributions would have meant less debt. Net cash after operations over principal and interest is {{opco.uca2025.ucaCoverage|x}}, before distributions. Set it beside the 3.97x from EBITDA less taxes in lesson 2: cash tied up by growth cost almost a full turn of coverage." },
     { "t": "callout", "kind": "watch", "h": "If it does not tie", "x": "When the last line misses the change in cash, do not plug it. The usual causes are equipment sold during the year, a balance sheet line you did not classify, or equity that does not reconcile. Find it. The miss is often the most useful thing in the file." },
     { "t": "steps", "items": [
       { "h": "Start with net cash after operations", "x": "Subtract interest and distributions to reach net cash income." },
@@ -424,7 +424,7 @@
       "cols": [
        { "h": "EBITDA", "x": "Quick and generous", "tone": "n", "items": ["Fast to compute from any statement", "Ignores taxes and owner draws", "Ignores cash tied up by growth", "Fine for a first look"] },
        { "h": "EBITDA less taxes and distributions", "x": "The usual bank measure", "tone": "a", "items": ["Counts cash the owners really took", "Still ignores receivables and inventory", "Easy to explain in a memo", "Used for most covenants"] },
-       { "h": "Net cash after operations", "x": "The strict one, from the UCA cash flow", "tone": "b", "items": ["Counts cash trapped in receivables and inventory", "Lowest of the three when sales grow fast", "Best for lines of credit", "Needs two balance sheets"] }
+       { "h": "Net cash after operations", "x": "The cash view, from the UCA cash flow", "tone": "b", "items": ["Counts cash trapped in receivables and inventory", "Below EBITDA less taxes when sales grow, and still before distributions", "Best for lines of credit", "Needs two balance sheets"] }
       ] },
     { "t": "h", "x": "The bottom number: debt service" },
     { "t": "p", "x": "[[debt-service|Debt service]] is the [[principal]] and [[interest]] due over twelve months. For last year, use the [[cpltd|current portion of long-term debt]] shown at the end of the year before, plus the interest expense on the income statement. For a new request, throw that away and rebuild it: every loan that will exist after closing, at its new payment." },
@@ -444,7 +444,7 @@
        { "label": "New debt, before distributions", "v": 2.5, "tone": "a" },
        { "label": "New debt, after distributions", "v": 1.43, "tone": "a" }
       ] },
-    { "t": "callout", "kind": "rule", "h": "What counts as enough", "x": "Each bank sets its own floor in [[credit-policy|credit policy]]. For business loans, 1.20x to 1.25x is common. Riskier or more volatile income, such as hotels or construction trades, often needs 1.35x or more. The SBA's standard for a regular 7(a) loan is 1.15x." },
+    { "t": "callout", "kind": "rule", "h": "What counts as enough", "x": "Each bank sets its own floor in [[credit-policy|credit policy]]. For business loans, 1.20x to 1.25x is common. Riskier or more volatile income, such as hotels or construction trades, often needs 1.35x or more. As of December 2026, the SBA's minimum for a standard 7(a) loan is 1.15x, and 1.25x when the loan pays for a first acquisition or an owner buyout." },
     { "t": "calc", "title": "Work the case yourself", "x": "Larkfield's FY2025 cash against the proposed payments",
       "inputs": [
        { "id": "ebitda", "label": "EBITDA", "v": 897000, "fmt": "usd", "min": 400000, "max": 1200000, "step": 1000 },
@@ -459,7 +459,7 @@
        { "label": "Coverage after distributions", "f": "after / ds", "fmt": "x", "key": true, "expect": 1.43, "test": { "op": ">=", "v": 1.25, "pass": "Meets a 1.25x minimum", "fail": "Below a 1.25x minimum" } },
        { "label": "Most the owners could take at 1.25x", "f": "before - ds * 1.25", "fmt": "usd", "expect": 444656 }
       ] },
-    { "t": "p", "x": "Push distributions to $445,000 and coverage lands on the floor. That number is useful: it is the most the owners can take in a year like this one. A bank can turn it into a [[financial-covenant|covenant]] that limits distributions unless coverage stays above the minimum." },
+    { "t": "p", "x": "Push distributions to $445,000 and coverage slips just under the floor. The exact limit is the last line of the example, $444,656. That number is useful: it is the most the owners can take in a year like this one. A bank can turn it into a [[financial-covenant|covenant]] that limits distributions unless coverage stays above the minimum." },
     { "t": "callout", "kind": "watch", "h": "Four ways this ratio lies", "x": "The top and bottom cover different periods. One-time income sits inside EBITDA. Line of credit interest or a new loan is left out of the bottom. Distributions are ignored in a company whose owners live on them." },
     { "t": "steps", "items": [
       { "h": "Pick the period", "x": "Use the last full year first, then the trailing twelve months if the year is more than six months old." },

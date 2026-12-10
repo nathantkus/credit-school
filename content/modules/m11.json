@@ -137,7 +137,7 @@
       {
        "line": "24",
        "label": "Total tax",
-       "note": "Federal income tax for the year. A real cash cost to subtract",
+       "note": "Federal tax for the year, including self-employment tax if there is any. A real cash cost to subtract",
        "tone": "d"
       }
      ]
@@ -234,7 +234,8 @@
         "Capital gains from a sale",
         "Withdrawals from retirement accounts",
         "Bonuses and one-time other income",
-        "Unemployment compensation"
+        "Unemployment compensation",
+        "A state tax refund, which is last year's overpayment returned"
        ]
       },
       {
@@ -242,8 +243,7 @@
        "tone": "d",
        "items": [
         "K-1 income, until it is distributed",
-        "A rental's net income after depreciation",
-        "A state tax refund reported as income"
+        "A rental's net income after depreciation"
        ]
       }
      ]
@@ -483,6 +483,7 @@
        "sec": "Expenses"
       },
       {
+       "line": "9",
        "label": "Car and truck expenses",
        "v": 18600,
        "note": "Ask whether it is mileage or actual cost, and how much driving is personal",
@@ -542,7 +543,7 @@
     },
     {
      "t": "p",
-     "x": "Because the business and the owner are one person, every business debt is a personal debt and the bank's borrower is Marisol Vega herself. There is no guaranty to sign. The return is read the same way as a company's, with three add-backs."
+     "x": "Because the business and the owner are one person, every business debt is a personal debt and the bank's borrower is Marisol Vega herself. There is no guaranty to sign. A one-owner LLC also files Schedule C, but it is a separate legal person: the LLC borrows and the owner signs a guaranty. The return is read the same way as a company's, with three add-backs."
     },
     {
      "t": "viz",
@@ -584,7 +585,7 @@
     },
     {
      "t": "p",
-     "x": "A corporation pays its owner a wage and reports profit after it. A sole proprietor cannot be an employee of herself, so nothing on Schedule C is her pay. Line 31 is what is left for her to live on, to pay income and self-employment tax, and to pay debts. That changes how you read the number: $90,000 on line 31 is a modest household income, not a company profit of $90,000 after a manager has been paid."
+     "x": "A corporation pays its owner a wage and reports profit after it. A sole proprietor cannot be her own employee, so nothing on Schedule C is her pay. Line 31 is what she lives on and pays debts from. It also bears self-employment tax: the Social Security and Medicare tax an employer would otherwise share, about 15.3% of most of the profit, counted with income tax in Form 1040, line 24. So $90,000 on line 31 is a modest household income, not a company profit after a manager has been paid."
     },
     {
      "t": "viz",
@@ -628,7 +629,11 @@
     },
     {
      "t": "p",
-     "x": "Line 30 is a share of the owner's rent or mortgage interest, utilities and insurance, claimed because part of the home is used for the business. Those bills are already in her [[living-expenses|living expenses]] and her personal debt payments. Leave the deduction in and you subtract the same housing cost twice, so most lenders add it back. The vehicle line raises the opposite question: a truck used for both work and family carries some personal cost that the business deducted."
+     "x": "Line 30 is a share of the owner's rent or mortgage interest, utilities and insurance, claimed because part of the home is used for the business. Those bills are already in her [[living-expenses|living expenses]] and her personal debt payments. Leave the deduction in and you subtract the same housing cost twice, so most lenders add it back."
+    },
+    {
+     "t": "p",
+     "x": "The vehicle line, line 9, needs one question answered: how was it figured? Under the standard mileage rate, part of every business mile is treated as depreciation, not cash spent. For tax year 2025 that part is 33 cents of the 70 cent rate, and many lenders add back the business miles on page 2 (Part IV, line 44a) times 33 cents. Under the actual cost method the trucks' depreciation is already in line 13, so add nothing more. Until Vega answers, the example adds nothing for her trucks."
     },
     {
      "t": "callout",
@@ -1588,7 +1593,7 @@
       "Coverage is overstated, because the $380,000 is already inside the $888,630"
      ],
      "answer": 2,
-     "why": "Distributions are paid out of the company's cash flow. Counting the cash flow before distributions and then the distributions again counts the same dollars twice. For Larkfield that mistake lifts the global ratio from 1.81x to 2.54x."
+     "why": "Distributions are paid out of the company's cash flow. Counting the cash flow before distributions and then the distributions again counts the same dollars twice. For Larkfield, adding the $380,000 lifts the global ratio from 1.81x to 2.42x. Adding the property company's $70,000 of distributions as well gives the 2.54x in the lesson's figure."
     },
     {
      "q": "A guarantor owns 10% of a partnership. Her K-1 has shown about $90,000 of income and no distributions for three years. How much do you count in her cash flow?",
@@ -1893,7 +1898,7 @@
     },
     {
      "t": "p",
-     "x": "That gap is normal for the owner of a small company, whose wealth is mostly the company. It tells you what the guaranty is worth: it ties the owners to the loan and gives the bank a claim on about {{owners.dana.pfs.adjustedNetWorth|usd}} of outside assets from Dana. It does not repay {{request.total|usd}}. The loan still has to be repaid by the business."
+     "x": "That gap is normal for the owner of a small company, whose wealth is mostly the company. It tells you what the guaranty is worth: it ties the owners to the loan and puts about {{owners.dana.pfs.adjustedNetWorth|usd}} of Dana's outside net worth behind it. Not all of that could be collected, because retirement plans and part of a home's equity are often shielded from creditors by law; some banks leave retirement accounts out entirely. The guaranty does not repay {{request.total|usd}}. The loan still has to be repaid by the business."
     },
     {
      "t": "viz",
@@ -2093,7 +2098,7 @@
    "blocks": [
     {
      "t": "p",
-     "x": "The last four lessons turned a tax return into cash income. This one finishes the job. A [[guarantor]] can support a loan only with money left after the household has paid its taxes, fed and housed itself, and made its own loan payments. The sum is short, and every line comes from a document you have already read."
+     "x": "Lessons 1 to 4 turned a tax return into cash income. This one finishes the job. A [[guarantor]] can support a loan only with money left after the household has paid its taxes, fed and housed itself, and made its own loan payments. The sum is short, and every line comes from a document you have already read."
     },
     {
      "t": "viz",
@@ -2430,7 +2435,7 @@
      "t": "callout",
      "kind": "key",
      "h": "The owners and the company are one story",
-     "x": "Before distributions Dana's household is short by $3,000 a year, and Luis clears {{owners.luis.netCash|usd}}. Neither is in trouble: both leave profit in the company and draw what they need. It does mean that a limit on distributions lands on their kitchen tables. Size any such limit with this page beside you."
+     "x": "Before distributions, and before any debt payment, Dana's household is short by $3,000 a year and Luis has {{owners.luis.netCash|usd}} left. Against {{owners.dana.debtService|usd}} and {{owners.luis.debtService|usd}} of personal debt payments, each would fall about $61,000 short. Neither is in trouble: both leave profit in the company and draw what they need. It does mean that a limit on distributions lands on their kitchen tables. Size any such limit with this page beside you."
     },
     {
      "t": "callout",
@@ -2506,7 +2511,7 @@
      "why": "Stated figures tend to be low, and this one is not believable for that income. A guideline floor or a check against actual spending gives a number you can defend. Declining over one soft input skips the analysis."
     },
     {
-     "q": "Before distributions, Dana's household cash flow is negative $3,000. What does that tell you?",
+     "q": "Before distributions, and before her $58,800 of personal debt payments, Dana's household cash flow is negative $3,000. What does that tell you?",
      "choices": [
       "She is insolvent",
       "The case numbers are wrong",

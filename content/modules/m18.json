@@ -1,7 +1,7 @@
 {
  "id": "m18",
  "viz": { "kind": "tree", "title": "Three questions behind every term loan", "cap": "Lessons one to three cover what is bought, lesson four whether it can be repaid, lesson five what secures it",
-  "root": { "h": "A multi-year business loan", "x": "Repaid from earnings, in level payments", "tone": "n", "kids": [
+  "root": { "h": "A multi-year business loan", "x": "Repaid from earnings, on a schedule", "tone": "n", "kids": [
     { "edge": "What does it buy", "h": "Purpose sets the term", "x": "Term loans in general", "tone": "b", "kids": [
       { "h": "Equipment", "x": "Sized to cost, life and cash flow", "tone": "b" },
       { "h": "A business", "x": "Mostly goodwill, with a seller note", "tone": "c" }
@@ -92,7 +92,7 @@
    "id": "m18-l2",
    "big": "An equipment loan is sized three ways: a share of what the machine costs, a term inside its working life, and a payment the business can cover. The machine itself is only the backup.",
    "blocks": [
-    { "t": "p", "x": "Larkfield wants to buy a new converting line, the machinery that turns corrugated sheet into finished boxes, to add capacity. The vendor has quoted {{request.equip.cost|usd}}. The company asks the bank for {{request.equip.amount|usd}} and will pay the remaining {{sourcesUses.sources.3.v|usd}} itself. This is the most common [[term-loan|term loan]] a commercial bank makes, and the file is short. Everything starts from one document: the vendor's quote or invoice." },
+    { "t": "p", "x": "Larkfield wants to buy a new converting line, the machinery that turns corrugated sheet into finished boxes, to add capacity. The vendor has quoted {{request.equip.cost|usd}}. The company asks the bank for {{request.equip.amount|usd}} and will pay the remaining {{sourcesUses.sources.3.v|usd}} itself. This is one of the most common [[term-loan|term loans]] a commercial bank makes, and the file is short. Everything starts from one document: the vendor's quote or invoice." },
     { "t": "viz", "kind": "anatomy", "doc": "Vendor quote", "sub": "What to read on Larkfield's equipment quote", "title": "An equipment quote, line by line", "cap": "The price is the only number, but every other line can change what the bank should lend",
       "rows": [
        { "label": "Seller", "v": "Maker or dealer", "note": "Confirm it is an established vendor and not related to the borrower" },
@@ -153,9 +153,9 @@
     { "t": "viz", "kind": "compare", "title": "Loan or lease",
       "cols": [
        { "h": "Loan", "x": "The borrower owns the machine", "tone": "a", "items": ["Bank holds a lien", "Borrower depreciates the asset", "Usually needs a down payment", "Shows as debt on the balance sheet"] },
-       { "h": "Lease", "x": "The lessor owns the machine", "tone": "b", "items": ["Lessee pays to use it for a set term", "Often finances the full cost", "At the end: return it, renew, or buy it", "Count the payments as debt service either way"] }
+       { "h": "Lease", "x": "The lessor owns the machine", "tone": "b", "items": ["Lessee pays to use it for a set term", "Often finances the full cost", "At the end: return it, renew, or buy it", "Under current accounting rules, usually a liability too, though tax returns show only the expense", "Count the payments as debt service either way"] }
       ] },
-    { "t": "p", "x": "An [[lease-finance|equipment lease]] is another way to finance the same machine. Some leases are loans in all but name: the lessee can buy the machine for a dollar at the end. Others are true rentals. For credit analysis the difference matters less than people expect. Lease payments are fixed obligations, so find them in the footnotes or the expense lines and include them when you compute coverage. And equipment the borrower leases is not the borrower's to pledge." },
+    { "t": "p", "x": "An [[lease-finance|equipment lease]] is another way to finance the same machine. Some leases are loans in all but name: the lessee can buy the machine for a dollar at the end. Others are true rentals. For credit analysis the difference matters less than people expect. Lease payments are fixed obligations, so find them in the lease liabilities, the footnotes or the expense lines and include them when you compute coverage. And equipment the borrower leases is not the borrower's to pledge." },
     { "t": "callout", "kind": "watch", "h": "Where equipment loans go wrong", "x": "The bank funds before delivery and the vendor fails. The invoice is inflated, or comes from a related company. The same machine is financed twice. The lien is filed late or against the wrong name, so another lender's blanket lien comes first. Pay the vendor directly, inspect the machine after delivery, and file on time." },
     { "t": "steps", "items": [
       { "h": "Read the quote", "x": "Seller, description, price, what is included, delivery." },
@@ -190,7 +190,7 @@
        { "label": "Trucks and equipment", "v": 500000, "tone": "c" },
        { "label": "Goodwill", "v": 1900000, "tone": "d" }
       ] },
-    { "t": "p", "x": "The price of a business is usually set as a multiple of its earnings. Dellwood has [[ebitda|EBITDA]] of $750,000 after paying a manager's salary, and the price is 4.0 times that. The assets you can touch are worth $1,100,000. The other $1,900,000 is [[goodwill]]: the customer list, the reputation, the trained crews, the name. Goodwill is real to the buyer and close to worthless to a lender in a liquidation. So this is a loan against earnings, and the first job is to decide whether $750,000 is the true number." },
+    { "t": "p", "x": "A business is usually priced as a multiple of its earnings. Dellwood has earnings before interest, taxes, depreciation and amortization ([[ebitda|EBITDA]]) of $750,000 after paying a manager's salary, and the price is 4.0 times that. The assets you can touch are worth $1,100,000. The other $1,900,000 is [[goodwill]]: the customer list, the reputation, the trained crews, the name. Goodwill is real to the buyer and close to worthless to a lender in a liquidation. So this is a loan against earnings, and the first job is to decide whether $750,000 is the true number." },
     { "t": "callout", "kind": "watch", "h": "Test the earnings before anything else", "x": "Sellers present adjusted earnings, with an [[add-back|add-back]] for the owner's pay, family on the payroll, personal expenses and one-time costs. Each one raises the price and the loan. Accept only what you can trace to tax returns and bank statements, and subtract a market salary for whoever will do the seller's job. On larger deals the buyer hires an accounting firm for a [[quality-of-earnings|quality of earnings]] report. Ask for it." },
     { "t": "h", "x": "Sources and uses" },
     { "t": "viz", "kind": "balance", "title": "Example: paying for Dellwood", "fmt": "usd", "cap": "Three sources. Only one of them is the bank",
@@ -216,7 +216,7 @@
        { "h": "Seller note", "x": "A fixed IOU to the seller", "tone": "c", "items": ["Fixed amount, rate and schedule", "Subordinated to the bank in writing", "Counts as debt in leverage and coverage"] },
        { "h": "Earnout", "x": "Extra price paid only if targets are met", "tone": "b", "items": ["Tied to future sales or profit", "Lowers the price paid up front", "A claim on future cash the bank must limit"] }
       ] },
-    { "t": "p", "x": "An [[earnout]] is a part of the price that is paid later, and only if the business performs. It bridges a disagreement about value: the buyer pays more only if the seller's higher figure proves true. For the lender an earnout is a future drain on the same cash that repays the loan, so the loan agreement should block earnout payments unless coverage stays above the minimum. Program rules differ: as of December 2026, seller earnouts are not allowed in a change of ownership financed with an SBA 7(a) loan." },
+    { "t": "p", "x": "An [[earnout]] is a part of the price that is paid later, and only if the business performs. It bridges a disagreement about value: the buyer pays more only if the seller's higher figure proves true. For the lender an earnout is a future drain on the same cash that repays the loan, so the loan agreement should block earnout payments unless coverage stays above the minimum. Program rules differ: as of December 2026, seller earnouts are not allowed in a change of ownership financed with a Small Business Administration (SBA) 7(a) loan." },
     { "t": "h", "x": "Leverage and coverage" },
     { "t": "calc", "title": "Example: can Dellwood carry the debt", "x": "Seller note at 6%, interest only. Slide EBITDA down to test a bad first year",
       "inputs": [
@@ -273,7 +273,7 @@
    "id": "m18-l4",
    "big": "Leverage says how many years of earnings it would take to repay the debt. Fixed charge coverage says whether this year's cash pays this year's bills. A borrower must pass both, after the spending that keeps the business running.",
    "blocks": [
-    { "t": "p", "x": "Coverage looks at one year: cash in against payments due. It can be made to look fine by stretching the term, adding a balloon or starting with interest only. [[leverage|Leverage]] is harder to dress up. It compares everything the company owes with what it earns in a year, whatever the repayment schedule. Term lenders use the two together, and for loans with a lot of debt they add a stricter version of coverage that counts every fixed bill." },
+    { "t": "p", "x": "Coverage looks at one year: cash in against payments due. It can be made to look fine by stretching the term, adding a balloon or starting with interest only. [[leverage|Leverage]] is harder to dress up. It compares everything the company owes with a year of earnings before interest, taxes, depreciation and amortization (EBITDA), whatever the repayment schedule. Term lenders use the two together, and for loans with a lot of debt they add a stricter version of coverage that counts every fixed bill." },
     { "t": "viz", "kind": "formula", "title": "Larkfield's leverage at the end of FY2025",
       "parts": [
        { "h": "Total debt", "x": "Line, term notes and subordinated debt", "v": 1359529, "fmt": "usd", "tone": "d" },
@@ -311,7 +311,7 @@
       ],
       "marks": [ { "v": 1.84, "label": "Larkfield after closing" }, { "v": 3.2, "label": "Dellwood example" } ] },
     { "t": "h", "x": "Fixed charge coverage" },
-    { "t": "p", "x": "The [[fccr|fixed charge coverage ratio]] (FCCR) is coverage with nowhere to hide. The top starts with EBITDA and takes out the cash that is not available to lenders: taxes, [[distributions]] and the part of [[capex|capital spending]] the company paid for itself instead of financing. The bottom is every fixed payment: principal, interest, and in many definitions lease and rent payments. Definitions differ from one loan agreement to the next, so always read the one in front of you." },
+    { "t": "p", "x": "The [[fccr|fixed charge coverage ratio]] (FCCR) is coverage with nowhere to hide. The top starts with EBITDA and takes out the cash that is not available to lenders: taxes, [[distributions]] and the part of [[capex|capital spending]] the company paid for itself instead of financing. The bottom is every fixed payment: principal, interest, and in many definitions lease and rent payments. When rent is in the bottom, add it back to the top first, because EBITDA has already subtracted it. Definitions differ by loan agreement, so always read the one in front of you." },
     { "t": "viz", "kind": "waterfall", "title": "Larkfield FY2025: cash left for fixed charges", "fmt": "usd", "cap": "Capital spending was $420,000, and new term notes of $260,000 paid for part of it",
       "items": [
        { "label": "EBITDA", "v": 897000, "kind": "start" },
@@ -339,7 +339,7 @@
     { "t": "h", "x": "How regulators view highly leveraged loans" },
     { "t": "viz", "kind": "timeline", "title": "Leveraged lending guidance, 2013 to December 2026", "cap": "The same loan can now sit under different guidance depending on which agency supervises the bank",
       "items": [
-       { "when": "2013", "h": "Interagency guidance issued", "x": "OCC, FDIC and Federal Reserve set expectations for loans to heavily indebted companies", "tone": "n" },
+       { "when": "2013", "h": "Interagency guidance issued", "x": "The Office of the Comptroller of the Currency (OCC), the Federal Deposit Insurance Corporation (FDIC) and the Federal Reserve set expectations for loans to heavily indebted companies", "tone": "n" },
        { "when": "2014", "h": "Questions and answers added", "x": "The agencies explain how they apply it", "tone": "n" },
        { "when": "December 5, 2025", "h": "OCC and FDIC withdraw", "x": "No replacement. Their banks apply general safe and sound lending principles and their own definition of a leveraged loan", "tone": "c" },
        { "when": "December 2026", "h": "Federal Reserve guidance still listed", "x": "SR 13-3 has not been withdrawn", "tone": "b" }
@@ -348,7 +348,7 @@
     { "t": "steps", "items": [
       { "h": "Compute senior and total leverage", "x": "At closing, on EBITDA you have tested, with the line at its limit." },
       { "h": "Compare with policy and the bank's leveraged definition", "x": "If the loan is leveraged, extra approval and reporting usually apply." },
-      { "h": "Compute fixed charge coverage as the loan agreement defines it", "x": "Include taxes, distributions, cash capital spending and leases." },
+      { "h": "Compute fixed charge coverage as the loan agreement defines it", "x": "Include taxes, distributions and cash capital spending. If leases or rent go in the bottom, add them back to the top." },
       { "h": "Ask how fast the debt comes down", "x": "Project leverage for three years. It should fall every year on assumptions you would defend." }
      ] }
    ],
@@ -384,7 +384,7 @@
     { "t": "viz", "kind": "anatomy", "doc": "UCC-1 financing statement", "sub": "Example: the bank's filing against Larkfield Packaging", "title": "A UCC-1, line by line", "cap": "Four short boxes. The first one causes most of the losses",
       "rows": [
        { "line": "1", "label": "Debtor's exact legal name", "v": "Larkfield Packaging, Inc.", "hl": true, "note": "Must match the state's formation record. A trade name or a small error can make the filing ineffective", "tone": "d" },
-       { "line": "2", "label": "Debtor's mailing address", "v": "Central Valley, California", "note": "For notices" },
+       { "line": "1c", "label": "Debtor's mailing address", "v": "Central Valley, California", "note": "For notices. Box 2 is used only when there is a second debtor" },
        { "line": "3", "label": "Secured party", "v": "The bank", "note": "Who claims the lien" },
        { "line": "4", "label": "Collateral", "v": "All assets, or one machine", "hl": true, "note": "A broad description is allowed here. The security agreement must describe the collateral by type or item", "tone": "b" },
        { "sec": "Not printed on the form, but decisive" },

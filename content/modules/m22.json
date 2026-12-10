@@ -146,7 +146,7 @@
     { "t": "p", "x": "A distributor adds no value to the product itself. It earns a thin [[gross-margin|gross margin]] for holding stock close to the customer, breaking bulk and giving credit. Profit comes from volume and from turning inventory quickly. Because margin is thin, a small mistake is expensive: one large customer that does not pay can equal the profit on many months of sales. Growth is a second trap. Each new dollar of sales needs more inventory and more receivables first, so a growing distributor borrows more even while it earns more." },
     { "t": "callout", "kind": "job", "h": "What an underwriter asks a distributor", "x": "How many times a year does inventory turn, and how much of it has not moved in six months? Which suppliers make up most of purchases, and can they sell direct to your customers? Do supplier rebates sit inside gross margin? Most distributors borrow on a [[line-of-credit|line of credit]] against a [[borrowing-base|borrowing base]], so the quality of receivables and inventory is the loan." },
     { "t": "h", "x": "Trucking" },
-    { "t": "p", "x": "A trucking company sells miles. Revenue is loads times the rate per mile. Costs are drivers, fuel, the trucks themselves, insurance and repairs. The industry's own yardstick is the operating ratio: operating costs divided by revenue. A ratio of 94% leaves 6 cents of each dollar to pay interest and taxes and to replace trucks. Fuel is the cost that moves fastest. Carriers add a fuel surcharge to pass it on, but the surcharge often lags the pump price or covers only part of it." },
+    { "t": "p", "x": "A trucking company sells miles. Revenue is loads times the rate per mile. Costs are drivers, fuel, the trucks themselves, insurance and repairs. The industry's own yardstick is the operating ratio: operating costs divided by revenue. A ratio of 94% leaves 6 cents of each dollar to pay interest, taxes and the principal on truck loans. Fuel is the cost that moves fastest. Carriers add a fuel surcharge to pass it on, but the surcharge often lags the pump price or covers only part of it." },
     { "t": "calc", "title": "A fuel spike at a small carrier", "x": "Example: Tule River Freight, 20 trucks. Slide the surcharge to see how much protection it buys",
       "inputs": [
        { "id": "rev", "label": "Freight revenue", "v": 4000000, "fmt": "usd" },
@@ -161,7 +161,7 @@
        { "id": "rec", "label": "Recovered from customers", "f": "extra * pass", "fmt": "usd", "expect": 0 },
        { "label": "Operating ratio after", "f": "(fuel + other + extra) / (rev + rec)", "fmt": "pct", "expect": 0.985 },
        { "label": "Operating profit after", "f": "rev + rec - fuel - other - extra", "fmt": "usd", "key": true, "expect": 60000,
-         "test": { "op": ">=", "v": 100000, "pass": "Enough left to service truck loans in this example", "fail": "Little is left to pay for trucks and loans" } }
+         "test": { "op": ">=", "v": 100000, "pass": "Enough left to service truck loans in this example", "fail": "Little is left to pay truck loans" } }
       ] },
     { "t": "callout", "kind": "watch", "h": "The trucks are the collateral and the problem", "x": "Tractors wear out in a few years of hard use. Match each loan's [[term]] to the truck's [[useful-life|useful life]], and ask what the fleet's age means for repair costs and for the next round of buying. Used truck prices fall when freight is weak, which is when a lender would be selling. Also ask how much revenue comes through one broker or shipper, and read the insurance and safety record." },
     { "t": "steps", "items": [
@@ -175,7 +175,7 @@
    "quiz": [
     { "q": "A manufacturer holds inventory for 70 days, collects receivables in 40 days and pays suppliers in 30 days. What is its cash cycle?", "choices": ["140 days", "60 days", "80 days"], "answer": 2, "why": "70 plus 40 less 30 is 80 days. Adding all three gives 140, which treats supplier credit as a use of cash when it is a source." },
     { "q": "A distributor's sales grew 20%, profit grew too, and the line of credit is fully drawn. What is the most likely reason?", "choices": ["Growth tied up more cash in inventory and receivables than profit supplied", "The owners must be hiding losses", "The line was too small to begin with"], "answer": 0, "why": "Each new sale needs stock and credit to the customer before any cash returns. With thin margins, profit cannot fund that, so borrowing rises with sales. Nothing here suggests hidden losses." },
-    { "q": "A carrier has revenue of $5,000,000 and operating costs of $4,800,000. What is its operating ratio, and what does it mean?", "choices": ["104%, costs exceed revenue", "96%, four cents of each dollar are left for interest, taxes and new trucks", "4%, costs are a small share of revenue"], "answer": 1, "why": "Operating costs divided by revenue is 96%. The 4% figure is the margin left over, which is the other side of the same number. For this ratio, lower is better." },
+    { "q": "A carrier has revenue of $5,000,000 and operating costs of $4,800,000. What is its operating ratio, and what does it mean?", "choices": ["104%, costs exceed revenue", "96%, four cents of each dollar are left for interest, taxes and truck loan principal", "4%, costs are a small share of revenue"], "answer": 1, "why": "Operating costs divided by revenue is 96%. The 4% figure is the margin left over, which is the other side of the same number. For this ratio, lower is better." },
     { "q": "A box plant stops operating. Which part of its inventory is most likely to bring cash from an outside buyer?", "choices": ["Boxes printed with one customer's logo", "Half-finished work on the machines", "All three kinds equally", "Unprinted rolls of paper"], "answer": 3, "why": "Raw material is a commodity another plant can use. Printed boxes are only useful to one customer, who now has bargaining power, and work in process is scrap." }
    ],
    "practice": "From the case file, list Larkfield's days receivable, days inventory and days payable for FY2023, FY2024, FY2025 and September 2026, and work out the cash cycle for each. Which of the three moved most, and what two questions would you ask the owners about it?"
@@ -255,7 +255,7 @@
   },
   {
    "id": "m22-l4",
-   "big": "Service businesses sell hours, seats, rooms and visits. Little can be repossessed, so the loan rests on cash flow, and each trade has one number that tells you fastest whether the cash is there.",
+   "big": "Service businesses sell hours, seats, rooms and visits. Outside hotels, little can be repossessed, and a hotel is worth what it earns, so the loan rests on cash flow. One number in each trade shows fastest whether cash is there.",
    "blocks": [
     { "t": "p", "x": "A restaurant, a hotel, a medical practice and an engineering firm look nothing alike, but they share one thing a lender feels at once. What they sell cannot be stored. An empty table tonight, an empty room, an unbilled hour: each is gone for good. So the question is how full the business runs and what each unit of capacity brings in." },
     { "t": "viz", "kind": "matrix", "title": "Four businesses that serve people", "cap": "The top row is the first number to ask for in each trade",
@@ -264,7 +264,7 @@
       "cells": [
        ["Prime cost: food, drink and labor against sales", "Revenue per available room", "Payer mix and days to collect", "Revenue per partner"],
        ["Location, traffic, repeat guests", "Travel, local events, the brand, new hotels nearby", "Patient visits, providers on staff, what insurers pay", "Billable hours and client relationships"],
-       ["Mostly variable, plus a fixed lease", "Mostly fixed: the building costs the same full or empty", "Mostly people, with fixed rent and equipment", "Almost all people"],
+       ["Food moves with sales, labor only partly, rent and most overhead are fixed", "Mostly fixed: the building costs the same full or empty", "Mostly people, with fixed rent and equipment", "Almost all people"],
        ["Costs creep, tastes move, the lease resets", "A recession, a new competitor, a required renovation", "A payer cuts rates, a provider leaves, a billing audit", "A partner leaves with clients, or one client dominates"],
        ["Used kitchen equipment and a lease", "The hotel, a building with one use", "Receivables from insurers, some equipment", "Receivables and little else"]
       ] },
@@ -297,7 +297,7 @@
     { "t": "callout", "kind": "watch", "h": "The brand has a say", "x": "Most hotels carry a franchise flag. The brand can require a renovation, called a property improvement plan, on a schedule the owner does not control, and the franchise agreement has its own end date. Check that the agreement outlasts the loan and that the cost of the next renovation is in the projections." },
     { "t": "h", "x": "Healthcare practices" },
     { "t": "p", "x": "A practice bills one price and collects another. Each insurer pays its own contracted rate, and government programs generally pay less than private insurance. So the mix of who pays, the payer mix, matters as much as how many patients come in. Gross charges are not revenue. Underwrite on cash collected." },
-    { "t": "viz", "kind": "segbar", "title": "Payer mix at a family practice", "fmt": "pct0", "cap": "Example: Cedar Fork Family Medicine. If the lowest paying slice grows, charges can rise while cash falls",
+    { "t": "viz", "kind": "segbar", "title": "Payer mix at a family practice", "fmt": "pct0", "cap": "Example: Cedar Fork Family Medicine. Medicaid usually pays the least of the insurers, so if its slice grows, charges can rise while cash falls",
       "segs": [
        { "label": "Medicare", "v": 0.4, "tone": "b" },
        { "label": "Private insurance", "v": 0.35, "tone": "a" },
@@ -313,7 +313,7 @@
       "How much revenue comes from the largest three clients?",
       "How old is unbilled work, and how much of last year's was written off?"
      ] },
-    { "t": "callout", "kind": "key", "h": "The common thread", "x": "In all four trades the assets go home at night or belong to the landlord. Cash flow, the people and their guaranties carry the loan. Size the loan to proven cash flow, keep terms short, and treat whatever collateral there is as a bonus." }
+    { "t": "callout", "kind": "key", "h": "The common thread", "x": "In restaurants, practices and professional firms the assets go home at night or belong to the landlord. Cash flow, the people and their guaranties carry the loan. Size the loan to proven cash flow, keep terms short, and treat whatever collateral there is as a bonus. A hotel is the exception: the building is the collateral, but it has only one use, so its value rises and falls with the hotel's own cash flow." }
    ],
    "terms": ["revpar", "breakeven", "guaranty", "aging", "accounts-receivable", "concentration", "peer-comparison", "collateral"],
    "quiz": [
@@ -360,7 +360,7 @@
        { "h": "Average inventory", "x": "At cost", "v": 600000, "fmt": "usd", "op": "÷", "tone": "b" }
       ],
       "result": { "h": "Turns", "x": "Times a year the stock is sold and replaced", "v": 4, "fmt": "x1" } },
-    { "t": "callout", "kind": "rule", "h": "Count the lease as debt", "x": "Rent comes due whether or not customers do. Divide rent by sales to see the lease burden, compare it with peers, and read each lease for its end date and renewal rent. A retailer with no bank debt and ten long leases is heavily obligated. The [[fccr|fixed charge coverage ratio]] exists for this: it adds rent to debt service on the bottom." },
+    { "t": "callout", "kind": "rule", "h": "Count the lease as debt", "x": "Rent comes due whether or not customers do. Divide rent by sales to see the lease burden, compare it with peers, and read each lease for its end date and renewal rent. A retailer with no bank debt and ten long leases is heavily obligated. The [[fccr|fixed charge coverage ratio]] exists for this: it adds rent back to cash flow on top and adds it to debt service on the bottom, so a store that rents and a store that borrows to own are measured alike." },
     { "t": "h", "x": "Auto dealers" },
     { "t": "p", "x": "A dealership is several businesses under one roof: new cars, used cars, finance and insurance products, and the service and parts departments. New cars bring customers in at a thin margin. Service and parts are steadier, and strong dealers cover most of their overhead from them. The cars on the lot are financed on a floor plan, a line of credit where each vehicle has its own loan." },
     { "t": "viz", "kind": "flow", "title": "One car on a floor plan", "cap": "The lender's collateral drives away at step three. Everything depends on step four",
@@ -394,7 +394,7 @@
     { "q": "A store has cost of goods sold of $3,000,000 and average inventory of $750,000. How fast does its inventory turn?", "choices": ["4 turns a year, about 91 days on the shelf", "0.25 turns a year, about 4 days on the shelf", "4 turns a year, about 4 days on the shelf"], "answer": 0, "why": "$3,000,000 divided by $750,000 is 4 turns. A year of 365 days divided by 4 turns is about 91 days. The other answers flip the division or confuse turns with days." },
     { "q": "A chain opened three stores and total sales rose 10%. Same-store sales fell 5%. What does that tell you?", "choices": ["The chain is healthy, since sales rose", "The new stores are failing", "The older stores are losing ground, and growth is coming only from new leases"], "answer": 2, "why": "Same-store sales isolates the existing business, and it shrank. The new stores supplied all the growth, and each came with a new lease. Nothing here says the new stores themselves are failing." },
     { "q": "A floor plan audit finds six cars on the lender's list missing from the lot. Dealer records show they were sold three weeks ago and their loans are unpaid. What is this?", "choices": ["A normal timing difference", "Sales out of trust: the collateral is gone and the cash went elsewhere", "An inventory counting error"], "answer": 1, "why": "Each car's loan is due within days of its sale. Three weeks unpaid means sale proceeds were used for something else. It is the most serious finding a floor plan audit can produce." },
-    { "q": "A franchisor's Item 19 shows strong average unit sales. Item 20 shows many units closed or changed hands in three years. Which do you weigh more?", "choices": ["Item 19, since it is about money", "Neither, since both come from the franchisor", "Item 20, since closures are counted facts and an average can leave out the failures"], "answer": 2, "why": "An average of surviving units says nothing about the ones that closed. Item 20 counts them, and it lists franchisees you can call. Both items are required disclosures, so they are evidence." }
+    { "q": "A franchisor's Item 19 shows strong average unit sales. Item 20 shows many units closed or changed hands in three years. Which do you weigh more?", "choices": ["Item 19, since it is about money", "Neither, since both come from the franchisor", "Item 20, since closures are counted facts and an average can leave out the failures"], "answer": 2, "why": "An average of surviving units says nothing about the ones that closed. Item 20 must count them, and it lists franchisees you can call. Item 19 is optional, and the franchisor chooses which units go into it. Coming from the franchisor does not make either one worthless." }
    ],
    "practice": "Find a Franchise Disclosure Document for any brand. Several states post them in a public database. Locate Items 7, 19 and 20. Write down the initial investment range, what Item 19 includes and leaves out, and how many units opened and how many closed or transferred in the last three years."
   },

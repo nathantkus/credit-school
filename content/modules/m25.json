@@ -538,7 +538,7 @@
        "tone": "n"
       },
       {
-       "h": "Return on capital",
+       "h": "Left for capital",
        "x": "What is left for the bank's owners",
        "v": 0.0105,
        "fmt": "pct2",
@@ -589,7 +589,7 @@
        "10 year Treasury at 4.92%"
       ]
      ],
-     "note": "Treasury yields are from December 9, 2026. The case uses a prime rate of 7.25% for December 2026. The equipment loan sits 2.47 points over the 5 year Treasury and the real estate loan 2.08 points over the 10 year."
+     "note": "Treasury yields are from December 9, 2026. The case uses a prime rate of 7.25% for December 2026. The equipment loan sits 2.47 points over the 5 year Treasury and the real estate loan 2.08 points over the 10 year. The equipment loan is set beside the 5 year yield because it pays down every month, so its average dollar is outstanding about four years."
     },
     {
      "t": "h",
@@ -767,7 +767,7 @@
     },
     {
      "t": "p",
-     "x": "A 0.50% fee on $480,000 is $2,400. Spread over the roughly four years the average dollar of this loan is outstanding, it adds $600 a year. Larkfield keeps about {{opco.ytd2026.cash|usd}} in its operating account. If the bank values that balance at 3.00% a year, it adds $4,500. The total is $10,140 on $48,000 of capital, or 21.1%."
+     "x": "A 0.50% fee on $480,000 is $2,400. Spread over the roughly four years the average dollar of this loan is outstanding, it adds $600 a year. Larkfield keeps about {{opco.ytd2026.cash|usd}} in its operating account. If the bank values that balance at 3.00% a year, it adds $4,500. The total is $10,140 on $48,000 of capital, or 21.1%. This counts the whole account against one loan. A full relationship view adds the income and capital of the other two loans and counts the deposit once."
     },
     {
      "t": "callout",
@@ -827,7 +827,7 @@
      "items": [
       {
        "h": "Name the index or the matching market rate",
-       "x": "Prime or SOFR for a floating loan, a Treasury yield of similar length for a fixed one."
+       "x": "[[prime-rate|Prime]] or the Secured Overnight Financing Rate ([[sofr|SOFR]]) for a floating loan, a Treasury yield of similar length for a fixed one."
       },
       {
        "h": "Estimate expected loss from the grade and the collateral",
@@ -1106,9 +1106,9 @@
       ],
       [
        "Property coverage, property company",
-       "1.20x minimum",
+       "1.25x minimum",
        "1.62x",
-       "26.0%"
+       "22.9%"
       ]
      ],
      "note": "Actual figures use FY2025 results with the proposed debt and the September 30, 2026 balance sheet. Headroom is the fall in cash flow, EBITDA, net worth or property income that would fail the test. Total debt after closing is $1,807,519: the line at $596,519, existing equipment notes of $581,000, the new $480,000 loan and $150,000 of owner loans. Property coverage is the FY2025 net operating income of $220,000 over new payments of $135,702. The bank's own underwriting shows 1.41x because it also deducts vacancy and reserves."
@@ -1141,7 +1141,7 @@
       },
       {
        "label": "Property coverage",
-       "v": 0.26,
+       "v": 0.229,
        "tone": "a"
       }
      ]
@@ -1599,9 +1599,9 @@
      "t": "viz",
      "kind": "anatomy",
      "title": "A compliance certificate, filled in",
-     "cap": "A dry run on FY2025 results with the proposed debt. The borrower does the math and signs. The bank checks it",
+     "cap": "A dry run on FY2025 income and the September 30, 2026 balance sheet, with the proposed debt. The borrower does the math and signs. The bank checks it",
      "doc": "Compliance certificate",
-     "sub": "Larkfield Packaging, Inc., for fiscal year 2025",
+     "sub": "Larkfield Packaging, Inc., dry run: FY2025 income, September 30, 2026 balance sheet",
      "fmt": "usd",
      "rows": [
       {
@@ -1648,7 +1648,8 @@
       {
        "line": "7",
        "label": "Total debt",
-       "v": 1807519
+       "v": 1807519,
+       "note": "Balances at September 30, 2026 plus the new $480,000 loan"
       },
       {
        "line": "8",
@@ -1666,7 +1667,7 @@
        "label": "Tangible net worth plus subordinated owner loans",
        "v": 1774116,
        "hl": true,
-       "note": "Required: $1,500,000 or more. In compliance"
+       "note": "At September 30, 2026. Required: $1,500,000 or more. In compliance"
       },
       {
        "sec": "Statements by the borrower"
@@ -2589,7 +2590,7 @@
      "t": "callout",
      "kind": "law",
      "h": "Exceptions the regulators count",
-     "x": "Federal real estate lending standards set [[supervisory-ltv|supervisory loan to value limits]]: 85% for improved property such as the Larkfield plant. A bank may lend above them, but the total of such loans is capped at 100% of its capital, and the guidelines call for those loans to be identified and reported to the board at least quarterly. At 60.4% this loan is well inside the limit."
+     "x": "Federal real estate lending standards set [[supervisory-ltv|supervisory loan to value limits]]: 85% for improved property such as the Larkfield plant. A bank may lend above them, but the total of such loans should not exceed 100% of its total capital, and within that the total for commercial, farm, multifamily and other property that is not 1 to 4 family housing should not exceed 30%. The guidelines also call for those loans to be identified and reported to the board at least quarterly. At 60.4% this loan is well inside the limit."
     },
     {
      "t": "h",
@@ -2676,7 +2677,7 @@
       },
       {
        "label": "Financial covenants",
-       "v": "Coverage 1.25x, debt to EBITDA 2.75x, net worth $1,500,000, property coverage 1.20x",
+       "v": "Coverage 1.25x, debt to EBITDA 2.75x, net worth $1,500,000, property coverage 1.25x",
        "note": "Business coverage is tested after distributions"
       },
       {

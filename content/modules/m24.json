@@ -67,7 +67,7 @@
        ["The sponsor of a loan with no personal liability", "Losses from listed bad acts: fraud, taking the rents, neglect, a bankruptcy filed to stall", "Larger investor real estate loans"],
        ["A parent, subsidiary or sister company", "The other company's debt, backed by the signer's own assets", "Operating company and property company pairs"]
       ] },
-    { "t": "p", "x": "A [[completion-guaranty|completion guaranty]] exists because a half-built building is poor collateral. A carve-out guaranty keeps an owner honest on a loan that otherwise looks only to the property. A corporate guaranty fits the case. The real estate loan is repaid from rent that Larkfield Packaging pays. The file does not list a guaranty from the operating company, but many banks would ask for one, so the company that earns the money is directly liable for the mortgage. It needs its own [[resolution|borrowing resolution]]." },
+    { "t": "p", "x": "A [[completion-guaranty|completion guaranty]] exists because a half-built building is poor collateral. A carve-out guaranty keeps an owner honest on a loan that otherwise looks only to the property. A corporate guaranty fits the case. The real estate loan is repaid from rent that Larkfield Packaging pays. The file does not list a guaranty from the operating company, but many banks would ask for one, so the company that earns the money is directly liable for the mortgage. It needs its own [[resolution|resolution]] authorizing the company to give the guaranty." },
     { "t": "callout", "kind": "watch", "h": "Three ways a guaranty fails on paper", "x": "The owner signs with a title, such as 'Dana Whitlock, President', and has arguably signed only for the company. The guaranty names one note, and that note is later renewed under a new number. Or one of several guarantors is released without the written consent of the rest. Read the signature block and the definition of the guaranteed debt on every form." },
     { "t": "steps", "items": [
       { "h": "List everyone who could be asked", "x": "Each owner, each affiliated company, and anyone outside the company who is offering support." },
@@ -158,7 +158,7 @@
     { "t": "p", "x": "Coverage of 4.54x and 2.82x looks strong. Now read the middle line. Before [[distributions]], neither owner has enough left to make personal debt payments. Their surplus comes from the same two companies the bank is lending to. If Larkfield stopped paying distributions, the guarantors' cash flow would stop with it. Personal cash flow matters most when it comes from somewhere else: a spouse's salary, rental houses, another business." },
     { "t": "h", "x": "Contingent liabilities" },
     { "t": "p", "x": "A [[contingent-liability|contingent liability]] is a debt that becomes real only if something goes wrong. A guaranty is the main one. Each case owner will guarantee {{owners.dana.pfs.contingent|usd}}. Their adjusted net worth combined is $2,888,000, about equal to that. Always ask what else has been guaranteed: other banks, leases, a relative's loan, partnerships. These do not show on a [[credit-report|credit report]]." },
-    { "t": "viz", "kind": "scale", "title": "Liquid assets as a share of the debt guaranteed", "min": 0, "max": 0.5, "fmt": "pct0", "cap": "The zones are an example. Each bank draws its own lines, and many draw none",
+    { "t": "viz", "kind": "scale", "title": "Liquid assets as a share of the debt guaranteed", "min": 0, "max": 0.5, "fmt": "pct0", "cap": "Before any cash the owners put into the deal. The zones are an example. Each bank draws its own lines, and many draw none",
       "zones": [
        { "to": 0.1, "label": "Thin", "tone": "warn" },
        { "to": 0.25, "label": "Moderate", "tone": "n" },
@@ -227,7 +227,7 @@
       ],
       "outs": [
        { "label": "Marta Reyes, in her own name", "f": "direct + hold * martaH", "fmt": "pct0", "key": true, "expect": 0.28,
-         "test": { "op": ">=", "v": 0.25, "pass": "At or above 25%, the line banks use to identify owners", "fail": "Below 25% in her own name" } },
+         "test": { "op": ">=", "v": 0.25, "pass": "At or above 25%, the line banks use to identify owners", "fail": "Below 25% in her own name. If the trust's line is 25% or more, she is still identified as its trustee" } },
        { "label": "Reyes Family Trust", "f": "hold * trustH", "fmt": "pct0", "expect": 0.42 },
        { "label": "Owen Pike", "f": "1 - hold - direct", "fmt": "pct0", "expect": 0.3 }
       ] },
@@ -237,7 +237,7 @@
        { "h": "Revocable living trust", "x": "The person who made it can change or cancel it", "tone": "a", "items": ["That person still controls the assets", "The trustee signs for the trust, often the same person", "Banks commonly take a guaranty from the person and from the trust", "Becomes fixed when that person dies"] },
        { "h": "Irrevocable trust", "x": "The assets were given away for good", "tone": "d", "items": ["A trustee decides, bound by the trust's terms", "The trust may have no power to guarantee or pledge", "A guaranty from the giver alone does not reach these assets", "Have counsel read it before relying on it"] }
       ] },
-    { "t": "p", "x": "Trusts show up in two places. As an owner of the borrower, a trust may need to guarantee: on SBA loans, as of December 2026, a trust holding 20% or more must guarantee, and so must the person who created it. And on a [[pfs|personal financial statement]], the house and the brokerage account are often titled in a trust. If the trust has not signed, the bank cannot count on those assets." },
+    { "t": "p", "x": "Trusts show up in two places. As an owner of the borrower, a trust may need to guarantee: on SBA loans, as of December 2026, a trust holding 20% or more must guarantee, and so must the person who created it. A trust owning 25% or more is identified through its trustee, so Marta Reyes is identified twice, once as trustee of the trust's 42%. On a [[pfs|personal financial statement]], the house and the brokerage account are often titled in a trust. If the trust has not signed, the bank cannot count on those assets." },
     { "t": "h", "x": "Spouses, community property and Regulation B" },
     { "t": "p", "x": "[[regulation-b|Regulation B]] carries out the [[ecoa|Equal Credit Opportunity Act]]. One of its rules surprises new lenders: a bank may not require a guarantor's spouse to sign just because they are married. If the guarantor qualifies alone, the spouse stays off the guaranty. The rule protects spouses from being made liable for debts they have no part in." },
     { "t": "viz", "kind": "tree", "title": "When may a bank ask for a spouse's signature?", "cap": "A summary of the rule. The bank's compliance staff and counsel decide the documents",
@@ -249,7 +249,7 @@
           { "h": "The applicant chooses who", "x": "A spouse may offer, but the bank cannot make the spouse its condition", "tone": "c" }
          ] }
        ] } },
-    { "t": "p", "x": "The case is in California, a community property state, where most of what either spouse earns or acquires during a marriage belongs to both. Dana is married. Regulation B lets a bank ask for a spouse's signature on a document that state law requires to make community property reachable, when the guarantor relies on that property to qualify. Which document that is, is a question for counsel. It is not automatically a guaranty." },
+    { "t": "p", "x": "The case is in California, a community property state, where most of what either spouse earns or acquires during a marriage belongs to both. Dana is married. Regulation B lets a bank seek the spouse's signature on a document state law requires to reach community property, but only if state law bars the guarantor from managing enough of it to qualify and the guarantor's separate property falls short. California usually lets either spouse manage it alone, so this often does not apply. Which document, if any, is for counsel. It is not automatically a guaranty." },
     { "t": "callout", "kind": "watch", "h": "A joint statement is not a joint application", "x": "Married guarantors often hand in a personal financial statement signed by both spouses. The regulation's official commentary says signatures on a joint statement do not show that the spouse is applying for credit. Record in the file how each guarantor qualified and why any spouse signed anything." },
     { "t": "steps", "items": [
       { "h": "Draw the chart to living people", "x": "With percentages, entity types and states of organization. Get the operating agreements, stock records and trust certificates that prove it." },
@@ -355,7 +355,7 @@
        { "h": "Confirm entity and authority", "x": "The company exists, is in good standing and approved this loan", "tone": "d" }
       ] },
     { "t": "h", "x": "Customer identification" },
-    { "t": "p", "x": "Every bank has a written [[cip|customer identification program]]. Before opening an account, which includes a loan, it collects four items: name, address, an identification number such as a taxpayer number, and for a person, date of birth. Then it verifies them. For a person that usually means a driver's licence or passport. For a company it means formation documents and its tax number. The bank keeps a record of what it relied on." },
+    { "t": "p", "x": "Every bank has a written [[cip|customer identification program]]. Before opening an account, which includes a loan, it collects four items: name, address, an identification number such as a taxpayer number, and for a person, date of birth. Then it verifies them. For a person that usually means a driver's license or passport. For a company it means formation documents and its tax number. The bank keeps a record of what it relied on." },
     { "t": "h", "x": "Beneficial owners" },
     { "t": "p", "x": "A company is a customer, but people stand behind it. A [[beneficial-owner|beneficial owner]] is a person who owns a large share of a company or controls it, whether directly or through other entities. The bank must find those people and identify each one the same way it identifies any individual customer." },
     { "t": "callout", "kind": "law", "h": "The beneficial ownership rule, as of December 2026", "x": "Banks identify each individual who owns 25% or more of a legal entity customer, and one individual with significant responsibility to control or manage it. Under an order of February 13, 2026, a bank must do this when a customer first opens an account, when facts cast doubt on what it holds, or when its own risk procedures call for it. A rule proposed November 19, 2026 would make that permanent. Domestic companies no longer report their owners to the government, so the bank has to ask." },

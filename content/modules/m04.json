@@ -875,14 +875,14 @@
           "why": "First month interest is the same dollars on both loans. The 20 year payment is much smaller because it carries far less principal, so interest is a bigger share of it. Same rate does not mean same split."
         },
         {
-          "q": "An analyst enters pmt(0.0725, 12, 7, 480000) for a seven year loan and gets about $70,239 a month. What went wrong?",
+          "q": "A loan calculator asks for the yearly rate, the number of payments and the amount. For a seven year loan an analyst enters 7.25%, 7 and $480,000 and gets about $70,239 a month. What went wrong?",
           "choices": [
-            "The rate should have been divided by 12 by hand first",
-            "The third input must be the number of payments, 84, not the number of years",
+            "The rate should have been entered as a monthly rate",
+            "The count must be the number of payments, 84, not the number of years",
             "Nothing, because equipment loans have large payments"
           ],
           "answer": 1,
-          "why": "With 7 as the count, the formula retires the loan in seven monthly payments. The correct entry is 84, which gives $7,303.29. The function already divides the yearly rate by 12."
+          "why": "With 7 as the count, the calculator retires the loan in seven monthly payments. The correct entry is 84, which gives $7,303.29. This calculator asks for the yearly rate and divides it by 12 itself, so the rate was entered correctly. In a spreadsheet's PMT function you would divide the rate by 12 yourself."
         },
         {
           "q": "After 42 of 84 payments on a level payment loan, how much of the original balance is still owed?",
@@ -1365,7 +1365,7 @@
         },
         {
           "t": "p",
-          "x": "Debt service is both parts. Interest alone understates what leaves the bank account. In the equipment loan's first year, $33,008 of the $87,639 is interest and $54,631 is principal. Only the interest appears on the [[income-statement|income statement]]. The principal is not an expense. It shows up only as a lower loan balance. This is the most common reason a profitable business runs short of cash."
+          "x": "Debt service is both parts. Interest alone understates what leaves the bank account. In the equipment loan's first year, $33,008 of the $87,639 is interest and $54,631 is principal. Only the interest appears on the [[income-statement|income statement]]. The principal is not an expense. It shows up only as a lower loan balance. This is one of the most common reasons a profitable business runs short of cash."
         },
         {
           "t": "viz",
@@ -1630,7 +1630,7 @@
           "t": "viz",
           "kind": "bars",
           "title": "A year of payments on Larkfield's real estate loan, at five rates",
-          "cap": "$1,600,000 on a 300 month schedule. Each point of rate adds $12,000 to $13,000 a year",
+          "cap": "$1,600,000 on a 300 month schedule. Each point of rate adds about $12,000 to $13,300 a year",
           "fmt": "usd",
           "items": [
             {
@@ -1979,7 +1979,7 @@
           "t": "callout",
           "kind": "watch",
           "h": "Stress the right thing",
-          "x": "Raising the rate on a floating line or a balloon loan is meaningful. Raising it on a fixed loan that pays off before maturity is not. And a rate stress is one test among several. Income can fall too, and the cash flow module stresses that side."
+          "x": "Raising the rate on a floating line or a balloon loan is meaningful. Raising it on a fixed rate loan that fully amortizes, with no balloon, is not. And a rate stress is one test among several. Income can fall too, and the cash flow module stresses that side."
         },
         {
           "t": "steps",
@@ -2098,8 +2098,8 @@
               "x": "Pay the lender the interest it will lose",
               "tone": "c",
               "items": [
-                "Depends on how far rates have fallen",
-                "Small when rates have risen",
+                "Depends on the gap between the note rate and Treasury yields",
+                "Small only when Treasury yields are near or above the note rate",
                 "Can be very large early in the term",
                 "Each note states its own formula"
               ]
@@ -2241,7 +2241,7 @@
         },
         {
           "t": "p",
-          "x": "Yield maintenance makes the lender whole. Roughly: take the gap between the note rate and what the lender could earn today on a [[treasury-yield|Treasury]] security for the time left, apply it to the balance, and pay today's value of that stream. If rates have risen above the note rate there is no gap, and the charge falls to whatever minimum the note states."
+          "x": "Yield maintenance makes the lender whole. Roughly: take the gap between the note rate and what the lender could earn today on a [[treasury-yield|Treasury]] security for the time left, apply it to the balance, and pay today's value of that stream. A loan rate starts out above the Treasury yield, so a formula written this way produces a charge even if rates have not moved at all. If Treasury yields rise to the note rate or above there is no gap, and the charge falls to whatever minimum the note states."
         },
         {
           "t": "viz",
@@ -2286,7 +2286,7 @@
           "t": "callout",
           "kind": "law",
           "h": "SBA loans follow their own rule",
-          "x": "On an SBA 7(a) loan the lender may not charge a prepayment fee of its own. The SBA charges a subsidy recoupment fee on loans with a maturity of 15 years or more when the borrower prepays more than 25% in a year during the first three years: 5% in the first year, 3% in the second and 1% in the third (SOP 50 10 8.1, effective October 1, 2026)."
+          "x": "On a Small Business Administration (SBA) [[sba-7a|7(a) loan]] the lender may not charge a prepayment fee of its own. The SBA charges a subsidy recoupment fee on loans with a maturity of 15 years or more when the borrower prepays more than 25% in a year during the first three years: 5% in the first year, 3% in the second and 1% in the third (SOP 50 10 8.1, effective October 1, 2026)."
         },
         {
           "t": "h",
@@ -2299,26 +2299,26 @@
         {
           "t": "viz",
           "kind": "bars",
-          "title": "What a 1% fee adds to the bank's yield",
+          "title": "What a 1% fee adds to the bank's yield, in points of rate",
           "cap": "Example fee. The same fee is earned over less time on a short loan, so it lifts the yield more",
           "fmt": "pct2",
           "items": [
             {
               "label": "Real estate loan, held all 10 years",
-              "v": 0.0715,
-              "note": "Note rate 7.00%",
+              "v": 0.0015,
+              "note": "7.00% becomes 7.15%",
               "tone": "a"
             },
             {
               "label": "Equipment loan, held all 7 years",
-              "v": 0.0756,
-              "note": "Note rate 7.25%",
+              "v": 0.0031,
+              "note": "7.25% becomes 7.56%",
               "tone": "a"
             },
             {
               "label": "Real estate loan, paid off after 1 year",
-              "v": 0.0805,
-              "note": "Note rate 7.00%",
+              "v": 0.0105,
+              "note": "7.00% becomes 8.05%",
               "tone": "b"
             }
           ]
@@ -2428,11 +2428,11 @@
           "q": "Rates have risen two points since a fixed rate loan with yield maintenance was made. What is the prepayment charge likely to be?",
           "choices": [
             "Very large, because rates moved a long way",
-            "Small, at the note's minimum, because the lender can relend at a higher rate",
+            "Small, at or near the note's minimum, because the lender can relend at a higher rate",
             "The same as a 5-4-3-2-1 step-down"
           ],
           "answer": 1,
-          "why": "Yield maintenance replaces interest the lender would lose. When rates are higher the lender loses nothing by getting its money back. The charge is large only when rates have fallen."
+          "why": "Yield maintenance replaces interest the lender would lose. When rates are higher the lender loses little by getting its money back. The charge is largest when rates have fallen, and it shrinks toward the minimum as Treasury yields rise to the note rate."
         },
         {
           "q": "A bank charges a 1% fee on a 12 month loan and on a 10 year loan at the same rate. On which is the bank's yield lifted more?",

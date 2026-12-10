@@ -22,7 +22,7 @@
        { "when": "Months 4 to 15", "h": "Building goes up", "x": "Bank funds a draw each month as work is inspected", "tone": "d" },
        { "when": "Month 15", "h": "Certificate of occupancy", "x": "The building is finished and legal to occupy", "tone": "n" },
        { "when": "Months 16 to 24", "h": "Lease-up", "x": "First tenant pays rent, the rest of the space is still empty", "tone": "c" },
-       { "when": "Month 24", "h": "Conversion", "x": "Loan becomes a mini-perm if the building has leased as planned", "tone": "b" }
+       { "when": "Month 24", "h": "Conversion", "x": "Loan converts to a short amortizing loan, a mini-perm, if the building has leased as planned", "tone": "b" }
       ] },
     { "t": "h", "x": "Four things that can go wrong" },
     { "t": "p", "x": "An existing building has one main risk: the rent falls. A project has four, and they arrive in order. Each one has to be survived before the next one matters." },
@@ -293,7 +293,7 @@
        { "h": "Lien waivers", "x": "Has everyone been paid", "tone": "c", "items": ["Signed by the builder, subcontractors and suppliers", "Each gives up lien rights for what it was paid", "A missing waiver means someone may not have been paid", "Collected for the last draw before the next one funds"] },
        { "h": "Title date-down", "x": "Is the bank still first", "tone": "a", "items": ["Title company searches the records again", "Shows any lien filed since the last draw", "Extends the title policy to cover the new advance", "Ordered before every draw"] }
       ] },
-    { "t": "callout", "kind": "law", "h": "Why unpaid workers matter to a lender", "x": "In most states a contractor, subcontractor or supplier who is not paid can record a [[lien]] against the property, often called a mechanic's lien. State law sets its priority, and in some states it can rank ahead of the bank's [[deed-of-trust|deed of trust]]. The rules differ state by state, which is why banks rely on [[lien-waiver|lien waivers]], date-downs and [[title-insurance|title insurance]] on every draw." },
+    { "t": "callout", "kind": "law", "h": "Why unpaid workers matter to a lender", "x": "In every state a contractor, subcontractor or supplier who is not paid can record a [[lien]] against the property, often called a mechanic's lien. State law sets its priority, and in some states it can rank ahead of the bank's [[deed-of-trust|deed of trust]]. The rules differ state by state, which is why banks rely on [[lien-waiver|lien waivers]], date-downs and [[title-insurance|title insurance]] on every draw." },
     { "t": "h", "x": "Keeping the loan in balance" },
     { "t": "p", "x": "A loan is in balance when the money left to spend is at least the cost to finish. Run this test at every draw, using the inspector's cost to complete and not the original budget. If the test fails, the borrower deposits the shortfall before another bank dollar goes out. A bank that funds the gap itself has raised its loan on a project that has just shown it is over budget." },
     { "t": "calc", "title": "Is Ridgeview in balance at month 7", "x": "Example: loan dollars left against the cost to finish, after a $250,000 overrun",
@@ -318,7 +318,7 @@
        { "when": "Month 7", "h": "Draw 4", "x": "Loan balance $2,400,000, half of the hard costs in place", "tone": "d" },
        { "when": "Month 15", "h": "Final construction draw", "x": "Certificate of occupancy and the architect's sign-off", "tone": "d" },
        { "when": "Month 16", "h": "Retainage released", "x": "After final lien waivers and the list of small fixes is done", "tone": "c" },
-       { "when": "Months 16 to 24", "h": "Interest reserve draws", "x": "Continue through lease-up until rent covers interest", "tone": "n" }
+       { "when": "Months 16 to 20", "h": "Interest reserve draws", "x": "The reserve pays interest until rent covers it, five months in the budget", "tone": "n" }
       ] },
     { "t": "callout", "kind": "watch", "h": "Signs a project is slipping", "x": "Draw requests that run ahead of the inspector's percent complete. Requests to move money out of contingency or the [[interest-reserve|interest reserve]] early in the job. Change orders with no source of payment. Missing lien waivers. Materials billed but stored off site. A schedule that slides a little every month. Any one of these is a reason to slow down before funding." },
     { "t": "steps", "items": [
@@ -346,7 +346,7 @@
    "big": "The bank lends to the developer, but the builder finishes the building. Check the builder like a borrower, read who bears an overrun under the contract, and know who pays if the builder fails.",
    "blocks": [
     { "t": "p", "x": "Completion risk and cost risk both run through one company: the general contractor. The bank has no contract with it. The borrower hires the builder, the builder hires subcontractors, and the bank's money flows down that chain. So before closing you study three things: who the builder is, what the contract makes it responsible for, and what backs the job up if the builder cannot finish." },
-    { "t": "viz", "kind": "graph", "title": "Who has promised what to whom", "cap": "The bank's only contracts are with the borrower and the guarantor. Everything else reaches the bank by assignment",
+    { "t": "viz", "kind": "graph", "title": "Who has promised what to whom", "cap": "The bank lends to the borrower and holds the guaranties. It reaches the builder, the architect and the bonds through assignments, consents and being named on the bonds",
       "nodes": [
        { "id": "bank", "h": "Bank", "x": "Funds the draws", "col": 1, "row": 1, "tone": "d" },
        { "id": "borrower", "h": "Borrower", "x": "Owns the project", "col": 2, "row": 1, "tone": "a" },
@@ -362,7 +362,8 @@
        { "from": "borrower", "to": "builder", "label": "Construction contract" },
        { "from": "builder", "to": "subs", "label": "Subcontracts" },
        { "from": "borrower", "to": "architect", "label": "Design contract" },
-       { "from": "surety", "to": "builder", "label": "Bonds" }
+       { "from": "surety", "to": "borrower", "label": "Builder's bonds" },
+       { "from": "surety", "to": "bank", "label": "Named on bonds", "dash": true }
       ] },
     { "t": "h", "x": "Checking the builder" },
     { "t": "p", "x": "Treat the contractor as a second borrower. A builder that fails halfway is the most expensive event in construction lending: work stops, subcontractors record liens, and a replacement builder charges a premium to take over someone else's job." },
@@ -428,7 +429,7 @@
    "id": "m16-l6",
    "big": "A construction loan is repaid by an event: the building is sold, or a permanent loan replaces it. Both depend on tenants or buyers arriving on schedule. Until they do, the bank is carrying an empty building.",
    "blocks": [
-    { "t": "p", "x": "The day the builder finishes is the day the loan is largest and the income is smallest. What happens next is the [[takeout]]: the money that pays the construction loan off. It comes from one of two places. A building meant to be held is leased up and refinanced with a permanent loan. A project built to sell (houses, lots, condominiums) is sold off unit by unit. Either way the bank is now exposed to the market, not the builder." },
+    { "t": "p", "x": "The day the builder finishes, the loan is nearly fully drawn and the income is at its smallest. What happens next is the [[takeout]]: the money that pays the construction loan off. It comes from one of two places. A building meant to be held is leased up and refinanced with a permanent loan. A project built to sell (houses, lots, condominiums) is sold off unit by unit. Either way the bank is now exposed to the market, not the builder." },
     { "t": "viz", "kind": "timeline", "title": "Example: Ridgeview from completion to takeout", "cap": "Nine months to lease the empty space, then three years to prove the income",
       "items": [
        { "when": "Month 15", "h": "Construction ends", "x": "About $5,500,000 drawn, building 60% leased", "tone": "d" },
@@ -478,7 +479,7 @@
     { "t": "p", "x": "If the building reaches only 80% occupancy, [[noi|net operating income]] falls short and coverage drops below the minimum. The loan agreement then gives the bank choices: extend the construction period for a fee, require a paydown to a balance the income supports, or call on the guarantors. Know which of these the documents allow before the test date arrives." },
     { "t": "callout", "kind": "watch", "h": "Takeout risk is rate risk", "x": "The permanent loan is sized on the income and the interest rate on the day of conversion, not the day of approval. If rates rise two points during the build, the same income supports a smaller loan. Size the takeout at approval using a rate above today's, and say in the memo what balance the stabilized income would support at that rate." },
     { "t": "h", "x": "High volatility commercial real estate, in plain words" },
-    { "t": "p", "x": "Banks must hold [[capital]] against every loan. Most business and real estate loans are counted at 100% of their balance for this purpose. A loan that funds the purchase, development or construction of real estate can fall into a class called [[hvcre|high volatility commercial real estate]] (HVCRE), which is counted at 150%. The bank must hold half again as much capital, so the loan costs the bank more to make. Whether a loan is HVCRE depends mostly on the borrower's equity." },
+    { "t": "p", "x": "Banks must hold [[capital]] against their loans. Under the risk-based rules, most business and commercial real estate loans count at 100%. A loan to buy, develop or build real estate can fall into a class called [[hvcre|high volatility commercial real estate]] (HVCRE), which is counted at 150%. The bank must hold half again as much capital, so the loan costs more to make. A community bank using the community bank leverage ratio does not risk-weight loans, so the 150% does not change its capital. Whether a loan is HVCRE depends mostly on the borrower's equity." },
     { "t": "viz", "kind": "tree", "title": "Is this construction loan HVCRE", "cap": "The rule rewards real equity that stays in the project",
       "root": { "h": "Loan to buy, develop or build real estate", "tone": "n", "kids": [
         { "edge": "Excluded type", "h": "Not HVCRE", "x": "One to four family homes, agricultural land, community development, existing income-producing property, loans made before 2015", "tone": "a" },

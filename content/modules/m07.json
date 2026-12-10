@@ -1,473 +1,488 @@
 {
- "id": "m07",
- "viz": { "kind": "balance", "title": "The balance sheet, and where each lesson looks", "fmt": "usd", "cap": "Larkfield Packaging at December 31, 2025. Lesson 5 covers working capital, the gap between the two top boxes",
-  "left": { "h": "What the business owns", "items": [
-   { "h": "Current assets", "x": "Lesson 1: cash, receivables, inventory, prepaid items", "v": 2278089, "tone": "a" },
-   { "h": "Long-term assets", "x": "Lesson 2: equipment and a loan to an owner", "v": 1470000, "tone": "b" }
-  ] },
-  "right": { "h": "Who paid for it", "items": [
-   { "h": "Current liabilities", "x": "Lesson 3: suppliers, accruals, the line, debt due this year", "v": 1510152, "tone": "d" },
-   { "h": "Long-term debt", "x": "Lesson 3: term notes and owner loans", "v": 690000, "tone": "d" },
-   { "h": "Equity", "x": "Lessons 4 and 6: the owners' stake", "v": 1547937, "tone": "c" }
-  ] } },
- "lessons": [
-  {
-   "id": "m07-l1",
-   "big": "Current assets are what should turn into cash within a year. Rank them from most liquid to least, then ask of each one: is it real, will it be collected or sold, and how soon?",
-   "blocks": [
-    { "t": "p", "x": "A balance sheet is a photo of one day. The top of the asset side holds [[current-assets|current assets]]: cash, plus the things the business expects to turn into cash within twelve months. This is where the money that repays a [[line-of-credit|line of credit]] sits, so each line gets a hard look." },
-    { "t": "viz", "kind": "stack", "title": "Current assets in order of liquidity", "cap": "Larkfield Packaging, December 31, 2025. Nine dollars in ten sit in receivables and inventory", "fmt": "usd", "scale": true, "share": true, "top": "Most liquid", "bottom": "Least liquid",
-      "layers": [
-       { "h": "Cash", "x": "Spendable today", "v": 140000, "tone": "a" },
-       { "h": "Accounts receivable", "x": "Customers owe it, most within 60 days", "v": 1146027, "tone": "b" },
-       { "h": "Inventory", "x": "Must be made, sold, then collected", "v": 932062, "tone": "c" },
-       { "h": "Prepaid and other", "x": "Already spent, comes back as a service", "v": 60000, "tone": "n" }
-      ] },
-    { "t": "h", "x": "Cash" },
-    { "t": "p", "x": "Cash is the one number that needs no opinion about value. You still check three things. It should match the bank statements. None of it should be held for someone else, such as customer deposits or payroll taxes withheld. And a balance on the last day of the year can be the high point, so ask how it moves month to month. Larkfield held {{opco.fy2025.cash|usd}} at the end of FY2025, less than six days of sales." },
-    { "t": "h", "x": "Receivables" },
-    { "t": "p", "x": "[[accounts-receivable|Accounts receivable]] are invoices sent and not yet paid. Each one is a promise from a customer, and promises age badly. Test them with the [[aging|aging report]], which sorts every open invoice by how long it has been outstanding. Look for old invoices, for one customer that makes up a large share ([[concentration]]), and for amounts owed by the owners or sister companies, which are not trade receivables at all." },
-    { "t": "viz", "kind": "segbar", "title": "Larkfield's receivables by age, September 30, 2026", "cap": "The oldest slice is 6% of the total, and it is the slice least likely to be paid", "fmt": "usd",
-      "segs": [
-       { "label": "Current, 0 to 30 days", "v": 793487, "tone": "a" },
-       { "label": "31 to 60 days", "v": 307156, "tone": "b" },
-       { "label": "61 to 90 days", "v": 102385, "tone": "c" },
-       { "label": "Over 90 days", "v": 76789, "tone": "d" }
-      ] },
-    { "t": "h3", "x": "Allowance for doubtful accounts" },
-    { "t": "p", "x": "Some invoices will never be paid. Under [[gaap|GAAP]] a company estimates that amount ahead of time and subtracts it as an allowance for doubtful accounts. Gross receivables less the allowance is the net figure that counts in total assets. A thin allowance against a pile of old invoices means receivables, profit and equity are all overstated by the same amount." },
-    { "t": "viz", "kind": "formula", "title": "From gross to net receivables", "cap": "Example: a distributor with $900,000 of open invoices and a 3% allowance",
-      "parts": [
-       { "h": "Gross receivables", "x": "Every unpaid invoice", "v": 900000, "fmt": "usd", "tone": "b" },
-       { "h": "Allowance", "x": "The estimate of what will not be collected", "v": 27000, "fmt": "usd", "op": "-", "tone": "d" }
-      ],
-      "result": { "h": "Net receivables", "x": "The number in total assets", "v": 873000, "fmt": "usd" } },
-    { "t": "p", "x": "Tax returns work differently. Tax rules generally allow a deduction only when a specific invoice is written off, so tax-basis statements usually show no allowance. Schedule L of the business return has a line for it, 2b, and it is often blank. Larkfield's statements come from tax returns and show receivables as one number. That leaves the estimate to you." },
-    { "t": "calc", "title": "Estimate an allowance from the aging", "x": "Larkfield's September 30, 2026 aging with example reserve rates",
-      "inputs": [
-       { "id": "cur", "label": "Current, 0 to 30 days", "v": 793487, "fmt": "usd" },
-       { "id": "d31", "label": "31 to 60 days", "v": 307156, "fmt": "usd" },
-       { "id": "d61", "label": "61 to 90 days", "v": 102385, "fmt": "usd" },
-       { "id": "d90", "label": "Over 90 days", "v": 76789, "fmt": "usd" },
-       { "id": "r1", "label": "Reserve on current", "v": 0.01, "fmt": "pct0" },
-       { "id": "r31", "label": "Reserve on 31 to 60 days", "v": 0.03, "fmt": "pct0" },
-       { "id": "r61", "label": "Reserve on 61 to 90 days", "v": 0.1, "fmt": "pct0", "min": 0, "max": 0.5, "step": 0.05 },
-       { "id": "r90", "label": "Reserve on over 90 days", "v": 0.5, "fmt": "pct0", "min": 0, "max": 1, "step": 0.05, "hint": "Slide to 100% to treat the oldest invoices as lost" }
-      ],
-      "outs": [
-       { "id": "allow", "label": "Estimated allowance", "f": "cur * r1 + d31 * r31 + d61 * r61 + d90 * r90", "fmt": "usd", "expect": 65783 },
-       { "label": "Allowance as a share of receivables", "f": "allow / (cur + d31 + d61 + d90)", "fmt": "pct", "expect": 0.0514 },
-       { "label": "Receivables you would count", "f": "cur + d31 + d61 + d90 - allow", "fmt": "usd", "key": true, "expect": 1214034 }
-      ] },
-    { "t": "p", "x": "The reserve rates above are an example, not a standard. A bank looks at what the borrower has written off in past years and at who the slow payers are. The point is to form your own view of what the receivables are worth before you rely on them." },
-    { "t": "h", "x": "Inventory" },
-    { "t": "p", "x": "[[inventory|Inventory]] is one step further from cash: it must be finished, sold and then collected. It is carried at cost, not selling price. Ask what it is made of. At September 30, 2026 Larkfield held {{collateral.inventory.rawMaterials|usd}} of raw board, {{collateral.inventory.wip|usd}} of work in process and {{collateral.inventory.finished|usd}} of finished boxes. Plain board can be sold to another box maker. Half-made boxes printed with a customer's logo cannot. Ask also how it was counted and which cost method is used ([[fifo-lifo|FIFO or LIFO]])." },
-    { "t": "viz", "kind": "cols", "title": "Receivables and inventory, FY2023 to FY2025", "cap": "Both rose about 40% in two years while sales rose 31%. Growth is being stored on the balance sheet", "fmt": "usd", "xname": "Year end",
-      "cats": ["FY2023", "FY2024", "FY2025"],
-      "series": [
-       { "name": "Accounts receivable", "tone": "a", "vals": [819726, 957808, 1146027] },
-       { "name": "Inventory", "tone": "b", "vals": [663233, 776907, 932062] }
-      ] },
-    { "t": "h", "x": "Prepaid items" },
-    { "t": "p", "x": "Prepaid items are bills paid ahead: insurance, rent, deposits. They sit in current assets because they will be used up within a year, but they come back as a service, never as cash. Larkfield shows {{opco.fy2025.otherCurrent|usd}} of prepaid and other current assets. Leave them out when you ask what could repay a loan." },
-    { "t": "callout", "kind": "watch", "h": "Current does not mean collectible", "x": "A receivable from the owner's other company, an invoice 150 days old and a pallet of discontinued stock all sit in current assets. Move anything that will not turn into cash within a year out of current assets before you compute a single ratio." },
-    { "t": "steps", "items": [
-      { "h": "Tie cash to the bank statements", "x": "Ask whether any of it is restricted or held for others." },
-      { "h": "Get the receivables aging", "x": "Its total must match the balance sheet. Mark what is over 90 days, any customer above a fifth of the total, and anything owed by insiders." },
-      { "h": "Get an inventory listing by type", "x": "Raw materials, work in process, finished goods. Ask when it was last counted and by whom." },
-      { "h": "Compare growth with sales", "x": "Receivables or inventory growing much faster than sales is a question to ask the owner." }
-     ] }
-   ],
-   "terms": ["current-assets", "accounts-receivable", "inventory", "aging", "concentration", "gaap", "fifo-lifo", "line-of-credit"],
-   "quiz": [
-    { "q": "A company shows gross receivables of $500,000 and an allowance of $20,000. Its aging shows $60,000 over 90 days, most of it from one customer in a dispute. What is the best reading?", "choices": ["Net receivables of $480,000 are fine, because an allowance exists", "The allowance looks light against $60,000 of old invoices, so ask about the dispute and count less", "Receivables should be counted at zero"], "answer": 1, "why": "An allowance of $20,000 does not cover $60,000 of disputed, old invoices. The first choice trusts the allowance because it exists, without testing it against the aging." },
-    { "q": "An aging shows $400,000 current, $100,000 at 31 to 60 days, $50,000 at 61 to 90 days and $50,000 over 90 days. With example reserve rates of 1%, 3%, 10% and 50%, what allowance do you estimate?", "choices": ["$12,000", "$30,000", "$37,000", "$60,000"], "answer": 2, "why": "$4,000 plus $3,000 plus $5,000 plus $25,000 is $37,000. The $12,000 answer applies one low rate to the whole book and misses that the oldest bucket carries most of the risk." },
-    { "q": "Sales grew 10% and inventory grew 35% in the same year. What is the first question to ask?", "choices": ["What is in inventory that did not sell, and how was it counted", "Whether the company can borrow more against it", "Nothing, because inventory growth shows strength"], "answer": 0, "why": "Inventory that outruns sales is either stock bought ahead for a reason or stock that is not moving. You need to know which before you lend against it. Borrowing more against it assumes the answer." },
-    { "q": "Why do many analysts leave prepaid expenses out when asking what could repay a line of credit?", "choices": ["They are usually overstated", "They are already spent and come back as a service, not as cash", "They belong in long-term assets"], "answer": 1, "why": "Prepaid insurance or rent saves a future payment but cannot be collected or sold. It is a current asset by the accounting rule, not a source of repayment." }
-   ],
-   "practice": "Open the case file and find Larkfield's balance sheets. For FY2023, FY2024 and FY2025, write each current asset as a percent of total current assets. Which line gained share, and what would you ask the owners about it?",
-   "deeper": [
-    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "See the Accounts Receivable and Inventory Financing booklet for how examiners expect these assets to be tested" }
-   ]
-  },
-  {
-   "id": "m07-l2",
-   "big": "Long-term assets are what the business keeps to use, not to sell. Book value is cost less depreciation, not market value. Lenders count equipment at a discount and give no credit to goodwill or to loans made to owners.",
-   "blocks": [
-    { "t": "p", "x": "Below current assets sit the things a business holds for years: machines, vehicles, buildings, rights with no physical form, and money lent to owners or sister companies. None is meant to become cash soon. The question changes from how fast to what it is really worth, and to whom." },
-    { "t": "viz", "kind": "tree", "title": "Three kinds of long-term asset and how a lender treats each", "cap": "The further right the asset, the less a lender relies on its book value",
-      "root": { "h": "Long-term assets", "x": "Held for more than a year", "kids": [
-       { "h": "Fixed assets", "x": "Equipment, vehicles, buildings, land", "tone": "b", "kids": [ { "h": "Counted at a discount", "x": "Value comes from an appraisal or a resale estimate, not from the books", "tone": "b" } ] },
-       { "h": "Intangibles", "x": "Goodwill, customer lists, patents, software", "tone": "c", "kids": [ { "h": "Usually counted at zero", "x": "Hard to sell apart from the business", "tone": "c" } ] },
-       { "h": "Due from owners and affiliates", "x": "Loans the company made to insiders", "tone": "d", "kids": [ { "h": "Subtracted from net worth", "x": "The person who owes it decides whether to collect it", "tone": "d" } ] }
-      ] } },
-    { "t": "h", "x": "Fixed assets: three numbers" },
-    { "t": "p", "x": "[[fixed-assets|Fixed assets]] appear as three numbers. Gross fixed assets is what the company paid for everything it still owns. [[accumulated-depreciation|Accumulated depreciation]] is the total of all the [[depreciation]] expense taken on those assets since they were bought. The difference is net fixed assets, also called book value. Depreciation spreads the cost over an asset's [[useful-life|useful life]]. It is a schedule, not a measure of what the asset would sell for." },
-    { "t": "viz", "kind": "formula", "title": "Net fixed assets, Larkfield at December 31, 2025", "cap": "Just over half of the original cost has been expensed",
-      "parts": [
-       { "h": "Gross fixed assets", "x": "What the equipment cost", "v": 2880000, "fmt": "usd", "tone": "b" },
-       { "h": "Accumulated depreciation", "x": "Expense taken so far", "v": 1495000, "fmt": "usd", "op": "-", "tone": "n" }
-      ],
-      "result": { "h": "Net fixed assets", "x": "Book value", "v": 1385000, "fmt": "usd" } },
-    { "t": "viz", "kind": "waterfall", "title": "How book value moved in FY2025", "cap": "Spending above depreciation means the plant is growing, not only being replaced", "fmt": "usd",
+  "id": "m07",
+  "viz": {
+    "kind": "balance",
+    "title": "The balance sheet, and where each lesson looks",
+    "fmt": "usd",
+    "cap": "Larkfield Packaging at December 31, 2025. Lesson 5 covers working capital, the gap between the two top boxes",
+    "left": { "h": "What the business owns",
       "items": [
-       { "label": "Net fixed assets, start of year", "v": 1225000, "kind": "start" },
-       { "label": "Equipment bought", "v": 420000, "kind": "add" },
-       { "label": "Depreciation expense", "v": 260000, "kind": "sub" },
-       { "label": "Net fixed assets, end of year", "v": 1385000, "kind": "total" }
+        { "h": "Current assets", "x": "Lesson 1: cash, receivables, inventory, prepaid items", "v": 2278089, "tone": "a" },
+        { "h": "Long-term assets", "x": "Lesson 2: equipment and a loan to an owner", "v": 1470000, "tone": "b" }
       ] },
-    { "t": "p", "x": "Two quick readings come from these numbers. Accumulated depreciation as a share of gross cost tells you how old the equipment is on paper: 52% for Larkfield. Near 90% means old equipment and a replacement bill coming. Then compare spending with depreciation. A company that spends far less than it depreciates, year after year, is wearing out its plant to save cash." },
-    { "t": "viz", "kind": "cols", "title": "Equipment bought against depreciation taken", "cap": "Larkfield put in more than it wrote off in both years", "fmt": "usd", "xname": "Year",
-      "cats": ["FY2024", "FY2025"],
-      "series": [
-       { "name": "Equipment bought", "tone": "a", "vals": [310000, 420000] },
-       { "name": "Depreciation expense", "tone": "b", "vals": [215000, 260000] }
-      ] },
-    { "t": "calc", "title": "How worn is the equipment", "x": "Three numbers from the FY2025 balance sheet and income statement",
-      "inputs": [
-       { "id": "gross", "label": "Gross fixed assets", "v": 2880000, "fmt": "usd" },
-       { "id": "accum", "label": "Accumulated depreciation", "v": 1495000, "fmt": "usd" },
-       { "id": "dep", "label": "Depreciation expense for the year", "v": 260000, "fmt": "usd" }
-      ],
-      "outs": [
-       { "id": "net", "label": "Net fixed assets", "f": "gross - accum", "fmt": "usd", "expect": 1385000 },
-       { "label": "Share of cost already depreciated", "f": "accum / gross", "fmt": "pct", "key": true, "expect": 0.5191 },
-       { "label": "Years of depreciation left at this pace", "f": "net / dep", "fmt": "num1", "expect": 5.33 }
-      ] },
-    { "t": "callout", "kind": "watch", "h": "Tax depreciation distorts book value", "x": "Tax returns often write equipment off much faster than it wears out, using [[section-179|Section 179]] and [[bonus-depreciation|bonus depreciation]]. A machine bought last year can show a book value near zero and still be worth most of its price. The reverse also happens: a specialized machine can sit on the books at far more than anyone would pay for it." },
-    { "t": "p", "x": "So a lender does not lend against book value. For collateral it uses an estimate of what the equipment would bring in a sale. For Larkfield's existing equipment the bank's estimate of [[liquidation-value|liquidation value]] is {{collateral.equipmentExisting.liquidationValue|usd}}, against book value of {{collateral.equipmentExisting.bookValue|usd}}." },
-    { "t": "viz", "kind": "bars", "title": "Same equipment, two values", "cap": "Book value records cost. Liquidation value is what a forced sale might bring", "fmt": "usd",
+    "right": { "h": "Who paid for it",
       "items": [
-       { "label": "Book value", "v": 1385000, "tone": "n" },
-       { "label": "Estimated liquidation value", "v": 900000, "tone": "b" }
-      ] },
-    { "t": "h", "x": "Intangibles and goodwill" },
-    { "t": "p", "x": "[[intangibles|Intangible assets]] have no physical form. The most common is [[goodwill]], which appears when one business buys another for more than its identifiable assets are worth. Example: a buyer pays $1,200,000 for a machine shop whose equipment, receivables and inventory are worth $700,000. The other $500,000 lands on the buyer's balance sheet as goodwill. It paid for customers and reputation. If the business fails, that value fails with it, so lenders subtract intangibles when they measure net worth. Larkfield has none." },
-    { "t": "h", "x": "Loans to owners and affiliates" },
-    { "t": "p", "x": "Larkfield's balance sheet shows {{opco.fy2025.dueFromOwner|usd}} [[due-from-owner|due from an owner]], up from {{opco.fy2024.dueFromOwner|usd}} a year earlier. That is cash that left the company without being recorded as pay or as a distribution. On Form 1120-S it is Schedule L line 7, loans to shareholders. Lenders discount these loans to zero for a plain reason: there is rarely a payment schedule, and the person who owes the money is the person who decides whether to collect it. Loans to [[affiliate|affiliates]] get the same treatment unless the affiliate's own statements show it can repay." },
-    { "t": "steps", "items": [
-      { "h": "Ask for the depreciation schedule", "x": "It lists each asset with its date, cost and depreciation to date. Old dates and zero book values tell you what is due for replacement." },
-      { "h": "Compare spending with depreciation", "x": "Do it for three years. Ask what is planned for the next two." },
-      { "h": "Decide what the equipment would sell for", "x": "For large amounts the bank orders an appraisal. Never use book value as collateral value." },
-      { "h": "Subtract intangibles", "x": "Take goodwill and similar items out of assets and out of equity." },
-      { "h": "Subtract amounts due from insiders", "x": "Then ask what the money was used for and whether it will be repaid." }
-     ] }
-   ],
-   "terms": ["fixed-assets", "accumulated-depreciation", "depreciation", "useful-life", "liquidation-value", "intangibles", "goodwill", "due-from-owner", "affiliate", "bonus-depreciation"],
-   "quiz": [
-    { "q": "A company shows gross fixed assets of $1,000,000 and accumulated depreciation of $850,000. Depreciation runs $50,000 a year and it spent $10,000 on equipment last year. What does this suggest?", "choices": ["The equipment is nearly new", "The equipment is old and replacement spending may be coming", "The company owns too much equipment"], "answer": 1, "why": "85% of cost is already depreciated and spending is a fifth of depreciation. The plant is aging and the cash to replace it has not been spent yet. Nothing here says the company has too much equipment." },
-    { "q": "A buyer pays $2,000,000 for a business whose identifiable assets are worth $1,400,000. A year later book equity is $900,000. With no other intangibles, how much equity is left after subtracting goodwill?", "choices": ["$900,000", "$1,500,000", "$300,000", "$600,000"], "answer": 2, "why": "Goodwill is $2,000,000 less $1,400,000, or $600,000. Equity of $900,000 less $600,000 leaves $300,000. The $600,000 answer is the goodwill itself, not what remains." },
-    { "q": "Due from owner rose from $60,000 to $85,000 in a year when the owners also took distributions. How should you treat the $85,000?", "choices": ["As a reduction of net worth, and ask what the money was used for", "As a liquid asset, since the owners are wealthy", "As a current asset if the note says it is due on demand"], "answer": 0, "why": "The owners control whether the loan is ever repaid, so a lender gives it no value. A demand note does not help: nobody at the company will make the demand." },
-    { "q": "A machine bought 18 months ago for $400,000 shows a book value of zero on the tax return. What is the most likely reason?", "choices": ["It was sold", "Accelerated tax depreciation wrote it off in the first year", "It is worthless"], "answer": 1, "why": "Tax rules often allow most or all of an equipment purchase to be expensed at once. Book value of zero says nothing about what the machine is worth. If it had been sold, it would no longer be in gross fixed assets." }
-   ],
-   "practice": "On the case file, rebuild Larkfield's net fixed assets for FY2024: start with FY2023 net fixed assets, add equipment bought and subtract depreciation. Then compute accumulated depreciation as a share of gross fixed assets for all three years and say in one sentence what the trend tells you."
+        { "h": "Current liabilities", "x": "Lesson 3: suppliers, accruals, the line, debt due this year", "v": 1510152, "tone": "d" },
+        { "h": "Long-term debt", "x": "Lesson 3: term notes and owner loans", "v": 690000, "tone": "d" },
+        { "h": "Equity", "x": "Lessons 4 and 6: the owners' stake", "v": 1547937, "tone": "c" }
+      ] }
   },
-  {
-   "id": "m07-l3",
-   "big": "Liabilities are claims on the business. Each has a due date and a place in line. Sort them by when they come due and by who is paid first, and you can see the pressure on cash.",
-   "blocks": [
-    { "t": "p", "x": "The right side of the balance sheet answers one question: who paid for the assets? Part of the money came from people the business owes. Those are liabilities. Two facts matter about each one: when it must be paid, and where it stands if there is not enough to pay everyone." },
-    { "t": "viz", "kind": "segbar", "title": "Larkfield's liabilities at December 31, 2025", "cap": "More than two thirds fall due within twelve months", "fmt": "usd",
-      "segs": [
-       { "label": "Accounts payable", "v": 627023 },
-       { "label": "Accrued expenses", "v": 213600 },
-       { "label": "Line of credit", "v": 504529 },
-       { "label": "Term debt due within a year", "v": 165000 },
-       { "label": "Term debt due later", "v": 540000 },
-       { "label": "Owner loans, subordinated", "v": 150000 }
-      ] },
-    { "t": "h", "x": "Due within a year" },
-    { "t": "p", "x": "[[current-liabilities|Current liabilities]] must be paid within twelve months. [[accounts-payable|Accounts payable]] are supplier bills. They are free credit: Larkfield takes about {{opco.fy2025.apDays|days}} to pay. When cash gets tight, payables stretch first, so ask for a payables aging just as you do for receivables. [[accrued-expenses|Accrued expenses]] are costs already incurred and not yet paid: wages earned since the last payday, payroll taxes, interest. Unpaid payroll taxes are a serious warning, because the tax agency has strong powers to collect." },
-    { "t": "p", "x": "A line of credit is a [[revolver|revolving loan]]. It shows as current because it matures within a year, even when everyone expects it to be renewed. The balance on the statement date is only one day's reading. Ask for the high and low balance through the year. A line that never comes down is doing the job of long-term debt." },
-    { "t": "viz", "kind": "line", "title": "The line of credit keeps climbing", "cap": "Up 87% in two years. Growth in receivables and inventory is being funded with short-term debt", "fmt": "usd", "zero": true, "xname": "Year end",
-      "x": ["FY2023", "FY2024", "FY2025"],
-      "series": [ { "name": "Line of credit balance", "tone": "d", "vals": [270232, 417956, 504529] } ] },
-    { "t": "h3", "x": "Current portion of long-term debt" },
-    { "t": "p", "x": "A term loan is repaid over years. The principal due in the next twelve months is the [[cpltd|current portion of long-term debt]]. The rest is [[long-term-debt|long-term debt]]. Each year a slice moves up from one to the other. This split does real work: the current portion at the end of one year is the principal the business must pay during the next. That is how you compute debt service without a single loan document. On Form 1120-S, Schedule L line 17 holds debt due in less than one year and line 20 holds the rest." },
-    { "t": "viz", "kind": "waterfall", "title": "Term debt in FY2025: paid down, then borrowed again", "cap": "The $145,000 paid is the current portion shown on the balance sheet a year earlier", "fmt": "usd",
-      "items": [
-       { "label": "Term debt, end of FY2024", "v": 590000, "kind": "start" },
-       { "label": "Scheduled principal paid", "v": 145000, "kind": "sub" },
-       { "label": "New equipment notes", "v": 260000, "kind": "add" },
-       { "label": "Term debt, end of FY2025", "v": 705000, "kind": "total" }
-      ] },
-    { "t": "callout", "kind": "watch", "h": "When all the debt sits on one line", "x": "Tax returns and company-prepared statements often show every note in long-term debt, with no current portion. Working capital then looks better than it is, and you cannot compute debt service. Ask for the note statements and split the debt yourself. Check too that the line of credit has not been parked in long-term debt." },
-    { "t": "h", "x": "Due later, and last in line" },
-    { "t": "p", "x": "Owners often lend money to their company instead of investing it. Larkfield owes its owners {{opco.fy2025.subDebt|usd}}. A loan from an owner is a liability, and the owner can take it back when things get tight, which is when the bank most wants it to stay. The fix is a [[subordination|subordination agreement]]: the owner agrees in writing not to be repaid ahead of the bank. The loan is then [[subordinated-debt|subordinated debt]]. On Form 1120-S it is Schedule L line 19, and item I of each owner's Schedule K-1 shows the opening and closing balance." },
-    { "t": "viz", "kind": "stack", "title": "Who is paid first if the business fails", "cap": "A simplified order. Taxes, wages and the facts of each lien can change it", "top": "Paid first", "bottom": "Paid last",
-      "layers": [
-       { "h": "Secured lenders", "x": "Paid from the collateral they hold a lien on", "tone": "d" },
-       { "h": "Unsecured creditors", "x": "Suppliers and others share what is left", "tone": "b" },
-       { "h": "Subordinated owner loans", "x": "Wait until the bank is paid in full", "tone": "c" },
-       { "h": "Equity", "x": "Owners take what remains, often nothing", "tone": "n" }
-      ] },
-    { "t": "p", "x": "Some obligations never reach the balance sheet. Larkfield pays {{opco.fy2025.rent|usd}} a year in rent on a lease that runs through 2035, and a tax-basis balance sheet shows none of it. Guarantees of someone else's debt, pending lawsuits and purchase commitments are the same. These are [[off-balance-sheet|off-balance-sheet obligations]], and you find them by asking." },
-    { "t": "calc", "title": "Does the interest match the debt", "x": "A quick test for debt that is missing from the balance sheet, on FY2025",
-      "inputs": [
-       { "id": "interest", "label": "Interest expense for the year", "v": 79000, "fmt": "usd" },
-       { "id": "start", "label": "Total debt, start of year", "v": 1157956, "fmt": "usd" },
-       { "id": "end", "label": "Total debt, end of year", "v": 1359529, "fmt": "usd" }
+  "lessons": [
+    {
+      "id": "m07-l1",
+      "big": "Current assets are what should turn into cash within a year. Rank them from most liquid to least, then ask of each one: is it real, will it be collected or sold, and how soon?",
+      "blocks": [
+        { "t": "p", "x": "A balance sheet is a photo of one day. The top of the asset side holds [[current-assets|current assets]]: cash, plus the things the business expects to turn into cash within twelve months. This is where the money that repays a [[line-of-credit|line of credit]] sits, so each line gets a hard look." },
+        { "t": "viz", "kind": "stack", "title": "Current assets in order of liquidity", "cap": "Larkfield Packaging, December 31, 2025. Nine dollars in ten sit in receivables and inventory", "fmt": "usd", "scale": true, "share": true, "top": "Most liquid", "bottom": "Least liquid",
+          "layers": [
+            { "h": "Cash", "x": "Spendable today", "v": 140000, "tone": "a" },
+            { "h": "Accounts receivable", "x": "Customers owe it, most within 60 days", "v": 1146027, "tone": "b" },
+            { "h": "Inventory", "x": "Must be made, sold, then collected", "v": 932062, "tone": "c" },
+            { "h": "Prepaid and other", "x": "Already spent, comes back as a service", "v": 60000, "tone": "n" }
+          ] },
+        { "t": "h", "x": "Cash" },
+        { "t": "p", "x": "Cash is the one number that needs no opinion about value. You still check three things. It should match the bank statements. None of it should be held for someone else, such as customer deposits or payroll taxes withheld. And a balance on the last day of the year can be the high point, so ask how it moves month to month. Larkfield held {{opco.fy2025.cash|usd}} at the end of FY2025, less than six days of sales." },
+        { "t": "h", "x": "Receivables" },
+        { "t": "p", "x": "[[accounts-receivable|Accounts receivable]] are invoices sent and not yet paid. Each one is a promise from a customer, and promises age badly. Test them with the [[aging|aging report]], which sorts every open invoice by how long it has been outstanding. Look for old invoices, for one customer that makes up a large share ([[concentration]]), and for amounts owed by the owners or sister companies, which are not trade receivables at all." },
+        { "t": "viz", "kind": "segbar", "title": "Larkfield's receivables by age, September 30, 2026", "cap": "The oldest slice is 6% of the total, and it is the slice least likely to be paid", "fmt": "usd",
+          "segs": [
+            { "label": "Current, 0 to 30 days", "v": 793487, "tone": "a" },
+            { "label": "31 to 60 days", "v": 307156, "tone": "b" },
+            { "label": "61 to 90 days", "v": 102385, "tone": "c" },
+            { "label": "Over 90 days", "v": 76789, "tone": "d" }
+          ] },
+        { "t": "h3", "x": "Allowance for doubtful accounts" },
+        { "t": "p", "x": "Some invoices will never be paid. Under generally accepted accounting principles ([[gaap|GAAP]]) a company estimates that amount ahead of time and subtracts it as an allowance for doubtful accounts. Gross receivables less the allowance is the net figure that counts in total assets. A thin allowance against a pile of old invoices means receivables, profit and equity are all overstated by the same amount." },
+        { "t": "viz", "kind": "formula", "title": "From gross to net receivables", "cap": "Example: a distributor with $900,000 of open invoices and a 3% allowance",
+          "parts": [
+            { "h": "Gross receivables", "x": "Every unpaid invoice", "v": 900000, "fmt": "usd", "tone": "b" },
+            { "h": "Allowance", "x": "The estimate of what will not be collected", "v": 27000, "fmt": "usd", "op": "-", "tone": "d" }
+          ],
+          "result": { "h": "Net receivables", "x": "The number in total assets", "v": 873000, "fmt": "usd" } },
+        { "t": "p", "x": "Tax returns work differently. Tax rules generally allow a deduction only when a specific invoice is written off, so tax-basis statements usually show no allowance. Schedule L of the business return has a line for it, 2b, and it is often blank. Larkfield's statements come from tax returns and show receivables as one number. That leaves the estimate to you." },
+        { "t": "calc", "title": "Estimate an allowance from the aging", "x": "Larkfield's September 30, 2026 aging with example reserve rates",
+          "inputs": [
+            { "id": "cur", "label": "Current, 0 to 30 days", "v": 793487, "fmt": "usd" },
+            { "id": "d31", "label": "31 to 60 days", "v": 307156, "fmt": "usd" },
+            { "id": "d61", "label": "61 to 90 days", "v": 102385, "fmt": "usd" },
+            { "id": "d90", "label": "Over 90 days", "v": 76789, "fmt": "usd" },
+            { "id": "r1", "label": "Reserve on current", "v": 0.01, "fmt": "pct0" },
+            { "id": "r31", "label": "Reserve on 31 to 60 days", "v": 0.03, "fmt": "pct0" },
+            { "id": "r61", "label": "Reserve on 61 to 90 days", "v": 0.1, "fmt": "pct0", "min": 0, "max": 0.5, "step": 0.05 },
+            { "id": "r90", "label": "Reserve on over 90 days", "v": 0.5, "fmt": "pct0", "min": 0, "max": 1, "step": 0.05, "hint": "Slide to 100% to treat the oldest invoices as lost" }
+          ],
+          "outs": [
+            { "id": "allow", "label": "Estimated allowance", "f": "cur * r1 + d31 * r31 + d61 * r61 + d90 * r90", "fmt": "usd", "expect": 65783 },
+            { "label": "Allowance as a share of receivables", "f": "allow / (cur + d31 + d61 + d90)", "fmt": "pct", "expect": 0.0514 },
+            { "label": "Receivables you would count", "f": "cur + d31 + d61 + d90 - allow", "fmt": "usd", "key": true, "expect": 1214034 }
+          ] },
+        { "t": "p", "x": "The reserve rates above are an example, not a standard. A bank looks at what the borrower has written off in past years and at who the slow payers are. The point is to form your own view of what the receivables are worth before you rely on them." },
+        { "t": "h", "x": "Inventory" },
+        { "t": "p", "x": "[[inventory|Inventory]] is one step further from cash: it must be finished, sold and then collected. It is carried at cost, not selling price. Ask what it is made of. At September 30, 2026 Larkfield held {{collateral.inventory.rawMaterials|usd}} of raw board, {{collateral.inventory.wip|usd}} of work in process and {{collateral.inventory.finished|usd}} of finished boxes. Plain board can be sold to another box maker. Half-made boxes printed with a customer's logo cannot. Ask also how it was counted and which cost method is used: [[fifo-lifo|first in, first out (FIFO) or last in, first out (LIFO)]]." },
+        { "t": "viz", "kind": "cols", "title": "Receivables and inventory, FY2023 to FY2025", "cap": "Both rose about 40% in two years while sales rose 31%. Growth is being stored on the balance sheet", "fmt": "usd", "xname": "Year end", "cats": ["FY2023", "FY2024", "FY2025"],
+          "series": [
+            { "name": "Accounts receivable", "tone": "a", "vals": [819726, 957808, 1146027] },
+            { "name": "Inventory", "tone": "b", "vals": [663233, 776907, 932062] }
+          ] },
+        { "t": "h", "x": "Prepaid items" },
+        { "t": "p", "x": "Prepaid items are bills paid ahead: insurance, rent, annual service contracts. They sit in current assets because they will be used up within a year, but they come back as a service, not as cash. Larkfield shows {{opco.fy2025.otherCurrent|usd}} of prepaid and other current assets. Leave them out when you ask what could repay a loan." },
+        { "t": "callout", "kind": "watch", "h": "Current does not mean collectible", "x": "A receivable from the owner's other company, an invoice 150 days old and a pallet of discontinued stock all sit in current assets. Move anything that will not turn into cash within a year out of current assets before you compute a single ratio." },
+        { "t": "steps",
+          "items": [
+            { "h": "Tie cash to the bank statements", "x": "Ask whether any of it is restricted or held for others." },
+            { "h": "Get the receivables aging", "x": "Its total must match the balance sheet. Mark what is over 90 days, any customer above a fifth of the total, and anything owed by insiders." },
+            { "h": "Get an inventory listing by type", "x": "Raw materials, work in process, finished goods. Ask when it was last counted and by whom." },
+            { "h": "Compare growth with sales", "x": "Receivables or inventory growing much faster than sales is a question to ask the owner." }
+          ] }
       ],
-      "outs": [
-       { "id": "avg", "label": "Average debt", "f": "(start + end) / 2", "fmt": "usd", "expect": 1258743 },
-       { "label": "Implied interest rate", "f": "interest / avg", "fmt": "pct2", "key": true, "expect": 0.0628 }
-      ] },
-    { "t": "p", "x": "An implied rate close to what loans cost that year is a comfort. A rate of 15% says borrowing was much higher during the year than at either end, or that some debt is not on the page." },
-    { "t": "steps", "items": [
-      { "h": "List every debt", "x": "Lender, balance, rate, payment, maturity and collateral. This is the debt schedule, and the borrower should supply it." },
-      { "h": "Split each debt", "x": "Principal due within twelve months goes in current liabilities. The rest is long-term." },
-      { "h": "Tie interest expense to the list", "x": "If the implied rate looks wrong, ask what is missing." },
-      { "h": "Ask about suppliers and taxes", "x": "Get a payables aging and confirm that payroll tax deposits are current." },
-      { "h": "Ask what is not on the page", "x": "Leases, guarantees, lawsuits and commitments." }
-     ] }
-   ],
-   "terms": ["current-liabilities", "accounts-payable", "accrued-expenses", "revolver", "cpltd", "long-term-debt", "subordinated-debt", "subordination", "off-balance-sheet"],
-   "quiz": [
-    { "q": "Term debt was $800,000 at the end of last year, with a current portion of $120,000. This year the company borrowed $200,000 of new term debt and paid only scheduled principal. What is term debt now?", "choices": ["$1,000,000", "$880,000", "$680,000", "$920,000"], "answer": 1, "why": "$800,000 less the $120,000 that came due, plus $200,000 of new notes, is $880,000. The $1,000,000 answer forgets that the current portion was paid." },
-    { "q": "A tax-basis balance sheet shows $1,500,000 of notes payable, all in long-term debt, and a current ratio of 2.1. What is wrong with the ratio?", "choices": ["Nothing, because notes are long-term by nature", "It is understated, because the notes will be refinanced", "It is overstated, because principal due within a year belongs in current liabilities"], "answer": 2, "why": "Some of that $1,500,000 is due in the next twelve months. Moving it into current liabilities lowers the ratio. Notes are not long-term by nature: the part due soon is current." },
-    { "q": "An owner has lent the company $300,000 and there is no subordination agreement. How should a lender view it?", "choices": ["As a liability the owner could withdraw when cash gets tight", "As equity, because owners never repay themselves", "As a current asset"], "answer": 0, "why": "Without a signed agreement the owner is free to repay the loan at any time, ahead of the bank. Owners do repay themselves, most often when they sense trouble." },
-    { "q": "Interest expense was $90,000. Debt was $600,000 at the start of the year and $600,000 at the end. What does the implied 15% rate suggest?", "choices": ["The lender charges 15%", "Borrowing was much higher during the year, or some debt is missing from the page", "Interest was prepaid"], "answer": 1, "why": "Interest is earned on the balance through the year, not on two year-end snapshots. A rate far above the market points to debt you are not seeing. A true 15% rate is possible but should be the last guess." }
-   ],
-   "practice": "From the case file, build a debt schedule for Larkfield at December 31, 2025 with four rows: line of credit, term debt due within a year, term debt due later and owner loans. Then show how term debt moved from the end of FY2023 to the end of FY2024, using the current portion at the end of FY2023 and new term debt of {{opco.uca2024.newTermDebt|usd}}."
-  },
-  {
-   "id": "m07-l4",
-   "big": "Equity is what is left for the owners after every debt is paid. Tangible net worth is the part a lender believes: equity less intangibles and less money owed by the owners.",
-   "blocks": [
-    { "t": "p", "x": "[[equity|Equity]] is not a pile of cash. It is a remainder: assets less liabilities. It measures how far the assets could shrink before creditors start losing money. A bank lends more easily when that cushion is thick and when the owners have left their own profits in it." },
-    { "t": "viz", "kind": "balance", "title": "Assets equal liabilities plus equity", "cap": "Larkfield at December 31, 2025. Equity funds 41% of the assets", "fmt": "usd",
-      "left": { "h": "Assets", "items": [
-       { "h": "Current assets", "v": 2278089, "tone": "a" },
-       { "h": "Equipment, net", "v": 1385000, "tone": "b" },
-       { "h": "Due from owner", "v": 85000, "tone": "n" }
-      ] },
-      "right": { "h": "Liabilities and equity", "items": [
-       { "h": "Current liabilities", "v": 1510152, "tone": "d" },
-       { "h": "Term debt due later", "v": 540000, "tone": "d" },
-       { "h": "Owner loans, subordinated", "v": 150000, "tone": "b" },
-       { "h": "Equity", "v": 1547937, "tone": "c" }
-      ] } },
-    { "t": "h", "x": "What is inside equity" },
-    { "t": "table", "head": ["Larkfield equity, December 31", "FY2023", "FY2024", "FY2025"], "fmt": "usd",
-      "rows": [
-       ["Stock", 50000, 50000, 50000],
-       ["Paid-in capital", 200000, 200000, 200000],
-       ["Retained earnings", 1098529, 1128307, 1297937],
-       { "cells": ["Total equity", 1348529, 1378307, 1547937], "total": true }
+      "terms": ["current-assets", "accounts-receivable", "inventory", "aging", "concentration", "gaap", "fifo-lifo", "line-of-credit"],
+      "quiz": [
+        { "q": "A company shows gross receivables of $500,000 and an allowance of $20,000. Its aging shows $60,000 over 90 days, most of it from one customer in a dispute. What is the best reading?", "choices": ["Net receivables of $480,000 are fine, because an allowance exists", "The allowance looks light against $60,000 of old invoices, so ask about the dispute and count less", "Receivables should be counted at zero"], "answer": 1, "why": "An allowance of $20,000 does not cover $60,000 of disputed, old invoices. The first choice trusts the allowance because it exists, without testing it against the aging." },
+        { "q": "An aging shows $400,000 current, $100,000 at 31 to 60 days, $50,000 at 61 to 90 days and $50,000 over 90 days. With example reserve rates of 1%, 3%, 10% and 50%, what allowance do you estimate?", "choices": ["$12,000", "$30,000", "$37,000", "$60,000"], "answer": 2, "why": "$4,000 plus $3,000 plus $5,000 plus $25,000 is $37,000. The $12,000 answer applies one low rate to the whole book and misses that the oldest bucket carries most of the risk." },
+        { "q": "Sales grew 10% and inventory grew 35% in the same year. What is the first question to ask?", "choices": ["What is in inventory that did not sell, and how was it counted", "Whether the company can borrow more against it", "Nothing, because inventory growth shows strength"], "answer": 0, "why": "Inventory that outruns sales is either stock bought ahead for a reason or stock that is not moving. You need to know which before you lend against it. Borrowing more against it assumes the answer." },
+        { "q": "Why do many analysts leave prepaid expenses out when asking what could repay a line of credit?", "choices": ["They are usually overstated", "They are already spent and come back as a service, not as cash", "They belong in long-term assets"], "answer": 1, "why": "Prepaid insurance or rent saves a future payment but cannot be collected or sold. It is a current asset by the accounting rule, not a source of repayment." }
       ],
-      "note": "Stock and paid-in capital are what the owners put in. They have not changed. All growth came from profit kept in the business." },
-    { "t": "p", "x": "Stock and paid-in capital record money the owners invested for their shares. [[retained-earnings|Retained earnings]] is a running total: every year's profit since the company began, less everything paid out to the owners. On Form 1120-S, capital stock is Schedule L line 22 and retained earnings is line 24. Payments to owners of a [[pass-through|pass-through company]] are called [[distributions]]. They are not an expense, so they never touch the income statement. They come straight out of equity." },
-    { "t": "p", "x": "Larkfield is an [[s-corporation|S corporation]]. The company pays almost no income tax, and the owners pay tax on its profit personally. So they must draw at least enough to cover that tax. What a lender watches is how much they take beyond it." },
-    { "t": "viz", "kind": "cols", "title": "Profit earned against profit taken out", "cap": "In FY2023 the owners took more than the company earned and equity fell. Since then they have left a growing share in the business", "fmt": "usd", "xname": "Year",
-      "cats": ["FY2023", "FY2024", "FY2025"],
-      "series": [
-       { "name": "Net income", "tone": "a", "vals": [188529, 329778, 549630] },
-       { "name": "Distributions", "tone": "b", "vals": [250000, 300000, 380000] }
-      ] },
-    { "t": "h", "x": "Tangible net worth" },
-    { "t": "p", "x": "[[tangible-net-worth|Tangible net worth]] starts with book equity and removes the assets a lender cannot count on. Intangibles go first, because goodwill cannot be sold apart from the business. Amounts [[due-from-owner|due from owners]] and affiliates go next. Larkfield has no intangibles and {{opco.fy2025.dueFromOwner|usd}} due from an owner, so its tangible net worth is {{opco.fy2025.tnw|usd}}." },
-    { "t": "viz", "kind": "waterfall", "title": "From book equity to what the bank counts", "cap": "A company with goodwill would lose that too, before the first total", "fmt": "usd",
-      "items": [
-       { "label": "Book equity", "v": 1547937, "kind": "start" },
-       { "label": "Due from owner", "v": 85000, "kind": "sub" },
-       { "label": "Tangible net worth", "v": 1462937, "kind": "total" },
-       { "label": "Subordinated owner loans", "v": 150000, "kind": "add" },
-       { "label": "Effective tangible net worth", "v": 1612937, "kind": "total" }
-      ] },
-    { "t": "h3", "x": "Owner loans that act like equity" },
-    { "t": "p", "x": "The owners have lent Larkfield {{opco.fy2025.subDebt|usd}}. On the balance sheet it is a liability. If the owners sign a [[subordination|subordination agreement]] promising not to be repaid while the bank is owed, the money behaves like equity: it stays in the business and stands behind the bank. Many banks then add it to tangible net worth and take it out of liabilities when they measure [[leverage]]. The result is often called effective tangible net worth: {{opco.fy2025.effectiveTnw|usd}} for Larkfield." },
-    { "t": "callout", "kind": "rule", "h": "No signed agreement, no credit", "x": "Treat owner debt as equity only when the [[subordinated-debt|subordination]] is signed and in the file, and the loan agreement limits payments on it. Without that, it is debt that can leave on the worst possible day." },
-    { "t": "calc", "title": "Tangible net worth and what it does to leverage", "x": "Larkfield at December 31, 2025",
-      "inputs": [
-       { "id": "equity", "label": "Book equity", "v": 1547937, "fmt": "usd" },
-       { "id": "intang", "label": "Intangibles and goodwill", "v": 0, "fmt": "usd", "min": 0, "max": 500000, "step": 25000, "hint": "Larkfield has none. Slide up to see what goodwill would do" },
-       { "id": "owner", "label": "Due from owners and affiliates", "v": 85000, "fmt": "usd", "min": 0, "max": 300000, "step": 5000 },
-       { "id": "sub", "label": "Owner loans subordinated in writing", "v": 150000, "fmt": "usd" },
-       { "id": "liab", "label": "Total liabilities", "v": 2200152, "fmt": "usd" }
+      "practice": "Open the case file and find Larkfield's balance sheets. For FY2023, FY2024 and FY2025, write each current asset as a percent of total current assets. Which line gained share, and what would you ask the owners about it?",
+      "deeper": [
+        { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "See the Accounts Receivable and Inventory Financing booklet for how examiners expect these assets to be tested" }
+      ]
+    },
+    {
+      "id": "m07-l2",
+      "big": "Long-term assets are what the business keeps to use, not to sell. Book value is cost less depreciation, not market value. Lenders count equipment at a discount and give no credit to goodwill or to loans made to owners.",
+      "blocks": [
+        { "t": "p", "x": "Below current assets sit the things a business holds for years: machines, vehicles, buildings, rights with no physical form, and money lent to owners or sister companies. None is meant to become cash soon. The question changes from how fast to what it is really worth, and to whom." },
+        { "t": "viz", "kind": "tree", "title": "Three kinds of long-term asset and how a lender treats each", "cap": "The further right the asset, the less a lender relies on its book value",
+          "root": { "h": "Long-term assets", "x": "Held for more than a year",
+            "kids": [
+              { "h": "Fixed assets", "x": "Equipment, vehicles, buildings, land", "tone": "b",
+                "kids": [
+                  { "h": "Counted at a discount", "x": "Value comes from an appraisal or a resale estimate, not from the books", "tone": "b" }
+                ] },
+              { "h": "Intangibles", "x": "Goodwill, customer lists, patents, software", "tone": "c",
+                "kids": [
+                  { "h": "Usually counted at zero", "x": "Hard to sell apart from the business", "tone": "c" }
+                ] },
+              { "h": "Due from owners and affiliates", "x": "Loans the company made to insiders", "tone": "d",
+                "kids": [
+                  { "h": "Subtracted from net worth", "x": "The person who owes it decides whether to collect it", "tone": "d" }
+                ] }
+            ] } },
+        { "t": "h", "x": "Fixed assets: three numbers" },
+        { "t": "p", "x": "[[fixed-assets|Fixed assets]] appear as three numbers. Gross fixed assets is what the company paid for everything it still owns. [[accumulated-depreciation|Accumulated depreciation]] is the total of all the [[depreciation]] expense taken on those assets since they were bought. The difference is net fixed assets, also called book value. Depreciation spreads the cost over an asset's [[useful-life|useful life]]. It is a schedule, not a measure of what the asset would sell for." },
+        { "t": "viz", "kind": "formula", "title": "Net fixed assets, Larkfield at December 31, 2025", "cap": "Just over half of the original cost has been expensed",
+          "parts": [
+            { "h": "Gross fixed assets", "x": "What the equipment cost", "v": 2880000, "fmt": "usd", "tone": "b" },
+            { "h": "Accumulated depreciation", "x": "Expense taken so far", "v": 1495000, "fmt": "usd", "op": "-", "tone": "n" }
+          ],
+          "result": { "h": "Net fixed assets", "x": "Book value", "v": 1385000, "fmt": "usd" } },
+        { "t": "viz", "kind": "waterfall", "title": "How book value moved in FY2025", "cap": "Spending above depreciation means the plant is growing, not only being replaced", "fmt": "usd",
+          "items": [
+            { "label": "Net fixed assets, start of year", "v": 1225000, "kind": "start" },
+            { "label": "Equipment bought", "v": 420000, "kind": "add" },
+            { "label": "Depreciation expense", "v": 260000, "kind": "sub" },
+            { "label": "Net fixed assets, end of year", "v": 1385000, "kind": "total" }
+          ] },
+        { "t": "p", "x": "Two quick readings come from these numbers. Accumulated depreciation as a share of gross cost tells you how old the equipment is on paper: 52% for Larkfield. Near 90% means old equipment and a replacement bill coming. Then compare spending with depreciation. A company that spends far less than it depreciates, year after year, is wearing out its plant to save cash." },
+        { "t": "viz", "kind": "cols", "title": "Equipment bought against depreciation taken", "cap": "Larkfield put in more than it wrote off in both years", "fmt": "usd", "xname": "Year", "cats": ["FY2024", "FY2025"],
+          "series": [
+            { "name": "Equipment bought", "tone": "a", "vals": [310000, 420000] },
+            { "name": "Depreciation expense", "tone": "b", "vals": [215000, 260000] }
+          ] },
+        { "t": "calc", "title": "How worn is the equipment", "x": "Three numbers from the FY2025 balance sheet and income statement",
+          "inputs": [
+            { "id": "gross", "label": "Gross fixed assets", "v": 2880000, "fmt": "usd" },
+            { "id": "accum", "label": "Accumulated depreciation", "v": 1495000, "fmt": "usd" },
+            { "id": "dep", "label": "Depreciation expense for the year", "v": 260000, "fmt": "usd" }
+          ],
+          "outs": [
+            { "id": "net", "label": "Net fixed assets", "f": "gross - accum", "fmt": "usd", "expect": 1385000 },
+            { "label": "Share of cost already depreciated", "f": "accum / gross", "fmt": "pct", "key": true, "expect": 0.5191 },
+            { "label": "Years of depreciation left at this pace", "f": "net / dep", "fmt": "num1", "expect": 5.33 }
+          ] },
+        { "t": "callout", "kind": "watch", "h": "Tax depreciation distorts book value", "x": "Tax returns often write equipment off much faster than it wears out, using [[section-179|Section 179]] and [[bonus-depreciation|bonus depreciation]]. A machine bought last year can show a book value near zero and still be worth most of its price. The reverse also happens: a specialized machine can sit on the books at far more than anyone would pay for it." },
+        { "t": "p", "x": "So a lender does not lend against book value. For collateral it uses an estimate of what the equipment would bring in a sale. For Larkfield's existing equipment the bank's estimate of [[liquidation-value|liquidation value]] is {{collateral.equipmentExisting.liquidationValue|usd}}, against book value of {{collateral.equipmentExisting.bookValue|usd}}." },
+        { "t": "viz", "kind": "bars", "title": "Same equipment, two values", "cap": "Book value records cost. Liquidation value is what a forced sale might bring", "fmt": "usd",
+          "items": [
+            { "label": "Book value", "v": 1385000, "tone": "n" },
+            { "label": "Estimated liquidation value", "v": 900000, "tone": "b" }
+          ] },
+        { "t": "h", "x": "Intangibles and goodwill" },
+        { "t": "p", "x": "[[intangibles|Intangible assets]] have no physical form. The most common is [[goodwill]], which appears when one business buys another for more than its identifiable assets are worth. Example: a buyer pays $1,200,000 for a machine shop whose equipment, receivables and inventory are worth $700,000. The other $500,000 lands on the buyer's balance sheet as goodwill. It paid for customers and reputation. If the business fails, that value fails with it, so lenders subtract intangibles when they measure net worth. Larkfield has none." },
+        { "t": "h", "x": "Loans to owners and affiliates" },
+        { "t": "p", "x": "Larkfield's balance sheet shows {{opco.fy2025.dueFromOwner|usd}} [[due-from-owner|due from an owner]], up from {{opco.fy2024.dueFromOwner|usd}} a year earlier. That is cash that left the company without being recorded as pay or as a distribution. On Form 1120-S it is Schedule L line 7, loans to shareholders. Lenders discount these loans to zero for a plain reason: there is rarely a payment schedule, and the person who owes the money is the person who decides whether to collect it. Loans to [[affiliate|affiliates]] get the same treatment unless the affiliate's own statements show it can repay." },
+        { "t": "steps",
+          "items": [
+            { "h": "Ask for the depreciation schedule", "x": "It lists each asset with its date, cost and depreciation to date. Old dates and zero book values tell you what is due for replacement." },
+            { "h": "Compare spending with depreciation", "x": "Do it for three years. Ask what is planned for the next two." },
+            { "h": "Decide what the equipment would sell for", "x": "For large amounts the bank orders an appraisal. Never use book value as collateral value." },
+            { "h": "Subtract intangibles", "x": "Take goodwill and similar items out of assets and out of equity." },
+            { "h": "Subtract amounts due from insiders", "x": "Then ask what the money was used for and whether it will be repaid." }
+          ] }
       ],
-      "outs": [
-       { "id": "tnw", "label": "Tangible net worth", "f": "equity - intang - owner", "fmt": "usd", "expect": 1462937 },
-       { "id": "eff", "label": "Effective tangible net worth", "f": "tnw + sub", "fmt": "usd", "expect": 1612937 },
-       { "label": "Total liabilities to book equity", "f": "liab / equity", "fmt": "x", "expect": 1.42 },
-       { "label": "Liabilities to effective tangible net worth", "f": "(liab - sub) / eff", "fmt": "x", "key": true, "expect": 1.27 }
-      ] },
-    { "t": "viz", "kind": "line", "title": "Book equity and tangible net worth, FY2023 to FY2025", "cap": "The gap is the loan to an owner, which widened in FY2025", "fmt": "usd", "zero": true, "xname": "Year end",
-      "x": ["FY2023", "FY2024", "FY2025"],
-      "series": [
-       { "name": "Book equity", "tone": "a", "vals": [1348529, 1378307, 1547937] },
-       { "name": "Tangible net worth", "tone": "b", "vals": [1288529, 1318307, 1462937] }
-      ] },
-    { "t": "callout", "kind": "watch", "h": "Equity is only as good as the assets", "x": "If receivables are stale or inventory is obsolete, the write-down comes straight out of equity. Do the asset work from lessons 1 and 2 first, then compute net worth. Negative equity means liabilities already exceed assets at book value." },
-    { "t": "steps", "items": [
-      { "h": "Copy the equity section for three years", "x": "Note what the owners put in and what has been earned and kept." },
-      { "h": "Subtract intangibles", "x": "Goodwill, customer lists, capitalized costs with no resale value." },
-      { "h": "Subtract amounts due from owners and affiliates", "x": "The result is tangible net worth." },
-      { "h": "Add back owner loans only with a signed subordination", "x": "Say in your notes which version you are using." },
-      { "h": "Explain the change each year", "x": "It should equal net income less distributions. Lesson 6 shows how to check." }
-     ] }
-   ],
-   "terms": ["equity", "retained-earnings", "distributions", "pass-through", "s-corporation", "tangible-net-worth", "due-from-owner", "subordination", "subordinated-debt", "leverage"],
-   "quiz": [
-    { "q": "Book equity is $900,000. The balance sheet includes $150,000 of goodwill and a $50,000 loan to the owner. The owner has also lent the company $100,000 under a signed subordination agreement. What is effective tangible net worth?", "choices": ["$700,000", "$800,000", "$1,000,000", "$600,000"], "answer": 1, "why": "$900,000 less $150,000 less $50,000 is tangible net worth of $700,000. Adding the $100,000 of subordinated owner debt gives $800,000. The $700,000 answer stops one step early." },
-    { "q": "An S corporation earned $400,000 and its owners took $380,000 in distributions. Their combined tax on that income is about $130,000. What is the fair reading?", "choices": ["Distributions are modest, since owners must pay tax", "Distributions do not matter, because they are not an expense", "The owners took about $250,000 beyond their taxes and left almost nothing in the company"], "answer": 2, "why": "Tax explains $130,000 of the draw. The other $250,000 was a choice, and only $20,000 stayed to build equity. Distributions are not an expense, but they drain the same cash and the same cushion." },
-    { "q": "Why does a lender subtract a loan to the owner from net worth?", "choices": ["The person who owes it also decides whether to collect it", "Accounting rules require it", "It earns no interest"], "answer": 0, "why": "Accounting rules let it stand as an asset. The lender removes it because collection depends on the owner choosing to pay the owner's own company, which rarely happens under stress." },
-    { "q": "Retained earnings fell during a profitable year. Which is the most likely cause?", "choices": ["Depreciation was high", "Distributions were larger than net income", "The company bought equipment"], "answer": 1, "why": "Retained earnings rise by net income and fall by distributions. Depreciation is already inside net income, and buying equipment swaps cash for another asset without touching equity." }
-   ],
-   "practice": "Compute Larkfield's tangible net worth and effective tangible net worth at September 30, 2026 from the case file, starting from equity of {{opco.ytd2026.equity|usd}}. Check your answers against the case values. Then say what would happen to both numbers if the owner repaid the amount due to the company."
-  },
-  {
-   "id": "m07-l5",
-   "big": "Working capital is current assets less current liabilities: the part of short-term assets paid for with long-term money. A base level is always needed, a seasonal bulge comes and goes, and growth demands more of both.",
-   "blocks": [
-    { "t": "p", "x": "Subtract current liabilities from current assets and you get [[working-capital|working capital]]. It is a dollar amount, not a ratio. It tells you how much of the receivables and inventory the business has paid for with money that does not have to be repaid this year." },
-    { "t": "viz", "kind": "formula", "title": "Working capital, Larkfield at December 31, 2025", "cap": "A cushion of about a third of current assets",
-      "parts": [
-       { "h": "Current assets", "x": "Cash, receivables, inventory, prepaid items", "v": 2278089, "fmt": "usd", "tone": "a" },
-       { "h": "Current liabilities", "x": "Payables, accruals, the line, debt due this year", "v": 1510152, "fmt": "usd", "op": "-", "tone": "d" }
+      "terms": ["fixed-assets", "accumulated-depreciation", "depreciation", "useful-life", "liquidation-value", "intangibles", "goodwill", "due-from-owner", "affiliate", "bonus-depreciation"],
+      "quiz": [
+        { "q": "A company shows gross fixed assets of $1,000,000 and accumulated depreciation of $850,000. Depreciation runs $50,000 a year and it spent $10,000 on equipment last year. What does this suggest?", "choices": ["The equipment is nearly new", "The equipment is old and replacement spending may be coming", "The company owns too much equipment"], "answer": 1, "why": "85% of cost is already depreciated and spending is a fifth of depreciation. The plant is aging and the cash to replace it has not been spent yet. Nothing here says the company has too much equipment." },
+        { "q": "A buyer pays $2,000,000 for a business whose identifiable assets are worth $1,400,000. A year later book equity is $900,000. With no other intangibles, how much equity is left after subtracting goodwill?", "choices": ["$900,000", "$1,500,000", "$600,000", "$300,000"], "answer": 3, "why": "Goodwill is $2,000,000 less $1,400,000, or $600,000. Equity of $900,000 less $600,000 leaves $300,000. The $600,000 answer is the goodwill itself, not what remains." },
+        { "q": "Due from owner rose from $60,000 to $85,000 in a year when the owners also took distributions. How should you treat the $85,000?", "choices": ["As a reduction of net worth, and ask what the money was used for", "As a liquid asset, since the owners are wealthy", "As a current asset if the note says it is due on demand"], "answer": 0, "why": "The owners control whether the loan is ever repaid, so a lender gives it no value. A demand note does not help: nobody at the company will make the demand." },
+        { "q": "A machine bought 18 months ago for $400,000 shows a book value of zero on the tax return. What is the most likely reason?", "choices": ["It was sold", "Accelerated tax depreciation wrote it off in the first year", "It is worthless"], "answer": 1, "why": "Tax rules often allow most or all of an equipment purchase to be expensed at once. Book value of zero says nothing about what the machine is worth. If it had been sold, it would no longer be in gross fixed assets." }
       ],
-      "result": { "h": "Working capital", "x": "Current assets funded for the long term", "v": 767937, "fmt": "usd" } },
-    { "t": "p", "x": "You can reach the same number from the other end of the balance sheet. Larkfield's equity and long-term debt total $2,237,937. Its long-term assets used $1,470,000 of that. The $767,937 left over is funding current assets. This view shows what moves working capital: keeping profit or borrowing long-term raises it, and buying equipment with cash, paying distributions or losing money lowers it." },
-    { "t": "viz", "kind": "balance", "title": "Long-term money pays for more than the long-term assets", "cap": "The lower right box is taller than the lower left by $767,937. That overhang is working capital", "fmt": "usd",
-      "left": { "h": "Assets", "items": [
-       { "h": "Current assets", "v": 2278089, "tone": "a" },
-       { "h": "Long-term assets", "x": "Equipment and the loan to an owner", "v": 1470000, "tone": "b" }
-      ] },
-      "right": { "h": "Funding", "items": [
-       { "h": "Current liabilities", "v": 1510152, "tone": "d" },
-       { "h": "Long-term debt and equity", "x": "Money that stays more than a year", "v": 2237937, "tone": "c" }
-      ] } },
-    { "t": "table", "head": ["December 31", "FY2023", "FY2024", "FY2025"], "fmt": "usd",
-      "rows": [
-       ["Current assets", 1712959, 1946715, 2278089],
-       ["Current liabilities", 1004430, 1258408, 1510152],
-       { "cells": ["Working capital", 708529, 688307, 767937], "total": true }
+      "practice": "On the case file, rebuild Larkfield's net fixed assets for FY2024: start with FY2023 net fixed assets, add equipment bought and subtract depreciation. Then compute accumulated depreciation as a share of gross fixed assets for all three years and say in one sentence what the trend tells you."
+    },
+    {
+      "id": "m07-l3",
+      "big": "Liabilities are claims on the business. Each has a due date and a place in line. Sort them by when they come due and by who is paid first, and you can see the pressure on cash.",
+      "blocks": [
+        { "t": "p", "x": "The right side of the balance sheet answers one question: who paid for the assets? Part of the money came from people the business owes. Those are liabilities. Two facts matter about each one: when it must be paid, and where it stands if there is not enough to pay everyone." },
+        { "t": "viz", "kind": "bars", "title": "Larkfield's liabilities at December 31, 2025", "cap": "More than two thirds fall due within twelve months", "fmt": "usd",
+          "items": [
+            { "label": "Accounts payable", "v": 627023, "note": "Due within a year", "tone": "d" },
+            { "label": "Accrued expenses", "v": 213600, "note": "Due within a year", "tone": "d" },
+            { "label": "Line of credit", "v": 504529, "note": "Due within a year", "tone": "d" },
+            { "label": "Term debt due within a year", "v": 165000, "note": "Due within a year", "tone": "d" },
+            { "label": "Term debt due later", "v": 540000, "note": "Due later", "tone": "n" },
+            { "label": "Owner loans, subordinated", "v": 150000, "note": "Due later", "tone": "n" }
+          ] },
+        { "t": "h", "x": "Due within a year" },
+        { "t": "p", "x": "[[current-liabilities|Current liabilities]] must be paid within twelve months. [[accounts-payable|Accounts payable]] are supplier bills. They are free credit: Larkfield takes about {{opco.fy2025.apDays|days}} to pay. When cash gets tight, payables stretch first, so ask for a payables aging just as you do for receivables. [[accrued-expenses|Accrued expenses]] are costs already incurred and not yet paid: wages earned since the last payday, payroll taxes, interest. Unpaid payroll taxes are a serious warning, because the tax agency has strong powers to collect." },
+        { "t": "p", "x": "A line of credit is a [[revolver|revolving loan]]. It shows as current because it matures within a year, even when everyone expects it to be renewed. The balance on the statement date is only one day's reading. Ask for the high and low balance through the year. A line that never comes down is doing the job of long-term debt." },
+        { "t": "viz", "kind": "line", "title": "The line of credit keeps climbing", "cap": "Up 87% in two years. Growth in receivables and inventory is being funded with short-term debt", "fmt": "usd", "zero": true, "xname": "Year end", "x": ["FY2023", "FY2024", "FY2025"],
+          "series": [
+            { "name": "Line of credit balance", "tone": "d", "vals": [270232, 417956, 504529] }
+          ] },
+        { "t": "h3", "x": "Current portion of long-term debt" },
+        { "t": "p", "x": "A term loan is repaid over years. The principal due in the next twelve months is the [[cpltd|current portion of long-term debt]]. The rest is [[long-term-debt|long-term debt]]. Each year a slice moves up from one to the other. This split does real work: the current portion at the end of one year is the principal the business must pay during the next. That is how you compute debt service without a single loan document. On Form 1120-S, Schedule L line 17 holds debt due in less than one year and line 20 holds the rest." },
+        { "t": "viz", "kind": "waterfall", "title": "Term debt in FY2025: paid down, then borrowed again", "cap": "The $145,000 paid is the current portion shown on the balance sheet a year earlier", "fmt": "usd",
+          "items": [
+            { "label": "Term debt, end of FY2024", "v": 590000, "kind": "start" },
+            { "label": "Scheduled principal paid", "v": 145000, "kind": "sub" },
+            { "label": "New equipment notes", "v": 260000, "kind": "add" },
+            { "label": "Term debt, end of FY2025", "v": 705000, "kind": "total" }
+          ] },
+        { "t": "callout", "kind": "watch", "h": "When all the debt sits on one line", "x": "Tax returns and company-prepared statements often show every note in long-term debt, with no current portion. Working capital then looks better than it is, and you cannot compute debt service. Ask for the note statements and split the debt yourself. Check too that the line of credit has not been parked in long-term debt." },
+        { "t": "h", "x": "Due later, and last in line" },
+        { "t": "p", "x": "Owners often lend money to their company instead of investing it. Larkfield owes its owners {{opco.fy2025.subDebt|usd}}. A loan from an owner is a liability, and the owner can take it back when things get tight, which is when the bank most wants it to stay. The fix is a [[subordination|subordination agreement]]: the owner agrees in writing not to be repaid ahead of the bank. The loan is then [[subordinated-debt|subordinated debt]]. On Form 1120-S it is Schedule L line 19, and item I of each owner's Schedule K-1 shows the opening and closing balance." },
+        { "t": "viz", "kind": "stack", "title": "Who is paid first if the business fails", "cap": "A simplified order. Taxes, wages and the facts of each lien can change it", "top": "Paid first", "bottom": "Paid last",
+          "layers": [
+            { "h": "Secured lenders", "x": "Paid from the collateral they hold a lien on", "tone": "d" },
+            { "h": "Unsecured creditors", "x": "Suppliers and others share what is left", "tone": "b" },
+            { "h": "Subordinated owner loans", "x": "Wait until the bank is paid in full", "tone": "c" },
+            { "h": "Equity", "x": "Owners take what remains, often nothing", "tone": "n" }
+          ] },
+        { "t": "p", "x": "Some obligations never reach the balance sheet. Larkfield pays {{opco.fy2025.rent|usd}} a year in rent on a lease that runs through 2035, and a tax-basis balance sheet shows none of it. Guarantees of someone else's debt, pending lawsuits and purchase commitments are the same. These are [[off-balance-sheet|off-balance-sheet obligations]], and you find them by asking." },
+        { "t": "calc", "title": "Does the interest match the debt", "x": "A quick test for debt that is missing from the balance sheet, on FY2025",
+          "inputs": [
+            { "id": "interest", "label": "Interest expense for the year", "v": 79000, "fmt": "usd" },
+            { "id": "start", "label": "Total debt, start of year", "v": 1157956, "fmt": "usd" },
+            { "id": "end", "label": "Total debt, end of year", "v": 1359529, "fmt": "usd" }
+          ],
+          "outs": [
+            { "id": "avg", "label": "Average debt", "f": "(start + end) / 2", "fmt": "usd", "expect": 1258743 },
+            { "label": "Implied interest rate", "f": "interest / avg", "fmt": "pct2", "key": true, "expect": 0.0628 }
+          ] },
+        { "t": "p", "x": "An implied rate close to what loans cost that year is a comfort. A rate of 15% says borrowing was much higher during the year than at either end, or that some debt is not on the page." },
+        { "t": "steps",
+          "items": [
+            { "h": "List every debt", "x": "Lender, balance, rate, payment, maturity and collateral. This is the debt schedule, and the borrower should supply it." },
+            { "h": "Split each debt", "x": "Principal due within twelve months goes in current liabilities. The rest is long-term." },
+            { "h": "Tie interest expense to the list", "x": "If the implied rate looks wrong, ask what is missing." },
+            { "h": "Ask about suppliers and taxes", "x": "Get a payables aging and confirm that payroll tax deposits are current." },
+            { "h": "Ask what is not on the page", "x": "Leases, guarantees, lawsuits and commitments." }
+          ] }
       ],
-      "note": "Sales rose 31% over these two years. Working capital rose 8%. The line of credit filled the gap." },
-    { "t": "h", "x": "Permanent and seasonal" },
-    { "t": "p", "x": "Every business carries a base of receivables and inventory all year. Single invoices get paid, but the total never reaches zero. That base is permanent working capital. It behaves like a long-term asset and is best funded with equity or a [[term-loan|term loan]]. On top of it many businesses carry a seasonal bulge, such as a nursery stocking up before spring. The bulge is what a seasonal [[line-of-credit|line of credit]] is for: borrow as inventory builds, repay as customers pay." },
-    { "t": "viz", "kind": "line", "title": "Example: a garden supply wholesaler's working capital need by month", "cap": "Example numbers. The flat part should be funded for the long term. Only the hump belongs on a seasonal line", "fmt": "usd", "zero": true, "xname": "Month",
-      "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-      "series": [
-       { "name": "Total need", "tone": "a", "vals": [400000, 420000, 480000, 560000, 640000, 700000, 660000, 560000, 470000, 420000, 400000, 400000] },
-       { "name": "Permanent level", "tone": "b", "vals": [400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000] }
-      ] },
-    { "t": "callout", "kind": "job", "h": "The clean-up test", "x": "A truly seasonal line returns to zero, or close to it, for a stretch each year. Many banks require this [[cleanup|clean-up period]], often 30 days in a row, though policy varies. A line that never comes down is funding permanent working capital, and the honest fix is usually a term loan or more equity." },
-    { "t": "h", "x": "What growth does" },
-    { "t": "p", "x": "Each new dollar of sales needs receivables and inventory before it brings in cash. Suppliers and accrued expenses cover part of that. What is left must come from the company or its lender. At the end of FY2025 Larkfield's receivables plus inventory, less payables and accruals, came to $1,237,466, or 13.9% of sales. So each added dollar of sales ties up about 14 cents." },
-    { "t": "calc", "title": "Cash that growth will tie up", "x": "Larkfield's FY2025 sales and its pace of growth that year",
-      "inputs": [
-       { "id": "sales", "label": "Sales last year", "v": 8900000, "fmt": "usd" },
-       { "id": "growth", "label": "Sales growth", "v": 0.17, "fmt": "pct0", "min": 0, "max": 0.4, "step": 0.01 },
-       { "id": "need", "label": "Net trading assets per dollar of sales", "v": 0.139, "fmt": "pct", "hint": "Receivables plus inventory, less payables and accruals, divided by sales" },
-       { "id": "kept", "label": "Profit kept in the business in a year", "v": 169630, "fmt": "usd", "hint": "FY2025 net income less distributions" }
+      "terms": ["current-liabilities", "accounts-payable", "accrued-expenses", "revolver", "cpltd", "long-term-debt", "subordinated-debt", "subordination", "off-balance-sheet"],
+      "quiz": [
+        { "q": "Term debt was $800,000 at the end of last year, with a current portion of $120,000. This year the company borrowed $200,000 of new term debt and paid only scheduled principal. What is term debt now?", "choices": ["$880,000", "$1,000,000", "$680,000", "$920,000"], "answer": 0, "why": "$800,000 less the $120,000 that came due, plus $200,000 of new notes, is $880,000. The $1,000,000 answer forgets that the current portion was paid." },
+        { "q": "A tax-basis balance sheet shows $1,500,000 of notes payable, all in long-term debt, and a current ratio (current assets divided by current liabilities) of 2.1. What is wrong with the ratio?", "choices": ["Nothing, because notes are long-term by nature", "It is understated, because the notes will be refinanced", "It is overstated, because principal due within a year belongs in current liabilities"], "answer": 2, "why": "Some of that $1,500,000 is due in the next twelve months. Moving it into current liabilities lowers the ratio. Notes are not long-term by nature: the part due soon is current." },
+        { "q": "An owner has lent the company $300,000 and there is no subordination agreement. How should a lender view it?", "choices": ["As a liability the owner could withdraw when cash gets tight", "As equity, because owners never repay themselves", "As a current asset"], "answer": 0, "why": "Without a signed agreement the owner is free to repay the loan at any time, ahead of the bank. Owners do repay themselves, most often when they sense trouble." },
+        { "q": "Interest expense was $90,000. Debt was $600,000 at the start of the year and $600,000 at the end. What does the implied 15% rate suggest?", "choices": ["The lender charges 15%", "Borrowing was much higher during the year, or some debt is missing from the page", "Interest was prepaid"], "answer": 1, "why": "Interest is earned on the balance through the year, not on two year-end snapshots. A rate far above the market points to debt you are not seeing. A true 15% rate is possible but should be the last guess." }
       ],
-      "outs": [
-       { "id": "added", "label": "Added sales", "f": "sales * growth", "fmt": "usd", "expect": 1513000 },
-       { "id": "tied", "label": "Working capital the growth needs", "f": "added * need", "fmt": "usd", "expect": 210307 },
-       { "label": "Shortfall to fund with debt", "f": "max(tied - kept, 0)", "fmt": "usd", "key": true, "expect": 40677 }
-      ] },
-    { "t": "p", "x": "At that pace the profit left after distributions does not cover the working capital the growth needs, before a dollar is spent on equipment. That is why Larkfield's line rose from {{opco.fy2023.line|usd}} to {{opco.fy2025.line|usd}} in two years of record profit." },
-    { "t": "list", "items": [
-      "Working capital falls when equipment is bought with cash or the line instead of a term loan",
-      "It falls when owners take out more than the company earns",
-      "It falls when long-term debt comes due and moves into current liabilities",
-      "It rises when profit is kept or when permanent needs are moved to term debt"
-     ] },
-    { "t": "callout", "kind": "key", "h": "Profitable growth still needs funding", "x": "Growth raises the permanent level of working capital. If the owners fund it with a line of credit, the line stops being seasonal. Ask how much of the line is a hump and how much has become the floor." }
-   ],
-   "terms": ["working-capital", "current-assets", "current-liabilities", "term-loan", "line-of-credit", "cleanup", "retained-earnings"],
-   "quiz": [
-    { "q": "Current assets are $1,200,000 and current liabilities are $900,000. The company then buys a $200,000 machine by drawing on its line of credit. What is working capital afterward?", "choices": ["$300,000", "$500,000", "$100,000"], "answer": 2, "why": "The line is a current liability, so current liabilities rise to $1,100,000 while current assets stay at $1,200,000. Working capital drops from $300,000 to $100,000. Funding a long-term asset with short-term debt always does this." },
-    { "q": "A wholesaler's line of credit has stayed between $600,000 and $750,000 every month for two years. What does that suggest?", "choices": ["The line is funding permanent working capital and may need a different structure", "The business is highly seasonal", "The borrower is under-using the line"], "answer": 0, "why": "A seasonal line swings between a peak and something near zero. A line that only moves between $600,000 and $750,000 has a permanent floor of about $600,000 that will not be repaid from the season." },
-    { "q": "Net trading assets run 15% of sales. Sales are expected to grow by $2,000,000 and the company keeps $180,000 of profit a year. About how much working capital must come from outside?", "choices": ["$300,000", "$120,000", "$0", "$180,000"], "answer": 1, "why": "The growth needs 15% of $2,000,000, or $300,000. Kept profit covers $180,000, leaving $120,000 to borrow. The $300,000 answer forgets the profit the company keeps." }
-   ],
-   "practice": "Using the case file, compute Larkfield's working capital at September 30, 2026 and compare it with December 31, 2025. Then list which current asset and current liability lines moved the most in those nine months, and say whether the line of credit or kept profit paid for the change."
-  },
-  {
-   "id": "m07-l6",
-   "big": "Equity can change in only a few ways. Start with last year's equity, add net income, subtract distributions, and you should land on this year's number. If you do not, something happened that nobody told you about.",
-   "blocks": [
-    { "t": "p", "x": "This is one of the cheapest tests in credit analysis and one of the most revealing. The income statement and the balance sheet are joined at equity. If the company earned a dollar and the owners did not take it, equity must be a dollar higher. Checking that link takes two minutes and catches statements that do not hang together." },
-    { "t": "viz", "kind": "formula", "title": "The equity bridge, Larkfield FY2025", "cap": "The result matches the balance sheet to the dollar",
-      "parts": [
-       { "h": "Beginning equity", "x": "December 31, 2024", "v": 1378307, "fmt": "usd", "tone": "c" },
-       { "h": "Net income", "x": "From the income statement", "v": 549630, "fmt": "usd", "op": "+", "tone": "a" },
-       { "h": "Distributions", "x": "Paid to the owners", "v": 380000, "fmt": "usd", "op": "-", "tone": "d" }
+      "practice": "From the case file, build a debt schedule for Larkfield at December 31, 2025 with four rows: line of credit, term debt due within a year, term debt due later and owner loans. Then show how term debt moved from the end of FY2023 to the end of FY2024, using the current portion at the end of FY2023 and new term debt of {{opco.uca2024.newTermDebt|usd}}."
+    },
+    {
+      "id": "m07-l4",
+      "big": "Equity is what is left for the owners after every debt is paid. Tangible net worth is the part a lender believes: equity less intangibles and less money owed by the owners.",
+      "blocks": [
+        { "t": "p", "x": "[[equity|Equity]] is not a pile of cash. It is a remainder: assets less liabilities. It measures how far the assets could shrink before creditors start losing money. A bank lends more easily when that cushion is thick and when the owners have left their own profits in it." },
+        { "t": "viz", "kind": "balance", "title": "Assets equal liabilities plus equity", "cap": "Larkfield at December 31, 2025. Equity funds 41% of the assets", "fmt": "usd",
+          "left": { "h": "Assets",
+            "items": [
+              { "h": "Current assets", "v": 2278089, "tone": "a" },
+              { "h": "Equipment, net", "v": 1385000, "tone": "b" },
+              { "h": "Due from owner", "v": 85000, "tone": "n" }
+            ] },
+          "right": { "h": "Liabilities and equity",
+            "items": [
+              { "h": "Current liabilities", "v": 1510152, "tone": "d" },
+              { "h": "Term debt due later", "v": 540000, "tone": "d" },
+              { "h": "Owner loans, subordinated", "v": 150000, "tone": "b" },
+              { "h": "Equity", "v": 1547937, "tone": "c" }
+            ] } },
+        { "t": "h", "x": "What is inside equity" },
+        { "t": "table", "head": ["Larkfield equity, December 31", "FY2023", "FY2024", "FY2025"], "fmt": "usd", "note": "Stock and paid-in capital are what the owners put in. They have not changed. All growth came from profit kept in the business.",
+          "rows": [
+            ["Stock", 50000, 50000, 50000],
+            ["Paid-in capital", 200000, 200000, 200000],
+            ["Retained earnings", 1098529, 1128307, 1297937],
+            { "cells": ["Total equity", 1348529, 1378307, 1547937], "total": true }
+          ] },
+        { "t": "p", "x": "Stock and paid-in capital record money the owners invested for their shares. [[retained-earnings|Retained earnings]] is a running total: every year's profit since the company began, less everything paid out to the owners. On Form 1120-S, capital stock is Schedule L line 22 and retained earnings is line 24. Payments to owners of a [[pass-through|pass-through company]] are called [[distributions]]. They are not an expense, so they never touch the income statement. They come straight out of equity." },
+        { "t": "p", "x": "Larkfield is an [[s-corporation|S corporation]]. The company pays almost no income tax, and the owners pay tax on its profit personally. So they must draw at least enough to cover that tax. What a lender watches is how much they take beyond it." },
+        { "t": "viz", "kind": "cols", "title": "Profit earned against profit taken out", "cap": "In FY2023 the owners took more than the company earned and equity fell. Since then they have left a growing share in the business", "fmt": "usd", "xname": "Year", "cats": ["FY2023", "FY2024", "FY2025"],
+          "series": [
+            { "name": "Net income", "tone": "a", "vals": [188529, 329778, 549630] },
+            { "name": "Distributions", "tone": "b", "vals": [250000, 300000, 380000] }
+          ] },
+        { "t": "h", "x": "Tangible net worth" },
+        { "t": "p", "x": "[[tangible-net-worth|Tangible net worth]] starts with book equity and removes the assets a lender cannot count on. Intangibles go first, because goodwill cannot be sold apart from the business. Amounts [[due-from-owner|due from owners]] and affiliates go next. Larkfield has no intangibles and {{opco.fy2025.dueFromOwner|usd}} due from an owner, so its tangible net worth is {{opco.fy2025.tnw|usd}}." },
+        { "t": "viz", "kind": "waterfall", "title": "From book equity to what the bank counts", "cap": "A company with goodwill would lose that too, before the first total", "fmt": "usd",
+          "items": [
+            { "label": "Book equity", "v": 1547937, "kind": "start" },
+            { "label": "Due from owner", "v": 85000, "kind": "sub" },
+            { "label": "Tangible net worth", "v": 1462937, "kind": "total" },
+            { "label": "Subordinated owner loans", "v": 150000, "kind": "add" },
+            { "label": "Effective tangible net worth", "v": 1612937, "kind": "total" }
+          ] },
+        { "t": "h3", "x": "Owner loans that act like equity" },
+        { "t": "p", "x": "The owners have lent Larkfield {{opco.fy2025.subDebt|usd}}. On the balance sheet it is a liability. If the owners sign a [[subordination|subordination agreement]] promising not to be repaid while the bank is owed, the money behaves like equity: it stays in the business and stands behind the bank. Many banks then add it to tangible net worth and take it out of liabilities when they measure [[leverage]]. The result is often called effective tangible net worth: {{opco.fy2025.effectiveTnw|usd}} for Larkfield." },
+        { "t": "callout", "kind": "rule", "h": "No signed agreement, no credit", "x": "Treat owner debt as equity only when the [[subordinated-debt|subordination]] is signed and in the file, and the loan agreement limits payments on it. Without that, it is debt that can leave on the worst possible day." },
+        { "t": "calc", "title": "Tangible net worth and what it does to leverage", "x": "Larkfield at December 31, 2025",
+          "inputs": [
+            { "id": "equity", "label": "Book equity", "v": 1547937, "fmt": "usd" },
+            { "id": "intang", "label": "Intangibles and goodwill", "v": 0, "fmt": "usd", "min": 0, "max": 500000, "step": 25000, "hint": "Larkfield has none. Slide up to see what goodwill would do" },
+            { "id": "owner", "label": "Due from owners and affiliates", "v": 85000, "fmt": "usd", "min": 0, "max": 300000, "step": 5000 },
+            { "id": "sub", "label": "Owner loans subordinated in writing", "v": 150000, "fmt": "usd" },
+            { "id": "liab", "label": "Total liabilities", "v": 2200152, "fmt": "usd" }
+          ],
+          "outs": [
+            { "id": "tnw", "label": "Tangible net worth", "f": "equity - intang - owner", "fmt": "usd", "expect": 1462937 },
+            { "id": "eff", "label": "Effective tangible net worth", "f": "tnw + sub", "fmt": "usd", "expect": 1612937 },
+            { "label": "Total liabilities to book equity", "f": "liab / equity", "fmt": "x", "expect": 1.42 },
+            { "label": "Liabilities to effective tangible net worth", "f": "(liab - sub) / eff", "fmt": "x", "key": true, "expect": 1.27 }
+          ] },
+        { "t": "viz", "kind": "line", "title": "Book equity and tangible net worth, FY2023 to FY2025", "cap": "The gap is the loan to an owner, which widened in FY2025", "fmt": "usd", "zero": true, "xname": "Year end", "x": ["FY2023", "FY2024", "FY2025"],
+          "series": [
+            { "name": "Book equity", "tone": "a", "vals": [1348529, 1378307, 1547937] },
+            { "name": "Tangible net worth", "tone": "b", "vals": [1288529, 1318307, 1462937] }
+          ] },
+        { "t": "callout", "kind": "watch", "h": "Equity is only as good as the assets", "x": "If receivables are stale or inventory is obsolete, the write-down comes straight out of equity. Do the asset work from lessons 1 and 2 first, then compute net worth. Negative equity means liabilities already exceed assets at book value." },
+        { "t": "steps",
+          "items": [
+            { "h": "Copy the equity section for three years", "x": "Note what the owners put in and what has been earned and kept." },
+            { "h": "Subtract intangibles", "x": "Goodwill, customer lists, capitalized costs with no resale value." },
+            { "h": "Subtract amounts due from owners and affiliates", "x": "The result is tangible net worth." },
+            { "h": "Add back owner loans only with a signed subordination", "x": "Say in your notes which version you are using." },
+            { "h": "Explain the change each year", "x": "It should equal net income less distributions. Lesson 6 shows how to check." }
+          ] }
       ],
-      "result": { "h": "Ending equity", "x": "December 31, 2025", "v": 1547937, "fmt": "usd" } },
-    { "t": "table", "head": ["Reconciliation", "FY2024", "FY2025"], "fmt": "usd",
-      "rows": [
-       ["Beginning equity", 1348529, 1378307],
-       ["Plus net income", 329778, 549630],
-       ["Less distributions", -300000, -380000],
-       { "cells": ["Expected ending equity", 1378307, 1547937], "total": true },
-       ["Ending equity on the balance sheet", 1378307, 1547937],
-       { "cells": ["Unexplained difference", 0, 0], "total": true }
+      "terms": ["equity", "retained-earnings", "distributions", "pass-through", "s-corporation", "tangible-net-worth", "due-from-owner", "subordination", "subordinated-debt", "leverage"],
+      "quiz": [
+        { "q": "Book equity is $900,000. The balance sheet includes $150,000 of goodwill and a $50,000 loan to the owner. The owner has also lent the company $100,000 under a signed subordination agreement. What is effective tangible net worth?", "choices": ["$700,000", "$1,000,000", "$600,000", "$800,000"], "answer": 3, "why": "$900,000 less $150,000 less $50,000 is tangible net worth of $700,000. Adding the $100,000 of subordinated owner debt gives $800,000. The $700,000 answer stops one step early." },
+        { "q": "An S corporation earned $400,000 and its owners took $380,000 in distributions. Their combined tax on that income is about $130,000. What is the fair reading?", "choices": ["Distributions are modest, since owners must pay tax", "Distributions do not matter, because they are not an expense", "The owners took about $250,000 beyond their taxes and left almost nothing in the company"], "answer": 2, "why": "Tax explains $130,000 of the draw. The other $250,000 was a choice, and only $20,000 stayed to build equity. Distributions are not an expense, but they drain the same cash and the same cushion." },
+        { "q": "Why does a lender subtract a loan to the owner from net worth?", "choices": ["The person who owes it also decides whether to collect it", "Accounting rules require it", "It earns no interest"], "answer": 0, "why": "Accounting rules let it stand as an asset. The lender removes it because collection depends on the owner choosing to pay the owner's own company, which rarely happens under stress." },
+        { "q": "Retained earnings fell during a profitable year. Which is the most likely cause?", "choices": ["Depreciation was high", "Distributions were larger than net income", "The company bought equipment"], "answer": 1, "why": "Retained earnings rise by net income and fall by distributions. Depreciation is already inside net income, and buying equipment swaps cash for another asset without touching equity." }
       ],
-      "note": "Both years tie. That is what a clean file looks like." },
-    { "t": "h", "x": "What else can move equity" },
-    { "t": "p", "x": "[[net-income|Net income]] and [[distributions]] explain most years. A few other events are legitimate, and each leaves a trail you can ask to see. Anything else is a difference to chase." },
-    { "t": "viz", "kind": "compare", "title": "Reasons equity changes", "cap": "The first two columns come with documents. The third does not",
-      "cols": [
-       { "h": "Raises equity", "x": "Ask where the money came from", "tone": "a", "items": ["Net income", "New money put in by the owners", "Stock sold to a new owner"] },
-       { "h": "Lowers equity", "x": "Ask where the money went", "tone": "d", "items": ["A net loss", "Distributions and dividends", "Stock bought back from an owner", "A correction of a prior year's error"] },
-       { "h": "Not a reason", "x": "Keep asking", "tone": "n", "items": ["A number entered to make the page balance", "A change the bookkeeper cannot explain", "Two statements from different sources"] }
-      ] },
-    { "t": "h", "x": "Finding the unexplained change" },
-    { "t": "p", "x": "Example: Harlow Supply reports beginning equity of $800,000, net income of $150,000 and distributions of $90,000. Ending equity should be $860,000. Its balance sheet shows $815,000. The missing $45,000 is not a rounding problem. Something reduced equity without passing through the income statement or the reported distributions." },
-    { "t": "viz", "kind": "waterfall", "title": "Example: Harlow Supply's equity does not reconcile", "cap": "Example numbers. The $45,000 has to be something, and the job is to find out what", "fmt": "usd",
-      "items": [
-       { "label": "Beginning equity", "v": 800000, "kind": "start" },
-       { "label": "Net income", "v": 150000, "kind": "add" },
-       { "label": "Reported distributions", "v": 90000, "kind": "sub" },
-       { "label": "Expected ending equity", "v": 860000, "kind": "total" },
-       { "label": "Unexplained", "v": 45000, "kind": "sub" },
-       { "label": "Equity on the balance sheet", "v": 815000, "kind": "total" }
-      ] },
-    { "t": "p", "x": "The usual causes of a shortfall, most common first: the owners took more than was reported, often personal expenses paid by the company and charged to equity. A prior year was corrected. An owner was bought out. Or the income statement came from the tax return and the balance sheet from the bookkeeping system. An unexplained increase deserves the same attention. It can mean money was put in, which is good news with a question attached: did the owner borrow it?" },
-    { "t": "calc", "title": "Reconcile it yourself", "x": "Larkfield FY2025. Change any input and see whether equity still ties",
-      "inputs": [
-       { "id": "begin", "label": "Beginning equity", "v": 1378307, "fmt": "usd" },
-       { "id": "ni", "label": "Net income", "v": 549630, "fmt": "usd" },
-       { "id": "dist", "label": "Distributions", "v": 380000, "fmt": "usd", "min": 0, "max": 600000, "step": 5000 },
-       { "id": "put", "label": "Money put in by owners", "v": 0, "fmt": "usd" },
-       { "id": "end", "label": "Ending equity on the balance sheet", "v": 1547937, "fmt": "usd" }
+      "practice": "Compute Larkfield's tangible net worth and effective tangible net worth at September 30, 2026 from the case file, starting from equity of {{opco.ytd2026.equity|usd}}. Check your answers against the case values. Then say what would happen to both numbers if the owner repaid the amount due to the company."
+    },
+    {
+      "id": "m07-l5",
+      "big": "Working capital is current assets less current liabilities: the part of short-term assets paid for with long-term money. A base level is always needed, a seasonal bulge comes and goes, and growth demands more of both.",
+      "blocks": [
+        { "t": "p", "x": "Subtract current liabilities from current assets and you get [[working-capital|working capital]]. It is a dollar amount, not a ratio. It tells you how much of the receivables and inventory the business has paid for with money that does not have to be repaid this year." },
+        { "t": "viz", "kind": "formula", "title": "Working capital, Larkfield at December 31, 2025", "cap": "A cushion of about a third of current assets",
+          "parts": [
+            { "h": "Current assets", "x": "Cash, receivables, inventory, prepaid items", "v": 2278089, "fmt": "usd", "tone": "a" },
+            { "h": "Current liabilities", "x": "Payables, accruals, the line, debt due this year", "v": 1510152, "fmt": "usd", "op": "-", "tone": "d" }
+          ],
+          "result": { "h": "Working capital", "x": "Current assets funded for the long term", "v": 767937, "fmt": "usd" } },
+        { "t": "p", "x": "You can reach the same number from the other end of the balance sheet. Larkfield's equity and long-term debt total $2,237,937. Its long-term assets used $1,470,000 of that. The $767,937 left over is funding current assets. This view shows what moves working capital: keeping profit or borrowing long-term raises it, and buying equipment with cash, paying distributions or losing money lowers it." },
+        { "t": "viz", "kind": "balance", "title": "Long-term money pays for more than the long-term assets", "cap": "The lower right box is taller than the lower left by $767,937. That overhang is working capital", "fmt": "usd",
+          "left": { "h": "Assets",
+            "items": [
+              { "h": "Current assets", "v": 2278089, "tone": "a" },
+              { "h": "Long-term assets", "x": "Equipment and the loan to an owner", "v": 1470000, "tone": "b" }
+            ] },
+          "right": { "h": "Funding",
+            "items": [
+              { "h": "Current liabilities", "v": 1510152, "tone": "d" },
+              { "h": "Long-term debt and equity", "x": "Money that stays more than a year", "v": 2237937, "tone": "c" }
+            ] } },
+        { "t": "table", "head": ["December 31", "FY2023", "FY2024", "FY2025"], "fmt": "usd", "note": "Sales rose 31% over these two years. Working capital rose 8%. The line of credit filled the gap.",
+          "rows": [
+            ["Current assets", 1712959, 1946715, 2278089],
+            ["Current liabilities", 1004430, 1258408, 1510152],
+            { "cells": ["Working capital", 708529, 688307, 767937], "total": true }
+          ] },
+        { "t": "h", "x": "Permanent and seasonal" },
+        { "t": "p", "x": "Every business carries a base of receivables and inventory all year. Single invoices get paid, but the total never reaches zero. That base is permanent working capital. It behaves like a long-term asset and is best funded with equity or a [[term-loan|term loan]]. On top of it many businesses carry a seasonal bulge, such as a nursery stocking up before spring. The bulge is what a seasonal [[line-of-credit|line of credit]] is for: borrow as inventory builds, repay as customers pay." },
+        { "t": "viz", "kind": "line", "title": "Example: a garden supply wholesaler's working capital need by month", "cap": "Example numbers. The flat part should be funded for the long term. Only the hump belongs on a seasonal line", "fmt": "usd", "zero": true, "xname": "Month", "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+          "series": [
+            { "name": "Total need", "tone": "a", "vals": [400000, 420000, 480000, 560000, 640000, 700000, 660000, 560000, 470000, 420000, 400000, 400000] },
+            { "name": "Permanent level", "tone": "b", "vals": [400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000, 400000] }
+          ] },
+        { "t": "callout", "kind": "job", "h": "The clean-up test", "x": "A truly seasonal line returns to zero, or close to it, for a stretch each year. Many banks require this [[cleanup|clean-up period]], often 30 days in a row, though policy varies. A line that never comes down is funding permanent working capital, and the honest fix is usually a term loan or more equity." },
+        { "t": "h", "x": "What growth does" },
+        { "t": "p", "x": "Each new dollar of sales needs receivables and inventory before it brings in cash. Suppliers and accrued expenses cover part of that. What is left must come from the company or its lender. At the end of FY2025 Larkfield's receivables plus inventory, less payables and accruals, came to $1,237,466, or 13.9% of sales. So each added dollar of sales ties up about 14 cents." },
+        { "t": "calc", "title": "Cash that growth will tie up", "x": "Larkfield's FY2025 sales and its pace of growth that year",
+          "inputs": [
+            { "id": "sales", "label": "Sales last year", "v": 8900000, "fmt": "usd" },
+            { "id": "growth", "label": "Sales growth", "v": 0.17, "fmt": "pct0", "min": 0, "max": 0.4, "step": 0.01 },
+            { "id": "need", "label": "Net trading assets per dollar of sales", "v": 0.139, "fmt": "pct", "hint": "Receivables plus inventory, less payables and accruals, divided by sales" },
+            { "id": "kept", "label": "Profit kept in the business in a year", "v": 169630, "fmt": "usd", "hint": "FY2025 net income less distributions" }
+          ],
+          "outs": [
+            { "id": "added", "label": "Added sales", "f": "sales * growth", "fmt": "usd", "expect": 1513000 },
+            { "id": "tied", "label": "Working capital the growth needs", "f": "added * need", "fmt": "usd", "expect": 210307 },
+            { "label": "Shortfall to fund with debt", "f": "max(tied - kept, 0)", "fmt": "usd", "key": true, "expect": 40677 }
+          ] },
+        { "t": "p", "x": "At that pace the profit left after distributions does not cover the working capital the growth needs, before a dollar is spent on equipment. That is why Larkfield's line rose from {{opco.fy2023.line|usd}} to {{opco.fy2025.line|usd}} in two years of record profit." },
+        { "t": "list", "items": ["Working capital falls when equipment is bought with cash or the line instead of a term loan", "It falls when owners take out more than the company earns", "It falls when long-term debt comes due and moves into current liabilities", "It rises when profit is kept or when permanent needs are moved to term debt"] },
+        { "t": "callout", "kind": "key", "h": "Profitable growth still needs funding", "x": "Growth raises the permanent level of working capital. If the owners fund it with a line of credit, the line stops being seasonal. Ask how much of the line is a hump and how much has become the floor." }
       ],
-      "outs": [
-       { "id": "expected", "label": "Expected ending equity", "f": "begin + ni - dist + put", "fmt": "usd", "expect": 1547937 },
-       { "label": "Unexplained difference", "f": "abs(end - expected)", "fmt": "usd", "key": true, "expect": 0, "test": { "op": "<=", "v": 1, "pass": "Equity reconciles", "fail": "Find the difference before you go on" } }
-      ] },
-    { "t": "h", "x": "The tax return version" },
-    { "t": "p", "x": "A business tax return carries its own reconciliation. On [[form-1120s|Form 1120-S]] it is [[schedule-m2|Schedule M-2]]. Column (a) tracks the accumulated adjustments account: income already taxed to the owners and not yet paid out to them. It starts with last year's balance, adds this year's income, subtracts losses and distributions, and ends with a new balance. Use it together with [[schedule-l|Schedule L]], which shows retained earnings at the start and end of the year on line 24, and [[schedule-m1|Schedule M-1]], whose line 1 is net income per books." },
-    { "t": "viz", "kind": "anatomy", "doc": "Form 1120-S, Schedule M-2", "sub": "Column (a), accumulated adjustments account, tax year 2025. Only the distributions amount is from the case", "fmt": "usd",
-      "rows": [
-       { "label": "Balance at beginning of tax year", "note": "Should equal the ending balance on last year's return" },
-       { "label": "Ordinary income from page 1", "note": "Taxable income, which can differ from book net income" },
-       { "label": "Other additions and reductions", "note": "Items such as interest income and nondeductible expenses" },
-       { "line": "7", "label": "Distributions", "v": 380000, "note": "Carry this into your reconciliation. It should agree with Schedule K line 16d", "hl": true },
-       { "line": "8", "label": "Balance at end of tax year", "note": "Often differs from retained earnings on Schedule L line 24" }
-      ], "title": "Where distributions appear on an S corporation return", "cap": "Line 7 is the number you came for" },
-    { "t": "callout", "kind": "watch", "h": "Schedule M-2 is a tax account, not book equity", "x": "The accumulated adjustments account follows taxable income. It can differ from book retained earnings for sound reasons, such as faster tax depreciation or profits from years before the company became an S corporation. Use Schedule M-2 to find distributions and to see whether the return agrees with itself. Reconcile book equity from Schedule L." },
-    { "t": "p", "x": "A partnership return, [[form-1065|Form 1065]], has a Schedule M-2 as well. There it analyzes the partners' capital accounts, and item L of each [[k-1|Schedule K-1]] shows one partner's beginning capital, contributions, share of income, withdrawals and ending capital. Very small entities may leave some schedules blank. An S corporation with receipts and assets both under $250,000 need not complete Schedules L and M-1." },
-    { "t": "steps", "items": [
-      { "h": "Line up two balance sheets and the income statement between them", "x": "All three must come from the same source and the same basis of accounting." },
-      { "h": "Compute expected ending equity", "x": "Beginning equity plus net income less distributions." },
-      { "h": "Compare it with the balance sheet", "x": "A difference of a few dollars is rounding. Anything more is a question." },
-      { "h": "Ask in this order", "x": "Distributions, money put in, corrections of prior years, changes in ownership." },
-      { "h": "Write the answer in the file", "x": "The next analyst will find the same difference and should not have to ask again." }
-     ] }
-   ],
-   "terms": ["equity", "net-income", "distributions", "retained-earnings", "schedule-m2", "schedule-l", "schedule-m1", "form-1120s", "form-1065", "k-1"],
-   "quiz": [
-    { "q": "Beginning equity was $620,000. Net income was $95,000 and distributions were $40,000. The balance sheet shows ending equity of $700,000. What is the unexplained difference?", "choices": ["Nothing, it ties", "$25,000 more than expected", "$25,000 less than expected", "$55,000 more than expected"], "answer": 1, "why": "Expected equity is $620,000 plus $95,000 less $40,000, or $675,000. The balance sheet is $25,000 higher. The $55,000 answer adds only net income and forgets distributions." },
-    { "q": "Ending equity is $60,000 lower than the reconciliation predicts. The owner says nothing unusual happened. Which document tests that most directly?", "choices": ["The receivables aging", "The equipment appraisal", "The distributions reported on Schedule K and Schedule M-2 of the tax return"], "answer": 2, "why": "The most common cause of a shortfall is distributions larger than the owner reported. The return states them on Schedule K line 16d and Schedule M-2 line 7. An aging or an appraisal tests asset values, not what left through equity." },
-    { "q": "Equity rose $200,000 more than net income less distributions explains. What is the best first question?", "choices": ["Did the owners put money in, and where did it come from", "Was depreciation understated", "Did sales grow"], "answer": 0, "why": "Money put in by owners raises equity outside the income statement. The source matters: if the owner borrowed it personally, that debt belongs in your view of the guarantor. Depreciation is already inside net income." },
-    { "q": "On an S corporation return the Schedule M-2 ending balance is $400,000 and Schedule L retained earnings is $520,000. What should you conclude?", "choices": ["The return is wrong", "The two track different things, so reconcile book equity from Schedule L and use M-2 for distributions", "Retained earnings must be restated to $400,000"], "answer": 1, "why": "The accumulated adjustments account is a tax measure and often differs from book retained earnings. A gap alone is not an error. It becomes a question only if neither schedule reconciles from year to year." }
-   ],
-   "practice": "Reconcile Larkfield's equity for the nine months to September 30, 2026. Start with equity at December 31, 2025, add nine-month net income of {{opco.ytd2026.netIncome|usd}} and subtract distributions of {{opco.ytd2026.distributions|usd}}. Does the result match equity on the September 30 balance sheet in the case file?",
-   "deeper": [
-    { "label": "IRS forms and instructions", "url": "https://www.irs.gov/forms-pubs/", "x": "Open About Form 1120-S for the form and its instructions, including Schedules L, M-1 and M-2" }
-   ]
-  }
- ]
+      "terms": ["working-capital", "current-assets", "current-liabilities", "term-loan", "line-of-credit", "cleanup", "retained-earnings"],
+      "quiz": [
+        { "q": "Current assets are $1,200,000 and current liabilities are $900,000. The company then buys a $200,000 machine by drawing on its line of credit. What is working capital afterward?", "choices": ["$300,000", "$500,000", "$100,000"], "answer": 2, "why": "The line is a current liability, so current liabilities rise to $1,100,000 while current assets stay at $1,200,000. Working capital drops from $300,000 to $100,000. Funding a long-term asset with short-term debt always does this." },
+        { "q": "A wholesaler's line of credit has stayed between $600,000 and $750,000 every month for two years. What does that suggest?", "choices": ["The line is funding permanent working capital and may need a different structure", "The business is highly seasonal", "The borrower is under-using the line"], "answer": 0, "why": "A seasonal line swings between a peak and something near zero. A line that only moves between $600,000 and $750,000 has a permanent floor of about $600,000 that will not be repaid from the season." },
+        { "q": "Net trading assets run 15% of sales. Sales are expected to grow by $2,000,000 and the company keeps $180,000 of profit a year. About how much working capital must come from outside?", "choices": ["$300,000", "$120,000", "$0", "$180,000"], "answer": 1, "why": "The growth needs 15% of $2,000,000, or $300,000. Kept profit covers $180,000, leaving $120,000 to borrow. The $300,000 answer forgets the profit the company keeps." }
+      ],
+      "practice": "Using the case file, compute Larkfield's working capital at September 30, 2026 and compare it with December 31, 2025. Then list which current asset and current liability lines moved the most in those nine months, and say whether the line of credit or kept profit paid for the change."
+    },
+    {
+      "id": "m07-l6",
+      "big": "Equity can change in only a few ways. Start with last year's equity, add net income, subtract distributions, and you should land on this year's number. If you do not, something happened that nobody told you about.",
+      "blocks": [
+        { "t": "p", "x": "This is one of the cheapest tests in credit analysis and one of the most revealing. The income statement and the balance sheet are joined at equity. If the company earned a dollar and the owners did not take it, equity must be a dollar higher. Checking that link takes two minutes and catches statements that do not hang together." },
+        { "t": "viz", "kind": "formula", "title": "The equity bridge, Larkfield FY2025", "cap": "The result matches the balance sheet to the dollar",
+          "parts": [
+            { "h": "Beginning equity", "x": "December 31, 2024", "v": 1378307, "fmt": "usd", "tone": "c" },
+            { "h": "Net income", "x": "From the income statement", "v": 549630, "fmt": "usd", "op": "+", "tone": "a" },
+            { "h": "Distributions", "x": "Paid to the owners", "v": 380000, "fmt": "usd", "op": "-", "tone": "d" }
+          ],
+          "result": { "h": "Ending equity", "x": "December 31, 2025", "v": 1547937, "fmt": "usd" } },
+        { "t": "table", "head": ["Reconciliation", "FY2024", "FY2025"], "fmt": "usd", "note": "Both years tie. That is what a clean file looks like.",
+          "rows": [
+            ["Beginning equity", 1348529, 1378307],
+            ["Plus net income", 329778, 549630],
+            ["Less distributions", -300000, -380000],
+            { "cells": ["Expected ending equity", 1378307, 1547937], "total": true },
+            ["Ending equity on the balance sheet", 1378307, 1547937],
+            { "cells": ["Unexplained difference", 0, 0], "total": true }
+          ] },
+        { "t": "h", "x": "What else can move equity" },
+        { "t": "p", "x": "[[net-income|Net income]] and [[distributions]] explain most years. A few other events are legitimate, and each leaves a trail you can ask to see. Anything else is a difference to chase." },
+        { "t": "viz", "kind": "compare", "title": "Reasons equity changes", "cap": "The first two columns come with documents. The third does not",
+          "cols": [
+            { "h": "Raises equity", "x": "Ask where the money came from", "tone": "a", "items": ["Net income", "New money put in by the owners", "Stock sold to a new owner"] },
+            { "h": "Lowers equity", "x": "Ask where the money went", "tone": "d", "items": ["A net loss", "Distributions and dividends", "Stock bought back from an owner", "A correction of a prior year's error"] },
+            { "h": "Not a reason", "x": "Keep asking", "tone": "n", "items": ["A number entered to make the page balance", "A change the bookkeeper cannot explain", "Two statements from different sources"] }
+          ] },
+        { "t": "h", "x": "Finding the unexplained change" },
+        { "t": "p", "x": "Example: Harlow Supply reports beginning equity of $800,000, net income of $150,000 and distributions of $90,000. Ending equity should be $860,000. Its balance sheet shows $815,000. The missing $45,000 is not a rounding problem. Something reduced equity without passing through the income statement or the reported distributions." },
+        { "t": "viz", "kind": "waterfall", "title": "Example: Harlow Supply's equity does not reconcile", "cap": "Example numbers. The $45,000 has to be something, and the job is to find out what", "fmt": "usd",
+          "items": [
+            { "label": "Beginning equity", "v": 800000, "kind": "start" },
+            { "label": "Net income", "v": 150000, "kind": "add" },
+            { "label": "Reported distributions", "v": 90000, "kind": "sub" },
+            { "label": "Expected ending equity", "v": 860000, "kind": "total" },
+            { "label": "Unexplained", "v": 45000, "kind": "sub" },
+            { "label": "Equity on the balance sheet", "v": 815000, "kind": "total" }
+          ] },
+        { "t": "p", "x": "The usual causes of a shortfall, most common first: the owners took more than was reported, often personal expenses paid by the company and charged to equity. A prior year was corrected. An owner was bought out. Or the income statement came from the tax return and the balance sheet from the bookkeeping system. An unexplained increase deserves the same attention. It can mean money was put in, which is good news with a question attached: did the owner borrow it?" },
+        { "t": "calc", "title": "Reconcile it yourself", "x": "Larkfield FY2025. Change any input and see whether equity still ties",
+          "inputs": [
+            { "id": "begin", "label": "Beginning equity", "v": 1378307, "fmt": "usd" },
+            { "id": "ni", "label": "Net income", "v": 549630, "fmt": "usd" },
+            { "id": "dist", "label": "Distributions", "v": 380000, "fmt": "usd", "min": 0, "max": 600000, "step": 5000 },
+            { "id": "put", "label": "Money put in by owners", "v": 0, "fmt": "usd" },
+            { "id": "end", "label": "Ending equity on the balance sheet", "v": 1547937, "fmt": "usd" }
+          ],
+          "outs": [
+            { "id": "expected", "label": "Expected ending equity", "f": "begin + ni - dist + put", "fmt": "usd", "expect": 1547937 },
+            { "label": "Unexplained difference", "f": "abs(end - expected)", "fmt": "usd", "key": true, "expect": 0,
+              "test": { "op": "<=", "v": 1, "pass": "Equity reconciles", "fail": "Find the difference before you go on" } }
+          ] },
+        { "t": "h", "x": "The tax return version" },
+        { "t": "p", "x": "A business tax return carries its own reconciliation. On [[form-1120s|Form 1120-S]] it is [[schedule-m2|Schedule M-2]]. Column (a) tracks the accumulated adjustments account: income already taxed to the owners and not yet paid out to them. It starts with last year's balance, adds this year's income, subtracts losses and distributions, and ends with a new balance. Use it together with [[schedule-l|Schedule L]], which shows retained earnings at the start and end of the year on line 24, and [[schedule-m1|Schedule M-1]], whose line 1 is net income per books." },
+        { "t": "viz", "kind": "anatomy", "doc": "Form 1120-S, Schedule M-2", "sub": "Column (a), accumulated adjustments account, tax year 2025. Only the distributions amount is from the case", "fmt": "usd", "title": "Where distributions appear on an S corporation return", "cap": "Line 7 is the number you came for",
+          "rows": [
+            { "label": "Balance at beginning of tax year", "note": "Should equal the ending balance on last year's return" },
+            { "label": "Ordinary income from page 1", "note": "Taxable income, which can differ from book net income" },
+            { "label": "Other additions and reductions", "note": "Items such as interest income and nondeductible expenses" },
+            { "line": "7", "label": "Distributions", "v": 380000, "note": "Carry this into your reconciliation. It should agree with Schedule K line 16d", "hl": true },
+            { "line": "8", "label": "Balance at end of tax year", "note": "Often differs from retained earnings on Schedule L line 24" }
+          ] },
+        { "t": "callout", "kind": "watch", "h": "Schedule M-2 is a tax account, not book equity", "x": "The accumulated adjustments account follows taxable income. It can differ from book retained earnings for sound reasons, such as faster tax depreciation or profits from years before the company became an S corporation. Use Schedule M-2 to find distributions and to see whether the return agrees with itself. Reconcile book equity from Schedule L." },
+        { "t": "p", "x": "A partnership return, [[form-1065|Form 1065]], has a Schedule M-2 as well. There it analyzes the partners' capital accounts, and item L of each [[k-1|Schedule K-1]] shows one partner's beginning capital, contributions, share of income, withdrawals and ending capital. Very small entities may leave some schedules blank. An S corporation with receipts and assets both under $250,000 need not complete Schedules L and M-1." },
+        { "t": "steps",
+          "items": [
+            { "h": "Line up two balance sheets and the income statement between them", "x": "All three must come from the same source and the same basis of accounting." },
+            { "h": "Compute expected ending equity", "x": "Beginning equity plus net income less distributions." },
+            { "h": "Compare it with the balance sheet", "x": "A difference of a few dollars is rounding. Anything more is a question." },
+            { "h": "Ask in this order", "x": "Distributions, money put in, corrections of prior years, changes in ownership." },
+            { "h": "Write the answer in the file", "x": "The next analyst will find the same difference and should not have to ask again." }
+          ] }
+      ],
+      "terms": ["equity", "net-income", "distributions", "retained-earnings", "schedule-m2", "schedule-l", "schedule-m1", "form-1120s", "form-1065", "k-1"],
+      "quiz": [
+        { "q": "Beginning equity was $620,000. Net income was $95,000 and distributions were $40,000. The balance sheet shows ending equity of $700,000. What is the unexplained difference?", "choices": ["Nothing, it ties", "$25,000 less than expected", "$25,000 more than expected", "$55,000 more than expected"], "answer": 2, "why": "Expected equity is $620,000 plus $95,000 less $40,000, or $675,000. The balance sheet is $25,000 higher. The $55,000 answer is the expected change in equity (net income less distributions), not the gap between expected and reported equity." },
+        { "q": "Ending equity is $60,000 lower than the reconciliation predicts. The owner says nothing unusual happened. Which document tests that most directly?", "choices": ["The receivables aging", "The equipment appraisal", "The distributions reported on Schedule K and Schedule M-2 of the tax return"], "answer": 2, "why": "The most common cause of a shortfall is distributions larger than the owner reported. The return states them on Schedule K line 16d and Schedule M-2 line 7. An aging or an appraisal tests asset values, not what left through equity." },
+        { "q": "Equity rose $200,000 more than net income less distributions explains. What is the best first question?", "choices": ["Did the owners put money in, and where did it come from", "Was depreciation understated", "Did sales grow"], "answer": 0, "why": "Money put in by owners raises equity outside the income statement. The source matters: if the owner borrowed it personally, that debt belongs in your view of the guarantor. Depreciation is already inside net income." },
+        { "q": "On an S corporation return the Schedule M-2 ending balance is $400,000 and Schedule L retained earnings is $520,000. What should you conclude?", "choices": ["The return is wrong", "The two track different things, so reconcile book equity from Schedule L and use M-2 for distributions", "Retained earnings must be restated to $400,000"], "answer": 1, "why": "The accumulated adjustments account is a tax measure and often differs from book retained earnings. A gap alone is not an error. It becomes a question when either schedule fails to roll forward from last year's ending balance." }
+      ],
+      "practice": "Reconcile Larkfield's equity for the nine months to September 30, 2026. Start with equity at December 31, 2025, add nine-month net income of {{opco.ytd2026.netIncome|usd}} and subtract distributions of {{opco.ytd2026.distributions|usd}}. Does the result match equity on the September 30 balance sheet in the case file?",
+      "deeper": [
+        { "label": "IRS forms and instructions", "url": "https://www.irs.gov/forms-pubs/", "x": "Open About Form 1120-S for the form and its instructions, including Schedules L, M-1 and M-2" }
+      ]
+    }
+  ]
 }

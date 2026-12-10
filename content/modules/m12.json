@@ -18,7 +18,7 @@
     { "t": "viz", "kind": "graph", "title": "Where Larkfield Packaging's money went in FY2025", "cap": "The company sent $1,008,000 to its owners and to the building company they own",
       "nodes": [
        { "id": "dana", "h": "Dana Whitlock", "x": "60% owner. Pay of $220,000, distributions of $228,000 and $42,000", "col": 2, "row": 1, "tone": "c" },
-       { "id": "op", "h": "Larkfield Packaging", "x": "The operating company. EBITDA of $897,000", "col": 1, "row": 2, "tone": "a" },
+       { "id": "op", "h": "Larkfield Packaging", "x": "The operating company. [[ebitda|EBITDA]] of $897,000", "col": 1, "row": 2, "tone": "a" },
        { "id": "pr", "h": "Larkfield Industrial Holdings", "x": "Owns the plant and collects the rent", "col": 3, "row": 2, "tone": "b" },
        { "id": "luis", "h": "Luis Serrano", "x": "40% owner. Pay of $180,000, distributions of $152,000 and $28,000", "col": 2, "row": 3, "tone": "c" }
       ],
@@ -63,7 +63,7 @@
     { "t": "callout", "kind": "law", "h": "One program that writes it down", "x": "For a standard [[sba-7a|SBA 7(a) loan]], as of December 2026, the program rules ask for coverage of at least 1.15 for the business and at least 1 to 1 on a global basis. Bank policies for ordinary loans vary. Many set a global minimum somewhere between 1.10x and 1.25x." },
     { "t": "callout", "kind": "job", "h": "What the analyst asks for", "x": "Three years of returns for every company the owners control, three years of personal returns, and a current [[pfs|personal financial statement]] from each guarantor. The most common hole in a global analysis is a side company whose returns nobody requested. Ask each owner what else they own before you ask for documents." }
    ],
-   "terms": ["global-cash-flow", "distributions", "s-corporation", "pass-through", "living-expenses", "guaranty", "credit-policy", "pfs"],
+   "terms": ["global-cash-flow", "distributions", "s-corporation", "pass-through", "living-expenses", "guaranty", "credit-policy", "pfs", "ebitda"],
    "quiz": [
     { "q": "An owner earns $150,000 in wages. Her income taxes, including tax on her company's profit, are $70,000. Living costs are $80,000 and personal debt payments are $30,000. How much must the company distribute for her household to break even?", "choices": ["Nothing, her wages cover it", "$30,000", "$70,000", "$100,000"], "answer": 1, "why": "$150,000 less $70,000, $80,000 and $30,000 leaves her $30,000 short, so that much must come out of the company. The $70,000 answer assumes the company only has to cover her taxes, but wages already pay part of them." },
     { "q": "A manufacturer shows coverage of 1.60x on its own. Its sole owner also owns a restaurant that has lost $200,000 a year for three years. What does a global view add?", "choices": ["Nothing, because the restaurant is not the borrower", "It raises coverage, because two businesses earn more than one", "It shows cash leaving the manufacturer through the owner to cover the restaurant's losses"], "answer": 2, "why": "The owner is the pipe between the two companies. Losses in one are funded with cash from the other, usually as distributions. The first answer is the mistake a business-only analysis makes." },
@@ -81,10 +81,10 @@
    "big": "Before any arithmetic, draw the map: every borrower, every guarantor, every company they own, who owns how much, and who owes what. The map decides what goes into the global number and at what share.",
    "blocks": [
     { "t": "p", "x": "A global cash flow is only as good as its list of who is in it. Leave out a company and you leave out its debt. So the first step uses almost no numbers. You draw a map of the relationship: the people, the companies, the ownership shares and the loans." },
-    { "t": "viz", "kind": "graph", "title": "The Larkfield relationship", "cap": "Solid arrows are ownership. Dashed arrows are promises to pay the bank after closing",
+    { "t": "viz", "kind": "graph", "title": "The Larkfield relationship", "cap": "Solid arrows are ownership. Dashed arrows are promises to pay the bank after closing. Home and car loans are left off to keep it readable",
       "nodes": [
        { "id": "dana", "h": "Dana Whitlock", "x": "Guarantor. Owns 60% of each company", "col": 2, "row": 1, "tone": "c" },
-       { "id": "op", "h": "Larkfield Packaging, Inc.", "x": "Borrower. An S corporation that makes boxes", "col": 1, "row": 2, "tone": "a" },
+       { "id": "op", "h": "Larkfield Packaging, Inc.", "x": "Borrower. An S corporation that makes boxes. Still owes $581,000 on existing equipment notes", "col": 1, "row": 2, "tone": "a" },
        { "id": "bank", "h": "The bank", "x": "Line $750,000, equipment loan $480,000, real estate loan $1,600,000", "col": 2, "row": 2, "tone": "d" },
        { "id": "pr", "h": "Larkfield Industrial Holdings, LLC", "x": "Borrower. Owns the plant", "col": 3, "row": 2, "tone": "b" },
        { "id": "luis", "h": "Luis Serrano", "x": "Guarantor. Owns 40% of each company", "col": 2, "row": 3, "tone": "c" },
@@ -101,7 +101,7 @@
        { "from": "dana", "to": "bank", "label": "Guarantees all", "dash": true },
        { "from": "luis", "to": "bank", "label": "Guarantees all", "dash": true }
       ] },
-    { "t": "p", "x": "Write the ownership share on every arrow. Dana holds 60% and Luis 40% of both companies. You confirm that from the K-1s, which state each owner's share of profit, loss and capital. The shares matter twice. They tell you who controls a company, and they tell you how much of its cash a given guarantor can claim. Together these two own 100%, so no cash leaks to an outside owner." },
+    { "t": "p", "x": "Write the ownership share on every arrow. Dana holds 60% and Luis 40% of both companies. You confirm that from each company's [[k-1|Schedule K-1]] forms, which give each owner's percentage of the company for the year. The shares matter twice. They tell you who controls a company, and they tell you how much of its cash a given guarantor can claim. Together these two own 100%, so no cash leaks to an outside owner." },
     { "t": "p", "x": "Every box on a map like this plays one of four roles. The role decides how the box enters the arithmetic." },
     { "t": "viz", "kind": "compare", "title": "Four roles a box can play", "cap": "A person or company can hold more than one role. Each Larkfield company is a borrower and also the other's affiliate",
       "cols": [
@@ -111,10 +111,10 @@
        { "h": "Outside holding", "x": "Something an owner holds on the side", "tone": "n", "items": ["Comes in through the owner's personal cash flow", "A rental, a minority stake, a partnership interest", "Luis's rental house"] }
       ] },
     { "t": "h", "x": "Operating company and property company" },
-    { "t": "p", "x": "The Larkfield pair is the most common structure in small business lending. One company runs the business. A second, owned by the same people, holds the real estate and rents it to the first. Bankers call this an [[opco-propco|operating company and property company]] pair. The property company has one tenant, and that tenant is its sister. Its rent is only as good as the box business. So the real estate loan cannot be judged on the lease alone, and both companies come into the global together." },
+    { "t": "p", "x": "The Larkfield pair is a common structure in small business lending. One company runs the business. A second, owned by the same people, holds the real estate and rents it to the first. Bankers call this an [[opco-propco|operating company and property company]] pair. The property company has one tenant, and that tenant is its sister. Its rent is only as good as the box business. So the real estate loan cannot be judged on the lease alone, and both companies come into the global together." },
     { "t": "h", "x": "Which entities come in, and at what share" },
     { "t": "viz", "kind": "tree", "title": "Deciding how another company enters the global", "cap": "Control decides. An owner who cannot order a distribution cannot be counted on to receive one",
-      "root": { "h": "An owner holds part of another company", "x": "Start with the K-1 and the ownership documents",
+      "root": { "h": "An owner is tied to another company", "x": "Start with the K-1, the ownership documents and any guaranty signed",
        "kids": [
         { "edge": "The guarantors control it", "h": "Bring the company in", "x": "Its cash flow and its debt service, at the guarantors' combined share", "tone": "a",
           "kids": [
@@ -126,7 +126,7 @@
        ] } },
     { "t": "callout", "kind": "rule", "h": "Share of cash, share of debt", "x": "A common practice: when the guarantors together control a company, bring in its cash flow and debt service at their combined ownership share. Dana and Luis hold 100% of both Larkfield companies, so both come in whole. For a minority stake, count only distributions actually received. Policy varies by bank. Write down the rule you used, and use the same share for the cash and the debt unless a [[guaranty]] makes the owner liable for more." },
     { "t": "h", "x": "Finding the boxes nobody mentioned" },
-    { "t": "p", "x": "Borrowers rarely hide companies on purpose. They forget them, or assume a small one does not matter. The documents remember. Page two of [[schedule-e|Schedule E]] on the personal return lists every partnership and S corporation that sent the owner a [[k-1|Schedule K-1]]." },
+    { "t": "p", "x": "Borrowers rarely hide companies on purpose. They forget them, or assume a small one does not matter. The documents remember. Page two of [[schedule-e|Schedule E]] on the personal return lists every partnership and S corporation that sent the owner a Schedule K-1." },
     { "t": "viz", "kind": "anatomy", "title": "Each row on this page is a company that belongs on the map", "cap": "Two rows, two companies. The amounts are shares of profit, not payments",
       "doc": "Schedule E (Form 1040), page 2", "sub": "Luis Serrano, tax year 2025", "fmt": "usd",
       "rows": [
@@ -222,12 +222,12 @@
        { "label": "Rent added back and property income counted", "v": 2.18, "tone": "d" },
        { "label": "Officer pay added back and wages counted", "v": 2.46, "tone": "d" },
        { "label": "Distributions added on top", "v": 2.54, "tone": "d" },
-       { "label": "K-1 income added on top", "v": 2.82, "tone": "d" }
+       { "label": "K-1 income of both companies added on top", "v": 2.82, "tone": "d" }
       ] },
     { "t": "calc", "title": "Watch a double count happen", "x": "The Larkfield global, with a slider for cash counted a second time",
       "inputs": [
        { "id": "cash", "label": "Cash available, counted once", "v": 1110230, "fmt": "usd" },
-       { "id": "again", "label": "Cash counted a second time", "v": 0, "fmt": "usd", "min": 0, "max": 650000, "step": 1000, "hint": "Try $450,000, the distributions of both companies, or $228,000, the rent" },
+       { "id": "again", "label": "Cash counted a second time", "v": 0, "fmt": "usd", "min": 0, "max": 650000, "step": 1000, "hint": "Try $450,000, the distributions of both companies, $228,000, the rent, or $627,000, the K-1 income of both companies" },
        { "id": "ds", "label": "Total debt service", "v": 615081, "fmt": "usd" }
       ],
       "outs": [
@@ -392,10 +392,10 @@
       ] },
     { "t": "h", "x": "Guarantees of other loans" },
     { "t": "p", "x": "Start with the case. Dana and Luis each guarantee the whole request, {{request.total|usd}}. On paper that dwarfs Dana's [[adjusted-net-worth|adjusted net worth]] of {{owners.dana.pfs.adjustedNetWorth|usd}}. But those three loans are already in the global at their full payments, so they are not extra. The contingent debts that change the answer sit outside the map: a guaranty of a relative's business loan, a co-signed student loan, a guaranty given to a partnership in which the owner holds a small piece." },
-    { "t": "p", "x": "You find them in four places: the contingent liabilities section of the [[pfs|personal financial statement]], the notes to any statements a CPA prepared, the [[credit-report|credit report]], and the owner's own answer when asked. For each one, record the borrower, the lender, the balance, the yearly payment, and whether that borrower is paying from its own cash flow." },
+    { "t": "p", "x": "You find them in four places: the contingent liabilities section of the [[pfs|personal financial statement]], the notes to any statements an outside accountant prepared, the [[credit-report|credit report]], and the owner's own answer when asked. For each one, record the borrower, the lender, the balance, the yearly payment, and whether that borrower is paying from its own cash flow." },
     { "t": "callout", "kind": "job", "h": "Ask it out loud", "x": "The question is simple: have you guaranteed or co-signed any debt that is not on this statement? Owners often leave guarantees off because they do not think of them as debts. Ask at the first meeting and note the answer in the file." },
     { "t": "h", "x": "Partial ownership" },
-    { "t": "p", "x": "Example. Suppose Luis also owned 25% of a partnership that holds a small warehouse. It earns $130,000 of net operating income and pays $102,000 a year on a $1,200,000 loan. Luis does not control it, and he signed the guaranty. How much comes into the global? You can leave it out and list the debt as contingent, bring in his quarter of both the income and the payments, or bring in his quarter of the income against all of the payments. The three answers are far apart." },
+    { "t": "p", "x": "Example. Suppose Luis also owned 25% of a partnership that holds a small warehouse. It earns $130,000 of net operating income, pays $102,000 a year on a $1,200,000 loan and distributes nothing. Luis does not control it, but he signed the guaranty. By the rule in lesson 2 he receives no cash, so nothing comes in and the debt is listed as contingent. Because he signed, some banks count his quarter of both the income and the payments. The most cautious count his quarter of the income against all of the payments." },
     { "t": "viz", "kind": "bars", "title": "Example: one 25% stake, three treatments", "fmt": "x", "cap": "A quarter of the income against all of the debt is the cautious view. It costs 0.22x",
       "ref": { "v": 1.25, "label": "A common minimum" },
       "items": [
@@ -411,7 +411,7 @@
     { "t": "table", "head": ["Larkfield stress", "Cash available", "Debt service", "Coverage"], "fmt": "usd",
       "rows": [
        ["As built", 1110230, 615081, "1.81x"],
-       ["EBITDA down 20%", 930830, 615081, "1.51x"],
+       ["[[ebitda|EBITDA]] down 20%", 930830, 615081, "1.51x"],
        ["Rates up 2 points on the line and the real estate loan", 1110230, 655505, "1.69x"],
        ["Both together", 930830, 655505, "1.42x"],
        ["Spouse's pay of $72,000 stops", 1038230, 615081, "1.69x"]
@@ -440,7 +440,7 @@
       ] },
     { "t": "callout", "kind": "key", "h": "What to write down", "x": "Give the base ratio, the stress you chose, why it is plausible for this borrower, and the result. For Larkfield: a 20% fall in EBITDA takes global coverage from 1.81x to 1.51x, and it would take a fall of about 38% to reach 1.25x. List every contingent debt beside it, even the ones you decided not to count." }
    ],
-   "terms": ["contingent-liability", "guaranty", "guarantor", "limited-guaranty", "commitment", "line-of-credit", "stress-test", "adjusted-net-worth", "global-cash-flow"],
+   "terms": ["contingent-liability", "guaranty", "guarantor", "limited-guaranty", "commitment", "line-of-credit", "stress-test", "adjusted-net-worth", "global-cash-flow", "ebitda"],
    "quiz": [
     { "q": "A guarantor owns 30% of a partnership and signed a joint and several guaranty of its $900,000 loan. What is the most that lender could collect from her?", "choices": ["$270,000", "$900,000", "Nothing until the partnership is dissolved"], "answer": 1, "why": "Joint and several means any one guarantor can be made to pay all of it. Her 30% ownership limits her share of the profit, not her promise. The $270,000 answer confuses the two." },
     { "q": "Global cash available is $800,000 and debt service is $500,000. The owner has an unused $200,000 home equity line that would cost $18,000 a year if fully drawn. What is coverage with the line drawn?", "choices": ["1.54x", "1.60x", "1.14x"], "answer": 0, "why": "Add the $18,000 to debt service: $800,000 over $518,000 is 1.54x. The 1.60x answer ignores the commitment. The 1.14x answer adds the whole $200,000 as if it were a yearly payment." },

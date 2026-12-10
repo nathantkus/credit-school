@@ -18,16 +18,16 @@
     { "t": "p", "x": "[[collateral|Collateral]] is property a borrower pledges so the bank can take and sell it if the loan is not repaid. It is the bank's second way out. Bankers say it that way on purpose. The first way out is the cash the business earns, and a loan is approved because that cash is enough. Collateral is there for the day the first way fails." },
     { "t": "viz", "kind": "flow", "title": "Three ways out of the Larkfield loans", "cap": "Each one is slower, costlier and less certain than the one before it",
       "nodes": [
-       { "h": "Primary: cash flow", "x": "The business earns enough to make the payments. Coverage after distributions", "v": 1.43, "fmt": "x", "tone": "a" },
+       { "h": "Primary: cash flow", "x": "The businesses earn enough to make the payments. Larkfield Packaging coverage after distributions", "v": 1.43, "fmt": "x", "tone": "a" },
        { "h": "Secondary: collateral", "x": "Receivables, inventory, equipment and the building are sold", "tone": "b" },
        { "h": "Tertiary: guarantors", "x": "Dana Whitlock and Luis Serrano pay from what they own", "tone": "c" }
       ] },
     { "t": "h", "x": "It reduces loss, not default" },
-    { "t": "p", "x": "Risk on a loan has two separate parts. The first is the chance the borrower stops paying, the [[probability-of-default|probability of default]]. The second is how much of the loan is lost if that happens, the [[loss-given-default|loss given default]]. Multiply them by the amount owed and you have [[expected-loss|expected loss]]. Collateral works on the second part only. A company with a lien on its building runs out of cash exactly as fast as one without." },
+    { "t": "p", "x": "Risk on a loan has two separate parts. The first is the chance the borrower stops paying, the [[probability-of-default|probability of default]]. The second is the share of the loan that is lost if that happens, the [[loss-given-default|loss given default]]. Multiply them by the amount owed and you have [[expected-loss|expected loss]]. Collateral works on the second part only. A company with a lien on its building runs out of cash exactly as fast as one without." },
     { "t": "viz", "kind": "formula", "title": "Where collateral acts", "cap": "Cash flow analysis sets the first box. Collateral and guaranties set the second",
       "parts": [
        { "h": "Chance of default", "x": "Set by cash flow, the industry and the people", "tone": "a" },
-       { "h": "Loss if it defaults", "x": "Set by collateral and guaranties", "op": "×", "tone": "b" },
+       { "h": "Share lost if it defaults", "x": "Set by collateral and guaranties, as a percent of the balance", "op": "×", "tone": "b" },
        { "h": "Amount owed", "x": "The balance at the time", "op": "×", "tone": "n" }
       ],
       "result": { "h": "Expected loss", "x": "What the bank should expect to lose on average" } },
@@ -39,9 +39,9 @@
        { "id": "recS", "label": "Share recovered with good collateral", "v": 0.8, "fmt": "pct0", "min": 0, "max": 1, "step": 0.05 }
       ],
       "outs": [
-       { "id": "lossU", "label": "Loss if it defaults, unsecured", "f": "amt * (1 - recU)", "fmt": "usd", "expect": 700000 },
+       { "id": "lossU", "label": "Dollars lost if it defaults, unsecured", "f": "amt * (1 - recU)", "fmt": "usd", "expect": 700000 },
        { "label": "Expected loss, unsecured", "f": "pd * lossU", "fmt": "usd", "expect": 21000 },
-       { "id": "lossS", "label": "Loss if it defaults, secured", "f": "amt * (1 - recS)", "fmt": "usd", "expect": 200000 },
+       { "id": "lossS", "label": "Dollars lost if it defaults, secured", "f": "amt * (1 - recS)", "fmt": "usd", "expect": 200000 },
        { "label": "Expected loss, secured", "f": "pd * lossS", "fmt": "usd", "key": true, "expect": 6000 }
       ] },
     { "t": "h", "x": "Control and incentive" },
@@ -58,9 +58,9 @@
       "Selling is slow and costly: months of legal work, taxes, insurance and upkeep before any cash arrives",
       "A closed business is worth less: receivables are harder to collect and inventory sells for a fraction",
       "The bank is not in the business of owning plants: every sale takes staff time and can strain the bank's name in a small town",
-      "Examiners look at repayment first: a loan that can only be repaid by selling its collateral is criticized however good the collateral"
+      "Examiners look at repayment first: when a loan can only be repaid by selling its collateral, they test that value hard, and any doubt about it gets the loan criticized"
      ] },
-    { "t": "callout", "kind": "law", "h": "How the regulators word it", "x": "The agencies' definition of a Substandard loan begins: 'inadequately protected by the current sound worth and paying capacity of the obligor or of the collateral pledged, if any.' Paying capacity comes first, and 'if any' tells you collateral is optional. Capacity to pay is not." },
+    { "t": "callout", "kind": "law", "h": "How the regulators word it", "x": "The agencies' definition of a Substandard loan begins: 'inadequately protected by the current sound worth and paying capacity of the obligor or of the collateral pledged, if any.' Paying capacity is named first, and 'if any' tells you a loan need not have collateral at all. Collateral can still protect a loan whose cash flow is weak, but only while its value holds up, which is why the analysis starts with repayment." },
     { "t": "callout", "kind": "watch", "h": "The words 'well secured'", "x": "When a memo leans on 'well secured' to excuse thin coverage, stop. Ask what happens between the first missed payment and the day the collateral is sold, who pays the costs in between, and what the asset will bring then. If the honest plan is to foreclose, the bank is buying the asset, and it should decide whether it wants to." },
     { "t": "steps", "items": [
       { "h": "Ask what it is worth", "x": "To a stranger, soon, with the bank as seller. Lessons 2 and 3." },
@@ -113,7 +113,7 @@
        { "label": "Gap from the appraisal", "f": "val / appr - 1", "fmt": "pct", "expect": -0.0027 }
       ] },
     { "t": "h", "x": "Equipment" },
-    { "t": "viz", "kind": "compare", "title": "Three values for the same machine", "cap": "Lenders work from the middle or the right column, never the left",
+    { "t": "viz", "kind": "compare", "title": "Three values for the same machine", "cap": "For used equipment, lenders work from the middle or the right column. New equipment is often advanced against its invoice cost, at a rate that leaves room for the drop to liquidation value",
       "cols": [
        { "h": "Fair market value in place", "x": "Installed and running", "tone": "n", "items": ["A willing buyer and seller, no pressure", "Assumes the buyer keeps using it where it stands", "The highest of the three"] },
        { "h": "Orderly liquidation value", "x": "Sold piece by piece with time to find buyers", "tone": "b", "items": ["Seller must sell, but has a few months", "Buyer pays to remove and move it", "The usual basis for a loan"] },
@@ -141,7 +141,7 @@
       ] },
     { "t": "p", "x": "Inventory is valued at cost, by kind. Of Larkfield's {{collateral.inventory.total|usd}}, raw paper is {{collateral.inventory.rawMaterials|usd}} and finished boxes are {{collateral.inventory.finished|usd}}. Work in process of {{collateral.inventory.wip|usd}} is left out, because half-made goods have no buyer." },
     { "t": "h", "x": "Securities and life insurance" },
-    { "t": "p", "x": "Listed stocks, bonds and funds have a price every day, so their value is easy to find and easy to lose. Ask how concentrated the account is and how thinly each holding trades. Retirement accounts generally cannot be pledged. Life insurance is collateral only if the policy has built up cash value. Ask the insurer in writing for the cash surrender value net of any policy loans. Term insurance has none." },
+    { "t": "p", "x": "Listed stocks, bonds and funds have a price every day, so their value is easy to find and easy to lose. Ask how concentrated the account is and how thinly each holding trades. Retirement accounts generally cannot be pledged. Life insurance has a lendable value only if the policy has built up cash value. Ask the insurer in writing for the cash surrender value net of any policy loans. Term insurance has none, though a bank may still take an assignment of its death benefit to repay the loan if a key owner dies." },
     { "t": "callout", "kind": "watch", "h": "Every value has a date", "x": "A value is a photograph. Write the date beside each one and ask what has changed since. Banks commonly refresh values at renewal, when the market moves sharply, when a loan becomes a problem and before any foreclosure." }
    ],
    "terms": ["appraisal", "evaluation", "as-is-value", "as-completed-value", "as-stabilized-value", "aging", "eligible-receivables", "field-exam", "fair-market-value", "liquidation-value"],
@@ -262,7 +262,7 @@
       ] },
     { "t": "h", "x": "How each kind of asset is perfected" },
     { "t": "p", "x": "[[perfection|Perfection]] is the step that makes the lien good against other creditors. The method depends on the asset. Real estate liens are recorded in county land records. Most business assets are covered by a [[ucc-1|UCC-1 financing statement]], a one page public notice filed with a state. Some assets need more than a filing." },
-    { "t": "viz", "kind": "matrix", "title": "Granting and perfecting, asset by asset", "cap": "Under the uniform text of the Uniform Commercial Code. Each state enacts its own version",
+    { "t": "viz", "kind": "matrix", "title": "Granting and perfecting, asset by asset", "cap": "Business assets follow the Uniform Commercial Code, which each state enacts in its own version. Real estate and life insurance follow state property and insurance law",
       "xs": ["Document that grants the lien", "How the bank perfects", "Where"],
       "ys": ["Real estate", "Receivables, inventory, equipment", "Titled vehicles", "Deposit accounts", "Securities accounts", "Stock certificates and notes", "Life insurance"],
       "cells": [
@@ -479,7 +479,7 @@
     { "t": "callout", "kind": "law", "h": "Why the label matters for appraisals", "x": "The federal appraisal rule exempts a lien on real estate taken in an abundance of caution. The exemption is narrow. The file must show that the loan was well supported by other sources of repayment and collateral without the real estate. Calling relied-upon collateral 'abundance of caution' to skip an appraisal is a finding waiting for an examiner." },
     { "t": "h", "x": "Releasing collateral" },
     { "t": "steps", "items": [
-      { "h": "Treat every release as a credit decision", "x": "It needs the same level of approval as the loan, however small the asset or routine the request." },
+      { "h": "Treat every release as a credit decision", "x": "It commonly needs approval at the level that approved the loan. Policy sets any exceptions, such as small assets or releases on terms agreed at closing." },
       { "h": "Rerun coverage without the asset", "x": "For the loan and, where loans are cross-collateralized, for the whole relationship." },
       { "h": "Check the release terms written at closing", "x": "A required paydown, a minimum coverage after release, and no default." },
       { "h": "Document it", "x": "A partial release of the deed of trust or an amendment to the UCC filing, with the approval in the file." }

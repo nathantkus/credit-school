@@ -107,7 +107,7 @@
             { "id": "pretax", "label": "Profit before taxes", "f": "op + other - interest", "fmt": "usd", "expect": 558000 },
             { "label": "Net income", "f": "pretax * (1 - taxRate)", "fmt": "usd", "key": true, "expect": 549630 }
           ] },
-        { "t": "callout", "kind": "job", "h": "The same lines on a tax return", "x": "Larkfield's yearly figures come from Form 1120-S. On the tax year 2025 form, sales are line 1a, cost of goods sold line 2, gross profit line 3, officer pay line 7, rent line 11, interest line 13, depreciation line 14 and ordinary business income line 22. On forms for 2022 and earlier that last line was 21. The return has no line called net income, so analysts rebuild the statement from these lines." },
+        { "t": "callout", "kind": "job", "h": "The same lines on a tax return", "x": "Larkfield's yearly figures come from Form 1120-S. On the tax year 2025 form, sales are line 1a, cost of goods sold line 2, gross profit line 3, officer pay line 7, rent line 11, interest line 13, depreciation line 14 and ordinary business income line 22. On forms for 2022 and earlier that last line was 21. Page 1 of the return stops at ordinary business income and has no line called net income, so analysts rebuild the statement from these lines. Book net income appears further back, on Schedule M-1, line 1." },
         { "t": "steps", "items": [
           { "h": "Read the heading", "x": "Which company, which period, and which basis of accounting." },
           { "h": "Find the four subtotals", "x": "Gross profit, operating profit, profit before taxes and net income. If the statement does not show them, compute them." },
@@ -160,7 +160,7 @@
             { "name": "Operating", "tone": "b", "vals": [0.0354, 0.0513, 0.0702] },
             { "name": "Net", "tone": "c", "vals": [0.0277, 0.0434, 0.0618] }
           ] },
-        { "t": "p", "x": "Read the two gains separately. [[gross-margin|Gross margin]] rose 1.7 points, and that can only come from pricing or the plant: better prices, cheaper paper, less waste. Operating margin rose 3.5 points. The extra 1.8 points came from [[operating-expenses|operating expenses]] growing more slowly than sales. Rent barely moved, and the owners' pay rose 11% while sales rose 31%. Spreading fixed costs over more sales is called operating leverage. It lifts margins in a growing year and crushes them in a shrinking one." },
+        { "t": "p", "x": "Read the two gains separately. [[gross-margin|Gross margin]] rose 1.7 points, and that comes from above the gross profit line: better prices, cheaper paper, less waste, or a richer mix of products. Operating margin rose 3.5 points. The extra 1.8 points came from [[operating-expenses|operating expenses]] growing more slowly than sales. Rent barely moved, and the owners' pay rose 11% while sales rose 31%. Spreading fixed costs over more sales is called operating leverage. It lifts margins in a growing year and crushes them in a shrinking one." },
         { "t": "callout", "kind": "key", "h": "Thin margins magnify everything", "x": "At a 7% operating margin, a small change near the top is a large change at the bottom. If Larkfield's gross margin slipped one point, from 30.5% to 29.5%, gross profit would fall by $89,000 and operating profit by 14%, with no change in sales. Know which margin the business lives on, and ask what could move it." },
         { "t": "calc", "title": "Three margins and a one point slip", "x": "Larkfield FY2025. Move gross margin and watch what reaches the bottom",
           "inputs": [
@@ -360,7 +360,7 @@
             { "label": "Loan to an owner", "v": 25000, "kind": "sub" },
             { "label": "Shortfall", "v": -366573, "kind": "total" }
           ] },
-        { "t": "p", "x": "Take the bars in turn. Taxes were small because the owners pay them, which is one reason [[distributions]] were large. Growth of 17% tied up $206,203 in receivables and inventory beyond what suppliers financed. Existing debt took $224,000. The owners took $380,000. New equipment cost $420,000, well above the $260,000 of depreciation that was added back. The year ended $366,573 short, and lenders filled most of the gap." },
+        { "t": "p", "x": "Take the bars in turn. Taxes were small because the owners pay them, which is one reason [[distributions]] were large. Growth of 17% tied up $206,203 in working capital: receivables, inventory and other current assets grew $351,374, and payables and accrued expenses financed $145,171 of it. Existing debt took $224,000. The owners took $380,000. New equipment cost $420,000, well above the $260,000 of depreciation that was added back. The year ended $366,573 short, and lenders filled most of the gap." },
         { "t": "callout", "kind": "watch", "h": "EBITDA flatters two kinds of company", "x": "The faster a company grows, the more cash its [[working-capital|working capital]] absorbs, and EBITDA sees none of it. The more equipment it needs, the larger the depreciation add-back and the larger the [[capex|capital spending]] the add-back ignores. For those borrowers, use EBITDA for a first look and a cash flow built from the balance sheets for the decision. The cash flow module shows how." },
         { "t": "p", "x": "Coverage tests repair part of the problem by subtracting from EBITDA before dividing by debt service. Most banks take out taxes. Many take out distributions for a [[pass-through|pass-through company]]. Some take out an allowance for equipment that is not financed. Each bank's [[credit-policy|credit policy]] defines its own version, so when you read 'EBITDA' in a covenant, read the definition as well." },
         { "t": "steps", "items": [
@@ -470,7 +470,7 @@
         { "q": "An owner pays herself $90,000 to run her company full-time. A hired manager would cost $150,000. How should you adjust earnings?", "choices": ["Add back $90,000", "Subtract $60,000", "Make no adjustment"], "answer": 1, "why": "Profit is overstated by the pay the owner is not taking. To see what the business earns at a market wage, subtract the $60,000 shortfall. Adding back her salary would treat the manager's job as free." },
         { "q": "A seller lists a $75,000 consulting fee as a one-time add-back. The ledgers show consulting fees of $70,000, $80,000 and $75,000 in the last three years. What do you do?", "choices": ["Accept it, since each project was different", "Accept half as a compromise", "Reject it"], "answer": 2, "why": "A cost that appears every year is a normal cost of this business, whatever each project was called. Splitting the difference has no basis: the add-back either meets the tests or it does not." },
         { "q": "Reported EBITDA is $400,000. You accept add-backs of $50,000 for excess owner pay and $20,000 for a settled lawsuit, and you subtract a $30,000 gain on an equipment sale. What is adjusted EBITDA?", "choices": ["$440,000", "$470,000", "$500,000", "$400,000"], "answer": 0, "why": "$400,000 plus $50,000 plus $20,000, less $30,000, is $440,000. The $470,000 answer forgets that a one-time gain has to come out of earnings just as a one-time cost goes back in." },
-        { "q": "An operating company pays $200,000 of rent to a property company with the same owners. In a global cash flow that combines both, how is the rent treated?", "choices": ["Added back to the operating company and also counted as income to the property company", "Counted once, as an expense of one and income of the other", "Left out of both"], "answer": 1, "why": "Inside the group the rent moves from one pocket to another and nets to zero. Adding it back in one place while counting it as income in the other creates $200,000 of cash that does not exist." }
+        { "q": "An operating company pays $200,000 of rent to a property company with the same owners. In a global cash flow that combines both, how is the rent treated?", "choices": ["Added back to the operating company and also counted as income to the property company", "Counted once, as an expense of one and income of the other", "Counted as an expense of the operating company, but left out of the property company's income"], "answer": 1, "why": "Inside the group the rent moves from one pocket to another and nets to zero. Leaving it out of both sides gives the same total. Adding it back in one place while counting it as income in the other creates $200,000 of cash that does not exist. Counting it only as an expense makes $200,000 of real cash disappear." }
       ],
       "practice": "Larkfield pays {{opco.fy2025.rent|usd}} of rent to its affiliate and {{opco.fy2025.officerComp|usd}} of officer pay to its two owners. Write a short note on each: is it an add-back when testing the operating company alone, and where does the same money appear in the global analysis? Then name the one document you would ask for to test whether the rent is at a market level.",
       "deeper": [
@@ -502,10 +502,10 @@
         { "t": "p", "x": "Take the example apart. The contractor reports $600,000, but only $310,000 came from building things. If yearly debt service were $350,000, reported profit would cover it with room to spare and normal profit would not cover it at all. Nothing in the statement is false. The question is only which number describes next year." },
         { "t": "h", "x": "Customer concentration" },
         { "t": "p", "x": "Earnings that depend on one customer are only as good as that relationship. Ask for sales by customer for each year. At September 30, 2026, Larkfield's largest customer owed {{collateral.aging.largestCustomerShare|pct0}} of its receivables, which suggests a similar share of sales. That is a real [[concentration]]. The case file puts the fall in sales that would bring coverage after distributions down to 1.00x on the proposed debt at {{opco.coverage.revenueDropToBreakeven|pct}}. Losing that one account would be three times that." },
-        { "t": "viz", "kind": "scale", "title": "How much sales can Larkfield lose?", "cap": "The cushion is about a third the size of the largest customer. The lender asks how long that account has run and whether a contract is in place", "min": 0, "max": 0.3, "fmt": "pct",
+        { "t": "viz", "kind": "scale", "title": "How much sales can Larkfield lose?", "cap": "After distributions of $380,000, the cushion is about a third the size of the largest customer. Before distributions the breakeven fall is about 24%, so the owners' draws are the first thing to give. The lender asks how long that account has run and whether a contract is in place", "min": 0, "max": 0.3, "fmt": "pct",
           "zones": [
-            { "to": 0.0704, "label": "Still covers payments", "tone": "good" },
-            { "to": 0.3, "label": "Coverage below 1.00x", "tone": "bad" }
+            { "to": 0.0704, "label": "Covers payments and $380,000 of distributions", "tone": "good" },
+            { "to": 0.3, "label": "Below 1.00x unless distributions are cut", "tone": "bad" }
           ],
           "marks": [ { "v": 0.0704, "label": "Breakeven fall in sales" }, { "v": 0.22, "label": "Largest customer" } ] },
         { "t": "h", "x": "Revenue recognition warning signs" },
@@ -516,7 +516,7 @@
             ["A surge of sales in the last month", "Monthly sales, or a year-end aging full of new invoices", "Shipments pulled forward to make the year"],
             ["Large credits or returns after year end", "January and February credit memos", "Sales that were never firm"],
             ["Unbilled revenue on a contractor's books", "Balance sheet and job schedule", "Profit taken on work the customer has not approved"],
-            ["Deferred revenue falling while sales rise", "Liabilities on the balance sheet", "Advance payments being counted as income sooner"],
+            ["[[deferred-revenue|Deferred revenue]] (cash received for work not yet done) falling while sales rise", "Liabilities on the balance sheet", "Advance payments being counted as income sooner"],
             ["A change in accounting method", "Notes to the statements, or the tax return", "A one-time lift to profit"]
           ],
           "note": "None of these proves anything alone. Each is a reason to ask a question and get a document." },
@@ -526,7 +526,7 @@
         { "t": "p", "x": "Larkfield shows a mild form of the first sign. Receivables grew 19.7% in FY2025 while sales grew 17.1%, and [[days-receivable|days receivable]] have crept from 44 to 49. The likely cause is ordinary: larger customers bargaining for longer terms. But it is the pattern that comes before trouble, so you ask for the aging and look at what is past due." },
         { "t": "h", "x": "When profit and cash disagree" },
         { "t": "p", "x": "The last test is the bluntest. Over time, profit should show up as cash. Compare net income plus depreciation with cash from operations, the first subtotal on the [[cash-flow-statement|statement of cash flows]]. A gap in one year is normal for a growing company. A gap that widens every year means profit is piling up in receivables and inventory and never arriving." },
-        { "t": "viz", "kind": "cols", "title": "Profit before non-cash charges against cash from operations", "cap": "Larkfield turned 67% of it into cash in FY2024 and 75% in FY2025. The gap is growth in receivables and inventory", "fmt": "usd",
+        { "t": "viz", "kind": "cols", "title": "Profit before non-cash charges against cash from operations", "cap": "Larkfield turned 67% of it into cash in FY2024 and 75% in FY2025. The gap is growth in working capital, mostly receivables and inventory", "fmt": "usd",
           "cats": ["FY2024", "FY2025"],
           "series": [
             { "name": "Net income plus depreciation", "tone": "a", "vals": [544778, 809630] },
@@ -536,7 +536,7 @@
           "inputs": [
             { "id": "ni", "label": "Net income", "v": 549630, "fmt": "usd" },
             { "id": "dep", "label": "Depreciation", "v": 260000, "fmt": "usd" },
-            { "id": "wc", "label": "Growth in receivables and inventory, net of payables", "v": 206203, "fmt": "usd", "min": 0, "max": 600000, "step": 5000, "hint": "Raise it to see what faster growth or slower collection would do" }
+            { "id": "wc", "label": "Growth in working capital (receivables, inventory and other current assets, less payables and accrued expenses)", "v": 206203, "fmt": "usd", "min": 0, "max": 600000, "step": 5000, "hint": "Raise it to see what faster growth or slower collection would do" }
           ],
           "outs": [
             { "id": "before", "label": "Net income plus depreciation", "f": "ni + dep", "fmt": "usd", "expect": 809630 },

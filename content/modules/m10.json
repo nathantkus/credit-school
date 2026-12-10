@@ -515,7 +515,7 @@
     },
     {
      "t": "p",
-     "x": "Line 22 matches the profit before tax on Larkfield's own income statement, {{opco.fy2025.pretax|usd}}. The company's books then subtract {{opco.fy2025.taxes|usd}} of state tax to reach net income of {{opco.fy2025.netIncome|usd}}. In this file that state tax is not among the page one deductions, so the return's profit is a little higher than book net income. Lesson 4 shows the schedule that explains a gap like this."
+     "x": "Line 22 matches the profit before tax on Larkfield's own income statement, {{opco.fy2025.pretax|usd}}. The company's books then subtract {{opco.fy2025.taxes|usd}} of state tax to reach net income of {{opco.fy2025.netIncome|usd}}. To keep the numbers simple, this file leaves that state tax off page one, so the return's profit is a little higher than book net income. On a real return a tax the state charges the corporation is deducted on line 12, taxes and licenses. Lesson 4 shows the schedule that explains a gap like this."
     },
     {
      "t": "h",
@@ -808,7 +808,7 @@
      "why": "The same people sit on both sides of the lease, so the rent shifts profit between two entities they own. The rent is still a real cost to the business and cannot be ignored, but neither entity's result means much alone."
     }
    ],
-   "practice": "Open the Case file page and go to the Business tab. On a blank sheet, write Larkfield's FY2024 figures onto page one of Form 1120-S: lines 1a, 2, 3, 6, 7, 8, 11, 13, 14, 20, 21 and 22. Check that line 22 comes to {{opco.fy2024.pretax|usd}}, then add back lines 13 and 14 to reach FY2024 EBITDA.",
+   "practice": "Open the Case file page and go to the Business tab. On a blank sheet, write Larkfield's FY2024 figures onto page one of Form 1120-S: lines 1a, 2, 3, 4 and 5 (other income), 6, 7, 8, 11, 13, 14, 20, 21 and 22. Check that line 22 comes to {{opco.fy2024.pretax|usd}}, then add back lines 13 and 14 to reach FY2024 EBITDA.",
    "deeper": [
     {
      "label": "Form 1120-S for tax year 2025 (IRS)",
@@ -1443,7 +1443,7 @@
      "t": "viz",
      "kind": "waterfall",
      "title": "Larkfield's Schedule M-1, tax year 2025",
-     "cap": "The only difference is the state tax the books recorded. Most returns list several items",
+     "cap": "Simplified for the case. A real return deducts the corporation's state tax on page one, line 12, and lists items like those in the next paragraph",
      "fmt": "usd",
      "items": [
       {
@@ -1452,7 +1452,7 @@
        "kind": "start"
       },
       {
-       "label": "State tax on the books, not deducted here",
+       "label": "State tax on the books, left off page one in this file",
        "v": 8370,
        "kind": "add"
       },
@@ -2013,7 +2013,7 @@
      "t": "callout",
      "kind": "law",
      "h": "Small partnerships may leave schedules blank",
-     "x": "Schedule B of Form 1065, question 4, excuses a partnership from Schedules L, M-1 and M-2 and from item L on the K-1 when receipts are under $250,000, total assets are under $1 million, K-1s are filed on time and no Schedule M-3 is required. Larkfield Industrial Holdings collects {{propco.fy2025.rent|usd}} of rent, but its building cost {{propco.property.cost|usd}}, so its assets are over the limit and its schedules should be filled in."
+     "x": "Schedule B of Form 1065, question 4, excuses a partnership from Schedules L, M-1 and M-2 and from item L on the K-1 when receipts are under $250,000, total assets are under $1 million, K-1s are filed on time and no Schedule M-3 is required. Larkfield Industrial Holdings collects {{propco.fy2025.rent|usd}} of rent, but its building cost {{propco.property.cost|usd}} and is written down by only {{propco.fy2025.depreciation|usd}} a year, so the total assets on its books are still well over $1 million and its schedules should be filled in."
     }
    ],
    "terms": [
@@ -2405,6 +2405,10 @@
        "tone": "b"
       }
      ]
+    },
+    {
+     "t": "h3",
+     "x": "Check these before you rely on the rebuilt figure"
     },
     {
      "t": "list",
@@ -2830,7 +2834,7 @@
      "t": "callout",
      "kind": "rule",
      "h": "The owner does not own the corporation's cash",
-     "x": "Profit kept inside a C corporation is not the owner's income. In a [[guarantor|guarantor's]] personal cash flow, count only what was paid out: wages and dividends. A common mortgage-lending worksheet goes further and counts a corporation's earnings for a borrower only when the borrower owns all of it."
+     "x": "Profit kept inside a C corporation is not the owner's income. In a [[guarantor|guarantor's]] personal cash flow, count only what was paid out: wages and dividends. A common mortgage-lending worksheet is looser on one point: it counts a corporation's after-tax earnings for a borrower, but only when the borrower owns all of it."
     }
    ],
    "terms": [
@@ -2877,7 +2881,7 @@
      "why": "Line 28 is income before the net operating loss deduction. A loss carried forward was used to bring line 30 down. This year's earnings are on line 28. Depreciation and dividends do not sit between those two lines."
     },
     {
-     "q": "The sole owner of a C corporation asks the bank to count the company's $500,000 of retained profit as her personal income. No dividends were paid. What do you count?",
+     "q": "A 50% owner of a C corporation asks the bank to count her half of the company's $500,000 of retained profit as her personal income. No dividends were paid. What do you count?",
      "choices": [
       "All $500,000",
       "Half of it",
@@ -2885,7 +2889,7 @@
       "Nothing from that profit. Count her wages and any dividends she was paid"
      ],
      "answer": 3,
-     "why": "The corporation is a separate taxpayer and the profit is still inside it. Her personal cash is what it paid her. The profit can support the company's own debt, which is where it should be counted."
+     "why": "The corporation is a separate taxpayer and the profit is still inside it. Her personal cash is what it paid her. The profit can support the company's own debt, which is where it should be counted. Even the mortgage worksheet that counts corporate earnings does so only for a 100% owner. Half of it is the tempting answer because she owns half the shares."
     }
    ],
    "practice": "Rework the Brennan example. Suppose the owner had taken $100,000 less in wages and $100,000 more in dividends. Recompute taxable income, the tax at 21%, cash before debt payments and cash after dividends. Is the bank's coverage better or worse, and by how much?",
@@ -3096,7 +3100,7 @@
     },
     {
      "t": "p",
-     "x": "Take a company that earns $500,000 before depreciation and interest, pays $30,000 of interest, and buys a $400,000 machine in March 2025. With regular depreciation it might deduct $40,000 in the first year. With 100% bonus it deducts all $400,000. Taxable income falls from $430,000 to $70,000. The company did not get worse. It sold the same goods and collected the same cash. Once you add depreciation back, both versions arrive at the same $500,000."
+     "x": "Take a company that earns $500,000 before depreciation and interest, pays $30,000 of interest, and buys a $400,000 machine in March 2025. With regular depreciation it might deduct $40,000 in the first year. With 100% bonus it deducts all $400,000. Taxable income falls from $430,000 to $70,000. The company did not get worse. It sold the same goods and collected the same cash. Once you add depreciation and interest back, both versions arrive at the same $500,000."
     },
     {
      "t": "calc",
@@ -3146,8 +3150,8 @@
     {
      "t": "callout",
      "kind": "key",
-     "h": "Compare years on EBITDA, not on taxable income",
-     "x": "A year with a large first-year write-off shows low taxable income. The years after show high taxable income, because nothing is left to deduct. Neither swing is about the business. Add depreciation back before you compare one year with another. And remember that a machine written off in one year can show a book value of zero while still being worth real money."
+     "h": "Compare years before depreciation, not on taxable income",
+     "x": "A year with a large first-year write-off shows low taxable income. The years after show high taxable income, because nothing is left to deduct. Neither swing is about the business. Add depreciation back and compare earnings before interest, taxes, depreciation and amortization ([[ebitda|EBITDA]]) from one year to the next. And remember that a machine written off in one year can show a book value of zero while still being worth real money."
     },
     {
      "t": "h",
@@ -3390,11 +3394,11 @@
      "cells": [
       [
        "Income and costs land when cash moves, so a year-end can be shifted",
-       "Compare receivables and payables at both year-ends"
+       "Get receivable and payable agings for both year-ends and compare them"
       ],
       [
        "Some costs are only partly deducted, or not at all",
-       "Find the full cost on Schedule M-1"
+       "Find the part not deducted on Schedule M-1 and subtract it"
       ],
       [
        "The owners set the rent between their own entities",
@@ -3424,7 +3428,11 @@
     },
     {
      "t": "p",
-     "x": "A company on the [[cash-basis|cash basis]] counts income when customers pay and costs when bills are paid. A company on the [[accrual-basis|accrual basis]] counts them when earned and owed. Each return states which method it uses. On the cash basis, an owner can hold December invoices until January or pay next year's bills early, and this year's income drops. Look at receivables and payables at the start and end of the year to see how much was moved."
+     "x": "A company on the [[cash-basis|cash basis]] counts income when customers pay and costs when bills are paid. A company on the [[accrual-basis|accrual basis]] counts them when earned and owed. Each return states which method it uses. On the cash basis, an owner can hold December invoices until January or pay next year's bills early, and this year's income drops."
+    },
+    {
+     "t": "p",
+     "x": "Look at receivables and payables at the start and end of the year to see how much was moved. A cash-basis balance sheet shows neither one, so Schedule L will not help. Ask the borrower for a receivables aging and a payables aging as of both year-ends."
     },
     {
      "t": "calc",

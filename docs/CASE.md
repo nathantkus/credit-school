@@ -594,6 +594,17 @@ In calc blocks and figures, copy the plain number. Never type a case number from
 | request.cre.balloon | 1258134 |
 | request.cre.annualStressed | 161126 |
 | request.total | 2830000 |
+| request.guaranties | Unlimited personal guaranties of Dana Whitlock and Luis Serrano, joint and several, on all three loans |
+| request.covenants.tested | Each fiscal year end, first test 12/31/2027 |
+| request.covenants.dscrAfterDist.level | 1.25 |
+| request.covenants.dscrAfterDist.text | Coverage after distributions, operating company, 1.25x minimum |
+| request.covenants.debtToEbitda.level | 2.75 |
+| request.covenants.debtToEbitda.text | Total debt (owner loans included) to EBITDA, operating company, 2.75x maximum |
+| request.covenants.tnwPlusSub.level | 1500000 |
+| request.covenants.tnwPlusSub.text | Tangible net worth plus subordinated owner loans, $1,500,000 minimum |
+| request.covenants.propertyDscr.level | 1.25 |
+| request.covenants.propertyDscr.text | Property coverage, property company, 1.25x minimum |
+| request.covenants.distributions | Tax distributions at any time. Others only if coverage after them stays at 1.25x or better |
 | global.year | FY2025 results with proposed debt |
 | global.businessCashFlow | 888630 |
 | global.propertyNoi | 220000 |

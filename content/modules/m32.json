@@ -52,7 +52,7 @@
      "title": "Example: files arriving against in-house capacity",
      "fmt": "num",
      "xname": "Month",
-     "cap": "Example figures. Demand averages 31 a month against capacity of 30, yet four months overflow",
+     "cap": "Example figures. Demand averages 30 a month, the same as capacity, yet four months overflow",
      "cats": [
       "Jan",
       "Feb",
@@ -68,13 +68,13 @@
        "name": "Files received",
        "tone": "a",
        "vals": [
-        22,
+        18,
         26,
         35,
         41,
         38,
         29,
-        24,
+        20,
         33
        ]
       }
@@ -140,7 +140,7 @@
     {
      "t": "calc",
      "title": "The bank's own cost per file",
-     "x": "Example figures for one in-house analyst",
+     "x": "Example figures for one in-house analyst, at the 120 files a year (10 a month) the chart above assumes",
      "inputs": [
       {
        "id": "pay",
@@ -169,7 +169,7 @@
       {
        "id": "files",
        "label": "Files finished in a year",
-       "v": 100,
+       "v": 120,
        "fmt": "num",
        "min": 40,
        "max": 160,
@@ -189,13 +189,13 @@
        "f": "total / files",
        "fmt": "usd",
        "key": true,
-       "expect": 1250
+       "expect": 1042
       },
       {
        "label": "Cost per file if volume falls by a quarter",
        "f": "total / (files * 0.75)",
        "fmt": "usd",
-       "expect": 1667
+       "expect": 1389
       }
      ]
     },
@@ -284,7 +284,7 @@
      "why": "$120,000 divided by 96 is $1,250, and divided by 60 is $2,000. The cost is fixed, so fewer files means each one costs more. The third choice divides files by dollars."
     },
     {
-     "q": "In the example chart, files average 31 a month against capacity of 30. Why does the bank still have a problem?",
+     "q": "In the example chart, files average 30 a month, the same as capacity. Why does the bank still have a problem?",
      "choices": [
       "It does not; capacity matches demand",
       "Work cannot be stored: peak months overflow while quiet months waste capacity",
@@ -874,7 +874,7 @@
      "t": "callout",
      "kind": "watch",
      "h": "As of December 2026",
-     "x": "The agencies proposed on September 15, 2026 to replace the 2023 guidance, with comments closing December 16, 2026. The stages above reflect long-standing practice. The wording banks cite, and their questionnaires, may change once a replacement is final."
+     "x": "The agencies published a proposal on September 15, 2026 to rescind and replace the 2023 guidance and the 2024 community bank guide, with comments closing December 16, 2026. The stages above reflect long-standing practice. The wording banks cite, and their questionnaires, may change once a replacement is final."
     }
    ],
    "terms": [
@@ -941,7 +941,7 @@
     {
      "label": "Agencies' September 2026 proposal",
      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20260911a.htm",
-     "x": "The proposal to rescind and replace the 2023 guidance"
+     "x": "The proposal to rescind and replace the 2023 guidance and the 2024 community bank guide"
     }
    ]
   },
@@ -1009,22 +1009,22 @@
       {
        "label": "Revenue",
        "v": 8900000,
-       "note": "Agrees to the return"
+       "note": "Page 1, line 1c"
       },
       {
        "label": "Net income",
        "v": 549630,
-       "note": "Agrees to the return"
+       "note": "Agrees to Schedule M-1, line 1. Page 1, line 22 shows $558,000, before $8,370 of state tax on the books"
       },
       {
        "label": "Depreciation",
        "v": 260000,
-       "note": "Agrees to the depreciation schedule"
+       "note": "Page 1, line 14, and Form 4562, line 22"
       },
       {
        "label": "Interest expense",
        "v": 79000,
-       "note": "Agrees to the return"
+       "note": "Page 1, line 13"
       },
       {
        "sec": "Tests that must hold"
@@ -1042,7 +1042,7 @@
        "hl": true
       },
       {
-       "label": "EBITDA",
+       "label": "Earnings before interest, taxes, depreciation and amortization (EBITDA)",
        "v": 897000,
        "note": "Net income plus taxes of $8,370, interest of $79,000 and depreciation of $260,000"
       }
@@ -1258,7 +1258,7 @@
      "t": "viz",
      "kind": "compare",
      "title": "Three common products",
-     "cap": "Each one contains the one to its left, plus more judgment",
+     "cap": "The annual review and the full memo both start from a spread and analysis, then add judgment",
      "cols": [
       {
        "h": "Spread and analysis",
@@ -1816,7 +1816,7 @@
       },
       {
        "label": "Source",
-       "v": "2025 business tax return",
+       "v": "2025 Form 1120-S, page 1, line 14",
        "note": "Document, page and line, so anyone can open it",
        "hl": true
       },
@@ -1838,7 +1838,7 @@
       },
       {
        "label": "Used in",
-       "v": "EBITDA and coverage",
+       "v": "Earnings before interest, taxes, depreciation and amortization (EBITDA), and coverage",
        "note": "Where an error would flow"
       }
      ]

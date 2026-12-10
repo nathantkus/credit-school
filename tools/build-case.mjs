@@ -98,6 +98,14 @@ request.equip.monthly = r2(pmt(rates.equipment, 7, 480_000)); request.equip.annu
 request.cre.monthly = r2(pmt(rates.cre, 25, 1_600_000)); request.cre.annual = r0(request.cre.monthly * 12); request.cre.balloon = r0(bal(rates.cre, 25, 1_600_000, 120));
 request.cre.annualStressed = r0(pmt(rates.cre + rates.stressAdd, 25, 1_600_000) * 12);
 request.total = request.line.amount + request.equip.amount + request.cre.amount;
+// support and covenants, as structured in module 25 (the levels every later module tests against)
+request.guaranties = 'Unlimited personal guaranties of Dana Whitlock and Luis Serrano, joint and several, on all three loans';
+request.covenants = { tested: 'Each fiscal year end, first test 12/31/2027',
+  dscrAfterDist: { level: 1.25, text: 'Coverage after distributions, operating company, 1.25x minimum' },
+  debtToEbitda: { level: 2.75, text: 'Total debt (owner loans included) to EBITDA, operating company, 2.75x maximum' },
+  tnwPlusSub: { level: 1_500_000, text: 'Tangible net worth plus subordinated owner loans, $1,500,000 minimum' },
+  propertyDscr: { level: 1.25, text: 'Property coverage, property company, 1.25x minimum' },
+  distributions: 'Tax distributions at any time. Others only if coverage after them stays at 1.25x or better' };
 
 // ---------- property company ----------
 const propco = { name: 'Larkfield Industrial Holdings, LLC', short: 'Larkfield Industrial Holdings', entity: 'LLC taxed as a partnership', formed: 2017,
