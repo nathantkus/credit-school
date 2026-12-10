@@ -1,0 +1,512 @@
+{
+ "id": "m16",
+ "viz": { "kind": "flow", "title": "A construction loan from request to payoff", "cap": "Four lessons happen before closing, one during the build and one after it",
+  "nodes": [
+   { "h": "Why it is different", "x": "No income, four risks, three stages", "tone": "n" },
+   { "h": "Budget, sources and uses", "x": "What it costs and who pays", "tone": "c" },
+   { "h": "Three values", "x": "Land today, building finished, building leased", "tone": "b" },
+   { "h": "Builder and contract", "x": "Who finishes it and who bears an overrun", "tone": "b" },
+   { "h": "Draws", "x": "Paying out only for work in place", "tone": "d" },
+   { "h": "Takeout", "x": "Lease-up, conversion and payoff", "tone": "a" }
+  ] },
+ "lessons": [
+  {
+   "id": "m16-l1",
+   "big": "A construction loan is repaid by a building that does not exist yet. Until it is built and leased there is no income, so the bank lends against a plan, a budget and the people carrying them out.",
+   "blocks": [
+    { "t": "p", "x": "Every real estate loan you have seen so far was repaid from rent that already existed. A construction loan has no rent. The bank pays out money month after month into a site that earns nothing, and its [[collateral]] is a half-finished building until the last day. This module follows one example all the way through: a 20,000 square foot medical office building, built from the ground by Ridgeview Medical Partners, LLC, with a $6,000,000 loan against a total cost of $8,000,000." },
+    { "t": "viz", "kind": "timeline", "title": "Example: the Ridgeview project, month by month", "cap": "The loan is almost fully drawn before the first dollar of rent arrives",
+      "items": [
+       { "when": "Month 0", "h": "Loan closes", "x": "Borrower already owns the land and has its cash ready", "tone": "a" },
+       { "when": "Months 1 to 3", "h": "Site work", "x": "Paid from borrower cash. The bank has funded nothing yet", "tone": "a" },
+       { "when": "Months 4 to 15", "h": "Building goes up", "x": "Bank funds a draw each month as work is inspected", "tone": "d" },
+       { "when": "Month 15", "h": "Certificate of occupancy", "x": "The building is finished and legal to occupy", "tone": "n" },
+       { "when": "Months 16 to 24", "h": "Lease-up", "x": "First tenant pays rent, the rest of the space is still empty", "tone": "c" },
+       { "when": "Month 24", "h": "Conversion", "x": "Loan becomes a mini-perm if the building has leased as planned", "tone": "b" }
+      ] },
+    { "t": "h", "x": "Four things that can go wrong" },
+    { "t": "p", "x": "An existing building has one main risk: the rent falls. A project has four, and they arrive in order. Each one has to be survived before the next one matters." },
+    { "t": "viz", "kind": "compare", "title": "The four risks of a project", "cap": "Read each column top to bottom: what goes wrong, then what the bank looks at",
+      "cols": [
+       { "h": "Completion risk", "x": "The building is never finished", "tone": "d", "items": ["Builder fails or walks off", "Permits or weather stop the work", "A half-built shell is worth far less than it cost", "Bank looks at the builder, bonds and the completion guaranty"] },
+       { "h": "Cost risk", "x": "It costs more than the budget", "tone": "c", "items": ["Prices rise after the budget is set", "Plans change during the build", "The loan runs out before the work does", "Bank looks at the contract type, contingency and borrower cash"] },
+       { "h": "Market risk", "x": "It is finished but nobody rents it", "tone": "b", "items": ["Rents or demand fall during the build", "A competing building opens first", "Lease-up outlasts the interest reserve", "Bank looks at pre-leasing and the appraisal"] },
+       { "h": "Takeout risk", "x": "The construction loan cannot be paid off", "tone": "a", "items": ["No permanent lender will refinance", "Rates rise, so the income supports a smaller loan", "Value at completion comes in low", "Bank sizes the permanent loan at a rate above today's"] }
+      ] },
+    { "t": "callout", "kind": "key", "h": "Why this is the riskiest real estate lending", "x": "The risks stack. The bank is fully funded at the moment the building is worth least for its cost: finished, empty and unproven. The [[takeout]], the sale or permanent loan that pays the bank off, depends on all four risks going well. Regulators treat construction that way too. They set lower loan to value limits for land and construction than for finished buildings, and they watch how much of it each bank holds." },
+    { "t": "h", "x": "Three kinds of project: land, development, vertical" },
+    { "t": "p", "x": "Construction lending covers three stages, and a loan can fund one or all of them. Raw land is ground with no approvals and no utilities. Land development turns it into buildable sites: grading, roads, water, sewer, power. Vertical construction is the building itself. The earlier the stage, the further the collateral is from producing income, so the less a bank may lend against it." },
+    { "t": "viz", "kind": "flow", "title": "From dirt to building, and the most a bank may lend at each stage", "cap": "These are the supervisory loan to value limits. Most banks set their own limits lower",
+      "nodes": [
+       { "h": "Raw land", "x": "No approvals, no utilities, no income", "v": 0.65, "fmt": "pct0", "tone": "d" },
+       { "h": "Land development", "x": "Roads, grading and utilities go in", "v": 0.75, "fmt": "pct0", "tone": "c" },
+       { "h": "Vertical construction", "x": "A commercial or apartment building goes up", "v": 0.8, "fmt": "pct0", "tone": "b" },
+       { "h": "Improved property", "x": "The finished building", "v": 0.85, "fmt": "pct0", "tone": "a" }
+      ] },
+    { "t": "callout", "kind": "law", "h": "What the regulators say", "x": "The interagency real estate lending standards set [[supervisory-ltv|supervisory loan to value limits]]: 65% for raw land, 75% for land development, 80% for commercial and apartment construction, and 85% for one to four family construction and for improved property. Separate guidance from 2006 on [[cre-concentration|commercial real estate concentrations]] tells examiners to look harder at a bank whose construction and land loans reach 100% of its tier 1 capital plus its loan loss allowance. That is a screen, not a cap." },
+    { "t": "h", "x": "What this changes in your analysis" },
+    { "t": "table", "head": ["Question", "Existing building", "Construction loan"],
+      "rows": [
+       ["Where is repayment today", "Rent in place", "Nowhere, it has to be created"],
+       ["What you analyze", "Rent roll and operating history", "Budget, builder, market and sponsor"],
+       ["How the loan funds", "All at closing", "In draws, as work is done"],
+       ["How interest is paid", "From rent", "From a reserve inside the loan"],
+       ["What repays the loan", "Property cash flow over many years", "A sale, or a permanent loan at completion"]
+      ] },
+    { "t": "p", "x": "With no income to analyze, the weight shifts to the sponsor, the person or company behind the project. You ask whether the borrower has built this kind of building before, how much of its own cash is in the project, and what stands behind the [[guaranty]] if costs run over or lease-up drags. A strong [[guarantor]] with real [[liquidity]] is the answer to most of the four risks." },
+    { "t": "steps", "items": [
+      { "h": "Name the stage", "x": "Land, development, vertical, or all three. That sets the loan to value limit and the level of risk." },
+      { "h": "Find the exit", "x": "A sale or a permanent loan. Ask what income or price the exit needs, and whether today's market supports it." },
+      { "h": "Find the cash outside the project", "x": "Guarantor liquidity is what pays for an overrun or a slow lease-up." },
+      { "h": "List who does the work", "x": "Developer, general contractor, architect. Check that each has finished a project like this one." }
+     ] }
+   ],
+   "terms": ["collateral", "takeout", "supervisory-ltv", "cre-concentration", "guaranty", "guarantor", "liquidity"],
+   "quiz": [
+    { "q": "A bank has fully funded a construction loan. The building received its certificate of occupancy last week and is 60% leased. Which risk is now behind the bank?", "choices": ["Market risk", "Takeout risk", "Completion risk", "All four"], "answer": 2, "why": "The building is finished, so completion risk has passed. Market risk is still open because 40% of the space is empty, and takeout depends on filling it." },
+    { "q": "A developer asks for a loan on 40 acres with no approvals, to hold until the market improves. The land appraises at $2,000,000. What is the most the supervisory limit allows?", "choices": ["$1,300,000", "$1,500,000", "$1,600,000", "$1,700,000"], "answer": 0, "why": "Raw land is limited to 65% of value, which is $1,300,000. The $1,500,000 answer uses the 75% limit for land development, but nothing is being developed here." },
+    { "q": "Why does a construction loan carry an interest reserve when a loan on a leased building does not?", "choices": ["Regulators require one on every real estate loan", "The project has no income to pay interest during the build", "It raises the bank's fee income"], "answer": 1, "why": "A leased building pays interest from rent. A project has no rent, so the interest is budgeted as a cost and funded from the loan itself." },
+    { "q": "Two requests arrive: a loan on a fully leased medical office with five years of history, and a loan to build the same building next door. Which file needs the deeper look at the guarantor's cash?", "choices": ["The leased building, because tenants can leave", "Neither, the collateral is the same", "The new build, because only outside cash can absorb an overrun or a slow lease-up"], "answer": 2, "why": "The leased building pays for itself. The project produces nothing until it is finished and leased, so any shortfall has to come from the sponsor's own liquidity." }
+   ],
+   "practice": "Pick a building under construction near you. Write down the four risks in order and, for each one, one fact you would want from the developer before lending. Then say which stage the site is in today: raw land, development or vertical.",
+   "deeper": [
+    { "label": "Interagency Guidelines for Real Estate Lending Policies", "url": "https://www.ecfr.gov/current/title-12/part-365", "x": "The source of the supervisory loan to value limits" },
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "See the Commercial Real Estate Lending booklet for how examiners review construction loans" },
+    { "label": "Concentrations in Commercial Real Estate Lending, 2006 guidance", "url": "https://www.occ.gov/news-issuances/bulletins/2006/bulletin-2006-46.html", "x": "The screens examiners use for construction and land lending" }
+   ]
+  },
+  {
+   "id": "m16-l2",
+   "big": "The budget lists every dollar the project needs. Sources and uses shows who pays each dollar. The borrower's money goes in first, so the bank never funds a project the owner has not already paid into.",
+   "blocks": [
+    { "t": "p", "x": "A [[construction-budget|construction budget]] is the project's cost written down in advance. It has five parts: the land, the cost of physically building ([[hard-costs|hard costs]]), the cost of everything around the building ([[soft-costs|soft costs]]), a cushion for surprises ([[contingency]]), and the interest the loan will charge while nothing is earned ([[interest-reserve|interest reserve]]). Your first job is to decide whether the total is enough. A budget that is too low is the most common way a construction loan goes bad." },
+    { "t": "viz", "kind": "anatomy", "doc": "Project budget", "sub": "Example: Ridgeview Medical Office, 20,000 square feet", "fmt": "usd", "title": "A construction budget, line by line", "cap": "Five parts. The two cushions at the bottom are where thin budgets hide",
+      "rows": [
+       { "sec": "Land" },
+       { "label": "Land, bought for cash", "v": 1200000, "note": "Already paid by the borrower. Check the price against the as-is appraisal" },
+       { "sec": "Hard costs" },
+       { "label": "Site work", "v": 600000, "note": "Grading, utilities, paving. The least predictable line" },
+       { "label": "Building shell", "v": 3200000 },
+       { "label": "Interior build-out", "v": 1400000, "note": "Finishing the suites for tenants" },
+       { "label": "Total hard costs", "v": 5200000, "hl": true, "note": "$260 a square foot. Tie this to the signed construction contract", "tone": "b" },
+       { "sec": "Soft costs" },
+       { "label": "Architect and engineer", "v": 320000 },
+       { "label": "Permits and fees", "v": 180000 },
+       { "label": "Legal, title, appraisal, insurance", "v": 160000 },
+       { "label": "Leasing commissions", "v": 140000, "note": "Paid to brokers when tenants sign" },
+       { "label": "Total soft costs", "v": 800000, "hl": true, "note": "Nothing you can touch. Worth little if the project stops", "tone": "c" },
+       { "sec": "Cushions" },
+       { "label": "Contingency", "v": 300000, "note": "5% of hard and soft costs. Spent only with bank approval", "tone": "n" },
+       { "label": "Interest reserve", "v": 500000, "note": "Pays the bank's interest until rent can", "tone": "d" },
+       { "label": "Total project cost", "v": 8000000, "hl": true, "note": "Every dollar needed to reach a finished, leased building", "tone": "n" }
+      ] },
+    { "t": "h", "x": "Read each part" },
+    { "t": "list", "items": [
+      "Land: compare the price with the as-is appraised value, and ask how long the borrower has owned it",
+      "Hard costs: should match a signed contract with a builder, not an estimate",
+      "Soft costs: look for missing lines, such as property taxes and insurance during the build",
+      "Contingency: commonly 5% to 10% of hard costs, more for a renovation or a difficult site",
+      "Interest reserve: test it yourself, as shown below"
+     ] },
+    { "t": "callout", "kind": "job", "h": "How a bank checks the budget", "x": "Most banks do not take the borrower's budget on faith. Before closing they send the plans, the budget and the contract to an outside construction consultant or engineer, who reports whether the building can be built for that cost in that time. The appraiser's [[cost-approach|cost approach]] is a second check on the same number." },
+    { "t": "h", "x": "Is the interest reserve big enough" },
+    { "t": "p", "x": "The loan balance starts at zero and climbs as each [[draw]] is funded, so interest starts small and grows. A quick estimate assumes the loan is about half drawn, on average, over the build. After completion the loan is fully drawn and the reserve must carry it until rent takes over. For Ridgeview the plan is 15 months to build and 5 months of carry after that, at an example rate of 8%." },
+    { "t": "calc", "title": "Test the interest reserve", "x": "Example: Ridgeview's $6,000,000 loan",
+      "inputs": [
+       { "id": "loan", "label": "Loan amount", "v": 6000000, "fmt": "usd" },
+       { "id": "rate", "label": "Interest rate", "v": 0.08, "fmt": "pct2", "min": 0.05, "max": 0.11, "step": 0.0025 },
+       { "id": "build", "label": "Months to build", "v": 15, "fmt": "mos", "min": 9, "max": 24, "step": 1 },
+       { "id": "avg", "label": "Average share drawn during the build", "v": 0.5, "fmt": "pct0", "min": 0.4, "max": 0.7, "step": 0.05 },
+       { "id": "carry", "label": "Months of carry after completion", "v": 5, "fmt": "mos", "min": 0, "max": 12, "step": 1, "hint": "Months before rent covers the interest" },
+       { "id": "budget", "label": "Reserve in the budget", "v": 500000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "b", "label": "Interest during the build", "f": "loan * avg * rate * build / 12", "fmt": "usd", "expect": 300000 },
+       { "id": "c", "label": "Interest during the carry", "f": "loan * rate * carry / 12", "fmt": "usd", "expect": 200000 },
+       { "id": "need", "label": "Reserve needed", "f": "b + c", "fmt": "usd", "key": true, "expect": 500000 },
+       { "label": "Reserve left over, or short", "f": "budget - need", "fmt": "usd", "expect": 0, "test": { "op": ">=", "v": 0, "pass": "Reserve covers the plan", "fail": "Reserve runs out early" } }
+      ] },
+    { "t": "p", "x": "Slide the build to 18 months, or the rate to 9%, and the reserve fails. When that happens the borrower pays interest from its own pocket, and a borrower already stretched by the project often cannot. Delay is a cost." },
+    { "t": "h", "x": "Sources and uses" },
+    { "t": "p", "x": "A [[sources-and-uses|sources and uses]] table puts the budget on one side and the money to pay for it on the other. The two sides must be equal to the dollar." },
+    { "t": "viz", "kind": "balance", "title": "Example: who pays for Ridgeview", "fmt": "usd", "cap": "Both sides total $8,000,000. If uses grow, a source has to grow with them, and it should not be the loan",
+      "left": { "h": "Uses", "items": [
+        { "h": "Land", "v": 1200000, "tone": "n" },
+        { "h": "Hard costs", "v": 5200000, "tone": "b" },
+        { "h": "Soft costs", "v": 800000, "tone": "c" },
+        { "h": "Contingency", "v": 300000, "tone": "n" },
+        { "h": "Interest reserve", "v": 500000, "tone": "n" }
+       ] },
+      "right": { "h": "Sources", "items": [
+        { "h": "Borrower land", "x": "Owned free and clear", "v": 1200000, "tone": "a" },
+        { "h": "Borrower cash", "x": "Spent before the first bank draw", "v": 800000, "tone": "a" },
+        { "h": "Construction loan", "v": 6000000, "tone": "d" }
+       ] } },
+    { "t": "viz", "kind": "formula", "title": "Loan to cost", "cap": "Example: Ridgeview",
+      "parts": [
+       { "h": "Construction loan", "v": 6000000, "fmt": "usd", "tone": "d" },
+       { "h": "Total project cost", "x": "Every line of the budget, land included", "v": 8000000, "fmt": "usd", "op": "÷", "tone": "n" }
+      ],
+      "result": { "h": "Loan to cost", "x": "The borrower funds the other 25%", "v": 0.75, "fmt": "pct0" } },
+    { "t": "p", "x": "[[ltc|Loan to cost]] is the construction lender's first sizing test. It measures how much of the project the borrower is paying for. Many banks want the borrower to fund 20% to 35% of cost, depending on the property type and the sponsor, and policy varies. Loan to value, the subject of the next lesson, is the second test. The loan must pass both, so the smaller answer wins." },
+    { "t": "h", "x": "Equity goes in first" },
+    { "t": "viz", "kind": "stack", "title": "Example: the order of funding at Ridgeview", "cap": "The bank's first dollar goes in only after the borrower's last", "top": "First dollars in", "bottom": "Last dollars in", "scale": true,
+      "layers": [
+       { "h": "Borrower land", "x": "In at closing", "v": 1200000, "fmt": "usd", "tone": "a" },
+       { "h": "Borrower cash", "x": "Pays early soft costs and site work", "v": 800000, "fmt": "usd", "tone": "a" },
+       { "h": "Bank loan", "x": "Funds the rest, one inspected draw at a time", "v": 6000000, "fmt": "usd", "tone": "d" }
+      ] },
+    { "t": "callout", "kind": "key", "h": "Why first", "x": "If the borrower's $2,000,000 is spent before the bank funds, the borrower has the most to lose by walking away, and every bank dollar goes into a project that is already partly built with someone else's money. If the project stops at month 5, the bank is owed far less than the site has cost. Funding side by side, or bank first, gives that protection away." },
+    { "t": "callout", "kind": "watch", "h": "Equity that is not really equity", "x": "Three things get dressed up as borrower equity: land counted at a value far above what was paid, a developer fee the borrower pays itself out of the loan, and money borrowed from someone else with a second lien on the project. Ask where each equity dollar came from, and get statements showing it was spent." },
+    { "t": "steps", "items": [
+      { "h": "Tie the budget to documents", "x": "Land to the closing statement, hard costs to the signed contract, soft costs to invoices and proposals." },
+      { "h": "Test the cushions", "x": "Recompute the interest reserve, and compare the contingency with the size and difficulty of the job." },
+      { "h": "Balance sources and uses", "x": "They must be equal. Then compute loan to cost." },
+      { "h": "Verify the equity", "x": "See proof that the cash exists, and write the funding order into the loan agreement." }
+     ] }
+   ],
+   "terms": ["construction-budget", "hard-costs", "soft-costs", "contingency", "interest-reserve", "ltc", "sources-and-uses", "draw", "cost-approach"],
+   "quiz": [
+    { "q": "A project costs $10,000,000 in total. The borrower owns the land, worth $1,500,000, and will put in $1,000,000 of cash. The bank funds the rest. What is loan to cost?", "choices": ["85%", "75%", "90%", "25%"], "answer": 1, "why": "Equity is $2,500,000, so the loan is $7,500,000, or 75% of cost. The 85% answer counts the land and forgets the cash. The 25% answer is the borrower's share, not the bank's." },
+    { "q": "A $4,000,000 loan at 8% will be about half drawn on average during a 12 month build, then fully drawn for 6 months of lease-up. Roughly what interest reserve does the plan need?", "choices": ["$160,000", "$240,000", "$480,000", "$320,000"], "answer": 3, "why": "The build costs $4,000,000 times 50% times 8%, or $160,000. Six months fully drawn costs another $160,000. The $160,000 answer stops at completion, which is when the interest bill is largest." },
+    { "q": "Six months into the build, steel prices add $200,000 to hard costs. The contingency has $90,000 left. What should happen?", "choices": ["The borrower deposits the $110,000 shortfall before more loan dollars fund", "The bank raises the loan by $110,000", "The interest reserve is moved over to cover it"], "answer": 0, "why": "Overruns beyond the contingency are the borrower's to fund. Moving the interest reserve is tempting because the money is already there, but it only shifts the shortfall to the end of the project." },
+    { "q": "A borrower says it has 25% equity in a project. Which fact would make you doubt that most?", "choices": ["The land was bought for cash three years ago", "The equity is the land, counted at twice what the borrower paid for it last year", "The cash equity was spent on architect fees before closing"], "answer": 1, "why": "Equity is money actually at risk. Land marked up to twice a recent price is a claim about value, not cash paid. Money already spent on real project costs is good equity if it can be documented." }
+   ],
+   "practice": "Take the Ridgeview budget and raise hard costs by 8%. Rebuild sources and uses on paper with the loan held at $6,000,000 and the contingency left untouched. How much more cash must the borrower bring, and what is the new loan to cost?",
+   "deeper": [
+    { "label": "Federal Reserve Commercial Bank Examination Manual", "url": "https://www.federalreserve.gov/publications/supervision_cbem.htm", "x": "Section 2100, Real Estate Construction Loans, covers budgets, equity and disbursement" }
+   ]
+  },
+  {
+   "id": "m16-l3",
+   "big": "A project has three values: the land today, the building the day it is finished, and the building once it is leased. Each answers a different question, and the loan is tested against the right one.",
+   "blocks": [
+    { "t": "p", "x": "When a bank lends on a finished building, the [[appraisal]] gives one value. For a project, the appraiser gives three, each as of a different date. Mixing them up is one of the easiest mistakes in a construction file, and it always flatters the loan, because the highest value belongs to a building that does not exist yet and may never be fully leased." },
+    { "t": "viz", "kind": "compare", "title": "Example: three values in the Ridgeview appraisal", "cap": "Same property, three dates, three numbers",
+      "cols": [
+       { "h": "As-is", "x": "$1,200,000", "tone": "n", "items": ["The property as it stands today", "For Ridgeview, bare land", "What the bank has if nothing is built", "Used for a land advance and for equity credit"] },
+       { "h": "As-completed", "x": "$8,200,000", "tone": "b", "items": ["Value on the day construction ends", "Finished, but only 60% leased", "A forecast as of a future date", "Used to size the construction loan"] },
+       { "h": "As-stabilized", "x": "$9,000,000", "tone": "a", "items": ["Value once leased to a normal level", "Assumes 95% occupancy at market rent", "The furthest forecast of the three", "Used to test the permanent loan"] }
+      ] },
+    { "t": "p", "x": "The [[as-is-value|as-is value]] is a fact about today. The other two are forecasts. [[as-completed-value|As-completed]] is the value the appraiser expects on the day the builder is done. [[as-stabilized-value|As-stabilized]] is the value once the building reaches the occupancy it should hold for the long run. The gap between them is the cost and risk of lease-up: lost rent, leasing commissions and the chance that tenants do not come." },
+    { "t": "h", "x": "Where the stabilized number comes from" },
+    { "t": "viz", "kind": "waterfall", "title": "Example: Ridgeview's stabilized income", "fmt": "usd", "cap": "20,000 square feet at $35, on leases where tenants pay the building's expenses. Divided by a 7.2% cap rate, this income is worth $9,000,000",
+      "items": [
+       { "label": "Rent at full occupancy", "v": 700000, "kind": "start" },
+       { "label": "Vacancy at 5%", "v": 35000, "kind": "sub" },
+       { "label": "Owner's costs", "v": 17000, "kind": "sub" },
+       { "label": "Net operating income", "v": 648000, "kind": "total" }
+      ] },
+    { "t": "p", "x": "Every input in that figure is an assumption about the future: the rent, the time to fill the space, and the [[cap-rate|cap rate]] a buyer will accept for the [[noi|net operating income]]. Read the appraiser's rent comparables and ask whether they are signed leases or asking rents. Then move the cap rate up half a point and see what happens. At 7.7%, the same income is worth about $8,400,000." },
+    { "t": "h", "x": "Which loan to value applies when" },
+    { "t": "p", "x": "[[ltv|Loan to value]] is the loan divided by the value. With three values there are three ratios, and each belongs to a moment in the loan's life." },
+    { "t": "viz", "kind": "flow", "title": "The loan is tested against a different value at each stage", "cap": "Banks commonly use as-completed value for the construction loan. Some policies allow as-stabilized for a building that is largely pre-leased",
+      "nodes": [
+       { "h": "Before construction", "x": "Money advanced on the land is measured against as-is value", "tone": "n" },
+       { "h": "During construction", "x": "The full loan is measured against cost and against as-completed value", "tone": "b" },
+       { "h": "At conversion", "x": "The permanent loan is measured against as-stabilized value and real leases", "tone": "a" }
+      ] },
+    { "t": "calc", "title": "Loan to value, three ways", "x": "Example: Ridgeview. Slide the loan to find where each test fails",
+      "inputs": [
+       { "id": "loan", "label": "Construction loan", "v": 6000000, "fmt": "usd", "min": 4000000, "max": 8000000, "step": 100000 },
+       { "id": "cost", "label": "Total project cost", "v": 8000000, "fmt": "usd" },
+       { "id": "comp", "label": "As-completed value", "v": 8200000, "fmt": "usd" },
+       { "id": "stab", "label": "As-stabilized value", "v": 9000000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "label": "Loan to cost", "f": "loan / cost", "fmt": "pct", "expect": 0.75 },
+       { "label": "Loan to as-completed value", "f": "loan / comp", "fmt": "pct", "key": true, "expect": 0.7317, "test": { "op": "<=", "v": 0.8, "pass": "Within the 80% supervisory limit", "fail": "Above the 80% supervisory limit" } },
+       { "label": "Loan to as-stabilized value", "f": "loan / stab", "fmt": "pct", "expect": 0.6667 },
+       { "label": "Largest loan at 80% of as-completed value", "f": "0.8 * comp", "fmt": "usd", "expect": 6560000 }
+      ] },
+    { "t": "table", "head": ["Loan type", "Supervisory limit"], "fmt": "pct0",
+      "rows": [
+       ["Raw land", 0.65],
+       ["Land development", 0.75],
+       ["Commercial, apartment and other nonresidential construction", 0.8],
+       ["One to four family construction", 0.85],
+       ["Improved property", 0.85]
+      ],
+      "note": "From the interagency real estate lending standards (12 CFR Part 365 and its sister rules). A bank may make loans above these limits, but all of them together may not exceed 100% of its capital, and those other than one to four family homes may not exceed 30%." },
+    { "t": "callout", "kind": "rule", "h": "Policy is tighter than the rule", "x": "The [[supervisory-ltv|supervisory limits]] are outer walls. A bank's own [[credit-policy|credit policy]] usually sits inside them, for example 75% of as-completed value and 75% of cost for commercial construction, and less for land. Test a loan against policy first. A loan that passes the regulation and fails policy is still a [[policy-exception|policy exception]]." },
+    { "t": "viz", "kind": "bars", "title": "Example: Ridgeview's loan against cost and each value", "fmt": "usd", "cap": "On day one the bank's lien is on land worth a fifth of the loan it has promised. The cover is built draw by draw",
+      "ref": { "v": 6000000, "label": "Loan" },
+      "items": [
+       { "label": "As-is value", "v": 1200000, "tone": "n" },
+       { "label": "Total cost", "v": 8000000, "tone": "c" },
+       { "label": "As-completed value", "v": 8200000, "tone": "b" },
+       { "label": "As-stabilized value", "v": 9000000, "tone": "a" }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Value is not cost", "x": "A project can cost more than it will be worth. When cost is above as-completed value, the borrower is spending a dollar to make less than a dollar, and loan to cost will pass while loan to value fails. That is why both tests are run. At Ridgeview, $8,000,000 of cost produces $8,200,000 at completion. Most of the profit appears only once the building is leased." },
+    { "t": "steps", "items": [
+      { "h": "Find all three values and their dates", "x": "They are in the appraisal's summary. Write down the date each one is as of." },
+      { "h": "Check the assumptions behind the two forecasts", "x": "Rent, lease-up time, vacancy and cap rate. Compare each with the borrower's own projections." },
+      { "h": "Run loan to cost and loan to value", "x": "Use the value your policy names for the construction loan, and as-stabilized value for the permanent loan." },
+      { "h": "Compare with policy, then with the supervisory limit", "x": "Name any exception in the memo." }
+     ] }
+   ],
+   "terms": ["appraisal", "as-is-value", "as-completed-value", "as-stabilized-value", "cap-rate", "noi", "ltv", "supervisory-ltv", "credit-policy", "policy-exception"],
+   "quiz": [
+    { "q": "A bank will lend up to 75% of as-completed value and 75% of cost. Cost is $12,000,000 and as-completed value is $11,000,000. What is the largest loan?", "choices": ["$9,000,000", "$8,250,000", "$8,800,000"], "answer": 1, "why": "75% of cost is $9,000,000 and 75% of value is $8,250,000. The loan must pass both, so the smaller answer wins. The $9,000,000 answer ignores that this project costs more than it will be worth." },
+    { "q": "An appraisal shows as-is $900,000, as-completed $5,000,000 and as-stabilized $5,800,000. The memo says the $4,200,000 construction loan is 72% loan to value. What did the writer do?", "choices": ["Used the as-stabilized value, which hides an 84% ratio at completion", "Used the as-completed value correctly", "Used the as-is value"], "answer": 0, "why": "$4,200,000 is 72% of $5,800,000. Against the as-completed value of $5,000,000 it is 84%, above the 80% supervisory limit for commercial construction." },
+    { "q": "Which value tells the bank what it has if the borrower defaults before any work starts?", "choices": ["As-stabilized", "As-completed", "As-is"], "answer": 2, "why": "As-is is the property as it stands today. The other two describe a building that has not been built." },
+    { "q": "The appraiser used a 6.5% cap rate. Recent sales of similar buildings were at 7.25%. What does that do to the as-stabilized value?", "choices": ["Understates it", "Nothing, cap rates only matter for existing buildings", "Overstates it, because a lower cap rate gives a higher value for the same income"], "answer": 2, "why": "Value is income divided by the cap rate, so a cap rate that is too low makes the value too high. Forecast values rest on a cap rate just as much as values of existing buildings do." }
+   ],
+   "practice": "Using the Ridgeview numbers, find the largest loan that passes all three of these at once: 75% of cost, 75% of as-completed value and 70% of as-stabilized value. Which test sets the limit?",
+   "deeper": [
+    { "label": "Supervisory loan to value limits, 12 CFR Part 365 Appendix A", "url": "https://www.law.cornell.edu/cfr/text/12/appendix-A_to_subpart_A_of_part_365", "x": "The limits and the rules for loans above them" },
+    { "label": "Interagency Appraisal and Evaluation Guidelines", "url": "https://www.occ.gov/news-issuances/bulletins/2010/bulletin-2010-42.html", "x": "How regulators expect banks to use values for proposed construction" }
+   ]
+  },
+  {
+   "id": "m16-l4",
+   "big": "Construction loans are paid out in pieces, each earned by finished work. Before each draw the bank checks the work is in place, nobody else has a claim on it, and the money left will finish the job.",
+   "blocks": [
+    { "t": "p", "x": "The bank does not hand over $6,000,000 at closing. It funds a [[draw]] about once a month, on a [[draw-schedule|draw schedule]] set in the loan agreement, and only for work already done. This is the main protection in construction lending: at every point, the loan balance should be matched by value in the ground. An analyst needs to be able to read every paper in a draw package." },
+    { "t": "viz", "kind": "flow", "title": "One draw, start to finish", "cap": "Four checks stand between the request and the money",
+      "nodes": [
+       { "h": "Draw request", "x": "Borrower and builder certify the work done this month", "tone": "n" },
+       { "h": "Inspection", "x": "Bank's inspector confirms the work is in place", "tone": "b" },
+       { "h": "Lien waivers", "x": "Builder and subcontractors confirm they were paid from the last draw", "tone": "c" },
+       { "h": "Title date-down", "x": "Title company confirms no new liens were recorded", "tone": "a" },
+       { "h": "Balance test", "x": "Money left is at least the cost to finish", "tone": "b" },
+       { "h": "Funding", "x": "Bank pays the draw, less retainage", "tone": "d" }
+      ] },
+    { "t": "h", "x": "The draw request" },
+    { "t": "p", "x": "The request is a standard form: the builder's application for payment, with a schedule of values behind it that lists every line of the contract and how far along each one is. The form works down from the contract amount to the check being asked for. Here is draw 4 on the Ridgeview construction contract." },
+    { "t": "viz", "kind": "anatomy", "doc": "Application for payment", "sub": "Example: Ridgeview draw 4, hard costs, month 7", "fmt": "usd", "title": "A draw request, line by line", "cap": "The builder has done $500,000 of new work and is asking for $450,000",
+      "rows": [
+       { "line": "1", "label": "Original contract amount", "v": 5200000, "note": "Must match the hard cost line of the budget" },
+       { "line": "2", "label": "Approved change orders", "v": 0, "note": "Any change raises the cost to finish. Ask who pays for it" },
+       { "line": "3", "label": "Work completed to date", "v": 2600000, "hl": true, "note": "50% of the contract. The inspector tests this number", "tone": "b" },
+       { "line": "4", "label": "Retainage held, 10%", "v": 260000, "note": "Earned but not paid until the job is finished", "tone": "c" },
+       { "line": "5", "label": "Earned less retainage", "v": 2340000 },
+       { "line": "6", "label": "Less earlier payments", "v": 1890000, "note": "Tie to the last request" },
+       { "line": "7", "label": "Payment due this draw", "v": 450000, "hl": true, "note": "$500,000 of new work less $50,000 held back", "tone": "d" },
+       { "line": "8", "label": "Balance to finish, with retainage", "v": 2860000, "note": "What the builder is still owed. Compare with loan dollars left" }
+      ] },
+    { "t": "p", "x": "[[retainage|Retainage]] is a slice of each payment, commonly 5% to 10%, that the owner holds back until the job is complete. It keeps the builder interested in finishing the last and least profitable items, and it leaves a pool of money to fix defects or pay a subcontractor the builder skipped. The bank funds retainage only when it is released at the end." },
+    { "t": "h", "x": "The three outside checks" },
+    { "t": "viz", "kind": "compare", "title": "Who confirms what before the bank pays",
+      "cols": [
+       { "h": "Inspector", "x": "Is the work really there", "tone": "b", "items": ["Walks the site before each draw", "Compares percent complete with the request, line by line", "Flags materials billed but not delivered", "Reports whether the job is on schedule"] },
+       { "h": "Lien waivers", "x": "Has everyone been paid", "tone": "c", "items": ["Signed by the builder, subcontractors and suppliers", "Each gives up lien rights for what it was paid", "A missing waiver means someone may not have been paid", "Collected for the last draw before the next one funds"] },
+       { "h": "Title date-down", "x": "Is the bank still first", "tone": "a", "items": ["Title company searches the records again", "Shows any lien filed since the last draw", "Extends the title policy to cover the new advance", "Ordered before every draw"] }
+      ] },
+    { "t": "callout", "kind": "law", "h": "Why unpaid workers matter to a lender", "x": "In most states a contractor, subcontractor or supplier who is not paid can record a [[lien]] against the property, often called a mechanic's lien. State law sets its priority, and in some states it can rank ahead of the bank's [[deed-of-trust|deed of trust]]. The rules differ state by state, which is why banks rely on [[lien-waiver|lien waivers]], date-downs and [[title-insurance|title insurance]] on every draw." },
+    { "t": "h", "x": "Keeping the loan in balance" },
+    { "t": "p", "x": "A loan is in balance when the money left to spend is at least the cost to finish. Run this test at every draw, using the inspector's cost to complete and not the original budget. If the test fails, the borrower deposits the shortfall before another bank dollar goes out. A bank that funds the gap itself has raised its loan on a project that has just shown it is over budget." },
+    { "t": "calc", "title": "Is Ridgeview in balance at month 7", "x": "Example: loan dollars left against the cost to finish, after a $250,000 overrun",
+      "inputs": [
+       { "id": "loan", "label": "Loan commitment", "v": 6000000, "fmt": "usd" },
+       { "id": "drawn", "label": "Loan funded to date", "v": 2400000, "fmt": "usd" },
+       { "id": "left", "label": "Budget not yet spent", "v": 3600000, "fmt": "usd", "hint": "All remaining lines, including unused contingency" },
+       { "id": "cont", "label": "Unused contingency inside that", "v": 300000, "fmt": "usd" },
+       { "id": "over", "label": "New costs found since the budget was set", "v": 250000, "fmt": "usd", "min": 0, "max": 800000, "step": 10000 }
+      ],
+      "outs": [
+       { "id": "avail", "label": "Loan dollars left", "f": "loan - drawn", "fmt": "usd", "expect": 3600000 },
+       { "id": "finish", "label": "Cost to finish", "f": "left - cont + over", "fmt": "usd", "expect": 3550000 },
+       { "label": "Cushion, or shortfall", "f": "avail - finish", "fmt": "usd", "key": true, "expect": 50000, "test": { "op": ">=", "v": 0, "pass": "In balance", "fail": "Out of balance: the borrower deposits the gap" } }
+      ] },
+    { "t": "p", "x": "The borrower's $2,000,000 is already spent, so the loan is the only money left. A $250,000 overrun is absorbed by the [[contingency]] and leaves just $50,000 of cushion with half the hard costs still to build. Slide the overrun to $450,000 and the loan is out of balance by $150,000." },
+    { "t": "viz", "kind": "timeline", "title": "Example: Ridgeview's draws over the life of the loan", "cap": "Equity first, then monthly draws, then retainage and interest at the end",
+      "items": [
+       { "when": "Month 0", "h": "Closing", "x": "Loan balance is zero. Land is in and borrower cash is ready", "tone": "a" },
+       { "when": "Months 1 to 3", "h": "Borrower cash is spent", "x": "$800,000 pays early soft costs and site work", "tone": "a" },
+       { "when": "Month 4", "h": "Draw 1", "x": "First bank dollars, after proof the equity is spent", "tone": "d" },
+       { "when": "Month 7", "h": "Draw 4", "x": "Loan balance $2,400,000, half of the hard costs in place", "tone": "d" },
+       { "when": "Month 15", "h": "Final construction draw", "x": "Certificate of occupancy and the architect's sign-off", "tone": "d" },
+       { "when": "Month 16", "h": "Retainage released", "x": "After final lien waivers and the list of small fixes is done", "tone": "c" },
+       { "when": "Months 16 to 24", "h": "Interest reserve draws", "x": "Continue through lease-up until rent covers interest", "tone": "n" }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Signs a project is slipping", "x": "Draw requests that run ahead of the inspector's percent complete. Requests to move money out of contingency or the [[interest-reserve|interest reserve]] early in the job. Change orders with no source of payment. Missing lien waivers. Materials billed but stored off site. A schedule that slides a little every month. Any one of these is a reason to slow down before funding." },
+    { "t": "steps", "items": [
+      { "h": "Tie the request to the last one", "x": "Earlier payments on this request must equal the total paid through the prior draw." },
+      { "h": "Compare with the inspection", "x": "Fund the lower of what was requested and what the inspector confirms, line by line." },
+      { "h": "Clear title and waivers", "x": "No new liens on the date-down, and signed waivers for everything paid with the last draw." },
+      { "h": "Run the balance test", "x": "Loan dollars left against the inspector's cost to finish, retainage included." },
+      { "h": "Update the budget tracker", "x": "Record what each budget line has used and what is left, so the next draw starts from a clean number." }
+     ] }
+   ],
+   "terms": ["draw", "draw-schedule", "retainage", "lien-waiver", "title-insurance", "deed-of-trust", "lien", "contingency", "interest-reserve"],
+   "quiz": [
+    { "q": "A builder has completed $1,800,000 of a $4,000,000 contract. Retainage is 10% and $1,350,000 has been paid on earlier draws. How much is due this draw?", "choices": ["$450,000", "$270,000", "$180,000", "$405,000"], "answer": 1, "why": "$1,800,000 less 10% retainage is $1,620,000 earned. Less $1,350,000 already paid leaves $270,000. The $450,000 answer forgets to hold back retainage." },
+    { "q": "The request says the roof is 100% complete. The inspector says 60%. What does the bank fund for that line?", "choices": ["100%, because the builder certified it", "Nothing until the roof is done", "60%, what the inspector confirmed"], "answer": 2, "why": "The bank funds work in place, as confirmed by its own inspector. Funding nothing would starve a job that is making real progress." },
+    { "q": "Undisbursed loan is $2,000,000. The inspector's cost to complete is $2,300,000 and the contingency is used up. What is the right next step?", "choices": ["Fund the draw and revisit next month", "Increase the loan by $300,000", "Release the retainage to cover it", "Have the borrower deposit $300,000 before the next advance"], "answer": 3, "why": "The loan is out of balance by $300,000, and the borrower cures it with cash. Raising the loan is the tempting fix, but it puts more bank money into a project that is over budget." },
+    { "q": "The title date-down before draw 6 shows a lien recorded by the electrical subcontractor. What does that most likely mean?", "choices": ["Money from an earlier draw did not reach the subcontractor", "The electrician has finished its work", "The appraisal is out of date"], "answer": 0, "why": "A subcontractor records a lien when it has not been paid. The bank funded the work, so the money stopped somewhere between the borrower, the builder and the subcontractor." }
+   ],
+   "practice": "On paper, build draw 5 for Ridgeview. The builder completes another $600,000 of work in month 8. Work the form from the contract amount down to the payment due, with 10% retainage, and state the new balance to finish.",
+   "deeper": [
+    { "label": "Federal Reserve Commercial Bank Examination Manual", "url": "https://www.federalreserve.gov/publications/supervision_cbem.htm", "x": "Section 2100 describes disbursement controls, inspections and lien protection" }
+   ]
+  },
+  {
+   "id": "m16-l5",
+   "big": "The bank lends to the developer, but the builder finishes the building. Check the builder like a borrower, read who bears an overrun under the contract, and know who pays if the builder fails.",
+   "blocks": [
+    { "t": "p", "x": "Completion risk and cost risk both run through one company: the general contractor. The bank has no contract with it. The borrower hires the builder, the builder hires subcontractors, and the bank's money flows down that chain. So before closing you study three things: who the builder is, what the contract makes it responsible for, and what backs the job up if the builder cannot finish." },
+    { "t": "viz", "kind": "graph", "title": "Who has promised what to whom", "cap": "The bank's only contracts are with the borrower and the guarantor. Everything else reaches the bank by assignment",
+      "nodes": [
+       { "id": "bank", "h": "Bank", "x": "Funds the draws", "col": 1, "row": 1, "tone": "d" },
+       { "id": "borrower", "h": "Borrower", "x": "Owns the project", "col": 2, "row": 1, "tone": "a" },
+       { "id": "builder", "h": "General contractor", "x": "Builds for a price", "col": 3, "row": 1, "tone": "b" },
+       { "id": "subs", "h": "Subcontractors", "x": "Do most of the work", "col": 4, "row": 1, "tone": "b" },
+       { "id": "guarantor", "h": "Guarantor", "x": "Promises repayment and completion", "col": 1, "row": 2, "tone": "a" },
+       { "id": "architect", "h": "Architect", "x": "Draws the plans, certifies progress", "col": 2, "row": 2, "tone": "n" },
+       { "id": "surety", "h": "Surety", "x": "Stands behind the builder's bonds", "col": 3, "row": 2, "tone": "c" }
+      ],
+      "edges": [
+       { "from": "bank", "to": "borrower", "label": "Loan" },
+       { "from": "guarantor", "to": "bank", "label": "Guaranties" },
+       { "from": "borrower", "to": "builder", "label": "Construction contract" },
+       { "from": "builder", "to": "subs", "label": "Subcontracts" },
+       { "from": "borrower", "to": "architect", "label": "Design contract" },
+       { "from": "surety", "to": "builder", "label": "Bonds" }
+      ] },
+    { "t": "h", "x": "Checking the builder" },
+    { "t": "p", "x": "Treat the contractor as a second borrower. A builder that fails halfway is the most expensive event in construction lending: work stops, subcontractors record liens, and a replacement builder charges a premium to take over someone else's job." },
+    { "t": "table", "head": ["What you ask for", "What it tells you"],
+      "rows": [
+       ["List of finished projects, with owner references", "Whether it has built this type and size before"],
+       ["Financial statements for two or three years", "Working capital and net worth to carry the job between payments"],
+       ["Work in progress schedule", "How many other jobs are under way and whether they are making money"],
+       ["Bank and supplier references", "Whether it pays subcontractors and suppliers on time"],
+       ["License and insurance certificates", "That it may legally do the work and that losses are insured"],
+       ["Letter from its surety", "How large a job a bonding company will stand behind"]
+      ] },
+    { "t": "viz", "kind": "bars", "title": "Example: the Ridgeview contract against the builder's record", "fmt": "usd", "cap": "Calloway Builders has finished larger jobs, and Ridgeview is about a quarter of a year's work for it",
+      "ref": { "v": 5200000, "label": "Ridgeview contract" },
+      "items": [
+       { "label": "Average of its last five jobs", "v": 4100000, "tone": "b" },
+       { "label": "Largest finished job", "v": 7500000, "tone": "b" },
+       { "label": "Other work now under way", "v": 14000000, "tone": "n" },
+       { "label": "Yearly volume", "v": 22000000, "tone": "n" }
+      ] },
+    { "t": "p", "x": "A [[wip-schedule|work in progress schedule]] lists each open job with its contract price, cost to date, billings and expected profit. Two things matter most to a lender: a job much larger than anything the builder has finished, and a backlog so heavy that this project will compete for crews and cash." },
+    { "t": "h", "x": "Who bears the overrun" },
+    { "t": "viz", "kind": "compare", "title": "Three kinds of construction contract", "cap": "Cost risk sits with the builder on the left and with the owner on the right",
+      "cols": [
+       { "h": "Fixed price", "x": "Also called lump sum", "tone": "a", "items": ["Builder agrees to one price for the plans as drawn", "Overruns are the builder's problem", "Changes to the plans still cost the owner", "Needs complete plans before signing"] },
+       { "h": "Guaranteed maximum price", "x": "Cost plus a fee, with a ceiling", "tone": "b", "items": ["Owner pays actual cost plus a fee, up to a cap", "Above the cap, the builder pays", "Savings below the cap are often shared", "Common on commercial projects"] },
+       { "h": "Cost plus", "x": "No ceiling", "tone": "d", "items": ["Owner pays actual cost plus a fee", "Overruns are the owner's problem", "The budget is only an estimate", "Lenders want more contingency and a stronger guarantor"] }
+      ] },
+    { "t": "p", "x": "A fixed price or a [[guaranteed-maximum-price|guaranteed maximum price]] moves cost risk from the borrower to the builder, which is where a lender wants it. But the promise is only as good as the builder's balance sheet, and it covers only the plans as drawn. Change orders, unforeseen site conditions and allowances (lines priced as a placeholder) all reopen the price. Read the exclusions page before you trust the total." },
+    { "t": "h", "x": "If the builder fails" },
+    { "t": "viz", "kind": "matrix", "title": "What covers which failure", "xlabel": "Protection", "ylabel": "What goes wrong", "cap": "Bonds answer for the builder. The completion guaranty answers for everything",
+      "xs": ["Performance bond", "Payment bond", "Completion guaranty"],
+      "ys": ["Builder walks off or goes broke", "Subcontractors are not paid", "Costs exceed the loan", "Borrower gives up"],
+      "cells": [
+       [{ "x": "Surety finishes the job or pays", "tone": "a" }, { "x": "No", "tone": "n" }, { "x": "Guarantor must finish", "tone": "a" }],
+       [{ "x": "No", "tone": "n" }, { "x": "Surety pays them", "tone": "a" }, { "x": "Guarantor must clear the liens", "tone": "a" }],
+       [{ "x": "Only if the builder caused it", "tone": "c" }, { "x": "No", "tone": "n" }, { "x": "Guarantor funds the gap", "tone": "a" }],
+       [{ "x": "No", "tone": "n" }, { "x": "No", "tone": "n" }, { "x": "Guarantor is still bound", "tone": "a" }]
+      ] },
+    { "t": "p", "x": "A [[surety-bond|surety bond]] is a promise by a third company, the surety, to step in if the builder defaults. A performance bond covers finishing the work. A payment bond covers paying subcontractors and suppliers. The owner is the party protected, so the bank asks to be named on the bonds as well. Bonds add to the cost of the job, so many private projects with a strong builder go without them. That is a judgment the memo should explain." },
+    { "t": "callout", "kind": "key", "h": "The completion guaranty", "x": "A [[completion-guaranty|completion guaranty]] is a promise by the sponsor, personally or through a strong company, to finish the building free of liens and pay every cost above the budget, whatever the reason. It is separate from the guaranty of repayment. It is worth exactly as much as the [[guarantor|guarantor's]] cash and unpledged assets, so verify [[liquidity]] at approval and again during the build." },
+    { "t": "callout", "kind": "job", "h": "Assignments at closing", "x": "At closing the borrower assigns the construction contract, the architect's contract, the plans and the permits to the bank, and the builder and architect sign consents. If the bank ever has to take over, it can step into the borrower's place and finish with the same team and the same drawings." },
+    { "t": "steps", "items": [
+      { "h": "Underwrite the builder", "x": "References, finances, backlog, and a job list that includes projects like this one." },
+      { "h": "Read the contract", "x": "Type, price, exclusions, allowances, [[retainage]], schedule, and who approves change orders." },
+      { "h": "Decide on bonds", "x": "Required, or waived for stated reasons such as the builder's strength and the guarantor's cash." },
+      { "h": "Size the completion guaranty against real liquidity", "x": "Compare the guarantor's cash with a plausible overrun, such as 10% of [[hard-costs|hard costs]]." }
+     ] }
+   ],
+   "terms": ["wip-schedule", "guaranteed-maximum-price", "surety-bond", "completion-guaranty", "guarantor", "liquidity", "retainage", "hard-costs"],
+   "quiz": [
+    { "q": "Under a guaranteed maximum price of $5,200,000, the building as drawn ends up costing $5,500,000 with no change orders. Who pays the extra $300,000?", "choices": ["The bank", "The borrower", "The builder"], "answer": 2, "why": "Above the cap, cost is the builder's. The borrower would pay only if the plans changed or an excluded item caused the overrun, which is why the exclusions matter." },
+    { "q": "A builder's largest finished job is $2,000,000. It is the low bidder on a $9,000,000 project. What is the main concern?", "choices": ["Its low price reduces the loan amount", "It has never managed a job this size, so completion risk is higher", "It will need to hold more retainage"], "answer": 1, "why": "A job more than four times anything the builder has finished strains its crews, cash and management. A low bid from an inexperienced builder is a warning, not a saving." },
+    { "q": "The builder goes bankrupt at 70% complete. Subcontractors are owed $400,000 for finished work. Which protection pays them?", "choices": ["Payment bond", "Performance bond", "Title insurance", "Interest reserve"], "answer": 0, "why": "A payment bond covers subcontractors and suppliers. The performance bond covers finishing the remaining 30% of the work, which is a different loss." },
+    { "q": "A sponsor signs a completion guaranty. Her net worth is $6,000,000, of which $150,000 is cash and the rest is equity in other development projects. Hard costs are $5,200,000. How much comfort does the guaranty give?", "choices": ["A great deal, since net worth exceeds the budget", "None, completion guaranties cannot be enforced", "Little, because a 10% overrun would need $520,000 of cash she does not have"], "answer": 2, "why": "An overrun is paid in cash, now. Net worth tied up in other projects cannot be spent, so liquidity is the measure of a completion guaranty." }
+   ],
+   "practice": "Find a standard construction contract form, online or in a real file. Locate five things: the contract price, how the price can change, the retainage percentage, the completion date, and what happens if the builder is late. Then write one sentence on who bears cost overruns.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Commercial Real Estate Lending booklet covers contractor review, bonds and guaranties" }
+   ]
+  },
+  {
+   "id": "m16-l6",
+   "big": "A construction loan is repaid by an event: the building is sold, or a permanent loan replaces it. Both depend on tenants or buyers arriving on schedule. Until they do, the bank is carrying an empty building.",
+   "blocks": [
+    { "t": "p", "x": "The day the builder finishes is the day the loan is largest and the income is smallest. What happens next is the [[takeout]]: the money that pays the construction loan off. It comes from one of two places. A building meant to be held is leased up and refinanced with a permanent loan. A project built to sell (houses, lots, condominiums) is sold off unit by unit. Either way the bank is now exposed to the market, not the builder." },
+    { "t": "viz", "kind": "timeline", "title": "Example: Ridgeview from completion to takeout", "cap": "Nine months to lease the empty space, then three years to prove the income",
+      "items": [
+       { "when": "Month 15", "h": "Construction ends", "x": "About $5,500,000 drawn, building 60% leased", "tone": "d" },
+       { "when": "Month 16", "h": "First tenant moves in", "x": "Valley Orthopedic Group starts paying $420,000 a year for 12,000 square feet", "tone": "a" },
+       { "when": "Months 16 to 24", "h": "Lease-up", "x": "8,000 square feet of empty suites to fill", "tone": "c" },
+       { "when": "Month 24", "h": "Conversion test", "x": "Occupancy and coverage must meet the loan agreement", "tone": "b" },
+       { "when": "Months 25 to 60", "h": "Mini-perm", "x": "Three years of principal and interest payments", "tone": "b" },
+       { "when": "Month 60", "h": "Maturity", "x": "Refinance with a long-term lender, or renew", "tone": "n" }
+      ] },
+    { "t": "h", "x": "Absorption: how fast the space fills" },
+    { "t": "p", "x": "[[absorption|Absorption]] is the pace at which a market takes up new space or new units: square feet leased per month, or houses sold per month. It turns empty space into a number of months, and months into interest. Take it from the appraisal's market study, then check it against what actually leased or sold nearby in the last year." },
+    { "t": "viz", "kind": "formula", "title": "Example: months to fill Ridgeview", "cap": "The plan allows nine months before the conversion test",
+      "parts": [
+       { "h": "Space still to lease", "x": "Square feet needed to reach 95% occupancy", "v": 7000, "fmt": "num", "tone": "c" },
+       { "h": "Absorption", "x": "Square feet leased per month in this market", "v": 1000, "fmt": "num", "op": "÷", "tone": "b" }
+      ],
+      "result": { "h": "Lease-up time", "x": "If the market study is right", "v": 7, "fmt": "mos" } },
+    { "t": "calc", "title": "What slow lease-up costs", "x": "Example: Ridgeview after completion, counting no rent from new tenants until the space is full",
+      "inputs": [
+       { "id": "space", "label": "Square feet still to lease", "v": 7000, "fmt": "num" },
+       { "id": "pace", "label": "Square feet leased per month", "v": 1000, "fmt": "num", "min": 250, "max": 2000, "step": 50 },
+       { "id": "loan", "label": "Loan balance", "v": 6000000, "fmt": "usd" },
+       { "id": "rate", "label": "Interest rate", "v": 0.08, "fmt": "pct2", "min": 0.05, "max": 0.11, "step": 0.0025 },
+       { "id": "anchor", "label": "Yearly rent from the pre-leased tenant", "v": 420000, "fmt": "usd", "min": 0, "max": 700000, "step": 10000, "hint": "Set to zero to see the project with no pre-leasing" }
+      ],
+      "outs": [
+       { "id": "months", "label": "Months to lease up", "f": "space / pace", "fmt": "mos", "expect": 7 },
+       { "id": "interest", "label": "Interest each month", "f": "loan * rate / 12", "fmt": "usd", "expect": 40000 },
+       { "id": "rent", "label": "Rent each month from the pre-leased tenant", "f": "anchor / 12", "fmt": "usd", "expect": 35000 },
+       { "id": "gap", "label": "Monthly shortfall", "f": "interest - rent", "fmt": "usd", "expect": 5000 },
+       { "label": "Carry cost until the space is leased", "f": "gap * months", "fmt": "usd", "key": true, "expect": 35000 }
+      ] },
+    { "t": "p", "x": "The pre-lease is what makes this project financeable. With the first tenant paying, seven months of lease-up costs about $35,000. Set that rent to zero and the same seven months costs $280,000, and the pace would likely be slower too, since an empty building is harder to lease. This is why lenders ask for pre-leasing on commercial projects, and pre-sales on projects built to sell, before they fund." },
+    { "t": "h3", "x": "Projects built to sell" },
+    { "t": "p", "x": "For houses, lots or condominiums the same idea is called sell-out. The loan is repaid a piece at a time. Each closing sends a set release price to the bank, commonly more than that unit's share of the loan, so the debt falls faster than the collateral. Banks also limit how many unsold homes a builder may have under construction at once. If absorption is 3 houses a month and 30 are unsold, the bank is ten months from repayment at today's pace." },
+    { "t": "h", "x": "Conversion to permanent debt" },
+    { "t": "p", "x": "Many bank construction loans are written with the next step built in. A [[mini-perm]] turns the construction loan into a short amortizing loan, commonly three to five years, once the building passes stated tests. It gives the property time to build an operating history before a long-term lender takes it out. The tests are the ones you already know from income property lending: occupancy, [[dscr|coverage]], [[debt-yield|debt yield]] and loan to value." },
+    { "t": "viz", "kind": "tiles", "title": "Example: Ridgeview's conversion tests at month 24", "cap": "Tested on signed leases and actual expenses, at the mini-perm payment",
+      "items": [
+       { "v": 0.95, "fmt": "pct0", "label": "Occupancy", "note": "Leases signed and tenants paying", "tone": "a" },
+       { "v": 648000, "fmt": "usd", "label": "Net operating income", "note": "From the rent roll, not the appraisal", "tone": "a" },
+       { "v": 508881, "fmt": "usd", "label": "Yearly payment", "note": "$6,000,000 at 7.00% over 25 years", "tone": "d" },
+       { "v": 1.27, "fmt": "x", "label": "Coverage", "note": "Above a 1.25x minimum", "tone": "good" },
+       { "v": 0.108, "fmt": "pct", "label": "Debt yield", "note": "Income divided by the loan", "tone": "n" },
+       { "v": 0.6667, "fmt": "pct", "label": "Loan to stabilized value", "note": "$6,000,000 against $9,000,000", "tone": "n" }
+      ] },
+    { "t": "p", "x": "If the building reaches only 80% occupancy, [[noi|net operating income]] falls short and coverage drops below the minimum. The loan agreement then gives the bank choices: extend the construction period for a fee, require a paydown to a balance the income supports, or call on the guarantors. Know which of these the documents allow before the test date arrives." },
+    { "t": "callout", "kind": "watch", "h": "Takeout risk is rate risk", "x": "The permanent loan is sized on the income and the interest rate on the day of conversion, not the day of approval. If rates rise two points during the build, the same income supports a smaller loan. Size the takeout at approval using a rate above today's, and say in the memo what balance the stabilized income would support at that rate." },
+    { "t": "h", "x": "High volatility commercial real estate, in plain words" },
+    { "t": "p", "x": "Banks must hold [[capital]] against every loan. Most business and real estate loans are counted at 100% of their balance for this purpose. A loan that funds the purchase, development or construction of real estate can fall into a class called [[hvcre|high volatility commercial real estate]] (HVCRE), which is counted at 150%. The bank must hold half again as much capital, so the loan costs the bank more to make. Whether a loan is HVCRE depends mostly on the borrower's equity." },
+    { "t": "viz", "kind": "tree", "title": "Is this construction loan HVCRE", "cap": "The rule rewards real equity that stays in the project",
+      "root": { "h": "Loan to buy, develop or build real estate", "tone": "n", "kids": [
+        { "edge": "Excluded type", "h": "Not HVCRE", "x": "One to four family homes, agricultural land, community development, existing income-producing property, loans made before 2015", "tone": "a" },
+        { "edge": "Any other project", "h": "Two tests", "x": "Both must be met", "tone": "c", "kids": [
+          { "edge": "Both met", "h": "Not HVCRE", "x": "Loan to value within the supervisory limit, and borrower put in 15% of as-completed value before the bank funded", "tone": "a" },
+          { "edge": "Either missed", "h": "HVCRE", "x": "150% risk weight until the loan is reclassified", "tone": "d" }
+         ] }
+       ] } },
+    { "t": "callout", "kind": "law", "h": "The 15% test at Ridgeview", "x": "[[as-completed-value|As-completed value]] is $8,200,000, so the borrower must have $1,230,000 of cash or land in the project before the bank advances. Ridgeview's sponsor has $2,000,000 in, and the loan is 73% of as-completed value against an 80% [[supervisory-ltv|supervisory limit]]. The loan is not HVCRE. The contributed capital has to stay in until the bank reclassifies the loan, so the loan agreement bars paying it back out during the build. Source: 12 CFR 324.2, as of December 2026." },
+    { "t": "steps", "items": [
+      { "h": "Name the takeout", "x": "Sale, refinance or conversion. State what income or price it needs." },
+      { "h": "Test absorption", "x": "Space or units left, divided by a pace you can support from recent deals." },
+      { "h": "Size the permanent loan today", "x": "Stabilized income, a stressed rate, policy coverage and loan to value. The smallest answer is the takeout." },
+      { "h": "Check HVCRE", "x": "Loan to value against the supervisory limit, and 15% of as-completed value contributed before funding." }
+     ] }
+   ],
+   "terms": ["takeout", "absorption", "mini-perm", "dscr", "debt-yield", "noi", "capital", "hvcre", "as-completed-value", "supervisory-ltv"],
+   "quiz": [
+    { "q": "A subdivision has 36 finished lots unsold. Builders have bought 4 lots a month over the past year. The loan matures in 6 months. What does absorption tell you?", "choices": ["At this pace sell-out takes 9 months, so the loan will not be repaid by maturity", "The loan will be repaid on time", "Lot prices should be raised"], "answer": 0, "why": "36 lots at 4 a month is 9 months. The loan needs an extension or a faster pace, and the analyst should say so now instead of at maturity." },
+    { "q": "Stabilized income is $500,000. The mini-perm payment on the full loan would be $430,000 a year, and the bank requires 1.25x. What happens at conversion?", "choices": ["It converts, since coverage is above 1.00x", "It fails the test, because coverage is 1.16x", "It converts if the appraisal supports the value"], "answer": 1, "why": "$500,000 divided by $430,000 is 1.16x, below the 1.25x minimum. Income covers the payment, but not with the cushion the agreement requires, so the loan must be paid down or the test extended." },
+    { "q": "A $7,000,000 loan will build an office with an as-completed value of $10,000,000. The borrower has put in $1,200,000 of cash and land before the first advance. Is the loan HVCRE?", "choices": ["No, loan to value is within the 80% limit", "No, any borrower equity is enough", "Yes, the borrower is $300,000 short of the 15% test"], "answer": 2, "why": "Both tests must be met. Loan to value is 70%, which passes, but 15% of $10,000,000 is $1,500,000 and the borrower has put in $1,200,000." },
+    { "q": "Rates rise from 7% to 9% during construction. The building leases exactly as planned. What is the risk?", "choices": ["None, since income met the plan", "The builder's price goes up", "The same income supports a smaller permanent loan, leaving a gap to pay off the construction loan"], "answer": 2, "why": "The permanent loan is sized by dividing income by the payment at the new rate. Higher rates mean a smaller loan for the same income, so a project can lease perfectly and still fall short at takeout." }
+   ],
+   "practice": "For Ridgeview, work out the permanent loan that stabilized income of $648,000 supports at a 9% rate, a 25 year amortization and 1.25x coverage. Use the payment calculator. How far short of $6,000,000 is it, and who would have to cover the gap?",
+   "deeper": [
+    { "label": "Definition of HVCRE exposure, 12 CFR 324.2", "url": "https://www.ecfr.gov/current/title-12/section-324.2", "x": "The 150% risk weight and its exclusions" },
+    { "label": "Federal Reserve Commercial Bank Examination Manual", "url": "https://www.federalreserve.gov/publications/supervision_cbem.htm", "x": "Section 2100 covers takeout commitments and repayment of construction loans" }
+   ]
+  }
+ ]
+}

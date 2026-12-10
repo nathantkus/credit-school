@@ -1,0 +1,2473 @@
+{
+  "id": "m04",
+  "viz": {
+    "kind": "flow",
+    "title": "From a rate to the number cash flow must cover",
+    "cap": "Each lesson adds one step. The fourth produces the figure every coverage test divides by",
+    "nodes": [
+      {
+        "h": "Interest and time",
+        "x": "Balance times rate times time, and how the days are counted",
+        "tone": "n"
+      },
+      {
+        "h": "The level payment",
+        "x": "One fixed payment that retires the loan on schedule",
+        "tone": "a"
+      },
+      {
+        "h": "Balloons and interest-only",
+        "x": "What is still owed when the loan comes due",
+        "tone": "a"
+      },
+      {
+        "h": "Annual debt service",
+        "x": "Twelve months of payments, across every loan",
+        "tone": "d"
+      },
+      {
+        "h": "Stress the rate",
+        "x": "The same loans two points higher, and sizing backward",
+        "tone": "d"
+      },
+      {
+        "h": "Prepayment and fees",
+        "x": "What it costs to leave early and what the bank really earns",
+        "tone": "n"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m04-l1",
+      "big": "Interest is rent on borrowed money: balance times rate times time. How the time is counted, and how often interest is added to the balance, change the dollars even when the stated rate stays the same.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "A loan rate is quoted per year, but [[interest]] is charged by the day or by the month. To check a payment, a payoff letter or the interest line on a statement, you need three things: the balance, the rate and the amount of time. This lesson shows how the three combine, and why two loans at the same rate can cost different amounts."
+        },
+        {
+          "t": "viz",
+          "kind": "formula",
+          "title": "Simple interest in one line",
+          "cap": "Example: $100,000 borrowed for one year at 8%",
+          "parts": [
+            {
+              "h": "Balance",
+              "x": "What is owed",
+              "v": 100000,
+              "fmt": "usd",
+              "tone": "d"
+            },
+            {
+              "h": "Rate",
+              "x": "Per year",
+              "v": 0.08,
+              "fmt": "pct0",
+              "op": "×",
+              "tone": "b"
+            },
+            {
+              "h": "Time",
+              "x": "Counted in years",
+              "v": 1,
+              "fmt": "yrs",
+              "op": "×",
+              "tone": "n"
+            }
+          ],
+          "result": {
+            "h": "Interest",
+            "x": "The cost of using the money",
+            "v": 8000,
+            "fmt": "usd"
+          }
+        },
+        {
+          "t": "p",
+          "x": "Interest worked out this way is called simple interest. Nothing is added to the balance along the way. For half a year the time is 0.5 and the interest is $4,000. For one month it is one twelfth, or $666.67. Every interest figure in lending starts from this line. The rest of the lesson is about the last box: how time is measured."
+        },
+        {
+          "t": "h",
+          "x": "The yearly rate and the rate for one period"
+        },
+        {
+          "t": "p",
+          "x": "Business loans state a yearly rate and collect monthly. The rate for one period is the yearly rate divided by the number of periods in a year. On Larkfield's equipment loan, {{request.equip.rate|pct2}} a year is about 0.604% a month. The first month's interest on {{request.equip.amount|usd}} is the balance times 7.25%, divided by 12."
+        },
+        {
+          "t": "calc",
+          "title": "One month of interest",
+          "x": "The first month on Larkfield's equipment loan",
+          "inputs": [
+            {
+              "id": "balance",
+              "label": "Balance",
+              "v": 480000,
+              "fmt": "usd",
+              "min": 100000,
+              "max": 2000000,
+              "step": 10000
+            },
+            {
+              "id": "rate",
+              "label": "Yearly rate",
+              "v": 0.0725,
+              "fmt": "pct2",
+              "min": 0.04,
+              "max": 0.12,
+              "step": 0.0025
+            }
+          ],
+          "outs": [
+            {
+              "label": "Rate for one month",
+              "f": "rate / 12",
+              "fmt": "pct2",
+              "expect": 0.00604167
+            },
+            {
+              "label": "Interest for one month",
+              "f": "balance * rate / 12",
+              "fmt": "usd2",
+              "key": true,
+              "expect": 2900
+            },
+            {
+              "label": "Interest for a year if the balance never moved",
+              "f": "balance * rate",
+              "fmt": "usd",
+              "expect": 34800
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "Compounding"
+        },
+        {
+          "t": "p",
+          "x": "Compounding means unpaid interest is added to the balance and then earns interest itself. When a borrower pays the interest every month, nothing compounds. That is the normal case on a commercial loan. Compounding matters when interest is not paid as it builds: a deposit account, a loan in default, or a construction loan whose interest is added to the balance each month."
+        },
+        {
+          "t": "viz",
+          "kind": "line",
+          "title": "$100,000 at 8% with nothing paid for five years",
+          "cap": "Example. The gap is interest earned on interest, and it widens every year",
+          "fmt": "usd",
+          "zero": false,
+          "xname": "End of year",
+          "x": [
+            "Start",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "series": [
+            {
+              "name": "Simple",
+              "tone": "a",
+              "vals": [
+                100000,
+                108000,
+                116000,
+                124000,
+                132000,
+                140000
+              ]
+            },
+            {
+              "name": "Compounded yearly",
+              "tone": "b",
+              "vals": [
+                100000,
+                108000,
+                116640,
+                125971,
+                136049,
+                146933
+              ]
+            }
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "key",
+          "h": "Two questions for any quoted rate",
+          "x": "Per what period, and compounded how often? At 8% compounded monthly, $100,000 left alone grows to about $108,300 in a year, not $108,000. The effective yearly rate is 8.30%. The stated rate did not change. The counting did."
+        },
+        {
+          "t": "h",
+          "x": "Counting the days"
+        },
+        {
+          "t": "p",
+          "x": "The last piece is how the note measures time. This is the [[day-count|day count]], and it is written in the interest paragraph of the [[promissory-note|promissory note]]. Three versions are common. They differ in how many days they give a month and how many they give a year."
+        },
+        {
+          "t": "viz",
+          "kind": "compare",
+          "title": "Three ways to count a month",
+          "cap": "The first number is days in the month. The second is days in the year",
+          "cols": [
+            {
+              "h": "30/360",
+              "x": "Every month has 30 days and the year has 360",
+              "tone": "n",
+              "items": [
+                "The same interest every month",
+                "A full year costs exactly the stated rate",
+                "What payment formulas and most schedules assume"
+              ]
+            },
+            {
+              "h": "Actual/365",
+              "x": "Real days in the month, over a 365 day year",
+              "tone": "b",
+              "items": [
+                "Interest changes with the length of the month",
+                "A full year costs exactly the stated rate",
+                "February is the cheapest month"
+              ]
+            },
+            {
+              "h": "Actual/360",
+              "x": "Real days in the month, over a 360 day year",
+              "tone": "d",
+              "items": [
+                "Daily rate is the yearly rate divided by 360",
+                "That daily rate is charged for all 365 days",
+                "A full year costs 365/360 of the stated rate",
+                "Very common on commercial loans, lines above all"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "head": [
+            "Larkfield's line, fully drawn",
+            "30/360",
+            "Actual/365",
+            "Actual/360"
+          ],
+          "fmt": "usd2",
+          "rows": [
+            [
+              "February, 28 days",
+              4843.75,
+              4458.9,
+              4520.83
+            ],
+            [
+              "April, 30 days",
+              4843.75,
+              4777.4,
+              4843.75
+            ],
+            [
+              "July, 31 days",
+              4843.75,
+              4936.64,
+              5005.21
+            ],
+            {
+              "cells": [
+                "A full year, 365 days",
+                58125.0,
+                58125.0,
+                58932.29
+              ],
+              "total": true
+            }
+          ],
+          "note": "Balance of $750,000 at 7.75% all year. Each cell is balance times rate times days, divided by the year basis."
+        },
+        {
+          "t": "viz",
+          "kind": "tiles",
+          "title": "What the 360 day year does over twelve months",
+          "cap": "Same note, same balance, five more days of interest",
+          "items": [
+            {
+              "v": 0.0775,
+              "fmt": "pct2",
+              "label": "Rate in the note",
+              "tone": "n"
+            },
+            {
+              "v": 0.078576,
+              "fmt": "pct2",
+              "label": "Rate really paid on actual/360",
+              "note": "7.75% times 365, divided by 360",
+              "tone": "d"
+            },
+            {
+              "v": 807.29,
+              "fmt": "usd2",
+              "label": "Extra interest in a year",
+              "note": "On $750,000",
+              "tone": "d"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "x": "This is why the bank earns more on a 360 day year. It divides the yearly rate by 360 to get a daily rate, then charges that daily rate for every real day. The borrower pays for 365 days at a rate built for 360. Nothing is hidden, because the convention is in the note. But if you rebuild interest expense with the wrong convention you will be off by about 1.4%."
+        },
+        {
+          "t": "calc",
+          "title": "Count the days",
+          "x": "One month of interest on a line of credit, three ways",
+          "inputs": [
+            {
+              "id": "balance",
+              "label": "Balance",
+              "v": 750000,
+              "fmt": "usd",
+              "min": 100000,
+              "max": 1000000,
+              "step": 25000
+            },
+            {
+              "id": "rate",
+              "label": "Yearly rate",
+              "v": 0.0775,
+              "fmt": "pct2",
+              "min": 0.04,
+              "max": 0.12,
+              "step": 0.0025
+            },
+            {
+              "id": "days",
+              "label": "Days in the month",
+              "v": 31,
+              "fmt": "num",
+              "min": 28,
+              "max": 31,
+              "step": 1
+            }
+          ],
+          "outs": [
+            {
+              "label": "Actual/360",
+              "f": "balance * rate * days / 360",
+              "fmt": "usd2",
+              "key": true,
+              "expect": 5005.21
+            },
+            {
+              "label": "Actual/365",
+              "f": "balance * rate * days / 365",
+              "fmt": "usd2",
+              "expect": 4936.64
+            },
+            {
+              "label": "30/360",
+              "f": "balance * rate * 30 / 360",
+              "fmt": "usd2",
+              "expect": 4843.75
+            },
+            {
+              "label": "Rate really paid over a year on actual/360",
+              "f": "rate * 365 / 360",
+              "fmt": "pct2",
+              "expect": 0.078576
+            }
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "job",
+          "h": "Where you meet this",
+          "x": "For a coverage test, most analysts take yearly interest as balance times rate and accept the small gap. For a payoff figure or an accrual it must be exact. When your number and the bank's system differ by a few dollars, check the day count before anything else."
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Find the convention",
+              "x": "Read the interest paragraph of the note. It names the day count in words such as 'on the basis of a 360 day year for the actual number of days elapsed'."
+            },
+            {
+              "h": "Count the days",
+              "x": "From the date interest was last paid to the date you are testing. Use real calendar days unless the note says 30/360."
+            },
+            {
+              "h": "Multiply",
+              "x": "Balance times yearly rate times days, divided by 360 or 365 as the note says."
+            },
+            {
+              "h": "Compare",
+              "x": "Match your figure to the statement. A gap of about 1.4% points to the day count. A larger gap means the balance or the rate changed during the period."
+            }
+          ]
+        }
+      ],
+      "terms": [
+        "interest",
+        "day-count",
+        "promissory-note",
+        "line-of-credit",
+        "principal"
+      ],
+      "quiz": [
+        {
+          "q": "A line of credit has a $400,000 balance at 9% on an actual/360 basis. How much interest builds up in a 30 day month?",
+          "choices": [
+            "$2,958.90",
+            "$3,000.00",
+            "$3,100.00",
+            "$36,000.00"
+          ],
+          "answer": 1,
+          "why": "$400,000 times 9% times 30, divided by 360, is $3,000. The $2,958.90 answer divides by 365, which is a different convention from the one in the note."
+        },
+        {
+          "q": "Two notes carry the same 8% rate and the same balance all year. One is actual/360, the other 30/360. Which costs the borrower more?",
+          "choices": [
+            "30/360, because every month is charged as a full 30 days",
+            "They cost the same because the rate is the same",
+            "Actual/360, because a daily rate built on 360 days is charged for 365"
+          ],
+          "answer": 2,
+          "why": "On 30/360 the year has twelve 30 day months, so the borrower pays exactly 8%. On actual/360 the borrower pays 365/360 of 8%, about 8.11%. The same stated rate is the tempting answer, but the count of days differs."
+        },
+        {
+          "q": "A borrower pays the interest due every month on a $200,000 interest-only loan at 6%. After a year, how much interest has compounded into the balance?",
+          "choices": [
+            "None",
+            "$12,000",
+            "$12,336"
+          ],
+          "answer": 0,
+          "why": "Interest that is paid cannot compound. The borrower paid $12,000 over the year and still owes $200,000. The $12,336 figure is what would build up if nothing were paid and interest were added monthly."
+        },
+        {
+          "q": "A statement shows interest expense of $31,000 on a loan you believe averaged $400,000 at 7.5%. Your simple math gives $30,000. What do you check first?",
+          "choices": [
+            "Whether the borrower is hiding another loan",
+            "The day count in the note, and whether the balance or rate changed during the year",
+            "Nothing, because a gap that size is always rounding"
+          ],
+          "answer": 1,
+          "why": "Day count explains about $417 of the gap, and a higher balance or a rate reset could explain the rest. Start with the note and the loan history. A hidden loan is possible but is not the first place to look for a 3% difference."
+        }
+      ],
+      "practice": "Take Larkfield's line of credit at its September 30, 2026 balance of {{opco.ytd2026.line|usd}} and a rate of {{request.line.rate|pct2}}. Work out the interest for October, which has 31 days, under actual/360 and under 30/360. How many dollars apart are the two answers, and what would the gap be over a full year at that balance?",
+      "deeper": [
+        {
+          "label": "Federal Reserve H.15, selected interest rates",
+          "url": "https://www.federalreserve.gov/releases/h15/",
+          "x": "The daily record of Prime, Treasury and other rates that loan notes point to"
+        }
+      ]
+    },
+    {
+      "id": "m04-l2",
+      "big": "A level payment is one fixed amount that pays this month's interest and retires some principal. Interest takes the biggest share at the start, because that is when the balance is largest.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "Most [[term-loan|term loans]] are repaid with the same payment every month. That one number does two jobs. It pays the [[interest]] that built up since the last payment, and it reduces the [[principal]] so the loan reaches zero on schedule. Paying a loan down on a schedule is called [[amortization]]. This lesson shows where the payment comes from and what happens inside it."
+        },
+        {
+          "t": "viz",
+          "kind": "flow",
+          "title": "What one payment does",
+          "cap": "Payment number 1 on Larkfield's equipment loan: $480,000 at 7.25% over 84 months",
+          "nodes": [
+            {
+              "h": "The payment arrives",
+              "x": "The same amount every month",
+              "v": 7303.29,
+              "fmt": "usd2",
+              "tone": "n"
+            },
+            {
+              "h": "Interest is taken first",
+              "x": "Balance times the monthly rate",
+              "v": 2900,
+              "fmt": "usd2",
+              "tone": "b"
+            },
+            {
+              "h": "The rest reduces principal",
+              "x": "Payment less interest",
+              "v": 4403.29,
+              "fmt": "usd2",
+              "tone": "a"
+            },
+            {
+              "h": "New balance",
+              "x": "Next month's interest is charged on this",
+              "v": 475596.71,
+              "fmt": "usd2",
+              "tone": "n"
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "Where the payment comes from"
+        },
+        {
+          "t": "p",
+          "x": "Three inputs set the payment: the amount borrowed, the rate for one period, and the number of payments. The formula looks worse than it is. It finds the single amount that, with interest charged on the falling balance each month, leaves exactly nothing after the last payment."
+        },
+        {
+          "t": "p",
+          "x": "Two simpler ideas show why it lands where it does. Pay only the interest, $2,900 a month, and the loan never shrinks. Pay interest plus an even one eighty-fourth of the principal, and the first payment is $8,614, falling a little every month. The level payment sits between the two. It starts with less principal than the even split and makes up for it later, when interest has shrunk."
+        },
+        {
+          "t": "viz",
+          "kind": "formula",
+          "title": "The payment formula on the equipment loan",
+          "cap": "The first two boxes multiply to $2,900, the first month's interest. Dividing by the factor adds just enough principal to finish in 84 payments",
+          "parts": [
+            {
+              "h": "Loan amount",
+              "v": 480000,
+              "fmt": "usd",
+              "tone": "n"
+            },
+            {
+              "h": "Monthly rate",
+              "x": "7.25% divided by 12",
+              "v": "0.6042%",
+              "op": "×",
+              "tone": "b"
+            },
+            {
+              "h": "Payoff factor",
+              "x": "1 minus (1 + monthly rate) raised to the power of minus 84",
+              "v": "0.3971",
+              "op": "÷",
+              "tone": "a"
+            }
+          ],
+          "result": {
+            "h": "Monthly payment",
+            "x": "Level for all 84 months",
+            "v": 7303.29,
+            "fmt": "usd2"
+          }
+        },
+        {
+          "t": "callout",
+          "kind": "rule",
+          "h": "Check the inputs, not the algebra",
+          "x": "Nobody works this by hand at a bank. A spreadsheet's PMT function or any loan calculator does it. Your job is to feed it correctly. Three mistakes are common: entering 7 where 84 belongs, entering the yearly rate where the monthly rate belongs, and using the loan's term when the payment is based on a longer amortization (the next lesson). Each gives a payment that looks believable and is wrong."
+        },
+        {
+          "t": "calc",
+          "title": "Size the payment",
+          "x": "Change the amount, the rate or the number of months and watch the split",
+          "inputs": [
+            {
+              "id": "amount",
+              "label": "Loan amount",
+              "v": 480000,
+              "fmt": "usd",
+              "min": 100000,
+              "max": 2000000,
+              "step": 10000
+            },
+            {
+              "id": "rate",
+              "label": "Yearly rate",
+              "v": 0.0725,
+              "fmt": "pct2",
+              "min": 0.04,
+              "max": 0.12,
+              "step": 0.0025
+            },
+            {
+              "id": "months",
+              "label": "Number of monthly payments",
+              "v": 84,
+              "fmt": "num",
+              "min": 12,
+              "max": 360,
+              "step": 12,
+              "hint": "Slide to 300 to see how a long schedule fills the payment with interest"
+            }
+          ],
+          "outs": [
+            {
+              "id": "pay",
+              "label": "Monthly payment",
+              "f": "pmt(rate, 12, months, amount)",
+              "fmt": "usd2",
+              "key": true,
+              "expect": 7303.29
+            },
+            {
+              "id": "int1",
+              "label": "Interest in the first payment",
+              "f": "amount * rate / 12",
+              "fmt": "usd2",
+              "expect": 2900
+            },
+            {
+              "label": "Principal in the first payment",
+              "f": "pay - int1",
+              "fmt": "usd2",
+              "expect": 4403.29
+            },
+            {
+              "id": "total",
+              "label": "All payments added up",
+              "f": "pay * months",
+              "fmt": "usd",
+              "expect": 613476
+            },
+            {
+              "label": "Interest over the life of the loan",
+              "f": "total - amount",
+              "fmt": "usd",
+              "expect": 133476
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "Inside each payment"
+        },
+        {
+          "t": "p",
+          "x": "Each month the bank first charges interest on what is still owed. Whatever is left of the payment reduces the balance. Next month the balance is a little lower, so interest is a little lower, so a little more of the same payment goes to principal. An amortization schedule is those three steps, repeated once for every payment. You can check any row with nothing but the row above it, which is how you test a schedule a borrower or another lender hands you."
+        },
+        {
+          "t": "table",
+          "head": [
+            "Payment",
+            "Interest",
+            "Principal",
+            "Balance after"
+          ],
+          "fmt": "usd2",
+          "rows": [
+            [
+              "1",
+              2900.0,
+              4403.29,
+              475596.71
+            ],
+            [
+              "2",
+              2873.4,
+              4429.89,
+              471166.82
+            ],
+            [
+              "3",
+              2846.63,
+              4456.66,
+              466710.16
+            ],
+            [
+              "12",
+              2598.36,
+              4704.93,
+              425368.86
+            ],
+            [
+              "42",
+              1666.5,
+              5636.79,
+              270197.43
+            ],
+            [
+              "84",
+              43.86,
+              7259.27,
+              0
+            ]
+          ],
+          "note": "Interest is the prior balance times 7.25%, divided by 12. Each row's interest and principal add to $7,303.29, except the last, which is 16 cents smaller to clear rounding."
+        },
+        {
+          "t": "viz",
+          "kind": "cols",
+          "title": "Where each year of payments goes",
+          "cap": "The yearly total never changes: $87,639. Interest shrinks and principal grows",
+          "fmt": "usd",
+          "xname": "Year of the loan",
+          "cats": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "series": [
+            {
+              "name": "Principal",
+              "tone": "a",
+              "vals": [
+                54631,
+                58726,
+                63128,
+                67860,
+                72947,
+                78415,
+                84293
+              ]
+            },
+            {
+              "name": "Interest",
+              "tone": "b",
+              "vals": [
+                33008,
+                28913,
+                24511,
+                19779,
+                14693,
+                9225,
+                3347
+              ]
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "Why early payments are mostly interest"
+        },
+        {
+          "t": "p",
+          "x": "Interest is charged on the balance, and the balance is largest on day one. A long schedule makes the effect stronger, because it needs only a thin slice of principal each month to finish on time. That matters to a lender: the slower the balance falls, the longer the bank's money is at risk and the more it depends on the [[collateral]] holding its value. Compare the first payment on Larkfield's two term loans."
+        },
+        {
+          "t": "viz",
+          "kind": "segbar",
+          "title": "First payment, equipment loan over 7 years",
+          "fmt": "usd2",
+          "totalLabel": "Payment",
+          "segs": [
+            {
+              "label": "Principal",
+              "v": 4403.29,
+              "tone": "a"
+            },
+            {
+              "label": "Interest",
+              "v": 2900,
+              "tone": "b"
+            }
+          ]
+        },
+        {
+          "t": "viz",
+          "kind": "segbar",
+          "title": "First payment, real estate loan on a 25 year schedule",
+          "cap": "$1,600,000 at 7.00% over 300 months. Five of every six dollars are interest",
+          "fmt": "usd2",
+          "totalLabel": "Payment",
+          "segs": [
+            {
+              "label": "Principal",
+              "v": 1975.14,
+              "tone": "a"
+            },
+            {
+              "label": "Interest",
+              "v": 9333.33,
+              "tone": "b"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "x": "On the seven year loan, 40% of the first payment is interest. On the twenty-five year schedule it is 83%, and principal does not overtake interest until payment 182, just past year fifteen. A borrower who sells or refinances after a few years has paid mostly interest and still owes most of the loan. Over its whole life the equipment loan costs $133,476 of interest on $480,000 borrowed. The real estate schedule, if it ran all 25 years, would cost $1,792,540 of interest on $1,600,000, more than the loan itself."
+        },
+        {
+          "t": "viz",
+          "kind": "line",
+          "title": "Balance of the equipment loan, year by year",
+          "cap": "It takes 48 of the 84 payments to repay the first half. The second half goes in 36",
+          "fmt": "usd",
+          "xname": "End of year",
+          "x": [
+            "Start",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "series": [
+            {
+              "name": "Balance owed",
+              "tone": "a",
+              "vals": [
+                480000,
+                425369,
+                366643,
+                303515,
+                235654,
+                162707,
+                84293,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Pull four facts from the term sheet",
+              "x": "Amount, rate, how often payments are made, and the amortization in months."
+            },
+            {
+              "h": "Compute the payment",
+              "x": "Use the worked example above or a spreadsheet. Write down the inputs you used next to the answer."
+            },
+            {
+              "h": "Test the first month",
+              "x": "Balance times rate, divided by 12, must equal the interest in the first row of the lender's schedule."
+            },
+            {
+              "h": "Tie existing loans to their notes",
+              "x": "The payment on a borrower's statement should match the payment in the note. A mismatch means the rate reset, the schedule differs, or the payment includes something else such as taxes and insurance."
+            }
+          ]
+        },
+        {
+          "t": "widget",
+          "name": "payment"
+        }
+      ],
+      "terms": [
+        "term-loan",
+        "principal",
+        "interest",
+        "amortization",
+        "collateral"
+      ],
+      "quiz": [
+        {
+          "q": "A $300,000 loan at 8% over 60 months has a level payment of $6,083. How much of the first payment is principal?",
+          "choices": [
+            "$2,000",
+            "$5,000",
+            "$4,083",
+            "$6,083"
+          ],
+          "answer": 2,
+          "why": "First month interest is $300,000 times 8%, divided by 12, or $2,000. The rest of the $6,083 payment, $4,083, reduces principal. The $2,000 answer is the interest, not the principal."
+        },
+        {
+          "q": "Two $500,000 loans carry the same rate. One amortizes over 5 years, the other over 20. Which has the larger share of interest in its first payment?",
+          "choices": [
+            "The 20 year loan",
+            "The 5 year loan",
+            "Neither, because the rate is the same"
+          ],
+          "answer": 0,
+          "why": "First month interest is the same dollars on both loans. The 20 year payment is much smaller because it carries far less principal, so interest is a bigger share of it. Same rate does not mean same split."
+        },
+        {
+          "q": "An analyst enters pmt(0.0725, 12, 7, 480000) for a seven year loan and gets about $70,239 a month. What went wrong?",
+          "choices": [
+            "The rate should have been divided by 12 by hand first",
+            "The third input must be the number of payments, 84, not the number of years",
+            "Nothing, because equipment loans have large payments"
+          ],
+          "answer": 1,
+          "why": "With 7 as the count, the formula retires the loan in seven monthly payments. The correct entry is 84, which gives $7,303.29. The function already divides the yearly rate by 12."
+        },
+        {
+          "q": "After 42 of 84 payments on a level payment loan, how much of the original balance is still owed?",
+          "choices": [
+            "Exactly half",
+            "Less than half",
+            "More than half"
+          ],
+          "answer": 2,
+          "why": "Early payments carry more interest and less principal, so the balance falls slowly at first. On the equipment loan $270,197 of $480,000 is still owed at the midpoint, or 56%. Half the payments is not half the principal."
+        }
+      ],
+      "practice": "On paper, build the first three rows of the amortization schedule for the real estate loan in the case: {{request.cre.amount|usd}} at {{request.cre.rate|pct2}} with a payment of {{request.cre.monthly|usd2}}. For each row work out the interest, the principal and the new balance. Then say what share of the third payment is interest.",
+      "deeper": []
+    },
+    {
+      "id": "m04-l3",
+      "big": "A loan can be paid as if it lasts 25 years and still come due in 10. The balance left that day is the balloon, and repaying it takes a new loan or a sale, not monthly cash flow.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "A level payment over seven years suits a machine. A building lasts far longer, and a payment that retired a real estate loan in ten years would be too heavy for most borrowers. So banks separate two ideas: [[amortization]], the schedule the payment is based on, and [[term]], how long the bank is committed. The gap between them leaves a [[balloon|balloon payment]]."
+        },
+        {
+          "t": "p",
+          "x": "Both sides want the split. The borrower gets a payment the building's income can carry. The bank limits how long it is locked into one rate and one set of facts: at [[maturity]] it can reprice the loan, ask for a new appraisal, or decline to continue. What the bank gives up is certainty of being repaid from cash flow. A large part of the loan now depends on an event."
+        },
+        {
+          "t": "viz",
+          "kind": "timeline",
+          "title": "Larkfield's real estate loan: paid on 25 years, due in 10",
+          "items": [
+            {
+              "when": "Closing",
+              "h": "$1,600,000 advanced",
+              "x": "Payment set on a 300 month schedule at 7.00%",
+              "tone": "n"
+            },
+            {
+              "when": "Months 1 to 120",
+              "h": "$11,308.47 a month",
+              "x": "120 payments add up to $1,357,016. Only $341,866 of that is principal",
+              "tone": "a"
+            },
+            {
+              "when": "Month 120",
+              "h": "The loan matures",
+              "x": "$1,258,134 is still owed and due in full",
+              "tone": "d"
+            },
+            {
+              "when": "Then",
+              "h": "Refinance, sell or pay",
+              "x": "A new loan, here or elsewhere, on the terms of that day",
+              "tone": "n"
+            }
+          ]
+        },
+        {
+          "t": "viz",
+          "kind": "line",
+          "title": "The balance on a 25 year schedule",
+          "cap": "The term ends at year 10, with 79% of the original loan still unpaid",
+          "fmt": "usd",
+          "xname": "Years since closing",
+          "x": [
+            "0",
+            "5",
+            "10",
+            "15",
+            "20",
+            "25"
+          ],
+          "series": [
+            {
+              "name": "Balance owed",
+              "tone": "d",
+              "vals": [
+                1600000,
+                1458594,
+                1258134,
+                973957,
+                571100,
+                0
+              ]
+            }
+          ],
+          "ref": {
+            "v": 1258134,
+            "label": "Balloon at year 10"
+          }
+        },
+        {
+          "t": "p",
+          "x": "Read the curve from the left. Over ten years the borrower sends the bank $1,357,016 and reduces the loan by only $341,866. The rest was interest. The maturity date arrives with {{request.cre.balloon|usd}} still owed. No business plans to write that check from cash on hand. The plan is always a new loan."
+        },
+        {
+          "t": "calc",
+          "title": "Find the balloon",
+          "x": "The payment uses the amortization. The balloon is the balance after the term",
+          "inputs": [
+            {
+              "id": "amount",
+              "label": "Loan amount",
+              "v": 1600000,
+              "fmt": "usd",
+              "min": 500000,
+              "max": 5000000,
+              "step": 50000
+            },
+            {
+              "id": "rate",
+              "label": "Yearly rate",
+              "v": 0.07,
+              "fmt": "pct2",
+              "min": 0.04,
+              "max": 0.12,
+              "step": 0.0025
+            },
+            {
+              "id": "amort",
+              "label": "Amortization, in months",
+              "v": 300,
+              "fmt": "num",
+              "min": 120,
+              "max": 360,
+              "step": 60
+            },
+            {
+              "id": "termm",
+              "label": "Term, in months",
+              "v": 120,
+              "fmt": "num",
+              "min": 12,
+              "max": 120,
+              "step": 12
+            }
+          ],
+          "outs": [
+            {
+              "id": "pay",
+              "label": "Monthly payment",
+              "f": "pmt(rate, 12, amort, amount)",
+              "fmt": "usd2",
+              "expect": 11308.47
+            },
+            {
+              "id": "balloon",
+              "label": "Balloon at maturity",
+              "f": "bal(rate, 12, amort, amount, termm)",
+              "fmt": "usd",
+              "key": true,
+              "expect": 1258134
+            },
+            {
+              "label": "Principal repaid during the term",
+              "f": "amount - balloon",
+              "fmt": "usd",
+              "expect": 341866
+            },
+            {
+              "label": "Share of the loan still owed",
+              "f": "balloon / amount",
+              "fmt": "pct0",
+              "expect": 0.7863
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "Refinance risk"
+        },
+        {
+          "t": "p",
+          "x": "Because the balloon is repaid by a new loan, you are underwriting two loans: this one, and the one that must replace it. [[debt-service|Debt service]] tests the monthly payment. Refinance risk asks whether a lender in year ten will say yes. Three things decide that, and none of them is known today."
+        },
+        {
+          "t": "viz",
+          "kind": "compare",
+          "title": "What a lender will look at in year ten",
+          "cap": "Larkfield's balloon of $1,258,134, tested three ways",
+          "cols": [
+            {
+              "h": "Rates then",
+              "x": "A higher rate raises the payment on the same balance",
+              "tone": "b",
+              "items": [
+                "At 7.00% over a new 25 years: $8,892 a month",
+                "At 9.00% over a new 25 years: $10,558 a month",
+                "Still below today's $11,308"
+              ]
+            },
+            {
+              "h": "Value then",
+              "x": "The new loan is capped at a share of value",
+              "tone": "c",
+              "items": [
+                "Balloon is 47% of today's $2,650,000 appraisal",
+                "If value fell 30% it would be 68%",
+                "Room to refinance either way"
+              ]
+            },
+            {
+              "h": "Income then",
+              "x": "Coverage is tested on that year's rent",
+              "tone": "d",
+              "items": [
+                "The only tenant is the operating company",
+                "Its lease runs through 2035",
+                "A ten year loan made now matures after the lease ends"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "rule",
+          "h": "What makes a balloon safer",
+          "x": "Real paydown during the term, a low [[ltv|loan to value]] at the start, and lease or contract income that runs past maturity. Many banks compare the balloon with today's value and ask whether it could be refinanced at a rate two or three points higher. Lesson five runs that test."
+        },
+        {
+          "t": "viz",
+          "kind": "bars",
+          "title": "Faster amortization, smaller balloon",
+          "cap": "The same $1,600,000 at 7.00% with a 10 year term. Safety is bought with a higher payment",
+          "fmt": "usd",
+          "items": [
+            {
+              "label": "15 year amortization",
+              "v": 726282,
+              "note": "Payment $14,381",
+              "tone": "a"
+            },
+            {
+              "label": "20 year amortization",
+              "v": 1068379,
+              "note": "Payment $12,405",
+              "tone": "a"
+            },
+            {
+              "label": "25 year amortization",
+              "v": 1258134,
+              "note": "Payment $11,308, the request",
+              "tone": "d"
+            },
+            {
+              "label": "30 year amortization",
+              "v": 1372998,
+              "note": "Payment $10,645",
+              "tone": "d"
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "Interest-only"
+        },
+        {
+          "t": "p",
+          "x": "[[interest-only|Interest-only]] means the payment covers interest and nothing else, so the balance does not move. You meet it in two places. A [[line-of-credit|line of credit]] is interest-only by design, because it is repaid when receivables are collected, not on a schedule. And some term loans begin with an interest-only period, for example while a building is under construction or a new machine is being installed."
+        },
+        {
+          "t": "table",
+          "head": [
+            "$1,600,000 at 7.00%",
+            "Monthly payment",
+            "Owed at year 10",
+            "Interest paid in 10 years"
+          ],
+          "fmt": "usd",
+          "rows": [
+            [
+              "Paid off in 10 years",
+              18577,
+              0,
+              629283
+            ],
+            [
+              "25 year schedule, 10 year term",
+              11308,
+              1258134,
+              1015150
+            ],
+            [
+              "Interest-only for 10 years",
+              9333,
+              1600000,
+              1120000
+            ]
+          ],
+          "note": "The lower the payment, the more is owed at the end and the more interest is paid along the way."
+        },
+        {
+          "t": "p",
+          "x": "Larkfield's line is {{request.line.amount|usd}} at {{request.line.rate|pct2}}. Fully drawn, it costs $4,843.75 a month, or {{request.line.annualInterest|usd}} a year, and all of the principal is due when the 12 month term ends, unless the bank renews. On a line, renewal plays the part that refinancing plays on a balloon. The bank decides each year whether to stay in."
+        },
+        {
+          "t": "callout",
+          "kind": "watch",
+          "h": "Payment shock",
+          "x": "When an interest-only period ends, the payment jumps. On the real estate loan it would go from $9,333 to at least $11,308, a rise of 21%. Test coverage on the amortizing payment, not the interest-only one. If only the interest-only payment fits, the loan does not fit."
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Find term and amortization separately",
+              "x": "A term sheet that says '10/25' means a 10 year term on a 25 year amortization. Convert both to months."
+            },
+            {
+              "h": "Compute the payment on the amortization",
+              "x": "300 months for Larkfield, not 120."
+            },
+            {
+              "h": "Compute the balance at maturity",
+              "x": "The balance after the last payment of the term is the balloon."
+            },
+            {
+              "h": "Compare the balloon with value and income",
+              "x": "State it as a share of today's value, and check which leases or contracts will still be in place at maturity."
+            },
+            {
+              "h": "Write the refinance case into the memo",
+              "x": "Say what rate, value and income the balloon could survive."
+            }
+          ]
+        }
+      ],
+      "terms": [
+        "amortization",
+        "term",
+        "maturity",
+        "balloon",
+        "interest-only",
+        "line-of-credit",
+        "debt-service",
+        "ltv"
+      ],
+      "quiz": [
+        {
+          "q": "A $1,000,000 loan at 7% has a 20 year amortization, a 5 year term and a payment of $7,753. Roughly what is the balloon?",
+          "choices": [
+            "$534,800",
+            "$750,000",
+            "$862,600"
+          ],
+          "answer": 2,
+          "why": "Most of each early payment is interest, so only about $137,400 of principal is repaid in five years. The $534,800 answer subtracts all 60 payments from the loan as if they were all principal. The $750,000 answer assumes principal falls in a straight line."
+        },
+        {
+          "q": "Which fact most reduces refinance risk on a 10 year balloon loan secured by a single-tenant building?",
+          "choices": [
+            "The tenant's lease runs 5 years past the loan's maturity",
+            "The loan is interest-only for the first 3 years",
+            "The amortization is stretched from 25 to 30 years"
+          ],
+          "answer": 0,
+          "why": "A lease that outlasts the loan gives the next lender income to underwrite. The other two choices lower the payment today but leave a larger balance to refinance."
+        },
+        {
+          "q": "Cash flow covers a loan's interest-only payment 1.30x but its amortizing payment only 1.05x. The loan is interest-only for two years. Which figure describes the loan?",
+          "choices": [
+            "1.30x, because that is the payment actually due",
+            "1.05x, because the amortizing payment is what the loan requires once the first two years end",
+            "About 1.18x, the average of the two"
+          ],
+          "answer": 1,
+          "why": "The interest-only period delays the real payment. It does not replace it. Coverage has to work on the payment the borrower will owe for most of the loan's life."
+        },
+        {
+          "q": "Why does a line of credit carry no scheduled principal payments?",
+          "choices": [
+            "Banks do not expect lines to be repaid",
+            "Regulation forbids amortizing a line",
+            "It is repaid as receivables and inventory turn back into cash, so the balance rises and falls with the business"
+          ],
+          "answer": 2,
+          "why": "A line funds short-term assets and is paid down as they convert to cash. A fixed schedule would not match that pattern. Lines are expected to be repaid, and no regulation prevents amortizing one."
+        }
+      ],
+      "practice": "In the worked example, change the amortization on the case real estate loan to 240 months and write down the new payment and balloon. Multiply each version's payment by 12 and compare it with the property's underwritten net operating income of {{propco.underwritten.noi|usd}}. Which version would you propose, and what does the borrower give up for the smaller balloon?",
+      "deeper": []
+    },
+    {
+      "id": "m04-l4",
+      "big": "Debt service is every dollar of principal and interest that comes due in twelve months, on every loan the borrower will have. Coverage tests divide by it, so a mistake here is a mistake in every test.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "Lenders judge repayment one year at a time, because income is measured one year at a time. So each loan, whatever its payment pattern, has to be turned into one yearly figure. That figure is [[debt-service|debt service]]: the [[principal]] and [[interest]] due over twelve months. It is the bottom number of the [[dscr|debt service coverage ratio]] you will build in the cash flow module."
+        },
+        {
+          "t": "viz",
+          "kind": "flow",
+          "title": "From one payment to the number a coverage test uses",
+          "cap": "Larkfield Packaging after closing",
+          "nodes": [
+            {
+              "h": "Payment in the note",
+              "x": "The new equipment loan",
+              "v": 7303.29,
+              "fmt": "usd2",
+              "tone": "n"
+            },
+            {
+              "h": "Times payments in a year",
+              "x": "12 for monthly, 4 for quarterly, 1 for yearly",
+              "tone": "n"
+            },
+            {
+              "h": "Yearly amount for that loan",
+              "v": 87639,
+              "fmt": "usd",
+              "tone": "d"
+            },
+            {
+              "h": "Add every other loan",
+              "x": "Existing notes that stay, and the line of credit",
+              "v": 267540,
+              "fmt": "usd",
+              "tone": "d"
+            },
+            {
+              "h": "Total debt service",
+              "x": "The bottom of every coverage ratio",
+              "v": 355179,
+              "fmt": "usd",
+              "tone": "d"
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "Three loans, three patterns"
+        },
+        {
+          "t": "p",
+          "x": "Larkfield's request holds one of each common pattern. The equipment loan fully amortizes on a level payment. The real estate loan has a level payment and a [[balloon]]. The line of credit is interest-only. Each one converts to a yearly figure in its own way."
+        },
+        {
+          "t": "table",
+          "head": [
+            "Loan",
+            "Pattern",
+            "How to make it yearly",
+            "Yearly amount"
+          ],
+          "fmt": "usd",
+          "rows": [
+            [
+              "Equipment loan",
+              "Level payment, 84 months",
+              "$7,303.29 times 12",
+              87639
+            ],
+            [
+              "Real estate loan",
+              "Level payment on 300 months, balloon at 120",
+              "$11,308.47 times 12",
+              135702
+            ],
+            [
+              "Line of credit",
+              "Interest-only",
+              "$750,000 times 7.75%",
+              58125
+            ]
+          ],
+          "note": "The real estate loan belongs to the property company. It is counted in the property's own coverage and in the global analysis, not in the operating company's."
+        },
+        {
+          "t": "callout",
+          "kind": "key",
+          "h": "The balloon is left out",
+          "x": "The {{request.cre.balloon|usd}} due at maturity is not counted in year ten's debt service. Everyone assumes it will be refinanced. That is a convention, not a fact, which is why refinance risk gets its own paragraph in a credit memo."
+        },
+        {
+          "t": "h",
+          "x": "Principal plus interest"
+        },
+        {
+          "t": "p",
+          "x": "Debt service is both parts. Interest alone understates what leaves the bank account. In the equipment loan's first year, $33,008 of the $87,639 is interest and $54,631 is principal. Only the interest appears on the [[income-statement|income statement]]. The principal is not an expense. It shows up only as a lower loan balance. This is the most common reason a profitable business runs short of cash."
+        },
+        {
+          "t": "viz",
+          "kind": "segbar",
+          "title": "First year of payments on the equipment loan",
+          "cap": "Profit is measured after the blue part only. Cash has to cover both",
+          "fmt": "usd",
+          "totalLabel": "Debt service",
+          "segs": [
+            {
+              "label": "Principal, seen only on the balance sheet",
+              "v": 54631,
+              "tone": "a"
+            },
+            {
+              "label": "Interest, an expense on the income statement",
+              "v": 33008,
+              "tone": "b"
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "Reading debt service off old statements"
+        },
+        {
+          "t": "p",
+          "x": "For a year that is already over you rarely have a schedule for every loan. You have the statements. Take the [[cpltd|current portion of long-term debt]] from the balance sheet at the end of the year before: that is the principal that was due during the year. Add interest expense from the income statement."
+        },
+        {
+          "t": "viz",
+          "kind": "formula",
+          "title": "Debt service Larkfield paid in FY2025",
+          "parts": [
+            {
+              "h": "Current portion at 12/31/2024",
+              "x": "Principal that came due during 2025",
+              "v": 145000,
+              "fmt": "usd",
+              "tone": "a"
+            },
+            {
+              "h": "Interest expense, FY2025",
+              "x": "From the income statement",
+              "v": 79000,
+              "fmt": "usd",
+              "op": "+",
+              "tone": "b"
+            }
+          ],
+          "result": {
+            "h": "Historical debt service",
+            "x": "Use it to test the year that is over",
+            "v": 224000,
+            "fmt": "usd"
+          }
+        },
+        {
+          "t": "h",
+          "x": "The line of credit"
+        },
+        {
+          "t": "p",
+          "x": "A line has no scheduled principal, so only interest counts. The question is, interest on what balance? The cautious answer is the full [[commitment]], because the borrower may draw all of it. Larkfield's line is {{request.line.amount|usd}} at {{request.line.rate|pct2}}, so it adds {{request.line.annualInterest|usd}}. Some banks use the average balance instead, and some test a line as if it were repaid over several years. Policy decides. Say which method you used."
+        },
+        {
+          "t": "viz",
+          "kind": "stack",
+          "title": "Proposed debt service, operating company",
+          "scale": true,
+          "share": true,
+          "fmt": "usd",
+          "bottom": "Total $355,179 a year, about $29,600 a month",
+          "layers": [
+            {
+              "h": "Existing equipment notes",
+              "x": "Principal and interest on debt that stays",
+              "v": 209415,
+              "tone": "n"
+            },
+            {
+              "h": "New equipment loan",
+              "x": "$7,303.29 times 12",
+              "v": 87639,
+              "tone": "d"
+            },
+            {
+              "h": "Line of credit",
+              "x": "Interest on the full $750,000",
+              "v": 58125,
+              "tone": "b"
+            }
+          ]
+        },
+        {
+          "t": "calc",
+          "title": "Add up a year of payments",
+          "x": "Larkfield Packaging's debt after closing",
+          "inputs": [
+            {
+              "id": "existing",
+              "label": "Existing term debt, yearly payments",
+              "v": 209415,
+              "fmt": "usd"
+            },
+            {
+              "id": "amount",
+              "label": "New equipment loan",
+              "v": 480000,
+              "fmt": "usd",
+              "min": 0,
+              "max": 1000000,
+              "step": 10000
+            },
+            {
+              "id": "rate",
+              "label": "Equipment loan rate",
+              "v": 0.0725,
+              "fmt": "pct2"
+            },
+            {
+              "id": "drawn",
+              "label": "Line balance to test",
+              "v": 750000,
+              "fmt": "usd",
+              "min": 0,
+              "max": 750000,
+              "step": 25000,
+              "hint": "Lower it to test on average use instead of the full commitment"
+            },
+            {
+              "id": "lineRate",
+              "label": "Line rate",
+              "v": 0.0775,
+              "fmt": "pct2"
+            }
+          ],
+          "outs": [
+            {
+              "id": "equip",
+              "label": "Equipment loan, 12 payments",
+              "f": "pmt(rate, 12, 84, amount) * 12",
+              "fmt": "usd",
+              "expect": 87639
+            },
+            {
+              "id": "line",
+              "label": "Line of credit interest",
+              "f": "drawn * lineRate",
+              "fmt": "usd",
+              "expect": 58125
+            },
+            {
+              "id": "total",
+              "label": "Total debt service",
+              "f": "existing + equip + line",
+              "fmt": "usd",
+              "key": true,
+              "expect": 355179
+            },
+            {
+              "label": "Average per month",
+              "f": "total / 12",
+              "fmt": "usd",
+              "expect": 29598
+            }
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "watch",
+          "h": "Five ways to get it wrong",
+          "x": "Counting interest and forgetting principal. Leaving out a loan that will exist after closing, or leaving in one that is being paid off. Testing history with a full year of payments on a loan that began midyear. Forgetting equipment leases and notes to owners that require payments. Dropping a monthly figure into a yearly total."
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "List every debt that will exist after closing",
+              "x": "Loans that stay, plus the new ones. Cross out anything the new loans pay off."
+            },
+            {
+              "h": "Make each one yearly",
+              "x": "Payment times payments per year. For a line, the rate times the full commitment unless policy says otherwise."
+            },
+            {
+              "h": "Total by borrower",
+              "x": "Operating company, property company and each guarantor get their own totals. The global analysis adds them: {{global.totalDebtService|usd}} for the Larkfield relationship."
+            },
+            {
+              "h": "Tie existing loans to proof",
+              "x": "Match each payment to a note, a lender statement or a credit report. Do not take the borrower's debt schedule on faith."
+            }
+          ]
+        }
+      ],
+      "terms": [
+        "debt-service",
+        "principal",
+        "interest",
+        "dscr",
+        "balloon",
+        "cpltd",
+        "commitment",
+        "income-statement"
+      ],
+      "quiz": [
+        {
+          "q": "A borrower has a term loan with a $4,000 monthly payment and a $500,000 line of credit at 8% that is half drawn. Using the cautious method, what is yearly debt service?",
+          "choices": [
+            "$68,000",
+            "$88,000",
+            "$48,000",
+            "$548,000"
+          ],
+          "answer": 1,
+          "why": "The term loan is $4,000 times 12, or $48,000. The cautious method charges interest on the full $500,000 commitment, which is $40,000. Together $88,000. The $68,000 answer uses only the drawn half."
+        },
+        {
+          "q": "Last year's income statement shows interest expense of $50,000. The balance sheet from the end of the year before shows current portion of long-term debt of $90,000 and long-term debt of $600,000. What was last year's debt service?",
+          "choices": [
+            "$50,000",
+            "$690,000",
+            "$140,000"
+          ],
+          "answer": 2,
+          "why": "Principal due during the year was the $90,000 current portion. Add $50,000 of interest to get $140,000. The $50,000 answer forgets principal, and long-term debt is not due within the year."
+        },
+        {
+          "q": "A company reports $100,000 of net income and has $130,000 of loan principal due this year. Why might it run short of cash despite the profit?",
+          "choices": [
+            "Principal payments are not an expense, so profit was measured before them",
+            "Interest was counted twice",
+            "Net income is always overstated"
+          ],
+          "answer": 0,
+          "why": "Net income is after interest but before principal. The $130,000 has to come out of cash that the income statement still calls profit."
+        },
+        {
+          "q": "A real estate loan has a balloon of $1,258,134 due in year ten. How is year ten debt service normally stated?",
+          "choices": [
+            "Twelve regular payments plus the balloon",
+            "The balloon alone",
+            "Twelve regular payments, with the balloon discussed separately as refinance risk"
+          ],
+          "answer": 2,
+          "why": "By convention the balloon is assumed to be refinanced, so coverage is tested on the regular payments. Adding the balloon would make every balloon loan fail the test in its last year and tell you nothing."
+        }
+      ],
+      "practice": "From the case file, rebuild the operating company's debt service two ways: with interest on the line's full commitment of {{request.line.amount|usd}}, and with interest on its September 30, 2026 balance of {{opco.ytd2026.line|usd}}. How far does the choice move the total, and which figure would you put in a memo?",
+      "deeper": []
+    },
+    {
+      "id": "m04-l5",
+      "big": "A loan that works only at today's rate does not work. Recompute the payment two or three points higher, see what coverage is left, and size the loan to a payment the cash flow can carry.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "Every payment so far used the rate on the [[term-sheet|term sheet]]. That rate will not last. A [[floating-rate|floating rate]] moves whenever its index moves. A [[fixed-rate|fixed rate]] ends at [[maturity]], and the balloon is refinanced at the rates of that day. A [[stress-test|stress test]] asks a simple question now: if the rate were higher, could the borrower still pay?"
+        },
+        {
+          "t": "viz",
+          "kind": "bars",
+          "title": "A year of payments on Larkfield's real estate loan, at five rates",
+          "cap": "$1,600,000 on a 300 month schedule. Each point of rate adds $12,000 to $13,000 a year",
+          "fmt": "usd",
+          "items": [
+            {
+              "label": "At 6.00%",
+              "v": 123706,
+              "tone": "n"
+            },
+            {
+              "label": "At 7.00%, the note rate",
+              "v": 135702,
+              "tone": "a"
+            },
+            {
+              "label": "At 8.00%",
+              "v": 148189,
+              "tone": "n"
+            },
+            {
+              "label": "At 9.00%, the stress rate",
+              "v": 161126,
+              "tone": "d"
+            },
+            {
+              "label": "At 10.00%",
+              "v": 174471,
+              "tone": "n"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "x": "On a 25 year schedule the payment is mostly interest, so a higher rate lands hard: two points lift this payment by 19%. On the seven year equipment loan the same two points would lift the payment by less than 7%, because much more of that payment is principal."
+        },
+        {
+          "t": "h",
+          "x": "Why two or three points"
+        },
+        {
+          "t": "p",
+          "x": "No regulation sets the number. Each bank writes it into [[credit-policy|credit policy]], and two to three percentage points above the note rate is a common choice. The reasoning is experience: rates have moved that far within the life of an ordinary loan. As of December 2026 they are rising again. The Federal Reserve raised its target range in September and again in December 2026, after three cuts in 2025. The case file adds two points."
+        },
+        {
+          "t": "viz",
+          "kind": "compare",
+          "title": "Which loans feel a rate rise, and when",
+          "cols": [
+            {
+              "h": "Floating rate line",
+              "x": "Resets as soon as the index moves",
+              "tone": "d",
+              "items": [
+                "Interest on $750,000 is $58,125 a year at 7.75%",
+                "At 9.75% it is $73,125",
+                "Always stress it"
+              ]
+            },
+            {
+              "h": "Fixed rate with a balloon",
+              "x": "Fixed until maturity, then repriced",
+              "tone": "c",
+              "items": [
+                "Payment cannot change for 10 years",
+                "The $1,258,134 balloon refinances at the rate of that day",
+                "Stress it as if it reset"
+              ]
+            },
+            {
+              "h": "Fixed rate, fully amortizing",
+              "x": "Paid off before the rate can change",
+              "tone": "a",
+              "items": [
+                "The equipment loan ends at payment 84",
+                "No balloon to refinance",
+                "A rate stress adds little"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "What is left after the stress"
+        },
+        {
+          "t": "p",
+          "x": "The property's underwritten [[noi|net operating income]] is {{propco.underwritten.noi|usd}}. Against payments of {{request.cre.annual|usd}} a year, [[dscr|coverage]] is {{propco.underwritten.dscr|x}}. Against the stressed payments of {{request.cre.annualStressed|usd}} it is {{propco.underwritten.dscrStressed|x}}. The loan still pays at 9.00%, with a thin cushion. Whether that is enough is a policy question. Some banks require the stressed figure to stay above 1.00x. Others set a higher floor."
+        },
+        {
+          "t": "viz",
+          "kind": "scale",
+          "title": "Coverage on the real estate loan, before and after the stress",
+          "cap": "The stress moves the loan from comfortable to thin without changing anything about the property",
+          "min": 0.8,
+          "max": 1.8,
+          "fmt": "x",
+          "zones": [
+            {
+              "to": 1.0,
+              "label": "Cannot pay",
+              "tone": "bad"
+            },
+            {
+              "to": 1.25,
+              "label": "Pays, below a common minimum",
+              "tone": "warn"
+            },
+            {
+              "to": 1.8,
+              "label": "Meets a common minimum",
+              "tone": "good"
+            }
+          ],
+          "marks": [
+            {
+              "v": 1.19,
+              "label": "At 9.00%"
+            },
+            {
+              "v": 1.41,
+              "label": "At 7.00%"
+            }
+          ]
+        },
+        {
+          "t": "calc",
+          "title": "Stress a payment",
+          "x": "Larkfield's real estate loan at the note rate and a higher one",
+          "inputs": [
+            {
+              "id": "amount",
+              "label": "Loan amount",
+              "v": 1600000,
+              "fmt": "usd",
+              "min": 1000000,
+              "max": 2000000,
+              "step": 25000
+            },
+            {
+              "id": "rate",
+              "label": "Note rate",
+              "v": 0.07,
+              "fmt": "pct2"
+            },
+            {
+              "id": "add",
+              "label": "Stress added to the rate",
+              "v": 0.02,
+              "fmt": "pct2",
+              "min": 0,
+              "max": 0.04,
+              "step": 0.0025
+            },
+            {
+              "id": "cash",
+              "label": "Cash available for payments",
+              "v": 191602,
+              "fmt": "usd",
+              "hint": "The property's underwritten net operating income"
+            }
+          ],
+          "outs": [
+            {
+              "id": "base",
+              "label": "Yearly payments at the note rate",
+              "f": "pmt(rate, 12, 300, amount) * 12",
+              "fmt": "usd",
+              "expect": 135702
+            },
+            {
+              "id": "stressed",
+              "label": "Yearly payments at the stress rate",
+              "f": "pmt(rate + add, 12, 300, amount) * 12",
+              "fmt": "usd",
+              "expect": 161126
+            },
+            {
+              "label": "Extra cost each year",
+              "f": "stressed - base",
+              "fmt": "usd",
+              "expect": 25424
+            },
+            {
+              "label": "Coverage at the note rate",
+              "f": "cash / base",
+              "fmt": "x",
+              "expect": 1.41
+            },
+            {
+              "label": "Coverage at the stress rate",
+              "f": "cash / stressed",
+              "fmt": "x",
+              "key": true,
+              "expect": 1.19,
+              "test": {
+                "op": ">=",
+                "v": 1,
+                "pass": "Cash still covers the stressed payment",
+                "fail": "Cash does not cover the stressed payment"
+              }
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "Size the loan backward"
+        },
+        {
+          "t": "p",
+          "x": "So far you started with a loan and found the payment. Underwriters often run it the other way: start with the cash, decide how much of it may go to payments, and find the largest loan that payment supports. This is how a bank answers 'how much can we lend?' before the borrower names a figure."
+        },
+        {
+          "t": "viz",
+          "kind": "flow",
+          "title": "From cash flow to a loan amount",
+          "cap": "Larkfield's property at the note rate and a 1.25x minimum",
+          "nodes": [
+            {
+              "h": "Cash available",
+              "x": "Underwritten net operating income",
+              "v": 191602,
+              "fmt": "usd",
+              "tone": "a"
+            },
+            {
+              "h": "Divide by required coverage",
+              "x": "At 1.25x, the most that may go to payments in a year",
+              "v": 153282,
+              "fmt": "usd",
+              "tone": "n"
+            },
+            {
+              "h": "Divide by 12",
+              "x": "The largest monthly payment",
+              "v": 12773.47,
+              "fmt": "usd2",
+              "tone": "n"
+            },
+            {
+              "h": "Loan that payment supports",
+              "x": "At 7.00% over 300 months",
+              "v": 1807278,
+              "fmt": "usd",
+              "tone": "d"
+            }
+          ]
+        },
+        {
+          "t": "calc",
+          "title": "The largest loan the cash can carry",
+          "x": "Work backward from cash flow to a loan amount",
+          "inputs": [
+            {
+              "id": "cash",
+              "label": "Cash available for payments",
+              "v": 191602,
+              "fmt": "usd",
+              "min": 100000,
+              "max": 400000,
+              "step": 1000
+            },
+            {
+              "id": "cover",
+              "label": "Required coverage",
+              "v": 1.25,
+              "fmt": "x",
+              "min": 1,
+              "max": 1.5,
+              "step": 0.05
+            },
+            {
+              "id": "rate",
+              "label": "Rate",
+              "v": 0.07,
+              "fmt": "pct2",
+              "min": 0.05,
+              "max": 0.11,
+              "step": 0.0025,
+              "hint": "Slide to 9.00% to size at the stress rate"
+            },
+            {
+              "id": "amort",
+              "label": "Amortization, in months",
+              "v": 300,
+              "fmt": "num",
+              "min": 180,
+              "max": 360,
+              "step": 60
+            },
+            {
+              "id": "request",
+              "label": "Loan requested",
+              "v": 1600000,
+              "fmt": "usd"
+            }
+          ],
+          "outs": [
+            {
+              "id": "yearly",
+              "label": "Most that may go to payments in a year",
+              "f": "cash / cover",
+              "fmt": "usd",
+              "expect": 153282
+            },
+            {
+              "id": "monthly",
+              "label": "Largest monthly payment",
+              "f": "yearly / 12",
+              "fmt": "usd2",
+              "expect": 12773.47
+            },
+            {
+              "id": "loan",
+              "label": "Largest loan",
+              "f": "pv(rate, 12, amort, monthly)",
+              "fmt": "usd",
+              "key": true,
+              "expect": 1807278
+            },
+            {
+              "label": "Room above the request",
+              "f": "loan - request",
+              "fmt": "usd",
+              "expect": 207278,
+              "test": {
+                "op": ">=",
+                "v": 0,
+                "pass": "The request fits",
+                "fail": "The request is too large on these terms"
+              }
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Move the rate to 9.00% and the largest loan drops to about $1,522,000, below the $1,600,000 request. That is the same message as 1.19x, stated in dollars: at the stress rate the request is about $78,000 more than a 1.25x test allows. When a stress falls short, the answer is rarely a flat no. It is a change to the structure, and there are four usual ones, listed below. The real estate modules add two more limits, loan to value and debt yield, and the smallest of the three sets the loan."
+        },
+        {
+          "t": "list",
+          "items": [
+            "A smaller loan, with the borrower putting in more cash",
+            "A longer amortization, which lowers the payment and enlarges the balloon",
+            "A rate fixed for the whole term, which removes the reset before maturity",
+            "Support from outside the property, such as a guarantor with income to spare"
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "watch",
+          "h": "Stress the right thing",
+          "x": "Raising the rate on a floating line or a balloon loan is meaningful. Raising it on a fixed loan that pays off before maturity is not. And a rate stress is one test among several. Income can fall too, and the cash flow module stresses that side."
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Find the policy stress",
+              "x": "The bank's credit policy states how many points to add and what coverage must remain."
+            },
+            {
+              "h": "Recompute every payment that can reset",
+              "x": "Floating loans at the higher rate. Balloon loans as if the full amount were repriced."
+            },
+            {
+              "h": "Recompute coverage",
+              "x": "Same cash, larger payments. Report the result next to the unstressed figure."
+            },
+            {
+              "h": "Size backward at both rates",
+              "x": "If the largest loan at the stress rate is below the request, say by how much."
+            }
+          ]
+        }
+      ],
+      "terms": [
+        "term-sheet",
+        "floating-rate",
+        "fixed-rate",
+        "maturity",
+        "stress-test",
+        "credit-policy",
+        "noi",
+        "dscr"
+      ],
+      "quiz": [
+        {
+          "q": "Cash available is $240,000 and policy requires 1.20x coverage. What is the largest yearly debt service the borrower can carry?",
+          "choices": [
+            "$288,000",
+            "$200,000",
+            "$240,000"
+          ],
+          "answer": 1,
+          "why": "Divide cash by the required coverage: $240,000 divided by 1.20 is $200,000. Multiplying by 1.20 gives $288,000, which is more than the cash available and would be coverage of 0.83x."
+        },
+        {
+          "q": "Which loan most needs a rate stress?",
+          "choices": [
+            "A 5 year fixed rate equipment loan that fully amortizes",
+            "A fixed rate loan that will be repaid next month",
+            "A floating rate line of credit that is usually fully drawn"
+          ],
+          "answer": 2,
+          "why": "The line reprices as soon as its index moves, and it is fully drawn, so the whole balance feels the change. The amortizing fixed loan never reprices."
+        },
+        {
+          "q": "A loan covers 1.30x at the note rate and 0.96x at a rate three points higher. What does the stressed figure tell you?",
+          "choices": [
+            "At the higher rate cash would not cover the payment, so the structure needs a smaller loan, a fixed rate or another source of repayment",
+            "Nothing, because rates will not rise three points",
+            "The borrower is in default today"
+          ],
+          "answer": 0,
+          "why": "Below 1.00x the payment is larger than the cash. Nothing is wrong today, but the loan depends on rates staying put. Dismissing the stress because the rise seems unlikely defeats the purpose of running it."
+        },
+        {
+          "q": "Coverage and rate stay the same, but the amortization is stretched from 20 to 25 years. What happens to the largest loan the cash supports?",
+          "choices": [
+            "It falls",
+            "It rises",
+            "It does not change"
+          ],
+          "answer": 1,
+          "why": "The allowed payment is the same, and over a longer schedule each dollar of payment retires more borrowed principal. The price is a larger balloon and more interest paid."
+        }
+      ],
+      "practice": "Stress Larkfield's line of credit. Fully drawn at {{request.line.rate|pct2}} it costs {{request.line.annualInterest|usd}} a year. Add two points, recompute the interest, and rebuild the operating company's total debt service starting from {{opco.coverage.proposedDebtService|usd}}. Divide cash after distributions of {{opco.coverage.cashAfterDistributions|usd}} by the new total. Is coverage still above {{opco.coverage.policyMinimum|x}}?",
+      "deeper": [
+        {
+          "label": "Federal Reserve H.15, selected interest rates",
+          "url": "https://www.federalreserve.gov/releases/h15/",
+          "x": "Look back ten years to see how far rates have moved inside one loan term"
+        },
+        {
+          "label": "FRED, Federal Reserve Bank of St. Louis",
+          "url": "https://fred.stlouisfed.org/",
+          "x": "Charts of Prime, SOFR and Treasury yields over any period"
+        }
+      ]
+    },
+    {
+      "id": "m04-l6",
+      "big": "A fixed rate is a promise the bank funded for years. Prepayment terms say what it costs the borrower to end that promise early, and fees lift what the bank earns above the rate in the note.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "When a bank fixes a rate for ten years, it arranges its own funding to match. If the borrower pays off in year three because rates fell, the bank must relend the money for less. A [[prepayment-penalty|prepayment penalty]] is the price of leaving early. You read it for two reasons: it limits a borrower's ability to refinance out of a problem, and it is a real cost in any refinance you underwrite."
+        },
+        {
+          "t": "viz",
+          "kind": "compare",
+          "title": "Three kinds of prepayment terms",
+          "cols": [
+            {
+              "h": "Step-down",
+              "x": "A percent of the balance that falls each year",
+              "tone": "a",
+              "items": [
+                "Written as 5-4-3-2-1 or 3-2-1",
+                "Known in advance to the dollar",
+                "Usually ends before maturity",
+                "The form most often seen on bank loans"
+              ]
+            },
+            {
+              "h": "Yield maintenance",
+              "x": "Pay the lender the interest it will lose",
+              "tone": "c",
+              "items": [
+                "Depends on how far rates have fallen",
+                "Small when rates have risen",
+                "Can be very large early in the term",
+                "Each note states its own formula"
+              ]
+            },
+            {
+              "h": "Defeasance",
+              "x": "Replace the collateral instead of paying off",
+              "tone": "d",
+              "items": [
+                "Borrower buys Treasury securities that make the remaining payments",
+                "The note stays in place and the building is released",
+                "Needs lawyers and specialists",
+                "Seen mostly on loans sold into securities"
+              ]
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "Step-down"
+        },
+        {
+          "t": "p",
+          "x": "A step-down is a schedule of percentages. In a 5-4-3-2-1, paying off during the first year costs 5% of the balance, during the second year 4%, and so on to nothing after year five. The case file does not state Larkfield's prepayment terms, so the figure below applies an example schedule to the real estate loan's balances."
+        },
+        {
+          "t": "viz",
+          "kind": "bars",
+          "title": "A 5-4-3-2-1 step-down on a $1,600,000 loan",
+          "cap": "Example terms. Cost of paying off the whole balance in the last month of each year",
+          "fmt": "usd",
+          "items": [
+            {
+              "label": "Year 1, at 5%",
+              "v": 78776,
+              "note": "On a balance of $1,575,523",
+              "tone": "d"
+            },
+            {
+              "label": "Year 2, at 4%",
+              "v": 61971,
+              "note": "On $1,549,277",
+              "tone": "d"
+            },
+            {
+              "label": "Year 3, at 3%",
+              "v": 45634,
+              "note": "On $1,521,133",
+              "tone": "d"
+            },
+            {
+              "label": "Year 4, at 2%",
+              "v": 29819,
+              "note": "On $1,490,954",
+              "tone": "d"
+            },
+            {
+              "label": "Year 5, at 1%",
+              "v": 14586,
+              "note": "On $1,458,594",
+              "tone": "d"
+            },
+            {
+              "label": "Year 6 and after",
+              "v": 0,
+              "note": "No charge",
+              "tone": "n"
+            }
+          ]
+        },
+        {
+          "t": "calc",
+          "title": "Price a payoff under a 5-4-3-2-1",
+          "x": "Pick the month of the payoff. The balance and the percent follow",
+          "inputs": [
+            {
+              "id": "amount",
+              "label": "Original loan",
+              "v": 1600000,
+              "fmt": "usd"
+            },
+            {
+              "id": "rate",
+              "label": "Rate",
+              "v": 0.07,
+              "fmt": "pct2"
+            },
+            {
+              "id": "month",
+              "label": "Payoff after this many payments",
+              "v": 36,
+              "fmt": "num",
+              "min": 1,
+              "max": 84,
+              "step": 1
+            }
+          ],
+          "outs": [
+            {
+              "id": "year",
+              "label": "Year of the loan",
+              "f": "ceil(month / 12)",
+              "fmt": "num",
+              "expect": 3
+            },
+            {
+              "id": "pct",
+              "label": "Penalty percent",
+              "f": "max(0, 6 - year) / 100",
+              "fmt": "pct0",
+              "expect": 0.03
+            },
+            {
+              "id": "balance",
+              "label": "Balance at payoff",
+              "f": "bal(rate, 12, 300, amount, month)",
+              "fmt": "usd",
+              "expect": 1521133
+            },
+            {
+              "id": "penalty",
+              "label": "Prepayment charge",
+              "f": "balance * pct",
+              "fmt": "usd",
+              "key": true,
+              "expect": 45634
+            },
+            {
+              "label": "Total needed to pay off",
+              "f": "balance + penalty",
+              "fmt": "usd",
+              "expect": 1566767
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "x": "Yield maintenance and defeasance"
+        },
+        {
+          "t": "p",
+          "x": "Yield maintenance makes the lender whole. Roughly: take the gap between the note rate and what the lender could earn today on a [[treasury-yield|Treasury]] security for the time left, apply it to the balance, and pay today's value of that stream. If rates have risen above the note rate there is no gap, and the charge falls to whatever minimum the note states."
+        },
+        {
+          "t": "viz",
+          "kind": "formula",
+          "title": "Yield maintenance, simplified",
+          "cap": "Example: a 7.00% note with five years left, when a five year Treasury yields 5.00%. A real note spells out its own formula",
+          "parts": [
+            {
+              "h": "Balance",
+              "v": 1500000,
+              "fmt": "usd",
+              "tone": "n"
+            },
+            {
+              "h": "Rate gap",
+              "x": "Note rate less the Treasury yield",
+              "v": 0.02,
+              "fmt": "pct0",
+              "op": "×",
+              "tone": "c"
+            },
+            {
+              "h": "Years left",
+              "v": 5,
+              "fmt": "num",
+              "op": "×",
+              "tone": "n"
+            }
+          ],
+          "result": {
+            "h": "Interest the lender loses",
+            "x": "Before discounting. Today's value is about $132,500",
+            "v": 150000,
+            "fmt": "usd"
+          }
+        },
+        {
+          "t": "p",
+          "x": "Defeasance reaches the same result by another road. The loan is not paid off. The borrower buys Treasury securities whose payments match every remaining loan payment, pledges them in place of the building, and the lien on the building is released. It costs more than the loan balance whenever Treasury yields are below the note rate. You will meet it on loans that were sold to investors, rarely on a loan a community bank holds."
+        },
+        {
+          "t": "callout",
+          "kind": "law",
+          "h": "SBA loans follow their own rule",
+          "x": "On an SBA 7(a) loan the lender may not charge a prepayment fee of its own. The SBA charges a subsidy recoupment fee on loans with a maturity of 15 years or more when the borrower prepays more than 25% in a year during the first three years: 5% in the first year, 3% in the second and 1% in the third (SOP 50 10 8.1, effective October 1, 2026)."
+        },
+        {
+          "t": "h",
+          "x": "Fees"
+        },
+        {
+          "t": "p",
+          "x": "An [[origination-fee|origination fee]] is charged once, at closing, as a percent of the loan. The borrower signs a note for the full amount but in effect receives the amount less the fee, and pays interest on all of it. What the bank really earns, called its yield, is therefore above the note rate. Fee and rate together are the loan's [[pricing]]: a bank can trade a lower rate for a higher fee, or the reverse."
+        },
+        {
+          "t": "viz",
+          "kind": "bars",
+          "title": "What a 1% fee adds to the bank's yield",
+          "cap": "Example fee. The same fee is earned over less time on a short loan, so it lifts the yield more",
+          "fmt": "pct2",
+          "items": [
+            {
+              "label": "Real estate loan, held all 10 years",
+              "v": 0.0715,
+              "note": "Note rate 7.00%",
+              "tone": "a"
+            },
+            {
+              "label": "Equipment loan, held all 7 years",
+              "v": 0.0756,
+              "note": "Note rate 7.25%",
+              "tone": "a"
+            },
+            {
+              "label": "Real estate loan, paid off after 1 year",
+              "v": 0.0805,
+              "note": "Note rate 7.00%",
+              "tone": "b"
+            }
+          ]
+        },
+        {
+          "t": "calc",
+          "title": "A fee on a one year loan",
+          "x": "The simplest case: a fully drawn, interest-only line for twelve months",
+          "inputs": [
+            {
+              "id": "amount",
+              "label": "Loan amount",
+              "v": 750000,
+              "fmt": "usd",
+              "min": 100000,
+              "max": 2000000,
+              "step": 50000
+            },
+            {
+              "id": "rate",
+              "label": "Note rate",
+              "v": 0.0775,
+              "fmt": "pct2",
+              "min": 0.04,
+              "max": 0.12,
+              "step": 0.0025
+            },
+            {
+              "id": "feePct",
+              "label": "Fee, as a percent of the loan",
+              "v": 0.005,
+              "fmt": "pct2",
+              "min": 0,
+              "max": 0.02,
+              "step": 0.0025
+            }
+          ],
+          "outs": [
+            {
+              "id": "fee",
+              "label": "Fee collected at closing",
+              "f": "amount * feePct",
+              "fmt": "usd",
+              "expect": 3750
+            },
+            {
+              "id": "interest",
+              "label": "Interest for the year",
+              "f": "amount * rate",
+              "fmt": "usd",
+              "expect": 58125
+            },
+            {
+              "label": "Bank's return for the year, roughly",
+              "f": "(interest + fee) / (amount - fee)",
+              "fmt": "pct2",
+              "key": true,
+              "expect": 0.082915
+            }
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "watch",
+          "h": "Get the payoff in writing",
+          "x": "When your loan pays off another lender, ask for a payoff statement. It shows principal, interest accrued to the payoff date (day count again) and any prepayment charge. A refinance sized to the balance on the last monthly statement can come up short at closing."
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Find the prepayment paragraph",
+              "x": "It is in the note or the loan agreement. Name the kind: step-down, yield maintenance, defeasance or none."
+            },
+            {
+              "h": "Work out today's cost",
+              "x": "For a step-down, balance times this year's percent. For the other two, ask the lender for a quote."
+            },
+            {
+              "h": "Put every closing cost in the sources and uses",
+              "x": "Fees and payoff charges are uses of funds. Larkfield's [[sources-and-uses|sources and uses]] carries {{sourcesUses.uses.2.v|usd}} of closing costs."
+            }
+          ]
+        }
+      ],
+      "terms": [
+        "prepayment-penalty",
+        "origination-fee",
+        "treasury-yield",
+        "pricing",
+        "sources-and-uses",
+        "fixed-rate",
+        "sba-7a"
+      ],
+      "quiz": [
+        {
+          "q": "A loan has a 3-2-1 step-down and a balance of $800,000 in its second year. What does it cost to pay off today, on top of the balance?",
+          "choices": [
+            "$24,000",
+            "$8,000",
+            "$16,000"
+          ],
+          "answer": 2,
+          "why": "The second year's percent is 2%, and 2% of $800,000 is $16,000. The $24,000 answer uses the first year's 3%."
+        },
+        {
+          "q": "Rates have risen two points since a fixed rate loan with yield maintenance was made. What is the prepayment charge likely to be?",
+          "choices": [
+            "Very large, because rates moved a long way",
+            "Small, at the note's minimum, because the lender can relend at a higher rate",
+            "The same as a 5-4-3-2-1 step-down"
+          ],
+          "answer": 1,
+          "why": "Yield maintenance replaces interest the lender would lose. When rates are higher the lender loses nothing by getting its money back. The charge is large only when rates have fallen."
+        },
+        {
+          "q": "A bank charges a 1% fee on a 12 month loan and on a 10 year loan at the same rate. On which is the bank's yield lifted more?",
+          "choices": [
+            "The 12 month loan",
+            "The 10 year loan",
+            "Both the same, because the fee percent is the same"
+          ],
+          "answer": 0,
+          "why": "The whole fee is earned over one year on the short loan and spread over ten on the long one. The same percent gives very different yields."
+        },
+        {
+          "q": "You are underwriting a refinance of a loan held by another lender. The borrower's last statement shows a balance of $1,412,000. What else do you need before sizing the new loan?",
+          "choices": [
+            "Nothing, because the statement balance is the payoff",
+            "The old lender's original appraisal",
+            "A payoff statement showing accrued interest and any prepayment charge"
+          ],
+          "answer": 2,
+          "why": "The payoff is principal plus interest to the payoff date plus any prepayment charge. The statement balance alone can leave the closing short."
+        }
+      ],
+      "practice": "Find the prepayment paragraph in any loan document you can get: a business note, a mortgage or a sample form. Write one sentence saying which of the three kinds it is. Then work out what it would cost to pay off a $1,000,000 balance in the second year under those terms.",
+      "deeper": [
+        {
+          "label": "SBA SOP 50 10, Lender and Development Company Loan Programs",
+          "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs",
+          "x": "The source of the 7(a) prepayment rule. Version 8.1 took effect October 1, 2026"
+        },
+        {
+          "label": "US Treasury daily yield curve rates",
+          "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/",
+          "x": "The Treasury yields that yield maintenance formulas refer to"
+        }
+      ]
+    }
+  ]
+}

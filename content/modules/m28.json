@@ -1,0 +1,435 @@
+{
+ "id": "m28",
+ "viz": { "kind": "flow", "title": "From a signed approval to a loan on the books", "cap": "Each lesson is one stage. A gap at any stage becomes a document exception",
+  "nodes": [
+   { "h": "Commitment", "x": "The approval becomes a written offer with conditions" },
+   { "h": "Loan documents", "x": "Note, loan agreement, lien documents and guaranties are drawn" },
+   { "h": "Real estate items", "x": "Title, survey, insurance, flood and tenant papers" },
+   { "h": "Authority", "x": "Proof that each entity exists and its signer can bind it" },
+   { "h": "Funding and after", "x": "Money moves, liens go on record, exceptions are tracked" }
+  ] },
+ "lessons": [
+  {
+   "id": "m28-l1",
+   "big": "An approval is the bank's internal decision. A commitment letter turns it into a written offer the borrower accepts. Nothing in the letter may differ from what was approved, and any later change goes back to the approver.",
+   "blocks": [
+    { "t": "p", "x": "The [[credit-memo|credit memo]] is signed and the loan is approved. No money has moved, and the borrower has no right to any yet. Between approval and funding sits a chain of papers, each one tighter than the last. Your memo is the source for all of them, so an error in the memo travels straight into the documents." },
+    { "t": "viz", "kind": "timeline", "title": "From approval to funding, the usual path", "cap": "Example timing for a request with real estate. Title and survey usually set the pace",
+      "items": [
+       { "when": "Day 0", "h": "Approval", "x": "The officer or committee with authority signs the memo" },
+       { "when": "Days 1 to 5", "h": "Commitment letter issued", "x": "The approved terms and conditions go to the borrower in writing" },
+       { "when": "Days 5 to 15", "h": "Acceptance", "x": "Borrower and guarantors sign and return it before it expires" },
+       { "when": "Days 10 to 35", "h": "Diligence finished", "x": "Title, survey, insurance, flood, entity papers and lien searches come in" },
+       { "when": "Days 25 to 40", "h": "Documents drawn", "x": "Counsel or the bank's document system prepares the loan documents" },
+       { "when": "Days 40 to 45", "h": "Closing", "x": "Everyone signs. Conditions are checked off one by one" },
+       { "when": "Closing day or after", "h": "Funding", "x": "Money is disbursed once every condition is met or waived in writing" },
+       { "when": "Next 30 to 90 days", "h": "Post-closing", "x": "Recorded documents and the final title policy arrive and are filed" }
+      ] },
+    { "t": "h", "x": "What an approval is and is not" },
+    { "t": "p", "x": "An approval is an internal act. A person or a [[loan-committee|committee]] with enough [[lending-authority|lending authority]] agrees that the bank will lend on stated terms. It usually carries conditions: a clean title report, proof of insurance, payoff of an old lender. It also has a shelf life. If the loan has not closed within the period policy allows, commonly a few months, the financial information is treated as stale and the approval must be refreshed." },
+    { "t": "viz", "kind": "compare", "title": "Three papers that are easy to confuse", "cap": "Only the last one creates the debt and the liens",
+      "cols": [
+       { "h": "Term sheet", "x": "A proposal, before approval", "tone": "n", "items": ["Sent while the deal is being shaped", "Says it is not a commitment to lend", "Short: amount, rate, term, collateral", "Gives way to the commitment letter"] },
+       { "h": "Commitment letter", "x": "The approved offer", "tone": "a", "items": ["Issued only after approval", "Binds the bank once accepted, subject to its conditions", "Lists every condition to close", "Expires if not accepted or closed by set dates"] },
+       { "h": "Loan documents", "x": "The enforceable contract", "tone": "b", "items": ["Signed at closing", "Replace the commitment letter on most points", "Create the debt and the liens", "What a court reads if the loan goes bad"] }
+      ] },
+    { "t": "h", "x": "Read a commitment letter" },
+    { "t": "p", "x": "A [[commitment-letter|commitment letter]] restates the approval in words the borrower signs. It is longer and firmer than a [[term-sheet|term sheet]]. Read it with the memo beside you. Every amount, rate, guarantor and covenant must match. The part people skim is the list of [[condition-precedent|conditions precedent]]: the things that must be true or delivered before the bank has to fund." },
+    { "t": "viz", "kind": "anatomy", "doc": "Commitment letter", "sub": "Larkfield Packaging and Larkfield Industrial Holdings, three loans", "fmt": "usd", "title": "A commitment letter, part by part", "cap": "The three amounts add to $2,830,000, the total in the approval",
+      "rows": [
+       { "sec": "Borrowers and loans" },
+       { "label": "Revolving line of credit, Larkfield Packaging, Inc.", "v": 750000, "note": "Prime plus 0.50%, floating. 12 months, interest only monthly" },
+       { "label": "Equipment term loan, Larkfield Packaging, Inc.", "v": 480000, "note": "7.25% over 7 years. 80% of a $600,000 converting line" },
+       { "label": "Real estate loan, Larkfield Industrial Holdings, LLC", "v": 1600000, "note": "7.00%, 10 year term, 25 year amortization, balloon at maturity" },
+       { "sec": "Support" },
+       { "label": "Collateral", "note": "First deed of trust and assignment of rents on the plant, UCC-1 on business assets, purchase-money lien on the new line" },
+       { "label": "Guarantors", "note": "Dana Whitlock and Luis Serrano, each for the full amount of all three loans" },
+       { "sec": "Promises and conditions" },
+       { "label": "Financial covenants", "note": "Each ratio, its limit and its test date, in the same words as the approval", "hl": true },
+       { "label": "Conditions precedent", "note": "Title, survey, insurance, flood determination, entity papers, lien searches, payoff letters", "hl": true },
+       { "label": "Fees and costs", "note": "Who pays for the appraisal, title, legal work and recording, whether or not the loan closes" },
+       { "sec": "Deadlines" },
+       { "label": "Acceptance date", "note": "The offer lapses if not signed and returned by this date" },
+       { "label": "Closing date", "note": "The commitment ends if the loan has not closed. The old mortgage matures in March 2027, so this date matters", "hl": true },
+       { "label": "Material adverse change", "note": "The bank may withdraw if the borrower's condition worsens before closing" }
+      ] },
+    { "t": "callout", "kind": "job", "h": "How it looks at a bank", "x": "At many banks the [[relationship-manager|relationship manager]] or a closing department drafts the letter from a template, and the analyst or underwriter checks it against the memo. Treat that check as part of your job. A covenant approved at 1.25x and typed as 1.15x will be honored as typed." },
+    { "t": "h", "x": "Acceptance" },
+    { "t": "p", "x": "The borrower accepts by signing and returning the letter by the acceptance date, often with a deposit toward the bank's out-of-pocket costs. Guarantors usually sign too, so no one can later say they did not know the terms. From that point the bank is bound to lend if the conditions are met, and the borrower has usually agreed to pay the costs even if the loan never closes." },
+    { "t": "h", "x": "Changes after approval" },
+    { "t": "p", "x": "Deals move between approval and closing. An equipment quote rises, a survey shows a problem, an owner wants off the guaranty. The rule is simple: the person closing the loan cannot change what the approver approved." },
+    { "t": "table", "head": ["What changed", "Example on the case", "What happens"],
+      "rows": [
+       ["Small, inside the approval", "Closing slips two weeks, still inside the commitment", "Note it in the file"],
+       ["A condition cannot be met", "The survey shows a neighbor's fence over the lot line", "Fix it, or get a written waiver from the approver"],
+       ["A term gets weaker for the bank", "Luis Serrano asks to guarantee only 40% of the debt", "Back to the approver as a change to the approval"],
+       ["The facts behind the decision move", "The largest customer gives notice before closing", "Rerun the numbers, then approve again or decline"]
+      ] },
+    { "t": "calc", "title": "How much value the real estate loan needs", "x": "The plant's appraised value against the approved loan and advance rate",
+      "inputs": [
+       { "id": "value", "label": "Appraised value", "v": 2650000, "fmt": "usd", "min": 1900000, "max": 3000000, "step": 50000, "hint": "Slide down to see where the approved loan stops fitting" },
+       { "id": "loan", "label": "Approved loan", "v": 1600000, "fmt": "usd" },
+       { "id": "advance", "label": "Most the bank lends against value", "v": 0.75, "fmt": "pct0" }
+      ],
+      "outs": [
+       { "label": "Loan to value", "f": "loan / value", "fmt": "pct", "expect": 0.6038 },
+       { "id": "maxloan", "label": "Most the bank could lend at this value", "f": "value * advance", "fmt": "usd", "expect": 1987500 },
+       { "label": "Room above the approved loan", "f": "maxloan - loan", "fmt": "usd", "key": true, "expect": 387500, "test": { "op": ">=", "v": 0, "pass": "The approval still holds", "fail": "Back to the approver" } },
+       { "label": "Lowest value that supports the loan", "f": "loan / advance", "fmt": "usd", "expect": 2133333 }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "The letter is a contract", "x": "Courts tend to read a commitment letter against the bank that wrote it. Do not promise anything in an email that the approval does not contain, and do not tell a borrower a loan is approved before it is. This is teaching material, not legal advice. The bank's counsel reviews the letter." },
+    { "t": "steps", "items": [
+      { "h": "Match the parties", "x": "Legal names of each borrower and guarantor, spelled as in the state's records." },
+      { "h": "Match the money", "x": "Amount, rate, index, term, amortization, payment and fees for each loan." },
+      { "h": "Match the protection", "x": "Collateral, lien position, guaranties and every covenant with its test date." },
+      { "h": "List the conditions", "x": "Copy each one to the [[closing-checklist|closing checklist]] with an owner and a due date." },
+      { "h": "Check the dates", "x": "Acceptance and closing dates must leave room for title, survey and payoff." }
+     ] }
+   ],
+   "terms": ["commitment-letter", "term-sheet", "condition-precedent", "credit-memo", "loan-committee", "lending-authority", "relationship-manager", "closing-checklist"],
+   "quiz": [
+    { "q": "The memo approved a minimum coverage covenant of 1.25x. The commitment letter the borrower signed says 1.15x, and the loan documents are drawn from the letter. If no one catches it, which number will the borrower be held to?", "choices": ["1.25x, because the memo is the bank's record", "1.15x, because that is what the signed papers say", "Neither, the covenant is void"], "answer": 1, "why": "The borrower is bound by what it signed, not by the bank's internal memo. The memo answer is tempting because the memo is the approval, but the borrower never saw it. That is why the letter is checked against the memo before it goes out." },
+    { "q": "The plant must support a $1,600,000 loan at a 75% advance rate. What is the lowest appraised value that still works?", "choices": ["$1,200,000", "$2,000,000", "$2,133,333", "$2,650,000"], "answer": 2, "why": "Divide the loan by the advance rate: $1,600,000 over 0.75 is $2,133,333. The $1,200,000 answer multiplies when it should divide." },
+    { "q": "Ten days before closing, Luis Serrano asks to guarantee only 40% of the debt, matching his ownership. The closer thinks that is fair. What should happen?", "choices": ["The request goes back to whoever approved the loan, with updated analysis", "The closer changes the guaranty, since his ownership is 40%", "The bank refuses to discuss it because the letter is signed"], "answer": 0, "why": "A weaker guaranty changes the credit that was approved, so only the approver can agree to it. The closer may be right that it is fair, but fairness is not the closer's decision to make." },
+    { "q": "A term sheet and a commitment letter list the same amount and rate. What is the real difference?", "choices": ["The term sheet is the longer document", "The commitment letter comes after approval and binds the bank once accepted, subject to its conditions", "The term sheet is signed by the guarantors"], "answer": 1, "why": "A term sheet is a proposal and says so. A commitment letter is the bank's approved offer. Treating a term sheet as a promise is the mistake borrowers make most." }
+   ],
+   "practice": "Using the commitment letter above and the case file, write the list of conditions precedent for the Larkfield real estate loan: at least eight items, each with who provides it. Then mark the ones that could delay closing past the old mortgage's maturity in {{propco.existing.matures|text}}.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Commercial Loans booklet covers approval, documentation and exceptions as examiners see them" }
+   ]
+  },
+  {
+   "id": "m28-l2",
+   "big": "Each loan document does one job: the note creates the debt, the loan agreement sets the rules, the lien documents pledge collateral, the guaranty adds a person, and the resolution proves authority. Miss one and a right is missing.",
+   "blocks": [
+    { "t": "p", "x": "A closing table holds a tall stack of paper. It helps to know that the stack answers five plain questions. Who owes the money? Under what rules? What can the bank take if it is not paid? Who else stands behind it? And did the people signing have the power to sign? Each document answers one of them." },
+    { "t": "viz", "kind": "tree", "title": "Five questions, eight documents", "cap": "If a question has no signed document under it, the bank does not have that right",
+      "root": { "h": "The loan file", "kids": [
+        { "h": "Who owes what", "kids": [ { "h": "Promissory note", "x": "The promise to pay, with rate, payments and maturity" } ] },
+        { "h": "Under what rules", "kids": [ { "h": "Loan agreement", "x": "Covenants, reporting, defaults and remedies" } ] },
+        { "h": "What the bank can take", "kids": [
+          { "h": "Real estate", "x": "Deed of trust or mortgage, plus assignment of rents" },
+          { "h": "Business assets", "x": "Security agreement, made public by a UCC-1" } ] },
+        { "h": "Who else stands behind it", "kids": [ { "h": "Guaranty", "x": "A separate promise by each guarantor" } ] },
+        { "h": "Who may sign", "kids": [ { "h": "Borrowing resolution", "x": "The entity's own act approving the loan and naming signers" } ] }
+       ] } },
+    { "t": "h", "x": "The note" },
+    { "t": "p", "x": "The [[promissory-note|promissory note]] is the debt itself: the borrower's signed promise to repay a stated sum on stated terms. It names the lender, the amount, the rate and how it changes, the payment, the [[maturity]] date, late charges and what counts as default. The note is short. If the bank ever sues, the note is the first exhibit." },
+    { "t": "viz", "kind": "anatomy", "doc": "Promissory note", "sub": "Larkfield Industrial Holdings, LLC to the bank", "title": "The real estate note, line by line", "cap": "The note carries the numbers. Check each against the approval before anyone signs",
+      "rows": [
+       { "label": "Principal amount", "v": 1600000, "fmt": "usd", "note": "Must equal the approval and the title policy amount" },
+       { "label": "Interest rate", "v": 0.07, "fmt": "pct2", "note": "States whether fixed or floating, the index if any, and how days are counted" },
+       { "label": "Monthly payment of principal and interest", "v": 11308.47, "fmt": "usd2", "note": "Set by a 25 year amortization", "hl": true },
+       { "label": "Maturity", "v": "10 years from closing", "note": "Shorter than the amortization, so a balance remains" },
+       { "label": "Balance due at maturity", "v": 1258134, "fmt": "usd", "note": "The balloon. The borrower must pay or refinance it", "hl": true },
+       { "label": "Late charge and default rate", "note": "A fee on late payments and a higher rate after default" },
+       { "label": "Prepayment", "note": "Whether paying early costs a fee" },
+       { "label": "Events of default", "note": "Usually points to the loan agreement, including default on the other two loans" },
+       { "label": "Signature block", "note": "The LLC's exact legal name, signed by the person its papers authorize", "hl": true }
+      ] },
+    { "t": "calc", "title": "Tie the note to the approval", "x": "Rebuild the payment and the balloon from the approved terms",
+      "inputs": [
+       { "id": "amount", "label": "Loan amount", "v": 1600000, "fmt": "usd", "min": 1000000, "max": 2000000, "step": 50000 },
+       { "id": "rate", "label": "Rate", "v": 0.07, "fmt": "pct2", "min": 0.05, "max": 0.1, "step": 0.0025 },
+       { "id": "amort", "label": "Amortization in years", "v": 25, "fmt": "num", "min": 15, "max": 30, "step": 5 },
+       { "id": "term", "label": "Term in years", "v": 10, "fmt": "num" }
+      ],
+      "outs": [
+       { "id": "pay", "label": "Monthly payment", "f": "pmt(rate, 12, amort * 12, amount)", "fmt": "usd2", "expect": 11308.47 },
+       { "label": "Yearly debt service", "f": "pay * 12", "fmt": "usd", "expect": 135702 },
+       { "id": "balloon", "label": "Balance due at maturity", "f": "bal(rate, 12, amort * 12, amount, term * 12)", "fmt": "usd", "key": true, "expect": 1258134 },
+       { "label": "Share of the loan still owed at maturity", "f": "balloon / amount", "fmt": "pct", "expect": 0.7863 }
+      ] },
+    { "t": "h", "x": "The loan agreement" },
+    { "t": "p", "x": "The [[loan-agreement|loan agreement]] holds everything too long for the note: the borrower's statements of fact, the [[covenant|covenants]], the reporting requirements, the events of default and what the bank may do about them. Small loans often fold these into the note or a short business loan agreement. With three loans to two related borrowers, the agreements also tie the loans together. [[cross-default|Cross-default]] means a default on one is a default on all. [[cross-collateral|Cross-collateralization]] means each loan's collateral secures the others." },
+    { "t": "h", "x": "Liens on real estate" },
+    { "t": "p", "x": "A [[lien]] on land and buildings is created by a [[deed-of-trust|deed of trust]] or a [[mortgage]]. Which one is used depends on the state. Both pledge the property, and both are recorded in the county land records so the world can see the bank's claim. The difference shows up at foreclosure, covered in the problem loan module. The case approval calls for a first deed of trust on the plant. An [[assignment-of-rents|assignment of rents]] goes with it and lets the bank collect the rent directly after a default." },
+    { "t": "h", "x": "Liens on business assets" },
+    { "t": "p", "x": "Receivables, inventory and equipment are pledged in a [[security-agreement|security agreement]]. That agreement works between the bank and the borrower. To win against other creditors the bank must also give public notice, called [[perfection]]. For most business assets that means filing a [[ucc-1|UCC-1 financing statement]] with the state." },
+    { "t": "viz", "kind": "flow", "title": "How a lien on business assets is built", "cap": "Skip the second step and the bank has a contract with the borrower but no place in line",
+      "nodes": [
+       { "h": "Attach", "x": "Borrower signs a security agreement describing the collateral, and the bank lends" },
+       { "h": "Perfect", "x": "Bank files a UCC-1 under the debtor's exact legal name" },
+       { "h": "Check priority", "x": "A search shows who filed first. Earlier filings are paid off, terminated or subordinated" },
+       { "h": "Keep it alive", "x": "File a continuation before the fifth year ends, or the filing lapses" }
+      ] },
+    { "t": "callout", "kind": "law", "h": "What the Uniform Commercial Code says", "x": "Under the uniform text of Article 9, a financing statement lasts five years and can be continued only during the six months before it lapses. A corporation or LLC is located in the state where it was organized, which is generally where the bank files. A lender that finances the purchase of equipment can come ahead of an earlier filing if it perfects within 20 days after the borrower receives the goods. Each state enacts its own version, so counsel confirms the details." },
+    { "t": "p", "x": "That last rule matters on the case. Other lenders hold liens on Larkfield's existing equipment for {{collateral.equipmentExisting.priorLiens|usd}} of notes. If any of those filings reaches equipment bought later, the bank stays first on the new converting line only by documenting a [[pmsi|purchase-money security interest]] and filing on time. The old line of credit lender's filing is terminated when its {{sourcesUses.uses.4.v|usd}} balance is paid at closing." },
+    { "t": "viz", "kind": "matrix", "title": "Which documents each case loan needs", "cap": "Three loans, two borrowers, one set of guarantors. Every cell is a signed paper", "corner": "Document",
+      "xs": ["Line of credit", "Equipment loan", "Real estate loan"],
+      "ys": ["Promissory note", "Loan agreement", "Security agreement and UCC-1", "Deed of trust and assignment of rents", "Guaranties", "Borrowing resolution"],
+      "cells": [
+       ["$750,000, Larkfield Packaging", "$480,000, Larkfield Packaging", "$1,600,000, Larkfield Industrial Holdings"],
+       ["Borrowing base and covenants", "Covenants shared with the line", "Property covenants and cross-default"],
+       ["All business assets", "Purchase-money lien on the new line", { "x": "Fixtures, as counsel advises", "tone": "n" }],
+       [{ "x": "Not used", "tone": "n" }, { "x": "Not used", "tone": "n" }, "First lien on the plant"],
+       ["Dana Whitlock and Luis Serrano", "Dana Whitlock and Luis Serrano", "Dana Whitlock and Luis Serrano"],
+       ["The corporation's board", "The corporation's board", "The LLC's members or manager"]
+      ] },
+    { "t": "h", "x": "The guaranty and the resolution" },
+    { "t": "p", "x": "A [[guaranty]] is a separate contract. The guarantor promises to pay if the borrower does not. Read it for three things: whether it is unlimited or capped, whether it covers one loan or all debts of the borrower to the bank, and whether it stays in force until the bank releases it in writing. A [[resolution|borrowing resolution]] is the entity's own record that it approved the loan and named the people who may sign. Without it, the borrower can argue that the signer had no power to bind it." },
+    { "t": "callout", "kind": "law", "h": "Spouses and signatures", "x": "[[regulation-b|Regulation B]] bars a bank from requiring a spouse's signature just because a guarantor is married, when the guarantor qualifies alone. There are exceptions, for example where the spouse's signature is needed to reach jointly owned collateral or under a state's community property rules. Ask counsel before adding or dropping a spouse." },
+    { "t": "callout", "kind": "watch", "h": "Small errors that void big rights", "x": "A UCC-1 filed under a trade name when the legal name was required. A note signed by an officer the resolution does not name. A guaranty that covers one loan when three were approved. A deed of trust with the wrong legal description. Each is usually found years later, when the loan is in trouble." },
+    { "t": "steps", "items": [
+      { "h": "Start from the approval", "x": "List every loan, collateral item, guarantor and covenant the approval requires." },
+      { "h": "Find the document for each", "x": "Every requirement should point to a signed paper. A gap is an exception." },
+      { "h": "Check names and numbers", "x": "Legal names, amounts, rates and dates agree across the note, the agreement, the liens and the guaranties." },
+      { "h": "Check the public record", "x": "The deed of trust is recorded and the UCC-1 is filed, each with a date and a file number." }
+     ] }
+   ],
+   "terms": ["promissory-note", "loan-agreement", "deed-of-trust", "assignment-of-rents", "security-agreement", "ucc-1", "perfection", "pmsi", "guaranty", "resolution"],
+   "quiz": [
+    { "q": "The bank's UCC-1 on Larkfield's assets is filed on March 1, 2027. No one files anything further. Under the uniform text, when does the filing stop working?", "choices": ["It lasts as long as the loan is unpaid", "March 1, 2032, five years after filing", "When the line of credit renews each year", "September 1, 2031"], "answer": 1, "why": "A financing statement lasts five years unless continued. September 1, 2031 is when the six month window to continue it opens, which is why that date is tempting. The loan being unpaid does not keep the filing alive." },
+    { "q": "A $1,600,000 note at 7.00% amortizes over 25 years and matures in 10. The payment is $11,308.47 a month. About how much is still owed at maturity?", "choices": ["Nothing, it is paid off", "About $342,000", "About $1,258,000", "About $1,600,000"], "answer": 2, "why": "After 120 of 300 payments the balance is $1,258,134, because early payments are mostly interest. About $342,000 is the principal repaid so far, not the amount still owed." },
+    { "q": "The bank lends $480,000 to buy the converting line. Another lender has an older filing covering all of Larkfield's equipment, now owned or later acquired. What keeps the bank first on the new machine?", "choices": ["A purchase-money security interest perfected within 20 days after Larkfield receives it", "Being the larger lender", "The personal guaranties", "Recording a deed of trust"], "answer": 0, "why": "The purchase-money rule lets the lender who financed the goods come ahead of an earlier filing, if it perfects in time. Size and guaranties have nothing to do with priority, and a deed of trust is for real estate." },
+    { "q": "The real estate note is signed 'Larkfield Packaging, Inc., by Dana Whitlock, President.' What is wrong?", "choices": ["Nothing, Dana owns 60% of both companies", "The rate is missing", "A president cannot sign for a corporation", "The borrower on that loan is Larkfield Industrial Holdings, LLC, so the wrong entity made the promise"], "answer": 3, "why": "The plant is owned by the LLC and the loan was approved to the LLC. A note signed by the packaging company binds the wrong borrower. Shared owners do not make two entities the same." }
+   ],
+   "practice": "Using the matrix above, write the full document list for the equipment term loan: each document, who signs it, and where it is filed or recorded if anywhere. Then write one sentence on what the bank loses if that document is missing.",
+   "deeper": [
+    { "label": "UCC 9-515, how long a filing lasts", "url": "https://www.law.cornell.edu/ucc/9/9-515", "x": "The five year life and the six month continuation window" },
+    { "label": "UCC 9-324, purchase-money priority", "url": "https://www.law.cornell.edu/ucc/9/9-324", "x": "The 20 day rule for equipment and the stricter rule for inventory" },
+    { "label": "Regulation B, signature rules", "url": "https://www.ecfr.gov/current/title-12/section-1002.7", "x": "When a bank may and may not ask for a spouse's signature" }
+   ]
+  },
+  {
+   "id": "m28-l3",
+   "big": "Before a bank lends on real estate it proves four things from outside sources: who owns it and what liens exist, where it sits, that it is insured, and that tenants will honor the lender. Each has its own document.",
+   "blocks": [
+    { "t": "p", "x": "The deed of trust gives the bank a lien only on what the borrower really owns, subject to whatever was there first. So a real estate closing is mostly an exercise in finding out what is there. On the case, the collateral is a {{propco.property.sqft|num}} square foot plant appraised at {{propco.property.appraised|usd}}, and the bank is lending {{request.cre.amount|usd}} against it." },
+    { "t": "table", "head": ["Item", "What it proves", "Who provides it"],
+      "rows": [
+       ["Title commitment and policy", "Who owns the land and which liens come ahead of the bank", "Title company"],
+       ["Survey", "Where the boundaries, buildings and easements are", "Licensed surveyor"],
+       ["Hazard and liability insurance", "The building can be rebuilt and the bank is paid first", "Insurance agent"],
+       ["Flood determination", "Whether the building is in a special flood hazard area", "Flood vendor, on FEMA's form"],
+       ["Estoppel certificate", "The lease terms, in the tenant's own words", "Each tenant"],
+       ["Subordination and non-disturbance agreement", "How the lease and the lien rank", "Tenant, owner and bank"],
+       ["Escrow and settlement statement", "Every dollar in and out at closing", "Closing agent"]
+      ] },
+    { "t": "h", "x": "Title" },
+    { "t": "p", "x": "A title company searches the public record and issues a title commitment: an offer to insure the bank's lien once listed requirements are met. After closing it issues the lender's [[title-insurance|title policy]]. If someone later proves an earlier claim that the policy did not list as an exception, the insurer pays. Read the commitment in three parts." },
+    { "t": "viz", "kind": "anatomy", "doc": "Title commitment", "sub": "Example for the Larkfield plant", "fmt": "usd", "title": "A title commitment, schedule by schedule", "cap": "Requirements must be cleared before closing. Exceptions stay, so each one has to be acceptable",
+      "rows": [
+       { "sec": "Schedule A: what will be insured" },
+       { "label": "Proposed insured", "note": "The bank, with its successors and assigns" },
+       { "label": "Policy amount", "v": 1600000, "note": "Equals the loan", "hl": true },
+       { "label": "Owner of record", "note": "Must read Larkfield Industrial Holdings, LLC, the borrower on this loan", "hl": true },
+       { "label": "Legal description", "note": "Must match the deed of trust and the survey word for word" },
+       { "sec": "Schedule B, part one: requirements" },
+       { "label": "Pay off and release the existing deed of trust", "v": 1412000, "note": "The other bank's lien. A written payoff letter fixes the exact amount", "hl": true, "tone": "d" },
+       { "label": "Deliver entity papers and the signed deed of trust", "note": "The insurer checks authority too" },
+       { "label": "Pay property taxes now due", "note": "Unpaid property taxes come ahead of every lender" },
+       { "sec": "Schedule B, part two: exceptions" },
+       { "label": "Utility easement along the street (example)", "note": "Usually acceptable. Confirm on the survey that no building sits on it" },
+       { "label": "Lease to Larkfield Packaging", "note": "Handled through a subordination agreement" },
+       { "label": "Survey exception", "note": "In many markets it is removed when an acceptable survey is delivered" }
+      ] },
+    { "t": "p", "x": "A [[survey]] is a drawing of the land made by a licensed surveyor. It shows the boundaries, the buildings, access to a public road and every easement the title commitment lists. You are looking for surprises: a building over the lot line, a neighbor's driveway across the parcel, a dock that sits in an easement. Policy says when a new survey is required and when an older one will do." },
+    { "t": "h", "x": "Insurance and flood" },
+    { "t": "p", "x": "[[hazard-insurance|Hazard insurance]] must cover the building for the amount policy requires, often the lesser of the loan or replacement cost, and must name the bank as mortgagee or lender's loss payee so that a claim check is payable to the bank as well as the owner. Liability coverage names the bank as an additional insured. Under the case's [[triple-net|triple net lease]] the tenant buys the insurance, so the evidence comes from Larkfield Packaging's agent and must name both the owner and the bank." },
+    { "t": "callout", "kind": "law", "h": "Flood", "x": "A bank may not make, increase, extend or renew a loan secured by a building in a [[flood-zone|special flood hazard area]] unless [[flood-insurance|flood insurance]] is in place, for the lesser of the loan balance or the most the national program offers. The bank must use FEMA's standard determination form and must accept private flood insurance that qualifies. As of December 9, 2026 the national program's authorization was set to expire on December 11, 2026, so check its status before relying on it." },
+    { "t": "viz", "kind": "flow", "title": "The flood check, start to finish", "cap": "The determination comes before funding, never after",
+      "nodes": [
+       { "h": "Order the determination", "x": "Before closing, on the standard form" },
+       { "h": "Read the zone", "x": "Is any building in a special flood hazard area" },
+       { "h": "If it is", "x": "Give the borrower notice and get proof of coverage before funding", "tone": "warn" },
+       { "h": "Set a tickler", "x": "Track the policy's renewal for the life of the loan" }
+      ] },
+    { "t": "callout", "kind": "law", "h": "Appraisal", "x": "Federal rules require an [[appraisal]] by a licensed or certified appraiser for a commercial real estate loan above $500,000. At or below that, an [[evaluation]] is required. The case loan is {{request.cre.amount|usd}}, so it needs an appraisal. The one in the file is dated {{propco.property.appraisalDate|text}} and supports a [[ltv|loan to value]] of {{propco.underwritten.ltv|pct}}." },
+    { "t": "h", "x": "Tenants: estoppel and SNDA" },
+    { "t": "p", "x": "Rent repays a real estate loan, so the bank wants the tenant's own word on the lease. A tenant [[estoppel|estoppel certificate]] states the rent, the term, any defaults and any side deals, and stops the tenant from claiming otherwise later. A subordination, non-disturbance and attornment agreement ([[snda|SNDA]]) settles rank: the lease sits behind the bank's lien, the bank agrees not to evict a paying tenant after foreclosure, and the tenant agrees to pay rent to whoever ends up owning the building." },
+    { "t": "viz", "kind": "compare", "title": "Two tenant documents", "cap": "On the case the tenant is the owners' own company. Both papers are easy to get and still worth getting",
+      "cols": [
+       { "h": "Estoppel certificate", "x": "Facts about the lease today", "tone": "a", "items": ["Signed by the tenant alone", "Rent, term, deposits and options", "States that no default exists", "On the case: $228,000 a year through 2035"] },
+       { "h": "SNDA", "x": "Rank between the lease and the lien", "tone": "b", "items": ["Signed by tenant, owner and bank", "Lease is subordinate to the deed of trust", "Tenant stays if it keeps paying", "Tenant pays the new owner after a foreclosure"] }
+      ] },
+    { "t": "h", "x": "Escrow" },
+    { "t": "p", "x": "The closing is usually run by a neutral closing agent: an escrow officer, a title company or an attorney, depending on the state. The bank sends its documents and money with written instructions. The agent collects signatures, pays off the old lender, records the deed of trust, pays the costs and returns the originals. A settlement statement lists every dollar. Separately, some loans carry an escrow account into which the borrower pays property taxes and insurance monthly, so the bank knows they are paid." },
+    { "t": "viz", "kind": "segbar", "title": "Where the real estate loan goes at closing", "fmt": "usd", "cap": "The three uses equal the $1,600,000 loan. The payoff letter fixes the first figure to the day",
+      "segs": [
+       { "label": "Pay off the existing mortgage", "v": 1412000, "tone": "d" },
+       { "label": "New roof and dock doors", "v": 150000, "tone": "b" },
+       { "label": "Closing costs", "v": 38000, "tone": "n" }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "What goes wrong", "x": "The title commitment names a different owner than the borrower. An old lien was paid years ago and never released. The insurance names the wrong lender or lapses the week after closing. The flood form is ordered after funding. None of these is exotic, and each has cost a bank its collateral." }
+   ],
+   "terms": ["title-insurance", "survey", "hazard-insurance", "flood-zone", "flood-insurance", "estoppel", "snda", "appraisal", "evaluation", "triple-net"],
+   "quiz": [
+    { "q": "The title commitment lists the owner of the plant as 'Dana Whitlock and Luis Serrano', not the LLC. What does that mean for closing?", "choices": ["Nothing, they own the LLC", "The borrower does not hold title, so its deed of trust would not pledge the property until title is corrected", "The title company will fix it after closing"], "answer": 1, "why": "Only the owner of record can pledge the property. If the LLC signs but the individuals hold title, the bank's lien attaches to nothing. Common ownership is the tempting excuse, and it does not change who holds title." },
+    { "q": "The flood determination shows the plant is in a special flood hazard area. The borrower's agent says a policy will be bound next month. Can the bank fund this week?", "choices": ["Yes, with a letter from the agent", "Yes, because the loan is commercial", "No, coverage must be in place before the loan is made"], "answer": 2, "why": "The rule bars making the loan without flood insurance in place. It applies to commercial buildings as well as homes, and a promise of future coverage does not satisfy it." },
+    { "q": "Schedule B, part two lists an easement for a gas pipeline. What do you check?", "choices": ["Where it runs on the survey and whether any building sits on it", "Whether the title company will delete it for a fee", "Nothing, exceptions are the title company's problem"], "answer": 0, "why": "An exception is a risk the policy does not cover, so the bank must decide whether it can live with it. The survey shows whether the easement touches the improvements. Exceptions are the bank's problem, not the insurer's." },
+    { "q": "The loan is $1,600,000. The payoff of the old mortgage is $1,412,000 and closing costs are $38,000. How much is left for the roof and dock doors?", "choices": ["$188,000", "$150,000", "$112,000"], "answer": 1, "why": "$1,600,000 less $1,412,000 less $38,000 leaves $150,000. The $188,000 answer forgets the closing costs." }
+   ],
+   "practice": "Find a sample title commitment (many title companies post one) or use the anatomy above. Sort every line of Schedule B into three piles: cleared at closing, acceptable exception, needs a closer look. Then write the requirement you would expect to see for the Larkfield mortgage that matures in {{propco.existing.matures|text}}, and who must deliver what to clear it.",
+   "deeper": [
+    { "label": "Flood insurance rule, 12 CFR 339.3", "url": "https://www.ecfr.gov/current/title-12/section-339.3", "x": "The text behind make, increase, extend or renew" },
+    { "label": "Appraisal rule, 12 CFR 34.43", "url": "https://www.ecfr.gov/current/title-12/section-34.43", "x": "Which loans need an appraisal and which need an evaluation" },
+    { "label": "Interagency Appraisal and Evaluation Guidelines", "url": "https://www.occ.gov/news-issuances/bulletins/2010/bulletin-2010-42.html", "x": "How banks are expected to order and review appraisals" }
+   ]
+  },
+  {
+   "id": "m28-l4",
+   "big": "A company is a legal person that acts only through people. Before closing you prove three things from documents: the entity exists, it is allowed to borrow, and the person signing has the power to bind it.",
+   "blocks": [
+    { "t": "p", "x": "The case has two borrowers. {{opco.name|text}} is a corporation formed in {{opco.formed|text}}. {{propco.name|text}} is a limited liability company formed in {{propco.formed|text}}. Dana Whitlock and Luis Serrano own both, 60% and 40%. The owners are the same people, yet each entity has its own papers, and each loan is good only if the right entity signs through the right person." },
+    { "t": "viz", "kind": "graph", "title": "Who signs for whom on the case", "cap": "Each person signs several times, each time in a different role. The signature block says which",
+      "nodes": [
+       { "id": "dana", "h": "Dana Whitlock", "x": "President, 60% owner", "col": 1, "row": 1, "tone": "n" },
+       { "id": "luis", "h": "Luis Serrano", "x": "Vice President, Operations, 40% owner", "col": 3, "row": 1, "tone": "n" },
+       { "id": "opco", "h": "Larkfield Packaging, Inc.", "x": "Corporation. Borrower on the line and the equipment loan", "col": 1, "row": 2, "tone": "a" },
+       { "id": "propco", "h": "Larkfield Industrial Holdings, LLC", "x": "LLC. Borrower on the real estate loan", "col": 3, "row": 2, "tone": "b" },
+       { "id": "bank", "h": "The bank", "x": "Lender on all three loans", "col": 2, "row": 3, "tone": "c" }
+      ],
+      "edges": [
+       { "from": "dana", "to": "opco", "label": "officer" },
+       { "from": "luis", "to": "propco", "label": "member" },
+       { "from": "dana", "to": "propco", "label": "member" },
+       { "from": "luis", "to": "opco", "label": "officer" },
+       { "from": "opco", "to": "bank", "label": "two notes" },
+       { "from": "propco", "to": "bank", "label": "one note" },
+       { "from": "dana", "to": "bank", "label": "guaranty", "dash": true },
+       { "from": "luis", "to": "bank", "label": "guaranty", "dash": true }
+      ] },
+    { "t": "h", "x": "Proof the entity exists" },
+    { "t": "viz", "kind": "compare", "title": "The papers, by type of entity", "cap": "Same three proofs every time: it exists, it may borrow, this person may sign",
+      "cols": [
+       { "h": "Corporation", "x": "Larkfield Packaging, Inc.", "tone": "a", "items": ["Articles of incorporation, filed with the state", "Bylaws: how directors and officers act", "Board resolution approving the loan", "Incumbency certificate naming the officers", "Certificate of good standing"] },
+       { "h": "Limited liability company", "x": "Larkfield Industrial Holdings, LLC", "tone": "b", "items": ["Articles of organization, filed with the state", "Operating agreement: who manages and who may borrow", "Consent of the members or manager approving the loan", "List of current members and managers", "Certificate of good standing"] },
+       { "h": "Partnership or trust", "x": "Not in the case", "tone": "n", "items": ["Partnership agreement or trust agreement", "Certificate of limited partnership, if any", "Consent of the partners or trustees", "For a trust: proof of who the trustees are", "Good standing, where the state issues one"] }
+      ] },
+    { "t": "p", "x": "The articles are the public birth record. They give the exact legal name, and that name goes on every loan document and on the UCC-1. The bylaws, or the operating agreement of an [[llc|LLC]], are private rules: who manages, how votes are taken, and what needs the owners' consent. A [[good-standing|certificate of good standing]] is the state's word that the entity still exists and has kept up its filings. It should be dated close to closing, because a company can be suspended for a missed report or an unpaid tax." },
+    { "t": "h", "x": "Tax ID" },
+    { "t": "p", "x": "Each entity has its own federal employer identification number. The borrower certifies it on IRS Form W-9, and you match it to the tax returns in the file: the return of the [[s-corporation|S corporation]] and the partnership return of the LLC. A mismatch usually means a return belongs to a different entity than the one borrowing, which happens with related companies and similar names." },
+    { "t": "h", "x": "Who can sign" },
+    { "t": "p", "x": "A title alone does not prove power. A president can usually sign for a corporation in the ordinary course of business, but borrowing {{request.total|usd}} across two related entities and pledging the plant is not ordinary. The bank asks each entity to say yes in its own voice, in a [[resolution|borrowing resolution]] or written consent, and to name the signers." },
+    { "t": "viz", "kind": "anatomy", "doc": "Borrowing resolution and incumbency certificate", "sub": "Larkfield Packaging, Inc. (example form)", "fmt": "usd", "title": "What a borrowing resolution says", "cap": "The loans it approves must be the loans being signed, in amount and in purpose",
+      "rows": [
+       { "label": "Entity and state of organization", "note": "Exact legal name, as in the articles", "hl": true },
+       { "label": "Meeting or written consent", "note": "Shows the board acted the way the bylaws require" },
+       { "label": "Loans approved", "v": 1230000, "note": "Line of $750,000 plus equipment loan of $480,000", "hl": true },
+       { "label": "Collateral approved", "note": "Authorizes pledging the company's assets" },
+       { "label": "Authorized signers", "note": "Names and titles: Dana Whitlock, President. Luis Serrano, Vice President, Operations" },
+       { "label": "Specimen signatures", "note": "Lets the bank compare signatures at closing" },
+       { "label": "Certification", "note": "An officer states that the resolution is in force and has not been changed", "hl": true }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Read the operating agreement itself", "x": "Operating agreements often require the consent of all members to borrow, to pledge real estate or to guaranty another company's debt. If the agreement says both members must consent and only one signs, the loan may not bind the company. Also check whether an owner is a trust or another company. Then you need that owner's papers too." },
+    { "t": "callout", "kind": "law", "h": "Beneficial owners", "x": "When a legal entity opens an account, federal rules have the bank identify each [[beneficial-owner|beneficial owner]] with 25% or more of the equity, plus one person who controls the entity. On the case that reaches both owners. A February 2026 FinCEN order lets banks do this at a customer's first account opening, when facts cast doubt on what they hold, or as their own risk procedures require. A rule to make that permanent was proposed in November 2026." },
+    { "t": "steps", "items": [
+      { "h": "Get the public record", "x": "Pull the articles and a current good standing certificate from the state where the entity was formed." },
+      { "h": "Read the private rules", "x": "Find the borrowing and signing clauses in the bylaws or operating agreement." },
+      { "h": "Get the entity's consent", "x": "A resolution or written consent that approves this loan, this collateral and these signers." },
+      { "h": "Match the signature blocks", "x": "Entity name first, then the signer's name and title, on every document." },
+      { "h": "Check where it operates", "x": "An entity formed in one state and doing business in another may need to be registered there too." }
+     ] }
+   ],
+   "terms": ["resolution", "good-standing", "llc", "s-corporation", "beneficial-owner", "ucc-1", "guaranty"],
+   "quiz": [
+    { "q": "The LLC's operating agreement says any loan secured by real estate needs the written consent of all members. Dana signs the deed of trust as manager. Luis is traveling and signs nothing for the LLC. What is the risk?", "choices": ["None, a manager can always bind an LLC", "The LLC can argue the pledge was never authorized", "Only that the guaranty is weaker"], "answer": 1, "why": "The entity's own rules required both members. Without Luis's consent the bank is exposed to a claim that the pledge is not binding. A manager's power is whatever the operating agreement says it is, which is why you read it." },
+    { "q": "The good standing certificate in the file is dated eleven months before closing. Why does that matter?", "choices": ["It does not matter, since the articles are on file", "It means the tax ID has changed", "The entity may have been suspended since then, so a current one is needed"], "answer": 2, "why": "Good standing is a snapshot. A missed annual report or unpaid tax can suspend an entity, and a suspended entity may lack the power to sign. The articles show it was formed, not that it is still in good standing." },
+    { "q": "The tax returns in the file show a different employer identification number than the W-9 the borrower signed. What is the most likely explanation?", "choices": ["The returns belong to a different, related entity", "The IRS reissues numbers every year", "W-9 forms are usually wrong"], "answer": 0, "why": "An entity keeps its number. A mismatch almost always means the analysis was built on another company's returns, a common slip when owners run several entities with similar names." },
+    { "q": "Which signature block is right for the real estate note?", "choices": ["Dana Whitlock", "Larkfield Packaging, Inc., by Dana Whitlock, President", "Larkfield Industrial Holdings, LLC, by its authorized member or manager, with name and title"], "answer": 2, "why": "The LLC is the borrower, so its name comes first and a person signs for it in a stated role. A bare personal signature would make Dana the borrower. The packaging company is the wrong entity for this loan." }
+   ],
+   "practice": "Look up any company you know on its state's business search page (the states offer these free). Find its exact legal name, entity type, formation date and status. Then write the signature block you would require if that company signed a note.",
+   "deeper": [
+    { "label": "Beneficial ownership rule, 31 CFR 1010.230", "url": "https://www.ecfr.gov/current/title-31/section-1010.230", "x": "Who counts as a beneficial owner of a legal entity customer" },
+    { "label": "UCC 9-307, where a debtor is located", "url": "https://www.law.cornell.edu/ucc/9/9-307", "x": "Why the state of organization decides where a filing goes" }
+   ]
+  },
+  {
+   "id": "m28-l5",
+   "big": "A loan is not closed when it is signed. It is closed when every condition is cleared, the money went where the approval said, the liens are on record, and every missing paper has an owner and a date.",
+   "blocks": [
+    { "t": "p", "x": "Closing day feels like the finish. For the bank it is the moment of greatest risk: money is about to leave, and whatever is wrong with the file is about to become permanent. The tool that manages that moment is the [[closing-checklist|closing checklist]]: one line for every document and condition, each with a status." },
+    { "t": "viz", "kind": "anatomy", "doc": "Closing checklist", "sub": "Larkfield loans, two days before closing (example status)", "title": "A closing checklist in use", "cap": "Four flagged items. Each one clears before funding or is waived in writing by someone with authority",
+      "rows": [
+       { "sec": "Approval" },
+       { "label": "Signed approval and accepted commitment letter", "v": "In file" },
+       { "sec": "Loan documents" },
+       { "label": "Three notes, loan agreements, two guaranties", "v": "Drawn", "note": "Signed at the table" },
+       { "label": "Deed of trust and assignment of rents", "v": "Drawn", "note": "Goes to the closing agent for recording" },
+       { "label": "Security agreements and UCC-1 filings", "v": "Open", "note": "Search shows the old line lender's filing. Needs a payoff letter and a termination", "hl": true, "tone": "warn" },
+       { "sec": "Real estate" },
+       { "label": "Appraisal, reviewed", "v": "In file", "note": "October 2026, $2,650,000" },
+       { "label": "Title commitment", "v": "Open", "note": "Payoff letter from the other bank not yet received", "hl": true, "tone": "warn" },
+       { "label": "Survey", "v": "In file" },
+       { "label": "Flood determination", "v": "In file" },
+       { "label": "Insurance naming the bank", "v": "Open", "note": "The agent's certificate still names the old lender", "hl": true, "tone": "warn" },
+       { "label": "Estoppel and SNDA from the tenant", "v": "In file" },
+       { "sec": "Entities and people" },
+       { "label": "Articles, bylaws, operating agreement", "v": "In file" },
+       { "label": "Good standing certificates", "v": "In file", "note": "Dated within 30 days" },
+       { "label": "Resolutions and consents", "v": "Drawn" },
+       { "label": "Identification and beneficial owner forms", "v": "In file" },
+       { "sec": "Money" },
+       { "label": "Equipment invoice and proof of the borrower's $120,000", "v": "Open", "note": "Needed before the equipment loan funds", "hl": true, "tone": "warn" },
+       { "label": "Settlement statement", "v": "Draft", "note": "Must tie to sources and uses" }
+      ] },
+    { "t": "p", "x": "The tool below builds a checklist for any loan type. Try it for each of the three case loans and compare the lists." },
+    { "t": "widget", "name": "docChecklist" },
+    { "t": "h", "x": "Conditions cleared" },
+    { "t": "p", "x": "Before funding, someone independent of the sale confirms each [[condition-precedent|condition]] is met. Many banks split this on purpose: the lender who wants the loan to close does not decide that it is ready. A condition that cannot be met in time has two honest outcomes. Closing waits, or a person with authority waives it in writing and it becomes a tracked exception. Funding around it quietly is the third outcome, and it is how files go wrong." },
+    { "t": "h", "x": "Disbursement" },
+    { "t": "p", "x": "Money goes only where the approval said it would go. The [[sources-and-uses|sources and uses]] table from the memo becomes the funding instructions." },
+    { "t": "viz", "kind": "balance", "title": "Sources and uses at closing", "fmt": "usd", "cap": "Both sides total $2,796,519. Payoffs go straight to the old lenders, never through the borrower",
+      "left": { "h": "Sources", "items": [
+        { "h": "Real estate loan", "v": 1600000 },
+        { "h": "Line of credit draw", "v": 596519 },
+        { "h": "Equipment loan", "v": 480000 },
+        { "h": "Borrower cash", "v": 120000 }
+       ] },
+      "right": { "h": "Uses", "items": [
+        { "h": "Pay off the existing mortgage", "v": 1412000 },
+        { "h": "New converting line", "v": 600000 },
+        { "h": "Refinance the existing line", "v": 596519 },
+        { "h": "New roof and dock doors", "v": 150000 },
+        { "h": "Closing costs", "v": 38000 }
+       ] } },
+    { "t": "list", "items": [
+      "Payoffs are wired to the old lenders against written payoff letters, and their liens are released",
+      "The equipment loan pays the vendor's invoice, after the borrower's $120,000 share is shown to be paid",
+      "The $150,000 for the roof and dock doors is paid out the way the approval directs, usually against contractor invoices",
+      "The unused $153,481 of the line stays available under the borrowing base"
+     ] },
+    { "t": "h", "x": "After the table" },
+    { "t": "viz", "kind": "timeline", "title": "The post-closing clock", "cap": "Example timing. The 20 day window comes from the Uniform Commercial Code",
+      "items": [
+       { "when": "Closing day", "h": "Record and file", "x": "Deed of trust goes to the county recorder. UCC-1 filings go to the state" },
+       { "when": "Within days", "h": "Confirm priority", "x": "A new search shows the bank's filing, with no one ahead of it except as approved" },
+       { "when": "Within 20 days of delivery", "h": "Purchase-money filing", "x": "The filing on the new converting line must be perfected inside this window", "tone": "warn" },
+       { "when": "Weeks 1 to 2", "h": "Book and image", "x": "The loan is set up on the system exactly as the note reads. Every document is scanned and indexed" },
+       { "when": "Weeks 4 to 12", "h": "Trailing documents", "x": "The recorded deed of trust and the final title policy arrive. Check them against the commitment" },
+       { "when": "Ongoing", "h": "Ticklers", "x": "Insurance renewals, tax payments, statement due dates and the UCC lapse date are scheduled" }
+      ] },
+    { "t": "p", "x": "The final [[title-insurance|title policy]] is the trailing document that matters most. Read it when it arrives. It should insure the bank's deed of trust in first position, for {{request.cre.amount|usd}}, with the old mortgage gone from the exceptions. If the old lien still shows, the payoff or the release failed, and the time to chase it is now." },
+    { "t": "h", "x": "Exceptions" },
+    { "t": "p", "x": "A document exception is a required paper that is missing, wrong or out of date. Each one is a small bet that the loan will never need that paper. Banks track exceptions on a report with a [[tickler]] for each, and examiners and [[loan-review|loan review]] read that report as a measure of how carefully the bank lends." },
+    { "t": "table", "head": ["Exception (example)", "What the bank lacks", "Cure"],
+      "rows": [
+       ["Insurance certificate names the old lender", "A claim check payable to the bank", "Corrected certificate within 10 days"],
+       ["Final title policy not received", "Proof of first lien", "Follow up with the title company at 30 and 60 days"],
+       ["UCC-1 filed under a shortened name", "Perfection against other creditors", "Amend or refile now, then search again"],
+       ["Guarantor's financial statement unsigned", "A statement the bank can rely on", "Signed copy before the next advance"]
+      ] },
+    { "t": "callout", "kind": "key", "h": "Why an exception matters", "x": "Each document is a right the bank paid for with its approval: the right to be repaid, to take collateral, to reach a guarantor. A missing document usually costs nothing for years. It costs everything in the one year the loan defaults, because that is the only time anyone reads the file closely." },
+    { "t": "steps", "items": [
+      { "h": "Walk the checklist", "x": "Every line is in file, signed at the table, or waived in writing." },
+      { "h": "Tie the money", "x": "Settlement statement, payoff letters and invoices agree with sources and uses." },
+      { "h": "Release funds", "x": "Only after signatures are complete and the closing agent confirms it is ready to record." },
+      { "h": "Set the ticklers", "x": "Open exceptions, trailing documents and renewal dates each get an owner and a due date." }
+     ] }
+   ],
+   "terms": ["closing-checklist", "condition-precedent", "sources-and-uses", "title-insurance", "tickler", "loan-review", "ucc-1", "pmsi"],
+   "quiz": [
+    { "q": "On closing day the insurance certificate still names the old lender. The agent promises a corrected one tomorrow. What is the sound way to fund today?", "choices": ["Fund and mention it to no one", "Fund only with a written waiver from someone with authority, and track it as an exception with a due date", "Cancel the loan"], "answer": 1, "why": "A condition is either met or waived by someone with the power to waive it, and then tracked until cured. Funding quietly leaves the bank uninsured with no record that anyone decided to accept that." },
+    { "q": "Sources are loans of $1,600,000 and $480,000, a line draw of $596,519 and borrower cash. Uses total $2,796,519. How much cash must the borrower bring?", "choices": ["$120,000", "$153,481", "$38,000", "$0"], "answer": 0, "why": "$2,796,519 less $2,676,519 of loan proceeds leaves $120,000. The $153,481 figure is the unused part of the line, which is not a source at closing." },
+    { "q": "The final title policy arrives ten weeks after closing and still lists the old bank's deed of trust as an exception. What does that tell you?", "choices": ["Nothing, old liens always stay listed", "The policy amount is wrong", "The old lien was not released of record, so the bank may not be in first position"], "answer": 2, "why": "A paid lien should be released and drop off the policy. If it is still listed, the insurer is not covering it, and the bank's first position is unproven until the release is recorded." },
+    { "q": "The converting line is delivered on June 3. The bank's financing statement for it is filed on July 15. What has the bank put at risk?", "choices": ["Nothing, since it has a security agreement", "Its priority over an earlier filing that covers equipment acquired later", "The validity of the note"], "answer": 1, "why": "Purchase-money priority depends on perfecting within 20 days after the borrower receives the goods. Filed 42 days later, the bank is still secured but may stand behind an earlier filer. The note itself is unaffected." }
+   ],
+   "practice": "Build a closing checklist for the Larkfield equipment loan alone. List every document and condition, mark who provides each, and mark which must be in hand before funding and which may trail. Then name the two exceptions you would refuse to waive, and say why.",
+   "deeper": [
+    { "label": "UCC 9-324, purchase-money priority", "url": "https://www.law.cornell.edu/ucc/9/9-324", "x": "The 20 day window behind the post-closing clock" },
+    { "label": "UCC 9-515, how long a filing lasts", "url": "https://www.law.cornell.edu/ucc/9/9-515", "x": "The lapse date that goes on the tickler" }
+   ]
+  }
+ ]
+}

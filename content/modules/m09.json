@@ -1,0 +1,661 @@
+{
+ "id": "m09",
+ "viz": { "kind": "flow", "title": "From profit to proof of repayment", "cap": "Seven lessons, one question: where is the cash that repays the loan",
+  "nodes": [
+   { "h": "Profit is not cash", "x": "Lesson 1: receivables, inventory and equipment absorb it", "tone": "n" },
+   { "h": "Traditional cash flow", "x": "Lesson 2: start from profit and add back", "tone": "b" },
+   { "h": "UCA, part one", "x": "Lesson 3: cash collected less cash paid to operate", "tone": "a" },
+   { "h": "UCA, part two", "x": "Lesson 4: who was paid, and what was borrowed", "tone": "a" },
+   { "h": "Debt service coverage", "x": "Lesson 5: cash over payments", "tone": "d" },
+   { "h": "Projections and stress", "x": "Lesson 6: will it hold next year", "tone": "c" },
+   { "h": "Interim statements", "x": "Lesson 7: what has happened since year-end", "tone": "n" }
+  ] },
+ "lessons": [
+  {
+   "id": "m09-l1",
+   "big": "Profit counts a sale when it is earned. Cash counts it when it is collected. In between, receivables, inventory and equipment soak up money, so a growing, profitable company can still run short of cash.",
+   "blocks": [
+    { "t": "p", "x": "In FY2025 Larkfield Packaging earned {{opco.fy2025.netIncome|usd}}, its best year yet. Its cash balance fell by $20,000. Nothing was stolen and the books are not wrong. Profit and cash measure different things, and a lender is repaid only in cash." },
+    { "t": "viz", "kind": "cols", "title": "Profit up, cash down", "cap": "Three years of rising profit and three years of falling cash", "fmt": "usd", "xname": "Year",
+      "cats": ["FY2023", "FY2024", "FY2025"],
+      "series": [
+       { "name": "Cash at year end", "tone": "a", "vals": [185000, 160000, 140000] },
+       { "name": "Net income for the year", "tone": "b", "vals": [188529, 329778, 549630] }
+      ] },
+    { "t": "h", "x": "Timing: when it is earned and when it is paid" },
+    { "t": "p", "x": "Larkfield keeps its books on the [[accrual-basis|accrual basis]]. A sale is recorded when the boxes ship, not when the customer pays. A cost is recorded when the boxes it went into are sold, not when the board was bought. That is the right way to measure profit. It also means the income statement runs ahead of the bank account, and the balance sheet holds the difference." },
+    { "t": "viz", "kind": "cycle", "title": "Cash goes around before it comes back", "cap": "Every dollar waiting in inventory or receivables is profit that has not yet become cash", "center": "Profit is booked at the sale. Cash returns at the end",
+      "nodes": [
+       { "h": "Cash", "x": "Starts and ends here" },
+       { "h": "Buy materials", "x": "Payables delay the payment" },
+       { "h": "Make and stock", "x": "Cash sits in inventory" },
+       { "h": "Sell on credit", "x": "Profit is recorded now" },
+       { "h": "Collect", "x": "Cash arrives weeks later" }
+      ] },
+    { "t": "h", "x": "Three accounts that absorb or release cash" },
+    { "t": "viz", "kind": "matrix", "title": "The rule for every balance sheet change", "cap": "An asset that grows has swallowed cash. A liability that grows has lent you cash", "corner": "Account", "xlabel": "what the balance did during the year", "ylabel": "kind of account",
+      "xs": ["Balance goes up", "Balance goes down"],
+      "ys": ["Receivables, inventory, prepaid items", "Payables and accrued expenses"],
+      "cells": [
+       [ { "x": "Uses cash", "tone": "d" }, { "x": "Releases cash", "tone": "a" } ],
+       [ { "x": "Releases cash", "tone": "a" }, { "x": "Uses cash", "tone": "d" } ]
+      ] },
+    { "t": "p", "x": "Apply the rule to FY2025. [[accounts-receivable|Receivables]] rose $188,219: sales Larkfield booked and had not collected. [[inventory|Inventory]] rose $155,155: board bought and not yet sold. Prepaid items rose $8,000. Against that, [[accounts-payable|payables]] and accrued expenses rose $145,171: bills not yet paid, which kept cash in the company. The net effect is $206,203 of profit locked into [[working-capital|working assets]]." },
+    { "t": "h3", "x": "Depreciation is not a payment" },
+    { "t": "p", "x": "[[depreciation|Depreciation]] of {{opco.fy2025.depreciation|usd}} lowered profit, yet no check was written for it. So you add it back. The cash went out earlier, when the equipment was bought, and it keeps going out: Larkfield paid {{opco.fy2025.capex|usd}} for new equipment in FY2025, and none of that [[capex|capital spending]] is on the income statement. Adding depreciation back is right. Forgetting the equipment bill is the mistake." },
+    { "t": "viz", "kind": "waterfall", "title": "From FY2025 profit to cash from operations", "cap": "Depreciation adds back more than growth took away, so operations still produced more cash than profit", "fmt": "usd",
+      "items": [
+       { "label": "Net income", "v": 549630, "kind": "start" },
+       { "label": "Depreciation", "v": 260000, "kind": "add" },
+       { "label": "Receivables grew", "v": 188219, "kind": "sub" },
+       { "label": "Inventory grew", "v": 155155, "kind": "sub" },
+       { "label": "Prepaid items grew", "v": 8000, "kind": "sub" },
+       { "label": "Payables and accruals grew", "v": 145171, "kind": "add" },
+       { "label": "Cash from operations", "v": 603427, "kind": "total" }
+      ] },
+    { "t": "viz", "kind": "waterfall", "title": "Where that cash went", "cap": "Operations produced $603,427. Equipment and the owners took $825,000. Borrowing filled most of the gap and cash covered the rest", "fmt": "usd",
+      "items": [
+       { "label": "Cash, start of year", "v": 160000, "kind": "start" },
+       { "label": "Cash from operations", "v": 603427, "kind": "add" },
+       { "label": "Equipment bought", "v": 420000, "kind": "sub" },
+       { "label": "Distributions to owners", "v": 380000, "kind": "sub" },
+       { "label": "Loan to an owner", "v": 25000, "kind": "sub" },
+       { "label": "Net new borrowing", "v": 201573, "kind": "add" },
+       { "label": "Cash, end of year", "v": 140000, "kind": "total" }
+      ] },
+    { "t": "h", "x": "Growth eats cash" },
+    { "t": "p", "x": "The faster a company grows, the more cash gets locked up. Every new dollar of sales needs inventory and a receivable before it brings in a dollar of cash. A company can grow itself into a crisis: record sales, record profit and no money for payroll. The reverse is also true. A shrinking company collects old receivables and sells down stock, so cash can look healthy while the business declines." },
+    { "t": "calc", "title": "Growth and the cash it locks up", "x": "What another year at FY2025's pace would absorb, at Larkfield's day counts",
+      "inputs": [
+       { "id": "sales", "label": "Sales last year", "v": 8900000, "fmt": "usd" },
+       { "id": "growth", "label": "Sales growth", "v": 0.17, "fmt": "pct0", "min": 0, "max": 0.5, "step": 0.01 },
+       { "id": "cost", "label": "Cost of goods sold as a share of sales", "v": 0.695, "fmt": "pct" },
+       { "id": "arDays", "label": "Days receivable", "v": 47, "fmt": "num", "min": 20, "max": 90, "step": 1 },
+       { "id": "invDays", "label": "Days inventory", "v": 55, "fmt": "num", "min": 20, "max": 120, "step": 1 },
+       { "id": "apDays", "label": "Days payable", "v": 37, "fmt": "num", "min": 10, "max": 90, "step": 1 }
+      ],
+      "outs": [
+       { "id": "added", "label": "Added sales", "f": "sales * growth", "fmt": "usd", "expect": 1513000 },
+       { "id": "ar", "label": "Added receivables", "f": "added / 365 * arDays", "fmt": "usd", "expect": 194825 },
+       { "id": "inv", "label": "Added inventory", "f": "added * cost / 365 * invDays", "fmt": "usd", "expect": 158450 },
+       { "id": "ap", "label": "Added payables", "f": "added * cost / 365 * apDays", "fmt": "usd", "expect": 106594 },
+       { "label": "Cash locked up by the growth", "f": "ar + inv - ap", "fmt": "usd", "key": true, "expect": 246681 }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "The profitable borrower who keeps asking for more", "x": "A growing borrower that needs a larger line every year may be doing everything right. That does not make the request safe. The line comes down only when growth slows or when more profit is left in the company. Ask the owners which of those they expect." },
+    { "t": "steps", "items": [
+      { "h": "Start with net income", "x": "It is the last line of the income statement." },
+      { "h": "Add back depreciation", "x": "And amortization, if there is any. No cash was paid for either this year." },
+      { "h": "Adjust for working assets", "x": "Subtract increases in receivables, inventory and prepaid items. Add decreases." },
+      { "h": "Adjust for working liabilities", "x": "Add increases in payables and accrued expenses. Subtract decreases." },
+      { "h": "Subtract equipment, distributions and principal, add new borrowing", "x": "None of these appear on the income statement." },
+      { "h": "Check the result against the change in cash", "x": "If it does not match, a balance sheet change is missing." }
+     ] }
+   ],
+   "terms": ["accrual-basis", "net-income", "accounts-receivable", "inventory", "accounts-payable", "working-capital", "depreciation", "capex"],
+   "quiz": [
+    { "q": "Net income is $300,000 and depreciation is $80,000. Receivables rose $150,000, inventory rose $90,000 and payables rose $60,000. What is cash from operations?", "choices": ["$380,000", "$440,000", "$200,000", "$80,000"], "answer": 2, "why": "$300,000 plus $80,000, less $150,000, less $90,000, plus $60,000 is $200,000. The $380,000 answer stops after adding depreciation and ignores the cash that growth absorbed." },
+    { "q": "A distributor's sales fall 20% and its cash balance rises sharply. Why might that be?", "choices": ["Receivables and inventory are shrinking and turning into cash", "Profit must have risen", "Depreciation increased"], "answer": 0, "why": "With lower sales the company collects more old invoices than it creates and buys less stock than it sells. Cash is released even as profit falls, which can hide a decline for a while." },
+    { "q": "An owner says depreciation of $260,000 is not real, so true cash profit is that much higher. What is missing from the argument?", "choices": ["Nothing, the owner is right", "The cash spent on equipment during the year, which the income statement never shows", "Depreciation is deductible for tax"], "answer": 1, "why": "Depreciation is not a payment, so adding it back is fair. The equipment it stands for was paid for in cash, and replacing it will cost cash again. Count the add-back and the equipment spending together." },
+    { "q": "Sales will grow by $2,000,000. Customers pay in 45 days. About how much cash will the added receivables hold?", "choices": ["$90,000", "$247,000", "$450,000"], "answer": 1, "why": "$2,000,000 divided by 365 is about $5,480 a day. Times 45 days is about $247,000. That is cash the company must find before the new customers pay their first invoices." }
+   ],
+   "practice": "Build the same bridge for FY2024 from the case file. Start with net income, add depreciation, subtract the growth in receivables, inventory and other current assets, and add the growth in payables and accrued expenses. Then subtract equipment, distributions and the scheduled principal paid, add new borrowing, and check that you land on the $25,000 drop in cash."
+  },
+  {
+   "id": "m09-l2",
+   "big": "Traditional cash flow starts with profit and adds back what was not paid in cash. It is fast and works from any income statement. It ignores cash tied up in receivables and inventory, so it flatters a growing company.",
+   "blocks": [
+    { "t": "p", "x": "The quickest way to estimate the cash a business has for its lenders is to start with net income and undo the items that are not cash payments, or that are the lender's own payment. Bankers call this [[traditional-cash-flow|traditional cash flow]]. You can do it from a tax return in five minutes." },
+    { "t": "viz", "kind": "anatomy", "title": "The add-backs, marked on the income statement", "cap": "Two lines come back. Taxes do not", "doc": "Larkfield Packaging income statement", "sub": "FY2025", "fmt": "usd",
+      "rows": [
+       { "label": "Sales", "v": 8900000 },
+       { "label": "Cost of goods sold", "v": 6185500 },
+       { "label": "Gross profit", "v": 2714500 },
+       { "label": "Operating expenses before depreciation", "v": 1829500 },
+       { "label": "Depreciation", "v": 260000, "note": "Add back: no cash left the business for this", "hl": true, "tone": "a" },
+       { "label": "Operating profit", "v": 625000 },
+       { "label": "Other income", "v": 12000 },
+       { "label": "Interest expense", "v": 79000, "note": "Add back: it is part of the debt service you are about to test", "hl": true, "tone": "d" },
+       { "label": "Income taxes", "v": 8370, "note": "Stays out: it was paid in cash", "tone": "n" },
+       { "label": "Net income", "v": 549630, "note": "The starting point", "tone": "n" }
+      ] },
+    { "t": "h", "x": "Version one: net income plus add-backs" },
+    { "t": "viz", "kind": "formula", "title": "Cash available for debt service, the simple way", "cap": "Larkfield FY2025. The result is the same as EBITDA less taxes",
+      "parts": [
+       { "h": "Net income", "x": "After every expense", "v": 549630, "fmt": "usd", "tone": "n" },
+       { "h": "Depreciation and amortization", "x": "Expenses with no cash payment", "v": 260000, "fmt": "usd", "op": "+", "tone": "a" },
+       { "h": "Interest expense", "x": "Belongs in the bottom of the ratio", "v": 79000, "fmt": "usd", "op": "+", "tone": "d" }
+      ],
+      "result": { "h": "Cash available for debt service", "x": "Before distributions and equipment", "v": 888630, "fmt": "usd" } },
+    { "t": "p", "x": "Each add-back has a reason. [[depreciation|Depreciation]] and [[amortization-expense|amortization of intangibles]] are expenses with no cash payment this year. Interest comes back because the ratio will compare this number with principal plus interest. Leaving interest subtracted would count it twice. The result always equals [[ebitda|EBITDA]] less taxes, which is a useful check: {{opco.fy2025.ebitda|usd}} less {{opco.fy2025.taxes|usd}}. Larkfield has no amortization." },
+    { "t": "h", "x": "Version two: after the owners and the equipment" },
+    { "t": "p", "x": "The first version treats every dollar as free for lenders. Two claims come first in practice. The owners of a pass-through company take [[distributions]], at least enough to pay tax on the profit. And equipment wears out. A stricter version subtracts distributions and the part of [[capex|capital spending]] that was not paid for with a loan. Larkfield bought $420,000 of equipment and borrowed $260,000 against it, so $160,000 came from its own cash." },
+    { "t": "viz", "kind": "waterfall", "title": "From EBITDA to cash that was truly free, FY2025", "cap": "Less than 40 cents of each EBITDA dollar was left after taxes, the owners and equipment", "fmt": "usd",
+      "items": [
+       { "label": "EBITDA", "v": 897000, "kind": "start" },
+       { "label": "Income taxes", "v": 8370, "kind": "sub" },
+       { "label": "Cash before distributions", "v": 888630, "kind": "total" },
+       { "label": "Distributions", "v": 380000, "kind": "sub" },
+       { "label": "Cash after distributions", "v": 508630, "kind": "total" },
+       { "label": "Unfinanced equipment", "v": 160000, "kind": "sub" },
+       { "label": "Cash available, strict view", "v": 348630, "kind": "total" }
+      ] },
+    { "t": "table", "head": ["Version of cash available", "Amount", "Coverage of $224,000"], "fmt": "usd",
+      "rows": [
+       ["EBITDA less taxes", 888630, "3.97x"],
+       ["Less distributions", 508630, "2.27x"],
+       ["Less unfinanced equipment", 348630, "1.56x"]
+      ],
+      "note": "FY2025 debt service was $145,000 of principal plus $79,000 of interest. Same company, same year: the answer depends on what you subtract." },
+    { "t": "calc", "title": "Build both versions", "x": "Larkfield FY2025 against the debt it had that year",
+      "inputs": [
+       { "id": "ni", "label": "Net income", "v": 549630, "fmt": "usd" },
+       { "id": "dep", "label": "Depreciation and amortization", "v": 260000, "fmt": "usd" },
+       { "id": "interest", "label": "Interest expense", "v": 79000, "fmt": "usd" },
+       { "id": "dist", "label": "Distributions", "v": 380000, "fmt": "usd", "min": 0, "max": 700000, "step": 5000 },
+       { "id": "capex", "label": "Equipment bought", "v": 420000, "fmt": "usd" },
+       { "id": "financed", "label": "Paid for with new loans", "v": 260000, "fmt": "usd" },
+       { "id": "ds", "label": "Principal and interest due", "v": 224000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "simple", "label": "Cash available, simple version", "f": "ni + dep + interest", "fmt": "usd", "expect": 888630 },
+       { "label": "Coverage, simple version", "f": "simple / ds", "fmt": "x", "expect": 3.97 },
+       { "id": "strict", "label": "Cash available, strict version", "f": "simple - dist - (capex - financed)", "fmt": "usd", "expect": 348630 },
+       { "label": "Coverage, strict version", "f": "strict / ds", "fmt": "x", "key": true, "expect": 1.56, "test": { "op": ">=", "v": 1.25, "pass": "Meets a 1.25x minimum", "fail": "Below a 1.25x minimum" } }
+      ] },
+    { "t": "h", "x": "What the method cannot see" },
+    { "t": "p", "x": "Traditional cash flow assumes every sale was collected and every purchase was sold. It never looks at the balance sheet. For Larkfield the simple version says $888,630. The cash that operations really produced, once the growth in receivables and inventory is counted, was {{opco.uca2025.netCashAfterOperations|usd}}. The difference, $206,203, is the cash that growth absorbed. The next two lessons build that second number." },
+    { "t": "viz", "kind": "cols", "title": "Traditional cash flow against cash after working capital", "cap": "The gap is cash absorbed by receivables and inventory: $177,502 in FY2024 and $206,203 in FY2025", "fmt": "usd", "xname": "Year",
+      "cats": ["FY2024", "FY2025"],
+      "series": [
+       { "name": "EBITDA less taxes", "tone": "a", "vals": [610778, 888630] },
+       { "name": "Net cash after operations", "tone": "b", "vals": [433276, 682427] }
+      ] },
+    { "t": "callout", "kind": "job", "h": "Where traditional cash flow fits", "x": "Use it for a first look, for borrowers with little in receivables or inventory, such as rental property, and for covenants, where a simple definition is easier to test every quarter. For a company that is growing, shrinking or living on its line, follow it with the UCA cash flow." },
+    { "t": "callout", "kind": "watch", "h": "Add-backs invite wishful thinking", "x": "Owners and brokers like to add back more: a one-time legal bill, the owner's car, a relative's salary. Each [[add-back]] needs proof that the cost was real, has ended and will not return. A [[non-recurring|one-time cost]] that shows up every year is a cost. If you cannot document it, leave it in." },
+    { "t": "steps", "items": [
+      { "h": "Take net income from the statement or return", "x": "Use the same period for every number that follows." },
+      { "h": "Add depreciation, amortization and interest", "x": "Check the total against EBITDA less taxes." },
+      { "h": "Subtract distributions", "x": "They are on the K-1s and on Schedule M-2, never on the income statement." },
+      { "h": "Subtract equipment not paid for with loans", "x": "Equipment bought, less new term debt taken to buy it." },
+      { "h": "Say which version you used", "x": "A coverage ratio without its definition cannot be compared with anyone else's." }
+     ] }
+   ],
+   "terms": ["traditional-cash-flow", "net-income", "depreciation", "amortization-expense", "ebitda", "distributions", "capex", "add-back", "non-recurring"],
+   "quiz": [
+    { "q": "Net income is $220,000, depreciation $60,000, amortization $10,000, interest $40,000 and distributions $100,000. Debt service is $150,000. What is coverage before and after distributions?", "choices": ["2.20x and 1.53x", "1.93x and 1.27x", "2.20x and 0.87x"], "answer": 0, "why": "Cash available is $220,000 plus $60,000 plus $10,000 plus $40,000, or $330,000, which is 2.20x. After $100,000 of distributions it is $230,000, or 1.53x. The 1.93x answer forgets to add interest back." },
+    { "q": "Why is interest added back to net income when you compute cash available for debt service?", "choices": ["Interest is not a cash cost", "It is counted in the debt service the cash will be compared against", "Interest is deductible for tax"], "answer": 1, "why": "Interest is very much a cash cost. It comes back to the top only because it sits in the bottom of the ratio. Subtracting it in both places would count it twice." },
+    { "q": "A fast-growing wholesaler shows traditional coverage of 2.0x, yet its line of credit has risen every quarter. What is the likely explanation?", "choices": ["The statements are false", "Depreciation was understated", "Growth in receivables and inventory is absorbing cash the traditional method does not count"], "answer": 2, "why": "Traditional cash flow never looks at the balance sheet. A growing company can earn 2.0x on paper while its cash goes into working assets and the line makes up the difference." },
+    { "q": "Cash after distributions is $250,000. Equipment spending was $300,000, of which $200,000 was financed with a term loan. Debt service is $120,000. What is strict coverage?", "choices": ["2.08x", "1.25x", "0.42x"], "answer": 1, "why": "Unfinanced equipment is $100,000. $250,000 less $100,000 leaves $150,000, and $150,000 over $120,000 is 1.25x. The 2.08x answer ignores the equipment paid for in cash." }
+   ],
+   "practice": "Compute both versions for FY2024 from the case file. Debt service is the current portion of long-term debt at the end of FY2023 plus FY2024 interest. New term debt in FY2024 was {{opco.uca2024.newTermDebt|usd}}. What does the strict version say about that year, and how did the company get through it?"
+  },
+  {
+   "id": "m09-l3",
+   "big": "The UCA cash flow rebuilds the income statement in cash. Sales become cash collected and costs become cash paid. The result, net cash after operations, is what the business really produced before paying lenders and owners.",
+   "blocks": [
+    { "t": "p", "x": "[[uca-cash-flow|UCA]] stands for Uniform Credit Analysis. It is a cash flow layout long used in bank credit training, and many spreading systems produce it. It does not start from profit and adjust. It goes down the income statement and asks of each line: how much of this moved in cash? You need one income statement and the balance sheets at both ends of the year." },
+    { "t": "viz", "kind": "flow", "title": "Each income statement line is paired with the accounts that hold its timing", "cap": "Part one stops at net cash after operations. Part two shows who was paid from it",
+      "nodes": [
+       { "h": "Sales", "x": "Adjust for the change in receivables", "tone": "a" },
+       { "h": "Cost of goods sold", "x": "Adjust for inventory and payables", "tone": "b" },
+       { "h": "Operating expenses", "x": "Drop depreciation, adjust for prepaid items and accruals", "tone": "c" },
+       { "h": "Other income and taxes", "x": "Taken as received and paid", "tone": "n" },
+       { "h": "Net cash after operations", "x": "Cash produced before lenders and owners", "tone": "a" }
+      ] },
+    { "t": "h", "x": "Cash collected from sales" },
+    { "t": "viz", "kind": "formula", "title": "Cash from sales, Larkfield FY2025", "cap": "If receivables had fallen, you would add the change",
+      "parts": [
+       { "h": "Sales", "x": "Recorded on the income statement", "v": 8900000, "fmt": "usd", "tone": "n" },
+       { "h": "Increase in receivables", "x": "Sold but not collected by year-end", "v": 188219, "fmt": "usd", "op": "-", "tone": "d" }
+      ],
+      "result": { "h": "Cash from sales", "x": "What customers paid in", "v": 8711781, "fmt": "usd" } },
+    { "t": "p", "x": "The logic is simple. Larkfield began the year owed {{opco.fy2024.ar|usd}} and collected it. It sold {{opco.fy2025.revenue|usd}} more. It ended the year still owed {{opco.fy2025.ar|usd}}. What it collected is the first plus the second, less the third: {{opco.uca2025.cashFromSales|usd}}." },
+    { "t": "h", "x": "Cash paid to suppliers" },
+    { "t": "p", "x": "Start with [[cogs|cost of goods sold]], {{opco.fy2025.cogs|usd}}. [[inventory|Inventory]] rose $155,155, which means Larkfield bought more than it sold. That cash is gone, so add it. [[accounts-payable|Payables]] rose $113,971, which means part of what it bought was not yet paid for. That cash stayed, so subtract it. Cash paid to suppliers was $6,226,684. Cash from sales less cash to suppliers is cash from trading: gross profit, in cash." },
+    { "t": "table", "head": ["FY2025", "Income statement", "In cash"], "fmt": "usd",
+      "rows": [
+       ["Sales, and cash from sales", 8900000, 8711781],
+       ["Cost of goods sold, and cash to suppliers", 6185500, 6226684],
+       { "cells": ["Gross profit, and cash from trading", 2714500, 2485097], "total": true }
+      ],
+      "note": "Cash from trading is 28.5% of cash collected, against a gross margin of 30.5% on the income statement. The two points went into receivables and inventory." },
+    { "t": "h", "x": "Cash paid for operating costs" },
+    { "t": "p", "x": "Operating expenses were {{opco.fy2025.totalOpex|usd}}. Take out [[depreciation]] of {{opco.fy2025.depreciation|usd}}, which was not paid in cash. Add the $8,000 rise in prepaid items, which was paid ahead. Subtract the $31,200 rise in [[accrued-expenses|accrued expenses]], which was owed and not yet paid. Cash paid for operating costs was $1,806,300." },
+    { "t": "viz", "kind": "anatomy", "title": "The top half, line by line", "cap": "Every figure comes from the FY2025 income statement or the change between two balance sheets", "doc": "UCA cash flow, part one", "sub": "Larkfield Packaging, FY2025", "fmt": "usd",
+      "rows": [
+       { "sec": "Trading" },
+       { "label": "Sales", "v": 8900000 },
+       { "label": "Change in receivables", "v": -188219, "note": "Rose, so cash was used", "tone": "d" },
+       { "label": "Cash from sales", "v": 8711781, "hl": true, "tone": "a" },
+       { "label": "Cost of goods sold", "v": -6185500 },
+       { "label": "Change in inventory", "v": -155155, "note": "Rose, so cash was used", "tone": "d" },
+       { "label": "Change in payables", "v": 113971, "note": "Rose, so cash was kept", "tone": "a" },
+       { "label": "Cash paid to suppliers", "v": -6226684, "hl": true, "tone": "d" },
+       { "label": "Cash from trading", "v": 2485097, "hl": true, "tone": "a" },
+       { "sec": "Operating costs" },
+       { "label": "Operating expenses before depreciation", "v": -1829500 },
+       { "label": "Change in prepaid and other current assets", "v": -8000 },
+       { "label": "Change in accrued expenses", "v": 31200 },
+       { "label": "Cash paid for operating costs", "v": -1806300, "hl": true, "tone": "d" },
+       { "label": "Cash after operations", "v": 678797, "hl": true, "tone": "a" },
+       { "sec": "Other" },
+       { "label": "Other income", "v": 12000 },
+       { "label": "Income taxes paid", "v": -8370 },
+       { "label": "Net cash after operations", "v": 682427, "note": "Cash produced before interest, principal and distributions", "hl": true, "tone": "a" }
+      ] },
+    { "t": "viz", "kind": "waterfall", "title": "From cash collected to net cash after operations", "cap": "Of every dollar collected, less than 8 cents was left after suppliers and operating costs", "fmt": "usd",
+      "items": [
+       { "label": "Cash from sales", "v": 8711781, "kind": "start" },
+       { "label": "Cash to suppliers", "v": 6226684, "kind": "sub" },
+       { "label": "Cash from trading", "v": 2485097, "kind": "total" },
+       { "label": "Cash operating costs", "v": 1806300, "kind": "sub" },
+       { "label": "Cash after operations", "v": 678797, "kind": "total" },
+       { "label": "Other income less taxes", "v": 3630, "kind": "add" },
+       { "label": "Net cash after operations", "v": 682427, "kind": "total" }
+      ] },
+    { "t": "h", "x": "Net cash after operations" },
+    { "t": "p", "x": "[[net-cash-after-operations|Net cash after operations]] is the cash the business produced before any financing cost. Set it beside EBITDA less taxes, {{opco.coverage.cashBeforeDistributions|usd}}. It is $206,203 lower. In a steady business the two sit close together. A wide gap in a growing business is the price of growth. A wide gap in a flat business means collections are slowing or stock is piling up." },
+    { "t": "calc", "title": "Rebuild the top half", "x": "Larkfield FY2025. Change any balance sheet movement and watch the cash move",
+      "inputs": [
+       { "id": "sales", "label": "Sales", "v": 8900000, "fmt": "usd" },
+       { "id": "dAr", "label": "Increase in receivables", "v": 188219, "fmt": "usd" },
+       { "id": "cogs", "label": "Cost of goods sold", "v": 6185500, "fmt": "usd" },
+       { "id": "dInv", "label": "Increase in inventory", "v": 155155, "fmt": "usd" },
+       { "id": "dAp", "label": "Increase in payables", "v": 113971, "fmt": "usd" },
+       { "id": "opex", "label": "Operating expenses before depreciation", "v": 1829500, "fmt": "usd" },
+       { "id": "dPre", "label": "Increase in prepaid items", "v": 8000, "fmt": "usd" },
+       { "id": "dAcc", "label": "Increase in accrued expenses", "v": 31200, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "collected", "label": "Cash from sales", "f": "sales - dAr", "fmt": "usd", "expect": 8711781 },
+       { "id": "suppliers", "label": "Cash paid to suppliers", "f": "cogs + dInv - dAp", "fmt": "usd", "expect": 6226684 },
+       { "id": "trading", "label": "Cash from trading", "f": "collected - suppliers", "fmt": "usd", "expect": 2485097 },
+       { "id": "costs", "label": "Cash paid for operating costs", "f": "opex + dPre - dAcc", "fmt": "usd", "expect": 1806300 },
+       { "id": "cao", "label": "Cash after operations", "f": "trading - costs", "fmt": "usd", "expect": 678797 },
+       { "label": "Net cash after operations, with $3,630 of other income less taxes", "f": "cao + 3630", "fmt": "usd", "key": true, "expect": 682427 }
+      ] },
+    { "t": "list", "items": [
+      "An asset rises: subtract the change",
+      "An asset falls: add the change",
+      "A liability rises: add the change",
+      "A liability falls: subtract the change"
+     ] },
+    { "t": "callout", "kind": "watch", "h": "Two balance sheets from two sources", "x": "The UCA is only as good as the balance sheets at each end. If the opening one came from a tax return and the closing one from the bookkeeping system, part of every change is accounting noise. Use the same source and basis for both, and reconcile equity before you start." },
+    { "t": "steps", "items": [
+      { "h": "Set the income statement between two balance sheets", "x": "Compute the change in receivables, inventory, prepaid items, payables and accruals." },
+      { "h": "Sales less the rise in receivables", "x": "That is cash from sales." },
+      { "h": "Cost of goods sold, plus the rise in inventory, less the rise in payables", "x": "That is cash paid to suppliers." },
+      { "h": "Operating expenses without depreciation, adjusted for prepaid items and accruals", "x": "That is cash paid for operating costs." },
+      { "h": "Add other income and subtract taxes", "x": "The result is net cash after operations." },
+      { "h": "Compare it with EBITDA less taxes", "x": "Name the account that explains most of the gap." }
+     ] }
+   ],
+   "terms": ["uca-cash-flow", "net-cash-after-operations", "cogs", "inventory", "accounts-payable", "accrued-expenses", "depreciation", "accounts-receivable"],
+   "quiz": [
+    { "q": "Sales are $5,000,000. Receivables were $600,000 at the start of the year and $750,000 at the end. How much cash was collected from sales?", "choices": ["$5,150,000", "$4,850,000", "$4,250,000", "$5,000,000"], "answer": 1, "why": "Receivables rose $150,000, so that much of the year's sales was not collected. $5,000,000 less $150,000 is $4,850,000. Adding the change is the common slip: a rising asset uses cash." },
+    { "q": "Cost of goods sold is $3,000,000. Inventory fell by $100,000 and payables fell by $80,000. How much cash was paid to suppliers?", "choices": ["$2,980,000", "$3,180,000", "$3,020,000", "$2,820,000"], "answer": 0, "why": "Lower inventory means $100,000 of the goods sold came from stock already paid for, so subtract it. Lower payables means $80,000 of old bills were paid, so add it. $3,000,000 less $100,000 plus $80,000 is $2,980,000." },
+    { "q": "EBITDA less taxes is $900,000 and net cash after operations is $350,000, in a year when sales were flat. What is the most useful next step?", "choices": ["Use the higher figure, since sales were flat", "Assume the spread has an error", "Find which of receivables, inventory or payables absorbed the $550,000, and why"], "answer": 2, "why": "With flat sales, growth cannot explain the gap. Slower collections, unsold stock or suppliers demanding faster payment can. Each of those is a credit problem the higher figure hides." },
+    { "q": "Accrued expenses rose by $40,000 during the year. What does that do to cash paid for operating costs?", "choices": ["Lowers it, because the expense was recorded but not yet paid", "Raises it", "Nothing"], "answer": 0, "why": "A liability that rises has kept cash in the business. The expense is on the income statement, but $40,000 of it has not left the bank account yet." }
+   ],
+   "practice": "Build the top half of the UCA cash flow for FY2024 from the case file's income statement and its FY2023 and FY2024 balance sheets. You should land on cash from trading of {{opco.uca2024.cashFromTrading|usd}} and net cash after operations of {{opco.uca2024.netCashAfterOperations|usd}}."
+  },
+  {
+   "id": "m09-l4",
+   "big": "The lower half of the UCA cash flow shows who was paid from operating cash: lenders, owners, equipment sellers. If the cash ran out, it shows what had to be borrowed. The last line must equal the change in cash.",
+   "blocks": [
+    { "t": "p", "x": "Part one ended with net cash after operations: {{opco.uca2025.netCashAfterOperations|usd}} for Larkfield in FY2025. Part two follows that cash through everyone with a claim on it. It ends by proving itself, because the final number has to match the change in the cash balance." },
+    { "t": "viz", "kind": "stack", "title": "Claims on operating cash, in the order the UCA takes them", "cap": "A subtotal after each layer tells you how far the cash reached", "top": "Taken first", "bottom": "Taken last",
+      "layers": [
+       { "h": "Interest", "x": "The cost of the debt already in place", "tone": "d" },
+       { "h": "Distributions", "x": "What the owners took", "tone": "c" },
+       { "h": "Scheduled principal", "x": "The current portion of long-term debt on last year's balance sheet", "tone": "d" },
+       { "h": "Equipment and other long-term assets", "x": "Capital spending and loans to owners", "tone": "b" },
+       { "h": "Surplus or requirement", "x": "What is left over, or what must be financed", "tone": "n" }
+      ] },
+    { "t": "h", "x": "Financing costs and the owners" },
+    { "t": "p", "x": "Interest of {{opco.fy2025.interest|usd}} and [[distributions]] of {{opco.fy2025.distributions|usd}} come out first. What remains is net cash income: {{opco.uca2025.netCashIncome|usd}}. Layouts differ on where distributions go. This course takes them here, because the owners of a [[pass-through|pass-through company]] pay the company's income tax out of them." },
+    { "t": "h3", "x": "Scheduled principal" },
+    { "t": "p", "x": "The principal that came due during the year is the [[cpltd|current portion of long-term debt]] on the prior year-end balance sheet: {{opco.fy2024.cpltd|usd}} at the end of FY2024. Subtract it and you have cash after debt amortization, {{opco.uca2025.cashAfterDebtAmortization|usd}}. A positive number means operations paid every lender and the owners with something to spare. A negative number means the company borrowed to make its payments, which is what happened in FY2024." },
+    { "t": "viz", "kind": "waterfall", "title": "From operating cash to the financing requirement, FY2025", "cap": "The last bar sits below zero: Larkfield needed $366,573 from outside", "fmt": "usd",
+      "items": [
+       { "label": "Net cash after operations", "v": 682427, "kind": "start" },
+       { "label": "Interest", "v": 79000, "kind": "sub" },
+       { "label": "Distributions", "v": 380000, "kind": "sub" },
+       { "label": "Net cash income", "v": 223427, "kind": "total" },
+       { "label": "Scheduled principal", "v": 145000, "kind": "sub" },
+       { "label": "Cash after debt amortization", "v": 78427, "kind": "total" },
+       { "label": "Equipment bought", "v": 420000, "kind": "sub" },
+       { "label": "Loan to an owner", "v": 25000, "kind": "sub" },
+       { "label": "Financing requirement", "v": -366573, "kind": "total" }
+      ] },
+    { "t": "h", "x": "Capital spending and the financing requirement" },
+    { "t": "p", "x": "[[capex|Capital spending]] is not on the income statement, so you derive it: the change in net fixed assets, plus the year's depreciation. The amount [[due-from-owner|due from an owner]] rose by $25,000, which is another use of cash. After both, Larkfield was short by {{opco.uca2025.financingSurplus|usd}}. This line is the [[financing-surplus|financing surplus or requirement]]. A surplus would be cash left to pay down the line or build the bank balance." },
+    { "t": "calc", "title": "Two numbers the statements do not show", "x": "Derived from the FY2024 and FY2025 balance sheets",
+      "inputs": [
+       { "id": "nf0", "label": "Net fixed assets, end of FY2024", "v": 1225000, "fmt": "usd" },
+       { "id": "nf1", "label": "Net fixed assets, end of FY2025", "v": 1385000, "fmt": "usd" },
+       { "id": "dep", "label": "Depreciation in FY2025", "v": 260000, "fmt": "usd" },
+       { "id": "td0", "label": "Term debt, end of FY2024", "v": 590000, "fmt": "usd" },
+       { "id": "td1", "label": "Term debt, end of FY2025", "v": 705000, "fmt": "usd" },
+       { "id": "cp0", "label": "Current portion, end of FY2024", "v": 145000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "label": "Equipment bought", "f": "nf1 - nf0 + dep", "fmt": "usd", "key": true, "expect": 420000 },
+       { "label": "New term debt borrowed", "f": "td1 - td0 + cp0", "fmt": "usd", "key": true, "expect": 260000 }
+      ] },
+    { "t": "h", "x": "How it was financed" },
+    { "t": "p", "x": "Three accounts can fill a requirement: the [[line-of-credit|line of credit]], new term debt and loans from owners. Larkfield's line rose {{opco.uca2025.lineChange|usd}}. Term debt rose only $115,000 on the balance sheet, but $145,000 was repaid along the way, so {{opco.uca2025.newTermDebt|usd}} of new notes were signed. Owner loans did not change. Total financing was {{opco.uca2025.totalFinancing|usd}}, which is $20,000 less than the requirement. The rest came out of cash." },
+    { "t": "viz", "kind": "waterfall", "title": "Financing the requirement and tying to cash", "cap": "The balance sheet shows $140,000 of cash at December 31, 2025. The cash flow ties", "fmt": "usd",
+      "items": [
+       { "label": "Cash, start of year", "v": 160000, "kind": "start" },
+       { "label": "Financing requirement", "v": 366573, "kind": "sub" },
+       { "label": "Line of credit drawn", "v": 86573, "kind": "add" },
+       { "label": "New term debt", "v": 260000, "kind": "add" },
+       { "label": "Cash, end of year", "v": 140000, "kind": "total" }
+      ] },
+    { "t": "viz", "kind": "anatomy", "title": "The lower half, line by line", "cap": "Start at the top with operating cash and end at the bank balance", "doc": "UCA cash flow, part two", "sub": "Larkfield Packaging, FY2025", "fmt": "usd",
+      "rows": [
+       { "label": "Net cash after operations", "v": 682427, "hl": true, "tone": "a" },
+       { "sec": "Financing costs and owners" },
+       { "label": "Interest paid", "v": -79000 },
+       { "label": "Distributions", "v": -380000, "note": "More than half of operating cash", "tone": "c" },
+       { "label": "Net cash income", "v": 223427, "hl": true, "tone": "a" },
+       { "label": "Scheduled principal", "v": -145000, "note": "Current portion of long-term debt at the end of FY2024", "tone": "d" },
+       { "label": "Cash after debt amortization", "v": 78427, "note": "Positive: operations paid every lender and the owners", "hl": true, "tone": "a" },
+       { "sec": "Long-term assets" },
+       { "label": "Equipment bought", "v": -420000, "note": "Change in net fixed assets plus depreciation", "tone": "b" },
+       { "label": "Loan to an owner", "v": -25000, "note": "Increase in due from owner", "tone": "b" },
+       { "label": "Financing requirement", "v": -366573, "note": "Negative: outside money was needed", "hl": true, "tone": "d" },
+       { "sec": "How it was financed" },
+       { "label": "Line of credit, change", "v": 86573 },
+       { "label": "New term debt", "v": 260000, "note": "Change in term debt plus principal repaid", "tone": "d" },
+       { "label": "Owner loans, change", "v": 0 },
+       { "label": "Total financing", "v": 346573, "hl": true, "tone": "d" },
+       { "sec": "Proof" },
+       { "label": "Change in cash", "v": -20000, "note": "Requirement plus financing", "tone": "n" },
+       { "label": "Cash, start of year", "v": 160000 },
+       { "label": "Cash, end of year", "v": 140000, "note": "Matches the balance sheet", "hl": true, "tone": "a" }
+      ] },
+    { "t": "table", "head": ["Subtotal", "FY2024", "FY2025"], "fmt": "usd",
+      "rows": [
+       ["Net cash after operations", 433276, 682427],
+       ["Net cash income", 67276, 223427],
+       ["Cash after debt amortization", -52724, 78427],
+       ["Financing surplus or requirement", -362724, -366573],
+       ["Total financing", 337724, 346573],
+       { "cells": ["Change in cash", -25000, -20000], "total": true }
+      ],
+      "note": "In FY2024 operating cash did not cover interest, distributions and principal. In FY2025 it did, with $78,427 to spare." },
+    { "t": "h", "x": "Reading it" },
+    { "t": "p", "x": "The lower half tells a plain story. Operations covered the lenders and the owners. What was left paid for 19% of the new equipment, and the rest was borrowed. The owners took $380,000 in a year when the company borrowed $346,573. That is a choice, and a lender can discuss it: lower distributions would have meant less debt. Net cash after operations over principal and interest is {{opco.uca2025.ucaCoverage|x}}, the strictest coverage measure in the next lesson." },
+    { "t": "callout", "kind": "watch", "h": "If it does not tie", "x": "When the last line misses the change in cash, do not plug it. The usual causes are equipment sold during the year, a balance sheet line you did not classify, or equity that does not reconcile. Find it. The miss is often the most useful thing in the file." },
+    { "t": "steps", "items": [
+      { "h": "Start with net cash after operations", "x": "Subtract interest and distributions to reach net cash income." },
+      { "h": "Subtract last year's current portion of long-term debt", "x": "The result is cash after debt amortization. Note whether it is positive." },
+      { "h": "Derive and subtract capital spending", "x": "Add any other growth in long-term assets, such as loans to owners." },
+      { "h": "Add up the financing", "x": "Change in the line, new term debt, change in owner loans." },
+      { "h": "Tie to the change in cash", "x": "Then write two sentences on who was paid and who paid for it." }
+     ] }
+   ],
+   "terms": ["uca-cash-flow", "net-cash-after-operations", "financing-surplus", "distributions", "pass-through", "cpltd", "capex", "due-from-owner", "line-of-credit"],
+   "quiz": [
+    { "q": "Net fixed assets were $900,000 at the start of the year and $1,000,000 at the end. Depreciation was $150,000 and nothing was sold. What was capital spending?", "choices": ["$100,000", "$250,000", "$150,000", "$50,000"], "answer": 1, "why": "Net fixed assets rose $100,000 even after $150,000 of depreciation was taken off, so $250,000 must have been added. The $100,000 answer forgets that depreciation had already reduced the balance." },
+    { "q": "Net cash after operations is $500,000. Interest is $60,000, distributions $200,000, last year's current maturities $180,000 and capital spending $300,000. What is the financing surplus or requirement?", "choices": ["A surplus of $60,000", "A requirement of $60,000", "A requirement of $240,000"], "answer": 2, "why": "$500,000 less $60,000, $200,000, $180,000 and $300,000 is a shortfall of $240,000. The $60,000 surplus is cash after debt amortization, one step too early." },
+    { "q": "Cash after debt amortization has been negative three years running, and the line of credit has grown each year. What is happening?", "choices": ["The line is being used to make term loan payments and pay the owners", "The business is seasonal", "Capital spending is too high"], "answer": 0, "why": "This subtotal comes before capital spending, so equipment cannot be the cause. Operating cash is not covering interest, distributions and principal, and the line is making up the difference." },
+    { "q": "Your UCA cash flow shows cash falling $50,000, but the balance sheets show it rising $30,000. What do you do?", "choices": ["Add an $80,000 line called other", "Look for an unclassified balance sheet change, an asset sale or equity that does not reconcile", "Use the balance sheet number and move on"], "answer": 1, "why": "A cash flow that does not tie has a missing piece, and the piece is information. A plug hides exactly what you were supposed to find." }
+   ],
+   "practice": "Open the case file and walk the FY2024 lower half yourself, starting from net cash after operations of {{opco.uca2024.netCashAfterOperations|usd}}. Derive capital spending and new term debt from the FY2023 and FY2024 balance sheets before you look at the answers. Then write two sentences on what changed between FY2024 and FY2025."
+  },
+  {
+   "id": "m09-l5",
+   "big": "Debt service coverage asks one question: for every dollar of loan payments due this year, how many dollars of cash did the business produce? A bank wants more than one dollar, with room to spare.",
+   "blocks": [
+    { "t": "p", "x": "Every other ratio describes the borrower. This one answers the lender's own question: can the payments be made from the cash the business throws off? It is called the [[dscr|debt service coverage ratio]], or DSCR, and most credit decisions turn on it." },
+    { "t": "viz", "kind": "formula", "title": "The whole ratio in one line", "cap": "Larkfield Packaging in FY2025, on the debt it already had",
+      "parts": [
+       { "h": "Cash available", "x": "What the business earned in cash before paying lenders", "v": 888630, "fmt": "usd", "tone": "a" },
+       { "h": "Debt service", "x": "Principal and interest that came due in the year", "v": 224000, "fmt": "usd", "op": "÷", "tone": "d" }
+      ],
+      "result": { "h": "Coverage", "x": "Dollars of cash for each dollar of payments", "v": 3.97, "fmt": "x" } },
+    { "t": "p", "x": "A result of 1.00x means the business made exactly enough to pay its lenders and nothing more. Below 1.00x, payments came from somewhere else: savings, the owners, or new borrowing. The work is in choosing honest numbers for the top and the bottom." },
+    { "t": "h", "x": "The top number: cash available" },
+    { "t": "p", "x": "Most banks start with [[ebitda|EBITDA]], because interest is what we are testing and [[depreciation]] is not a cash cost. Then they take out cash that left the business before any lender was paid. Income taxes come first. For a [[pass-through|pass-through company]], owner [[distributions]] come next, because the owners must at least pay the tax on the company's profit." },
+    { "t": "viz", "kind": "compare", "title": "Three versions of the top number", "cap": "Say which one you used. Two analysts with the same file can be a full turn apart",
+      "cols": [
+       { "h": "EBITDA", "x": "Quick and generous", "tone": "n", "items": ["Fast to compute from any statement", "Ignores taxes and owner draws", "Ignores cash tied up by growth", "Fine for a first look"] },
+       { "h": "EBITDA less taxes and distributions", "x": "The usual bank measure", "tone": "a", "items": ["Counts cash the owners really took", "Still ignores receivables and inventory", "Easy to explain in a memo", "Used for most covenants"] },
+       { "h": "Net cash after operations", "x": "The strict one, from the UCA cash flow", "tone": "b", "items": ["Counts cash trapped in receivables and inventory", "Lowest of the three when sales grow fast", "Best for lines of credit", "Needs two balance sheets"] }
+      ] },
+    { "t": "h", "x": "The bottom number: debt service" },
+    { "t": "p", "x": "[[debt-service|Debt service]] is the [[principal]] and [[interest]] due over twelve months. For last year, use the [[cpltd|current portion of long-term debt]] shown at the end of the year before, plus the interest expense on the income statement. For a new request, throw that away and rebuild it: every loan that will exist after closing, at its new payment." },
+    { "t": "table", "head": ["Larkfield after closing", "Yearly payments"], "fmt": "usd",
+      "rows": [
+       ["Existing equipment notes", 209415],
+       ["New equipment loan, $480,000 over 7 years", 87639],
+       ["Line of credit, interest if fully drawn", 58125],
+       { "cells": ["Proposed debt service", 355179], "total": true }
+      ],
+      "note": "The line has no scheduled principal, so only its interest counts. Assume it is fully drawn at $750,000. That is the conservative choice." },
+    { "t": "viz", "kind": "bars", "title": "Same year of cash, four answers", "fmt": "x", "cap": "The request moves coverage from very strong to adequate once owner draws are counted",
+      "ref": { "v": 1.25, "label": "A common minimum" },
+      "items": [
+       { "label": "Old debt, before distributions", "v": 3.97, "tone": "n" },
+       { "label": "Old debt, after distributions", "v": 2.27, "tone": "n" },
+       { "label": "New debt, before distributions", "v": 2.5, "tone": "a" },
+       { "label": "New debt, after distributions", "v": 1.43, "tone": "a" }
+      ] },
+    { "t": "callout", "kind": "rule", "h": "What counts as enough", "x": "Each bank sets its own floor in [[credit-policy|credit policy]]. For business loans, 1.20x to 1.25x is common. Riskier or more volatile income, such as hotels or construction trades, often needs 1.35x or more. The SBA's standard for a regular 7(a) loan is 1.15x." },
+    { "t": "calc", "title": "Work the case yourself", "x": "Larkfield's FY2025 cash against the proposed payments",
+      "inputs": [
+       { "id": "ebitda", "label": "EBITDA", "v": 897000, "fmt": "usd", "min": 400000, "max": 1200000, "step": 1000 },
+       { "id": "taxes", "label": "Taxes paid by the company", "v": 8370, "fmt": "usd" },
+       { "id": "dist", "label": "Distributions to owners", "v": 380000, "fmt": "usd", "min": 0, "max": 700000, "step": 5000, "hint": "Slide this up to see how fast owner draws eat coverage" },
+       { "id": "ds", "label": "Yearly debt service", "v": 355179, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "before", "label": "Cash before distributions", "f": "ebitda - taxes", "fmt": "usd", "expect": 888630 },
+       { "label": "Coverage before distributions", "f": "before / ds", "fmt": "x", "expect": 2.5 },
+       { "id": "after", "label": "Cash after distributions", "f": "before - dist", "fmt": "usd", "expect": 508630 },
+       { "label": "Coverage after distributions", "f": "after / ds", "fmt": "x", "key": true, "expect": 1.43, "test": { "op": ">=", "v": 1.25, "pass": "Meets a 1.25x minimum", "fail": "Below a 1.25x minimum" } },
+       { "label": "Most the owners could take at 1.25x", "f": "before - ds * 1.25", "fmt": "usd", "expect": 444656 }
+      ] },
+    { "t": "p", "x": "Push distributions to $445,000 and coverage lands on the floor. That number is useful: it is the most the owners can take in a year like this one. A bank can turn it into a [[financial-covenant|covenant]] that limits distributions unless coverage stays above the minimum." },
+    { "t": "callout", "kind": "watch", "h": "Four ways this ratio lies", "x": "The top and bottom cover different periods. One-time income sits inside EBITDA. Line of credit interest or a new loan is left out of the bottom. Distributions are ignored in a company whose owners live on them." },
+    { "t": "steps", "items": [
+      { "h": "Pick the period", "x": "Use the last full year first, then the trailing twelve months if the year is more than six months old." },
+      { "h": "Build the top", "x": "EBITDA, less taxes paid, less distributions. Note any one-time items you took out." },
+      { "h": "Build the bottom twice", "x": "Once for the debt the borrower had, once for the debt it will have after closing." },
+      { "h": "State both results and the policy floor", "x": "Then say what would have to go wrong to reach 1.00x." }
+     ] }
+   ],
+   "terms": ["dscr", "debt-service", "ebitda", "distributions", "cpltd", "pass-through", "financial-covenant", "credit-policy"],
+   "quiz": [
+    { "q": "A company has EBITDA of $600,000, pays $20,000 in taxes and $180,000 in distributions, and owes $250,000 in principal and interest. What is coverage after distributions?", "choices": ["2.40x", "1.60x", "2.32x", "1.00x"], "answer": 1, "why": "$600,000 less $20,000 less $180,000 leaves $400,000. Divide by $250,000 to get 1.60x. The 2.40x answer forgets taxes and distributions." },
+    { "q": "Why does the bank count interest on a fully drawn line of credit when the borrower is only using part of it?", "choices": ["Because the borrower can draw the rest at any time", "Because lines always amortize", "Because regulators require it"], "answer": 0, "why": "The commitment is the bank's exposure. If the borrower can draw it, the payments on it can come due, so the conservative test assumes it is drawn." },
+    { "q": "Sales grew 25% and coverage on EBITDA looks strong, but the company keeps borrowing more on its line. Which version of the top number will show the problem?", "choices": ["EBITDA", "EBITDA less taxes", "Net cash after operations"], "answer": 2, "why": "Growth traps cash in receivables and inventory. Only the UCA measure subtracts that, so it is the one that drops." },
+    { "q": "Coverage on last year's debt is 3.97x. What does that tell you about the new request?", "choices": ["It will be approved", "Very little until the bottom is rebuilt with the new payments", "The borrower has too little debt"], "answer": 1, "why": "Historical coverage tests debt that is about to change. The request has to be judged on the payments that will exist after closing." }
+   ],
+   "practice": "Open the case file and rebuild proposed coverage on the trailing twelve months to September 30, 2026 instead of FY2025. Trailing EBITDA is {{opco.ttm.ebitda|usd}} and distributions were {{opco.ttm.distributions|usd}}. Is coverage after distributions better or worse than {{opco.coverage.proposedDscrAfterDist|x}}, and why?",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "See the Commercial Loans and Rating Credit Risk booklets for how examiners read repayment capacity" }
+   ]
+  },
+  {
+   "id": "m09-l6",
+   "big": "A loan is repaid from next year's cash, not last year's. Build a simple forecast from a few drivers, find the sales level where payments are barely covered, then push on revenue, margin and rate to see what breaks first.",
+   "blocks": [
+    { "t": "p", "x": "Everything so far looked backward. The loan will be repaid from cash that has not been earned yet. [[projections|Projections]] are how you look forward, and a [[stress-test|stress test]] is how you find out how wrong the forecast can be before the loan is in trouble." },
+    { "t": "viz", "kind": "flow", "title": "A forecast built from drivers", "cap": "Five boxes, three assumptions: growth, the variable cost percent and the fixed cost dollars",
+      "nodes": [
+       { "h": "Sales", "x": "Last year times expected growth", "tone": "a" },
+       { "h": "Variable costs", "x": "A percent of sales: materials, freight, supplies", "tone": "b" },
+       { "h": "Fixed costs", "x": "Dollars that do not move with sales: payroll, officer pay, rent", "tone": "c" },
+       { "h": "EBITDA", "x": "Sales less both", "tone": "n" },
+       { "h": "Coverage", "x": "Less taxes and distributions, over the new debt service", "tone": "a" }
+      ] },
+    { "t": "h", "x": "The drivers" },
+    { "t": "p", "x": "A driver is an assumption you can argue about. In FY2025 Larkfield's cost of goods sold was 69.5% of sales and its other operating costs were 6.0%. Treat those as variable. Each dollar of sales then leaves 24.5 cents to cover everything else. Payroll, officer pay and rent came to $1,295,500. Treat those as fixed: crews are not cut the week sales dip, and the lease runs through 2035. Calling payroll fixed is a simplification, and a cautious one." },
+    { "t": "table", "head": ["Forecast from drivers", "FY2025 actual", "Sales up 5%", "Sales down 10%"], "fmt": "usd",
+      "rows": [
+       ["Sales", 8900000, 9345000, 8010000],
+       ["Less variable costs at 75.5% of sales", 6719500, 7055475, 6047550],
+       ["Less fixed cash costs", 1295500, 1295500, 1295500],
+       ["Plus other income", 12000, 12000, 12000],
+       { "cells": ["EBITDA", 897000, 1006025, 678950], "total": true },
+       ["Less taxes", 8370, 8370, 8370],
+       ["Less distributions", 380000, 380000, 380000],
+       { "cells": ["Cash after distributions", 508630, 617655, 290580], "total": true },
+       ["Proposed debt service", 355179, 355179, 355179],
+       { "cells": ["Coverage after distributions", 1.43, 1.74, 0.82], "fmt": "x", "total": true }
+      ],
+      "note": "Taxes and distributions are held at FY2025 levels to keep the arithmetic clear. In a real downturn the owners would cut distributions, and a covenant exists to make sure they do." },
+    { "t": "h", "x": "Breakeven" },
+    { "t": "p", "x": "[[breakeven|Breakeven]] is the sales level where cash exactly covers the payments. Today the cushion is cash after distributions of {{opco.coverage.cashAfterDistributions|usd}} less proposed [[debt-service|debt service]] of {{opco.coverage.proposedDebtService|usd}}, or $153,451. Each dollar of lost sales costs 24.5 cents of cash. So sales can fall by $626,331, which is {{opco.coverage.revenueDropToBreakeven|pct}}, before coverage after distributions reaches 1.00x." },
+    { "t": "viz", "kind": "formula", "title": "How far sales can fall before coverage reaches 1.00x", "cap": "A 7.0% drop from FY2025 sales, to about $8,274,000",
+      "parts": [
+       { "h": "Cushion", "x": "Cash after distributions less debt service", "v": 153451, "fmt": "usd", "tone": "a" },
+       { "h": "Cash lost per dollar of sales", "x": "One less the variable cost percent", "v": 0.245, "fmt": "pct", "op": "÷", "tone": "b" }
+      ],
+      "result": { "h": "Sales that can be lost", "x": "With distributions unchanged", "v": 626331, "fmt": "usd" } },
+    { "t": "viz", "kind": "line", "title": "Coverage on the proposed debt as sales move", "cap": "The gap between the lines is the owners' draw. With no distributions, sales could fall about 24% before payments went uncovered", "fmt": "x", "zero": true, "xname": "Change in sales from FY2025",
+      "x": ["-15%", "-10%", "-5%", "FY2025", "+5%", "+10%"],
+      "ref": { "v": 1.25, "label": "A common minimum" },
+      "series": [
+       { "name": "Before distributions", "tone": "a", "vals": [1.58, 1.89, 2.19, 2.5, 2.81, 3.12] },
+       { "name": "After distributions of $380,000", "tone": "b", "vals": [0.51, 0.82, 1.13, 1.43, 1.74, 2.05] }
+      ] },
+    { "t": "h", "x": "Stress: revenue, margin and rate" },
+    { "t": "p", "x": "Change one thing at a time, then all at once. Revenue: take 10% off sales. The largest customer is {{collateral.aging.largestCustomerShare|pct0}} of receivables, so losing it would be worse. Margin: let board prices rise two points of sales with no price increase to customers. Rate: the line of credit carries a [[floating-rate|floating rate]], so add two percentage points. On a fully drawn {{request.line.amount|usd}} line that is $15,000 more interest a year." },
+    { "t": "viz", "kind": "bars", "title": "Coverage after distributions under each stress", "cap": "Rate barely matters here. Margin and volume do. With distributions stopped, even the all-three case covers payments 1.38x", "fmt": "x",
+      "ref": { "v": 1.25, "label": "A common minimum" },
+      "items": [
+       { "label": "FY2025 with the proposed debt", "v": 1.43, "tone": "n" },
+       { "label": "Line rate up 2 points", "v": 1.37, "tone": "a" },
+       { "label": "Cost of goods up 2 points of sales", "v": 0.93, "tone": "c" },
+       { "label": "Sales down 10%", "v": 0.82, "tone": "d" },
+       { "label": "All three together", "v": 0.35, "tone": "d" }
+      ] },
+    { "t": "calc", "title": "Stress it yourself", "x": "Larkfield's FY2025 drivers against the proposed debt service",
+      "inputs": [
+       { "id": "sales", "label": "FY2025 sales", "v": 8900000, "fmt": "usd" },
+       { "id": "chg", "label": "Change in sales", "v": 0, "fmt": "pct0", "min": -0.3, "max": 0.2, "step": 0.01 },
+       { "id": "cost", "label": "Cost of goods sold as a share of sales", "v": 0.695, "fmt": "pct", "min": 0.65, "max": 0.75, "step": 0.005 },
+       { "id": "fixed", "label": "Fixed cash costs", "v": 1295500, "fmt": "usd" },
+       { "id": "dist", "label": "Distributions", "v": 380000, "fmt": "usd", "min": 0, "max": 700000, "step": 5000 },
+       { "id": "add", "label": "Rise in the line of credit rate", "v": 0, "fmt": "pct2", "min": 0, "max": 0.04, "step": 0.0025 },
+       { "id": "ds", "label": "Proposed debt service", "v": 355179, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "ebitda", "label": "EBITDA", "f": "sales * (1 + chg) * (1 - cost - 0.06) - fixed + 12000", "fmt": "usd", "expect": 897000 },
+       { "id": "debt", "label": "Debt service at the stressed rate", "f": "ds + 750000 * add", "fmt": "usd", "expect": 355179 },
+       { "label": "Coverage before distributions", "f": "(ebitda - 8370) / debt", "fmt": "x", "expect": 2.5 },
+       { "label": "Coverage after distributions", "f": "(ebitda - 8370 - dist) / debt", "fmt": "x", "key": true, "expect": 1.43, "test": { "op": ">=", "v": 1.25, "pass": "Meets a 1.25x minimum", "fail": "Below a 1.25x minimum" } }
+      ] },
+    { "t": "h", "x": "Where to set a covenant" },
+    { "t": "p", "x": "A [[financial-covenant|financial covenant]] is a tripwire. It should trip early enough that bank and borrower can act while there is still cash, and not so early that one ordinary bad quarter is a default. Many banks set it at or near the policy minimum, below the level they expect. Here the forecast is {{opco.coverage.proposedDscrAfterDist|x}} and a {{opco.coverage.policyMinimum|x}} covenant leaves $64,656 of room, about a 3% drop in sales. That is thin, and the stress tests show why: the owners' draw is the swing factor." },
+    { "t": "viz", "kind": "scale", "title": "The tripwire sits between the forecast and the danger point", "cap": "The distance from the forecast to the covenant is the room for error", "min": 0.75, "max": 1.75, "fmt": "x",
+      "zones": [
+       { "to": 1, "label": "Payments not covered", "tone": "d" },
+       { "to": 1.25, "label": "Covenant default", "tone": "c" },
+       { "to": 1.75, "label": "In compliance", "tone": "a" }
+      ],
+      "marks": [ { "v": 1.25, "label": "Covenant" }, { "v": 1.43, "label": "Forecast" } ] },
+    { "t": "callout", "kind": "job", "h": "Pair the ratio with a limit on distributions", "x": "A coverage covenant alone tells the bank about a problem after the year ends. A second covenant that allows distributions only while coverage stays above the minimum acts sooner. For Larkfield, the most the owners could take in a year like FY2025 and still meet {{opco.coverage.policyMinimum|x}} is {{opco.coverage.maxDistributionsAtPolicy|usd}}." },
+    { "t": "callout", "kind": "watch", "h": "The borrower's own forecast", "x": "Owners forecast growth. Start from what the business has done, change one driver at a time and ask for the evidence behind each change: a signed contract, a price list, a supplier quote. A forecast that needs margins the company has never earned is a hope, not a base case." },
+    { "t": "steps", "items": [
+      { "h": "Find the drivers in last year's numbers", "x": "The variable cost percent and the fixed cost dollars." },
+      { "h": "Build a base case", "x": "Modest growth, last year's margins, the new debt service." },
+      { "h": "Compute breakeven sales", "x": "Cushion divided by the cash lost per dollar of sales." },
+      { "h": "Stress revenue, margin and rate", "x": "One at a time, then together, with and without distributions." },
+      { "h": "Set covenants between the forecast and the danger point", "x": "Then write down which single assumption matters most." }
+     ] }
+   ],
+   "terms": ["projections", "stress-test", "breakeven", "debt-service", "floating-rate", "financial-covenant", "distributions", "dscr"],
+   "quiz": [
+    { "q": "A company keeps 30 cents of cash from each dollar of sales after variable costs. Its cash after distributions exceeds debt service by $90,000. How far can sales fall before coverage reaches 1.00x?", "choices": ["$27,000", "$300,000", "$90,000", "$120,000"], "answer": 1, "why": "Each lost dollar of sales costs 30 cents, so a $90,000 cushion absorbs $90,000 divided by 0.30, or $300,000 of lost sales. The $27,000 answer multiplies where it should divide." },
+    { "q": "Stress tests show coverage falls to 0.8x if sales drop 10% with distributions unchanged, but holds at 1.9x if distributions stop. Which structure addresses this?", "choices": ["A covenant that limits distributions unless coverage stays above the minimum", "A higher interest rate", "A shorter amortization"], "answer": 0, "why": "The business can carry the debt in a downturn. The risk is that the owners keep drawing. A limit on distributions aims at that risk. A higher rate or faster repayment would only raise the payments." },
+    { "q": "The borrower projects gross margin rising from 30% to 36% next year, with no new contracts or price changes to show for it. How should you treat the projection?", "choices": ["Accept it, since management knows the business", "Decline the loan", "Run your base case at the margin the company has actually earned and treat the higher one as upside"], "answer": 2, "why": "A forecast is only as good as its evidence. Build the case on what has been achieved. If the loan works there, the hoped-for margin is a bonus. If it works only at 36%, you have found the main risk." },
+    { "q": "Projected coverage is 1.45x and the policy minimum is 1.25x. Which covenant level makes the most sense?", "choices": ["1.45x, so any shortfall is a default", "1.20x to 1.25x, below the forecast and well above 1.00x", "1.00x, so default comes only when payments are missed"], "answer": 1, "why": "At 1.45x, an ordinary miss is a default and the covenant loses meaning. At 1.00x, the warning arrives when the cash is already gone. The useful level sits in between." }
+   ],
+   "practice": "Using the drivers in this lesson, forecast Larkfield's coverage after distributions if sales grow 7%, cost of goods sold rises to 70.5% of sales and the line rate rises one point. Hold taxes and distributions at FY2025 levels. Is the 1.25x minimum still met?"
+  },
+  {
+   "id": "m09-l7",
+   "big": "Year-end numbers are months old by the time you see them. Interim statements show what has happened since. Compare them with the same months last year, and use the trailing twelve months to see a full year.",
+   "blocks": [
+    { "t": "p", "x": "Larkfield's request arrived in November 2026. Its last full-year numbers, for FY2025, were eleven months old. An [[interim-statement|interim statement]] fills the gap: here, the nine months to September 30, 2026. Interims are usually [[company-prepared]], so they are fresher and rougher at the same time." },
+    { "t": "viz", "kind": "timeline", "title": "What the file covers, and what it does not", "cap": "Without the interim, nearly a year of the borrower's life would be missing",
+      "items": [
+       { "when": "Dec 31, 2025", "h": "Last full year ends", "x": "FY2025, from the tax return", "tone": "n" },
+       { "when": "Sep 30, 2026", "h": "Interim statement date", "x": "Nine months, company-prepared", "tone": "a" },
+       { "when": "Nov 2026", "h": "Request received", "x": "The year-end is 11 months old", "tone": "b" },
+       { "when": "Dec 31, 2026", "h": "FY2026 ends", "x": "The return will not exist for months", "tone": "n" }
+      ] },
+    { "t": "h", "x": "Compare with the same period last year" },
+    { "t": "table", "head": ["Nine months to September 30", "2025", "2026", "Change"], "fmt": "usd",
+      "rows": [
+       ["Sales", 6540000, 7150000, "Up 9.3%"],
+       ["Gross profit", 1988160, 2159300, "Up 8.6%"],
+       ["EBITDA", 643260, 731050, "Up 13.6%"],
+       ["Net income", 389331, 451179, "Up 15.9%"],
+       ["Distributions", 270000, 290000, "Up 7.4%"]
+      ],
+      "note": "Gross margin slipped from 30.4% to 30.2%. Sales are still growing, at a slower pace than FY2025's 17.1%." },
+    { "t": "p", "x": "The same months of the prior year are the only fair comparison, because they hold the same seasons. Never set nine months beside twelve, or a busy quarter beside a slow one. This is also where you learn whether the story from the annual numbers is still true. For Larkfield it is: growth continues, margins are holding, and the owners are still drawing." },
+    { "t": "h", "x": "Annualizing, and why to be careful" },
+    { "t": "p", "x": "To annualize, multiply by twelve and divide by the months you have. Nine months of sales of {{opco.ytd2026.revenue|usd}} become $9,533,333. The method assumes the missing months look like the ones you have. Larkfield's fourth quarter runs a little heavier: in 2025 the first nine months brought in 73.5% of the year's sales, not 75%. For a seasonal business the error can be large." },
+    { "t": "viz", "kind": "cols", "title": "Example: a landscape contractor's sales by quarter", "cap": "Example numbers. Doubling the first half gives $2.4 million. Doubling the middle two quarters gives $3.8 million. The real year is $2.6 million", "fmt": "usd", "xname": "Quarter",
+      "cats": ["Q1", "Q2", "Q3", "Q4"],
+      "series": [ { "name": "Sales", "tone": "a", "vals": [300000, 900000, 1000000, 400000] } ] },
+    { "t": "h", "x": "Trailing twelve months" },
+    { "t": "viz", "kind": "formula", "title": "Trailing twelve months of sales to September 30, 2026", "cap": "Twelve real months, every season counted once, no assumption",
+      "parts": [
+       { "h": "FY2025", "x": "The last full year", "v": 8900000, "fmt": "usd", "tone": "n" },
+       { "h": "Nine months of 2025", "x": "Take out the old months", "v": 6540000, "fmt": "usd", "op": "-", "tone": "d" },
+       { "h": "Nine months of 2026", "x": "Put in the new months", "v": 7150000, "fmt": "usd", "op": "+", "tone": "a" }
+      ],
+      "result": { "h": "Trailing twelve months", "x": "October 2025 through September 2026", "v": 9510000, "fmt": "usd" } },
+    { "t": "p", "x": "The [[ttm|trailing twelve months]] is a full year ending on the interim date. The same three-step sum works for any income statement line. Larkfield's trailing EBITDA is {{opco.ttm.ebitda|usd}} and its trailing distributions are {{opco.ttm.distributions|usd}}. Use trailing figures whenever a ratio needs a year of earnings and the last [[fiscal-year|fiscal year]] is more than six months old." },
+    { "t": "viz", "kind": "bars", "title": "Three views of a year of sales", "cap": "The two current views nearly agree, because Larkfield is only mildly seasonal. In a seasonal business they can be far apart", "fmt": "usd",
+      "items": [
+       { "label": "FY2025, the last full year", "v": 8900000, "tone": "n" },
+       { "label": "Nine months of 2026, annualized", "v": 9533333, "tone": "b" },
+       { "label": "Trailing twelve months", "v": 9510000, "tone": "a" }
+      ] },
+    { "t": "calc", "title": "Coverage on the trailing twelve months", "x": "Larkfield's trailing EBITDA against the proposed debt service",
+      "inputs": [
+       { "id": "fy", "label": "EBITDA, FY2025", "v": 897000, "fmt": "usd" },
+       { "id": "old", "label": "EBITDA, nine months of 2025", "v": 643260, "fmt": "usd" },
+       { "id": "cur", "label": "EBITDA, nine months of 2026", "v": 731050, "fmt": "usd" },
+       { "id": "taxes", "label": "Taxes, trailing twelve months", "v": 9312, "fmt": "usd" },
+       { "id": "dist", "label": "Distributions, trailing twelve months", "v": 400000, "fmt": "usd", "min": 0, "max": 700000, "step": 5000 },
+       { "id": "ds", "label": "Proposed debt service", "v": 355179, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "ttm", "label": "Trailing twelve month EBITDA", "f": "fy - old + cur", "fmt": "usd", "expect": 984790 },
+       { "label": "Nine months annualized, for comparison", "f": "cur * 12 / 9", "fmt": "usd", "expect": 974733 },
+       { "id": "cash", "label": "Cash after taxes and distributions", "f": "ttm - taxes - dist", "fmt": "usd", "expect": 575478 },
+       { "label": "Coverage after distributions", "f": "cash / ds", "fmt": "x", "key": true, "expect": 1.62, "test": { "op": ">=", "v": 1.25, "pass": "Meets a 1.25x minimum", "fail": "Below a 1.25x minimum" } }
+      ] },
+    { "t": "h", "x": "The balance sheet at an interim date" },
+    { "t": "p", "x": "Balance sheet ratios use the interim balances as they stand. Ratios that mix a balance with a flow need care. [[days-receivable|Days receivable]] must use the days in the period: about 274 for nine months, which gives Larkfield 49 days. Dividing nine months of sales by 365 would say 65. [[debt-to-ebitda|Debt to EBITDA]] needs twelve months of EBITDA, trailing or annualized, never nine." },
+    { "t": "callout", "kind": "watch", "h": "What interims leave out", "x": "Company-prepared interims often skip the year-end work. Inventory is estimated, not counted. Depreciation is a guess. Bonuses and taxes are not accrued, and bad receivables are not written off. Profit can look better than it is. Ask how inventory was valued and compare the interim margin with the last three year-ends." },
+    { "t": "steps", "items": [
+      { "h": "Get the interim and the same period a year earlier", "x": "Both from the same system, prepared the same way." },
+      { "h": "Compare them line by line", "x": "Sales, margin, EBITDA, distributions. Note what changed direction." },
+      { "h": "Build the trailing twelve months", "x": "Last full year, less the old partial period, plus the new one." },
+      { "h": "Rerun coverage and leverage on trailing figures", "x": "Use the debt that will exist after closing." },
+      { "h": "Reconcile equity from year-end to the interim date", "x": "If it does not tie, the interim is not ready to rely on." }
+     ] }
+   ],
+   "terms": ["interim-statement", "company-prepared", "ttm", "fiscal-year", "days-receivable", "debt-to-ebitda", "ebitda", "dscr"],
+   "quiz": [
+    { "q": "FY2025 EBITDA was $1,200,000. EBITDA for the six months to June 30, 2025 was $500,000, and for the six months to June 30, 2026 it was $650,000. What is trailing twelve month EBITDA at June 30, 2026?", "choices": ["$1,300,000", "$1,350,000", "$1,150,000", "$1,850,000"], "answer": 1, "why": "$1,200,000 less $500,000 plus $650,000 is $1,350,000. The $1,300,000 answer doubles the latest six months, which assumes the second half looks like the first." },
+    { "q": "A ski shop's statement for the six months to March 31 shows EBITDA of $400,000. The owner says the business earns $800,000 a year. What is the best response?", "choices": ["Agree, since six months doubled is a year", "Halve it to be safe", "Ask for the same six months last year and the last full year, then build the trailing twelve months"], "answer": 2, "why": "Those six months hold the whole ski season. The other six may lose money. Only a full twelve months, with every season in it once, shows what the shop earns." },
+    { "q": "Six months of sales are $3,000,000 and receivables are $600,000. What are days receivable?", "choices": ["36 days", "73 days", "18 days"], "answer": 0, "why": "Six months is about 182 days, so sales run about $16,500 a day and receivables are about 36 days. The 73 answer divides half a year of sales by 365." },
+    { "q": "Interim gross margin is 36%, against 30% to 31% in each of the last three years. Inventory at the interim date was estimated, not counted. What is the most likely issue?", "choices": ["A real improvement in pricing", "Estimated inventory is too high, which understates cost of goods sold", "Sales were overstated"], "answer": 1, "why": "Cost of goods sold depends on ending inventory. If the estimate is too high, cost is too low and margin jumps. A six-point gain with no explanation is far more likely an estimate than a breakthrough." }
+   ],
+   "practice": "Build trailing twelve month sales, EBITDA and net income for Larkfield at September 30, 2026 from the case file, and check them against the case's trailing figures. Then compute total debt to EBITDA two ways, on annualized and on trailing EBITDA, and say which you would put in a memo."
+  }
+ ]
+}

@@ -1,0 +1,5152 @@
+[
+  {
+    "id": "balance-sheet",
+    "name": "Balance sheet",
+    "group": "Business financials",
+    "x": "A snapshot of what a business owns, what it owes and what is left for the owners on one date",
+    "viz": {
+      "kind": "anatomy",
+      "title": "A balance sheet, with the lines a lender reads first",
+      "doc": "Balance sheet",
+      "sub": "As of one date, usually the fiscal year end",
+      "cap": "Row names vary from one company to the next. The order does not",
+      "rows": [
+        {
+          "sec": "Assets"
+        },
+        {
+          "label": "Cash",
+          "note": "The first thing that pays any bill"
+        },
+        {
+          "label": "Accounts receivable, net",
+          "note": "Tie to the receivables aging on the same date"
+        },
+        {
+          "label": "Inventory",
+          "note": "Tie to the inventory listing, and ask how it was counted"
+        },
+        {
+          "label": "Total current assets"
+        },
+        {
+          "label": "Fixed assets, less accumulated depreciation"
+        },
+        {
+          "label": "Due from owners and affiliates",
+          "note": "Rarely collected; many lenders subtract it from net worth"
+        },
+        {
+          "label": "Intangibles and goodwill",
+          "note": "Subtracted to reach tangible net worth"
+        },
+        {
+          "label": "Total assets"
+        },
+        {
+          "sec": "Liabilities"
+        },
+        {
+          "label": "Accounts payable",
+          "note": "Compare with the payables aging"
+        },
+        {
+          "label": "Line of credit"
+        },
+        {
+          "label": "Current portion of long-term debt",
+          "note": "Principal due in the next twelve months"
+        },
+        {
+          "label": "Total current liabilities"
+        },
+        {
+          "label": "Long-term debt"
+        },
+        {
+          "label": "Loans from owners",
+          "note": "Treated as equity only if formally subordinated"
+        },
+        {
+          "label": "Total liabilities"
+        },
+        {
+          "sec": "Equity"
+        },
+        {
+          "label": "Stock and paid-in capital"
+        },
+        {
+          "label": "Retained earnings",
+          "note": "Rolls forward from last year by net income less distributions"
+        },
+        {
+          "label": "Total liabilities and equity",
+          "note": "Must equal total assets"
+        }
+      ]
+    },
+    "who": "The company's bookkeeper or its outside accountant. A tax-basis version appears on [[schedule-l|Schedule L]] of the business return.",
+    "why": "It shows whether the business can pay its bills, how much it already owes and how much the owners have at stake. Two balance sheets a year apart also show where the cash went.",
+    "read": [
+      "The date, and whether it is a fiscal year end or an interim date",
+      "Cash, receivables and inventory against payables and short-term debt",
+      "Total debt against equity",
+      "Loans to or from the owners"
+    ],
+    "check": [
+      "Assets equal liabilities plus equity",
+      "Equity rolls forward: last year's equity plus net income less distributions",
+      "Receivables and inventory agree with the agings and listings on the same date",
+      "Debt agrees with the debt schedule",
+      "The [[cpltd|current portion of long-term debt]] is shown and not buried in long-term debt"
+    ],
+    "flags": [
+      "Receivables or inventory growing faster than sales",
+      "Loans to owners or affiliates that never get repaid",
+      "Negative equity, or equity made up of intangibles",
+      "Payables stretched while the line is fully drawn",
+      "A large unexplained change in equity"
+    ],
+    "feeds": [
+      "Balance sheet rows of the [[spread|spread]]",
+      "Liquidity and leverage ratios",
+      "[[tangible-net-worth|Tangible net worth]]",
+      "The [[uca-cash-flow|UCA cash flow]], which needs two balance sheets"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "application",
+    "module": "m07"
+  },
+  {
+    "id": "income-statement",
+    "name": "Income statement",
+    "group": "Business financials",
+    "x": "Sales, costs and profit over a period, usually one year",
+    "viz": {
+      "kind": "anatomy",
+      "title": "An income statement, top line to bottom line",
+      "doc": "Income statement",
+      "sub": "For a period: twelve months, or year to date",
+      "rows": [
+        {
+          "label": "Revenue",
+          "note": "Net of returns and discounts"
+        },
+        {
+          "label": "Cost of goods sold"
+        },
+        {
+          "label": "Gross profit",
+          "note": "Divide by revenue for gross margin, and compare across years"
+        },
+        {
+          "sec": "Operating expenses"
+        },
+        {
+          "label": "Salaries and wages"
+        },
+        {
+          "label": "Officer compensation",
+          "note": "What the owners pay themselves: judge it against a market wage"
+        },
+        {
+          "label": "Rent",
+          "note": "Check for rent paid to a related company"
+        },
+        {
+          "label": "Depreciation and amortization",
+          "note": "Non-cash: added back for cash flow"
+        },
+        {
+          "label": "Other operating expenses"
+        },
+        {
+          "label": "Operating profit"
+        },
+        {
+          "sec": "Other items"
+        },
+        {
+          "label": "Interest expense",
+          "note": "Added back, then replaced by actual debt service"
+        },
+        {
+          "label": "Other income or expense",
+          "note": "Look for one-time gains and losses"
+        },
+        {
+          "label": "Income taxes"
+        },
+        {
+          "label": "Net income",
+          "note": "Flows to retained earnings on the balance sheet"
+        }
+      ]
+    },
+    "who": "The company's bookkeeper or its outside accountant. Nonprofits call it a statement of activities.",
+    "why": "It is the record of whether the business earns more than it spends, and it is the starting point for every cash flow and coverage calculation.",
+    "read": [
+      "The period covered: a full year or part of one",
+      "Revenue and its change from the year before",
+      "Gross margin",
+      "Officer pay, rent, depreciation and interest",
+      "Net income"
+    ],
+    "check": [
+      "Totals add up",
+      "Revenue and net income agree with the tax return for the same year, or the difference is explained",
+      "Net income ties to the change in [[retained-earnings|retained earnings]]",
+      "Whether it is on the [[accrual-basis|accrual]] or [[cash-basis|cash]] basis",
+      "One-time items are identified before any [[add-back|add-back]] is taken"
+    ],
+    "flags": [
+      "Sales rising while gross margin falls",
+      "A profit only because of a one-time gain",
+      "Owner pay far below a market wage, which flatters profit",
+      "Expenses that look personal",
+      "Interest expense too small for the debt on the balance sheet"
+    ],
+    "feeds": [
+      "Income rows of the spread",
+      "[[ebitda|EBITDA]] and cash available for debt service",
+      "[[dscr|Debt service coverage]]",
+      "Margins and [[trend-analysis|trend analysis]]"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "application",
+    "module": "m06"
+  },
+  {
+    "id": "cash-flow-statement",
+    "name": "Statement of cash flows",
+    "group": "Business financials",
+    "x": "Where cash came from and where it went, split into operations, investing and financing",
+    "viz": {
+      "kind": "anatomy",
+      "title": "A statement of cash flows in three parts",
+      "doc": "Statement of cash flows",
+      "sub": "For the same period as the income statement",
+      "rows": [
+        {
+          "sec": "Operating activities"
+        },
+        {
+          "label": "Net income"
+        },
+        {
+          "label": "Depreciation and amortization",
+          "note": "Added back because no cash left the business"
+        },
+        {
+          "label": "Change in receivables",
+          "note": "An increase uses cash"
+        },
+        {
+          "label": "Change in inventory"
+        },
+        {
+          "label": "Change in payables",
+          "note": "An increase supplies cash"
+        },
+        {
+          "label": "Net cash from operating activities",
+          "note": "The cash the business itself produced: compare it with net income"
+        },
+        {
+          "sec": "Investing activities"
+        },
+        {
+          "label": "Purchases of equipment and property",
+          "note": "Capital spending"
+        },
+        {
+          "label": "Proceeds from sales of assets"
+        },
+        {
+          "sec": "Financing activities"
+        },
+        {
+          "label": "Borrowings and repayments of debt"
+        },
+        {
+          "label": "Distributions or dividends to owners",
+          "note": "Cash that left for the owners"
+        },
+        {
+          "label": "Net change in cash",
+          "note": "Must equal the change in cash between the two balance sheets"
+        }
+      ]
+    },
+    "who": "The outside accountant, as part of reviewed or audited statements. Company-prepared and tax-basis packages often leave it out, and the analyst builds one.",
+    "why": "Profit and cash are different things. This statement shows whether operations produced cash and who received it: suppliers, lenders, owners or new equipment.",
+    "read": [
+      "Net cash from operating activities against net income",
+      "Capital spending",
+      "New borrowing against repayments",
+      "Distributions to owners",
+      "The change in cash"
+    ],
+    "check": [
+      "The change in cash agrees with the two balance sheets",
+      "Depreciation agrees with the income statement",
+      "Debt repaid is consistent with the debt schedule",
+      "Operating cash is positive over several years, not just one"
+    ],
+    "flags": [
+      "Profit every year but operating cash that is negative",
+      "Distributions paid with borrowed money",
+      "Capital spending far below depreciation year after year",
+      "Growth funded entirely by the line of credit"
+    ],
+    "feeds": [
+      "A check on the analyst's own [[uca-cash-flow|UCA cash flow]]",
+      "[[capex|Capital expenditures]] and distributions in the coverage calculation",
+      "The written explanation of where cash went"
+    ],
+    "for": [
+      "business",
+      "line",
+      "acquisition",
+      "cre-owner",
+      "nonprofit"
+    ],
+    "stage": "application",
+    "module": "m05"
+  },
+  {
+    "id": "interim-statements",
+    "name": "Interim financial statements",
+    "group": "Business financials",
+    "x": "A balance sheet and income statement for part of a year, showing what has happened since the last return",
+    "who": "The company's own bookkeeper, straight from the accounting software. They are rarely reviewed by an outside accountant.",
+    "why": "The last tax return can be many months old. An [[interim-statement|interim statement]] shows whether the business is still performing the way the annual numbers say.",
+    "read": [
+      "The ending date and the number of months covered",
+      "Year-to-date revenue and profit against the same months of last year",
+      "Cash, receivables, payables and the line balance today",
+      "Any new debt since year end"
+    ],
+    "check": [
+      "Compare with the same period a year earlier, not with a full year",
+      "Annualize with care if the business is seasonal",
+      "Build a [[ttm|trailing twelve months]] where the comparison matters",
+      "Ask whether depreciation, inventory and accruals have been adjusted or left at year-end figures",
+      "Balance sheet date matches the agings"
+    ],
+    "flags": [
+      "Statements more than a few months old",
+      "Inventory or depreciation unchanged since year end",
+      "A strong year to date that depends on one unusual month",
+      "Sales down and payables up",
+      "No comparison period offered"
+    ],
+    "feeds": [
+      "The most recent column of the spread",
+      "Current liquidity and line usage",
+      "Covenant tests between year ends"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "sba",
+      "nonprofit"
+    ],
+    "stage": "application",
+    "module": "m09"
+  },
+  {
+    "id": "accountants-report",
+    "name": "Accountant's report",
+    "group": "Business financials",
+    "x": "The letter at the front of CPA statements that says how much checking stands behind the numbers",
+    "viz": {
+      "kind": "anatomy",
+      "title": "What to find in the accountant's letter",
+      "doc": "Accountant's report",
+      "sub": "One or two pages ahead of the statements",
+      "rows": [
+        {
+          "label": "Title of the report",
+          "note": "Names the service: audit, review or compilation"
+        },
+        {
+          "label": "Opinion or conclusion",
+          "note": "An audit gives an opinion, a review gives limited assurance, a compilation gives none"
+        },
+        {
+          "label": "Basis of accounting",
+          "note": "GAAP, tax basis or cash basis"
+        },
+        {
+          "label": "Going-concern or emphasis paragraph",
+          "note": "Doubt about the ability to continue is stated here"
+        },
+        {
+          "label": "Departures and omissions",
+          "note": "For example, statements issued without notes"
+        },
+        {
+          "label": "Firm name and date",
+          "note": "Shows how long after year end the work was finished"
+        }
+      ]
+    },
+    "who": "An outside certified public accountant. The level of service is chosen by the company, or required by its lender.",
+    "why": "It tells the reader how far to trust the statements. An [[audit|audit]] tests the numbers, a [[review|review]] questions them, and a [[compilation|compilation]] only arranges what management supplied.",
+    "read": [
+      "Which of the three services was performed",
+      "The opinion or conclusion paragraph",
+      "Any paragraph about going concern",
+      "The basis of accounting",
+      "The date of the report"
+    ],
+    "check": [
+      "The level of statement meets the bank's policy for a loan of this size",
+      "An audit opinion is unmodified, or the modification is understood",
+      "The notes are included and have been read",
+      "The firm is independent of the company",
+      "The same firm prepared prior years, or the change is explained"
+    ],
+    "flags": [
+      "Going-concern language",
+      "A qualified or adverse opinion, or a disclaimer",
+      "Notes omitted",
+      "A change of accountant with no reason given",
+      "A report dated long after year end"
+    ],
+    "feeds": [
+      "The source label on each column of the spread",
+      "The statement-quality comment in the credit memo",
+      "The reporting covenant: what level of statement to require"
+    ],
+    "for": [
+      "business",
+      "line",
+      "acquisition",
+      "cre-owner",
+      "nonprofit"
+    ],
+    "stage": "application",
+    "module": "m05"
+  },
+  {
+    "id": "receivables-aging",
+    "name": "Accounts receivable aging",
+    "group": "Business financials",
+    "x": "A list of what each customer owes, sorted by how overdue it is",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The columns of a receivables aging",
+      "doc": "Accounts receivable aging",
+      "sub": "One row per customer, one column per age bucket",
+      "cap": "Some agings count days from the invoice date and others from the due date. Find out which before reading it",
+      "rows": [
+        {
+          "label": "Customer name",
+          "note": "Look for related companies and for one customer with a large share"
+        },
+        {
+          "label": "Current",
+          "note": "Not yet due"
+        },
+        {
+          "label": "1 to 30 days past due"
+        },
+        {
+          "label": "31 to 60 days past due"
+        },
+        {
+          "label": "61 to 90 days past due",
+          "note": "Borrowing bases stop counting invoices at an age set in the loan agreement"
+        },
+        {
+          "label": "Over 90 days past due",
+          "note": "Usually ineligible, and a sign of a dispute or a customer in trouble"
+        },
+        {
+          "label": "Credit balances",
+          "note": "Amounts owed back to customers; netting them hides past-due totals"
+        },
+        {
+          "label": "Total",
+          "note": "Must equal receivables on the balance sheet of the same date"
+        }
+      ]
+    },
+    "who": "The company's accounting system produces it. The borrower sends it with each statement or borrowing base certificate.",
+    "why": "Receivables are the main collateral for a line of credit and its main source of repayment. The [[aging|aging]] shows how collectible they are.",
+    "read": [
+      "The total, and the date",
+      "The share in each age bucket",
+      "The largest customers",
+      "Everything in the oldest column"
+    ],
+    "check": [
+      "Total ties to the balance sheet on the same date",
+      "Whether aging runs from invoice date or due date",
+      "[[concentration|Concentration]] in any one customer",
+      "Customers that are also suppliers, which creates offsets",
+      "Related-party, foreign and government accounts",
+      "Trend in past-due share against earlier agings"
+    ],
+    "flags": [
+      "A growing share in the oldest columns",
+      "One customer making up a large share of the total",
+      "Old invoices that reappear with new dates",
+      "Large credit balances",
+      "An aging that does not tie to the balance sheet"
+    ],
+    "feeds": [
+      "[[eligible-receivables|Eligible receivables]] in the [[borrowing-base|borrowing base]]",
+      "[[days-receivable|Days receivable]]",
+      "The collateral section of the credit memo"
+    ],
+    "for": [
+      "line",
+      "acquisition"
+    ],
+    "stage": "application",
+    "module": "m17"
+  },
+  {
+    "id": "payables-aging",
+    "name": "Accounts payable aging",
+    "group": "Business financials",
+    "x": "A list of what the business owes each supplier, sorted by how overdue it is",
+    "who": "The company's accounting system produces it, usually on the same date as the receivables aging.",
+    "why": "Stretched payables are borrowed money that no loan agreement shows. The aging reveals cash pressure before the financial statements do.",
+    "read": [
+      "The total, and the date",
+      "The share past due",
+      "The largest suppliers",
+      "Any tax, payroll or rent items"
+    ],
+    "check": [
+      "Total ties to accounts payable on the balance sheet",
+      "Suppliers that are also customers",
+      "Whether key suppliers are being paid on time",
+      "Past-due amounts owed to tax authorities",
+      "Trend against earlier agings"
+    ],
+    "flags": [
+      "A large share in the oldest columns",
+      "Key suppliers paid late while the line is fully drawn",
+      "Payroll or sales taxes unpaid",
+      "Supplier names missing that the business clearly buys from",
+      "Payables growing faster than purchases"
+    ],
+    "feeds": [
+      "[[days-payable|Days payable]] and the [[cash-cycle|cash conversion cycle]]",
+      "Offsets against eligible receivables",
+      "The early warning comments in the memo"
+    ],
+    "for": [
+      "line",
+      "acquisition"
+    ],
+    "stage": "application",
+    "module": "m17"
+  },
+  {
+    "id": "inventory-listing",
+    "name": "Inventory listing",
+    "group": "Business financials",
+    "x": "A count of what the business holds for sale, by type, quantity, cost and location",
+    "who": "The company, from its inventory system or a physical count. Larger asset-based loans add an outside appraisal.",
+    "why": "Inventory is collateral that must be sold before it becomes cash, and it usually sells for less than its cost. The listing shows what is really there and how fast it moves.",
+    "read": [
+      "Total cost and the date",
+      "Split among raw materials, work in process and finished goods",
+      "Where it is kept",
+      "How old the slow items are"
+    ],
+    "check": [
+      "Total ties to inventory on the balance sheet",
+      "When the last physical count was taken and by whom",
+      "Valuation method: [[fifo-lifo|FIFO, LIFO]] or average cost",
+      "Goods held at outside warehouses or on consignment",
+      "Items that have not moved in a long time"
+    ],
+    "flags": [
+      "Inventory growing while sales are flat",
+      "A large share in work in process or custom goods",
+      "No recent physical count",
+      "Goods stored where the bank's lien may not reach",
+      "The same round total every month"
+    ],
+    "feeds": [
+      "Eligible inventory in the borrowing base",
+      "[[days-inventory|Days inventory]]",
+      "Liquidation value in the collateral analysis"
+    ],
+    "for": [
+      "line",
+      "acquisition",
+      "farm"
+    ],
+    "stage": "application",
+    "module": "m17"
+  },
+  {
+    "id": "debt-schedule",
+    "name": "Debt schedule",
+    "group": "Business financials",
+    "x": "One table of every loan and lease the business has: lender, balance, rate, payment, maturity and collateral",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The columns of a debt schedule",
+      "doc": "Schedule of debt",
+      "sub": "One row per loan, lease or note",
+      "rows": [
+        {
+          "label": "Lender or lessor"
+        },
+        {
+          "label": "Original amount and date"
+        },
+        {
+          "label": "Current balance",
+          "note": "The total must tie to debt on the balance sheet"
+        },
+        {
+          "label": "Interest rate",
+          "note": "Note which loans float"
+        },
+        {
+          "label": "Monthly payment",
+          "note": "Times twelve, this is the debt service used in coverage"
+        },
+        {
+          "label": "Maturity date",
+          "note": "Find balloons that come due during the new loan"
+        },
+        {
+          "label": "Collateral",
+          "note": "Shows which assets are already pledged"
+        },
+        {
+          "label": "Status after closing",
+          "note": "Paid off by the new loan, or staying in place"
+        }
+      ]
+    },
+    "who": "The borrower fills it in, usually on the bank's form. The analyst completes and corrects it from the statements, notes and credit reports.",
+    "why": "Coverage is cash flow divided by [[debt-service|debt service]], and this is where debt service comes from. A missing loan overstates coverage.",
+    "read": [
+      "Total balance against the balance sheet",
+      "Total yearly payments",
+      "Loans maturing soon",
+      "Which lender holds which collateral"
+    ],
+    "check": [
+      "Every loan on the balance sheet appears, and the totals agree",
+      "Leases and owner loans are included",
+      "Payments shown are principal and interest, not interest alone",
+      "Liens found in the UCC search match the lenders listed",
+      "Which debts the new loan will refinance"
+    ],
+    "flags": [
+      "Debt on the balance sheet that is missing from the schedule",
+      "Merchant cash advances or other daily-payment loans",
+      "Several loans maturing in the same year",
+      "A lender listed with no matching UCC filing, or a filing with no matching lender",
+      "Interest expense on the return that the listed debts cannot explain"
+    ],
+    "feeds": [
+      "Existing debt service in the [[dscr|coverage ratio]]",
+      "Sources and uses, where debt is refinanced",
+      "The debt rows of the spread"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "application",
+    "module": "m07"
+  },
+  {
+    "id": "projections",
+    "name": "Financial projections",
+    "group": "Business financials",
+    "x": "The borrower's forecast of sales, costs and cash, with the assumptions behind it",
+    "who": "The borrower, sometimes with an accountant or adviser. The analyst then builds the bank's own, more cautious version.",
+    "why": "When a business is new, changing hands or growing into a new loan, history alone cannot show repayment. [[projections|Projections]] show whether the plan works and what it depends on.",
+    "read": [
+      "The assumptions page first",
+      "Sales growth against recent years",
+      "Margins against history",
+      "Month-by-month cash in the first year",
+      "Coverage in each projected year"
+    ],
+    "check": [
+      "Every assumption is written down and has support",
+      "Projected margins are close to what the business has actually achieved",
+      "The new loan payment, owner pay and taxes are included",
+      "Working capital needs grow with sales",
+      "A downside case exists: lower sales, lower margin, higher rate"
+    ],
+    "flags": [
+      "Sales growth with no named source",
+      "Margins better than the business has ever earned",
+      "No owner salary",
+      "A balance sheet that does not balance, or no balance sheet at all",
+      "Coverage that passes only in the best case"
+    ],
+    "feeds": [
+      "Projected coverage; SBA rules require 1.15 within two years of funding on projection-based loans",
+      "[[breakeven|Breakeven]] sales",
+      "The [[stress-test|stress test]]",
+      "Covenant levels"
+    ],
+    "for": [
+      "acquisition",
+      "construction",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "application",
+    "module": "m09"
+  },
+  {
+    "id": "wip-schedule",
+    "name": "Work in progress schedule",
+    "group": "Business financials",
+    "x": "A contractor's job-by-job table of contract price, cost, billings and profit on work under way",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The columns of a work in progress schedule",
+      "doc": "Work in progress schedule",
+      "sub": "One row per open job",
+      "cap": "Needed only when the borrower is a contractor",
+      "rows": [
+        {
+          "label": "Contract price, with change orders"
+        },
+        {
+          "label": "Estimated total cost"
+        },
+        {
+          "label": "Estimated gross profit",
+          "note": "Compare with profit on finished jobs; hopeful estimates fade as jobs close"
+        },
+        {
+          "label": "Cost to date"
+        },
+        {
+          "label": "Percent complete",
+          "note": "Cost to date divided by estimated total cost"
+        },
+        {
+          "label": "Revenue earned",
+          "note": "Contract price times percent complete"
+        },
+        {
+          "label": "Billed to date"
+        },
+        {
+          "label": "Underbilling",
+          "note": "Earned more than billed. Large or old underbillings can be losses not yet admitted"
+        },
+        {
+          "label": "Overbilling",
+          "note": "Billed more than earned. Cash received early that later work must pay for"
+        },
+        {
+          "label": "Backlog",
+          "note": "Contract price not yet earned"
+        }
+      ]
+    },
+    "who": "The contractor's accounting staff, job by job. Year-end versions are usually attached to reviewed or audited statements.",
+    "why": "A contractor's income statement is built from estimates of unfinished jobs. The [[wip-schedule|work in progress schedule]] shows those estimates, so the analyst can see which jobs make the profit and which hide a loss.",
+    "read": [
+      "Total underbillings against total overbillings",
+      "Estimated gross profit on each job",
+      "The largest jobs",
+      "Jobs nearly complete"
+    ],
+    "check": [
+      "Totals tie to the balance sheet: underbillings as an asset, overbillings as a liability",
+      "Profit on open jobs is in line with the completed jobs schedule",
+      "Compare this schedule with the last one: has estimated profit on the same job fallen",
+      "Jobs that are far along in cost but little billed",
+      "Backlog is enough for the year ahead"
+    ],
+    "flags": [
+      "Profit fade: the same job shows a lower margin each time",
+      "Underbillings large against working capital",
+      "One job making up most of backlog",
+      "Heavy overbillings with little cash on hand",
+      "Jobs much larger than the contractor has finished before"
+    ],
+    "feeds": [
+      "Adjusted working capital for a contractor",
+      "Quality of the receivables and of reported profit",
+      "The backlog and job-risk comments in the memo"
+    ],
+    "for": [
+      "business",
+      "line"
+    ],
+    "stage": "application",
+    "module": "m21"
+  },
+  {
+    "id": "form-1120s",
+    "name": "Form 1120-S: S corporation return",
+    "group": "Tax returns",
+    "x": "The yearly income tax return of an S corporation, whose profit is taxed to its owners",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Form 1120-S, page 1: the lines an underwriter uses",
+      "doc": "Form 1120-S",
+      "sub": "U.S. Income Tax Return for an S Corporation, page 1, tax year 2025",
+      "cap": "A new line 19 was added in tax year 2023, so every line after it moved down by one. Check the year printed on the form",
+      "rows": [
+        {
+          "sec": "Income"
+        },
+        {
+          "line": "1a",
+          "label": "Gross receipts or sales"
+        },
+        {
+          "line": "1c",
+          "label": "Balance",
+          "note": "Net sales: the revenue row of the spread"
+        },
+        {
+          "line": "2",
+          "label": "Cost of goods sold (attach Form 1125-A)",
+          "note": "Detail is on Form 1125-A; depreciation can sit inside it"
+        },
+        {
+          "line": "3",
+          "label": "Gross profit"
+        },
+        {
+          "line": "6",
+          "label": "Total income (loss)"
+        },
+        {
+          "sec": "Deductions"
+        },
+        {
+          "line": "7",
+          "label": "Compensation of officers",
+          "note": "Owner pay. Form 1125-E gives the detail when receipts are $500,000 or more"
+        },
+        {
+          "line": "8",
+          "label": "Salaries and wages (less employment credits)"
+        },
+        {
+          "line": "11",
+          "label": "Rents",
+          "note": "Check for rent paid to a company the owners also own"
+        },
+        {
+          "line": "13",
+          "label": "Interest",
+          "note": "Add back, then count actual debt service"
+        },
+        {
+          "line": "14",
+          "label": "Depreciation from Form 4562",
+          "note": "Non-cash: add back"
+        },
+        {
+          "line": "20",
+          "label": "Other deductions (attach statement)",
+          "note": "Read the statement: amortization and one-time costs sit here. Line 19 before tax year 2023"
+        },
+        {
+          "line": "21",
+          "label": "Total deductions",
+          "note": "Line 20 before tax year 2023"
+        },
+        {
+          "line": "22",
+          "label": "Ordinary business income (loss)",
+          "note": "Starting point for cash flow. Line 21 before tax year 2023"
+        }
+      ]
+    },
+    "who": "The company's tax preparer files it with the IRS each year. The bank asks for complete copies with all schedules and statements, usually for the last several years.",
+    "why": "For most small companies it is the most dependable set of numbers available. One document gives income, the owners' pay, a balance sheet and the cash paid out to owners.",
+    "read": [
+      "Line 1c, net receipts, and line 22, ordinary business income",
+      "Line 7, compensation of officers",
+      "Lines 13 and 14, interest and depreciation",
+      "The statement behind line 20, other deductions",
+      "Schedule K, line 16d, distributions"
+    ],
+    "check": [
+      "The tax year: lines 20, 21 and 22 were 19, 20 and 21 before tax year 2023",
+      "Every schedule and statement is attached, including Form 1125-A, Form 4562 and each K-1",
+      "[[schedule-l|Schedule L]] balances, and line 1c agrees with the company's own statements",
+      "Whether the return is on the cash or accrual method",
+      "The return matches the IRS [[tax-transcript|transcript]]"
+    ],
+    "flags": [
+      "Officer pay near zero in a profitable company",
+      "Distributions larger than income",
+      "Large other deductions with no statement",
+      "Rent paid to an entity the owners control",
+      "An amended return, or a copy marked as a draft"
+    ],
+    "feeds": [
+      "Income rows of the [[spread|spread]]",
+      "[[ebitda|EBITDA]]: line 22 plus interest, depreciation and amortization",
+      "[[officer-compensation|Officer compensation]] for the global cash flow",
+      "Box 1 of each owner's K-1"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "sba"
+    ],
+    "stage": "application",
+    "module": "m10"
+  },
+  {
+    "id": "form-1065",
+    "name": "Form 1065: partnership return",
+    "group": "Tax returns",
+    "x": "The yearly return of a partnership, or of an LLC taxed as one, with profit passed through to the partners",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Form 1065, page 1: the lines an underwriter uses",
+      "doc": "Form 1065",
+      "sub": "U.S. Return of Partnership Income, page 1, tax year 2025",
+      "cap": "A new line 20 was added in tax year 2023, so the last three lines moved down by one",
+      "rows": [
+        {
+          "sec": "Income"
+        },
+        {
+          "line": "1a",
+          "label": "Gross receipts or sales"
+        },
+        {
+          "line": "1c",
+          "label": "Balance",
+          "note": "Net sales"
+        },
+        {
+          "line": "2",
+          "label": "Cost of goods sold (attach Form 1125-A)"
+        },
+        {
+          "line": "3",
+          "label": "Gross profit"
+        },
+        {
+          "line": "8",
+          "label": "Total income (loss)"
+        },
+        {
+          "sec": "Deductions"
+        },
+        {
+          "line": "9",
+          "label": "Salaries and wages (other than to partners)"
+        },
+        {
+          "line": "10",
+          "label": "Guaranteed payments to partners",
+          "note": "Pay to the owners for work or capital. An expense here, cash income to the partner"
+        },
+        {
+          "line": "13",
+          "label": "Rent",
+          "note": "Check for rent paid to a related company"
+        },
+        {
+          "line": "15",
+          "label": "Interest",
+          "note": "Add back, then count actual debt service"
+        },
+        {
+          "line": "16c",
+          "label": "Depreciation, net of amounts reported elsewhere",
+          "note": "Non-cash: add back. Line 16a is the gross figure"
+        },
+        {
+          "line": "21",
+          "label": "Other deductions (attach statement)",
+          "note": "Read the statement. Line 20 before tax year 2023"
+        },
+        {
+          "line": "22",
+          "label": "Total deductions",
+          "note": "Line 21 before tax year 2023"
+        },
+        {
+          "line": "23",
+          "label": "Ordinary business income (loss)",
+          "note": "Starting point for cash flow. Line 22 before tax year 2023"
+        }
+      ]
+    },
+    "who": "The partnership's tax preparer. The partnership pays no income tax itself; each partner receives a K-1 and reports a share.",
+    "why": "It is the main financial record for LLCs and partnerships, including most companies formed to hold real estate. It shows income, what the partners were paid and how capital changed.",
+    "read": [
+      "Line 1c, net receipts, and line 23, ordinary business income",
+      "Line 10, [[guaranteed-payments|guaranteed payments]] to partners",
+      "Lines 15 and 16c, interest and depreciation",
+      "Item L on each K-1: the partner's capital account",
+      "[[form-8825|Form 8825]], if the partnership owns rental property"
+    ],
+    "check": [
+      "The tax year: lines 21, 22 and 23 were 20, 21 and 22 before tax year 2023",
+      "Guaranteed payments are counted once: an expense here and income to the partner",
+      "Partners' percentages add to 100% and match the operating agreement",
+      "A small partnership may leave Schedules L, M-1 and M-2 blank: receipts under $250,000 and assets under $1 million",
+      "Every K-1 is attached"
+    ],
+    "flags": [
+      "Distributions well above income year after year",
+      "Negative capital accounts",
+      "A partner who takes distributions but does not guarantee",
+      "Recourse debt on the K-1s that is missing from the debt schedule"
+    ],
+    "feeds": [
+      "Income rows of the spread",
+      "Each partner's cash flow, through the K-1",
+      "Net operating income of a property-owning entity, with Form 8825"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "sba"
+    ],
+    "stage": "application",
+    "module": "m10"
+  },
+  {
+    "id": "form-1120",
+    "name": "Form 1120: C corporation return",
+    "group": "Tax returns",
+    "x": "The yearly return of a C corporation, which pays its own income tax",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Form 1120, page 1: the lines an underwriter uses",
+      "doc": "Form 1120",
+      "sub": "U.S. Corporation Income Tax Return, page 1, tax year 2025",
+      "rows": [
+        {
+          "sec": "Income"
+        },
+        {
+          "line": "1a",
+          "label": "Gross receipts or sales"
+        },
+        {
+          "line": "1c",
+          "label": "Balance",
+          "note": "Net sales"
+        },
+        {
+          "line": "2",
+          "label": "Cost of goods sold (attach Form 1125-A)"
+        },
+        {
+          "line": "3",
+          "label": "Gross profit"
+        },
+        {
+          "line": "11",
+          "label": "Total income"
+        },
+        {
+          "sec": "Deductions"
+        },
+        {
+          "line": "12",
+          "label": "Compensation of officers",
+          "note": "The main way owners of a C corporation take money out"
+        },
+        {
+          "line": "13",
+          "label": "Salaries and wages (less employment credits)"
+        },
+        {
+          "line": "16",
+          "label": "Rents"
+        },
+        {
+          "line": "18",
+          "label": "Interest",
+          "note": "Add back, then count actual debt service"
+        },
+        {
+          "line": "20",
+          "label": "Depreciation from Form 4562",
+          "note": "Non-cash: add back"
+        },
+        {
+          "line": "27",
+          "label": "Total deductions"
+        },
+        {
+          "sec": "Tax"
+        },
+        {
+          "line": "28",
+          "label": "Taxable income before net operating loss deduction and special deductions",
+          "note": "The closest line to pre-tax profit"
+        },
+        {
+          "line": "30",
+          "label": "Taxable income"
+        },
+        {
+          "line": "31",
+          "label": "Total tax (Schedule J, line 12)",
+          "note": "Cash paid by the company: subtract it in cash flow"
+        }
+      ]
+    },
+    "who": "The corporation's tax preparer. Unlike a pass-through entity, the corporation itself owes the tax shown.",
+    "why": "It gives the income, deductions and tax of a company that is taxed on its own. Owners are paid through salary and dividends, so their personal returns show wages and not a share of profit.",
+    "read": [
+      "Line 1c, net receipts, and line 28, taxable income before the net operating loss deduction",
+      "Line 12, compensation of officers",
+      "Lines 18 and 20, interest and depreciation",
+      "Line 31, total tax",
+      "Dividends paid, from the equity reconciliation at the back of the return"
+    ],
+    "check": [
+      "Tax is paid by the corporation, so subtract line 31 in cash flow",
+      "Officer pay across years, since owners can raise it to hold taxable income down",
+      "A loss carried from earlier years lowers tax but is not cash income",
+      "The return agrees with the company statements, or the difference is explained"
+    ],
+    "flags": [
+      "Taxable income held near zero by large officer bonuses",
+      "Loans to shareholders in place of dividends",
+      "Losses several years running",
+      "Total tax that looks wrong for the income shown"
+    ],
+    "feeds": [
+      "Income rows of the spread",
+      "Cash flow after tax",
+      "Wages on the owner's Form 1040, line 1a"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "sba"
+    ],
+    "stage": "application",
+    "module": "m10"
+  },
+  {
+    "id": "form-8825",
+    "name": "Form 8825: rental real estate of an entity",
+    "group": "Tax returns",
+    "x": "The schedule where a partnership or S corporation reports each rental property's rents and expenses",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Form 8825: one column for each property",
+      "doc": "Form 8825",
+      "sub": "Rental Real Estate Income and Expenses of a Partnership or an S Corporation, December 2025 revision",
+      "cap": "The December 2025 revision applies to tax years beginning in 2025. Returns for 2018 to 2024 use the older numbers",
+      "rows": [
+        {
+          "line": "2a",
+          "label": "Gross rents",
+          "note": "Compare with the rent roll. Line 2 on the 2018 to 2024 form"
+        },
+        {
+          "line": "2c",
+          "label": "Total rental real estate income for each property"
+        },
+        {
+          "line": "7",
+          "label": "Insurance"
+        },
+        {
+          "line": "8",
+          "label": "Interest",
+          "note": "Add back. Line 9 on the older form"
+        },
+        {
+          "line": "10",
+          "label": "Real estate taxes",
+          "note": "Line 11 on the older form"
+        },
+        {
+          "line": "11",
+          "label": "Repairs",
+          "note": "Line 10 on the older form"
+        },
+        {
+          "line": "14",
+          "label": "Depreciation",
+          "note": "Non-cash: add back"
+        },
+        {
+          "line": "17",
+          "label": "Other deductions (attach Schedule A (Form 8825))",
+          "note": "Line 15 on the older form"
+        },
+        {
+          "line": "18",
+          "label": "Total rental real estate expenses for each property",
+          "note": "Line 16 on the older form"
+        },
+        {
+          "line": "19",
+          "label": "Income or (loss) from each rental real estate property",
+          "note": "Add back lines 8 and 14 to approach net operating income. Line 17 on the older form"
+        },
+        {
+          "line": "23",
+          "label": "Net rental real estate income (loss)",
+          "note": "Flows to Schedule K, line 2, then K-1 box 2. Line 21 on the older form"
+        }
+      ]
+    },
+    "who": "The entity's tax preparer, as an attachment to Form 1065 or Form 1120-S.",
+    "why": "It is the tax-return version of a property operating statement, with one column for each property. From it the analyst can rebuild [[noi|net operating income]] building by building.",
+    "read": [
+      "Which revision of the form it is",
+      "Line 2a, gross rents, for each property",
+      "Lines 8 and 14, interest and depreciation",
+      "Line 19, income or loss for each property",
+      "Line 23, net rental real estate income"
+    ],
+    "check": [
+      "Add back interest and depreciation to line 19 to approach net operating income",
+      "Add a management fee and reserves if the return shows none",
+      "Rents agree with the rent roll and leases",
+      "The property list matches the schedule of real estate owned",
+      "Line 23 flows to Schedule K, line 2, then to K-1 box 2"
+    ],
+    "flags": [
+      "Rent from a related operating company set above or below market",
+      "Repairs that are really improvements, or the reverse",
+      "A property on the personal financial statement that is missing here",
+      "Rents well below the rent roll"
+    ],
+    "feeds": [
+      "Property rows of the spread",
+      "Net operating income by property",
+      "Global cash flow for the property-owning entity"
+    ],
+    "for": [
+      "cre-owner",
+      "cre-investor"
+    ],
+    "stage": "application",
+    "module": "m10"
+  },
+  {
+    "id": "form-4562",
+    "name": "Form 4562: depreciation and amortization",
+    "group": "Tax returns",
+    "x": "The form that shows how much depreciation and amortization a return claims, and by which method",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Form 4562: four numbers and a total",
+      "doc": "Form 4562",
+      "sub": "Depreciation and Amortization, tax year 2025",
+      "rows": [
+        {
+          "sec": "Part I"
+        },
+        {
+          "line": "12",
+          "label": "Section 179 expense deduction",
+          "note": "A full write-off in the year of purchase. Partnerships and S corporations pass it to the owners"
+        },
+        {
+          "sec": "Part II"
+        },
+        {
+          "line": "14",
+          "label": "Special depreciation allowance for qualified property",
+          "note": "Bonus depreciation: also a one-year write-off"
+        },
+        {
+          "sec": "Part III"
+        },
+        {
+          "line": "17",
+          "label": "MACRS deductions for assets placed in service in earlier tax years",
+          "note": "The recurring part"
+        },
+        {
+          "line": "19a to 19j",
+          "label": "Assets placed in service this year, by class",
+          "note": "Nonresidential real property moved from 19i to 19j in tax year 2025"
+        },
+        {
+          "sec": "Part IV"
+        },
+        {
+          "line": "22",
+          "label": "Total",
+          "note": "Ties to depreciation on the return. Excludes Section 179 for partnerships and S corporations"
+        },
+        {
+          "sec": "Part VI"
+        },
+        {
+          "line": "42",
+          "label": "Amortization of costs that begin this year"
+        },
+        {
+          "line": "43",
+          "label": "Amortization of costs that began before this year"
+        },
+        {
+          "line": "44",
+          "label": "Total",
+          "note": "Amortization: add back with depreciation"
+        }
+      ]
+    },
+    "who": "The tax preparer, attached to any business return or schedule that claims depreciation on assets newly placed in service.",
+    "why": "[[depreciation|Depreciation]] lowers taxable income without using cash, so lenders add it back. This form shows how much there is, whether a one-time write-off distorted the year and how much new equipment was bought.",
+    "read": [
+      "Part I, line 12: [[section-179|Section 179]] expense",
+      "Part II, line 14: [[bonus-depreciation|bonus depreciation]]",
+      "Part III, line 17: regular depreciation on older assets",
+      "Part IV, line 22: the total",
+      "Part VI, line 44: amortization"
+    ],
+    "check": [
+      "Line 22 agrees with depreciation on the return, including any inside cost of goods sold",
+      "Partnerships and S corporations leave Section 179 out of line 22; it passes to the owners on the K-1",
+      "For tax year 2025 the Section 179 limit is $2,500,000, and bonus depreciation is 100% for property acquired after January 19, 2025",
+      "The cost of new assets fits the debt taken on or the cash spent",
+      "A large one-year deduction is not mistaken for a recurring one"
+    ],
+    "flags": [
+      "A Section 179 or bonus deduction that turns a profit into a loss",
+      "New assets with no matching loan or cash outlay",
+      "Depreciation falling every year: little is being replaced",
+      "Depreciation on the return that this form does not explain"
+    ],
+    "feeds": [
+      "The depreciation and amortization [[add-back|add-back]]",
+      "[[capex|Capital spending]] for the year",
+      "The comparison of book and tax depreciation"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "sba",
+      "farm"
+    ],
+    "stage": "application",
+    "module": "m10"
+  },
+  {
+    "id": "k1-1120s",
+    "name": "Schedule K-1 (Form 1120-S)",
+    "group": "Tax returns",
+    "x": "Each shareholder's share of an S corporation's income, deductions and distributions for the year",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Schedule K-1 from an S corporation: profit share against cash",
+      "doc": "Schedule K-1 (Form 1120-S)",
+      "sub": "One per shareholder, tax year 2025",
+      "cap": "The codes are printed only in the K-1 instructions, so read the statement attached to box 16",
+      "rows": [
+        {
+          "line": "Box 1",
+          "label": "Ordinary business income (loss)",
+          "note": "The owner's share of profit, taxed whether or not it was paid out. Not cash"
+        },
+        {
+          "line": "Box 2",
+          "label": "Net rental real estate income (loss)"
+        },
+        {
+          "line": "Box 4",
+          "label": "Interest income"
+        },
+        {
+          "line": "Box 5a",
+          "label": "Ordinary dividends"
+        },
+        {
+          "line": "Box 11",
+          "label": "Section 179 deduction",
+          "note": "Depreciation passed through to the owner"
+        },
+        {
+          "line": "Box 16, code D",
+          "label": "Items affecting shareholder basis: distributions",
+          "note": "The cash the owner received. Use this in personal cash flow"
+        },
+        {
+          "line": "Box 16, code E",
+          "label": "Repayment of loans from shareholders",
+          "note": "Cash to the owner that is not income"
+        },
+        {
+          "line": "Item I",
+          "label": "Loans from shareholder: beginning and end of tax year",
+          "note": "Shows whether the owner lent money in or was repaid"
+        }
+      ]
+    },
+    "who": "The corporation's tax preparer makes one for each shareholder. The owner reports it on Schedule E of the personal return.",
+    "why": "It separates what the owner was taxed on from what the owner was paid. Box 1 is a share of profit, and only box 16 code D is cash.",
+    "read": [
+      "The ownership percentage at the top",
+      "Box 1, ordinary business income",
+      "Box 16, code D, distributions",
+      "Item I, loans from the shareholder",
+      "Box 11, Section 179 deduction"
+    ],
+    "check": [
+      "Use [[distributions|distributions]], not box 1, as the owner's cash from the company",
+      "Or count the company's cash flow at the owner's share, but never both: that is [[double-counting|double counting]]",
+      "All the K-1s together add up to Schedule K",
+      "Ownership matches the entity documents",
+      "Distributions agree with Schedule K, line 16d"
+    ],
+    "flags": [
+      "Box 1 income with no distributions, when the owner needs cash to live on and pay tax",
+      "Distributions far above income",
+      "Loans from the shareholder being repaid ahead of the bank",
+      "A K-1 from an entity the owner did not list"
+    ],
+    "feeds": [
+      "Schedule E, page 2, of the owner's Form 1040",
+      "The owner's personal cash flow",
+      "[[global-cash-flow|Global cash flow]]"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "sba"
+    ],
+    "stage": "application",
+    "module": "m10"
+  },
+  {
+    "id": "k1-1065",
+    "name": "Schedule K-1 (Form 1065)",
+    "group": "Tax returns",
+    "x": "Each partner's share of a partnership's income, payments, liabilities and capital for the year",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Schedule K-1 from a partnership: what was earned, paid and owed",
+      "doc": "Schedule K-1 (Form 1065)",
+      "sub": "One per partner, tax year 2025",
+      "cap": "Code D in box 19, added in tax year 2025, is a deemed distribution from a drop in the partner's share of liabilities. It is not cash",
+      "rows": [
+        {
+          "line": "Box 1",
+          "label": "Ordinary business income (loss)",
+          "note": "Share of profit. Not cash"
+        },
+        {
+          "line": "Box 2",
+          "label": "Net rental real estate income (loss)"
+        },
+        {
+          "line": "Box 4a",
+          "label": "Guaranteed payments for services"
+        },
+        {
+          "line": "Box 4b",
+          "label": "Guaranteed payments for capital"
+        },
+        {
+          "line": "Box 4c",
+          "label": "Total guaranteed payments",
+          "note": "Cash paid to the partner"
+        },
+        {
+          "line": "Box 5",
+          "label": "Interest income"
+        },
+        {
+          "line": "Box 19, code A",
+          "label": "Distributions: cash and marketable securities",
+          "note": "Cash the partner received"
+        },
+        {
+          "line": "Item K1",
+          "label": "Partner's share of liabilities: nonrecourse, qualified nonrecourse financing, recourse",
+          "note": "Recourse debt points to a guaranty. Item K before the form changed"
+        },
+        {
+          "line": "Item L",
+          "label": "Partner's capital account analysis",
+          "note": "Beginning, contributed, net income, withdrawals and distributions, ending"
+        }
+      ]
+    },
+    "who": "The partnership's tax preparer makes one for each partner. The partner reports it on Schedule E of the personal return.",
+    "why": "It shows what a partner earned on paper, what cash came out and how much of the partnership's debt is the partner's to bear.",
+    "read": [
+      "The partner's share of profit, loss and capital at the top",
+      "Box 1, ordinary business income",
+      "Box 4c, total guaranteed payments",
+      "Box 19, code A, cash distributions",
+      "Item K1, share of liabilities, and item L, capital account"
+    ],
+    "check": [
+      "Guaranteed payments and code A distributions are cash to the partner; box 1 is not",
+      "In item L, compare withdrawals and distributions with current year net income",
+      "Recourse liabilities in item K1 against the guaranties on the personal financial statement",
+      "Small partnerships may leave item L blank",
+      "All partners' shares add to 100%"
+    ],
+    "flags": [
+      "A negative ending capital account",
+      "Distributions above income for several years",
+      "A large recourse share that is not on the personal financial statement",
+      "Code D treated as if it were cash received"
+    ],
+    "feeds": [
+      "Schedule E, page 2, of the partner's Form 1040",
+      "Personal cash flow: guaranteed payments plus cash distributions",
+      "[[contingent-liability|Contingent liabilities]] in the guarantor analysis"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "sba"
+    ],
+    "stage": "application",
+    "module": "m10"
+  },
+  {
+    "id": "schedule-l",
+    "name": "Schedule L: balance sheet per books",
+    "group": "Tax returns",
+    "x": "The balance sheet inside a business tax return, at the start and the end of the tax year",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Schedule L of Form 1120-S, line by line",
+      "doc": "Schedule L (Form 1120-S)",
+      "sub": "Balance Sheets per Books, beginning and end of tax year, tax year 2025",
+      "cap": "Forms 1065 and 1120 carry the same schedule with their own line numbers",
+      "rows": [
+        {
+          "sec": "Assets"
+        },
+        {
+          "line": "1",
+          "label": "Cash"
+        },
+        {
+          "line": "2a",
+          "label": "Trade notes and accounts receivable",
+          "note": "Blank on a cash-basis return: ask for the real figure"
+        },
+        {
+          "line": "2b",
+          "label": "Less allowance for bad debts"
+        },
+        {
+          "line": "3",
+          "label": "Inventories"
+        },
+        {
+          "line": "7",
+          "label": "Loans to shareholders",
+          "note": "Money the owners took out as a loan. Often subtracted from net worth"
+        },
+        {
+          "line": "10a",
+          "label": "Buildings and other depreciable assets"
+        },
+        {
+          "line": "10b",
+          "label": "Less accumulated depreciation"
+        },
+        {
+          "line": "12",
+          "label": "Land (net of any amortization)"
+        },
+        {
+          "line": "13a",
+          "label": "Intangible assets (amortizable only)",
+          "note": "Subtract, net of 13b, for tangible net worth"
+        },
+        {
+          "line": "15",
+          "label": "Total assets"
+        },
+        {
+          "sec": "Liabilities and equity"
+        },
+        {
+          "line": "16",
+          "label": "Accounts payable"
+        },
+        {
+          "line": "17",
+          "label": "Mortgages, notes, bonds payable in less than 1 year",
+          "note": "Line of credit and current maturities, often mixed together"
+        },
+        {
+          "line": "19",
+          "label": "Loans from shareholders",
+          "note": "Equity only if subordinated"
+        },
+        {
+          "line": "20",
+          "label": "Mortgages, notes, bonds payable in 1 year or more"
+        },
+        {
+          "line": "22",
+          "label": "Capital stock"
+        },
+        {
+          "line": "24",
+          "label": "Retained earnings",
+          "note": "Should move with Schedule M-2"
+        },
+        {
+          "line": "27",
+          "label": "Total liabilities and shareholders' equity",
+          "note": "Must equal line 15"
+        }
+      ]
+    },
+    "who": "The tax preparer, from the company's books. It is part of Forms 1120-S, 1065 and 1120.",
+    "why": "It is often the only balance sheet a small business has. It gives beginning and ending columns, which is enough to build a cash flow.",
+    "read": [
+      "Line 15, total assets, and line 27, total liabilities and equity",
+      "Lines 2a and 3, receivables and inventories",
+      "Line 7, loans to shareholders",
+      "Lines 17 and 20, debt due within and beyond one year",
+      "Line 19, loans from shareholders, and line 24, retained earnings"
+    ],
+    "check": [
+      "Beginning balances equal last year's ending balances",
+      "A cash-basis return shows no receivables or payables, so ask for them",
+      "Line 17 may hold the line of credit and current maturities together",
+      "An S corporation with receipts and assets both under $250,000 may leave it blank",
+      "A partnership may leave it blank with receipts under $250,000 and assets under $1 million"
+    ],
+    "flags": [
+      "Blank when the company is too large to qualify",
+      "Loans to shareholders growing each year",
+      "Line 17 near zero when the company has a line of credit",
+      "Totals that do not balance",
+      "Large other assets or liabilities with no statement"
+    ],
+    "feeds": [
+      "Balance sheet rows of the spread",
+      "[[tangible-net-worth|Tangible net worth]] and leverage",
+      "The [[uca-cash-flow|UCA cash flow]]"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "sba"
+    ],
+    "stage": "application",
+    "module": "m10"
+  },
+  {
+    "id": "schedule-m1",
+    "name": "Schedule M-1: book income to tax income",
+    "group": "Tax returns",
+    "x": "A short reconciliation of profit on the company's books to income on the tax return",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Schedule M-1 of Form 1120-S: two ends and what lies between",
+      "doc": "Schedule M-1 (Form 1120-S)",
+      "sub": "Reconciliation of Income (Loss) per Books With Income (Loss) per Return, tax year 2025",
+      "rows": [
+        {
+          "line": "1",
+          "label": "Net income (loss) per books",
+          "note": "What the company's own income statement shows"
+        },
+        {
+          "label": "Additions",
+          "note": "Expenses on the books that the return does not deduct, such as part of meals"
+        },
+        {
+          "label": "Subtractions",
+          "note": "Deductions on the return that are not on the books, such as extra tax depreciation, and income that is not taxed"
+        },
+        {
+          "line": "8",
+          "label": "Income (loss) (Schedule K, line 18)",
+          "note": "The tax return's figure"
+        }
+      ]
+    },
+    "who": "The tax preparer, as part of the business return.",
+    "why": "Book profit and taxable income differ for ordinary reasons. This schedule lists them, which lets the analyst tie the return to the financial statements for the same year.",
+    "read": [
+      "Line 1, net income per books",
+      "Line 8, income per the return",
+      "The largest items in between"
+    ],
+    "check": [
+      "Line 1 agrees with the company's own income statement",
+      "The differences are ordinary: depreciation, meals, fines, tax-exempt income",
+      "On Form 1120-S, line 8 ties to Schedule K, line 18",
+      "Small filers may leave it blank under the same tests as Schedule L"
+    ],
+    "flags": [
+      "Book income far above tax income with no clear reason",
+      "Line 1 that does not match the statements given to the bank",
+      "Large unexplained other items",
+      "Blank when the return is too large to qualify"
+    ],
+    "feeds": [
+      "The check that returns and statements describe the same year",
+      "Non-deductible expenses that still used cash",
+      "Notes on the spread about book and tax differences"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "sba"
+    ],
+    "stage": "application",
+    "module": "m10"
+  },
+  {
+    "id": "schedule-m2",
+    "name": "Schedule M-2: the equity roll-forward",
+    "group": "Tax returns",
+    "x": "How the owners' accumulated earnings moved during the year: income in, distributions out",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Schedule M-2 of Form 1120-S: where the profit went",
+      "doc": "Schedule M-2 (Form 1120-S)",
+      "sub": "Column (a), accumulated adjustments account, tax year 2025",
+      "rows": [
+        {
+          "line": "(a)",
+          "label": "Accumulated adjustments account",
+          "note": "The column to read: taxed earnings not yet paid out"
+        },
+        {
+          "label": "Balance at beginning of tax year",
+          "note": "Should equal last year's line 8"
+        },
+        {
+          "label": "Income and other additions"
+        },
+        {
+          "label": "Losses and other reductions"
+        },
+        {
+          "line": "7",
+          "label": "Distributions",
+          "note": "Paid to shareholders during the year"
+        },
+        {
+          "line": "8",
+          "label": "Balance at end of tax year",
+          "note": "Carries to next year"
+        }
+      ]
+    },
+    "who": "The tax preparer, as part of the business return.",
+    "why": "It is the tax return's own answer to where the profit went. Beginning balance plus income less distributions should equal the ending balance.",
+    "read": [
+      "Line 7, distributions",
+      "Line 8, balance at end of tax year",
+      "The beginning balance against last year's ending balance"
+    ],
+    "check": [
+      "Line 7 agrees with Schedule K, line 16d, and with the K-1s",
+      "Distributions against net income for the year",
+      "On Form 1120-S this schedule is required even when Schedules L and M-1 are not",
+      "On Form 1065 the schedule tracks the partners' capital accounts"
+    ],
+    "flags": [
+      "Distributions above income, shrinking the balance every year",
+      "A negative ending balance",
+      "A beginning balance that does not match last year",
+      "Distributions here that the owners' returns do not reflect"
+    ],
+    "feeds": [
+      "Distributions in the cash flow",
+      "The reconciliation of net worth",
+      "The owner's personal cash flow"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "sba"
+    ],
+    "stage": "application",
+    "module": "m10"
+  },
+  {
+    "id": "form-1040",
+    "name": "Form 1040: individual return",
+    "group": "Tax returns",
+    "x": "A person's yearly income tax return, the starting point for any guarantor's cash flow",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Form 1040 and Schedule 1: where personal income shows up",
+      "doc": "Form 1040",
+      "sub": "U.S. Individual Income Tax Return, tax year 2025",
+      "rows": [
+        {
+          "line": "1a",
+          "label": "Total amount from Form(s) W-2, box 1",
+          "note": "Wages, including pay from the owner's own company"
+        },
+        {
+          "line": "2b",
+          "label": "Taxable interest"
+        },
+        {
+          "line": "3b",
+          "label": "Ordinary dividends"
+        },
+        {
+          "line": "7a",
+          "label": "Capital gain or (loss)",
+          "note": "Usually one-time: do not count it as recurring. Line 7 before tax year 2025"
+        },
+        {
+          "line": "8",
+          "label": "Additional income from Schedule 1, line 10",
+          "note": "Business, rental, farm and K-1 income arrive here"
+        },
+        {
+          "line": "9",
+          "label": "This is your total income"
+        },
+        {
+          "line": "11a",
+          "label": "This is your adjusted gross income",
+          "note": "Repeated as 11b on page 2. Line 11 before tax year 2025"
+        },
+        {
+          "line": "15",
+          "label": "This is your taxable income"
+        },
+        {
+          "line": "24",
+          "label": "This is your total tax",
+          "note": "Cash out: subtract it in personal cash flow"
+        },
+        {
+          "sec": "Schedule 1"
+        },
+        {
+          "line": "3",
+          "label": "Business income or (loss). Attach Schedule C"
+        },
+        {
+          "line": "5",
+          "label": "Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E",
+          "note": "Replace with cash: rents less cash costs, and K-1 distributions"
+        },
+        {
+          "line": "6",
+          "label": "Farm income or (loss). Attach Schedule F"
+        },
+        {
+          "line": "10",
+          "label": "This is your additional income",
+          "note": "Carries to Form 1040, line 8"
+        }
+      ]
+    },
+    "who": "The individual or a tax preparer. The bank asks each guarantor for complete returns with every schedule, usually for the last several years.",
+    "why": "It shows every source of personal income in one place and points to the schedule behind each. Personal cash flow, [[dti|debt to income]] and [[global-cash-flow|global cash flow]] all start here.",
+    "read": [
+      "Line 1a, wages",
+      "Line 8, and Schedule 1 behind it",
+      "Line 11a, [[agi|adjusted gross income]]",
+      "Line 24, total tax",
+      "Which schedules are attached: C, E, F"
+    ],
+    "check": [
+      "The tax year: capital gain is line 7a and adjusted gross income line 11a from tax year 2025; older returns use 7 and 11",
+      "Wages from the borrower company are not counted again in the business cash flow",
+      "One-time income is removed: capital gains, retirement withdrawals",
+      "Every schedule and K-1 is attached",
+      "The return matches the IRS transcript"
+    ],
+    "flags": [
+      "Adjusted gross income that swings widely from year to year",
+      "Income made up mostly of capital gains",
+      "An entity on Schedule E that is missing from the personal financial statement",
+      "A return that is unsigned, marked as a draft or missing pages",
+      "Signs of unpaid tax, such as an IRS payment plan"
+    ],
+    "feeds": [
+      "Personal cash flow",
+      "Global cash flow",
+      "Debt to income, for consumer loans",
+      "The guarantor section of the spread"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "consumer",
+      "farm"
+    ],
+    "stage": "application",
+    "module": "m11"
+  },
+  {
+    "id": "schedule-c",
+    "name": "Schedule C: sole proprietor",
+    "group": "Tax returns",
+    "x": "The profit and loss of a sole proprietor's business, filed inside the owner's Form 1040",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Schedule C: from receipts to net profit",
+      "doc": "Schedule C (Form 1040)",
+      "sub": "Profit or Loss From Business, tax year 2025",
+      "rows": [
+        {
+          "line": "1",
+          "label": "Gross receipts or sales"
+        },
+        {
+          "line": "4",
+          "label": "Cost of goods sold (from line 42)"
+        },
+        {
+          "line": "5",
+          "label": "Gross profit"
+        },
+        {
+          "line": "13",
+          "label": "Depreciation and section 179 expense deduction",
+          "note": "Non-cash: add back"
+        },
+        {
+          "line": "16a",
+          "label": "Interest: mortgage (paid to banks, etc.)",
+          "note": "Add back, then count the actual payments"
+        },
+        {
+          "line": "16b",
+          "label": "Interest: other"
+        },
+        {
+          "line": "27b",
+          "label": "Other expenses (from line 48)",
+          "note": "Read the list in Part V. Line 27a before tax year 2025"
+        },
+        {
+          "line": "30",
+          "label": "Expenses for business use of your home",
+          "note": "Usually added back: the housing cost is already in living expenses"
+        },
+        {
+          "line": "31",
+          "label": "Net profit or (loss)",
+          "note": "Starting point for the owner's cash flow. Goes to Schedule 1, line 3"
+        }
+      ]
+    },
+    "who": "The owner or a tax preparer, as part of the personal return. There is no separate business return.",
+    "why": "A [[sole-proprietor|sole proprietor]] and the business are one legal person, and there is usually no balance sheet. This schedule is the whole financial record of the business.",
+    "read": [
+      "Line 1, gross receipts",
+      "Line 31, net profit",
+      "Lines 13, 16a and 16b: depreciation and interest",
+      "Line 30, home office",
+      "Part V, the list behind other expenses"
+    ],
+    "check": [
+      "Add back depreciation, interest and usually the home office deduction",
+      "Business and personal debts are both the owner's: count every payment once",
+      "Receipts agree with bank deposits or 1099 forms",
+      "Vehicle costs are not also counted in living expenses",
+      "Line 31 flows to Schedule 1, line 3"
+    ],
+    "flags": [
+      "Receipts that fall year after year",
+      "Net profit too small to live on, with no other income shown",
+      "Bank deposits well above reported receipts",
+      "No balance sheet anywhere, so debts must be found on the credit report",
+      "More than one Schedule C"
+    ],
+    "feeds": [
+      "Personal cash flow of the owner",
+      "Coverage for the loan, since owner and business are one",
+      "Schedule 1, line 3"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "sba",
+      "consumer"
+    ],
+    "stage": "application",
+    "module": "m11"
+  },
+  {
+    "id": "schedule-e",
+    "name": "Schedule E: rentals and pass-through income",
+    "group": "Tax returns",
+    "x": "Rental properties on page one, and income from partnerships and S corporations on page two",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Schedule E: two pages, two different jobs",
+      "doc": "Schedule E (Form 1040)",
+      "sub": "Supplemental Income and Loss, tax year 2025",
+      "cap": "No line numbers on this schedule have changed since tax year 2022",
+      "rows": [
+        {
+          "sec": "Part I: rental real estate and royalties"
+        },
+        {
+          "line": "3",
+          "label": "Rents received"
+        },
+        {
+          "line": "9",
+          "label": "Insurance"
+        },
+        {
+          "line": "12",
+          "label": "Mortgage interest paid to banks, etc.",
+          "note": "Add back, then subtract the actual loan payments"
+        },
+        {
+          "line": "16",
+          "label": "Taxes"
+        },
+        {
+          "line": "18",
+          "label": "Depreciation expense or depletion",
+          "note": "Non-cash: add back"
+        },
+        {
+          "line": "20",
+          "label": "Total expenses"
+        },
+        {
+          "line": "21",
+          "label": "Subtract line 20 from line 3 (rents) and/or 4 (royalties)",
+          "note": "The taxable result for each property, not its cash flow"
+        },
+        {
+          "line": "26",
+          "label": "Total rental real estate and royalty income or (loss)"
+        },
+        {
+          "sec": "Part II: partnerships and S corporations"
+        },
+        {
+          "line": "28 (h), (k)",
+          "label": "Passive income and nonpassive income from Schedule K-1",
+          "note": "A share of profit. Replace it with the cash actually distributed"
+        },
+        {
+          "line": "32",
+          "label": "Total partnership and S corporation income or (loss)"
+        },
+        {
+          "line": "41",
+          "label": "Total income or (loss)",
+          "note": "Carries to Schedule 1 (Form 1040), line 5"
+        }
+      ]
+    },
+    "who": "The individual's tax preparer, as part of Form 1040.",
+    "why": "It is where a guarantor's real estate and business interests show up. Page one is a small operating statement for each rental, and page two lists every entity that sent a [[k-1|K-1]].",
+    "read": [
+      "Page 1: one column per property, with its address",
+      "Lines 3, 12 and 18: rents, mortgage interest, depreciation",
+      "Page 2, line 28: the name of every entity",
+      "Line 41, the total"
+    ],
+    "check": [
+      "For each property: rents less cash expenses, then less actual principal and interest",
+      "Properties match the schedule of real estate owned",
+      "For each entity on page 2, get the K-1 and use distributions, not the income shown",
+      "Income from the borrower itself is not counted twice",
+      "A loss held back by the [[passive-loss|passive loss]] rules can hide a property that loses cash"
+    ],
+    "flags": [
+      "A property on the personal financial statement with no rents here",
+      "Rents that do not cover mortgage interest",
+      "Entities on page 2 the guarantor never mentioned",
+      "Large nonpassive losses from another business",
+      "A property rented for much less than a full year"
+    ],
+    "feeds": [
+      "Rental cash flow in the personal analysis",
+      "K-1 income replaced by distributions",
+      "Schedule 1, line 5",
+      "Global cash flow"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "consumer"
+    ],
+    "stage": "application",
+    "module": "m11"
+  },
+  {
+    "id": "schedule-f",
+    "name": "Schedule F: farm income",
+    "group": "Tax returns",
+    "x": "A farmer's income and expenses for the year, filed inside Form 1040",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Schedule F: the five lines a farm lender starts with",
+      "doc": "Schedule F (Form 1040)",
+      "sub": "Profit or Loss From Farming, tax year 2025",
+      "rows": [
+        {
+          "line": "9",
+          "label": "Gross income",
+          "note": "Crop and livestock sales, program payments and other farm income"
+        },
+        {
+          "line": "14",
+          "label": "Depreciation and section 179 expense",
+          "note": "Non-cash: add back"
+        },
+        {
+          "line": "21a",
+          "label": "Interest: mortgage (paid to banks, etc.)",
+          "note": "Add back, then count actual land payments"
+        },
+        {
+          "line": "21b",
+          "label": "Interest: other",
+          "note": "Operating line and equipment interest"
+        },
+        {
+          "line": "34",
+          "label": "Net farm profit or (loss)",
+          "note": "Line 9 less line 33. Goes to Schedule 1, line 6"
+        }
+      ]
+    },
+    "who": "The farmer's tax preparer, as part of Form 1040.",
+    "why": "It is the standard record of farm earnings. Most farms report on the cash basis, so it shows cash received and paid in the year and needs adjusting before it shows what the farm really earned.",
+    "read": [
+      "Line 9, gross income",
+      "Line 34, net farm profit",
+      "Lines 14, 21a and 21b",
+      "The accounting method stated at the top",
+      "The mix of crop sales, livestock sales and program payments"
+    ],
+    "check": [
+      "Cash or accrual method",
+      "Adjust cash-basis profit for changes in crop and feed inventories, prepaid inputs and unpaid bills, using the balance sheets",
+      "Average several years: one year's sales can hold two crops, or none",
+      "Add back depreciation and interest, then subtract family living and actual payments",
+      "Insurance and disaster payments are identified, and judged as recurring or not"
+    ],
+    "flags": [
+      "Profit made by selling down inventory or delaying bills",
+      "Large prepaid expenses bought at year end to cut tax",
+      "Losses offset every year by off-farm wages",
+      "Interest expense too small for the debt on the balance sheet",
+      "Income that depends on government payments"
+    ],
+    "feeds": [
+      "Farm cash flow and term debt coverage",
+      "Schedule 1, line 6",
+      "The operating line budget for next season"
+    ],
+    "for": [
+      "farm"
+    ],
+    "stage": "application",
+    "module": "m21"
+  },
+  {
+    "id": "form-990",
+    "name": "Form 990: nonprofit return",
+    "group": "Tax returns",
+    "x": "The yearly information return of a tax-exempt organization",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Form 990: the summary page and two expense lines",
+      "doc": "Form 990",
+      "sub": "Return of Organization Exempt From Income Tax, tax year 2025",
+      "rows": [
+        {
+          "sec": "Part I: summary"
+        },
+        {
+          "line": "8",
+          "label": "Contributions and grants (Part VIII, line 1h)",
+          "note": "Gifts and grants: can change quickly"
+        },
+        {
+          "line": "9",
+          "label": "Program service revenue (Part VIII, line 2g)",
+          "note": "Fees earned for services: the steadier source"
+        },
+        {
+          "line": "12",
+          "label": "Total revenue"
+        },
+        {
+          "line": "18",
+          "label": "Total expenses"
+        },
+        {
+          "line": "19",
+          "label": "Revenue less expenses",
+          "note": "The year's surplus or deficit"
+        },
+        {
+          "line": "22",
+          "label": "Net assets or fund balances",
+          "note": "The nonprofit's version of equity. Also Part X, line 32"
+        },
+        {
+          "sec": "Part IX: statement of functional expenses"
+        },
+        {
+          "line": "20",
+          "label": "Interest"
+        },
+        {
+          "line": "22",
+          "label": "Depreciation, depletion, and amortization",
+          "note": "Non-cash: add back, with interest, to find cash for debt service"
+        }
+      ]
+    },
+    "who": "The organization's accountant. It is required at gross receipts of $200,000 or more or total assets of $500,000 or more; smaller groups may file Form 990-EZ or 990-N.",
+    "why": "A nonprofit has no owners and no ordinary business return. [[form-990|Form 990]] gives revenue by source, expenses, net assets and the names of the people in charge.",
+    "read": [
+      "Part I, lines 8, 9 and 12: where revenue comes from",
+      "Part I, line 19: surplus or deficit",
+      "Part I, line 22: net assets",
+      "Part IX, lines 20 and 22: interest and depreciation",
+      "The list of officers and directors"
+    ],
+    "check": [
+      "Figures agree with the audited statements",
+      "Net assets without donor restrictions, from the audit, since restricted money cannot repay a loan",
+      "Add back depreciation and interest to line 19 for cash available",
+      "Reliance on one grant or donor",
+      "Several years of contributions against program revenue"
+    ],
+    "flags": [
+      "Deficits several years running",
+      "Most revenue from one funder",
+      "Net assets that are mostly restricted or tied up in buildings",
+      "Turnover among directors or senior staff",
+      "A return filed late or not at all"
+    ],
+    "feeds": [
+      "The nonprofit spread",
+      "Debt service coverage on operating results",
+      "Liquidity measures such as days of cash on hand"
+    ],
+    "for": [
+      "nonprofit"
+    ],
+    "stage": "application",
+    "module": "m21"
+  },
+  {
+    "id": "form-4506c",
+    "name": "Form 4506-C and tax transcript",
+    "group": "Tax returns",
+    "x": "The borrower's signed consent for the IRS to send the lender a summary of the return actually filed",
+    "viz": {
+      "kind": "anatomy",
+      "title": "Form 4506-C: what the lender asks the IRS for",
+      "doc": "Form 4506-C",
+      "sub": "Consent for a lender to receive tax transcripts through the IRS Income Verification Express Service",
+      "rows": [
+        {
+          "line": "6",
+          "label": "Transcript requested: Return Transcript, Account Transcript or Record of Account",
+          "note": "One tax form number per request. The Return Transcript shows the main lines as filed"
+        },
+        {
+          "line": "7",
+          "label": "W-2 and 1099 transcripts",
+          "note": "Wage and income data reported to the IRS by others"
+        },
+        {
+          "label": "Years or periods requested",
+          "note": "The current year and three prior years are available"
+        },
+        {
+          "label": "Signature and date",
+          "note": "The IRS must receive the form within 120 days of the signature"
+        }
+      ]
+    },
+    "who": "The taxpayer signs it. A lender enrolled in the IRS Income Verification Express Service submits it, and the IRS returns the [[tax-transcript|transcript]].",
+    "why": "A copy of a return proves only what the borrower handed over. The transcript shows what was filed, so a changed or never-filed return is caught.",
+    "read": [
+      "On the form: taxpayer name, tax form number, years and signature date",
+      "On the transcript: receipts or wages, total income, and adjusted gross or taxable income",
+      "Any note that no return was filed"
+    ],
+    "check": [
+      "Key lines on the transcript agree with the return in the file",
+      "The form reaches the IRS within 120 days of signature",
+      "One form number per request, so an owner needs separate requests for Form 1040 and the business return",
+      "SBA 7(a) loans require the transcript check, by this form or Form 8821, before the first disbursement",
+      "The fee is $4 per transcript"
+    ],
+    "flags": [
+      "Transcript figures that differ from the return provided",
+      "No record of a return for a year the borrower supplied",
+      "An amended return filed after the bank's copy was printed",
+      "A balance owed to the IRS"
+    ],
+    "feeds": [
+      "The file note that returns were verified",
+      "A closing or disbursement condition",
+      "A fraud check on stated income"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "sba",
+      "consumer",
+      "farm"
+    ],
+    "stage": "application",
+    "module": "m10"
+  },
+  {
+    "id": "personal-financial-statement",
+    "name": "Personal financial statement",
+    "group": "Personal financials",
+    "x": "A guarantor's own list of assets, debts and net worth, signed and dated",
+    "viz": {
+      "kind": "anatomy",
+      "title": "A personal financial statement, and how far to trust each line",
+      "doc": "Personal financial statement",
+      "sub": "Prepared and signed by the guarantor",
+      "rows": [
+        {
+          "sec": "Assets"
+        },
+        {
+          "label": "Cash and deposits",
+          "note": "Verify with statements. With marketable securities, this is the liquidity"
+        },
+        {
+          "label": "Marketable securities",
+          "note": "Verify with brokerage statements"
+        },
+        {
+          "label": "Retirement accounts",
+          "note": "Not freely available: tax and penalties apply on early withdrawal"
+        },
+        {
+          "label": "Real estate owned",
+          "note": "Check against the schedule of real estate and the debt on each property"
+        },
+        {
+          "label": "Closely held business interests",
+          "note": "The owner's own estimate, and often the borrower itself"
+        },
+        {
+          "label": "Personal property and vehicles",
+          "note": "Usually given little or no value"
+        },
+        {
+          "sec": "Liabilities"
+        },
+        {
+          "label": "Mortgages and notes payable",
+          "note": "Tie to the credit report"
+        },
+        {
+          "label": "Credit cards and other debts"
+        },
+        {
+          "label": "Unpaid taxes"
+        },
+        {
+          "label": "Net worth",
+          "note": "Assets less liabilities, before the bank's adjustments"
+        },
+        {
+          "sec": "Other"
+        },
+        {
+          "label": "Contingent liabilities",
+          "note": "Guaranties of other loans, co-signed debt, lawsuits"
+        },
+        {
+          "label": "Annual income and expenses",
+          "note": "Compare with the tax return"
+        },
+        {
+          "label": "Signature and date",
+          "note": "An old or unsigned statement cannot be relied on"
+        }
+      ]
+    },
+    "who": "Each guarantor completes and signs it, usually on the bank's own form. Married couples often give one joint statement.",
+    "why": "A guaranty is worth only what the guarantor could actually pay. The [[pfs|personal financial statement]] is the starting list of what they own and owe, which the analyst then verifies and adjusts.",
+    "read": [
+      "The date and signatures",
+      "Cash and marketable securities",
+      "Real estate values against the debt on them",
+      "The value placed on the business",
+      "[[contingent-liability|Contingent liabilities]]"
+    ],
+    "check": [
+      "Liquid assets against bank and brokerage statements",
+      "Debts against the credit report",
+      "Whether assets are held jointly, in a trust or by a spouse who is not guaranteeing",
+      "Real estate against the schedule of real estate owned and Schedule E",
+      "[[adjusted-net-worth|Adjusted net worth]], after discounting business interests and personal property"
+    ],
+    "flags": [
+      "Net worth made up mostly of the borrower company",
+      "Round values that never change from year to year",
+      "Debts on the credit report that are missing here",
+      "Liquidity that disappears once the down payment is made",
+      "No contingent liabilities listed by someone who owns several businesses"
+    ],
+    "feeds": [
+      "[[liquidity|Liquidity]] and adjusted net worth in the guarantor analysis",
+      "Personal debt payments for the global cash flow",
+      "The guarantor rows of the spread"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm"
+    ],
+    "stage": "application",
+    "module": "m11"
+  },
+  {
+    "id": "credit-report",
+    "name": "Credit report",
+    "group": "Personal financials",
+    "x": "A credit bureau's record of a person's debts, payment history and public records",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The parts of a personal credit report",
+      "doc": "Consumer credit report",
+      "sub": "Ordered by the bank for each individual borrower or guarantor",
+      "rows": [
+        {
+          "label": "Credit score",
+          "note": "A summary only. Read the detail below it"
+        },
+        {
+          "label": "Open accounts",
+          "note": "Lender, balance, limit, monthly payment and payment history for each"
+        },
+        {
+          "label": "Revolving balances against limits",
+          "note": "Heavy use of card limits suggests cash strain"
+        },
+        {
+          "label": "Late payments and collections",
+          "note": "How recent, how severe and whether explained"
+        },
+        {
+          "label": "Public records",
+          "note": "Bankruptcies and similar filings, where reported"
+        },
+        {
+          "label": "Inquiries",
+          "note": "Recent applications for credit elsewhere"
+        }
+      ]
+    },
+    "who": "A consumer credit bureau. The bank orders it under the [[fcra|Fair Credit Reporting Act]], which requires a permissible purpose.",
+    "why": "It is independent evidence of how a person has handled debt. It also lists obligations the personal financial statement may have left out.",
+    "read": [
+      "The [[credit-score|score]]",
+      "Total monthly payments",
+      "Any late payments in recent years",
+      "Public records and collections",
+      "Recent inquiries"
+    ],
+    "check": [
+      "Every debt on the report appears on the personal financial statement",
+      "Monthly payments used in personal cash flow match the report",
+      "Mortgages match the schedule of real estate owned",
+      "Each derogatory item has a written explanation",
+      "The report is recent and is for the right person"
+    ],
+    "flags": [
+      "Debts not disclosed on the personal financial statement",
+      "Cards near their limits",
+      "Recent late payments",
+      "Several new inquiries just before the request",
+      "A collection account or a bankruptcy"
+    ],
+    "feeds": [
+      "Personal debt service",
+      "The character discussion in the memo",
+      "[[dti|Debt to income]], for consumer loans",
+      "SBA files, which need a report on every individual guarantor"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "consumer",
+      "farm"
+    ],
+    "stage": "underwriting",
+    "module": "m11"
+  },
+  {
+    "id": "bank-and-brokerage-statements",
+    "name": "Bank and brokerage statements",
+    "group": "Personal financials",
+    "x": "Account statements that prove the cash and securities a borrower or guarantor claims to have",
+    "viz": {
+      "kind": "anatomy",
+      "title": "What to look at on a deposit account statement",
+      "doc": "Deposit account statement",
+      "sub": "One month, every page",
+      "rows": [
+        {
+          "label": "Account owner",
+          "note": "The guarantor, a spouse, a trust or the business"
+        },
+        {
+          "label": "Beginning balance"
+        },
+        {
+          "label": "Deposits and credits",
+          "note": "Large or unusual deposits need a source"
+        },
+        {
+          "label": "Withdrawals and debits",
+          "note": "Look for payments to lenders that are not on the debt schedule"
+        },
+        {
+          "label": "Ending balance",
+          "note": "Compare with the personal financial statement"
+        },
+        {
+          "label": "Average balance",
+          "note": "A better guide than one day's ending balance"
+        },
+        {
+          "label": "Overdrafts and returned items",
+          "note": "A sign of cash strain"
+        }
+      ]
+    },
+    "who": "The bank or brokerage that holds the account. The borrower supplies recent months, complete with every page.",
+    "why": "Liquidity on a personal financial statement is a claim until a statement backs it. Statements also show how money really moves: deposits, overdrafts and payments to other lenders.",
+    "read": [
+      "Whose name is on the account",
+      "Ending and average balances",
+      "Large deposits and withdrawals",
+      "For brokerage accounts, what is held and any margin loan"
+    ],
+    "check": [
+      "Balances support the liquidity on the personal financial statement",
+      "The source of any large recent deposit, above all before an equity injection",
+      "Accounts pledged elsewhere or carrying a margin loan",
+      "Retirement accounts kept apart from freely available money",
+      "SBA 7(a) Small loans call for a review of two months of bank statements"
+    ],
+    "flags": [
+      "A balance that jumps just before the statement date",
+      "Regular payments to an undisclosed lender",
+      "Overdrafts or returned items",
+      "Pages missing from the statement",
+      "Securities concentrated in one stock"
+    ],
+    "feeds": [
+      "Verified liquidity",
+      "Proof of the down payment or [[equity-injection|equity injection]]",
+      "Liquidity after closing, in the guarantor analysis"
+    ],
+    "for": [
+      "business",
+      "line",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "consumer"
+    ],
+    "stage": "application",
+    "module": "m11"
+  },
+  {
+    "id": "schedule-of-real-estate-owned",
+    "name": "Schedule of real estate owned",
+    "group": "Personal financials",
+    "x": "One row for each property an owner holds: value, debt, lender, payment, income and ownership share",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The columns of a schedule of real estate owned",
+      "doc": "Schedule of real estate owned",
+      "sub": "One row per property, attached to the personal financial statement",
+      "rows": [
+        {
+          "label": "Property address and type"
+        },
+        {
+          "label": "Titled owner and ownership share",
+          "note": "An entity or the individual, and what percent is theirs"
+        },
+        {
+          "label": "Date acquired and cost"
+        },
+        {
+          "label": "Current value",
+          "note": "The owner's estimate: ask how it was reached"
+        },
+        {
+          "label": "Loan balance and lender"
+        },
+        {
+          "label": "Payment, rate and maturity",
+          "note": "Line up the maturities by year"
+        },
+        {
+          "label": "Gross rents"
+        },
+        {
+          "label": "Operating expenses"
+        },
+        {
+          "label": "Net cash flow after debt service",
+          "note": "Compare with Schedule E or Form 8825 for the same property"
+        }
+      ]
+    },
+    "who": "The guarantor, usually as an attachment to the personal financial statement.",
+    "why": "A real estate investor's net worth and cash flow sit in the properties. This schedule lets the analyst test each one and add up the debt coming due.",
+    "read": [
+      "Number of properties and total value",
+      "Total debt and the lenders",
+      "Maturities in the next few years",
+      "Properties with negative cash flow",
+      "Ownership share of each"
+    ],
+    "check": [
+      "Each property appears on Schedule E or on an entity's Form 8825",
+      "Loan balances and payments match the credit report or mortgage statements",
+      "Values are supported by purchase price, tax assessment or an appraisal",
+      "Income is counted at the owner's share",
+      "Guaranties of entity debt are listed as contingent liabilities"
+    ],
+    "flags": [
+      "Values well above cost with no explanation",
+      "Many balloons in the same year",
+      "A property that loses cash every year",
+      "Properties in the tax return that are missing here",
+      "Every property borrowed against to the limit"
+    ],
+    "feeds": [
+      "[[global-cash-flow|Global cash flow]] with many properties",
+      "Adjusted net worth",
+      "The maturity schedule in the memo"
+    ],
+    "for": [
+      "cre-owner",
+      "cre-investor",
+      "construction"
+    ],
+    "stage": "application",
+    "module": "m11"
+  },
+  {
+    "id": "pay-stubs-and-w2",
+    "name": "Pay stubs and Form W-2",
+    "group": "Personal financials",
+    "x": "Proof of wages for a consumer borrower: recent pay stubs and the employer's year-end wage form",
+    "who": "The borrower's employer issues both. The borrower supplies recent stubs and recent W-2 forms.",
+    "why": "Consumer loans are repaid from wages. The lender has to verify the income it relies on and judge whether it is stable and likely to continue.",
+    "read": [
+      "Employer name and pay period",
+      "Gross pay this period and year to date",
+      "Base pay against overtime, bonus and commission",
+      "W-2 box 1 wages for each year"
+    ],
+    "check": [
+      "Year-to-date pay is in line with last year's W-2",
+      "W-2 wages agree with Form 1040, line 1a",
+      "Variable pay is averaged, not taken at its best month",
+      "Deductions for loans or garnishments",
+      "If the employer is the borrower's own company, treat the person as self-employed"
+    ],
+    "flags": [
+      "A new job, or a recent change in how pay is earned",
+      "Year-to-date pay running behind last year",
+      "Hand-written or altered stubs",
+      "Garnishments",
+      "Income that is mostly bonus or commission"
+    ],
+    "feeds": [
+      "Gross monthly income in [[dti|debt to income]]",
+      "The [[ability-to-repay|ability to repay]] record",
+      "Personal cash flow"
+    ],
+    "for": [
+      "consumer"
+    ],
+    "stage": "application",
+    "module": "m20"
+  },
+  {
+    "id": "rent-roll",
+    "name": "Rent roll",
+    "group": "Real estate",
+    "x": "A dated list of every unit or suite: tenant, size, rent, lease dates and deposit",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The columns of a rent roll",
+      "doc": "Rent roll",
+      "sub": "One row per unit or suite, as of a stated date",
+      "rows": [
+        {
+          "label": "Unit or suite",
+          "note": "Count the vacant ones too"
+        },
+        {
+          "label": "Tenant name",
+          "note": "Look for related parties and for one tenant with a large share"
+        },
+        {
+          "label": "Square feet or unit type"
+        },
+        {
+          "label": "Lease start and end",
+          "note": "Sort by end date to see what expires during the loan"
+        },
+        {
+          "label": "Monthly base rent",
+          "note": "Annualize it and compare with collections on the operating statement"
+        },
+        {
+          "label": "Expense reimbursements",
+          "note": "Commercial leases: what the tenant pays toward taxes, insurance and upkeep"
+        },
+        {
+          "label": "Security deposit"
+        },
+        {
+          "label": "Past-due balance",
+          "note": "A leased unit that is not paying is not income"
+        },
+        {
+          "label": "Options and rent steps",
+          "note": "Renewal rights and scheduled increases"
+        }
+      ]
+    },
+    "who": "The property owner or manager, from the property management software. It should carry a date and the owner's certification.",
+    "why": "It is the source of a property's income, tenant by tenant. The [[rent-roll|rent roll]] shows who pays, how much and for how much longer.",
+    "read": [
+      "The date",
+      "Occupied against vacant units or square feet",
+      "Total monthly rent",
+      "The largest tenants",
+      "Leases ending during the loan term"
+    ],
+    "check": [
+      "Annualized rent against collections on the operating statement",
+      "A sample of leases against the rent roll",
+      "Tenants in arrears or on free rent",
+      "Share of rent expiring in each year of the loan",
+      "Contract rent against market rent"
+    ],
+    "flags": [
+      "Rent roll income well above what was actually collected",
+      "Many month-to-month tenants in a commercial building",
+      "Leases to the owner's own businesses",
+      "A wave of expirations before maturity",
+      "A rent roll with no date or signature"
+    ],
+    "feeds": [
+      "Gross potential rent in the property spread",
+      "[[rollover|Rollover]] and tenant concentration analysis",
+      "Underwritten [[noi|net operating income]]"
+    ],
+    "for": [
+      "cre-investor"
+    ],
+    "stage": "application",
+    "module": "m14"
+  },
+  {
+    "id": "operating-statement",
+    "name": "Property operating statement",
+    "group": "Real estate",
+    "x": "A property's income and expenses for a year or the trailing twelve months, ending in net operating income",
+    "viz": {
+      "kind": "anatomy",
+      "title": "A property operating statement, with the bank's adjustments",
+      "doc": "Property operating statement",
+      "sub": "For a year, or the trailing twelve months",
+      "rows": [
+        {
+          "sec": "Income"
+        },
+        {
+          "label": "Gross potential rent",
+          "note": "Every unit at its lease or market rent"
+        },
+        {
+          "label": "Less vacancy and credit loss",
+          "note": "The bank applies its own minimum even if actual is lower"
+        },
+        {
+          "label": "Other income",
+          "note": "Parking, laundry, reimbursements"
+        },
+        {
+          "label": "Effective gross income"
+        },
+        {
+          "sec": "Operating expenses"
+        },
+        {
+          "label": "Real estate taxes",
+          "note": "Check for a reassessment after a sale"
+        },
+        {
+          "label": "Insurance"
+        },
+        {
+          "label": "Utilities"
+        },
+        {
+          "label": "Repairs and maintenance"
+        },
+        {
+          "label": "Management fee",
+          "note": "Added by the bank even when the owner manages the property"
+        },
+        {
+          "label": "Replacement reserves",
+          "note": "Added by the bank even when the owner sets none aside"
+        },
+        {
+          "label": "Net operating income",
+          "note": "The number that is valued and that pays the loan"
+        },
+        {
+          "sec": "Not part of net operating income"
+        },
+        {
+          "label": "Debt service, depreciation and income tax",
+          "note": "If these appear among the expenses, take them out"
+        }
+      ]
+    },
+    "who": "The owner or property manager, from the property's books. The bank asks for several years and the [[ttm|trailing twelve months]].",
+    "why": "Value and loan size both come from [[noi|net operating income]]. This statement is the owner's version of it, which the analyst adjusts to the bank's version.",
+    "read": [
+      "The period covered",
+      "[[egi|Effective gross income]]",
+      "Total operating expenses as a share of income",
+      "Net operating income",
+      "Anything listed after it"
+    ],
+    "check": [
+      "Collected income against the rent roll",
+      "Each expense against prior years and similar properties",
+      "Taxes and insurance at next year's amounts",
+      "A management fee and [[replacement-reserves|reserves]] are included, or add them",
+      "Capital items, interest and depreciation are not counted as operating expenses"
+    ],
+    "flags": [
+      "Expenses far below those of similar properties",
+      "No management fee, repairs or reserves",
+      "Income rising while occupancy falls",
+      "One-time income counted as recurring",
+      "A statement that does not match the tax return for the property"
+    ],
+    "feeds": [
+      "Underwritten net operating income",
+      "Value by the [[income-approach|income approach]]",
+      "Loan sizing by coverage and [[debt-yield|debt yield]]"
+    ],
+    "for": [
+      "cre-investor"
+    ],
+    "stage": "application",
+    "module": "m14"
+  },
+  {
+    "id": "leases",
+    "name": "Leases",
+    "group": "Real estate",
+    "x": "The contract between landlord and tenant that fixes rent, term, who pays expenses and what can end it early",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The lease terms to pull into a one-page abstract",
+      "doc": "Commercial lease",
+      "sub": "With every amendment",
+      "rows": [
+        {
+          "label": "Tenant and any guarantor",
+          "note": "Who is legally bound to pay"
+        },
+        {
+          "label": "Premises and square feet"
+        },
+        {
+          "label": "Start date, end date and renewal options",
+          "note": "Compare the end date with the loan maturity"
+        },
+        {
+          "label": "Base rent and scheduled increases"
+        },
+        {
+          "label": "Expense structure",
+          "note": "Gross, modified gross or triple net: who pays taxes, insurance and upkeep"
+        },
+        {
+          "label": "Tenant improvement allowance and free rent",
+          "note": "Cash the landlord owes or gives up"
+        },
+        {
+          "label": "Early termination and co-tenancy rights",
+          "note": "Ways the tenant can leave or pay less"
+        },
+        {
+          "label": "Assignment and subletting"
+        },
+        {
+          "label": "Subordination clause",
+          "note": "Whether the lease sits behind the bank's lien"
+        }
+      ]
+    },
+    "who": "The landlord and tenant sign it, and the landlord's lawyer usually drafts it. The bank reads the leases of major tenants in full.",
+    "why": "A rent roll is a summary. The lease is the contract, and it holds the terms that can cut income: termination rights, caps on reimbursements, free rent and options.",
+    "read": [
+      "The parties and any guarantor",
+      "Term and options",
+      "Rent and increases",
+      "Who pays which expenses",
+      "Termination and co-tenancy clauses"
+    ],
+    "check": [
+      "Rent roll terms match the lease and its amendments",
+      "Lease end date against loan maturity",
+      "For a related-party lease, rent against market and against what the operating company can afford",
+      "Whether the lease is subordinate to the mortgage, and whether a [[snda|non-disturbance agreement]] is needed",
+      "[[estoppel|Estoppel certificates]] confirm the terms with major tenants"
+    ],
+    "flags": [
+      "A tenant's right to terminate early",
+      "Rent well above market that will reset at expiry",
+      "Unsigned leases or missing amendments",
+      "A purchase option or right of first refusal",
+      "Large landlord obligations still unpaid"
+    ],
+    "feeds": [
+      "The check of the rent roll",
+      "Rollover analysis",
+      "Related-party rent adjustments in global cash flow"
+    ],
+    "for": [
+      "cre-owner",
+      "cre-investor"
+    ],
+    "stage": "application",
+    "module": "m14"
+  },
+  {
+    "id": "appraisal",
+    "name": "Appraisal",
+    "group": "Real estate",
+    "x": "An independent appraiser's written opinion of a property's market value on a stated date",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The summary pages of an appraisal",
+      "doc": "Appraisal report",
+      "sub": "Summary of key facts and conclusions",
+      "rows": [
+        {
+          "label": "Client and intended user",
+          "note": "Must be the bank, which orders the appraisal. Not the borrower"
+        },
+        {
+          "label": "Effective date of value"
+        },
+        {
+          "label": "Property rights appraised",
+          "note": "Whether the value is of the property free of leases or subject to them"
+        },
+        {
+          "label": "Value premise",
+          "note": "As-is, as-completed or as-stabilized. Know which one the loan rests on"
+        },
+        {
+          "label": "Sales comparison approach",
+          "note": "Recent sales of similar properties"
+        },
+        {
+          "label": "Income approach",
+          "note": "Net operating income and cap rate: compare with your own"
+        },
+        {
+          "label": "Cost approach",
+          "note": "Land plus cost to build, less depreciation"
+        },
+        {
+          "label": "Final value conclusion",
+          "note": "The figure in the loan to value ratio"
+        },
+        {
+          "label": "Extraordinary assumptions and hypothetical conditions",
+          "note": "What must be true for the value to hold"
+        }
+      ]
+    },
+    "who": "A state licensed or certified appraiser engaged by the bank, independent of the loan officer and the borrower.",
+    "why": "Loan to value needs a value. Federal rules require an [[appraisal|appraisal]] for real estate loans above set dollar thresholds, and the bank must review it before relying on it.",
+    "read": [
+      "The value conclusion and its date",
+      "Which value premise it is",
+      "Net operating income and cap rate in the income approach",
+      "The comparable sales",
+      "Assumptions and limiting conditions"
+    ],
+    "check": [
+      "Thresholds: required above $500,000 for commercial real estate, above $400,000 for residential, and above $1 million for business loans not repaid mainly from sale or rental of real estate",
+      "The bank ordered it, and someone independent of the deal reviewed it",
+      "The appraiser's income and expenses against your underwriting",
+      "Comparable sales are recent, close by and truly similar",
+      "The property described is the property being financed"
+    ],
+    "flags": [
+      "A value that lands exactly on the purchase price with thin support",
+      "An income approach built on projected rents, not actual ones",
+      "Comparables that are old or far away",
+      "An [[as-stabilized-value|as-stabilized value]] used where [[as-is-value|as-is]] applies",
+      "An appraisal ordered by the borrower or prepared for another lender"
+    ],
+    "feeds": [
+      "[[ltv|Loan to value]]",
+      "The collateral section of the memo",
+      "A check on underwritten net operating income and [[cap-rate|cap rate]]"
+    ],
+    "for": [
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "consumer",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "underwriting",
+    "module": "m15"
+  },
+  {
+    "id": "evaluation",
+    "name": "Evaluation",
+    "group": "Real estate",
+    "x": "A less formal estimate of real estate value, allowed where the rules do not require an appraisal",
+    "who": "A person with real estate knowledge who is independent of the loan decision: a bank employee outside lending, or an outside firm.",
+    "why": "Below the appraisal thresholds the rules still require an [[evaluation|evaluation]]. It costs less and comes faster than an appraisal, and suits smaller and lower-risk loans.",
+    "read": [
+      "The value estimate and its date",
+      "The method used and the data behind it",
+      "The description of the property and its condition",
+      "Who prepared it"
+    ],
+    "check": [
+      "The loan qualifies: $500,000 or less for commercial real estate, $400,000 or less for residential, $1 million or less for qualifying business loans",
+      "The preparer had no part in approving the loan",
+      "It describes the actual property, its condition and its market, not only a model's output",
+      "Bank policy may still call for an appraisal on riskier loans",
+      "It is recent enough for the decision"
+    ],
+    "flags": [
+      "An automated value with no look at the property",
+      "Prepared by the loan officer",
+      "Tax assessed value used with no support",
+      "No date or no name on it",
+      "Used on a loan above the threshold"
+    ],
+    "feeds": [
+      "Loan to value on smaller loans",
+      "Renewals and modifications where bank policy does not call for a new appraisal",
+      "The collateral section of the memo"
+    ],
+    "for": [
+      "cre-owner",
+      "cre-investor",
+      "consumer",
+      "farm"
+    ],
+    "stage": "underwriting",
+    "module": "m15"
+  },
+  {
+    "id": "phase-i",
+    "name": "Phase I environmental site assessment",
+    "group": "Real estate",
+    "x": "A consultant's review of a site's history and condition for signs of contamination, with no soil testing",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The sections of a Phase I report",
+      "doc": "Phase I environmental site assessment",
+      "sub": "Prepared to ASTM E1527-21",
+      "rows": [
+        {
+          "label": "Summary and conclusions",
+          "note": "Read this first: it lists any recognized environmental conditions"
+        },
+        {
+          "label": "Site description and visit",
+          "note": "What the consultant saw on the property"
+        },
+        {
+          "label": "Records review",
+          "note": "Government databases for the site and its neighbors"
+        },
+        {
+          "label": "Site history",
+          "note": "Past uses, from old maps, photos and directories"
+        },
+        {
+          "label": "Interviews",
+          "note": "Owner, occupants and local officials"
+        },
+        {
+          "label": "Data gaps",
+          "note": "What could not be learned, and whether it matters"
+        },
+        {
+          "label": "Recommendations",
+          "note": "Further testing, or none"
+        }
+      ]
+    },
+    "who": "An environmental professional hired for the loan. The standard the EPA recognizes is ASTM E1527-21, with ASTM E2247-23 for forest and rural land.",
+    "why": "Cleaning up contamination can cost more than a property is worth. A [[phase-i|Phase I]] finds the warning signs before the bank takes the property as collateral.",
+    "read": [
+      "The conclusions section first",
+      "Any recognized environmental conditions",
+      "Past uses of the site and its neighbors",
+      "What the site visit found",
+      "Recommendations, including any Phase II testing"
+    ],
+    "check": [
+      "The report follows the current ASTM standard",
+      "It is recent, and the bank is entitled to rely on it",
+      "Past uses such as dry cleaning, fuel sales, auto repair or manufacturing",
+      "Each finding has a recommended next step",
+      "Whether bank policy accepts a lighter screen on low-risk property"
+    ],
+    "flags": [
+      "A recognized environmental condition with no follow-up",
+      "Underground tanks, past or present",
+      "Years of history the consultant could not trace",
+      "A neighboring site with a known release",
+      "A report prepared for someone else years ago"
+    ],
+    "feeds": [
+      "A decision on whether to take the collateral at all",
+      "Conditions of approval: Phase II testing, cleanup, an indemnity",
+      "The collateral and risk sections of the memo"
+    ],
+    "for": [
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba"
+    ],
+    "stage": "underwriting",
+    "module": "m15"
+  },
+  {
+    "id": "title-commitment",
+    "name": "Title commitment and policy",
+    "group": "Real estate",
+    "x": "The title company's promise to insure the bank's lien, listing who owns the property and what else is recorded against it",
+    "viz": {
+      "kind": "anatomy",
+      "title": "How a title commitment is laid out",
+      "doc": "Title commitment",
+      "sub": "Becomes the lender's title policy after closing",
+      "rows": [
+        {
+          "sec": "Schedule A"
+        },
+        {
+          "label": "Proposed insured and policy amount",
+          "note": "The bank, for the loan amount"
+        },
+        {
+          "label": "Owner of record",
+          "note": "Must be the borrower, or the seller in a purchase"
+        },
+        {
+          "label": "Legal description",
+          "note": "Must match the deed of trust, the survey and the appraisal"
+        },
+        {
+          "sec": "Schedule B, requirements"
+        },
+        {
+          "label": "Items to clear before closing",
+          "note": "Payoffs, releases, entity documents, unpaid taxes"
+        },
+        {
+          "sec": "Schedule B, exceptions"
+        },
+        {
+          "label": "Matters the policy will not cover",
+          "note": "Easements, restrictions, existing liens and leases. Read each one"
+        },
+        {
+          "label": "Standard exceptions",
+          "note": "Often removed with a survey and signed statements from the owner"
+        }
+      ]
+    },
+    "who": "A title insurance company or its agent, after searching the public land records.",
+    "why": "The bank's lien is only as good as its place in line. The commitment shows who owns the property and what claims come first, and the final [[title-insurance|title policy]] insures the bank's position.",
+    "read": [
+      "Schedule A: owner, legal description, policy amount",
+      "The requirements in Schedule B",
+      "The exceptions in Schedule B",
+      "The effective date"
+    ],
+    "check": [
+      "The owner of record is the party signing the deed of trust",
+      "Every existing lien is to be paid off, released or subordinated",
+      "Each exception is read and accepted, or removed",
+      "Property taxes are current",
+      "The final policy matches the commitment, with the bank's lien in the agreed position"
+    ],
+    "flags": [
+      "A lien, judgment or tax lien nobody mentioned",
+      "An owner of record who is not the borrower",
+      "An easement or restriction that limits use of the property",
+      "A legal description that does not match the survey",
+      "A gap between the commitment date and the recording date"
+    ],
+    "feeds": [
+      "[[priority|Lien priority]]",
+      "Closing conditions",
+      "The [[closing-checklist|closing checklist]] and follow-up after closing"
+    ],
+    "for": [
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "consumer",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "closing",
+    "module": "m15"
+  },
+  {
+    "id": "survey",
+    "name": "Survey",
+    "group": "Real estate",
+    "x": "A licensed surveyor's map of the land: boundaries, buildings, easements and encroachments",
+    "who": "A licensed land surveyor, working to the standard the lender and title company specify.",
+    "why": "It shows whether the building sits on the land being pledged, whether anything crosses the boundary and where recorded easements run. The title company relies on it to remove survey exceptions.",
+    "read": [
+      "Boundary lines and the legal description",
+      "Where the buildings and improvements sit",
+      "Easements and rights of way",
+      "Access to a public road",
+      "Any note on flood zones"
+    ],
+    "check": [
+      "Legal description matches the title commitment and the deed of trust",
+      "Buildings sit inside the boundaries and setback lines",
+      "Each easement in the title commitment is plotted",
+      "The [[survey|survey]] is certified to the bank and the title company",
+      "For construction, an updated survey once the foundation is in and again at completion"
+    ],
+    "flags": [
+      "A building or driveway over the property line",
+      "A neighbor's improvements on the borrower's land",
+      "No legal access to a public road",
+      "An easement running under a building",
+      "An old survey that does not show recent work"
+    ],
+    "feeds": [
+      "Removal of survey exceptions from the title policy",
+      "The legal description in the loan documents",
+      "The collateral description in the memo"
+    ],
+    "for": [
+      "cre-owner",
+      "cre-investor",
+      "construction"
+    ],
+    "stage": "closing",
+    "module": "m15"
+  },
+  {
+    "id": "flood-determination",
+    "name": "Flood zone determination",
+    "group": "Real estate",
+    "x": "The standard FEMA form that states whether a building securing a loan sits in a special flood hazard area",
+    "viz": {
+      "kind": "anatomy",
+      "title": "What the flood determination form says",
+      "doc": "Standard flood hazard determination form",
+      "sub": "FEMA's form, which banks are required to use",
+      "rows": [
+        {
+          "label": "Lender and loan identifier"
+        },
+        {
+          "label": "Property address or legal description",
+          "note": "Must be the collateral property"
+        },
+        {
+          "label": "Community name and number",
+          "note": "Shows whether the community takes part in the national flood program"
+        },
+        {
+          "label": "Flood map panel and date"
+        },
+        {
+          "label": "Flood zone",
+          "note": "The zone the map shows for the building"
+        },
+        {
+          "label": "Is the building in a special flood hazard area",
+          "note": "Yes means flood insurance is required"
+        },
+        {
+          "label": "Date of determination",
+          "note": "Keep the form in the loan file"
+        }
+      ]
+    },
+    "who": "A flood determination company, ordered by the bank. The bank must use FEMA's standard form.",
+    "why": "A bank may not make, increase, extend or renew a loan secured by a building in a [[flood-zone|special flood hazard area]] without [[flood-insurance|flood insurance]]. The determination is how the bank finds out.",
+    "read": [
+      "The yes or no answer on the special flood hazard area",
+      "The flood zone",
+      "The property identified",
+      "The date"
+    ],
+    "check": [
+      "The form is in the file before closing",
+      "If yes: insurance for the lesser of the loan balance or the maximum available under the national program",
+      "A qualifying private flood policy must be accepted",
+      "Every building on the property is considered, not only the main one",
+      "Loans of $5,000 or less with a term of one year or less are exempt",
+      "The national program's authorization has lapsed at times; check its status when a new policy is needed"
+    ],
+    "flags": [
+      "Closing with no determination in the file",
+      "A yes with no policy, or with coverage below the required amount",
+      "A policy that lapses after closing",
+      "A map change that puts the building in a hazard area during the loan"
+    ],
+    "feeds": [
+      "A closing condition",
+      "The insurance [[tickler|tickler]] in servicing",
+      "The compliance record for the loan"
+    ],
+    "for": [
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "consumer",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "underwriting",
+    "module": "m15"
+  },
+  {
+    "id": "construction-budget",
+    "name": "Construction budget",
+    "group": "Real estate",
+    "x": "The full cost of a building project by line item, with where each dollar will come from",
+    "viz": {
+      "kind": "anatomy",
+      "title": "A construction budget with sources and uses",
+      "doc": "Construction budget",
+      "sub": "Uses of funds, then sources",
+      "rows": [
+        {
+          "sec": "Uses"
+        },
+        {
+          "label": "Land",
+          "note": "At cost or appraised value, as policy says"
+        },
+        {
+          "label": "Hard costs",
+          "note": "Labor and materials under the construction contract"
+        },
+        {
+          "label": "Soft costs",
+          "note": "Design, permits, fees, legal, insurance"
+        },
+        {
+          "label": "Contingency",
+          "note": "A cushion for overruns: judge whether it suits this job"
+        },
+        {
+          "label": "Interest reserve",
+          "note": "Sized to the draw schedule and a realistic time to finish and lease"
+        },
+        {
+          "label": "Total project cost",
+          "note": "The bottom of the loan to cost ratio"
+        },
+        {
+          "sec": "Sources"
+        },
+        {
+          "label": "Borrower equity",
+          "note": "Goes in first, in cash or land value"
+        },
+        {
+          "label": "Construction loan"
+        },
+        {
+          "label": "Total sources",
+          "note": "Must equal total project cost"
+        }
+      ]
+    },
+    "who": "The borrower and the general contractor. The bank has an engineer, architect or cost consultant review it.",
+    "why": "A construction loan is sized on cost. If the [[construction-budget|budget]] is short, the building cannot be finished with the money available, and an unfinished building is poor collateral.",
+    "read": [
+      "Total project cost",
+      "Hard cost against the signed construction contract",
+      "[[contingency|Contingency]]",
+      "[[interest-reserve|Interest reserve]]",
+      "Equity against loan"
+    ],
+    "check": [
+      "Hard costs match the contract, and note its type: fixed price, [[guaranteed-maximum-price|guaranteed maximum price]] or cost plus",
+      "An independent reviewer finds the costs reasonable",
+      "The interest reserve covers the full build and lease-up at a stressed rate",
+      "Equity is real, and goes in before the bank funds",
+      "Every cost is included: permits, utility fees, tenant work, leasing costs"
+    ],
+    "flags": [
+      "No contingency, or one already spoken for",
+      "Developer fees paid out early",
+      "Land counted as equity at a value well above cost",
+      "Missing [[soft-costs|soft costs]]",
+      "A budget that changes after approval"
+    ],
+    "feeds": [
+      "[[ltc|Loan to cost]]",
+      "The [[draw-schedule|draw schedule]]",
+      "Sources and uses in the memo",
+      "The test of borrower capital at 15% of as-completed value for [[hvcre|HVCRE]]"
+    ],
+    "for": [
+      "construction"
+    ],
+    "stage": "application",
+    "module": "m16"
+  },
+  {
+    "id": "draw-request",
+    "name": "Draw request",
+    "group": "Real estate",
+    "x": "The builder's periodic request for loan funds, showing work completed against each budget line",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The columns of a construction draw request",
+      "doc": "Draw request",
+      "sub": "One row per budget line",
+      "rows": [
+        {
+          "label": "Scheduled value",
+          "note": "The budget for this line"
+        },
+        {
+          "label": "Work completed in earlier periods"
+        },
+        {
+          "label": "Work completed this period",
+          "note": "What the inspector must confirm"
+        },
+        {
+          "label": "Materials stored",
+          "note": "Paid for but not yet built in: confirm where they are"
+        },
+        {
+          "label": "Total completed and stored to date"
+        },
+        {
+          "label": "Percent complete",
+          "note": "Compare with the inspector's estimate"
+        },
+        {
+          "label": "Balance to finish",
+          "note": "Must not exceed the loan funds left"
+        },
+        {
+          "label": "Retainage",
+          "note": "The share held back until completion"
+        },
+        {
+          "label": "Amount due this draw"
+        }
+      ]
+    },
+    "who": "The general contractor prepares it and the borrower signs it. The bank's inspector confirms the work before any money moves.",
+    "why": "The bank funds only work that is in place. Each [[draw|draw]] is a small closing: it proves progress, keeps the loan in balance and keeps subcontractor liens off the title.",
+    "read": [
+      "Amount requested",
+      "Percent complete by line",
+      "Change orders since the last draw",
+      "Balance to finish against loan funds not yet advanced",
+      "[[retainage|Retainage]] held"
+    ],
+    "check": [
+      "The inspection report agrees with the percent complete claimed",
+      "[[lien-waiver|Lien waivers]] from the contractor and subcontractors for the prior draw",
+      "A title update shows no new liens",
+      "The remaining budget is enough to finish; if not, the borrower pays in the difference first",
+      "Change orders are approved and funded",
+      "Interest reserve left against time left"
+    ],
+    "flags": [
+      "A requested percent ahead of what the inspector sees",
+      "Money moved between lines to cover an overrun",
+      "Contingency used up early",
+      "Missing lien waivers",
+      "Payment for stored materials that cannot be found",
+      "Draws slowing or stopping"
+    ],
+    "feeds": [
+      "Approval of the disbursement",
+      "Construction monitoring notes",
+      "The in-balance test on the loan"
+    ],
+    "for": [
+      "construction"
+    ],
+    "stage": "servicing",
+    "module": "m16"
+  },
+  {
+    "id": "insurance-evidence",
+    "name": "Evidence of insurance",
+    "group": "Collateral and legal",
+    "x": "Proof that the collateral is insured and that the bank is named to receive the proceeds",
+    "who": "The borrower's insurance agent or carrier issues it at the bank's request.",
+    "why": "Collateral that burns down uninsured is worth nothing. The bank needs proof of coverage, and needs to be named on the policy so that a claim payment cannot bypass it.",
+    "read": [
+      "Named insured",
+      "The property or equipment covered, and where it is",
+      "Coverage amounts and deductible",
+      "Policy period",
+      "How the bank is named"
+    ],
+    "check": [
+      "The named insured is the borrower or the owner of the collateral",
+      "Coverage is at least the loan amount or replacement cost, as policy requires",
+      "The bank is named as mortgagee on real estate and as lender loss payee on equipment and inventory",
+      "Liability cover, and builder's risk for construction, are included where required",
+      "The expiry date goes on a [[tickler|tickler]]"
+    ],
+    "flags": [
+      "A certificate that says it is for information only and gives the bank no rights",
+      "Coverage well below replacement cost",
+      "A policy about to expire",
+      "The wrong entity named as insured",
+      "No flood policy where the determination says one is required"
+    ],
+    "feeds": [
+      "A closing condition",
+      "Insurance tracking in servicing",
+      "The collateral section of the memo"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "consumer",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "closing",
+    "module": "m23"
+  },
+  {
+    "id": "purchase-agreement",
+    "name": "Purchase agreement",
+    "group": "Collateral and legal",
+    "x": "The signed contract to buy a property, a business or equipment, with price, terms and deadlines",
+    "who": "The buyer and seller, usually through their lawyers or brokers. For equipment, a vendor's quote or invoice plays the same part.",
+    "why": "It fixes what is being bought and for how much, which sets the uses side of [[sources-and-uses|sources and uses]]. It also carries deadlines the loan has to meet.",
+    "read": [
+      "Buyer, seller and what is being sold",
+      "Price and how it is paid",
+      "Deposits and seller financing",
+      "Contingencies and closing date",
+      "For a business: asset sale or stock sale, and what is left out"
+    ],
+    "check": [
+      "The buyer named is the borrower",
+      "The price agrees with the loan request and the appraisal",
+      "Seller financing, credits and side agreements are all disclosed",
+      "The financing contingency and closing date leave time to close",
+      "For a business: non-compete, transition help and how the price is split among assets and goodwill",
+      "For SBA loans: no seller [[earnout|earnout]], which the program prohibits"
+    ],
+    "flags": [
+      "A buyer and seller who are related",
+      "A price well above the appraisal, or above what earnings support",
+      "Seller payments outside the contract",
+      "Assets left out that the business needs to operate",
+      "A contract that has expired or was never signed"
+    ],
+    "feeds": [
+      "Sources and uses",
+      "Loan to cost and loan to value, on the lower of price or value",
+      "Closing conditions"
+    ],
+    "for": [
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm"
+    ],
+    "stage": "application",
+    "module": "m18"
+  },
+  {
+    "id": "organizational-documents",
+    "name": "Articles and operating agreement",
+    "group": "Collateral and legal",
+    "x": "The papers that create a company and set out who owns it and who may act for it",
+    "who": "The company's founders or lawyer. Articles are filed with the state, and the operating agreement or bylaws are kept by the company.",
+    "why": "The bank must know that the borrower legally exists, who owns it and who has the power to sign. Ownership also decides who guarantees and whose finances come into the analysis.",
+    "read": [
+      "Exact legal name and state of organization",
+      "Type of entity",
+      "Owners and their percentages",
+      "Who manages: members, managers or directors",
+      "Limits on borrowing or pledging assets"
+    ],
+    "check": [
+      "The name matches the loan documents and the UCC-1 exactly",
+      "Ownership matches the K-1s and the beneficial ownership certification",
+      "The person signing has authority under these documents",
+      "Any consent needed from other owners has been given",
+      "Amendments are included, and the copy is the current one"
+    ],
+    "flags": [
+      "Owners on the K-1s who are not in the agreement, or the reverse",
+      "A requirement for unanimous consent that was not met",
+      "An owner that is itself an entity or a trust, with nothing more in the file",
+      "An entity formed days before the request, with no explanation",
+      "Restrictions on debt or liens"
+    ],
+    "feeds": [
+      "The ownership chart in the memo",
+      "Who must guarantee",
+      "The borrowing [[resolution|resolution]] and signature blocks",
+      "The debtor name on the [[ucc-1|UCC-1]]"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "underwriting",
+    "module": "m28"
+  },
+  {
+    "id": "borrowing-resolution",
+    "name": "Borrowing resolution",
+    "group": "Collateral and legal",
+    "x": "The owners' or board's written approval of the loan, naming who may sign for the entity",
+    "who": "The borrower's members, managers or board, often on the bank's form, signed at or before closing.",
+    "why": "A company acts only through people it has authorized. The [[resolution|resolution]] is the proof that this loan and these signers were approved the way the entity's own rules require.",
+    "read": [
+      "The entity's exact name",
+      "The loan amount and purpose approved",
+      "Names and titles of the authorized signers",
+      "Who signed the resolution, and the date"
+    ],
+    "check": [
+      "It is signed by the people the operating agreement or bylaws require",
+      "The signers of the loan documents are the ones named",
+      "The amount covers the loan being made",
+      "Authority to pledge collateral, and to guarantee another entity's debt, is included where needed",
+      "For a nonprofit, board minutes approve the borrowing"
+    ],
+    "flags": [
+      "Signed only by the person it authorizes, when others must consent",
+      "An amount lower than the loan",
+      "An entity guarantor with no resolution of its own",
+      "Signers who are not owners or officers of record"
+    ],
+    "feeds": [
+      "Signature blocks on the note and security documents",
+      "The closing checklist",
+      "Enforceability of the loan documents"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "closing",
+    "module": "m28"
+  },
+  {
+    "id": "good-standing",
+    "name": "Certificate of good standing",
+    "group": "Collateral and legal",
+    "x": "A state certificate that a company exists and is current on its filings",
+    "who": "The secretary of state, or the equivalent office, in the state where the entity was organized.",
+    "why": "A dissolved or suspended company may not be able to sign a binding contract. The [[good-standing|certificate]] shows the borrower is in good order on the date it is issued.",
+    "read": [
+      "Exact entity name",
+      "State and date of organization",
+      "Status",
+      "Date of the certificate"
+    ],
+    "check": [
+      "The certificate is recent at closing",
+      "The name matches the articles and the loan documents",
+      "The entity is also registered in each other state where it does business or holds collateral",
+      "The state of organization is where the UCC-1 is filed, because a registered organization is located there under the UCC"
+    ],
+    "flags": [
+      "Status shown as suspended, forfeited or dissolved",
+      "A name that differs, even slightly, from the loan documents",
+      "No registration in the state where the collateral sits",
+      "An old certificate"
+    ],
+    "feeds": [
+      "The closing checklist",
+      "The correct debtor name and filing state for the UCC-1",
+      "[[kyc|Know your customer]] records"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "closing",
+    "module": "m28"
+  },
+  {
+    "id": "ucc-search",
+    "name": "UCC search",
+    "group": "Collateral and legal",
+    "x": "A search of state lien records for financing statements already filed against the borrower",
+    "who": "A search company or the state filing office, ordered by the bank before closing.",
+    "why": "Among lenders with liens on the same business assets, the order of filing largely decides who is paid first. The search shows who has already filed, so the bank knows its place before it lends.",
+    "read": [
+      "The debtor name searched",
+      "Each secured party listed",
+      "The collateral each filing describes",
+      "Filing dates and lapse dates"
+    ],
+    "check": [
+      "The search uses the borrower's exact legal name, in its state of organization",
+      "Every filing matches a lender on the debt schedule",
+      "Filings to be paid off will be terminated",
+      "Blanket liens ahead of the bank are subordinated, or the bank accepts second place",
+      "A filing lasts five years and lapses unless continued",
+      "Tax lien and judgment searches are run alongside"
+    ],
+    "flags": [
+      "A filing by a lender the borrower did not disclose",
+      "A prior [[blanket-lien|blanket lien]] when the bank expects first position",
+      "Filings by merchant cash advance companies",
+      "A federal or state tax lien",
+      "A search run under an old or slightly wrong name"
+    ],
+    "feeds": [
+      "[[priority|Lien priority]] in the collateral analysis",
+      "Payoff and termination requirements at closing",
+      "A check on the debt schedule"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "sba",
+      "farm"
+    ],
+    "stage": "underwriting",
+    "module": "m18"
+  },
+  {
+    "id": "ucc-1",
+    "name": "UCC-1 financing statement",
+    "group": "Collateral and legal",
+    "x": "The one-page public notice that a lender claims a lien on a business's personal property",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The four things a UCC-1 says",
+      "doc": "UCC-1 financing statement",
+      "sub": "Filed with the state where the debtor is organized",
+      "cap": "A financing statement lasts five years. It can be continued only in the six months before it lapses",
+      "rows": [
+        {
+          "label": "Debtor name",
+          "note": "The exact legal name of the borrower. An error here can undo the filing"
+        },
+        {
+          "label": "Secured party name",
+          "note": "The bank"
+        },
+        {
+          "label": "Collateral",
+          "note": "All business assets, or the specific equipment financed"
+        },
+        {
+          "label": "Filing office, date and file number",
+          "note": "The date sets the bank's place in line and starts the five-year clock"
+        }
+      ]
+    },
+    "who": "The bank or its lawyer prepares and files it, with the borrower's authorization in the security agreement.",
+    "why": "The [[security-agreement|security agreement]] creates the lien between bank and borrower. The [[ucc-1|UCC-1]] makes it good against everyone else, which is what [[perfection|perfection]] means.",
+    "read": [
+      "Debtor name",
+      "Secured party",
+      "Collateral description",
+      "Filing office, date and file number"
+    ],
+    "check": [
+      "The debtor name matches the articles on file with the state, character for character",
+      "It is filed in the state where the borrower is organized",
+      "The collateral description is at least as broad as the security agreement",
+      "A search after filing shows the bank's filing in the expected position",
+      "A [[pmsi|purchase-money]] lien on equipment is perfected within 20 days of the borrower taking possession",
+      "The lapse date is on a tickler: five years, with continuation only in the last six months"
+    ],
+    "flags": [
+      "A trade name used in place of the legal name",
+      "Filed in the wrong state",
+      "A filing that lapsed because nobody continued it",
+      "Collateral described too narrowly",
+      "Filed after another lender's blanket lien, with no subordination"
+    ],
+    "feeds": [
+      "Perfection of the lien on business assets",
+      "The closing checklist",
+      "The continuation tickler in servicing"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "sba",
+      "farm"
+    ],
+    "stage": "closing",
+    "module": "m18"
+  },
+  {
+    "id": "beneficial-ownership",
+    "name": "Beneficial ownership certification",
+    "group": "Collateral and legal",
+    "x": "A signed form naming the people who own 25% or more of a company and one person who controls it",
+    "who": "The person opening the account or loan for a legal entity completes and signs it. The bank verifies the identity of each person named.",
+    "why": "Anti-money-laundering rules require a bank to know the real people behind a company. Banks identify each owner of 25% or more of the equity, plus one person with control.",
+    "read": [
+      "Each [[beneficial-owner|beneficial owner]] at 25% or more",
+      "The one control person",
+      "Name, address, date of birth and identification number for each",
+      "Who signed, and when"
+    ],
+    "check": [
+      "Owners agree with the K-1s, the operating agreement and the ownership chart",
+      "Ownership held through other entities is traced to people",
+      "Each person is identified and screened against [[ofac|OFAC]] lists",
+      "A February 2026 FinCEN order lets banks do this at a customer's first account opening, when facts cast doubt, or as their own risk procedures require",
+      "The bank's procedure for entity types with narrower requirements is followed"
+    ],
+    "flags": [
+      "Owners who differ from those on the tax return",
+      "Ownership split so that everyone is under 25%",
+      "A control person with no visible part in the business",
+      "Reluctance to name the owners",
+      "A match on a sanctions list"
+    ],
+    "feeds": [
+      "[[kyc|Know your customer]] and [[cip|customer identification]] records",
+      "The ownership section of the memo",
+      "The list of required guarantors"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "closing",
+    "module": "m24"
+  },
+  {
+    "id": "term-sheet",
+    "name": "Term sheet",
+    "group": "Loan documents",
+    "x": "A short, usually non-binding outline of the loan the bank is willing to consider",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The parts of a term sheet",
+      "doc": "Term sheet",
+      "sub": "Proposed terms, subject to credit approval",
+      "rows": [
+        {
+          "label": "Borrower and guarantors",
+          "note": "Exact entities and people"
+        },
+        {
+          "label": "Loan amount and purpose"
+        },
+        {
+          "label": "Interest rate",
+          "note": "Fixed, or an index plus a spread, with any floor"
+        },
+        {
+          "label": "Term and amortization",
+          "note": "When it matures, and the schedule payments are based on"
+        },
+        {
+          "label": "Collateral",
+          "note": "What is pledged, and in what lien position"
+        },
+        {
+          "label": "Fees and prepayment terms"
+        },
+        {
+          "label": "Covenants and reporting",
+          "note": "The tests and statements the borrower will owe"
+        },
+        {
+          "label": "Conditions",
+          "note": "Appraisal, environmental report, credit approval and others"
+        },
+        {
+          "label": "Expiry and binding terms",
+          "note": "Most terms do not bind. Confidentiality and cost deposits often do"
+        }
+      ]
+    },
+    "who": "The [[relationship-manager|relationship manager]], within what credit will support. The borrower signs to show interest and often pays a deposit toward costs.",
+    "why": "It sets expectations before either side spends money on appraisals and lawyers. For the underwriter it is the statement of the deal being analyzed.",
+    "read": [
+      "Borrower, guarantors and amount",
+      "Rate, term and amortization",
+      "Collateral",
+      "Covenants",
+      "Conditions and expiry"
+    ],
+    "check": [
+      "It says clearly that it is not a commitment to lend",
+      "Terms fit the bank's policy, or the exceptions are known up front",
+      "The deal described matches what the borrower is actually asking for",
+      "The guarantors listed cover every owner that policy requires",
+      "Terms carried into the credit memo match it"
+    ],
+    "flags": [
+      "Terms promised that credit has not seen",
+      "Wording that could read as a binding commitment",
+      "Missing guarantors",
+      "A structure that does not fit the purpose, such as a long term on a working capital need"
+    ],
+    "feeds": [
+      "The request section of the credit memo",
+      "The pricing and structure being analyzed",
+      "The [[commitment-letter|commitment letter]] after approval"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "application",
+    "module": "m03"
+  },
+  {
+    "id": "commitment-letter",
+    "name": "Commitment letter",
+    "group": "Loan documents",
+    "x": "The bank's binding offer to lend on stated terms once listed conditions are met",
+    "who": "The bank issues it after credit approval. The borrower accepts by signing and returning it before it expires.",
+    "why": "It turns an approval into a promise. Every term and [[condition-precedent|condition]] in it should match what was approved, because the loan documents are drafted from it.",
+    "read": [
+      "Amount, rate, term and amortization",
+      "Collateral and guarantors",
+      "Covenants and reporting requirements",
+      "Conditions to closing",
+      "Expiry date and fees"
+    ],
+    "check": [
+      "Every term matches the approved credit memo",
+      "Every condition of approval appears",
+      "Financial covenants are defined exactly, with test dates",
+      "It carries an expiry date",
+      "Any change after approval goes back to the approver before the letter goes out"
+    ],
+    "flags": [
+      "Terms that differ from the approval",
+      "Conditions left out",
+      "Vague covenant definitions",
+      "No expiry date",
+      "An accepted letter that sat for months before closing"
+    ],
+    "feeds": [
+      "Instructions to the lawyer or document preparer",
+      "The closing checklist",
+      "The loan agreement and the note"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "closing",
+    "module": "m28"
+  },
+  {
+    "id": "promissory-note",
+    "name": "Promissory note",
+    "group": "Loan documents",
+    "x": "The borrower's signed promise to repay a stated amount, with interest, on stated dates",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The terms inside a promissory note",
+      "doc": "Promissory note",
+      "sub": "Signed by the borrower at closing",
+      "rows": [
+        {
+          "label": "Borrower",
+          "note": "Exact legal name, matching the entity documents"
+        },
+        {
+          "label": "Principal amount"
+        },
+        {
+          "label": "Interest rate",
+          "note": "Fixed, or index plus spread, with how and when it resets"
+        },
+        {
+          "label": "Payment schedule",
+          "note": "Amount, due dates and how interest is counted"
+        },
+        {
+          "label": "Maturity date",
+          "note": "When any remaining balance is due"
+        },
+        {
+          "label": "Late charge and default rate"
+        },
+        {
+          "label": "Prepayment terms"
+        },
+        {
+          "label": "Events of default",
+          "note": "Often by reference to the loan agreement"
+        },
+        {
+          "label": "Signature",
+          "note": "By a person the resolution authorizes, signing in the right capacity"
+        }
+      ]
+    },
+    "who": "The bank's lawyer or document system prepares it. The borrower signs it at closing, and the bank keeps the original.",
+    "why": "The [[promissory-note|note]] is the debt itself. Everything else in the file supports it: the security documents secure it and the guaranty backs it.",
+    "read": [
+      "Borrower name",
+      "Amount and rate",
+      "Payments and maturity",
+      "Default and prepayment terms",
+      "Signature block"
+    ],
+    "check": [
+      "Every term matches the commitment letter and the approval",
+      "The rate index, spread, floor and [[day-count|day count]] are stated correctly",
+      "The payment amortizes the loan as approved",
+      "It is signed by an authorized person, with title shown",
+      "The original is in the vault, or the electronic record is intact"
+    ],
+    "flags": [
+      "Signed in a personal capacity when the borrower is an entity, or the reverse",
+      "A maturity or rate that differs from the approval",
+      "Blanks left unfilled",
+      "A lost original",
+      "Changes made by hand without initials"
+    ],
+    "feeds": [
+      "The loan as booked on the bank's system",
+      "Payment and maturity ticklers",
+      "Enforcement, if the loan defaults"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "consumer",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "closing",
+    "module": "m28"
+  },
+  {
+    "id": "loan-agreement",
+    "name": "Loan agreement",
+    "group": "Loan documents",
+    "x": "The contract that sets the rules of the loan: promises, covenants, reporting and defaults",
+    "who": "The bank's lawyer drafts it from the commitment letter. Borrower and bank both sign.",
+    "why": "The note says what is owed. The [[loan-agreement|loan agreement]] says how the borrower must behave while it is owed, and what the bank may do if it does not.",
+    "read": [
+      "Definitions, where covenant terms are fixed",
+      "Conditions to closing and to each advance",
+      "[[financial-covenant|Financial covenants]]",
+      "[[reporting-requirement|Reporting requirements]] and due dates",
+      "Events of default and remedies"
+    ],
+    "check": [
+      "Covenant definitions match the way the underwriter calculated them",
+      "Test dates and required levels match the approval",
+      "Reporting items and deadlines are entered on ticklers",
+      "Limits on added debt, liens, distributions and asset sales are present where approved",
+      "[[cross-default|Cross-default]] and cross-collateral clauses reach the related loans"
+    ],
+    "flags": [
+      "A covenant defined so loosely that it can never be failed",
+      "Reporting requirements missing",
+      "Terms agreed at the closing table that credit never approved",
+      "No default tied to a change of ownership or management, where that matters"
+    ],
+    "feeds": [
+      "Covenant tests in servicing",
+      "The form of the [[compliance-certificate|compliance certificate]]",
+      "Ticklers for statements, returns and insurance"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "closing",
+    "module": "m28"
+  },
+  {
+    "id": "security-agreement",
+    "name": "Security agreement",
+    "group": "Loan documents",
+    "x": "The contract in which a borrower grants the bank a lien on business assets",
+    "who": "The bank's lawyer or document system prepares it. The owner of the collateral signs it at closing.",
+    "why": "It creates the bank's right to the collateral. Without a signed [[security-agreement|security agreement]] that describes the assets, a UCC-1 perfects nothing.",
+    "read": [
+      "Who grants the lien",
+      "The collateral description",
+      "The debts it secures",
+      "The borrower's duties toward the collateral",
+      "The bank's rights on default"
+    ],
+    "check": [
+      "The party granting the lien actually owns the collateral",
+      "The description covers what was approved: all business assets, or specific items with serial numbers",
+      "It secures this loan, and other loans if [[cross-collateral|cross-collateral]] was approved",
+      "Titled vehicles, deposit accounts and securities get the extra steps they need",
+      "The UCC-1 is filed to match"
+    ],
+    "flags": [
+      "Collateral owned by an affiliate that did not sign",
+      "A description narrower than the approval",
+      "Equipment described with no serial numbers",
+      "Collateral already under another lender's lien",
+      "No matching UCC-1"
+    ],
+    "feeds": [
+      "Creation of the lien",
+      "The collateral description on the UCC-1",
+      "The collateral section of the file"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "sba",
+      "farm"
+    ],
+    "stage": "closing",
+    "module": "m28"
+  },
+  {
+    "id": "deed-of-trust",
+    "name": "Deed of trust or mortgage",
+    "group": "Loan documents",
+    "x": "The recorded document that gives the bank a lien on real estate",
+    "who": "The bank's lawyer or the title company prepares it. The property owner signs before a notary, and it is recorded in the county land records.",
+    "why": "It is what lets the bank foreclose if the loan is not paid. Whether a state uses a [[deed-of-trust|deed of trust]] or a [[mortgage|mortgage]] depends on local law, and the purpose is the same.",
+    "read": [
+      "The owner granting the lien",
+      "Legal description",
+      "The debt secured and its amount",
+      "Assignment of rents and leases",
+      "The recording stamp: date and number"
+    ],
+    "check": [
+      "The party granting the lien is the owner of record in the title commitment",
+      "The legal description matches the title commitment and the survey",
+      "It was recorded, and the title policy insures it in the agreed position",
+      "It includes, or is paired with, an [[assignment-of-rents|assignment of rents]] for income property",
+      "It secures future advances on a construction loan or line, where intended"
+    ],
+    "flags": [
+      "Signed by someone other than the owner of record",
+      "An error in the legal description",
+      "Never recorded, or recorded after another lien",
+      "Property owned by a person or entity that is neither borrower nor guarantor",
+      "A spouse's signature missing where state law requires it"
+    ],
+    "feeds": [
+      "[[first-lien|First lien]] position on the real estate",
+      "The title policy",
+      "The right to foreclose"
+    ],
+    "for": [
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "consumer",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "closing",
+    "module": "m28"
+  },
+  {
+    "id": "guaranty",
+    "name": "Guaranty",
+    "group": "Loan documents",
+    "x": "A person's or company's signed promise to pay the loan if the borrower does not",
+    "who": "The bank's lawyer or document system prepares it. Each [[guarantor|guarantor]] signs separately at closing.",
+    "why": "Most business borrowers are entities whose owners are not otherwise liable. A [[guaranty|guaranty]] puts the owners' own assets behind the loan and keeps them committed when things go badly.",
+    "read": [
+      "Who guarantees",
+      "Which debts are covered",
+      "Unlimited or limited, and the limit",
+      "Whether the bank may pursue the guarantor directly",
+      "The waivers the guarantor gives"
+    ],
+    "check": [
+      "Every owner that policy requires has signed; SBA 7(a) loans require each owner of 20% or more",
+      "The guarantor signs as an individual, not as an officer",
+      "An [[unlimited-guaranty|unlimited]] or [[limited-guaranty|limited]] guaranty, as approved",
+      "No spouse was made to sign only because of marriage, which [[regulation-b|Regulation B]] bars when the applicant qualifies alone",
+      "An entity guarantor has its own resolution",
+      "A trust that guarantees has the trustee's authority documented"
+    ],
+    "flags": [
+      "A guaranty signed with a corporate title",
+      "A limit lower than approved",
+      "A guarantor whose assets all sit with a spouse or a trust that did not sign",
+      "A missing guarantor found after closing",
+      "A guaranty that covers one of several loans when all were intended"
+    ],
+    "feeds": [
+      "The [[tertiary-repayment|third source of repayment]]",
+      "The guarantor analysis in the memo",
+      "Yearly requests for personal financial statements and returns"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm"
+    ],
+    "stage": "closing",
+    "module": "m24"
+  },
+  {
+    "id": "subordination-agreement",
+    "name": "Subordination agreement",
+    "group": "Loan documents",
+    "x": "An agreement in which another creditor accepts being paid after the bank",
+    "who": "The bank's lawyer drafts it. The junior party signs: an owner, a seller holding a note, another lender or a tenant.",
+    "why": "Debt owed to owners and sellers competes with the bank for the same cash. [[subordination|Subordination]] puts the bank first, and can stop payments on the junior debt altogether.",
+    "read": [
+      "Who is subordinating, and which debt",
+      "Whether payments are allowed, and when they must stop",
+      "Lien priority, if the junior debt is secured",
+      "How long it lasts"
+    ],
+    "check": [
+      "The amount and note described match the junior debt in the file",
+      "Payment terms match the approval: full [[standby-debt|standby]], interest only, or payments while covenants are met",
+      "For SBA 7(a) loans, seller debt counted as injection is on full standby for the life of the loan",
+      "The junior creditor may not sue or take collateral without the bank's consent",
+      "Where the owners hold the real estate separately, the related lease is subordinated to the bank's lien"
+    ],
+    "flags": [
+      "Owner or seller debt on the balance sheet with no agreement",
+      "Payments being made on debt that is supposed to stand still",
+      "A junior lender with a lien and no [[intercreditor|intercreditor agreement]]",
+      "An agreement signed by the borrower but not by the creditor"
+    ],
+    "feeds": [
+      "Treating the junior debt as equity in [[tangible-net-worth|tangible net worth]]",
+      "Debt service used in coverage",
+      "Covenant tests on payments to owners"
+    ],
+    "for": [
+      "business",
+      "line",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "sba"
+    ],
+    "stage": "closing",
+    "module": "m25"
+  },
+  {
+    "id": "sba-form-1919",
+    "name": "SBA Form 1919: borrower information form",
+    "group": "SBA and program forms",
+    "x": "The SBA 7(a) application form in which the business and its owners answer the program's eligibility questions",
+    "viz": {
+      "kind": "flow",
+      "title": "Where Form 1919 goes",
+      "nodes": [
+        {
+          "h": "Applicant fills it in",
+          "x": "One form for each co-borrower",
+          "tone": "c"
+        },
+        {
+          "h": "Lender reviews answers",
+          "x": "Ownership, affiliates, eligibility questions"
+        },
+        {
+          "h": "Data keyed in",
+          "x": "Into the SBA loan system"
+        },
+        {
+          "h": "Signed form kept",
+          "x": "In the lender's loan file",
+          "tone": "good"
+        }
+      ]
+    },
+    "who": "The applicant business completes and signs it, one for each co-borrower. The lender keys the data into the SBA loan system and keeps the signed form on file.",
+    "why": "SBA guarantees only eligible loans, and a guaranty can be lost if the loan was never eligible. This form is the borrower's signed statement of the facts that eligibility rests on.",
+    "read": [
+      "Who owns the business, and in what shares",
+      "Affiliated businesses",
+      "Answers to the eligibility questions",
+      "The citizenship certifications, signed as a supplement",
+      "Signatures and dates"
+    ],
+    "check": [
+      "It is the current version, dated March 19, 2025",
+      "One form for each co-borrower",
+      "Owners agree with the entity documents and the tax returns",
+      "Since March 1, 2026 every direct and indirect owner and every required guarantor must be a U.S. citizen or U.S. national whose principal residence is in the United States, its territories or possessions",
+      "Any answer that calls for an explanation has one in the file",
+      "Form 1920 was retired on August 1, 2023 and Form 912 is no longer used, so neither belongs in a new file"
+    ],
+    "flags": [
+      "Ownership that differs from the K-1s",
+      "Affiliates the applicant did not list",
+      "An old version of the form",
+      "An unsigned form, or one signed before changes were made",
+      "An owner who does not meet the citizenship rule"
+    ],
+    "feeds": [
+      "The eligibility section of the SBA credit memo",
+      "Data entered in the SBA loan system",
+      "The list of people who must guarantee: each owner of 20% or more"
+    ],
+    "for": [
+      "sba"
+    ],
+    "stage": "application",
+    "module": "m19"
+  },
+  {
+    "id": "sba-form-413",
+    "name": "SBA Form 413: personal financial statement",
+    "group": "SBA and program forms",
+    "x": "The SBA's personal financial statement form for owners of 20% or more and for guarantors",
+    "viz": {
+      "kind": "tiles",
+      "title": "SBA Form 413 at a glance",
+      "items": [
+        {
+          "v": "20%",
+          "label": "Ownership that requires one",
+          "note": "Plus every guarantor",
+          "tone": "c"
+        },
+        {
+          "v": "90 days",
+          "label": "How current it must be"
+        },
+        {
+          "v": "Or equivalent",
+          "label": "A lender's own form is accepted",
+          "note": "If it gathers the same facts"
+        }
+      ]
+    },
+    "who": "Each owner of 20% or more and each guarantor completes and signs one. A lender may use its own form if it is equivalent.",
+    "why": "SBA requires an unlimited guaranty from every owner of 20% or more. The lender also has to look at the owners' liquidity as part of the [[credit-elsewhere|credit elsewhere test]].",
+    "read": [
+      "Cash, securities and retirement accounts",
+      "Real estate owned and the debt against it",
+      "Notes payable and other debts",
+      "Contingent liabilities",
+      "Date and signatures"
+    ],
+    "check": [
+      "It is dated within 90 days",
+      "Every owner of 20% or more and every guarantor has one, with a spouse's and minor children's interests combined in the 20% count",
+      "Figures are checked as for any [[pfs|personal financial statement]]: statements, credit report, tax return",
+      "Equity in personal real estate, in case the business collateral falls short",
+      "Liquidity is weighed in the credit elsewhere finding"
+    ],
+    "flags": [
+      "A statement older than 90 days",
+      "An owner of 20% or more with no form",
+      "Large liquid assets that put the credit elsewhere finding in doubt",
+      "Real estate equity not offered when the loan is not fully secured",
+      "Debts on the credit report that are not listed"
+    ],
+    "feeds": [
+      "The guarantor analysis",
+      "The credit elsewhere finding in the credit memo",
+      "The collateral analysis, where personal real estate is needed"
+    ],
+    "for": [
+      "sba"
+    ],
+    "stage": "application",
+    "module": "m19"
+  },
+  {
+    "id": "sba-form-159",
+    "name": "SBA Form 159: fee disclosure",
+    "group": "SBA and program forms",
+    "x": "The form that discloses fees paid to agents, such as brokers and packagers, on an SBA loan",
+    "who": "The applicant, the agent and the lender sign it. The lender is responsible for getting it completed.",
+    "why": "SBA limits who may be paid for helping with a loan, and how much. The form puts every agent's fee on the record.",
+    "read": [
+      "Who was paid",
+      "What service was provided",
+      "The amount, and who paid it",
+      "Signatures of applicant, agent and lender"
+    ],
+    "check": [
+      "It is required when an agent is paid, or when the lender's own packaging fees exceed $2,500",
+      "Every broker, packager or consultant on the deal is covered",
+      "Amounts agree with the closing statement and invoices",
+      "The fee is for a service actually provided",
+      "No one is paid a fee that depends on something the program does not allow"
+    ],
+    "flags": [
+      "A broker on the deal and no form",
+      "Fees on the closing statement that the form does not show",
+      "A fee that looks large for the work described",
+      "A form signed in blank"
+    ],
+    "feeds": [
+      "The SBA closing file",
+      "The lender's compliance record, which SBA reviews if it is asked to honor the guaranty"
+    ],
+    "for": [
+      "sba"
+    ],
+    "stage": "closing",
+    "module": "m19"
+  },
+  {
+    "id": "sba-form-1050",
+    "name": "SBA Form 1050: settlement sheet",
+    "group": "SBA and program forms",
+    "x": "The record, signed at first disbursement, of where the proceeds of an SBA 7(a) loan went",
+    "who": "The lender prepares it, and lender and borrower sign it at the first disbursement. A lender may use an equivalent document.",
+    "why": "SBA approves a loan for stated uses. The settlement sheet documents that the money went where the approval said, which matters if the lender later asks SBA to pay on its guaranty.",
+    "read": [
+      "Each payee and amount",
+      "The use each payment serves",
+      "The borrower's injection and how it was shown",
+      "Signatures and date"
+    ],
+    "check": [
+      "It is required, or an equivalent, at first disbursement, except for SBA Express, Export Express and 7(a) Small loans",
+      "Uses match the approved [[sources-and-uses|sources and uses]]",
+      "The [[equity-injection|equity injection]] was verified before the loan funded",
+      "Payments went to the parties named, with supporting invoices or payoff letters",
+      "The tax transcript check, by Form 4506-C or Form 8821, was completed first"
+    ],
+    "flags": [
+      "Proceeds used for something not approved",
+      "Working capital paid straight to an owner",
+      "No proof of the injection",
+      "A form completed long after the money went out"
+    ],
+    "feeds": [
+      "The SBA closing file",
+      "Proof of use of proceeds if the guaranty is ever called on",
+      "The lender's closing checklist"
+    ],
+    "for": [
+      "sba"
+    ],
+    "stage": "closing",
+    "module": "m19"
+  },
+  {
+    "id": "sba-authorization",
+    "name": "SBA loan authorization",
+    "group": "SBA and program forms",
+    "x": "The document that sets the terms and conditions on which SBA guarantees a loan",
+    "viz": {
+      "kind": "flow",
+      "title": "From approval to a guaranty the bank can rely on",
+      "nodes": [
+        {
+          "h": "Credit approval",
+          "x": "Eligibility and credit decided"
+        },
+        {
+          "h": "SBA loan number",
+          "x": "Issued through the SBA loan system"
+        },
+        {
+          "h": "Authorization",
+          "x": "Terms and conditions of the guaranty",
+          "tone": "c"
+        },
+        {
+          "h": "Closing",
+          "x": "Every condition met and documented"
+        },
+        {
+          "h": "Guaranty holds",
+          "x": "If the file proves it",
+          "tone": "good"
+        }
+      ]
+    },
+    "who": "How it is produced depends on the lender's authority and on current SBA procedure. A lender with [[plp|delegated authority]] decides eligibility and credit itself, and SBA issues the loan number without a credit review.",
+    "why": "The guaranty is conditional. If the lender closes the loan on different terms, or skips a condition, SBA can reduce or deny payment on the guaranty when the loan fails.",
+    "read": [
+      "Borrower, amount, guaranty percentage and maturity",
+      "Use of proceeds",
+      "Collateral and lien positions required",
+      "Guarantors",
+      "Injection, standby debt and insurance conditions"
+    ],
+    "check": [
+      "The loan documents match it term for term",
+      "Each condition has proof in the file: injection, liens, insurance, standby agreements",
+      "Collateral was taken in the positions stated",
+      "Any change after approval was handled the way current SBA procedure requires, and documented",
+      "The current [[sop|SOP]] is followed, since forms and steps change from one version to the next"
+    ],
+    "flags": [
+      "A lien position weaker than the one stated",
+      "A use of proceeds that changed without approval",
+      "A required guarantor who never signed",
+      "Life or hazard insurance required but never obtained",
+      "Conditions marked complete with nothing in the file to show it"
+    ],
+    "feeds": [
+      "The closing checklist for the SBA loan",
+      "The note, guaranties and security documents",
+      "The file SBA reviews before it pays on a guaranty"
+    ],
+    "for": [
+      "sba"
+    ],
+    "stage": "closing",
+    "module": "m19"
+  },
+  {
+    "id": "borrowing-base-certificate",
+    "name": "Borrowing base certificate",
+    "group": "Servicing",
+    "x": "The borrower's signed calculation of how much it may draw on a line, based on current receivables and inventory",
+    "viz": {
+      "kind": "anatomy",
+      "title": "A borrowing base certificate, top to bottom",
+      "doc": "Borrowing base certificate",
+      "sub": "As of a stated date, signed by an officer of the borrower",
+      "rows": [
+        {
+          "sec": "Receivables"
+        },
+        {
+          "label": "Total accounts receivable",
+          "note": "Must tie to the aging report of the same date"
+        },
+        {
+          "label": "Less ineligible receivables",
+          "note": "Past the age limit, related parties, disputed, and amounts over the concentration limit"
+        },
+        {
+          "label": "Eligible receivables"
+        },
+        {
+          "label": "Times the advance rate",
+          "note": "Set in the loan agreement"
+        },
+        {
+          "label": "Receivables availability"
+        },
+        {
+          "sec": "Inventory"
+        },
+        {
+          "label": "Eligible inventory",
+          "note": "Often limited to certain kinds, with a cap"
+        },
+        {
+          "label": "Times the advance rate"
+        },
+        {
+          "label": "Inventory availability"
+        },
+        {
+          "sec": "Result"
+        },
+        {
+          "label": "Borrowing base",
+          "note": "The most the borrower may have outstanding, up to the committed amount"
+        },
+        {
+          "label": "Less loans and letters of credit outstanding"
+        },
+        {
+          "label": "Excess availability",
+          "note": "Negative means the line is over-advanced and must be paid down"
+        }
+      ]
+    },
+    "who": "The borrower's controller or owner prepares and signs it, as often as the loan agreement says. The frequency varies from bank to bank and from loan to loan.",
+    "why": "On a formula line the collateral changes every day. The [[borrowing-base-certificate|certificate]] keeps the loan tied to collateral that exists now, not to what existed at closing.",
+    "read": [
+      "The as-of date",
+      "Total and [[eligible-receivables|eligible receivables]]",
+      "The [[borrowing-base|borrowing base]]",
+      "Loans outstanding",
+      "Excess availability, or the shortfall"
+    ],
+    "check": [
+      "Receivables tie to the [[aging|aging report]], and inventory to the listing, for the same date",
+      "Ineligible items are removed the way the loan agreement defines them",
+      "[[advance-rate|Advance rates]] and caps match the agreement",
+      "The arithmetic is right",
+      "An over-advance is cured within the time the agreement allows",
+      "Totals are compared with the financial statements, and with a [[field-exam|field exam]] where one is done"
+    ],
+    "flags": [
+      "Certificates that arrive late, or not at all",
+      "Ineligible receivables that never change",
+      "Receivables rising while sales are flat",
+      "Availability at or near zero month after month",
+      "Numbers that do not tie to the aging report",
+      "[[dilution|Dilution]] growing: more credits, returns and write-offs"
+    ],
+    "feeds": [
+      "The amount the bank will advance",
+      "Monitoring of the line",
+      "The annual review and the renewal decision"
+    ],
+    "for": [
+      "line"
+    ],
+    "stage": "servicing",
+    "module": "m17"
+  },
+  {
+    "id": "compliance-certificate",
+    "name": "Covenant compliance certificate",
+    "group": "Servicing",
+    "x": "The borrower's signed statement, sent with its financials, that each covenant was met, with the calculations",
+    "viz": {
+      "kind": "anatomy",
+      "title": "A covenant compliance certificate",
+      "doc": "Compliance certificate",
+      "sub": "Sent with each set of financial statements the loan agreement requires",
+      "rows": [
+        {
+          "label": "Period covered",
+          "note": "Must match the financial statements attached"
+        },
+        {
+          "label": "Each financial covenant",
+          "note": "Named as the loan agreement names it"
+        },
+        {
+          "label": "Required level",
+          "note": "From the loan agreement"
+        },
+        {
+          "label": "Actual result, with the calculation",
+          "note": "Recompute it from the statements"
+        },
+        {
+          "label": "In compliance: yes or no",
+          "note": "A no starts the waiver or default process"
+        },
+        {
+          "label": "Statement that no default exists",
+          "note": "Or a description of any that does"
+        },
+        {
+          "label": "Officer's signature and date"
+        }
+      ]
+    },
+    "who": "An officer of the borrower prepares and signs it. The bank's analyst or portfolio manager recomputes it.",
+    "why": "Covenants only protect the bank if someone tests them. The [[compliance-certificate|certificate]] makes the borrower do the calculation, sign for it and bring any failure forward.",
+    "read": [
+      "Period covered",
+      "Each covenant, required against actual",
+      "Any failure the borrower reports",
+      "Signature and date"
+    ],
+    "check": [
+      "Recompute every ratio from the statements, using the loan agreement's definitions",
+      "The certificate and statements arrived by the due date",
+      "A covenant that passes by a hair is looked at more closely",
+      "A failure gets a written [[waiver|waiver]], an amendment or a reservation of rights, decided by someone with authority",
+      "Results are logged so the trend can be seen"
+    ],
+    "flags": [
+      "A certificate with no calculations",
+      "A failure the borrower did not report",
+      "Definitions changed to get to a pass",
+      "Late delivery, time after time",
+      "A failure nobody at the bank acted on"
+    ],
+    "feeds": [
+      "Covenant tracking and the [[tickler|tickler]] system",
+      "The [[risk-rating|risk rating]]",
+      "The annual review"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "sba",
+      "nonprofit"
+    ],
+    "stage": "servicing",
+    "module": "m29"
+  },
+  {
+    "id": "credit-memo",
+    "name": "Credit memo",
+    "group": "Servicing",
+    "x": "The underwriter's written case for a loan: the request, the analysis, the risks and a recommendation",
+    "viz": {
+      "kind": "anatomy",
+      "title": "The sections of a credit memo",
+      "doc": "Credit memo",
+      "sub": "Section order varies from bank to bank",
+      "rows": [
+        {
+          "label": "Request and recommendation",
+          "note": "Who, how much, for what, on what terms, and the answer asked for"
+        },
+        {
+          "label": "Borrower and ownership",
+          "note": "What the business does, who owns it and who runs it"
+        },
+        {
+          "label": "Purpose, sources and uses"
+        },
+        {
+          "label": "Financial analysis",
+          "note": "Trends first, then the reasons behind them"
+        },
+        {
+          "label": "Repayment sources",
+          "note": "Cash flow first, collateral second, guarantors third"
+        },
+        {
+          "label": "Collateral",
+          "note": "Value, basis of value, lien position, loan to value"
+        },
+        {
+          "label": "Guarantors and global cash flow"
+        },
+        {
+          "label": "Risks and mitigants",
+          "note": "Each real risk, and what offsets it"
+        },
+        {
+          "label": "Policy exceptions",
+          "note": "Each one stated, with the reason it is acceptable"
+        },
+        {
+          "label": "Risk rating",
+          "note": "With the reasons for it"
+        },
+        {
+          "label": "Covenants, conditions and structure"
+        }
+      ]
+    },
+    "who": "The underwriter or credit analyst writes it, with the relationship manager's input. The person or committee with authority signs to approve.",
+    "why": "The [[credit-memo|credit memo]] is the bank's record of why it made the loan. Approvers decide from it, examiners and loan reviewers judge it later, and the next analyst begins from it.",
+    "read": [
+      "The request and recommendation",
+      "Primary [[primary-repayment|source of repayment]] and coverage",
+      "Collateral and loan to value",
+      "Risks and mitigants",
+      "Policy exceptions and the risk rating"
+    ],
+    "check": [
+      "Every number ties to the spread and to the source documents",
+      "The memo answers how the loan is repaid, and what happens if that fails",
+      "Risks are specific to this borrower, not a stock list",
+      "Exceptions to policy are named, not buried",
+      "The approved terms match the term sheet and, later, the loan documents",
+      "For SBA loans, the credit elsewhere reason is stated"
+    ],
+    "flags": [
+      "A description of the borrower with no analysis",
+      "Projections accepted without being tested",
+      "Weaknesses left out",
+      "Numbers that differ from the spread",
+      "A rating better than the analysis supports"
+    ],
+    "feeds": [
+      "The approval decision",
+      "The commitment letter and the loan documents",
+      "The starting point for every annual review"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "consumer",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "underwriting",
+    "module": "m27"
+  },
+  {
+    "id": "annual-review",
+    "name": "Annual review",
+    "group": "Servicing",
+    "x": "A yearly re-underwriting of an existing loan from new financials, ending in a confirmed or changed risk rating",
+    "viz": {
+      "kind": "cycle",
+      "title": "The yearly loop on an existing loan",
+      "nodes": [
+        {
+          "h": "Collect",
+          "x": "Statements, returns, rent roll, personal statements"
+        },
+        {
+          "h": "Spread and compare",
+          "x": "New year beside the prior years"
+        },
+        {
+          "h": "Test covenants",
+          "x": "Recompute each one"
+        },
+        {
+          "h": "Rate",
+          "x": "Confirm or change the risk rating",
+          "tone": "warn"
+        },
+        {
+          "h": "Act",
+          "x": "Renew, amend, watch or exit"
+        }
+      ]
+    },
+    "who": "The portfolio manager, analyst or relationship manager, depending on how the bank is organized. Which loans get a full review, and how often, is set by bank policy.",
+    "why": "A loan is underwritten once and then lives for years. The [[annual-review|annual review]] checks whether the reasons for making it still hold, and catches trouble while there are still choices.",
+    "read": [
+      "This year's results against last year's and against the original underwriting",
+      "Covenant results",
+      "Payment history and line usage",
+      "Collateral: value, insurance, taxes, lien filings",
+      "Risk rating, and the reason for any change"
+    ],
+    "check": [
+      "Current statements and returns were received and spread",
+      "Coverage, leverage and liquidity are recomputed",
+      "Guarantor information is refreshed as the loan documents require",
+      "Insurance, property taxes and [[ucc-1|UCC]] continuation dates are current",
+      "The [[risk-rating|risk rating]] reflects today's facts",
+      "Follow-up items carry a name and a date"
+    ],
+    "flags": [
+      "A review that is overdue",
+      "A review built on old financials because new ones never came",
+      "Falling coverage with no change in rating",
+      "A line that never pays down",
+      "The same follow-up items carried from year to year"
+    ],
+    "feeds": [
+      "The risk rating and the [[watch-list|watch list]]",
+      "The [[renewal|renewal]] decision on a line",
+      "The bank's loan loss reserve estimate"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "servicing",
+    "module": "m29"
+  },
+  {
+    "id": "site-visit-report",
+    "name": "Site visit report",
+    "group": "Servicing",
+    "x": "A short written record of what a banker saw at the borrower's business or property, with the date and photographs",
+    "who": "The relationship manager, underwriter or an inspector who visits in person. Bank policy sets when a visit is required and how often it is repeated.",
+    "why": "Financial statements cannot show an empty parking lot, idle machines or a roof that needs replacing. A visit confirms the business and the collateral exist and are in the condition the file claims.",
+    "read": [
+      "Date, and who visited",
+      "What was seen: activity, condition, occupancy",
+      "Who was met and what they said",
+      "Photographs",
+      "Anything that differs from the file"
+    ],
+    "check": [
+      "The address visited is the collateral or the place of business in the file",
+      "Condition and occupancy agree with the appraisal and the rent roll",
+      "Inventory and equipment on site look in line with the balance sheet",
+      "The report says what was seen, not only that a visit took place",
+      "Concerns are carried into the memo or the review"
+    ],
+    "flags": [
+      "No visit when policy requires one",
+      "Vacant space that the rent roll shows as leased",
+      "Deferred maintenance",
+      "Equipment that is missing or carries another lender's tag",
+      "Signs of a use or tenant nobody mentioned, or of an environmental problem"
+    ],
+    "feeds": [
+      "The collateral and management sections of the credit memo",
+      "The annual review",
+      "[[early-warning|Early warning signs]] for the portfolio manager"
+    ],
+    "for": [
+      "business",
+      "line",
+      "equipment",
+      "acquisition",
+      "cre-owner",
+      "cre-investor",
+      "construction",
+      "sba",
+      "farm",
+      "nonprofit"
+    ],
+    "stage": "underwriting",
+    "module": "m29"
+  }
+]

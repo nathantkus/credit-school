@@ -1,0 +1,562 @@
+{
+  "id": "m06",
+  "viz": {
+    "kind": "tree",
+    "title": "Three jobs, six lessons",
+    "cap": "First read the statement as reported, then adjust it, then decide how much of it to believe",
+    "root": { "h": "The income statement", "x": "From sales to net income", "tone": "n", "kids": [
+      { "h": "Read it", "edge": "as reported", "x": "What the statement says", "tone": "a", "kids": [
+        { "h": "Top line to bottom line", "x": "Lesson 1: every line and subtotal" },
+        { "h": "Margins", "x": "Lesson 2: subtotals as a share of sales" },
+        { "h": "Common-size and trend", "x": "Lesson 3: what moved, and why" }
+      ] },
+      { "h": "Adjust it", "edge": "for lending", "x": "What a lender changes", "tone": "b", "kids": [
+        { "h": "EBITDA and its limits", "x": "Lesson 4: profit before financing and non-cash costs" },
+        { "h": "Add-backs and adjustments", "x": "Lesson 5: owner choices and one-time items" }
+      ] },
+      { "h": "Question it", "edge": "for the future", "x": "Whether it will repeat", "tone": "c", "kids": [
+        { "h": "Quality of earnings", "x": "Lesson 6: recurring, spread out, sound, and paid in cash" }
+      ] }
+    ] }
+  },
+  "lessons": [
+    {
+      "id": "m06-l1",
+      "big": "An income statement is a staircase down from sales. Each step removes one kind of cost and leaves a subtotal with a name. Lenders read the subtotals as closely as the bottom line.",
+      "blocks": [
+        { "t": "p", "x": "The [[income-statement|income statement]] answers one question: over this period, did the business take in more than it used up? It starts with sales at the top, which is why sales are called the top line, and ends with [[net-income|net income]], the bottom line. In between it removes costs in a fixed order. Learn the order once and you can read any company's statement." },
+        { "t": "viz", "kind": "waterfall", "title": "From sales to net income, Larkfield FY2025", "cap": "About 70 cents of each sales dollar is gone at the first step. Six cents reach the bottom", "fmt": "usd",
+          "items": [
+            { "label": "Sales", "v": 8900000, "kind": "start" },
+            { "label": "Cost of goods sold", "v": 6185500, "kind": "sub" },
+            { "label": "Gross profit", "v": 2714500, "kind": "total" },
+            { "label": "Operating expenses", "v": 2089500, "kind": "sub" },
+            { "label": "Operating profit", "v": 625000, "kind": "total" },
+            { "label": "Other income", "v": 12000, "kind": "add" },
+            { "label": "Interest", "v": 79000, "kind": "sub" },
+            { "label": "Taxes", "v": 8370, "kind": "sub" },
+            { "label": "Net income", "v": 549630, "kind": "total" }
+          ] },
+        { "t": "p", "x": "Notice what is not on the page. An income statement holds no loan principal payments, no equipment purchases and no money taken out by the owners. Those are movements of cash, not costs of the period, and they live on the balance sheet and the cash flow statement. A company can show a healthy bottom line and still run short of cash, which is why this module ends with a lesson on how far to trust the profit." },
+        { "t": "h", "x": "The lines, one at a time" },
+        { "t": "viz", "kind": "anatomy", "doc": "Income statement", "sub": "Larkfield Packaging, Inc., year ended December 31, 2025", "title": "An income statement, line by line", "cap": "Costs are shown as positive amounts and subtracted. The highlighted rows are the subtotals", "fmt": "usd",
+          "rows": [
+            { "label": "Sales", "v": 8900000, "note": "Also called revenue, or the top line. Boxes shipped, paid for or not" },
+            { "label": "Cost of goods sold", "v": 6185500, "note": "The cost of making the boxes that were sold" },
+            { "label": "Gross profit", "v": 2714500, "hl": true, "note": "What is left to run the company", "tone": "a" },
+            { "sec": "Operating expenses" },
+            { "label": "Payroll", "v": 667500, "note": "Wages outside cost of goods sold" },
+            { "label": "Officer pay", "v": 400000, "note": "Salaries of the two owners. Lesson 5 returns to this line" },
+            { "label": "Rent", "v": 228000, "note": "Paid to the owners' property company" },
+            { "label": "Other operating costs", "v": 534000 },
+            { "label": "Depreciation", "v": 260000, "note": "A cost with no cash paid this year" },
+            { "label": "Total operating expenses", "v": 2089500 },
+            { "label": "Operating profit", "v": 625000, "hl": true, "note": "Profit from the business itself, before financing and taxes", "tone": "a" },
+            { "sec": "Below the operating line" },
+            { "label": "Other income", "v": 12000, "note": "Not from selling boxes. Always ask what it is" },
+            { "label": "Interest expense", "v": 79000, "note": "The cost of debt. Principal payments are not here" },
+            { "label": "Profit before taxes", "v": 558000, "hl": true, "tone": "a" },
+            { "label": "Income taxes", "v": 8370, "note": "Small, because an S corporation's owners pay the tax" },
+            { "label": "Net income", "v": 549630, "hl": true, "note": "The bottom line", "tone": "a" }
+          ] },
+        { "t": "p", "x": "[[cogs|Cost of goods sold]] holds the costs that rise and fall with each box made. What remains, [[gross-profit|gross profit]], must pay for everything else. [[operating-expenses|Operating expenses]] are the costs of running the company whether it ships one box or a million: office staff, the owners' salaries, rent, insurance, depreciation. What remains after those is [[operating-profit|operating profit]], the best single measure of the business itself, because it ignores how the company is financed and taxed." },
+        { "t": "viz", "kind": "segbar", "title": "Larkfield's operating expenses, FY2025", "cap": "Two of the five go to the owners: their own pay, and rent on the building they own", "fmt": "usd",
+          "segs": [
+            { "label": "Payroll", "v": 667500, "tone": "a" },
+            { "label": "Other operating costs", "v": 534000, "tone": "n" },
+            { "label": "Officer pay", "v": 400000, "tone": "c" },
+            { "label": "Depreciation", "v": 260000, "tone": "b" },
+            { "label": "Rent", "v": 228000, "tone": "c" }
+          ] },
+        { "t": "p", "x": "Below operating profit come items that depend on choices more than on operations. [[interest|Interest]] depends on how much the company borrowed. Taxes depend on its legal form. Larkfield is an [[s-corporation|S corporation]], so its profit is taxed on the owners' personal returns, and the company itself pays only a small tax, 1.5% of pre-tax profit here. You cannot compare its net income with that of a taxpaying [[c-corporation|C corporation]] until you allow for this." },
+        { "t": "callout", "kind": "watch", "h": "Net income is not what the company kept", "x": "The owners of a [[pass-through|pass-through company]] need cash from it to pay the personal tax on its profit, and usually take more than that. Larkfield's owners took {{opco.fy2025.distributions|usd}} in [[distributions]] in FY2025. That money appears nowhere on the income statement." },
+        { "t": "h", "x": "Three years side by side" },
+        { "t": "p", "x": "One year alone tells you little. A lender wants at least three full years plus the latest part-year, set in columns, so the direction is visible. Check that every column covers the same length of time and comes from the same kind of source. Here all three are full calendar years taken from tax returns." },
+        { "t": "table", "head": ["Larkfield Packaging", "FY2023", "FY2024", "FY2025"], "fmt": "usd",
+          "rows": [
+            ["Sales", 6800000, 7600000, 8900000],
+            ["Cost of goods sold", 4841600, 5350400, 6185500],
+            { "cells": ["Gross profit", 1958400, 2249600, 2714500], "total": true },
+            ["Operating expenses", 1718000, 1859800, 2089500],
+            { "cells": ["Operating profit", 240400, 389800, 625000], "total": true },
+            ["Other income", 9000, 11000, 12000],
+            ["Interest expense", 58000, 66000, 79000],
+            ["Income taxes", 2871, 5022, 8370],
+            { "cells": ["Net income", 188529, 329778, 549630], "total": true }
+          ],
+          "note": "All three years come from the company's tax returns." },
+        { "t": "viz", "kind": "cols", "title": "Profit grew far faster than sales", "cap": "Sales grew 31% over the two years. Operating profit grew 160% and net income nearly tripled", "fmt": "usd",
+          "cats": ["FY2023", "FY2024", "FY2025"],
+          "series": [
+            { "name": "Operating profit", "tone": "a", "vals": [240400, 389800, 625000] },
+            { "name": "Net income", "tone": "b", "vals": [188529, 329778, 549630] }
+          ] },
+        { "t": "p", "x": "Read across before you read down. When profit grows five times as fast as sales, something changed in the cost structure. The next two lessons give you the tools to find it. Do not explain it yet. For now, notice it and write the question down. The worked example below shows one part of the answer: costs that do not rise when sales do." },
+        { "t": "calc", "title": "Walk down the statement", "x": "Larkfield FY2025. Raise sales and leave operating expenses alone",
+          "inputs": [
+            { "id": "sales", "label": "Sales", "v": 8900000, "fmt": "usd", "min": 7000000, "max": 11000000, "step": 50000, "hint": "Raise sales 10% and watch operating profit rise more than 40%" },
+            { "id": "cogsPct", "label": "Cost of goods sold, as a share of sales", "v": 0.695, "fmt": "pct", "min": 0.65, "max": 0.75, "step": 0.005 },
+            { "id": "opex", "label": "Operating expenses", "v": 2089500, "fmt": "usd" },
+            { "id": "other", "label": "Other income", "v": 12000, "fmt": "usd" },
+            { "id": "interest", "label": "Interest expense", "v": 79000, "fmt": "usd" },
+            { "id": "taxRate", "label": "Tax paid by the company, share of pre-tax profit", "v": 0.015, "fmt": "pct" }
+          ],
+          "outs": [
+            { "id": "gp", "label": "Gross profit", "f": "sales * (1 - cogsPct)", "fmt": "usd", "expect": 2714500 },
+            { "id": "op", "label": "Operating profit", "f": "gp - opex", "fmt": "usd", "expect": 625000 },
+            { "id": "pretax", "label": "Profit before taxes", "f": "op + other - interest", "fmt": "usd", "expect": 558000 },
+            { "label": "Net income", "f": "pretax * (1 - taxRate)", "fmt": "usd", "key": true, "expect": 549630 }
+          ] },
+        { "t": "callout", "kind": "job", "h": "The same lines on a tax return", "x": "Larkfield's yearly figures come from Form 1120-S. On the tax year 2025 form, sales are line 1a, cost of goods sold line 2, gross profit line 3, officer pay line 7, rent line 11, interest line 13, depreciation line 14 and ordinary business income line 22. On forms for 2022 and earlier that last line was 21. The return has no line called net income, so analysts rebuild the statement from these lines." },
+        { "t": "steps", "items": [
+          { "h": "Read the heading", "x": "Which company, which period, and which basis of accounting." },
+          { "h": "Find the four subtotals", "x": "Gross profit, operating profit, profit before taxes and net income. If the statement does not show them, compute them." },
+          { "h": "Read across the years", "x": "Compare each subtotal with the year before, in dollars and in percent." },
+          { "h": "Mark anything unusual", "x": "Other income, a line that jumped, or a line you expected and cannot find, such as officer pay in a company the owners run." }
+        ] }
+      ],
+      "terms": ["income-statement", "revenue", "cogs", "gross-profit", "operating-expenses", "operating-profit", "net-income", "s-corporation", "pass-through", "distributions"],
+      "quiz": [
+        { "q": "Sales are $2,000,000, cost of goods sold is $1,300,000, operating expenses are $500,000 and interest is $60,000. What is operating profit?", "choices": ["$700,000", "$140,000", "$200,000"], "answer": 2, "why": "Gross profit is $700,000. Take out operating expenses of $500,000 to reach operating profit of $200,000. Interest comes after operating profit, so $140,000 is profit before taxes, one step too far." },
+        { "q": "Two box makers have identical sales, costs and operating profit. One is an S corporation and the other a C corporation. Why is the S corporation's net income higher?", "choices": ["It is better run", "Its income tax is paid by its owners personally, so little tax appears on the company's statement", "It has less debt"], "answer": 1, "why": "The businesses perform the same. The difference is where the tax is paid. The S corporation's owners still owe the tax, and they will take distributions to pay it." },
+        { "q": "A statement shows other income of $180,000 in a year when operating profit was $90,000. What should you do before relying on net income?", "choices": ["Find out what the other income was and whether it will happen again", "Add it to sales", "Ignore it because it is below the operating line"], "answer": 0, "why": "Two thirds of the year's profit came from outside the core business. Until you know the source you cannot tell whether next year's profit is $270,000 or $90,000. Ignoring it and blending it into sales both hide the question." },
+        { "q": "An S corporation reports net income of $500,000. Its owners took distributions of $450,000. How much of the year's profit stayed in the company?", "choices": ["$500,000", "$50,000", "$950,000"], "answer": 1, "why": "Net income less distributions is what was retained: $50,000. Distributions are not an expense, so the income statement alone would suggest the company kept all $500,000." }
+      ],
+      "practice": "Open the case file and write out Larkfield's income statement for the nine months to September 30, 2026 in the same order as the figure above, with the four subtotals. Put the same nine months of 2025 beside it. Which subtotal grew fastest, and which single line would you ask about first?",
+      "deeper": [
+        { "label": "IRS Form 1120-S for tax year 2025", "url": "https://www.irs.gov/pub/irs-prior/f1120s--2025.pdf", "x": "Page 1 is the S corporation's income statement in tax form" }
+      ]
+    },
+    {
+      "id": "m06-l2",
+      "big": "A margin is a subtotal divided by sales. It turns dollars into cents per sales dollar, so you can compare years and companies of different sizes. Three margins show where profit is made and where it leaks.",
+      "blocks": [
+        { "t": "p", "x": "Dollars of profit tell you size. They do not tell you whether a business is getting better at what it does. Larkfield's gross profit rose by about $465,000 from FY2024 to FY2025, but sales rose too. To see whether it kept more of each sales dollar, divide. The result is a margin." },
+        { "t": "viz", "kind": "formula", "title": "A margin is a subtotal over sales", "cap": "Gross margin, Larkfield FY2025",
+          "parts": [
+            { "h": "Gross profit", "x": "The subtotal", "v": 2714500, "fmt": "usd", "tone": "a" },
+            { "h": "Sales", "x": "Always the bottom of the fraction", "v": 8900000, "fmt": "usd", "op": "÷", "tone": "n" }
+          ],
+          "result": { "h": "Gross margin", "x": "30.5 cents kept from each sales dollar", "v": 0.305, "fmt": "pct" } },
+        { "t": "viz", "kind": "segbar", "title": "Where each dollar of FY2025 sales went", "cap": "69.5 cents to make the boxes, 23.5 cents to run the company, under a cent to interest and taxes, 6.2 cents kept", "fmt": "usd", "totalLabel": "Sales",
+          "segs": [
+            { "label": "Cost of goods sold", "v": 6185500, "tone": "d" },
+            { "label": "Operating expenses", "v": 2089500, "tone": "c" },
+            { "label": "Interest and taxes, less other income", "v": 75370, "tone": "b" },
+            { "label": "Net income", "v": 549630, "tone": "a" }
+          ] },
+        { "t": "h", "x": "Three margins" },
+        { "t": "p", "x": "Each margin stops at a different step of the staircase from lesson 1, so each answers a different question. Gross margin is about the product. Operating margin is about the company. Net margin is about what the owners are left with. A problem shows up first in the margin closest to its cause, which makes the three together a way of locating trouble and not only measuring it." },
+        { "t": "viz", "kind": "compare", "title": "What each margin tests and what moves it",
+          "cols": [
+            { "h": "Gross margin", "x": "Gross profit divided by sales", "tone": "a", "items": ["Larkfield FY2025: 30.5%", "Tests pricing and the cost of making the product", "Moved by selling prices, material costs, plant efficiency and the mix of products"] },
+            { "h": "Operating margin", "x": "Operating profit divided by sales", "tone": "b", "items": ["Larkfield FY2025: 7.0%", "Tests the whole business before financing", "Moved by staffing, rent, owner pay, and how much sales volume the fixed costs are spread over"] },
+            { "h": "Net margin", "x": "Net income divided by sales", "tone": "c", "items": ["Larkfield FY2025: 6.2%", "What is left after everyone except the owners", "Moved by debt, tax status and one-time items"] }
+          ] },
+        { "t": "viz", "kind": "line", "title": "Larkfield's three margins over three years", "cap": "Gross margin gained 1.7 points. Operating margin gained 3.5, twice as much", "fmt": "pct",
+          "x": ["FY2023", "FY2024", "FY2025"],
+          "series": [
+            { "name": "Gross", "tone": "a", "vals": [0.288, 0.296, 0.305] },
+            { "name": "Operating", "tone": "b", "vals": [0.0354, 0.0513, 0.0702] },
+            { "name": "Net", "tone": "c", "vals": [0.0277, 0.0434, 0.0618] }
+          ] },
+        { "t": "p", "x": "Read the two gains separately. [[gross-margin|Gross margin]] rose 1.7 points, and that can only come from pricing or the plant: better prices, cheaper paper, less waste. Operating margin rose 3.5 points. The extra 1.8 points came from [[operating-expenses|operating expenses]] growing more slowly than sales. Rent barely moved, and the owners' pay rose 11% while sales rose 31%. Spreading fixed costs over more sales is called operating leverage. It lifts margins in a growing year and crushes them in a shrinking one." },
+        { "t": "callout", "kind": "key", "h": "Thin margins magnify everything", "x": "At a 7% operating margin, a small change near the top is a large change at the bottom. If Larkfield's gross margin slipped one point, from 30.5% to 29.5%, gross profit would fall by $89,000 and operating profit by 14%, with no change in sales. Know which margin the business lives on, and ask what could move it." },
+        { "t": "calc", "title": "Three margins and a one point slip", "x": "Larkfield FY2025. Move gross margin and watch what reaches the bottom",
+          "inputs": [
+            { "id": "sales", "label": "Sales", "v": 8900000, "fmt": "usd" },
+            { "id": "gm", "label": "Gross margin", "v": 0.305, "fmt": "pct", "min": 0.25, "max": 0.35, "step": 0.005 },
+            { "id": "opex", "label": "Operating expenses", "v": 2089500, "fmt": "usd" },
+            { "id": "below", "label": "Interest and taxes, less other income", "v": 75370, "fmt": "usd", "hint": "Held fixed to keep the example simple" }
+          ],
+          "outs": [
+            { "id": "gp", "label": "Gross profit", "f": "sales * gm", "fmt": "usd", "expect": 2714500 },
+            { "id": "op", "label": "Operating profit", "f": "gp - opex", "fmt": "usd", "expect": 625000 },
+            { "label": "Operating margin", "f": "op / sales", "fmt": "pct", "expect": 0.0702 },
+            { "id": "ni", "label": "Net income", "f": "op - below", "fmt": "usd", "expect": 549630 },
+            { "label": "Net margin", "f": "ni / sales", "fmt": "pct", "key": true, "expect": 0.0618 }
+          ] },
+        { "t": "p", "x": "Try it. Drop gross margin two points, to 28.5%, and net income falls by about a third. Then ask what could cause two points. A rise in paper prices that the company cannot pass on for a few months would do it. That is why a lender wants to know how prices are set, how often they can be changed, and whether the large customers have contracts that fix them." },
+        { "t": "h", "x": "Margins by industry" },
+        { "t": "p", "x": "A margin means little until you know what is normal for the trade. A grocer turns its shelves every few weeks and keeps only a sliver of each sales dollar. A software firm has almost no cost of goods and a very high gross margin, which it then spends on people. Neither is the better business. They are different machines. Compare a borrower with its own history first and with its industry second." },
+        { "t": "viz", "kind": "matrix", "title": "How the pattern differs by kind of business", "cap": "Typical patterns, not data. Look up the borrower's own industry before judging a margin", "corner": "Business",
+          "xs": ["Gross margin", "Operating expenses", "What drives profit"],
+          "ys": ["Grocery store", "Restaurant", "Box manufacturer", "Accounting firm", "Software company"],
+          "cells": [
+            [ { "x": "Low", "tone": "d" }, { "x": "Low", "tone": "a" }, "Volume and fast turnover" ],
+            [ { "x": "High", "tone": "a" }, { "x": "High", "tone": "d" }, "Control of labor and rent" ],
+            [ { "x": "Middle", "tone": "n" }, { "x": "Middle", "tone": "n" }, "Material cost and how full the plant runs" ],
+            [ { "x": "Very high", "tone": "a" }, { "x": "High, mostly people", "tone": "d" }, "Hours billed per person" ],
+            [ { "x": "Very high", "tone": "a" }, { "x": "High", "tone": "d" }, "Keeping and adding subscribers" ]
+          ] },
+        { "t": "callout", "kind": "job", "h": "Where the benchmarks come from", "x": "Banks buy industry studies that show typical margins and ratios by industry code and company size, and use them for [[peer-comparison|peer comparison]]. ProSight Statement Studies, formerly published under the RMA name, is the best known. Larkfield's code is {{opco.naics|text}}, corrugated and solid fiber box manufacturing." },
+        { "t": "steps", "items": [
+          { "h": "Compute all three margins for every period", "x": "Include the interim period and the same months of the year before." },
+          { "h": "State each change in points", "x": "From 29.6% to 30.5% is a gain of 0.9 points. Do not call it a 0.9% increase." },
+          { "h": "Locate the change", "x": "If gross margin moved, look at prices and cost of goods sold. If only operating margin moved, look at operating expenses." },
+          { "h": "Set it beside the industry", "x": "Use a benchmark for the borrower's code and size, and say where the borrower stands." }
+        ] }
+      ],
+      "terms": ["gross-margin", "gross-profit", "operating-profit", "operating-expenses", "net-income", "peer-comparison", "cogs"],
+      "quiz": [
+        { "q": "Sales are $5,000,000, gross profit is $1,500,000 and operating expenses are $1,200,000. What is the operating margin?", "choices": ["30%", "24%", "6%"], "answer": 2, "why": "Operating profit is $1,500,000 less $1,200,000, or $300,000. Divided by sales of $5,000,000 that is 6%. The 30% answer is the gross margin." },
+        { "q": "Gross margin held at 32% for three years while operating margin fell from 9% to 5%. Where is the problem?", "choices": ["In operating expenses, which grew faster than sales", "In pricing or material costs", "In the tax rate"], "answer": 0, "why": "A steady gross margin rules out pricing and product cost. The loss happened between gross profit and operating profit, which is operating expenses. Taxes come after operating profit and cannot move it." },
+        { "q": "A company with a 4% operating margin loses one point of gross margin. Sales and overhead do not change. Roughly how much of its operating profit is gone?", "choices": ["1%", "A quarter", "All of it"], "answer": 1, "why": "One point of sales comes straight out of a profit that was four points of sales, so a quarter of it disappears. The thinner the margin, the larger the share that one point represents." },
+        { "q": "A distributor's net margin is 2%. A consulting firm's is 15%. What can you conclude about which is the better credit?", "choices": ["The consulting firm is", "The distributor is badly run", "Nothing yet"], "answer": 2, "why": "Normal margins differ widely by industry. A 2% margin may be strong for a distributor and 15% weak for a consultant. Each has to be judged against its own peers and its own history." }
+      ],
+      "practice": "Using the case file, compute Larkfield's gross, operating and net margins for the nine months to September 30, 2026 and for the same nine months of 2025. Which margin moved the wrong way, by how many points, and what two explanations would you test first?",
+      "deeper": [
+        { "label": "ProSight Statement Studies", "url": "https://www.prosightfa.org/decision-support-solutions/statement-studies/", "x": "Industry margin and ratio benchmarks by code and size, formerly published by RMA" }
+      ]
+    },
+    {
+      "id": "m06-l3",
+      "big": "Restate every line as a percent of sales and a growing company's years become comparable. Then measure how much each line changed. The numbers show what moved. Your job is to find out why.",
+      "blocks": [
+        { "t": "p", "x": "Three years of income statements put about forty numbers in front of you. Hunting through them for the change that matters is slow and unreliable. Two simple tools do the hunting for you. A [[common-size|common-size statement]] divides every line by sales. [[trend-analysis|Trend analysis]] measures how much each line changed from the year before. Together they point at the two or three lines that deserve a question." },
+        { "t": "viz", "kind": "anatomy", "doc": "Income statement, common-size", "sub": "Larkfield Packaging, FY2025. Every line as a percent of sales", "title": "A common-size statement, with what to notice", "cap": "The notes compare each line with FY2023", "fmt": "pct",
+          "rows": [
+            { "label": "Sales", "v": 1, "note": "Always 100%" },
+            { "label": "Cost of goods sold", "v": 0.695, "note": "Was 71.2%. The largest improvement on the page", "tone": "a" },
+            { "label": "Gross profit", "v": 0.305, "hl": true, "tone": "n" },
+            { "label": "Payroll", "v": 0.075, "note": "Was 7.8%" },
+            { "label": "Officer pay", "v": 0.0449, "note": "Was 5.3%. Owner pay grew more slowly than sales", "tone": "a" },
+            { "label": "Rent", "v": 0.0256, "note": "Was 3.2%. A fixed cost spread over more sales", "tone": "a" },
+            { "label": "Other operating costs", "v": 0.06, "note": "Was 6.2%" },
+            { "label": "Depreciation", "v": 0.0292, "note": "Was 2.8%. The only operating line that rose: new equipment", "tone": "d" },
+            { "label": "Operating profit", "v": 0.0702, "hl": true, "note": "Was 3.5%", "tone": "n" },
+            { "label": "Interest expense", "v": 0.0089, "note": "Was 0.9%. More debt, more sales, same share" },
+            { "label": "Net income", "v": 0.0618, "hl": true, "note": "Was 2.8%", "tone": "n" }
+          ] },
+        { "t": "h", "x": "Common-size: every line over sales" },
+        { "t": "p", "x": "The arithmetic is one division per line. The value is in reading across years. A line whose percent holds steady is growing in step with sales. A line whose percent falls is a cost under control, or a fixed cost spread over more sales. A line whose percent rises is eating margin, and you need to know whether that is a choice, such as hiring ahead of growth, or a problem." },
+        { "t": "table", "head": ["Percent of sales", "FY2023", "FY2024", "FY2025"], "fmt": "pct",
+          "rows": [
+            ["Cost of goods sold", 0.712, 0.704, 0.695],
+            { "cells": ["Gross profit", 0.288, 0.296, 0.305], "total": true },
+            ["Payroll", 0.078, 0.077, 0.075],
+            ["Officer pay", 0.0529, 0.05, 0.0449],
+            ["Rent", 0.0318, 0.0284, 0.0256],
+            ["Other operating costs", 0.062, 0.061, 0.06],
+            ["Depreciation", 0.0279, 0.0283, 0.0292],
+            { "cells": ["Operating profit", 0.0354, 0.0513, 0.0702], "total": true },
+            { "cells": ["Net income", 0.0277, 0.0434, 0.0618], "total": true }
+          ],
+          "note": "Cost of goods sold gave up 1.7 points and operating expenses another 1.8. Together they are the 3.5 point gain in operating profit." },
+        { "t": "p", "x": "Three lines carry the story. Cost of goods sold fell every year. Officer pay and rent fell as a share of sales because their dollars hardly moved. Depreciation alone rose, the mark of a company buying equipment. In dollars, each tenth of a point of FY2025 sales is $8,900, so the 1.7 points saved in cost of goods sold are worth about $151,000 a year." },
+        { "t": "h", "x": "Trend: each line against last year" },
+        { "t": "p", "x": "Trend analysis asks a different question: by what percent did each line change? The test is simple. Set every cost line's growth beside the growth in sales. Costs that grow more slowly than sales widen the margin. Costs that grow faster narrow it." },
+        { "t": "viz", "kind": "bars", "title": "Growth in each cost line, FY2025 over FY2024", "cap": "Sales grew 17.1%. Every bar that stops short of the marked line widened the margin", "fmt": "pct",
+          "ref": { "v": 0.1711, "label": "Sales growth" },
+          "items": [
+            { "label": "Cost of goods sold", "v": 0.1561, "tone": "a" },
+            { "label": "Payroll", "v": 0.1406, "tone": "a" },
+            { "label": "Officer pay", "v": 0.0526, "tone": "a" },
+            { "label": "Rent", "v": 0.0556, "tone": "a" },
+            { "label": "Other operating costs", "v": 0.1519, "tone": "a" },
+            { "label": "Depreciation", "v": 0.2093, "tone": "d" },
+            { "label": "Interest expense", "v": 0.197, "tone": "d" }
+          ] },
+        { "t": "calc", "title": "Common-size one line and measure its change", "x": "Larkfield's payroll, FY2025 against FY2024",
+          "inputs": [
+            { "id": "lineNow", "label": "The line this year", "v": 667500, "fmt": "usd", "min": 600000, "max": 800000, "step": 2500 },
+            { "id": "salesNow", "label": "Sales this year", "v": 8900000, "fmt": "usd" },
+            { "id": "linePrior", "label": "The line last year", "v": 585200, "fmt": "usd" },
+            { "id": "salesPrior", "label": "Sales last year", "v": 7600000, "fmt": "usd" }
+          ],
+          "outs": [
+            { "label": "Percent of sales this year", "f": "lineNow / salesNow", "fmt": "pct", "expect": 0.075 },
+            { "id": "priorPct", "label": "Percent of sales last year", "f": "linePrior / salesPrior", "fmt": "pct", "expect": 0.077 },
+            { "label": "Growth in the line", "f": "lineNow / linePrior - 1", "fmt": "pct", "expect": 0.1406 },
+            { "label": "Growth in sales", "f": "salesNow / salesPrior - 1", "fmt": "pct", "expect": 0.1711 },
+            { "label": "Saved against holding last year's percent", "f": "priorPct * salesNow - lineNow", "fmt": "usd", "key": true, "expect": 17800 }
+          ] },
+        { "t": "p", "x": "The last output is the useful one. Had payroll stayed at 7.7% of sales, it would have cost $17,800 more. Do that for every line and you can rank the changes in dollars. Percent changes mislead on small lines: a cost that doubles from $5,000 to $10,000 is a 100% rise and does not matter." },
+        { "t": "h", "x": "Ask why before you write what" },
+        { "t": "p", "x": "A weak analysis says: 'Cost of goods sold fell from 71.2% to 69.5% of sales.' The reader can see that in the table. A useful analysis says why it happened and whether it will last. The percent is the start of a question to the borrower, not the end of a sentence in the memo." },
+        { "t": "viz", "kind": "flow", "title": "From a number to a sentence worth writing", "cap": "Larkfield's cost of goods sold as the example. The case file does not give the answer, so you would have to ask",
+          "nodes": [
+            { "h": "What changed", "x": "Cost of goods sold fell 1.7 points of sales in two years", "tone": "n" },
+            { "h": "Ask why", "x": "Higher prices? Cheaper paper? Less waste on newer machines? A different mix of customers?", "tone": "b" },
+            { "h": "Get proof", "x": "Price lists, supplier invoices, scrap reports, sales by customer", "tone": "b" },
+            { "h": "Will it last", "x": "A price increase may hold. A dip in paper prices may not", "tone": "c" },
+            { "h": "Write it", "x": "State the cause, the proof and your view of next year", "tone": "a" }
+          ] },
+        { "t": "callout", "kind": "key", "h": "Two versions of one finding", "x": "An example from another borrower. Version one: 'Payroll rose from 12% to 15% of sales.' Version two: 'Payroll rose from 12% to 15% of sales because a second shift was added in June for a contract that starts in January. The payroll register shows 14 new hires. The margin should recover as the contract ships.' The second version cost one phone call and one document." },
+        { "t": "h", "x": "When the trend stops" },
+        { "t": "p", "x": "Trends are most useful at the moment they break. Through FY2025 every Larkfield margin improved every year. Now read the nine months to September 30, 2026 against the same nine months of 2025. Sales growth slowed from 17.1% to 9.3%. Gross margin slipped from 30.4% to 30.2%, the first decline in the file. Neither is alarming. Both are exactly what you ask about, because the loan request assumes the growth continues." },
+        { "t": "viz", "kind": "line", "title": "Gross margin: three full years and the latest nine months", "cap": "Compare the last point with the same nine months of 2025, not with the full year before it", "fmt": "pct", "zero": false,
+          "x": ["FY2023", "FY2024", "FY2025", "9 months 2026"],
+          "series": [ { "name": "Gross margin", "tone": "a", "vals": [0.288, 0.296, 0.305, 0.302] } ],
+          "ref": { "v": 0.304, "label": "9 months 2025" } },
+        { "t": "steps", "items": [
+          { "h": "Common-size every period", "x": "Each full year, the [[interim-statement|interim period]] and the same months of the year before." },
+          { "h": "Compute each line's growth", "x": "Set it beside sales growth for the same period." },
+          { "h": "Pick the three largest moves", "x": "Measure them in points of sales, since a large percent change in a tiny line does not matter." },
+          { "h": "Ask the borrower why, and ask for a document", "x": "An explanation without proof is a claim. Note which ones you verified." },
+          { "h": "Write cause, proof and outlook", "x": "One or two sentences per finding is enough." }
+        ] }
+      ],
+      "terms": ["common-size", "trend-analysis", "cogs", "gross-margin", "operating-expenses", "interim-statement"],
+      "quiz": [
+        { "q": "Sales grew 20% and payroll grew 30%. What happened to payroll as a percent of sales?", "choices": ["It fell", "It rose", "It did not change"], "answer": 1, "why": "A cost that grows faster than sales takes a larger share of each sales dollar. If payroll had been 10% of sales it is now about 10.8%." },
+        { "q": "Rent was $120,000 on sales of $2,000,000 last year and is $120,000 on sales of $2,400,000 this year. What is rent as a percent of sales this year?", "choices": ["5.0%", "6.0%", "4.0%"], "answer": 0, "why": "$120,000 divided by $2,400,000 is 5.0%. Last year it was 6.0%. The dollars did not change. The share fell because a fixed cost was spread over more sales." },
+        { "q": "Which sentence adds the most to a credit memo?", "choices": ["Cost of goods sold decreased from 71.2% to 69.5% of sales", "Margins improved, which is positive", "Cost of goods sold fell 1.7 points of sales after two price increases, confirmed against price lists, though management expects paper costs to rise next year"], "answer": 2, "why": "It gives the cause, the proof and the outlook. The first only repeats the table, and the second adds an opinion without a reason." },
+        { "q": "A company's full-year gross margin was 34%. Its six month interim statement shows 31%. The same six months last year showed 31.5%. What is the fairest reading?", "choices": ["Margin has collapsed by three points", "Margin is about half a point below the same period last year, and the first half may always run below the full year", "Interim statements cannot be compared with anything"], "answer": 1, "why": "An interim period must be compared with the same months a year earlier, because seasons and year-end adjustments make part of a year differ from the whole. Against the right period the change is half a point, worth a question but not alarm." }
+      ],
+      "practice": "Using the case file, common-size Larkfield's nine months to September 30, 2026 and the same nine months of 2025, line by line. Compute each line's growth and set it beside sales growth of 9.3%. Circle the two lines that moved most as a percent of sales, and write the question you would put to the owners about each.",
+      "deeper": []
+    },
+    {
+      "id": "m06-l4",
+      "big": "EBITDA is profit before interest, taxes, depreciation and amortization: a quick estimate of the cash a business produces before paying lenders. It is a starting point that leaves out taxes, equipment, growth and the owners.",
+      "blocks": [
+        { "t": "p", "x": "Lenders need a profit figure that does not depend on how a company happens to be financed, taxed or depreciated. The new loan will change the financing, and the tax return distorts the depreciation. The usual answer is [[ebitda|EBITDA]]: earnings before interest, taxes, depreciation and amortization. You will meet it in term sheets, in covenants and in nearly every credit memo." },
+        { "t": "viz", "kind": "waterfall", "title": "Building EBITDA from the bottom up, Larkfield FY2025", "cap": "Larkfield has no amortization. A company with purchased intangibles would add that back as well", "fmt": "usd",
+          "items": [
+            { "label": "Net income", "v": 549630, "kind": "start" },
+            { "label": "Taxes", "v": 8370, "kind": "add" },
+            { "label": "Interest", "v": 79000, "kind": "add" },
+            { "label": "EBIT", "v": 637000, "kind": "total" },
+            { "label": "Depreciation", "v": 260000, "kind": "add" },
+            { "label": "EBITDA", "v": 897000, "kind": "total" }
+          ] },
+        { "t": "p", "x": "Each add-back has a reason. Interest goes back because it is the thing being tested: you want cash before debt costs, so you can compare it with debt costs. Taxes go back so that companies taxed in different ways can be compared. [[depreciation|Depreciation]] and amortization go back because no cash was paid for them this year. The stop on the way, [[ebit|EBIT]], is profit before interest and taxes." },
+        { "t": "callout", "kind": "rule", "h": "Two roads to the same number", "x": "From the top: operating profit, plus depreciation and amortization, plus any other income you judge to be recurring. For Larkfield that is $625,000 plus $260,000 plus $12,000, or $897,000. If your top-down and bottom-up figures differ, an item below the operating line explains the gap. Find it before you go on." },
+        { "t": "calc", "title": "Build EBITDA", "x": "Larkfield FY2025, from net income upward",
+          "inputs": [
+            { "id": "ni", "label": "Net income", "v": 549630, "fmt": "usd" },
+            { "id": "taxes", "label": "Income taxes", "v": 8370, "fmt": "usd" },
+            { "id": "interest", "label": "Interest expense", "v": 79000, "fmt": "usd" },
+            { "id": "dep", "label": "Depreciation", "v": 260000, "fmt": "usd", "min": 0, "max": 500000, "step": 5000 },
+            { "id": "amort", "label": "Amortization", "v": 0, "fmt": "usd" },
+            { "id": "sales", "label": "Sales", "v": 8900000, "fmt": "usd" }
+          ],
+          "outs": [
+            { "id": "ebit", "label": "EBIT", "f": "ni + taxes + interest", "fmt": "usd", "expect": 637000 },
+            { "id": "ebitda", "label": "EBITDA", "f": "ebit + dep + amort", "fmt": "usd", "key": true, "expect": 897000 },
+            { "label": "EBITDA margin", "f": "ebitda / sales", "fmt": "pct", "expect": 0.1008 }
+          ] },
+        { "t": "viz", "kind": "cols", "title": "Larkfield's EBITDA", "cap": "More than doubled in under three years. The last column is the trailing twelve months", "fmt": "usd",
+          "cats": ["FY2023", "FY2024", "FY2025", "12 months to 9/30/2026"],
+          "series": [ { "name": "EBITDA", "tone": "a", "vals": [439400, 615800, 897000, 984790] } ] },
+        { "t": "h", "x": "Why lenders use it, and what it cannot see" },
+        { "t": "viz", "kind": "compare", "title": "The two sides of EBITDA",
+          "cols": [
+            { "h": "What it does well", "tone": "a", "items": ["Takes a minute to compute from any statement or tax return", "Puts companies with different debt, tax status and depreciation on one footing", "Sits at the top of the most common coverage and leverage tests", "Borrowers, buyers and other lenders all speak it"] },
+            { "h": "What it leaves out", "tone": "d", "items": ["Taxes the company or its owners must pay", "Cash absorbed by receivables and inventory as sales grow", "Equipment that has to be bought", "Money the owners take out", "Principal payments on debt"] }
+          ] },
+        { "t": "p", "x": "Larkfield's [[debt-to-ebitda|debt to EBITDA]] was {{opco.fy2025.debtToEbitda|x}} at the end of FY2025: total debt of {{opco.fy2025.totalDebt|usd}} against EBITDA of {{opco.fy2025.ebitda|usd}}. Read it as years. If every dollar of EBITDA went to lenders, the debt would be gone in about a year and a half. On the [[ttm|trailing twelve months]] to September 30, 2026, EBITDA is {{opco.ttm.ebitda|usd}}. No business can send all of its EBITDA to lenders, and the next figure shows why." },
+        { "t": "h", "x": "Where the EBITDA went" },
+        { "t": "p", "x": "EBITDA is often spoken of as if it were cash flow. It is not. Real uses of cash stand between EBITDA and the money available to repay a new loan, and in FY2025 Larkfield had every one of them." },
+        { "t": "viz", "kind": "waterfall", "title": "Where FY2025's EBITDA went", "cap": "EBITDA of $897,000, and the company still needed $346,573 of new debt and $20,000 of its own cash", "fmt": "usd",
+          "items": [
+            { "label": "EBITDA", "v": 897000, "kind": "start" },
+            { "label": "Taxes", "v": 8370, "kind": "sub" },
+            { "label": "Working capital growth", "v": 206203, "kind": "sub" },
+            { "label": "Interest and principal", "v": 224000, "kind": "sub" },
+            { "label": "Paid to owners", "v": 380000, "kind": "sub" },
+            { "label": "Equipment bought", "v": 420000, "kind": "sub" },
+            { "label": "Loan to an owner", "v": 25000, "kind": "sub" },
+            { "label": "Shortfall", "v": -366573, "kind": "total" }
+          ] },
+        { "t": "p", "x": "Take the bars in turn. Taxes were small because the owners pay them, which is one reason [[distributions]] were large. Growth of 17% tied up $206,203 in receivables and inventory beyond what suppliers financed. Existing debt took $224,000. The owners took $380,000. New equipment cost $420,000, well above the $260,000 of depreciation that was added back. The year ended $366,573 short, and lenders filled most of the gap." },
+        { "t": "callout", "kind": "watch", "h": "EBITDA flatters two kinds of company", "x": "The faster a company grows, the more cash its [[working-capital|working capital]] absorbs, and EBITDA sees none of it. The more equipment it needs, the larger the depreciation add-back and the larger the [[capex|capital spending]] the add-back ignores. For those borrowers, use EBITDA for a first look and a cash flow built from the balance sheets for the decision. The cash flow module shows how." },
+        { "t": "p", "x": "Coverage tests repair part of the problem by subtracting from EBITDA before dividing by debt service. Most banks take out taxes. Many take out distributions for a [[pass-through|pass-through company]]. Some take out an allowance for equipment that is not financed. Each bank's [[credit-policy|credit policy]] defines its own version, so when you read 'EBITDA' in a covenant, read the definition as well." },
+        { "t": "steps", "items": [
+          { "h": "Build it from the bottom", "x": "Net income plus taxes, interest, depreciation and amortization." },
+          { "h": "Check it from the top", "x": "Operating profit plus depreciation and amortization, plus recurring other income." },
+          { "h": "Remove what will not repeat", "x": "One-time gains and costs come out. The next lesson covers how." },
+          { "h": "List what EBITDA ignored this year", "x": "Taxes, the change in working capital, equipment bought and distributions, each with a dollar figure." },
+          { "h": "State your definition", "x": "Say exactly what you added back, so a reader can rebuild your number." }
+        ] }
+      ],
+      "terms": ["ebitda", "ebit", "depreciation", "debt-to-ebitda", "ttm", "distributions", "working-capital", "capex", "pass-through", "credit-policy"],
+      "quiz": [
+        { "q": "Net income is $220,000, interest is $45,000, taxes are $15,000, depreciation is $90,000 and amortization is $10,000. What is EBITDA?", "choices": ["$280,000", "$335,000", "$310,000", "$380,000"], "answer": 3, "why": "Add all four items back to net income: $220,000 plus $45,000 plus $15,000 plus $90,000 plus $10,000 is $380,000. The $280,000 answer stops at EBIT, before depreciation and amortization." },
+        { "q": "Two trucking firms each report EBITDA of $500,000. One owns its trucks and replaces $400,000 of them every year. The other leases its trucks, and the lease payments are already in operating expenses. Which has more cash for new debt?", "choices": ["The one that leases", "The one that owns, because its depreciation is added back", "They are equal, because EBITDA is equal"], "answer": 0, "why": "The lessee's truck cost was deducted before EBITDA. The owner's truck cost comes after EBITDA, as capital spending, and takes $400,000 of it. Equal EBITDA does not mean equal cash." },
+        { "q": "Sales grow 30% in a year and EBITDA rises with them, yet the company borrows more on its line of credit every month. What is the most likely reason?", "choices": ["EBITDA is misstated", "The owners are taking the cash", "Growth is absorbing cash in receivables and inventory, which EBITDA does not measure"], "answer": 2, "why": "Each new sale has to be financed until the customer pays. Fast growth can consume more cash than it earns. Misstatement or large owner draws are possible, but working capital is the ordinary cause and the first to test." },
+        { "q": "A loan agreement requires EBITDA of at least 1.25 times debt service. What must you read before testing it?", "choices": ["The definition of EBITDA in that agreement", "The borrower's marketing plan", "Nothing, because EBITDA has one meaning"], "answer": 0, "why": "Banks adjust EBITDA differently: some subtract taxes, distributions or unfinanced equipment. The covenant means whatever its definition says, and testing it with a different version gives the wrong result." }
+      ],
+      "practice": "Build EBITDA for the trailing twelve months to September 30, 2026 from the case file: net income {{opco.ttm.netIncome|usd}}, taxes {{opco.ttm.taxes|usd}}, interest {{opco.ttm.interest|usd}} and depreciation {{opco.ttm.depreciation|usd}}. Check it against the trailing figure in the file. Then list what that EBITDA does not account for, with a dollar amount wherever the file gives one.",
+      "deeper": []
+    },
+    {
+      "id": "m06-l5",
+      "big": "Reported profit in an owner-run company mixes business costs with owner choices. Adjusting for those choices is fair, but each adjustment needs proof, must really stop, and can cut either way.",
+      "blocks": [
+        { "t": "p", "x": "The owner of a private company controls its income statement in ways a hired manager cannot. She sets her own salary. She may own the building and set the rent. She may run a family car through the business. None of this is improper, but it means reported profit is partly a choice. An [[add-back]] puts a cost back into profit to show what the business would earn without that choice. Adjustments also run the other way, and the honest ones often do." },
+        { "t": "viz", "kind": "tree", "title": "Four families of adjustment", "cap": "Each one can raise earnings or lower them",
+          "root": { "h": "Adjustments to reported earnings", "x": "Start from the tax return or statement, then change one thing at a time", "tone": "n", "kids": [
+            { "h": "Owner pay", "x": "Officer pay above or below a market wage for the job", "tone": "a" },
+            { "h": "Related-party deals", "x": "Rent or fees paid to the owners' other companies", "tone": "b" },
+            { "h": "One-time items", "x": "Costs or income that will not happen again", "tone": "c" },
+            { "h": "Owner perks", "x": "Personal costs paid by the business", "tone": "d" }
+          ] } },
+        { "t": "h", "x": "Officer pay" },
+        { "t": "p", "x": "[[officer-compensation|Officer compensation]] is the largest adjustment and the most argued. An owner who pays herself $300,000 for a job a hired manager would do for $140,000 is taking $160,000 of profit as salary. Adding that back is reasonable if the pay will really fall. The reverse case matters more. An owner paid $40,000 to run a company full-time is overstating profit, and you subtract the shortfall. The test is what the job would cost on the open market, not what the owner would like to earn." },
+        { "t": "p", "x": "Larkfield's officer pay of {{opco.fy2025.officerComp|usd}} is the two owners' salaries: {{owners.dana.wages|usd}} and {{owners.luis.wages|usd}}. They live on that money, so it is not free cash. Most banks leave it as an expense when testing the company alone, and count the salaries as personal income in the [[global-cash-flow|global cash flow]]. For two people running a company of this size the pay does not look out of line, though you would still check it against a wage source." },
+        { "t": "h", "x": "Related-party rent" },
+        { "t": "p", "x": "When the owners also own the building, rent is whatever they decide. Larkfield pays {{opco.fy2025.rent|usd}} a year, {{propco.property.rentPerSqft|usd2}} a square foot, to an [[affiliate]], Larkfield Industrial Holdings. Test it against the market rent in the appraisal. Rent above market is really a [[distributions|distribution]], and the excess can be added back. Rent below market overstates profit, and you subtract the shortfall. Either way, avoid [[double-counting|counting the same dollars twice]]: the rent is an expense here and income to the property company." },
+        { "t": "viz", "kind": "graph", "title": "The same dollars seen from three places", "cap": "An expense in one box is income in another. Adjust each entity alone or analyze all three together, but never mix the two",
+          "nodes": [
+            { "id": "opco", "h": "Larkfield Packaging", "x": "Expenses: officer pay $400,000 and rent $228,000", "col": 1, "row": 1, "tone": "a" },
+            { "id": "propco", "h": "Larkfield Industrial Holdings", "x": "Income: rent $228,000, which pays the mortgage", "col": 3, "row": 1, "tone": "b" },
+            { "id": "owners", "h": "Dana Whitlock and Luis Serrano", "x": "Income: salaries of $220,000 and $180,000, plus distributions", "col": 2, "row": 2, "tone": "c" }
+          ],
+          "edges": [
+            { "from": "opco", "to": "propco", "label": "rent" },
+            { "from": "opco", "to": "owners", "label": "officer pay" },
+            { "from": "propco", "to": "owners", "label": "distributions" }
+          ] },
+        { "t": "h", "x": "One-time items and owner perks" },
+        { "t": "p", "x": "A [[non-recurring|non-recurring item]] is income or cost from an event that will not repeat: a lawsuit settled, a flood, a move to a new plant, a gain on selling a machine. Removing it shows normal earnings. The test is the word 'again'. A cost that turns up every year under a new name is not one-time. Owner perks are personal costs paid by the company, such as a family vehicle, a relative's phone or a trip. They can be added back when the ledger shows exactly what they were." },
+        { "t": "h", "x": "A seller's list, tested" },
+        { "t": "p", "x": "Add-backs are pressed hardest when a business is for sale, because the price is a multiple of adjusted earnings. Take an example. Brennan Sign Company reports EBITDA of $520,000. The seller's broker presents five add-backs and an adjusted figure of $839,000. Here is the list as an underwriter reads it. Each line is put to the three tests in the box further down: is it real, will it stop, and does someone still have to be paid?" },
+        { "t": "viz", "kind": "anatomy", "doc": "Schedule of adjusted EBITDA", "sub": "Example: Brennan Sign Company, as prepared by the seller's broker, with the underwriter's notes", "title": "A seller's add-back schedule, line by line", "cap": "Four of five add-backs survive in whole or part. Two items the seller left out pull the other way", "fmt": "usd",
+          "rows": [
+            { "label": "Reported EBITDA", "v": 520000, "note": "Ties to the tax return. Always start from a number you can trace" },
+            { "sec": "Seller's add-backs" },
+            { "label": "Owner's pay above a manager's wage", "v": 160000, "note": "Accept. Seller drew $300,000. The buyer's signed pay is $140,000", "tone": "good" },
+            { "label": "Owner's vehicle, phones and travel", "v": 18000, "note": "Accept $12,000. The ledger supports only that much", "tone": "warn" },
+            { "label": "Lawsuit settlement and legal fees", "v": 45000, "note": "Accept. One case, now closed, with the settlement papers in the file", "tone": "good" },
+            { "label": "One-time marketing campaign", "v": 60000, "note": "Reject. A similar campaign ran in each of the last three years", "tone": "bad" },
+            { "label": "Rent above market on the owner's building", "v": 36000, "note": "Accept. The new lease is at the appraiser's market rent", "tone": "good" },
+            { "label": "Seller's adjusted EBITDA", "v": 839000, "hl": true, "tone": "n" },
+            { "sec": "What the seller left out" },
+            { "label": "Gain on sale of a truck", "v": -30000, "note": "Subtract. It is inside reported earnings and will not repeat", "tone": "bad" },
+            { "label": "Owner's spouse keeps the books unpaid", "v": -50000, "note": "Subtract. The buyer will have to hire a bookkeeper", "tone": "bad" },
+            { "label": "Underwriter's adjusted EBITDA", "v": 693000, "hl": true, "note": "$520,000 plus $253,000 accepted, less $80,000", "tone": "n" }
+          ] },
+        { "t": "viz", "kind": "bars", "title": "Three versions of coverage on the same purchase loan", "cap": "Example. Debt service after the purchase is $500,000 a year. The seller's version overstates coverage by 0.29x", "fmt": "x",
+          "ref": { "v": 1.25, "label": "A common minimum" },
+          "items": [
+            { "label": "Reported EBITDA", "v": 1.04, "tone": "n" },
+            { "label": "Seller's adjusted EBITDA", "v": 1.68, "tone": "d" },
+            { "label": "Underwriter's adjusted EBITDA", "v": 1.39, "tone": "a" }
+          ] },
+        { "t": "p", "x": "The gap matters twice. The price of a small business is often quoted as a multiple of adjusted earnings. As an illustration, at four times earnings the difference between $839,000 and $693,000 is $584,000 of price, most of which the buyer would be borrowing. Every add-back you accept without proof raises both the price and the loan." },
+        { "t": "calc", "title": "Adjust the earnings and test coverage", "x": "Brennan Sign Company. Accept more or less of each add-back and see what the loan can stand",
+          "inputs": [
+            { "id": "reported", "label": "Reported EBITDA", "v": 520000, "fmt": "usd" },
+            { "id": "pay", "label": "Owner pay add-back accepted", "v": 160000, "fmt": "usd", "min": 0, "max": 160000, "step": 10000 },
+            { "id": "perks", "label": "Perks accepted", "v": 12000, "fmt": "usd", "min": 0, "max": 18000, "step": 1000 },
+            { "id": "oneTime", "label": "One-time costs accepted", "v": 45000, "fmt": "usd", "min": 0, "max": 105000, "step": 5000, "hint": "The seller asked for $105,000, counting the marketing campaign" },
+            { "id": "rent", "label": "Rent add-back accepted", "v": 36000, "fmt": "usd", "min": 0, "max": 36000, "step": 6000 },
+            { "id": "minus", "label": "Items to subtract", "v": 80000, "fmt": "usd", "min": 0, "max": 80000, "step": 10000 },
+            { "id": "ds", "label": "Yearly debt service after the purchase", "v": 500000, "fmt": "usd" }
+          ],
+          "outs": [
+            { "id": "adj", "label": "Adjusted EBITDA", "f": "reported + pay + perks + oneTime + rent - minus", "fmt": "usd", "key": true, "expect": 693000 },
+            { "label": "Coverage on reported EBITDA", "f": "reported / ds", "fmt": "x", "expect": 1.04 },
+            { "label": "Coverage on adjusted EBITDA", "f": "adj / ds", "fmt": "x", "expect": 1.39, "test": { "op": ">=", "v": 1.25, "pass": "Meets a 1.25x minimum", "fail": "Below a 1.25x minimum" } },
+            { "label": "Share of adjusted EBITDA that is adjustments", "f": "(adj - reported) / adj", "fmt": "pct0", "expect": 0.25 }
+          ] },
+        { "t": "callout", "kind": "rule", "h": "Three tests for any add-back", "x": "Is it real: can you see the cost in the ledger or on the return, in the amount claimed? Will it stop: is there a signed contract, a closed case, a sold asset? Does someone still have to be paid: if the owner's labor or the cheap rent goes away, what replaces it? An add-back that fails any one of the three stays out." },
+        { "t": "callout", "kind": "law", "h": "Purchases financed with SBA loans", "x": "Since October 1, 2026, the SBA's SOP 50 10 8.1 calls for a [[quality-of-earnings|Quality of Earnings]] report when a business is bought with a 7(a) loan at a purchase price of $3 million or more. An outside firm tests the seller's earnings and adjustments, which is the work of this lesson done at full depth." },
+        { "t": "h", "x": "Documenting each one" },
+        { "t": "table", "head": ["Adjustment", "Proof to collect", "What makes it fail"],
+          "rows": [
+            ["Officer pay", "W-2s, the officer pay line of the return, a market wage source, the new pay agreement", "The owner keeps drawing the same total another way"],
+            ["Related-party rent", "The lease and the market rent in the appraisal", "The lease is never changed to the market figure"],
+            ["One-time cost", "Invoices, settlement papers, three years of ledgers", "A similar cost appears every year"],
+            ["Owner perks", "Ledger detail, item by item", "Round numbers with nothing behind them"],
+            ["One-time income", "Sale or insurance claim papers", "It is left inside earnings"]
+          ],
+          "note": "In the memo, show reported earnings first, then each adjustment on its own line with its source, then the adjusted total. A reader should be able to strike any one line and recompute." }
+      ],
+      "terms": ["add-back", "officer-compensation", "global-cash-flow", "affiliate", "distributions", "double-counting", "non-recurring", "quality-of-earnings", "ebitda"],
+      "quiz": [
+        { "q": "An owner pays herself $90,000 to run her company full-time. A hired manager would cost $150,000. How should you adjust earnings?", "choices": ["Add back $90,000", "Subtract $60,000", "Make no adjustment"], "answer": 1, "why": "Profit is overstated by the pay the owner is not taking. To see what the business earns at a market wage, subtract the $60,000 shortfall. Adding back her salary would treat the manager's job as free." },
+        { "q": "A seller lists a $75,000 consulting fee as a one-time add-back. The ledgers show consulting fees of $70,000, $80,000 and $75,000 in the last three years. What do you do?", "choices": ["Accept it, since each project was different", "Accept half as a compromise", "Reject it"], "answer": 2, "why": "A cost that appears every year is a normal cost of this business, whatever each project was called. Splitting the difference has no basis: the add-back either meets the tests or it does not." },
+        { "q": "Reported EBITDA is $400,000. You accept add-backs of $50,000 for excess owner pay and $20,000 for a settled lawsuit, and you subtract a $30,000 gain on an equipment sale. What is adjusted EBITDA?", "choices": ["$440,000", "$470,000", "$500,000", "$400,000"], "answer": 0, "why": "$400,000 plus $50,000 plus $20,000, less $30,000, is $440,000. The $470,000 answer forgets that a one-time gain has to come out of earnings just as a one-time cost goes back in." },
+        { "q": "An operating company pays $200,000 of rent to a property company with the same owners. In a global cash flow that combines both, how is the rent treated?", "choices": ["Added back to the operating company and also counted as income to the property company", "Counted once, as an expense of one and income of the other", "Left out of both"], "answer": 1, "why": "Inside the group the rent moves from one pocket to another and nets to zero. Adding it back in one place while counting it as income in the other creates $200,000 of cash that does not exist." }
+      ],
+      "practice": "Larkfield pays {{opco.fy2025.rent|usd}} of rent to its affiliate and {{opco.fy2025.officerComp|usd}} of officer pay to its two owners. Write a short note on each: is it an add-back when testing the operating company alone, and where does the same money appear in the global analysis? Then name the one document you would ask for to test whether the rent is at a market level.",
+      "deeper": [
+        { "label": "SBA SOP 50 10, Lender and Development Company Loan Programs", "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs", "x": "Version 8.1, effective October 1, 2026, sets the Quality of Earnings requirement for larger purchases" }
+      ]
+    },
+    {
+      "id": "m06-l6",
+      "big": "Two companies can report the same profit and deserve different trust. Good earnings repeat, come from many customers, are recorded on sound rules, and turn into cash. Weak earnings fail at least one of those tests.",
+      "blocks": [
+        { "t": "p", "x": "By now you can read an income statement, measure its margins and adjust its earnings. One question is left: how far should you believe that next year will look like this one? [[quality-of-earnings|Quality of earnings]] is the name for that judgment. It is not mainly about honesty, though sometimes it becomes that. It is about whether the profit is repeatable and real enough to repay a loan that lasts for years." },
+        { "t": "viz", "kind": "matrix", "title": "Four tests of earnings", "cap": "Earnings have to pass all four. The rest of the lesson takes them in order", "corner": "Test",
+          "xs": ["Higher quality", "Lower quality"],
+          "ys": ["Does it repeat?", "Is it spread out?", "Is it soundly recorded?", "Does it become cash?"],
+          "cells": [
+            [ { "x": "Comes from the normal business, year after year", "tone": "a" }, { "x": "Leans on gains, settlements, grants or one large job", "tone": "d" } ],
+            [ { "x": "No customer is a large share of sales", "tone": "a" }, { "x": "One or two customers carry the company", "tone": "d" } ],
+            [ { "x": "Sales are counted when goods ship and are accepted", "tone": "a" }, { "x": "Sales are counted early, or costs are pushed into later years", "tone": "d" } ],
+            [ { "x": "Receivables are collected on time and cash follows profit", "tone": "a" }, { "x": "Profit grows while cash from operations lags behind", "tone": "d" } ]
+          ] },
+        { "t": "h", "x": "Recurring and one-time income" },
+        { "t": "p", "x": "Start below the operating line. Other income, gains on asset sales, insurance recoveries, forgiven debt and legal settlements are all real money, once. Earnings that lean on them will not be there to make next year's payments. Larkfield's other income was {{opco.fy2025.otherIncome|usd}} on sales of {{opco.fy2025.revenue|usdm}}, small and steady for three years, so nothing needs removing. Compare that with the example below." },
+        { "t": "viz", "kind": "segbar", "title": "Example: a contractor's $600,000 of pre-tax profit", "cap": "Example. Nearly half of the year's profit came from two events that will not happen again", "fmt": "usd", "totalLabel": "Reported pre-tax profit",
+          "segs": [
+            { "label": "Profit from normal jobs", "v": 310000, "tone": "a" },
+            { "label": "Gain on sale of a crane", "v": 170000, "tone": "d" },
+            { "label": "Insurance settlement", "v": 120000, "tone": "c" }
+          ] },
+        { "t": "p", "x": "Take the example apart. The contractor reports $600,000, but only $310,000 came from building things. If yearly debt service were $350,000, reported profit would cover it with room to spare and normal profit would not cover it at all. Nothing in the statement is false. The question is only which number describes next year." },
+        { "t": "h", "x": "Customer concentration" },
+        { "t": "p", "x": "Earnings that depend on one customer are only as good as that relationship. Ask for sales by customer for each year. At September 30, 2026, Larkfield's largest customer owed {{collateral.aging.largestCustomerShare|pct0}} of its receivables, which suggests a similar share of sales. That is a real [[concentration]]. The case file puts the fall in sales that would bring coverage after distributions down to 1.00x on the proposed debt at {{opco.coverage.revenueDropToBreakeven|pct}}. Losing that one account would be three times that." },
+        { "t": "viz", "kind": "scale", "title": "How much sales can Larkfield lose?", "cap": "The cushion is about a third the size of the largest customer. The lender asks how long that account has run and whether a contract is in place", "min": 0, "max": 0.3, "fmt": "pct",
+          "zones": [
+            { "to": 0.0704, "label": "Still covers payments", "tone": "good" },
+            { "to": 0.3, "label": "Coverage below 1.00x", "tone": "bad" }
+          ],
+          "marks": [ { "v": 0.0704, "label": "Breakeven fall in sales" }, { "v": 0.22, "label": "Largest customer" } ] },
+        { "t": "h", "x": "Revenue recognition warning signs" },
+        { "t": "p", "x": "Revenue recognition is the rule for when a sale counts. Most trouble comes from counting sales too early. You cannot audit the borrower's books, but early revenue leaves tracks on statements you already hold, mostly in [[accounts-receivable|receivables]]. A box maker's rule is simple: the sale counts when the boxes ship. A contractor, a software firm or anyone paid in advance has more room for judgment, and more room for error." },
+        { "t": "table", "head": ["Sign", "Where you see it", "What it may mean"],
+          "rows": [
+            ["Receivables grow faster than sales", "Days receivable rising year after year", "Sales counted before customers accept the goods or can pay"],
+            ["A surge of sales in the last month", "Monthly sales, or a year-end aging full of new invoices", "Shipments pulled forward to make the year"],
+            ["Large credits or returns after year end", "January and February credit memos", "Sales that were never firm"],
+            ["Unbilled revenue on a contractor's books", "Balance sheet and job schedule", "Profit taken on work the customer has not approved"],
+            ["Deferred revenue falling while sales rise", "Liabilities on the balance sheet", "Advance payments being counted as income sooner"],
+            ["A change in accounting method", "Notes to the statements, or the tax return", "A one-time lift to profit"]
+          ],
+          "note": "None of these proves anything alone. Each is a reason to ask a question and get a document." },
+        { "t": "viz", "kind": "line", "title": "Larkfield's days receivable", "cap": "Five days slower in under three years. At current sales, each day is about $26,000 not yet collected", "fmt": "days", "zero": false,
+          "x": ["FY2023", "FY2024", "FY2025", "9/30/2026"],
+          "series": [ { "name": "Days receivable", "tone": "b", "vals": [44, 46, 47, 49] } ] },
+        { "t": "p", "x": "Larkfield shows a mild form of the first sign. Receivables grew 19.7% in FY2025 while sales grew 17.1%, and [[days-receivable|days receivable]] have crept from 44 to 49. The likely cause is ordinary: larger customers bargaining for longer terms. But it is the pattern that comes before trouble, so you ask for the aging and look at what is past due." },
+        { "t": "h", "x": "When profit and cash disagree" },
+        { "t": "p", "x": "The last test is the bluntest. Over time, profit should show up as cash. Compare net income plus depreciation with cash from operations, the first subtotal on the [[cash-flow-statement|statement of cash flows]]. A gap in one year is normal for a growing company. A gap that widens every year means profit is piling up in receivables and inventory and never arriving." },
+        { "t": "viz", "kind": "cols", "title": "Profit before non-cash charges against cash from operations", "cap": "Larkfield turned 67% of it into cash in FY2024 and 75% in FY2025. The gap is growth in receivables and inventory", "fmt": "usd",
+          "cats": ["FY2024", "FY2025"],
+          "series": [
+            { "name": "Net income plus depreciation", "tone": "a", "vals": [544778, 809630] },
+            { "name": "Cash from operations", "tone": "b", "vals": [367276, 603427] }
+          ] },
+        { "t": "calc", "title": "How much of the profit became cash?", "x": "Larkfield FY2025",
+          "inputs": [
+            { "id": "ni", "label": "Net income", "v": 549630, "fmt": "usd" },
+            { "id": "dep", "label": "Depreciation", "v": 260000, "fmt": "usd" },
+            { "id": "wc", "label": "Growth in receivables and inventory, net of payables", "v": 206203, "fmt": "usd", "min": 0, "max": 600000, "step": 5000, "hint": "Raise it to see what faster growth or slower collection would do" }
+          ],
+          "outs": [
+            { "id": "before", "label": "Net income plus depreciation", "f": "ni + dep", "fmt": "usd", "expect": 809630 },
+            { "id": "cfo", "label": "Cash from operations", "f": "before - wc", "fmt": "usd", "expect": 603427 },
+            { "label": "Share of profit that became cash", "f": "cfo / before", "fmt": "pct0", "key": true, "expect": 0.7453, "test": { "op": ">=", "v": 0.5, "pass": "Most of the profit arrived as cash", "fail": "Less than half of the profit arrived as cash" } }
+          ] },
+        { "t": "p", "x": "Raise the working capital input to $400,000 and the share falls to about half. That is what one more year of fast growth with slower collection would look like. A low share does not prove a problem in a growing company. It does mean the loan is being repaid from profit the company has not yet collected, so the receivables and inventory behind it deserve a close look." },
+        { "t": "callout", "kind": "job", "h": "Put it in writing", "x": "A quality of earnings paragraph in a memo answers four questions in order. What part of earnings is recurring? How concentrated are the customers? Does anything about how sales are recorded concern you? How much of the profit became cash? Give a number for each, and say what you asked the borrower." }
+      ],
+      "terms": ["quality-of-earnings", "non-recurring", "concentration", "accounts-receivable", "days-receivable", "cash-flow-statement", "deferred-revenue"],
+      "quiz": [
+        { "q": "A company reports net income of $500,000, which includes a $200,000 gain on the sale of land. What figure is the better starting point for judging repayment ability?", "choices": ["$500,000", "$300,000", "$700,000"], "answer": 1, "why": "The land can be sold only once. Normal earnings are $300,000, and that is what next year's payments must come from. Using $500,000 assumes another gain will appear." },
+        { "q": "Sales rose 10% and receivables rose 35%. Which explanation should concern a lender most?", "choices": ["Customers are paying faster", "The company cut its prices", "Sales are being counted before customers have accepted the goods or can pay"], "answer": 2, "why": "Receivables growing far faster than sales means invoices are not turning into cash. Early or doubtful sales are the worst cause and must be ruled out. Faster payment would shrink receivables, and lower prices would not swell them." },
+        { "q": "Company A earns $1 million from 200 customers, none above 3% of sales. Company B earns $1 million, 60% of it from one customer whose contract ends next year. Which has the higher quality earnings?", "choices": ["Company A", "Company B, because a large customer is a sign of strength", "They are equal, because the profit is equal"], "answer": 0, "why": "Company A's profit does not hang on one decision by one buyer. Company B could lose most of its earnings in a single renewal, so its $1 million deserves less trust even though it is the same size today." },
+        { "q": "For three years running, net income plus depreciation has been about $400,000 and cash from operations about $50,000. What does that pattern tell you?", "choices": ["The company is buying equipment", "Profit is being absorbed by receivables and inventory year after year and is not turning into cash", "Depreciation is set too low"], "answer": 1, "why": "Cash from operations is measured before equipment purchases, so equipment is not the reason. A gap this large, repeated every year, means the profit sits in receivables and inventory, and you need to know whether those assets are good." }
+      ],
+      "practice": "Write a four sentence quality of earnings paragraph for Larkfield from the case file: one sentence each on recurring income, customer concentration, how receivables are behaving, and how much of FY2025's profit became cash. Put one number in every sentence.",
+      "deeper": [
+        { "label": "SBA SOP 50 10, Lender and Development Company Loan Programs", "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs", "x": "Where the Quality of Earnings report is required for larger business purchases" }
+      ]
+    }
+  ]
+}

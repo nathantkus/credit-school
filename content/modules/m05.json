@@ -1,0 +1,536 @@
+{
+  "id": "m05",
+  "viz": {
+    "kind": "graph",
+    "title": "How the six lessons build on each other",
+    "cap": "The top row is the structure. The bottom row is the two estimates that move profit most in a small company",
+    "nodes": [
+      { "id": "eq", "h": "The accounting equation", "x": "Lesson 1: why a balance sheet balances", "col": 1, "row": 1, "tone": "a" },
+      { "id": "three", "h": "Three statements, one story", "x": "Lesson 2: how profit, cash and balances connect", "col": 2, "row": 1, "tone": "a" },
+      { "id": "basis", "h": "Accrual, cash and tax basis", "x": "Lesson 3: when a sale or a cost is written down", "col": 3, "row": 1, "tone": "b" },
+      { "id": "trust", "h": "How much to trust a statement", "x": "Lesson 4: who prepared it and who checked it", "col": 4, "row": 1, "tone": "b" },
+      { "id": "dep", "h": "Depreciation", "x": "Lesson 5: cost spread over years, with no cash paid", "col": 2, "row": 2, "tone": "c" },
+      { "id": "inv", "h": "Inventory and cost of goods sold", "x": "Lesson 6: a count that sets the profit", "col": 3, "row": 2, "tone": "c" }
+    ],
+    "edges": [
+      { "from": "eq", "to": "three", "label": "becomes" },
+      { "from": "three", "to": "basis", "label": "timing rules" },
+      { "from": "basis", "to": "trust", "label": "who checked" },
+      { "from": "three", "to": "dep", "label": "non-cash cost" },
+      { "from": "three", "to": "inv", "label": "largest estimate" }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m05-l1",
+      "big": "Everything a business owns was paid for with someone's money: a creditor's or an owner's. So assets always equal liabilities plus equity, and every entry is recorded on both sides.",
+      "blocks": [
+        { "t": "p", "x": "Accounting rests on one idea. A business owns things. Each of those things was paid for with money from somewhere, and there are only two places it can come from: people the business owes, and its owners. List what it owns on one side and where the money came from on the other, and the two lists must add to the same total. That pair of lists is the [[balance-sheet|balance sheet]]." },
+        { "t": "viz", "kind": "formula", "title": "The accounting equation", "cap": "Larkfield Packaging at December 31, 2025",
+          "parts": [
+            { "h": "Liabilities", "x": "What the business owes to others", "v": 2200152, "fmt": "usd", "tone": "d" },
+            { "h": "Equity", "x": "What is left for the owners", "v": 1547937, "fmt": "usd", "op": "+", "tone": "b" }
+          ],
+          "result": { "h": "Assets", "x": "What the business owns or is owed", "v": 3748089, "fmt": "usd" } },
+        { "t": "p", "x": "Three words carry the lesson. An asset is anything the business owns or is owed: cash, unpaid customer invoices, boxes on the shelf, machines. A liability is anything it owes: supplier bills, wages earned but not yet paid, loans. [[equity|Equity]] is what would be left for the owners if every asset were turned into cash at its recorded amount and every liability were paid. Equity is not a pile of money. It is a difference." },
+        { "t": "viz", "kind": "balance", "title": "Larkfield's balance sheet at December 31, 2025", "cap": "Both sides total $3,748,089. The right side says whose money paid for the left side", "fmt": "usd",
+          "left": { "h": "What it owns", "items": [
+            { "h": "Cash", "v": 140000, "tone": "a" },
+            { "h": "Receivables", "x": "Invoices customers have not yet paid", "v": 1146027, "tone": "a" },
+            { "h": "Inventory", "x": "Paper, work in process and finished boxes", "v": 932062, "tone": "a" },
+            { "h": "Other current assets", "v": 60000, "tone": "a" },
+            { "h": "Equipment, net of depreciation", "v": 1385000, "tone": "c" },
+            { "h": "Due from owner", "v": 85000, "tone": "n" }
+          ] },
+          "right": { "h": "Whose money paid for it", "items": [
+            { "h": "Accounts payable", "x": "Bills owed to suppliers", "v": 627023, "tone": "d" },
+            { "h": "Accrued expenses", "v": 213600, "tone": "d" },
+            { "h": "Line of credit", "v": 504529, "tone": "d" },
+            { "h": "Term debt due within a year", "v": 165000, "tone": "d" },
+            { "h": "Term debt due later", "v": 540000, "tone": "d" },
+            { "h": "Owner loans, subordinated", "v": 150000, "tone": "d" },
+            { "h": "Equity", "x": "The owners' stake", "v": 1547937, "tone": "b" }
+          ] } },
+        { "t": "h", "x": "Every entry has two sides" },
+        { "t": "p", "x": "The balance sheet balances because of how entries are made, not because someone forces it at year end. Every event is recorded twice: once for what changed, and once for where the money came from or went. Accountants call the two sides debits and credits. You do not need those words yet. You need the habit behind them: when one number moves, ask what else moved." },
+        { "t": "table", "head": ["Example: a new box shop's first month", "One side", "The other side", "Total of each side"], "fmt": "usd",
+          "rows": [
+            ["Owners put in $100,000", "Cash up $100,000", "Equity up $100,000", 100000],
+            ["Borrows $60,000 and buys a machine", "Equipment up $60,000", "Bank loan up $60,000", 160000],
+            ["Buys $30,000 of paper on credit", "Inventory up $30,000", "Accounts payable up $30,000", 190000],
+            ["Sells boxes that cost $15,000 for $25,000, on credit", "Receivables up $25,000, inventory down $15,000", "Equity up $10,000, the profit", 200000],
+            ["Pays the paper supplier $20,000", "Cash down $20,000", "Accounts payable down $20,000", 180000]
+          ],
+          "note": "After every event the two sides are still equal. An entry that touched only one side would break the equation, which is how bookkeeping errors get caught." },
+        { "t": "viz", "kind": "balance", "title": "The box shop after five events", "cap": "Example. Cash fell from $100,000 to $80,000 in a month that made a $10,000 profit", "fmt": "usd",
+          "left": { "h": "Assets", "items": [
+            { "h": "Cash", "v": 80000, "tone": "a" },
+            { "h": "Receivables", "v": 25000, "tone": "a" },
+            { "h": "Inventory", "v": 15000, "tone": "a" },
+            { "h": "Equipment", "v": 60000, "tone": "c" }
+          ] },
+          "right": { "h": "Liabilities and equity", "items": [
+            { "h": "Accounts payable", "v": 10000, "tone": "d" },
+            { "h": "Bank loan", "v": 60000, "tone": "d" },
+            { "h": "Equity", "x": "$100,000 put in, plus $10,000 earned", "v": 110000, "tone": "b" }
+          ] } },
+        { "t": "callout", "kind": "key", "h": "Profit lands in equity", "x": "The fourth event is the one to remember. The sale brought in $10,000 more in assets than it used up, and nobody is owed that $10,000 except the owners. Profit raises equity. A loss lowers it. That is the link between the income statement and the balance sheet, and the next lesson follows it." },
+        { "t": "h", "x": "A snapshot and a period" },
+        { "t": "p", "x": "A balance sheet is a photograph. It shows amounts at the close of one day, and its heading says 'as of December 31, 2025'. An [[income-statement|income statement]] is a film. It adds up sales and costs between two dates, and its heading says 'for the year ended December 31, 2025'. Neither is complete alone. The film explains how the business got from one photograph to the next." },
+        { "t": "viz", "kind": "timeline", "title": "Two snapshots and the period between them", "cap": "Larkfield's equity: $1,378,307 plus $549,630 less $380,000 equals $1,547,937",
+          "items": [
+            { "when": "12/31/2024", "h": "Balance sheet", "x": "Equity of $1,378,307 on that day", "tone": "b" },
+            { "when": "All of 2025", "h": "Income statement", "x": "Net income of $549,630. Owners took out $380,000", "tone": "a" },
+            { "when": "12/31/2025", "h": "Balance sheet", "x": "Equity of $1,547,937 on that day", "tone": "b" }
+          ] },
+        { "t": "callout", "kind": "watch", "h": "Read the heading before the number", "x": "A balance has a date. A flow has a period. Comparing nine months of sales with twelve, or dividing a full year of profit by a balance from another date, gives nonsense. An [[interim-statement|interim statement]] covers less than a year, so its income figures are not comparable with a full year until you adjust them." },
+        { "t": "h", "x": "What the equation tells a lender" },
+        { "t": "p", "x": "Turn the equation around: assets less liabilities equals equity. Seen this way, equity is the cushion under the creditors. If assets lose value, equity absorbs the loss first. Larkfield's assets could lose 41% of their recorded value before liabilities were larger than assets. A business with thin equity has no such room, and a small fall in asset values leaves its creditors exposed. This is why lenders measure [[leverage]], the weight of debt against equity." },
+        { "t": "calc", "title": "Test the cushion", "x": "How far can asset values fall before creditors are exposed?",
+          "inputs": [
+            { "id": "assets", "label": "Total assets", "v": 3748089, "fmt": "usd" },
+            { "id": "liab", "label": "Total liabilities", "v": 2200152, "fmt": "usd", "min": 500000, "max": 3700000, "step": 50000, "hint": "Raise liabilities and watch the cushion thin" },
+            { "id": "drop", "label": "Fall in asset values", "v": 0.1, "fmt": "pct0", "min": 0, "max": 0.6, "step": 0.05 }
+          ],
+          "outs": [
+            { "id": "equity", "label": "Equity today", "f": "assets - liab", "fmt": "usd", "expect": 1547937 },
+            { "label": "Equity as a share of assets", "f": "equity / assets", "fmt": "pct", "expect": 0.413 },
+            { "id": "after", "label": "Assets after the fall", "f": "assets * (1 - drop)", "fmt": "usd", "expect": 3373280 },
+            { "label": "Equity after the fall", "f": "after - liab", "fmt": "usd", "key": true, "expect": 1173128, "test": { "op": ">=", "v": 0, "pass": "Assets still cover what is owed", "fail": "Liabilities are larger than assets" } }
+          ] },
+        { "t": "steps", "items": [
+          { "h": "Read the date", "x": "Every balance sheet is as of one day. Write the date next to any number you copy from it." },
+          { "h": "Check that it balances", "x": "Total assets must equal total liabilities plus equity. If they differ, a page is missing or a number was mistyped." },
+          { "h": "Find equity and size it against assets", "x": "A quick first read of how much cushion sits under the lenders." },
+          { "h": "For each large change, find the other side", "x": "If receivables rose, did sales rise? If equipment rose, did debt rise or cash fall? Every movement has a partner." }
+        ] }
+      ],
+      "terms": ["balance-sheet", "equity", "income-statement", "interim-statement", "leverage", "accounts-receivable", "accounts-payable"],
+      "quiz": [
+        { "q": "A company has assets of $900,000 and liabilities of $650,000. It then borrows $100,000 from a bank and uses all of it to buy a truck. What is equity afterward?", "choices": ["$350,000", "$150,000", "$250,000"], "answer": 2, "why": "Equity was $250,000. The loan adds $100,000 to liabilities and the truck adds $100,000 to assets, so the difference does not change. Borrowing to buy an asset makes the balance sheet bigger, not the owners richer." },
+        { "q": "A balance sheet shows total assets of $2,410,000 and total liabilities plus equity of $2,380,000. What is the right conclusion?", "choices": ["The statement contains an error or is incomplete, because the two totals must be equal", "The company has $30,000 of hidden profit", "The gap is normal rounding"], "answer": 0, "why": "The equation always holds. A $30,000 gap means a line was left out or mistyped. It is far too large to be rounding, and profit is never hidden in the difference." },
+        { "q": "A shop sells for $8,000 in cash goods that cost it $5,000. Which describes the full entry?", "choices": ["Cash up $8,000 and nothing else", "Cash up $8,000, inventory down $5,000, equity up $3,000", "Cash up $3,000 and equity up $3,000"], "answer": 1, "why": "Assets rise by a net $3,000 (cash in, inventory out) and the profit of $3,000 raises equity by the same amount. Recording only the cash would leave the two sides unequal." },
+        { "q": "You are given an income statement for the nine months to September 30 and want to compare it with last year. Which comparison is sound?", "choices": ["Against last year's twelve months", "Against the first nine months of last year", "Against last year's December 31 balance sheet"], "answer": 1, "why": "A period can only be compared with a period of the same length, and for a seasonal business the same months. Twelve months against nine will always look like a decline." }
+      ],
+      "practice": "Open the case file and copy Larkfield's balance sheet at September 30, 2026 onto paper in two columns, assets on the left and liabilities plus equity on the right. Add each column. Do they match {{opco.ytd2026.totalAssets|usd}}? Then work out what share of the assets is funded by equity and compare it with December 31, 2025.",
+      "deeper": []
+    },
+    {
+      "id": "m05-l2",
+      "big": "The income statement says what was earned, the cash flow statement says where the cash went, and the balance sheet shows what is left. Net income ties the first to the third. Cash ties the second to the third.",
+      "blocks": [
+        { "t": "p", "x": "A set of financial statements has three pages that matter. Each answers a different question, and each one checks the others. An analyst who reads only the [[income-statement|income statement]] sees profit and misses where the money went. This lesson connects the three, so that a number on one page always sends you to its partner on another." },
+        { "t": "viz", "kind": "graph", "title": "Three statements and the links between them", "cap": "Larkfield Packaging. Two balance sheets a year apart, joined by the two statements that cover the year",
+          "nodes": [
+            { "id": "bs0", "h": "Balance sheet, 12/31/2024", "x": "Cash $160,000. Retained earnings $1,128,307", "col": 1, "row": 2, "tone": "b" },
+            { "id": "is", "h": "Income statement, FY2025", "x": "Net income $549,630", "col": 2, "row": 1, "tone": "a" },
+            { "id": "cf", "h": "Cash flow statement, FY2025", "x": "Cash fell by $20,000", "col": 2, "row": 3, "tone": "c" },
+            { "id": "bs1", "h": "Balance sheet, 12/31/2025", "x": "Cash $140,000. Retained earnings $1,297,937", "col": 3, "row": 2, "tone": "b" }
+          ],
+          "edges": [
+            { "from": "is", "to": "bs1", "label": "retained earnings" },
+            { "from": "is", "to": "cf", "label": "net income" },
+            { "from": "bs0", "to": "cf", "label": "opening cash" },
+            { "from": "cf", "to": "bs1", "label": "closing cash" }
+          ] },
+        { "t": "viz", "kind": "compare", "title": "The question each statement answers",
+          "cols": [
+            { "h": "Income statement", "x": "Did it make money?", "tone": "a", "items": ["Covers a period", "Sales less costs equals net income", "Counts a sale when it is earned, paid or not", "Larkfield FY2025: net income $549,630"] },
+            { "h": "Balance sheet", "x": "What does it own and owe?", "tone": "b", "items": ["One day's snapshot", "Assets equal liabilities plus equity", "Holds the running total of past profits", "Larkfield 12/31/2025: assets $3,748,089"] },
+            { "h": "Cash flow statement", "x": "Where did the cash go?", "tone": "c", "items": ["Covers the same period as the income statement", "Starts at net income and removes everything that was not cash", "Ends at the change in the bank balance", "Larkfield FY2025: cash down $20,000"] }
+          ] },
+        { "t": "h", "x": "Link one: net income flows to retained earnings" },
+        { "t": "p", "x": "[[net-income|Net income]] does not vanish at year end. Whatever the owners do not take out stays in the business and is added to [[retained-earnings|retained earnings]], a line inside [[equity]]. Retained earnings is the running total of every year's profit since the company began, less everything paid out to owners. So the bottom line of the income statement reappears inside the balance sheet." },
+        { "t": "viz", "kind": "waterfall", "title": "Larkfield's retained earnings through FY2025", "cap": "The owners took out about 69 cents of every dollar earned. The rest stayed in the business", "fmt": "usd",
+          "items": [
+            { "label": "Retained earnings 12/31/2024", "v": 1128307, "kind": "start" },
+            { "label": "Net income FY2025", "v": 549630, "kind": "add" },
+            { "label": "Distributions to owners", "v": 380000, "kind": "sub" },
+            { "label": "Retained earnings 12/31/2025", "v": 1297937, "kind": "total" }
+          ] },
+        { "t": "calc", "title": "Roll retained earnings forward", "x": "A check you can run on any two balance sheets and the income statement between them",
+          "inputs": [
+            { "id": "begin", "label": "Retained earnings, start of year", "v": 1128307, "fmt": "usd" },
+            { "id": "ni", "label": "Net income for the year", "v": 549630, "fmt": "usd" },
+            { "id": "dist", "label": "Distributions to owners", "v": 380000, "fmt": "usd", "min": 0, "max": 700000, "step": 10000 },
+            { "id": "reported", "label": "Retained earnings on the year-end balance sheet", "v": 1297937, "fmt": "usd" }
+          ],
+          "outs": [
+            { "id": "expected", "label": "Retained earnings you expect", "f": "begin + ni - dist", "fmt": "usd", "expect": 1297937 },
+            { "label": "Unexplained difference", "f": "abs(reported - expected)", "fmt": "usd", "key": true, "expect": 0, "test": { "op": "<=", "v": 1, "pass": "The statements tie", "fail": "Something passed through equity that you have not found" } }
+          ] },
+        { "t": "callout", "kind": "rule", "h": "When the roll does not tie", "x": "Something went through equity without touching the income statement: an unrecorded [[distributions|distribution]], new money from an owner, or a correction to an earlier year. Each has a different meaning for a lender, so find out which before going on." },
+        { "t": "h", "x": "Link two: cash on both ends" },
+        { "t": "p", "x": "The [[cash-flow-statement|statement of cash flows]] starts with the cash on the first balance sheet and ends with the cash on the second. In between it explains the change. The usual layout begins with net income and corrects it: add back costs that used no cash, subtract cash that went into receivables and inventory, then show cash spent on equipment and cash borrowed, repaid or paid to owners." },
+        { "t": "viz", "kind": "anatomy", "doc": "Statement of cash flows", "sub": "Larkfield Packaging, year ended December 31, 2025, built from its income statement and two balance sheets", "title": "A cash flow statement, line by line", "cap": "Three sections, one answer: why cash went from $160,000 to $140,000", "fmt": "usd",
+          "rows": [
+            { "sec": "Operating activities" },
+            { "label": "Net income", "v": 549630, "note": "Straight from the bottom of the income statement" },
+            { "label": "Depreciation", "v": 260000, "note": "An expense that used no cash, so it is added back" },
+            { "label": "Increase in receivables", "v": -188219, "note": "Sales counted as income but not yet collected" },
+            { "label": "Increase in inventory and other current assets", "v": -163155, "note": "Cash turned into goods still on the shelf" },
+            { "label": "Increase in payables and accrued expenses", "v": 145171, "note": "Costs counted as expense but not yet paid" },
+            { "label": "Cash from operations", "v": 603427, "hl": true, "tone": "a" },
+            { "sec": "Investing activities" },
+            { "label": "Equipment purchased", "v": -420000, "note": "Never appeared on the income statement" },
+            { "label": "Loan to an owner", "v": -25000, "note": "Due from owner rose from $60,000 to $85,000" },
+            { "label": "Cash used in investing", "v": -445000, "hl": true, "tone": "c" },
+            { "sec": "Financing activities" },
+            { "label": "Line of credit, net borrowing", "v": 86573 },
+            { "label": "New term debt", "v": 260000 },
+            { "label": "Term debt repaid", "v": -145000, "note": "Principal. Not an expense either" },
+            { "label": "Distributions to owners", "v": -380000 },
+            { "label": "Cash used in financing", "v": -178427, "hl": true, "tone": "d" },
+            { "sec": "Change in cash" },
+            { "label": "Net change in cash", "v": -20000, "note": "$603,427 less $445,000 less $178,427" },
+            { "label": "Cash at the start of the year", "v": 160000 },
+            { "label": "Cash at the end of the year", "v": 140000, "hl": true, "note": "Matches the balance sheet", "tone": "b" }
+          ] },
+        { "t": "p", "x": "Read it from the top. The business earned $549,630, and its operations produced $603,427 of cash. It then spent $445,000 on equipment and a loan to an owner, and paid $380,000 to its owners. To do all of that it borrowed a net $201,573 and drew its cash down by $20,000. None of this is visible on the income statement." },
+        { "t": "p", "x": "The three sections sort cash by the kind of decision that moved it. Operating is the day-to-day business. Investing is long-lived things bought or sold. Financing is money from and to lenders and owners. A mature company pays for its investing and its owners out of operations. A growing one, like Larkfield, borrows to do both. A struggling one borrows or sells assets to cover operations that lose cash. The pattern of pluses and minuses across the three subtotals tells you which kind you are reading." },
+        { "t": "viz", "kind": "waterfall", "title": "From $160,000 of cash to $140,000", "cap": "Without new borrowing the bar would end below zero. Operations paid for the equipment or the owners, not both", "fmt": "usd",
+          "items": [
+            { "label": "Cash 12/31/2024", "v": 160000, "kind": "start" },
+            { "label": "Cash from operations", "v": 603427, "kind": "add" },
+            { "label": "Equipment and owner loan", "v": 445000, "kind": "sub" },
+            { "label": "Paid to owners", "v": 380000, "kind": "sub" },
+            { "label": "Net new borrowing", "v": 201573, "kind": "add" },
+            { "label": "Cash 12/31/2025", "v": 140000, "kind": "total" }
+          ] },
+        { "t": "h", "x": "Follow one sale through all three" },
+        { "t": "p", "x": "Now shrink the picture to a single order. Larkfield ships $10,000 of boxes that cost $7,000 to make, on 30 day terms, and the customer pays a month later. The amounts are an example. Watch which statement moves at each event." },
+        { "t": "viz", "kind": "matrix", "title": "One $10,000 order, two events, three statements", "cap": "Example. Profit appears on day 1. Cash appears on day 30. In between, the sale lives on the balance sheet", "corner": "Event",
+          "xs": ["Income statement", "Balance sheet", "Cash flow statement"],
+          "ys": ["Day 1: the boxes ship", "Day 30: the customer pays"],
+          "cells": [
+            [ { "x": "Sales up $10,000. Cost of goods sold up $7,000. Profit up $3,000", "tone": "a" }, { "x": "Receivables up $10,000. Inventory down $7,000. Retained earnings up $3,000", "tone": "b" }, { "x": "No cash has moved", "tone": "n" } ],
+            [ { "x": "Nothing. The sale was already counted", "tone": "n" }, { "x": "Cash up $10,000. Receivables down $10,000", "tone": "b" }, { "x": "Cash collected, $10,000", "tone": "c" } ]
+          ] },
+        { "t": "callout", "kind": "key", "h": "The balance sheet holds every gap", "x": "Whenever profit and cash arrive at different times, the difference waits on the balance sheet: as a receivable, as inventory, as a bill not yet paid. That is why a lender cannot stop at the income statement, and why the next modules spend so long on the balance sheet." },
+        { "t": "p", "x": "Scale that one order up to a year. Larkfield's receivables rose by $188,219 during FY2025. That figure is every day-1 sale still waiting for its day 30 at year end, less the ones left over from the year before that were collected. It is the same line you met in the cash flow statement, and now you know what it is made of." },
+        { "t": "steps", "items": [
+          { "h": "Tie net income", "x": "The last line of the income statement must be the first line of the cash flow statement." },
+          { "h": "Tie retained earnings", "x": "Opening balance, plus net income, less distributions, equals the closing balance." },
+          { "h": "Tie cash", "x": "The last line of the cash flow statement must equal cash on the closing balance sheet." },
+          { "h": "If there is no cash flow statement, build one", "x": "Tax returns and company-prepared statements rarely include one. Two balance sheets and the income statement between them are enough, and the cash flow module shows the method bankers use." }
+        ] }
+      ],
+      "terms": ["income-statement", "balance-sheet", "cash-flow-statement", "net-income", "retained-earnings", "equity", "distributions"],
+      "quiz": [
+        { "q": "Retained earnings were $400,000 at the start of the year. Net income was $150,000 and year-end retained earnings are $480,000. What most likely happened?", "choices": ["The owners took $70,000 in distributions", "The company lost $70,000", "The balance sheet overstates equity by $80,000"], "answer": 0, "why": "$400,000 plus $150,000 is $550,000. Only $480,000 is there, so $70,000 left through equity, and distributions are the usual reason. A loss would already be inside net income." },
+        { "q": "A company that keeps accrual books ships $50,000 of goods on credit on December 20 and is paid on January 25. What do its December 31 statements show?", "choices": ["Nothing until the cash arrives", "Sales on the income statement and a receivable on the balance sheet, but no cash collected", "Cash collected on the cash flow statement only"], "answer": 1, "why": "The sale is earned when the goods ship, so it is income in December and sits on the balance sheet as a receivable. Cash moves in January. Waiting for the cash is how the cash basis works, which is the next lesson." },
+        { "q": "Net income is $300,000, yet cash fell by $50,000 during the year. Where do you look first?", "choices": ["The signature page of the tax return", "Next year's budget", "The changes in receivables, inventory, equipment, debt and distributions between the two balance sheets"], "answer": 2, "why": "Every dollar of the $350,000 gap between profit and cash is explained by a balance sheet line that moved. Those changes are exactly what a cash flow statement lists." },
+        { "q": "The cash flow statement ends with cash of $212,000. The balance sheet for the same date shows cash of $240,000. What does that tell you?", "choices": ["Nothing, because the two statements measure different things", "The statements do not tie, so a number is missing or one of them is for a different date", "The company earned $28,000 of interest"], "answer": 1, "why": "Closing cash is the one number both statements must share. A gap means an error, an omitted item or mismatched dates, and it has to be resolved before any analysis rests on either statement." }
+      ],
+      "practice": "Using the case file, roll Larkfield's retained earnings from {{opco.fy2023.retained|usd}} at the end of FY2023 to the end of FY2024. Net income was {{opco.fy2024.netIncome|usd}} and distributions were {{opco.fy2024.distributions|usd}}. Does your result match the balance sheet? Cash fell that year as well, so write one sentence on where FY2024's profit went.",
+      "deeper": []
+    },
+    {
+      "id": "m05-l3",
+      "big": "The same year can show three different profits, depending on when sales and costs are written down. Accrual records them when earned and owed. Cash records them when money moves. Tax basis follows the tax return.",
+      "blocks": [
+        { "t": "p", "x": "Before you trust a profit figure, ask which rulebook produced it. Three are in common use among small businesses, and the difference between them is timing: the moment a sale or a cost is written into the books. The heading of the statement, or the accountant's letter in front of it, names the basis. On a business tax return, a checkbox names the accounting method." },
+        { "t": "viz", "kind": "timeline", "title": "One sale and one bill around a year end", "cap": "Example. Both events straddle December 31, which is where the bases part ways",
+          "items": [
+            { "when": "Dec 5", "h": "Paper arrives from the supplier", "x": "A $7,000 bill comes with it, due in 30 days", "tone": "d" },
+            { "when": "Dec 12", "h": "Boxes ship to the customer", "x": "A $10,000 invoice goes out, due in 30 days", "tone": "a" },
+            { "when": "Dec 31", "h": "Year end", "x": "Nothing has been paid in either direction", "tone": "n" },
+            { "when": "Jan 4", "h": "Supplier is paid", "x": "$7,000 leaves the bank", "tone": "d" },
+            { "when": "Jan 11", "h": "Customer pays", "x": "$10,000 arrives", "tone": "a" }
+          ] },
+        { "t": "viz", "kind": "matrix", "title": "Which year gets the sale and the cost?", "cap": "Same events, same cash. The accrual books show a $3,000 profit in the first year and the cash books show none", "corner": "Item",
+          "xs": ["Accrual basis", "Cash basis"],
+          "ys": ["Sale of $10,000", "Paper cost of $7,000", "Profit in the first year", "Balance sheet at December 31"],
+          "cells": [
+            [ "First year, when the boxes ship", "Second year, when the customer pays" ],
+            [ "First year, matched to the sale", "Second year, when the bill is paid" ],
+            [ { "x": "$3,000", "tone": "a" }, { "x": "$0", "tone": "n" } ],
+            [ "Shows a $10,000 receivable and a $7,000 payable", "Shows neither" ]
+          ] },
+        { "t": "h", "x": "Accrual basis" },
+        { "t": "p", "x": "Under the [[accrual-basis|accrual basis]], [[revenue]] is recorded when it is earned, usually when goods ship or work is done. Costs are recorded when they are owed and are matched to the sales they helped produce. Cash may move earlier or later. This is the basis [[gaap|GAAP]] requires and the one lenders prefer, because the balance sheet then shows the [[accounts-receivable|receivables]] and [[accounts-payable|payables]] that the timing gaps create." },
+        { "t": "h", "x": "Cash basis" },
+        { "t": "p", "x": "Under the [[cash-basis|cash basis]], a sale counts when the money arrives and a cost counts when the money leaves. It is simple and it matches the bank statement. Many small firms, especially service businesses and farms, keep their books and file their taxes this way. The weakness is that the owner can move profit between years by timing: hold customer checks until January, or pay next year's bills in December." },
+        { "t": "callout", "kind": "watch", "h": "What a cash-basis statement cannot show", "x": "With no receivables, you cannot see what customers owe or how old it is. With no payables, you cannot see unpaid bills. A cash-basis company can report its best profit in the very year it stopped paying suppliers. Always ask for an [[aging|aging report]] of receivables and one of payables as of the statement date." },
+        { "t": "h", "x": "Tax basis" },
+        { "t": "p", "x": "[[tax-basis|Tax basis]] means the statements follow the same rules as the tax return. The return itself may use the cash or the accrual method. What makes it tax basis is that tax law settles the details: equipment can be written off far faster than it wears out, some real costs are not deductible, and the preparer's aim is a lawful, low taxable income. Larkfield's three full years in the case file come from tax returns on the accrual method, as the receivables and payables on them show." },
+        { "t": "viz", "kind": "compare", "title": "Three rulebooks side by side",
+          "cols": [
+            { "h": "Accrual", "x": "Recorded when earned and owed", "tone": "a", "items": ["Best picture of one period's real profit", "Balance sheet shows receivables and payables", "Takes more bookkeeping skill", "What lenders prefer"] },
+            { "h": "Cash", "x": "Recorded when money moves", "tone": "c", "items": ["Matches the bank statement", "Profit can be shifted by timing payments", "Receivables and payables are missing", "Common in small service firms and farms"] },
+            { "h": "Tax basis", "x": "Recorded the way the tax return does", "tone": "b", "items": ["The method can be cash or accrual", "Fast depreciation lowers profit", "Prepared to compute tax, not to inform a lender", "Often the only statements a small borrower has"] }
+          ] },
+        { "t": "callout", "kind": "law", "h": "Some returns carry no balance sheet", "x": "An S corporation whose total receipts and total assets are both under $250,000 does not have to complete the balance sheet on its return, [[schedule-l|Schedule L]] (Form 1120-S, tax year 2025). For the smallest borrowers the tax return may give you an income figure and nothing else." },
+        { "t": "h", "x": "Converting in your head" },
+        { "t": "p", "x": "You will often receive cash-basis numbers and need an accrual view. The fix is to put the timing gaps back. Receivables that grew during the year are sales that were earned but not counted, so add the increase. Payables that grew are costs that were owed but not counted, so subtract the increase. You need both balances at both year ends, which the borrower can pull from its billing records and its unpaid bills." },
+        { "t": "viz", "kind": "waterfall", "title": "Cash-basis profit to accrual profit", "cap": "Example: a plumbing contractor. Most of the cash-basis profit came from bills left unpaid at year end", "fmt": "usd",
+          "items": [
+            { "label": "Cash-basis profit", "v": 150000, "kind": "start" },
+            { "label": "Receivables rose", "v": 20000, "kind": "add" },
+            { "label": "Payables rose", "v": 130000, "kind": "sub" },
+            { "label": "Accrual profit", "v": 40000, "kind": "total" }
+          ] },
+        { "t": "calc", "title": "Convert cash basis to accrual", "x": "The plumbing contractor from the figure above",
+          "inputs": [
+            { "id": "cashProfit", "label": "Profit on the cash basis", "v": 150000, "fmt": "usd" },
+            { "id": "arStart", "label": "Receivables, start of year", "v": 60000, "fmt": "usd" },
+            { "id": "arEnd", "label": "Receivables, end of year", "v": 80000, "fmt": "usd", "min": 0, "max": 300000, "step": 5000 },
+            { "id": "apStart", "label": "Payables, start of year", "v": 40000, "fmt": "usd" },
+            { "id": "apEnd", "label": "Payables, end of year", "v": 170000, "fmt": "usd", "min": 0, "max": 300000, "step": 5000, "hint": "Slide down to $40,000 to see profit with bills kept current" }
+          ],
+          "outs": [
+            { "id": "dAr", "label": "Change in receivables", "f": "arEnd - arStart", "fmt": "usd", "expect": 20000 },
+            { "id": "dAp", "label": "Change in payables", "f": "apEnd - apStart", "fmt": "usd", "expect": 130000 },
+            { "label": "Accrual profit, approximately", "f": "cashProfit + dAr - dAp", "fmt": "usd", "key": true, "expect": 40000, "test": { "op": ">=", "v": 0, "pass": "Still a profit on an accrual view", "fail": "A loss on an accrual view" } }
+          ] },
+        { "t": "callout", "kind": "job", "h": "At a bank", "x": "Analysts write the basis at the top of every [[spread|financial spread]]. Many will not compute receivable or payable ratios from cash-basis numbers, because the inputs are missing. When a company's own statement and its tax return show different profits for the same year, the return's [[schedule-m1|Schedule M-1]] lists the reasons, and the tax return module shows how to read it." },
+        { "t": "steps", "items": [
+          { "h": "Find the basis", "x": "Look at the statement heading, the accountant's letter, or the accounting method box on the tax return." },
+          { "h": "If it is cash basis, ask for four numbers", "x": "Receivables and payables at the start and at the end of the year." },
+          { "h": "Adjust the profit", "x": "Add the rise in receivables and subtract the rise in payables. A fall works the other way." },
+          { "h": "Say what you still cannot see", "x": "Inventory, prepaid costs and unpaid wages are also missing from cash books. Name the gaps in your write-up instead of ignoring them." }
+        ] }
+      ],
+      "terms": ["accrual-basis", "cash-basis", "tax-basis", "gaap", "revenue", "accounts-receivable", "accounts-payable", "aging", "schedule-l", "schedule-m1"],
+      "quiz": [
+        { "q": "A cash-basis company reports profit of $90,000. During the year receivables rose by $40,000 and payables rose by $15,000. What is the approximate accrual profit?", "choices": ["$65,000", "$145,000", "$90,000", "$115,000"], "answer": 3, "why": "Add the $40,000 of sales earned but not collected and subtract the $15,000 of costs owed but not paid: $115,000. The $65,000 answer applies both adjustments backward." },
+        { "q": "A cash-basis landscaper shows its best profit ever. Its bank balance is low and suppliers are calling for payment. What is the most likely explanation?", "choices": ["It delayed paying its bills, and an unpaid bill is not an expense on the cash basis", "Its customers paid early", "Depreciation was too high"], "answer": 0, "why": "On the cash basis a cost exists only when paid. Stretching suppliers lifts reported profit while the real position worsens. Early customer payments would raise the bank balance, not lower it." },
+        { "q": "A borrower's own accrual statement shows profit of $400,000. The tax return for the same year shows $250,000. What is the best first step?", "choices": ["Assume the statement is inflated and use the return", "Average the two", "Ask what explains the gap, starting with depreciation and other tax-only deductions"], "answer": 2, "why": "A gap between book and tax profit is normal and usually has a clean explanation, most often faster tax depreciation. You need the reasons before choosing a figure. Picking one number or averaging both skips the analysis." },
+        { "q": "The owner of a cash-basis firm asks customers to hold their late December payments until January 2. What happens to this year's reported profit?", "choices": ["It rises", "It falls this year and the income shows up next year", "Nothing changes"], "answer": 1, "why": "On the cash basis income is counted when received, so the delay moves it into next year. The business is no different. This is why a single cash-basis year can mislead, and why you compare several years." }
+      ],
+      "practice": "Find receivables and accounts payable on Larkfield's balance sheets at December 31, 2024 and December 31, 2025 in the case file. If Larkfield had kept its books on the cash basis, roughly what would FY2025 profit have been instead of the {{opco.fy2025.netIncome|usd}} it reported? Work it out from the changes in the two balances, then say which basis tells a lender more and why.",
+      "deeper": [
+        { "label": "IRS Form 1120-S for tax year 2025", "url": "https://www.irs.gov/pub/irs-prior/f1120s--2025.pdf", "x": "Find the accounting method question in Schedule B and the balance sheet in Schedule L" }
+      ]
+    },
+    {
+      "id": "m05-l4",
+      "big": "Who prepared a statement, and how hard anyone checked it, decides how much weight it can bear. Four levels run from the company's own printout to a full audit, and the tax return gives an independent cross-check.",
+      "blocks": [
+        { "t": "p", "x": "Two statements can show the same numbers and deserve very different trust. One came off the bookkeeper's software on a Friday afternoon. The other was tested for weeks by an outside accounting firm that signed its name to the result. The numbers do not tell you which is which. The page in front of them does. Read it before anything else." },
+        { "t": "viz", "kind": "stack", "title": "Four levels of comfort", "cap": "Each step up means more work by an outside accountant, more cost to the borrower and more comfort for the lender", "top": "Most assurance, highest cost", "bottom": "No outside check",
+          "layers": [
+            { "h": "Audited", "x": "A CPA tests the numbers and gives an opinion on them", "tone": "a" },
+            { "h": "Reviewed", "x": "A CPA asks questions and runs comparisons. Limited assurance", "tone": "b" },
+            { "h": "Compiled", "x": "A CPA puts the owner's numbers into proper form. No assurance", "tone": "c" },
+            { "h": "Company-prepared", "x": "Straight from the company's own books", "tone": "n" }
+          ] },
+        { "t": "viz", "kind": "compare", "title": "What the accountant actually did",
+          "cols": [
+            { "h": "Company-prepared", "tone": "n", "items": ["No outside accountant", "Often a software printout", "Usually no notes and no cash flow statement", "Most current, least checked"] },
+            { "h": "Compiled", "tone": "c", "items": ["CPA arranges the owner's numbers as statements", "No testing and no questioning required", "Letter says no opinion or assurance is given", "Notes are often left out, and the letter says so"] },
+            { "h": "Reviewed", "tone": "b", "items": ["CPA questions management", "Compares ratios and trends for anything odd", "Letter says the CPA is not aware of changes needed", "Limited assurance"] },
+            { "h": "Audited", "tone": "a", "items": ["CPA confirms balances with banks and customers", "Watches the inventory count", "Tests records and studies controls", "Gives an opinion with reasonable assurance"] }
+          ] },
+        { "t": "h", "x": "What the accountant's letter says" },
+        { "t": "p", "x": "A [[compilation]], a [[review]] and an [[audit]] each come with a letter from the accountant, bound in front of the statements. It is about a page long and most borrowers never read it. You must. It says which service was performed, which accounting basis was used, and whether the accountant found anything to object to. A few phrases tell the levels apart." },
+        { "t": "viz", "kind": "anatomy", "doc": "Independent accountant's review report", "sub": "Example of the usual wording, shortened", "title": "A review letter, line by line", "cap": "The same five checks work on a compilation letter and an audit report",
+          "rows": [
+            { "sec": "First paragraph" },
+            { "label": "We have reviewed the accompanying financial statements", "note": "Names the service. 'Audited' or 'compiled' in this spot changes everything", "tone": "b" },
+            { "label": "A review consists mainly of analytical procedures and inquiries of management", "note": "What was done: comparisons and questions, not testing" },
+            { "label": "A review is substantially less in scope than an audit", "note": "The accountant is warning you directly" },
+            { "sec": "Conclusion" },
+            { "label": "In accordance with accounting principles generally accepted in the United States", "note": "Names the basis. It may say tax basis or cash basis instead", "tone": "c" },
+            { "label": "We are not aware of any material modifications that should be made", "note": "The conclusion. Any 'except for' wording here needs a question", "tone": "a" },
+            { "sec": "Sign-off" },
+            { "label": "Firm name, city and date", "note": "The date shows how long after year end the work was finished" }
+          ] },
+        { "t": "h", "x": "Audit opinions" },
+        { "t": "p", "x": "Only an audit produces an opinion, and there are four kinds. Nearly every audit a lender sees carries the first. The other three are rare and serious, and each one should stop you until you understand the reason." },
+        { "t": "viz", "kind": "tree", "title": "The four audit opinions",
+          "root": { "h": "Audit opinion", "x": "What did the auditor conclude?", "tone": "n", "kids": [
+            { "h": "Unmodified", "edge": "clean", "x": "The statements are fairly presented", "tone": "good" },
+            { "h": "Qualified", "edge": "except for", "x": "Fair, except for one named matter", "tone": "warn" },
+            { "h": "Adverse", "edge": "not fair", "x": "The statements are materially wrong", "tone": "bad" },
+            { "h": "Disclaimer", "edge": "cannot say", "x": "The auditor could not get enough evidence to judge", "tone": "bad" }
+          ] } },
+        { "t": "callout", "kind": "watch", "h": "Going concern", "x": "An auditor who doubts the business can keep operating for about the next year must say so in the report, in a paragraph that uses the words 'substantial doubt' and 'going concern'. The opinion itself can still be unmodified. Search every audit for those two phrases. When they appear, the question changes from how much to lend to whether to lend." },
+        { "t": "h", "x": "Tax returns as a check" },
+        { "t": "p", "x": "A tax return is not a financial statement, but it has two strengths. It is signed under penalty of perjury, and few owners overstate income to the IRS. A lender can also confirm that the return in the file is the one that was filed. The borrower signs [[form-4506c|Form 4506-C]], and the IRS sends a [[tax-transcript|transcript]] of what it received. As of December 2026 the IRS must receive the form within 120 days of the signature, and the fee is $4 per transcript." },
+        { "t": "viz", "kind": "flow", "title": "Tie the statement to the return", "cap": "Three versions of the same year. Differences are normal. Unexplained differences are not",
+          "nodes": [
+            { "h": "Company statement", "x": "Sales and net income for the year", "tone": "n" },
+            { "h": "Tax return, same year", "x": "Gross receipts and ordinary business income", "tone": "b" },
+            { "h": "IRS transcript", "x": "What the IRS actually received", "tone": "a" },
+            { "h": "Differences explained", "x": "Timing, depreciation and basis account for the gaps, or you keep asking", "tone": "c" }
+          ] },
+        { "t": "p", "x": "Larkfield's file shows the usual small-company mix. FY2023 to FY2025 come from tax returns, and the nine months to September 30, 2026 are [[company-prepared]]. The freshest numbers are the least checked. That is normal, and so is the response: compare the interim period with the same months a year earlier, tie year-to-date sales to bank deposits, and let the 2026 return confirm the picture when it is filed." },
+        { "t": "callout", "kind": "rule", "h": "Match the level to the risk", "x": "Each bank's [[credit-policy|credit policy]] says what quality of statement it requires, and the bar usually rises with the size of the loan. Small loans are often made on tax returns and company-prepared statements. Larger ones call for reviewed or audited statements, written into the loan agreement as a [[reporting-requirement|reporting requirement]]. The dollar thresholds differ from bank to bank." },
+        { "t": "steps", "items": [
+          { "h": "Read the accountant's letter first", "x": "Note the level of service, the basis, and any exception. If there is no letter, the statement is company-prepared." },
+          { "h": "Check the date on the letter", "x": "Statements finished many months after year end raise a question about the books or the relationship with the accountant." },
+          { "h": "Search for 'except for' and 'going concern'", "x": "Either phrase has to be understood before you use a single number." },
+          { "h": "Read the notes", "x": "Debts, leases, related parties and lawsuits are described there. If the notes were left out, ask for that information directly." },
+          { "h": "Tie to the tax return", "x": "Sales and profit should reconcile to the return for the same year, and the return should match the IRS transcript." }
+        ] }
+      ],
+      "terms": ["company-prepared", "compilation", "review", "audit", "gaap", "form-4506c", "tax-transcript", "credit-policy", "reporting-requirement"],
+      "quiz": [
+        { "q": "A borrower gives you statements with a CPA firm's letter in front. The letter says the firm did not audit or review the statements and gives no opinion or assurance. What do you have?", "choices": ["An audit", "A review", "A compilation", "Statements with no value"], "answer": 2, "why": "That wording is the mark of a compilation: the CPA put the numbers in proper form without testing them. They are still useful, and more orderly than a raw printout, but nobody outside the company has checked them." },
+        { "q": "An audit report gives an unmodified opinion and also includes a paragraph on substantial doubt about the company's ability to continue as a going concern. How do you read it?", "choices": ["A clean opinion, so there is no concern", "The numbers are fairly stated, and the auditor doubts the business will last the next year", "The audit failed"], "answer": 1, "why": "The opinion is about whether the statements are right. The going concern paragraph is about whether the company survives. Both can be true at once, and the second is a serious credit warning that a clean opinion does not cancel." },
+        { "q": "A company-prepared statement shows sales of $4.2 million. The tax return for the same year shows gross receipts of $3.6 million. What is the best next step?", "choices": ["Use the higher number because it is more current", "Use the lower number and move on", "Ask the borrower to reconcile the two, and get a transcript to confirm the return"], "answer": 2, "why": "A $600,000 gap in sales is too large to be timing alone. You need to know which figure is right and why they differ before using either. Picking one without an explanation hides the problem." },
+        { "q": "Why is a review weaker evidence than an audit?", "choices": ["A reviewer mainly asks questions and compares numbers, and does not confirm balances with outsiders or watch the inventory count", "Reviews are done by bookkeepers instead of CPAs", "A review covers only the balance sheet"], "answer": 0, "why": "Both are done by CPAs and both cover the full statements. The difference is the work: an audit gathers outside evidence, while a review relies on what management says and on whether the numbers look reasonable." }
+      ],
+      "practice": "Find any set of statements that includes an accountant's letter. Many nonprofits, cities and school districts post theirs online. Write down the level of service, the accounting basis, the date of the letter, and whether it contains 'except for' or going concern wording. Then list two things you would still want to verify yourself.",
+      "deeper": [
+        { "label": "IRS Income Verification Express Service", "url": "https://www.irs.gov/individuals/income-verification-express-service", "x": "How lenders obtain tax transcripts with Form 4506-C" },
+        { "label": "IRS Form 4506-C", "url": "https://www.irs.gov/pub/irs-pdf/f4506c.pdf", "x": "The consent form itself, one page" }
+      ]
+    },
+    {
+      "id": "m05-l5",
+      "big": "A truck is paid for once and used for years, so its cost is spread over those years as depreciation. The expense is real, but no cash leaves when it is recorded. Lenders add it back, with care.",
+      "blocks": [
+        { "t": "p", "x": "When a business buys a $60,000 truck it has not lost $60,000. It has swapped cash for a truck that will help earn money for years. Charging the whole cost against one year's sales would make that year look terrible and the next four look better than they were. So accounting spreads the cost over the truck's [[useful-life|useful life]]. Each year's share is called [[depreciation]]." },
+        { "t": "viz", "kind": "cols", "title": "A $60,000 truck over five years", "cap": "Example. All the cash leaves in year 1. The expense arrives one fifth at a time", "fmt": "usd",
+          "cats": ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5"],
+          "series": [
+            { "name": "Cash paid", "tone": "a", "vals": [60000, 0, 0, 0, 0] },
+            { "name": "Depreciation expense", "tone": "b", "vals": [12000, 12000, 12000, 12000, 12000] }
+          ] },
+        { "t": "h", "x": "On the balance sheet" },
+        { "t": "p", "x": "The truck goes on the balance sheet at cost. Each year's depreciation is added to a running total called [[accumulated-depreciation|accumulated depreciation]], shown just below it. Cost less accumulated depreciation is the net figure, often called book value. Book value is arithmetic, not an appraisal. A machine carried at zero may run another ten years, and one carried at $500,000 may fetch half that at auction." },
+        { "t": "viz", "kind": "anatomy", "doc": "Balance sheet, fixed asset section", "sub": "Larkfield Packaging, December 31, 2025", "title": "Fixed assets on Larkfield's balance sheet", "cap": "Purchases raise the net figure and depreciation lowers it. Neither line is what the equipment would sell for", "fmt": "usd",
+          "rows": [
+            { "label": "Equipment at cost", "v": 2880000, "note": "Everything bought and still owned, at the price paid" },
+            { "label": "Less accumulated depreciation", "v": -1495000, "note": "$1,235,000 a year earlier, plus $260,000 for FY2025", "tone": "b" },
+            { "label": "Net fixed assets", "v": 1385000, "hl": true, "note": "Book value", "tone": "a" },
+            { "sec": "How the net figure moved during FY2025" },
+            { "label": "Net fixed assets, 12/31/2024", "v": 1225000 },
+            { "label": "Plus equipment purchased", "v": 420000, "note": "Cash spent, but not an expense" },
+            { "label": "Less depreciation expense", "v": -260000, "note": "An expense, but no cash spent", "tone": "b" },
+            { "label": "Net fixed assets, 12/31/2025", "v": 1385000, "hl": true, "tone": "a" }
+          ] },
+        { "t": "h", "x": "Book depreciation and tax depreciation" },
+        { "t": "p", "x": "Books and tax returns depreciate the same asset on different clocks. For its own statements a company usually spreads cost evenly over the useful life. Tax law lets it go much faster, to encourage investment. Under [[section-179|Section 179]] a business can deduct up to $2,560,000 of qualifying equipment in the year it is placed in service (tax years beginning in 2026). [[bonus-depreciation|Bonus depreciation]] allows 100% of the cost of qualifying property acquired and placed in service after January 19, 2025." },
+        { "t": "viz", "kind": "bars", "title": "First-year expense on the same $60,000 truck", "cap": "Example. Same truck, same cash, very different profit in the year of purchase", "fmt": "usd",
+          "items": [
+            { "label": "On the books, straight-line over 5 years", "v": 12000, "tone": "b" },
+            { "label": "On the tax return, if it qualifies for 100% bonus depreciation", "v": 60000, "tone": "d" }
+          ] },
+        { "t": "callout", "kind": "watch", "h": "A tax return can hide a good year", "x": "A company that buys heavily and writes it all off at once can show a tax loss in a year when the business did well. The next year it shows little depreciation and a jump in profit, though nothing changed. When you see either pattern, read the depreciation schedule, [[form-4562|Form 4562]], before judging the trend." },
+        { "t": "h", "x": "Amortization and other non-cash items" },
+        { "t": "p", "x": "A business that buys another often pays for things with no physical form: a customer list, a brand name, [[goodwill]]. The cost of an intangible with a limited life is spread over years in the same way, and the yearly charge is called [[amortization-expense|amortization]]. The word has a second meaning you already know, the paying down of a loan. Context tells you which. Write-downs of stale inventory or of a receivable that will never be collected are non-cash charges too." },
+        { "t": "h", "x": "Why lenders add these back" },
+        { "t": "p", "x": "A lender wants to know how much cash the year's operations produced to pay debt. Depreciation lowered [[net-income|net income]], but no check was written for it. So the analyst adds it back. This [[add-back]] is the D and the A in [[ebitda|EBITDA]], which the next module builds in full." },
+        { "t": "viz", "kind": "formula", "title": "The add-back, Larkfield FY2025",
+          "parts": [
+            { "h": "Net income", "x": "After every expense, cash or not", "v": 549630, "fmt": "usd", "tone": "a" },
+            { "h": "Depreciation", "x": "Expensed, but no cash was paid", "v": 260000, "fmt": "usd", "op": "+", "tone": "b" }
+          ],
+          "result": { "h": "Profit before non-cash charges", "x": "Closer to the cash the year produced", "v": 809630, "fmt": "usd" } },
+        { "t": "callout", "kind": "key", "h": "The add-back is borrowed, not free", "x": "Equipment wears out and has to be replaced. Depreciation is a fair first estimate of what a business must reinvest just to stand still. Add it back to measure cash, then ask what [[capex|capital spending]] will take away again. In FY2025 Larkfield added back {{opco.fy2025.depreciation|usd}} and spent {{opco.fy2025.capex|usd}} on equipment." },
+        { "t": "viz", "kind": "cols", "title": "Depreciation against equipment actually bought", "cap": "Larkfield bought more than it depreciated in both years, as a growing manufacturer usually does", "fmt": "usd",
+          "cats": ["FY2024", "FY2025"],
+          "series": [
+            { "name": "Depreciation expense", "tone": "a", "vals": [215000, 260000] },
+            { "name": "Equipment purchased", "tone": "b", "vals": [310000, 420000] }
+          ] },
+        { "t": "calc", "title": "Depreciate an asset", "x": "Straight-line, the method most small companies use on their books",
+          "inputs": [
+            { "id": "cost", "label": "Cost", "v": 60000, "fmt": "usd", "min": 10000, "max": 500000, "step": 5000 },
+            { "id": "salvage", "label": "Value expected at the end of its life", "v": 0, "fmt": "usd", "min": 0, "max": 50000, "step": 1000 },
+            { "id": "life", "label": "Useful life", "v": 5, "fmt": "yrs", "min": 2, "max": 15, "step": 1 },
+            { "id": "used", "label": "Years in service so far", "v": 3, "fmt": "num", "min": 1, "max": 15, "step": 1 }
+          ],
+          "outs": [
+            { "id": "yearly", "label": "Depreciation each year", "f": "(cost - salvage) / life", "fmt": "usd", "key": true, "expect": 12000 },
+            { "id": "accum", "label": "Accumulated depreciation", "f": "min(used, life) * yearly", "fmt": "usd", "expect": 36000 },
+            { "label": "Book value", "f": "cost - accum", "fmt": "usd", "expect": 24000 }
+          ] }
+      ],
+      "terms": ["depreciation", "useful-life", "accumulated-depreciation", "section-179", "bonus-depreciation", "form-4562", "amortization-expense", "add-back", "ebitda", "capex"],
+      "quiz": [
+        { "q": "A machine cost $200,000, has no value at the end of its life and is depreciated evenly over 8 years. What is its book value after 3 years?", "choices": ["$75,000", "$175,000", "$200,000", "$125,000"], "answer": 3, "why": "Depreciation is $25,000 a year, so $75,000 has built up after three years. Book value is cost less that total, $125,000. The $75,000 answer is the accumulated depreciation, not what is left." },
+        { "q": "A contractor's tax return shows a $40,000 loss in a year it bought $300,000 of equipment and deducted all of it at once. Sales and margins were normal. What is the best reading?", "choices": ["The business is failing", "Profit before the equipment write-off was about $260,000, and the loss comes from fast tax depreciation", "The equipment was a poor purchase"], "answer": 1, "why": "Add the $300,000 deduction back to the $40,000 loss and the business earned about $260,000 before it. The loss is a product of tax rules, though the cash spent on equipment was real and still has to be considered." },
+        { "q": "Depreciation is $150,000 a year, and the company spends about $150,000 a year replacing worn equipment. How much of the depreciation add-back is truly free to pay new debt?", "choices": ["All $150,000", "About half", "Little or none"], "answer": 2, "why": "The add-back measures cash before reinvestment. If the business must spend the same amount every year to keep running, that cash is already spoken for. Treating all of it as free is the most common misuse of the add-back." },
+        { "q": "Net fixed assets are $50,000 on equipment that cost $900,000. What does this tell you about what the equipment is worth?", "choices": ["Very little. It is mostly depreciated on the books, and its market value needs an appraisal or other evidence", "It is worth $50,000", "It is worth $900,000"], "answer": 0, "why": "Book value is cost less accounting depreciation. It follows a schedule, not the market. Old equipment may be worth far more or far less than its book value." }
+      ],
+      "practice": "Using the case file, roll Larkfield's accumulated depreciation from the end of FY2023 to the end of FY2025 by adding each year's depreciation expense. Then compare depreciation with equipment purchases in FY2024 and FY2025. In one or two sentences, say whether you would treat the whole depreciation add-back as cash available for new debt.",
+      "deeper": [
+        { "label": "IRS Publication 946, How To Depreciate Property", "url": "https://www.irs.gov/pub/irs-pdf/p946.pdf", "x": "The tax rules for Section 179, bonus depreciation and recovery periods" },
+        { "label": "IRS Form 4562 for tax year 2025", "url": "https://www.irs.gov/pub/irs-prior/f4562--2025.pdf", "x": "Where a business reports each kind of depreciation" }
+      ]
+    },
+    {
+      "id": "m05-l6",
+      "big": "Cost of goods sold is never measured directly. It is what was on the shelf at the start, plus what was bought or made, less what is left at the end. A miscount becomes an error in profit.",
+      "blocks": [
+        { "t": "p", "x": "A company that makes or resells goods has a problem at year end. It spent money all year on materials and labor, but part of what it bought is still sitting in the warehouse. Only the cost of the goods that were actually sold belongs on this year's income statement. That figure is [[cogs|cost of goods sold]], and it is found by subtraction." },
+        { "t": "viz", "kind": "formula", "title": "The inventory equation",
+          "parts": [
+            { "h": "Beginning inventory", "x": "On the shelf when the year opened", "tone": "b" },
+            { "h": "Purchases and production", "x": "Everything bought or made during the year", "op": "+", "tone": "n" },
+            { "h": "Ending inventory", "x": "Counted when the year closed", "op": "-", "tone": "b" }
+          ],
+          "result": { "h": "Cost of goods sold", "x": "What is left over, not what was measured" } },
+        { "t": "viz", "kind": "anatomy", "doc": "Form 1125-A, Cost of Goods Sold", "sub": "The schedule behind the cost of goods sold line of a business tax return. Larkfield Packaging, FY2025", "title": "The equation as it appears on a tax return", "cap": "The form lists purchases, labor and other costs on separate lines. The case file gives only their total", "fmt": "usd",
+          "rows": [
+            { "label": "Inventory at beginning of year", "v": 776907, "note": "Must equal last year's ending inventory. Check it", "tone": "b" },
+            { "label": "Purchases, labor and other costs", "v": 6340655, "note": "Paper, plant wages and plant overhead for the year" },
+            { "label": "Total", "v": 7117562, "note": "Everything that could have been sold" },
+            { "label": "Inventory at end of year", "v": 932062, "note": "The count. The one figure here that is an estimate", "tone": "b" },
+            { "line": "8", "label": "Cost of goods sold", "v": 6185500, "hl": true, "note": "Carries to line 2 of Form 1120-S", "tone": "a" }
+          ] },
+        { "t": "p", "x": "Three of the numbers come from records: last year's count, this year's bills and payroll, and this year's count. Cost of goods sold is whatever is left. Nobody measures it directly. If the ending count is wrong, cost of goods sold is wrong by the same amount in the other direction, and so is [[gross-profit|gross profit]]." },
+        { "t": "h", "x": "What inventory is made of" },
+        { "t": "p", "x": "A manufacturer holds [[inventory]] in three stages: raw materials, work in process and finished goods. The mix matters to a lender. Plain paper stock can be sold to another box maker. Boxes half made, or printed with one customer's name, are worth little to anyone else." },
+        { "t": "viz", "kind": "segbar", "title": "Larkfield's inventory at September 30, 2026", "cap": "More than half is raw material, the easiest stage to resell", "fmt": "usd",
+          "segs": [
+            { "label": "Raw materials", "v": 561511, "tone": "a" },
+            { "label": "Work in process", "v": 122511, "tone": "c" },
+            { "label": "Finished goods", "v": 336907, "tone": "b" }
+          ] },
+        { "t": "h", "x": "FIFO, LIFO and average cost" },
+        { "t": "p", "x": "Prices change during a year, so identical units on the shelf were bought at different costs. Which costs go to cost of goods sold, and which stay in inventory? A company picks a method and keeps to it. First in, first out (FIFO) assumes the oldest units are sold first. Last in, first out (LIFO) assumes the newest are. Average cost blends them. The glossary entry on [[fifo-lifo|FIFO and LIFO]] has the short version." },
+        { "t": "viz", "kind": "cols", "title": "The same goods under three methods", "cap": "Example: 100 units bought at $10, then 100 at $12, then 100 at $14. 200 are sold for $20 each. Total cost is $3,600 every time", "fmt": "usd",
+          "cats": ["FIFO", "Average cost", "LIFO"],
+          "series": [
+            { "name": "Cost of goods sold", "tone": "a", "vals": [2200, 2400, 2600] },
+            { "name": "Ending inventory", "tone": "b", "vals": [1400, 1200, 1000] },
+            { "name": "Gross profit", "tone": "c", "vals": [1800, 1600, 1400] }
+          ] },
+        { "t": "callout", "kind": "rule", "h": "When prices are rising", "x": "FIFO shows the highest profit and the highest inventory. LIFO shows the lowest of both and a lower tax bill, which is why some companies choose it. The method only divides the same total cost between this year's expense and next year's shelf. Before comparing two companies' margins, check that they use the same one." },
+        { "t": "h", "x": "How a miscount moves profit" },
+        { "t": "p", "x": "Because cost of goods sold is found by subtraction, the ending count is the most powerful single estimate in a small company's statements. Suppose $100,000 of Larkfield's FY2025 count were not really there: a counting error, obsolete stock left at full cost, or intent. Cost of goods sold would be $100,000 too low and pre-tax profit $100,000 too high. The reported {{opco.fy2025.pretax|usd}} would really be $458,000, which is 18% less." },
+        { "t": "calc", "title": "Move the count, move the profit", "x": "Larkfield FY2025. Change only the ending inventory",
+          "inputs": [
+            { "id": "sales", "label": "Sales", "v": 8900000, "fmt": "usd" },
+            { "id": "begin", "label": "Beginning inventory", "v": 776907, "fmt": "usd" },
+            { "id": "added", "label": "Bought or made during the year", "v": 6340655, "fmt": "usd" },
+            { "id": "endCount", "label": "Ending inventory", "v": 932062, "fmt": "usd", "min": 700000, "max": 1100000, "step": 1000, "hint": "Lower the count by $100,000 and profit falls by $100,000" }
+          ],
+          "outs": [
+            { "id": "cogs", "label": "Cost of goods sold", "f": "begin + added - endCount", "fmt": "usd", "expect": 6185500 },
+            { "id": "gp", "label": "Gross profit", "f": "sales - cogs", "fmt": "usd", "key": true, "expect": 2714500 },
+            { "label": "Gross margin", "f": "gp / sales", "fmt": "pct", "expect": 0.305 }
+          ] },
+        { "t": "viz", "kind": "bars", "title": "A $100,000 overcount, followed for two years", "cap": "This year's ending count is next year's beginning count, so the error comes back with the opposite sign", "fmt": "usd",
+          "items": [
+            { "label": "Year of the overcount", "v": 100000, "note": "Profit overstated", "tone": "a" },
+            { "label": "The year after", "v": -100000, "note": "Profit understated", "tone": "d" }
+          ] },
+        { "t": "p", "x": "The two errors cancel over time, which is no comfort. Each year's statement is wrong, and the trend between them is wrong twice: the first year looks too strong and the second too weak, so a steady business appears to be in decline." },
+        { "t": "callout", "kind": "job", "h": "What lenders do about it", "x": "They ask how inventory is counted, how often, and whether an outsider was present. In an [[audit]] the CPA watches the count. They follow [[days-inventory|days of inventory]] over time: Larkfield's rose from 50 to 55 between FY2023 and FY2025, which could be growth, slower stock or a generous count. And they look hardest when [[gross-margin|gross margin]] improves in the same year that inventory jumps." },
+        { "t": "steps", "items": [
+          { "h": "Find the costing method", "x": "The inventory note in the statements, or the cost of goods sold schedule in the tax return, names it." },
+          { "h": "Rebuild cost of goods sold", "x": "Beginning inventory plus additions less ending inventory. Tie the beginning figure to last year's ending figure." },
+          { "h": "Compare inventory growth with sales growth", "x": "Larkfield's inventory grew 20.0% in FY2025 while sales grew 17.1%. A wider gap than that would need an explanation." },
+          { "h": "Ask about the count and about old stock", "x": "Who counted, on what date, and how much of the inventory has not moved in six months or more." }
+        ] }
+      ],
+      "terms": ["cogs", "inventory", "gross-profit", "gross-margin", "fifo-lifo", "days-inventory", "audit"],
+      "quiz": [
+        { "q": "Beginning inventory is $200,000, purchases are $900,000 and ending inventory is $260,000. What is cost of goods sold?", "choices": ["$840,000", "$960,000", "$1,360,000", "$900,000"], "answer": 0, "why": "$200,000 plus $900,000 is $1,100,000 available for sale. Less the $260,000 still on the shelf leaves $840,000 sold. The $960,000 answer adds the growth in inventory when it should be subtracted." },
+        { "q": "Prices rose all year. Company A uses FIFO and Company B uses LIFO. In every other way they are identical. Which statement is true?", "choices": ["B shows the higher profit", "They show the same profit", "A shows higher profit and higher inventory, though the two businesses performed the same"], "answer": 2, "why": "FIFO sends the older, cheaper costs to cost of goods sold and leaves the newer, dearer ones in inventory. The difference is accounting, not performance, which is why you check the method before comparing margins." },
+        { "q": "A year-end count missed a rack of finished goods that cost $40,000. What happened to that year's reported profit?", "choices": ["It was overstated by $40,000", "It was understated by $40,000", "Nothing"], "answer": 1, "why": "Ending inventory was too low, so cost of goods sold was too high by $40,000 and profit too low by the same amount. A count that is too low hurts profit. A count that is too high flatters it." },
+        { "q": "Gross margin rose from 28% to 33% in a year when inventory grew 40% and sales grew 5%. What deserves the first question?", "choices": ["Whether prices were raised", "Whether the owners changed their pay", "Whether ending inventory is overstated"], "answer": 2, "why": "An inflated ending count lowers cost of goods sold and lifts margin, and it shows up as inventory growing much faster than sales. Price increases are possible, but they would not explain the pile of inventory. Owner pay does not touch gross margin." }
+      ],
+      "practice": "Using the case file, check the inventory equation for FY2024: beginning inventory {{opco.fy2023.inventory|usd}}, ending inventory {{opco.fy2024.inventory|usd}}, cost of goods sold {{opco.fy2024.cogs|usd}}. How much did Larkfield buy or make during the year? Then compare the growth in inventory with the growth in sales that year, and write the one question you would put to the owners.",
+      "deeper": [
+        { "label": "IRS Form 1125-A, Cost of Goods Sold", "url": "https://www.irs.gov/pub/irs-pdf/f1125a.pdf", "x": "One page. Read the lines for the equation and the questions on inventory method at the bottom" }
+      ]
+    }
+  ]
+}

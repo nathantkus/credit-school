@@ -1,0 +1,507 @@
+{
+ "id": "m29",
+ "viz": { "kind": "cycle", "title": "The servicing year", "cap": "A loan is decided again every year it stays on the books", "center": "One loan, watched for its whole life",
+  "nodes": [
+   { "h": "Collect", "x": "Statements, certificates, insurance, taxes" },
+   { "h": "Test", "x": "Covenants and the borrowing base" },
+   { "h": "Review", "x": "Annual review and rating" },
+   { "h": "Decide", "x": "Renew, extend, modify or exit" },
+   { "h": "Watch", "x": "Early warning signs between reviews" },
+   { "h": "Get checked", "x": "Independent loan review tests the work" }
+  ] },
+ "lessons": [
+  {
+   "id": "m29-l1",
+   "big": "A loan is approved on one day's facts and repaid over years of changing ones. Monitoring keeps the facts current: scheduled reminders for what the borrower must send, and a habit of reading what the bank already sees.",
+   "blocks": [
+    { "t": "p", "x": "After closing, the loan belongs to whoever manages the portfolio. At some banks that is the lender, at others a [[portfolio-manager|portfolio manager]] or the credit department. The work is the same everywhere: get information on a schedule, compare it with what was expected, and act when the two part ways." },
+    { "t": "viz", "kind": "flow", "title": "The monitoring loop", "cap": "The loop runs for as long as the loan is open. A late item is itself a finding",
+      "nodes": [
+       { "h": "Tickler comes due", "x": "A dated reminder that something is owed" },
+       { "h": "Request and receive", "x": "Ask early. Log the date it arrives" },
+       { "h": "Spread and test", "x": "Update the numbers. Test covenants and the borrowing base" },
+       { "h": "Compare", "x": "Against underwriting, last period and the bank's own account records" },
+       { "h": "Act", "x": "Nothing, a question, a site visit, a waiver or a rating change" },
+       { "h": "Reset", "x": "Record what was done and set the next tickler" }
+      ] },
+    { "t": "h", "x": "Ticklers" },
+    { "t": "p", "x": "A [[tickler]] is a dated reminder tied to a loan: this item is due on this date from this person. Every [[reporting-requirement|reporting requirement]] in the loan agreement becomes one. So do the things that protect collateral: insurance renewals, property tax payments and the date the UCC filing lapses." },
+    { "t": "table", "head": ["Item", "From", "How often", "Due (example terms)"],
+      "rows": [
+       ["Borrowing base certificate with receivables aging", "Larkfield Packaging", "Monthly", "20 days after month end"],
+       ["Company-prepared financial statements", "Larkfield Packaging", "Quarterly", "45 days after quarter end"],
+       ["Tax returns or year-end statements, with compliance certificate", "Both borrowers", "Yearly", "120 days after year end"],
+       ["Personal financial statement and tax return", "Each guarantor", "Yearly", "With the business returns"],
+       ["Hazard and liability insurance", "The tenant's agent", "At each renewal", "Before the policy expires"],
+       ["Property taxes paid", "County records", "Each installment", "After each due date"],
+       ["UCC-1 continuation", "The bank", "Every five years", "Inside the six months before lapse"],
+       ["Line maturity and annual review", "The bank", "Yearly", "Start 90 days before maturity"]
+      ],
+      "note": "The due dates are common terms used as an example. The real ones are whatever the signed loan agreement says." },
+    { "t": "viz", "kind": "timeline", "title": "A year of ticklers on the case", "cap": "Example calendar for a December 31 year end, using the due dates in the table",
+      "items": [
+       { "when": "January 20", "h": "December borrowing base certificate", "x": "With the receivables aging. Monthly from here on" },
+       { "when": "February 14", "h": "Fourth quarter statements", "x": "Company-prepared, 45 days after quarter end" },
+       { "when": "April 30", "h": "Year-end package", "x": "Returns, compliance certificate and guarantor statements. Covenants are tested" },
+       { "when": "May 15", "h": "First quarter statements", "x": "Compare with the same quarter a year earlier" },
+       { "when": "Renewal date", "h": "Insurance", "x": "A new certificate naming the bank, before the old policy ends" },
+       { "when": "90 days before maturity", "h": "Start the line renewal", "x": "The annual review is written from the year-end package and the interims" },
+       { "when": "Before the review is signed", "h": "Site visit", "x": "Walk the plant and write a dated memo" }
+      ] },
+    { "t": "callout", "kind": "law", "h": "Liens expire", "x": "Under the uniform text of UCC Article 9 a financing statement lasts five years. A continuation can be filed only in the six months before it lapses. File too early and it does not count. File too late and the bank's place in line is gone. This one tickler protects every dollar lent against business assets." },
+    { "t": "h", "x": "What the bank already knows" },
+    { "t": "p", "x": "Statements arrive months after the fact. The bank's own systems report every day, and most analysts under-use them." },
+    { "t": "viz", "kind": "compare", "title": "Three records the bank holds without asking", "cap": "Check them monthly, and always before writing a review",
+      "cols": [
+       { "h": "Payment history", "x": "Are payments made on time", "tone": "a", "items": ["Days late, month by month", "Payments made by drawing on the line", "Requests to skip or defer a payment"] },
+       { "h": "Deposit activity", "x": "Is cash still coming in", "tone": "b", "items": ["Monthly deposits against reported sales", "Average balance and its trend", "Overdrafts and returned items"] },
+       { "h": "Line usage", "x": "Is the line revolving", "tone": "c", "items": ["Highest, lowest and average balance", "Days at or near the limit", "Draws timed just before payroll or loan payments"] }
+      ] },
+    { "t": "p", "x": "Deposits are the cheapest check on a borrower's story. Larkfield's trailing twelve month sales are {{opco.ttm.revenue|usd}}, about $792,500 a month. If the company banks with its lender, roughly that much should pass through its account. A steady fall in deposits while reported sales hold means cash is going somewhere else, or the sales are not what the statements say." },
+    { "t": "calc", "title": "Do the deposits match the sales?", "x": "Larkfield's trailing sales against an average month of deposits",
+      "inputs": [
+       { "id": "sales", "label": "Sales, trailing twelve months", "v": 9510000, "fmt": "usd" },
+       { "id": "deposits", "label": "Average monthly deposits", "v": 792500, "fmt": "usd", "min": 392500, "max": 992500, "step": 20000, "hint": "Slide down to see when the gap deserves a question" }
+      ],
+      "outs": [
+       { "id": "expected", "label": "Sales per month", "f": "sales / 12", "fmt": "usd", "expect": 792500 },
+       { "label": "Deposits as a share of sales", "f": "deposits / expected", "fmt": "pct0", "key": true, "expect": 1, "test": { "op": ">=", "v": 0.85, "pass": "Deposits track reported sales", "fail": "Ask where the cash is going" } },
+       { "label": "Monthly gap", "f": "expected - deposits", "fmt": "usd", "expect": 0 }
+      ] },
+    { "t": "p", "x": "The 85% line in that example is a screen, not a rule. Deposits never match sales exactly, because customers pay on terms and some receipts are not sales. What you are watching is the trend." },
+    { "t": "h", "x": "Site visits" },
+    { "t": "p", "x": "Numbers describe a business. A visit shows it. Walk the floor at least once a year, more often for a line that relies on inventory. Look at whether the machines are running, whether inventory looks fresh or dusty, whether the equipment the bank financed is there with its serial number, and who is missing from the office. Then write a short dated memo for the file." },
+    { "t": "callout", "kind": "job", "h": "At a real bank", "x": "Ticklers live in the loan system or a tracking tool, and a report of past-due items goes to management each month. A borrower who is thirty days late with statements gets a call. At sixty days it is an [[early-warning|early warning sign]] and is written up as one. Many loan agreements make late reporting a default for this reason." },
+    { "t": "steps", "items": [
+      { "h": "List every promise", "x": "Go through the loan agreement and write down each thing the borrower must send or keep." },
+      { "h": "Give each a date and an owner", "x": "One tickler per item, with the person at the bank who will chase it." },
+      { "h": "Add the collateral dates", "x": "Insurance expiry, tax due dates, UCC lapse and the age of the appraisal." },
+      { "h": "Add the bank's own checks", "x": "A monthly look at payments, deposits and line usage, and a site visit date." },
+      { "h": "Decide what late means", "x": "Agree in advance when a late item becomes a call, a letter and a rating question." }
+     ] }
+   ],
+   "terms": ["tickler", "portfolio-manager", "reporting-requirement", "borrowing-base-certificate", "aging", "compliance-certificate", "early-warning", "ucc-1"],
+   "quiz": [
+    { "q": "A UCC-1 was filed on June 1, 2027. Under the uniform text, when may the continuation be filed?", "choices": ["Any time before June 1, 2032", "Between December 1, 2031 and June 1, 2032", "Only after it lapses", "At each loan renewal"], "answer": 1, "why": "The filing lasts five years and can be continued only in the last six months. A continuation filed earlier than December 1, 2031 does not count, which is why 'any time before' is the dangerous answer." },
+    { "q": "A borrower reports sales of $6,000,000 a year. Deposits into its only operating account average $380,000 a month. What does the comparison say?", "choices": ["Deposits run about 76% of reported sales, a gap worth asking about", "Deposits exceed sales", "Nothing, deposits and sales are unrelated"], "answer": 0, "why": "$6,000,000 a year is $500,000 a month, and $380,000 is 76% of that. It proves nothing alone, but a gap that size needs an explanation: another bank account, slow collections or overstated sales." },
+    { "q": "Quarterly statements were due 45 days after September 30. It is December 20 and nothing has arrived. The lender says the bookkeeper quit. What is the best response?", "choices": ["Wait for year end", "Waive the requirement, since payments are current", "Record it as a late item, get a firm date, and look at deposits and line usage now"], "answer": 2, "why": "Late statements are information, and a lost bookkeeper is a second piece of it. The bank's own records can be checked today. Waiting for year end means going six months without a look." },
+    { "q": "On a site visit you cannot find a machine the bank financed two years ago. What do you do first?", "choices": ["Assume it is out for repair", "Ask where it is, check the serial number against the security agreement, and write up what you find", "Recommend calling the loan"], "answer": 1, "why": "There may be a simple answer, and you need it in writing either way. Assuming is how missing collateral goes unnoticed. Calling the loan before you have the facts skips the step that tells you whether there is a problem." }
+   ],
+   "practice": "From the table of ticklers, build a one-page calendar for Larkfield's first year after closing. Assume the loans close on January 15, 2027 and the year ends on December 31. Write each due date and who at the bank owns it.",
+   "deeper": [
+    { "label": "UCC 9-515, how long a filing lasts", "url": "https://www.law.cornell.edu/ucc/9/9-515", "x": "The five year life and the six month continuation window" }
+   ]
+  },
+  {
+   "id": "m29-l2",
+   "big": "A covenant is tested exactly as the loan agreement defines it, on the dates it names. You compute it yourself, compare it with the borrower's certificate, and when one fails the bank decides in writing what to do.",
+   "blocks": [
+    { "t": "p", "x": "A [[financial-covenant|financial covenant]] is a promise to keep a ratio above or below a line. It only works if someone checks. The check has two halves: the borrower certifies its own numbers, and you compute them again." },
+    { "t": "p", "x": "The case file does not fix covenant levels, so this module uses a plain set that a bank might approve for Larkfield Packaging. Treat the levels as an example." },
+    { "t": "table", "head": ["Covenant", "Level (example)", "Defined as", "Tested"],
+      "rows": [
+       ["Debt service coverage", "At least 1.25x", "EBITDA less taxes paid less distributions, over scheduled principal and interest on all debt", "Yearly, on the year-end statements"],
+       ["Leverage", "No more than 2.00x", "Total liabilities less subordinated debt, over tangible net worth plus subordinated debt", "Yearly and at each quarter end"],
+       ["Distributions", "Only if coverage stays at 1.25x", "Coverage measured after the payment", "Before each payment to owners"],
+       ["Borrowing base", "Line balance within availability", "80% of eligible receivables plus 50% of eligible inventory, inventory capped at $300,000", "Monthly"]
+      ] },
+    { "t": "h", "x": "The compliance certificate" },
+    { "t": "p", "x": "A [[compliance-certificate|compliance certificate]] is a signed page that comes with the statements. An officer states that the statements are correct, shows the covenant arithmetic and says whether any default exists. It is a starting point. The officer may have used a different definition than the agreement, or last year's." },
+    { "t": "viz", "kind": "anatomy", "doc": "Covenant compliance certificate", "sub": "Larkfield Packaging, FY2025 results against the proposed loans", "fmt": "usd", "title": "A compliance certificate, line by line", "cap": "Compute every line again from the statements. Do not copy the borrower's arithmetic",
+      "rows": [
+       { "sec": "Debt service coverage, minimum 1.25x" },
+       { "label": "EBITDA", "v": 897000 },
+       { "label": "Less taxes paid", "v": -8370 },
+       { "label": "Less distributions", "v": -380000, "note": "The definition subtracts these. EBITDA alone would give 2.50x", "hl": true },
+       { "label": "Cash available", "v": 508630 },
+       { "label": "Debt service", "v": 355179, "note": "Existing notes $209,415, new equipment loan $87,639, line interest fully drawn $58,125" },
+       { "label": "Coverage", "v": 1.43, "fmt": "x", "note": "Passes, with $64,656 of cash to spare", "hl": true, "tone": "good" },
+       { "sec": "Leverage, maximum 2.00x" },
+       { "label": "Total liabilities less subordinated debt", "v": 2050152 },
+       { "label": "Tangible net worth plus subordinated debt", "v": 1612937, "note": "Equity less the $85,000 due from owner, plus the $150,000 subordinated note" },
+       { "label": "Leverage", "v": 1.27, "fmt": "x", "note": "Passes", "hl": true, "tone": "good" },
+       { "sec": "Certification" },
+       { "label": "No default exists", "note": "Signed and dated by an officer. A false certificate is itself a default", "hl": true }
+      ] },
+    { "t": "h", "x": "Compute each covenant as defined" },
+    { "t": "p", "x": "Definitions decide outcomes. [[dscr|Coverage]] on EBITDA alone is {{opco.coverage.proposedDscr|x}}. Coverage after [[distributions]] is {{opco.coverage.proposedDscrAfterDist|x}}. Same company, same year, and only one of those is the covenant. Before you test, read the definitions section of the loan agreement and write the formula at the top of your worksheet. Check the period too. A covenant tested on year-end statements is not breached by one weak quarter. One tested on a rolling four quarters can be." },
+    { "t": "calc", "title": "Test coverage on the interim period", "x": "Trailing twelve months to September 30, 2026 against the proposed payments",
+      "inputs": [
+       { "id": "ebitda", "label": "EBITDA, trailing twelve months", "v": 984790, "fmt": "usd", "min": 484790, "max": 1184790, "step": 10000 },
+       { "id": "taxes", "label": "Taxes paid", "v": 9312, "fmt": "usd" },
+       { "id": "dist", "label": "Distributions", "v": 400000, "fmt": "usd", "min": 0, "max": 700000, "step": 5000 },
+       { "id": "ds", "label": "Yearly debt service after closing", "v": 355179, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "before", "label": "Cash before distributions", "f": "ebitda - taxes", "fmt": "usd", "expect": 975478 },
+       { "id": "after", "label": "Cash after distributions", "f": "before - dist", "fmt": "usd", "expect": 575478 },
+       { "label": "Coverage as the covenant defines it", "f": "after / ds", "fmt": "x", "key": true, "expect": 1.62, "test": { "op": ">=", "v": 1.25, "pass": "In compliance", "fail": "Covenant default" } },
+       { "label": "Cash to spare before a breach", "f": "after - ds * 1.25", "fmt": "usd", "expect": 131504 },
+       { "label": "Most the owners could take at 1.25x", "f": "before - ds * 1.25", "fmt": "usd", "expect": 531504 }
+      ] },
+    { "t": "viz", "kind": "line", "title": "Would the covenant have held in each period?", "fmt": "x", "xname": "Period", "cap": "Cash after taxes and distributions over the $355,179 of proposed payments. The test passes on the last two periods only",
+      "x": ["FY2023", "FY2024", "FY2025", "12 months to 9/2026"],
+      "series": [ { "name": "Coverage after distributions", "tone": "a", "vals": [0.53, 0.87, 1.43, 1.62] } ],
+      "ref": { "v": 1.25, "label": "Covenant minimum" } },
+    { "t": "p", "x": "The chart runs one formula across four periods, using the {{opco.coverage.proposedDebtService|usd}} of payments the company will owe after closing. Larkfield passes today because EBITDA has doubled since FY2023. If earnings slid back toward the FY2024 level with distributions unchanged, the covenant would trip. That is the covenant doing its job: it forces a conversation while the company can still pay." },
+    { "t": "p", "x": "Leverage on the September 30, 2026 balance sheet is {{opco.ytd2026.debtToTnw|x}}: liabilities of $2,062,630 after taking out the [[subordinated-debt|subordinated note]], over [[tangible-net-worth|tangible net worth]] plus that note, {{opco.ytd2026.effectiveTnw|usd}}. Add the new {{request.equip.amount|usd}} equipment loan and it rises to 1.43x, still under 2.00x." },
+    { "t": "viz", "kind": "scale", "title": "Room left on the leverage covenant", "min": 0, "max": 3, "fmt": "x", "cap": "Report the distance to the limit, not only pass or fail",
+      "zones": [ { "to": 2, "label": "Within the covenant", "tone": "good" }, { "to": 3, "label": "Breach", "tone": "bad" } ],
+      "marks": [ { "v": 1.16, "label": "9/30/2026" }, { "v": 1.43, "label": "With the new loan" } ] },
+    { "t": "h", "x": "When a covenant fails" },
+    { "t": "p", "x": "A failed test is a [[covenant-default|covenant default]] even if every payment is on time. The bank now has rights it did not have the day before, often including the right to stop advancing on the line and to call the loans. It rarely uses them at once. It must choose, and the choice must be written down." },
+    { "t": "viz", "kind": "compare", "title": "Four written responses to a breach", "cap": "The first three keep the relationship going. All four are decisions that need approval",
+      "cols": [
+       { "h": "Waiver", "x": "Forgive this one test", "tone": "a", "items": ["Names the covenant and the period", "Often carries a fee", "The covenant stays for the next test"] },
+       { "h": "Amendment", "x": "Change the covenant", "tone": "b", "items": ["Resets the level or the definition going forward", "Approved like a new credit decision", "Signed by borrower and guarantors"] },
+       { "h": "Reservation of rights", "x": "Decide later", "tone": "c", "items": ["Says a default exists and is not waived", "Keeps every remedy available", "Buys time to get the facts"] },
+       { "h": "Enforcement", "x": "Use the remedies", "tone": "d", "items": ["Stop advances, raise the rate or demand payment", "For serious or repeated breaches", "Counsel is involved first"] }
+      ] },
+    { "t": "p", "x": "The choice follows the cause. A one-time event with a clear end, such as a single large bad debt, suits a waiver. A covenant that no longer fits the business, because the company bought a building or changed its year end, suits an amendment. A breach that reflects real decline suits neither until the bank understands it, which is what a reservation of rights is for. Whatever the choice, look at the rating at the same time. A waiver does not make a weaker borrower stronger." },
+    { "t": "callout", "kind": "watch", "h": "Silence can waive", "x": "If a bank knows of a default and keeps acting as if nothing happened, a court may later decide that the bank gave up the right to enforce it. The rules on this differ by state. The safe habit is the same everywhere: answer every breach in writing, even when the answer is a [[waiver]]. A reservation of rights letter is the tool when the bank has not decided yet." },
+    { "t": "steps", "items": [
+      { "h": "Copy the definitions", "x": "Formula, period and test date for each covenant, from the signed agreement." },
+      { "h": "Compute from the statements", "x": "Use your own spread. Show each input and where it came from." },
+      { "h": "Compare with the certificate", "x": "Explain any difference to the dollar before you accept either number." },
+      { "h": "Report the distance to the limit", "x": "Say how far each ratio is from its limit and what change would close the gap." },
+      { "h": "Put the response in writing", "x": "Compliance noted, waiver, amendment or reservation of rights, approved at the right level." }
+     ] }
+   ],
+   "terms": ["financial-covenant", "compliance-certificate", "covenant-default", "waiver", "dscr", "distributions", "tangible-net-worth", "subordinated-debt"],
+   "quiz": [
+    { "q": "The agreement defines coverage as EBITDA less taxes less distributions, over debt service, with a 1.25x minimum. EBITDA is $700,000, taxes $10,000, distributions $250,000 and debt service $360,000. What is the result?", "choices": ["1.94x, pass", "1.92x, pass", "1.22x, fail", "1.25x, pass"], "answer": 2, "why": "$700,000 less $10,000 less $250,000 is $440,000. Over $360,000 that is 1.22x, a breach. The 1.94x answer divides EBITDA by debt service and ignores the definition." },
+    { "q": "Larkfield's officer certifies FY2025 coverage of 2.50x. Your number is 1.43x. Both of you used $355,179 of debt service. What is the most likely cause?", "choices": ["The officer left distributions out of the top number", "You used the wrong year", "The officer counted line interest twice"], "answer": 0, "why": "$888,630 over $355,179 is 2.50x, and taking out $380,000 of distributions gives 1.43x. The gap is exactly the distributions, so the officer used a looser definition than the agreement." },
+    { "q": "A borrower fails its leverage covenant at year end. Payments are current. The lender wants to say nothing and see how the next quarter goes. What is the problem?", "choices": ["None, since payments are current", "Staying silent while continuing to lend can weaken the bank's right to act on the default later", "The bank must call the loan within 30 days"], "answer": 1, "why": "A known default that the bank ignores can be treated as waived, depending on the state. No rule forces the bank to call the loan. It does need to respond in writing, even if only to reserve its rights." },
+    { "q": "Which response changes what the borrower must meet at the next test date?", "choices": ["A waiver", "A reservation of rights letter", "An amendment"], "answer": 2, "why": "An amendment rewrites the covenant going forward. A waiver forgives one test and leaves the covenant as it was, which is why it is the tempting wrong answer. A reservation of rights changes nothing." }
+   ],
+   "practice": "Open the case file. Using the covenant table in this lesson, test coverage and leverage on FY2024 as if the proposed loans had been in place: cash after taxes and distributions over {{opco.coverage.proposedDebtService|usd}}, and liabilities less subordinated debt over {{opco.fy2024.effectiveTnw|usd}}. Which covenant fails, and how many more dollars of cash would it have taken to pass?",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Commercial Loans booklet covers covenants, waivers and monitoring" }
+   ]
+  },
+  {
+   "id": "m29-l3",
+   "big": "An annual review is a small re-underwriting. You update the spread, compare what happened with what was expected at approval, test covenants, refresh collateral, confirm or change the rating, and recommend what the bank should do next.",
+   "blocks": [
+    { "t": "p", "x": "Every commercial relationship above a size set by policy is reviewed at least once a year. The [[annual-review|annual review]] asks the approval question again with a year of new evidence: would we make this loan today, on these terms, at this rating? It is shorter than a credit memo because the story is known. Only the changes need telling." },
+    { "t": "viz", "kind": "flow", "title": "Six parts of an annual review", "cap": "The order is the order you work in. The reader usually starts at the end",
+      "nodes": [
+       { "h": "Updated spread", "x": "New year end and interim periods beside the old ones" },
+       { "h": "Performance against underwriting", "x": "What the memo expected, and what happened" },
+       { "h": "Covenants", "x": "Each one tested as defined" },
+       { "h": "Collateral", "x": "Values, liens, insurance and inspections brought up to date" },
+       { "h": "Rating", "x": "Affirmed, upgraded or downgraded, with the reason" },
+       { "h": "Recommendation", "x": "Renew, continue, change terms or exit" }
+      ] },
+    { "t": "p", "x": "Policy sets the timing and the depth. Many banks tie the review to the receipt of year-end statements or to the line's maturity, and scale the work to the size and rating of the relationship. A relationship is reviewed as a whole. Both borrowers, all three loans and both guarantors go in one review, because they share one source of cash." },
+    { "t": "p", "x": "The case loans have not closed, so no real review exists yet. To practice, treat FY2025 as the year the loans were underwritten on and the trailing twelve months to September 30, 2026 as the update that has just arrived. The balance sheet at that date still shows the old debt, so the tests below use the proposed payments, as the approval did." },
+    { "t": "h", "x": "Updated spread and performance against underwriting" },
+    { "t": "table", "head": ["Measure", "FY2025, as underwritten", "12 months to 9/30/2026", "Direction"],
+      "rows": [
+       { "cells": ["Revenue", 8900000, 9510000, "Up 6.9%"], "fmt": "usd" },
+       { "cells": ["EBITDA", 897000, 984790, "Up 9.8%"], "fmt": "usd" },
+       { "cells": ["EBITDA margin", 0.1008, 0.1036, "Slightly better"], "fmt": "pct" },
+       { "cells": ["Distributions", 380000, 400000, "Up $20,000"], "fmt": "usd" },
+       { "cells": ["Coverage after distributions", 1.43, 1.62, "Better"], "fmt": "x" },
+       { "cells": ["Days receivable", 47, 49, "Slower"], "fmt": "days" },
+       { "cells": ["Days inventory", 55, 56, "Slower"], "fmt": "days" },
+       { "cells": ["Line of credit balance", 504529, 596519, "Up $91,990"], "fmt": "usd" }
+      ],
+      "note": "Days and the line balance are at December 31, 2025 and September 30, 2026. Coverage uses the proposed payments of $355,179 in both columns." },
+    { "t": "viz", "kind": "cols", "title": "EBITDA by period", "fmt": "usd", "xname": "Period", "cap": "Earnings kept rising after underwriting. Growth slowed from 46% in FY2025 to about 10%",
+      "cats": ["FY2023", "FY2024", "FY2025", "12 months to 9/2026"],
+      "series": [ { "name": "EBITDA", "tone": "a", "vals": [439400, 615800, 897000, 984790] } ] },
+    { "t": "p", "x": "Read the [[spread]] for the gap between profit and cash. Earnings are up about 10%, yet the line balance is up $91,990 and customers are paying two days slower. Growth is being financed by the line. That is normal for a growing manufacturer, and it is also the first thing that turns if growth stalls. The review should say so in one sentence and name the measure to watch." },
+    { "t": "h", "x": "Covenants and collateral" },
+    { "t": "viz", "kind": "tiles", "title": "Covenants and the line on the update", "cap": "Three passes and one number to watch",
+      "items": [
+       { "v": 1.62, "fmt": "x", "label": "Coverage after distributions", "note": "Minimum 1.25x", "tone": "good" },
+       { "v": 1.16, "fmt": "x", "label": "Leverage", "note": "Maximum 2.00x", "tone": "good" },
+       { "v": 153481, "fmt": "usd", "label": "Unused line availability", "note": "Base $1,246,422, commitment $750,000", "tone": "good" },
+       { "v": 0.7954, "fmt": "pct0", "label": "Line usage", "note": "$596,519 of $750,000", "tone": "warn" }
+      ] },
+    { "t": "p", "x": "Collateral gets the same treatment. Receivables at September 30, 2026 are {{collateral.aging.total|usd}}, of which {{collateral.aging.d90|usd}} is more than 90 days old, and the largest customer is {{collateral.aging.largestCustomerShare|pct0}} of the total. The plant was appraised in {{propco.property.appraisalDate|text}} at {{propco.property.appraised|usd}}, so the real estate loan sits at {{propco.underwritten.ltv|pct}} of value. Confirm that insurance is current, property taxes are paid and the UCC filings have not lapsed." },
+    { "t": "viz", "kind": "segbar", "title": "Receivables by age, September 30, 2026", "fmt": "usd", "cap": "Six percent is over 90 days and ineligible. Compare the mix with last year's aging, not only the total",
+      "segs": [
+       { "label": "Current", "v": 793487, "tone": "a" },
+       { "label": "31 to 60 days", "v": 307156, "tone": "b" },
+       { "label": "61 to 90 days", "v": 102385, "tone": "c" },
+       { "label": "Over 90 days", "v": 76789, "tone": "d" }
+      ] },
+    { "t": "h", "x": "Rating and recommendation" },
+    { "t": "p", "x": "The [[risk-rating|risk rating]] is confirmed at every review. Run the bank's rating worksheet again with the new numbers. If nothing material changed, the rating is affirmed and you say why. If the trend is clearly better or worse, propose the change now. A rating that moves only after a loan is past due is among the most common findings in [[loan-review|loan review]]. The recommendation follows: renew the line, continue the term loans, ask for something, or begin to exit." },
+    { "t": "h", "x": "A short annual review of the case" },
+    { "t": "viz", "kind": "anatomy", "doc": "Annual review", "sub": "Larkfield Packaging and Larkfield Industrial Holdings (practice review)", "fmt": "usd", "title": "An annual review on one page", "cap": "Every number ties to the spread or the case file",
+      "rows": [
+       { "sec": "Relationship" },
+       { "label": "Total commitments", "v": 2830000, "note": "Line $750,000, equipment loan $480,000, real estate loan $1,600,000" },
+       { "label": "Payment history", "note": "From the bank's records. Report any payment more than 10 days late" },
+       { "sec": "Performance against underwriting" },
+       { "label": "Revenue, trailing 12 months", "v": 9510000, "note": "Up 6.9% from FY2025" },
+       { "label": "EBITDA, trailing 12 months", "v": 984790, "note": "Up 9.8%. Margin 10.4% against 10.1%" },
+       { "label": "Global coverage, FY2025 with proposed debt", "v": 1.81, "fmt": "x", "note": "Update when the owners' 2026 returns arrive" },
+       { "sec": "Covenants" },
+       { "label": "Coverage after distributions", "v": 1.62, "fmt": "x", "note": "Minimum 1.25x. In compliance", "hl": true, "tone": "good" },
+       { "label": "Leverage", "v": 1.16, "fmt": "x", "note": "Maximum 2.00x. In compliance", "hl": true, "tone": "good" },
+       { "sec": "Collateral" },
+       { "label": "Borrowing base", "v": 1246422, "note": "Supports the full $750,000 commitment" },
+       { "label": "Plant, appraised October 2026", "v": 2650000, "note": "Loan to value 60.4%" },
+       { "sec": "Watch items" },
+       { "label": "Line usage", "v": 0.7954, "fmt": "pct0", "note": "The balance has risen at every period end since FY2023", "hl": true, "tone": "warn" },
+       { "label": "Due from owner", "v": 85000, "note": "Up from $60,000 at FY2024. Ask for a repayment plan", "hl": true, "tone": "warn" },
+       { "sec": "Conclusion" },
+       { "label": "Risk rating", "v": "Pass, affirmed", "note": "The grade within pass comes from the bank's own worksheet" },
+       { "label": "Recommendation", "note": "Renew the line for 12 months on current terms. Continue the term loans" }
+      ] },
+    { "t": "p", "x": "Written out, the conclusion might read: Larkfield Packaging continued to grow, with trailing revenue of {{opco.ttm.revenue|usd}} and EBITDA of {{opco.ttm.ebitda|usd}}, both ahead of the FY2025 results the loans were underwritten on. Coverage after distributions is 1.62x against a 1.25x minimum and leverage is {{opco.ytd2026.debtToTnw|x}} against a 2.00x maximum. Collateral is adequate. Two items are watched: line usage near 80% with slower collections, and a {{opco.ytd2026.dueFromOwner|usd}} [[due-from-owner|receivable from the owners]]. Rating affirmed at pass. Renewal of the line is recommended." },
+    { "t": "callout", "kind": "key", "h": "The one question", "x": "Would the bank make this loan today? If yes, say why in numbers. If only with changes, the changes are your recommendation. If no, the review is the start of an exit or a workout, and saying so early is the most useful thing a review can do." },
+    { "t": "callout", "kind": "watch", "h": "The review that says nothing", "x": "The weak annual review copies last year's text, updates the numbers and ends with 'no change'. Its tell is that it never compares anything with underwriting. If revenue was expected to grow 10% and grew 2%, that is the review. If the owners took more cash than the memo assumed, that is the review." },
+    { "t": "steps", "items": [
+      { "h": "Gather", "x": "Year-end statements or returns, latest interims, compliance certificate, aging, guarantor statements and the original memo." },
+      { "h": "Spread and compare", "x": "Add the new periods. Put underwriting and actual side by side." },
+      { "h": "Test and refresh", "x": "Covenants as defined. Collateral values, liens, insurance, taxes and a site visit." },
+      { "h": "Rate", "x": "Run the worksheet again. Affirm or change, with one sentence of reason." },
+      { "h": "Recommend", "x": "Say what the bank should do and what you will watch before the next review." }
+     ] }
+   ],
+   "terms": ["annual-review", "spread", "risk-rating", "loan-review", "due-from-owner", "ttm", "aging", "global-cash-flow"],
+   "quiz": [
+    { "q": "Underwriting was done on EBITDA of $897,000. The update shows $984,790, but the line balance rose $91,990 and receivable days went from 47 to 49. What belongs in the review?", "choices": ["Only that earnings beat underwriting", "That earnings are ahead and that growth is being funded by the line, with collections to watch", "A downgrade, because the line balance rose"], "answer": 1, "why": "Both facts are true and the reader needs both. Reporting only the good news is the common failure. A downgrade is not supported: coverage improved and the borrowing base covers the balance." },
+    { "q": "Trailing EBITDA is $984,790, taxes $9,312, distributions $400,000 and debt service $355,179. What is coverage after distributions?", "choices": ["2.77x", "2.75x", "1.43x", "1.62x"], "answer": 3, "why": "$984,790 less $9,312 less $400,000 is $575,478, and over $355,179 that is 1.62x. The 2.77x and 2.75x answers leave distributions in. The 1.43x figure is FY2025, not the update." },
+    { "q": "The due from owner balance rose from $60,000 to $85,000. Why does a reviewer care?", "choices": ["It is cash that left the company outside the distribution limit and may never come back", "It raises tangible net worth", "It is a debt the company owes"], "answer": 0, "why": "A loan to an owner is often a distribution under another name. It is an asset on paper, which is why it is taken out of tangible net worth, not added to it. The company is owed the money. It does not owe it." },
+    { "q": "A review affirms the rating with the words 'no material change'. Sales fell 12% and the line is fully drawn. What is wrong?", "choices": ["Nothing, the borrower is current", "The review should have been longer", "The rating was never tested against the new facts, which is the purpose of the review"], "answer": 2, "why": "Being current on payments is the last thing to change, not the first. Length is not the issue. A review exists to ask whether the old rating still fits, and here it plainly was not asked." }
+   ],
+   "practice": "Write the 'Performance against underwriting' paragraph of the Larkfield review yourself, in five sentences, using the table above and the case file. Then name one number that would make you propose a downgrade if it moved the wrong way by next year, and say what level would trigger it.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "See the Rating Credit Risk booklet for how examiners expect ratings to be kept current" }
+   ]
+  },
+  {
+   "id": "m29-l4",
+   "big": "A renewal, an extension and a modification all change the deal, so each is a new credit decision. The only question is how much must be re-underwritten, and whether the change is ordinary business or a sign of financial difficulty.",
+   "blocks": [
+    { "t": "p", "x": "Loans end, and most of the time the borrower and the bank want to keep going. The line of credit matures every twelve months. The real estate loan comes due in ten years with {{request.cre.balloon|usd}} still owed. Along the way the borrower will ask to change something. Each of these is a decision, not a formality." },
+    { "t": "viz", "kind": "compare", "title": "Three ways a loan changes", "cap": "The names differ by bank. What matters is which terms move and why",
+      "cols": [
+       { "h": "Renewal", "x": "A new term for a revolving loan", "tone": "a", "items": ["The line matures and is offered again", "Usually for 12 months", "Amount, rate and covenants are reset", "Case: the $750,000 line"] },
+       { "h": "Extension", "x": "More time on the same loan", "tone": "b", "items": ["The maturity date is pushed out", "Short, to finish something specific", "Other terms mostly stay", "Example: 90 days to complete a refinance"] },
+       { "h": "Modification", "x": "Any other change in terms", "tone": "c", "items": ["Rate, payment, amortization, collateral, guarantors or covenants", "Can help or hurt the bank's position", "Signed by borrower and guarantors", "Example: releasing a guarantor"] }
+      ] },
+    { "t": "h", "x": "Renewing a line" },
+    { "t": "p", "x": "A [[renewal]] is the natural time for the annual review, and the two are often one document. For a [[line-of-credit|line of credit]] the central question is whether the line still does what a line is for: rising and falling with receivables and inventory. A line that only rises is doing a different job." },
+    { "t": "viz", "kind": "cols", "title": "Larkfield's line balance at each period end", "fmt": "usd", "xname": "Period end", "cap": "The balance has more than doubled and has not come down at any period end",
+      "cats": ["FY2023", "FY2024", "FY2025", "9/30/2026"],
+      "series": [ { "name": "Line balance", "tone": "a", "vals": [270232, 417956, 504529, 596519] } ],
+      "ref": { "v": 750000, "label": "Proposed commitment" } },
+    { "t": "p", "x": "Larkfield's balance has risen with sales, from {{opco.fy2023.line|usd}} to {{opco.ytd2026.line|usd}}. Part of every growing company's line becomes permanent, because the receivables and inventory it funds never go away. An [[evergreen|evergreen line]] like this can be perfectly sound. The renewal should say so, test that the [[borrowing-base|borrowing base]] still covers it, and ask whether some of the balance belongs on a term loan that pays down." },
+    { "t": "calc", "title": "Is the line still covered at renewal?", "x": "The September 30, 2026 borrowing base against the balance",
+      "inputs": [
+       { "id": "ar", "label": "Eligible receivables", "v": 1183028, "fmt": "usd" },
+       { "id": "drop", "label": "Fall in eligible receivables", "v": 0, "fmt": "pct0", "min": 0, "max": 0.8, "step": 0.05, "hint": "Slide up to find where the balance stops being covered" },
+       { "id": "arRate", "label": "Advance rate on receivables", "v": 0.8, "fmt": "pct0" },
+       { "id": "inv", "label": "Eligible inventory", "v": 898418, "fmt": "usd" },
+       { "id": "invRate", "label": "Advance rate on inventory", "v": 0.5, "fmt": "pct0" },
+       { "id": "cap", "label": "Cap on inventory", "v": 300000, "fmt": "usd" },
+       { "id": "commit", "label": "Commitment", "v": 750000, "fmt": "usd" },
+       { "id": "balance", "label": "Line balance", "v": 596519, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "arAvail", "label": "Available on receivables", "f": "ar * (1 - drop) * arRate", "fmt": "usd", "expect": 946422 },
+       { "id": "invAvail", "label": "Available on inventory", "f": "min(inv * invRate, cap)", "fmt": "usd", "expect": 300000 },
+       { "id": "base", "label": "Borrowing base", "f": "arAvail + invAvail", "fmt": "usd", "expect": 1246422 },
+       { "id": "avail", "label": "Availability, lesser of base and commitment", "f": "min(base, commit)", "fmt": "usd", "expect": 750000 },
+       { "label": "Availability left after the balance", "f": "avail - balance", "fmt": "usd", "key": true, "expect": 153481, "test": { "op": ">=", "v": 0, "pass": "The balance is within availability", "fail": "Over-advance: the balance exceeds the base" } }
+      ] },
+    { "t": "p", "x": "Eligible receivables would have to fall by more than two thirds before the balance was uncovered. That is real comfort, and it is worth one sentence in the renewal." },
+    { "t": "h", "x": "Extending a maturity" },
+    { "t": "p", "x": "An [[extension]] gives more time. A good one has a reason and an end: the buyer's financing closes in 60 days, the new lender's appraisal is late, the harvest is three weeks behind. A bad one is granted because nobody wants to ask why the loan cannot be repaid. Before extending, ask what will be different on the new maturity date. If the answer is nothing, the loan has a repayment problem and the extension only hides it." },
+    { "t": "h", "x": "What must be re-underwritten" },
+    { "t": "viz", "kind": "matrix", "title": "How much work each change needs", "cap": "Typical practice. Your bank's policy sets the real requirement", "corner": "Area",
+      "xs": ["Renew a line", "Short extension", "Change in terms"],
+      "ys": ["Financial analysis", "Collateral", "Documents", "Approval"],
+      "cells": [
+       ["Full update: spread, covenants, global cash flow", "Current statements and proof of the source of payoff", "As deep as the change is large"],
+       ["Borrowing base, aging and a lien search", "Confirm value has not fallen", "Value anything released or added"],
+       ["Renewal note or change in terms agreement", "Extension agreement signed by the guarantors", "Amendment signed by all parties, with a title endorsement for real estate"],
+       ["Same authority as a new loan of that size", "As policy allows, sometimes a lower level", "Same authority as a new loan"]
+      ] },
+    { "t": "callout", "kind": "law", "h": "Real estate triggers at renewal", "x": "The flood rule applies when a bank makes, increases, extends or renews a loan secured by a building. A renewal therefore needs a current flood determination, and [[flood-insurance|flood insurance]] if the building is in a special flood hazard area. Appraisal rules reach renewals too. Where no new money is advanced and neither the market nor the property has materially changed, an [[evaluation]] can often stand in for a new appraisal. Policy decides." },
+    { "t": "h", "x": "Modifications for borrowers in financial difficulty" },
+    { "t": "p", "x": "Some changes are made because the borrower cannot perform under the old terms: a lower rate, a longer amortization, months of interest only, a forgiven balance. For years these were called troubled debt restructurings. Under [[cecl|CECL]], the accounting standard that now applies to all banks, that label and its special accounting are gone. In their place banks disclose each [[modification]] made to a borrower experiencing financial difficulty: principal forgiveness, rate reductions, significant payment delays and term extensions." },
+    { "t": "viz", "kind": "tree", "title": "Sorting a request to change terms", "cap": "The same change in terms means different things for different borrowers",
+      "root": { "h": "Borrower asks to change terms", "kids": [
+        { "edge": "Borrower is healthy", "h": "Ordinary modification", "x": "Priced and approved like new credit", "tone": "a", "kids": [
+          { "h": "Rating usually unchanged", "x": "Record the business reason" } ] },
+        { "edge": "Borrower is in financial difficulty", "h": "Modification in financial difficulty", "x": "A change made because the old terms cannot be met", "tone": "d", "kids": [
+          { "h": "Rate the loan again", "x": "The change does not cure the weakness" },
+          { "h": "Test for nonaccrual", "x": "Is full repayment still expected" },
+          { "h": "Track for disclosure", "x": "The type of change and how the loan performs afterward" } ] }
+       ] } },
+    { "t": "callout", "kind": "watch", "h": "Extend and pretend", "x": "The trap is a string of short renewals or interest-only periods that keeps a loan off the past-due report while nothing improves. Examiners look for it. A modification is sound when it rests on a realistic plan to repay, with current financial information, and when the [[risk-rating|rating]] reflects the borrower's real condition, not the new payment schedule." },
+    { "t": "steps", "items": [
+      { "h": "Name the change", "x": "Renewal, extension or modification, and exactly which terms move." },
+      { "h": "Ask why now", "x": "Ordinary business, or because the borrower cannot meet the current terms." },
+      { "h": "Re-underwrite to match", "x": "Current financials, collateral, covenants and global cash flow, scaled to the change." },
+      { "h": "Approve and document", "x": "The right authority, signatures from borrower and guarantors, real estate and flood items refreshed." },
+      { "h": "Update the record", "x": "Rating, ticklers, the new maturity, and the modification log if the borrower is in difficulty." }
+     ] }
+   ],
+   "terms": ["renewal", "extension", "modification", "line-of-credit", "evergreen", "borrowing-base", "cecl", "flood-insurance", "evaluation", "risk-rating"],
+   "quiz": [
+    { "q": "A $500,000 line has been renewed four times. The balance at each renewal was $310,000, $390,000, $455,000 and $498,000. Sales are flat. What does the pattern suggest?", "choices": ["Healthy seasonal use", "The line is funding something other than short-term working capital, possibly losses", "The commitment should be raised"], "answer": 1, "why": "With flat sales, receivables and inventory should not need more money each year. A balance that only climbs is paying for something else. Raising the commitment would feed the problem before anyone understood it." },
+    { "q": "Eligible receivables are $900,000 at an 80% advance rate. Eligible inventory is $700,000 at 50%, capped at $300,000. The commitment is $1,000,000 and the balance is $980,000. Where does the line stand?", "choices": ["Over-advanced by $260,000", "$40,000 of availability left", "$20,000 of availability left"], "answer": 2, "why": "Receivables give $720,000 and inventory gives the $300,000 cap, a base of $1,020,000. Availability is the lesser of the base and the $1,000,000 commitment, so $20,000 is left. The $40,000 answer forgets the commitment." },
+    { "q": "A borrower who has missed two payments asks for six months of interest only. The lender calls it a routine modification. What is it?", "choices": ["A modification to a borrower in financial difficulty, to be rated again, tested for nonaccrual and tracked", "A renewal", "Nothing to record until a payment is 90 days late"], "answer": 0, "why": "The change is being made because the borrower cannot meet the current terms. That drives the rating, the accrual decision and disclosure. Waiting for 90 days past due confuses one nonaccrual trigger with the whole analysis." },
+    { "q": "A borrower asks for a 90 day extension of a matured loan to arrange a refinance. What do you ask for first?", "choices": ["A higher rate", "Nothing, 90 days is short", "Evidence of the refinance: the new lender's commitment or application status and its timing"], "answer": 2, "why": "An extension is sound when something specific will be different at the new maturity. Proof of the refinance is that something. A higher rate may be fair, but it does not tell you whether the loan will be repaid." }
+   ],
+   "practice": "Write a one-page renewal recommendation for Larkfield's line using the September 30, 2026 numbers: balance {{opco.ytd2026.line|usd}}, borrowing base {{collateral.borrowingBase.base|usd}}, commitment {{collateral.borrowingBase.commitment|usd}}. Say whether you would renew at the same amount, and whether any part of the balance should move to a term loan. Give your reasons in numbers.",
+   "deeper": [
+    { "label": "FASB ASU 2022-02", "url": "https://storage.fasb.org/ASU%202022-02.pdf", "x": "The standard that ended troubled debt restructuring accounting for banks on CECL" },
+    { "label": "Flood insurance rule, 12 CFR 339.3", "url": "https://www.ecfr.gov/current/title-12/section-339.3", "x": "Why a renewal triggers the flood check" },
+    { "label": "Policy statement on real estate loan accommodations and workouts", "url": "https://www.occ.gov/news-issuances/bulletins/2023/bulletin-2023-23.html", "x": "How examiners view renewals and modifications of real estate loans" }
+   ]
+  },
+  {
+   "id": "m29-l5",
+   "big": "Loans rarely fail without notice. The notice comes as small changes in behavior, months before the numbers turn: statements arrive late, the line stays full, suppliers wait longer. Your job is to see them and say so early.",
+   "blocks": [
+    { "t": "p", "x": "By the time a payment is missed, the options have narrowed. Collateral has been run down, other creditors have moved, and the owner has stopped returning calls. An [[early-warning|early warning sign]] is anything that shows stress while there is still time to act. None of them proves trouble alone. Two or three together are a reason to pick up the phone." },
+    { "t": "viz", "kind": "matrix", "title": "Warning signs, by where they show up", "cap": "Read across a row. One cell is noise. A full row is a pattern", "corner": "Stage", "xlabel": "where you see it", "ylabel": "how far along",
+      "xs": ["Financial statements", "The bank's own records", "Public records and third parties", "People and behavior"],
+      "ys": ["First signs", "Getting worse", "Urgent"],
+      "cells": [
+       ["Statements arrive late. Margins slip", "Line balance stops falling. Average deposits drift down", "Slower pay on the trade credit report", "Calls returned slowly. Vague answers"],
+       [{ "x": "Receivable and inventory days rise. Payables stretch", "tone": "warn" }, { "x": "Overdrafts. Line at its limit most days", "tone": "warn" }, { "x": "Suppliers ask for cash on delivery. A lawsuit is filed", "tone": "warn" }, { "x": "Controller or key manager leaves. Accountant changes", "tone": "warn" }],
+       [{ "x": "Covenant breach. Losses. Auditor raises doubt", "tone": "bad" }, { "x": "Returned checks. Payments late or made from the line", "tone": "bad" }, { "x": "Tax lien or judgment filed. Insurance cancelled", "tone": "bad" }, { "x": "Owner unreachable. Requests for emergency advances", "tone": "bad" }]
+      ] },
+    { "t": "h", "x": "Late statements" },
+    { "t": "p", "x": "The most common first sign costs nothing to detect. A borrower that always sent statements in March sends them in June. The usual reasons are that the numbers are bad and the owner is not ready to show them, or that the bookkeeping has broken down, which is its own problem. Treat lateness as information. Your [[tickler]] report is an early warning report." },
+    { "t": "h", "x": "Maxed lines and overdrafts" },
+    { "t": "p", "x": "A [[line-of-credit|line of credit]] that is working rises and falls. A line pinned at its limit means the borrower has run out of room, and the next shortfall has nowhere to go but an overdraft, a late supplier or a missed payment. Overdrafts tell the same story from the deposit side: the company is timing its cash to the day." },
+    { "t": "viz", "kind": "scale", "title": "Line usage: where Larkfield sits", "min": 0, "max": 1, "fmt": "pct0", "cap": "Example zones. Usage is $596,519 of the proposed $750,000 commitment. Your bank may draw the lines elsewhere",
+      "zones": [ { "to": 0.6, "label": "Room to move", "tone": "good" }, { "to": 0.9, "label": "Watch the trend", "tone": "warn" }, { "to": 1, "label": "Pinned", "tone": "bad" } ],
+      "marks": [ { "v": 0.7954, "label": "9/30/2026" } ] },
+    { "t": "h", "x": "Stretched payables" },
+    { "t": "p", "x": "When cash is short, suppliers get paid last because they complain least at first. [[days-payable|Days payable]] measures it: [[accounts-payable|accounts payable]] divided by cost of goods sold, times 365. A jump of ten or fifteen days in a year, with no negotiated change in terms, means the company is borrowing from its suppliers because it cannot borrow anywhere else." },
+    { "t": "calc", "title": "Are payables stretching?", "x": "Larkfield at December 31, 2025",
+      "inputs": [
+       { "id": "ap", "label": "Accounts payable", "v": 627023, "fmt": "usd", "min": 327023, "max": 1227023, "step": 20000, "hint": "Slide up to see what a cash squeeze looks like" },
+       { "id": "cogs", "label": "Cost of goods sold for the year", "v": 6185500, "fmt": "usd" },
+       { "id": "terms", "label": "Supplier terms in days (example)", "v": 30, "fmt": "num" }
+      ],
+      "outs": [
+       { "label": "Days payable", "f": "ap / cogs * 365", "fmt": "num1", "key": true, "expect": 37, "test": { "op": "<=", "v": 45, "pass": "Close to terms", "fail": "Suppliers are waiting well past terms" } },
+       { "id": "atTerms", "label": "Payables if every bill were paid at terms", "f": "cogs / 365 * terms", "fmt": "usd", "expect": 508397 },
+       { "label": "Credit taken beyond terms", "f": "ap - atTerms", "fmt": "usd", "expect": 118626 }
+      ] },
+    { "t": "viz", "kind": "line", "title": "Larkfield's working capital days", "fmt": "num", "xname": "Period end", "cap": "Receivables and inventory creep up every period. Payables are steady, so suppliers are not being stretched",
+      "x": ["FY2023", "FY2024", "FY2025", "9/30/2026"],
+      "series": [
+       { "name": "Days receivable", "tone": "a", "vals": [44, 46, 47, 49] },
+       { "name": "Days inventory", "tone": "b", "vals": [50, 53, 55, 56] },
+       { "name": "Days payable", "tone": "c", "vals": [34, 35, 37, 36] }
+      ] },
+    { "t": "p", "x": "Apply the list to the case. Payables are steady at 34 to 37 days, and statements are current. The softer signals are these: [[days-receivable|receivables]] have slowed from {{opco.fy2023.arDays|days}} to {{opco.ytd2026.arDays|days}}, inventory from {{opco.fy2023.invDays|days}} to {{opco.ytd2026.invDays|days}}, the line has grown every period, cash has slipped from {{opco.fy2023.cash|usd}} to {{opco.ytd2026.cash|usd}}, and the owners' draws have grown from {{opco.fy2023.distributions|usd}} to {{opco.ttm.distributions|usd}}. None is alarming in a company whose earnings doubled. Together they show where the first crack would appear." },
+    { "t": "h", "x": "Management turnover and tax liens" },
+    { "t": "p", "x": "Management turnover matters most in the finance seat. A controller who resigns suddenly, or a change of accountants in a bad year, deserves a direct question. On the public side, a tax lien is among the most serious signs. It usually means the company did not pay over payroll taxes it had already withheld, which owners know is dangerous. A tax lien can also compete with the bank's collateral, and the rules on which claim comes first are technical. Stop and involve counsel before advancing more." },
+    { "t": "list", "items": [
+      "A sudden dependence on one customer or one supplier",
+      "Sales to, or loans from, related companies that were not there before",
+      "Equipment sold to raise cash",
+      "Inventory that grows while sales fall",
+      "A request to release collateral or a guarantor",
+      "Another lender's UCC filing on a new search"
+     ] },
+    { "t": "callout", "kind": "job", "h": "What to do with a sign", "x": "Write it down with the date, tell the lender and your credit officer, and ask the borrower a plain question. Then decide whether it changes anything: a tighter reporting schedule, a site visit, a fresh aging, a place on the [[watch-list|watch list]] or a rating change. An analyst is not faulted for raising a sign that proved harmless. The costly ones were seen and never mentioned." }
+   ],
+   "terms": ["early-warning", "days-payable", "accounts-payable", "days-receivable", "line-of-credit", "watch-list", "tickler"],
+   "quiz": [
+    { "q": "Accounts payable are $900,000 and cost of goods sold is $5,475,000. Last year days payable were 38. What are they now, and what does it suggest?", "choices": ["38 days, no change", "60 days, suppliers are being stretched", "16 days, suppliers are paid faster", "45 days, a normal drift"], "answer": 1, "why": "$900,000 over $5,475,000 times 365 is 60 days. A jump of 22 days in a year means suppliers are financing the company. The 16 day answer divides the wrong way round." },
+    { "q": "A borrower's line has been within 2% of its limit for five straight months, and two overdrafts appeared last month. Statements are not due for 60 days. What do you do?", "choices": ["Wait for the statements", "Recommend a higher limit so the overdrafts stop", "Raise it now: ask for a current aging and a payables listing, and talk to the borrower"], "answer": 2, "why": "The bank's own records are already showing two signs in one row of the matrix. Waiting gives up two months. Raising the limit adds exposure before anyone knows why the cash is short." },
+    { "q": "Which single item is the most serious on its face?", "choices": ["A filed federal tax lien for unpaid payroll taxes", "Receivable days up from 47 to 49", "Statements two weeks late", "A sales manager resigning"], "answer": 0, "why": "A payroll tax lien means the company used withheld taxes as financing, a late-stage act, and it can threaten the bank's collateral position. The others are first signs that call for a question, not for counsel." },
+    { "q": "Which reading of the case is most accurate?", "choices": ["Larkfield is stretching its suppliers", "Larkfield shows no signs of any kind", "Larkfield is healthy, with slower collections, more inventory and rising line use to watch"], "answer": 2, "why": "Payables are steady at 34 to 37 days, so suppliers are not being stretched. But receivable and inventory days and the line balance have risen every period. Saying 'no signs' would miss where pressure would show first." }
+   ],
+   "practice": "Go through the case file period by period and fill in the matrix for Larkfield. For each of the four columns, write what you can see and what you cannot see from the file alone. Then list three questions you would ask Dana Whitlock on a site visit."
+  },
+  {
+   "id": "m29-l6",
+   "big": "Loan review is the bank checking its own work. An independent team rereads a sample of files and asks whether each rating is right, the underwriting was sound and the documents are in place. A good file answers first.",
+   "blocks": [
+    { "t": "p", "x": "Lenders are paid to make loans and are attached to their customers. A bank cannot rely on them alone to say how risky the portfolio is. So every bank keeps a function that looks again: [[loan-review|loan review]], also called credit review or credit risk review. Regulators expect it, scaled to the size of the bank." },
+    { "t": "viz", "kind": "graph", "title": "Who checks whom", "cap": "Loan review reports around the lending line, not through it",
+      "nodes": [
+       { "id": "board", "h": "Board or its committee", "x": "Receives review reports directly", "col": 2, "row": 1, "tone": "n" },
+       { "id": "lend", "h": "Lending", "x": "Makes loans and assigns ratings", "col": 1, "row": 2, "tone": "a" },
+       { "id": "credit", "h": "Credit administration", "x": "Approves, sets policy, monitors", "col": 2, "row": 2, "tone": "b" },
+       { "id": "review", "h": "Loan review", "x": "Independent. Tests ratings and files", "col": 3, "row": 2, "tone": "c" },
+       { "id": "audit", "h": "Internal audit", "x": "Tests that processes and controls work", "col": 3, "row": 3, "tone": "n" },
+       { "id": "exam", "h": "Bank examiners", "x": "Test the bank's own grading from outside", "col": 1, "row": 3, "tone": "d" }
+      ],
+      "edges": [
+       { "from": "review", "to": "board", "label": "reports to" },
+       { "from": "audit", "to": "board", "label": "reports to" },
+       { "from": "lend", "to": "credit", "label": "submits loans" },
+       { "from": "review", "to": "credit", "label": "tests" },
+       { "from": "exam", "to": "lend", "label": "samples files", "dash": true }
+      ] },
+    { "t": "h", "x": "Independent credit review" },
+    { "t": "p", "x": "Independence is the whole value. Reviewers do not report to the head of lending, are not paid on loan growth, and do not review loans they helped make. Small banks often hire an outside firm. The reviewer's rating does not ask permission. If loan review rates a credit [[special-mention|special mention]] and the lender rates it [[pass]], the lower rating normally stands unless the lender brings new facts." },
+    { "t": "h", "x": "What reviewers test" },
+    { "t": "viz", "kind": "anatomy", "doc": "Loan review line sheet", "sub": "One page per relationship (example layout)", "title": "What a reviewer checks in each file", "cap": "Use it on your own files before review arrives",
+      "rows": [
+       { "sec": "Rating" },
+       { "label": "Bank's rating and reviewer's rating", "note": "A difference is a finding. A downgrade the bank missed is the most serious kind", "hl": true },
+       { "label": "Accrual status", "note": "Should the loan be on nonaccrual" },
+       { "sec": "Underwriting" },
+       { "label": "Repayment sources identified and supported", "note": "The cash flow analysis ties to the statements in the file" },
+       { "label": "Global cash flow and guarantor analysis", "note": "Current, with tax returns no older than policy allows" },
+       { "label": "Policy exceptions", "note": "Each one named, mitigated and approved at the right level", "hl": true },
+       { "sec": "Monitoring" },
+       { "label": "Financial statements current", "note": "Received on time and spread" },
+       { "label": "Covenants tested", "note": "With a written waiver wherever one failed", "hl": true },
+       { "label": "Annual review done on time", "note": "And it compares results with underwriting" },
+       { "sec": "Documents and collateral" },
+       { "label": "Liens perfected and current", "note": "Recorded deed of trust, UCC-1 not lapsed, title policy in file" },
+       { "label": "Appraisal or evaluation", "note": "Meets the rules and was reviewed by someone independent of the loan" },
+       { "label": "Insurance and flood", "note": "Current, naming the bank" }
+      ] },
+    { "t": "p", "x": "Reviewers pick their sample by risk: the largest relationships, new loans, loans to insiders, criticized loans, loans with many [[policy-exception|policy exceptions]] and a slice of everything else. They also look across files for patterns. Ten loans to one industry with thin coverage is a finding about the bank, not about any one borrower." },
+    { "t": "viz", "kind": "compare", "title": "Three kinds of second look", "cap": "They overlap on purpose. Each answers a different question",
+      "cols": [
+       { "h": "Loan review", "x": "Is the credit risk stated correctly", "tone": "c", "items": ["Rates sampled loans again", "Judges underwriting and monitoring quality", "Reports rating changes and themes"] },
+       { "h": "Internal audit", "x": "Do the controls work", "tone": "n", "items": ["Tests approvals within authority, funding controls, system setup", "Samples for process, not credit quality", "Reports control gaps"] },
+       { "h": "Examiners", "x": "Can the bank's own grading be trusted", "tone": "d", "items": ["Review their own sample every 12 to 18 months", "Compare their ratings with the bank's", "Wide gaps lead to criticism of management"] }
+      ] },
+    { "t": "p", "x": "The output is a list of rating changes and a set of themes. Management tracks how many loans [[migration|migrate]] to weaker ratings, and how many of those changes the lenders made themselves before review found them. A bank whose lenders downgrade their own loans first is a bank whose ratings can be trusted." },
+    { "t": "h", "x": "Responding to findings" },
+    { "t": "p", "x": "A finding is a written statement that something is wrong or missing. It lands on the lender and often on the analyst who built the file. The useful response has three parts: say whether you agree, fix it or explain with evidence why it stands, and give a date." },
+    { "t": "table", "head": ["Finding (example)", "Weak response", "Good response"],
+      "rows": [
+       ["Rating should be special mention, not pass", "The borrower has never missed a payment", "Agree, downgraded. Or: disagree, and here are interim statements showing recovery"],
+       ["Coverage covenant not tested for last year", "We will test it at the next review", "Tested today: 1.31x against 1.25x. Worksheet in file. Tickler added"],
+       ["UCC-1 lapses in four months", "Noted", "Continuation filed, acknowledgment in file. Lapse dates added to the tickler system"],
+       ["Global cash flow uses a two year old return", "The borrower is on extension", "Return requested with a due date. Analysis to be run again within 15 days of receipt"]
+      ] },
+    { "t": "callout", "kind": "key", "h": "Write for the reviewer you will never meet", "x": "Every file you build will be read cold by someone who was not in the room. Show where each number came from. Name each exception and its mitigant. Date your notes. A reviewer who can retrace your reasoning in ten minutes rarely writes a finding, even when the loan later goes wrong." },
+    { "t": "callout", "kind": "watch", "h": "Arguing the rating", "x": "Disagreeing with a reviewer is fine, with facts. Arguing that a weak loan is a pass because the customer is important, the collateral is good or the lender is confident is how banks end up with ratings that examiners overturn. Collateral supports recovery. It does not turn a borrower who cannot pay into a pass credit." },
+    { "t": "steps", "items": [
+      { "h": "Before review arrives", "x": "Check your own files against the line sheet above. Fix what you can and list what you cannot." },
+      { "h": "During", "x": "Answer questions with documents, not memory." },
+      { "h": "After", "x": "Respond to each finding in writing: agree or disagree, action and date." },
+      { "h": "Then close the loop", "x": "Ask what the finding says about your process, and change the process." }
+     ] }
+   ],
+   "terms": ["loan-review", "pass", "special-mention", "policy-exception", "migration", "risk-rating", "annual-review"],
+   "quiz": [
+    { "q": "Loan review rates a credit special mention. The lender rates it pass and says the owner is a pillar of the community. Which rating stands?", "choices": ["Pass, the lender knows the customer", "Special mention, unless the lender brings facts that change the analysis", "The two are averaged"], "answer": 1, "why": "The independent rating normally governs, because independence is the point of the function. Knowing the customer is valuable, but reputation is not evidence of repayment ability." },
+    { "q": "Who should the head of loan review report to?", "choices": ["The board or a board committee", "The chief lending officer", "The largest borrower's relationship manager"], "answer": 0, "why": "Review has to be free to criticize lending, so it cannot report to the person whose work it grades. Reporting to the chief lending officer is the tempting answer because it looks tidy on an organization chart." },
+    { "q": "A finding says: 'Coverage covenant not tested for FY2025.' Which response is best?", "choices": ["The borrower pays as agreed", "We will pick it up next year", "Tested now, result and worksheet attached, and a tickler set for future years"], "answer": 2, "why": "The good response fixes the item, shows the evidence and fixes the process that let it slip. Paying as agreed does not answer whether the covenant was met." },
+    { "q": "Reviewers find thin coverage on eight separate loans to trucking companies, each rated pass. What kind of finding is it?", "choices": ["Eight unrelated file errors", "A pattern: an industry concentration and an underwriting standard to raise with management", "Not a finding, since all are current"], "answer": 1, "why": "Review looks across files as well as inside them. Eight similar weaknesses in one industry say something about how the bank underwrites that industry, and about how much of it the bank holds." }
+   ],
+   "practice": "Take the practice annual review of Larkfield from the earlier lesson and read it as loan review would. Using the line sheet, write three questions the file does not answer and one finding you would raise. Then write the response you would want to receive.",
+   "deeper": [
+    { "label": "FDIC examination manual, Section 3.2 Loans", "url": "https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/section3-2.pdf", "x": "How examiners review loans and classify them" },
+    { "label": "Federal Reserve Commercial Bank Examination Manual", "url": "https://www.federalreserve.gov/publications/supervision_cbem.htm", "x": "Section 2011 covers credit risk review systems" }
+   ]
+  }
+ ]
+}

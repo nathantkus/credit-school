@@ -1,0 +1,487 @@
+{
+ "id": "m02",
+ "viz": { "kind": "tree", "title": "How this module fits together", "cap": "Two lessons on what to ask, two on how to organize the answers, two on staying honest",
+  "root": { "h": "Will this loan be repaid?", "tone": "n", "kids": [
+    { "h": "Ask", "tone": "a", "kids": [
+      { "h": "Four questions", "x": "Who, what for, how repaid, what if not", "tone": "a" },
+      { "h": "Sources of repayment", "x": "Cash flow, collateral, guarantors, in that order", "tone": "a" }
+    ] },
+    { "h": "Organize", "tone": "b", "kids": [
+      { "h": "The five Cs", "x": "A checklist for the evidence", "tone": "b" },
+      { "h": "Risk in two numbers", "x": "How likely, and how bad", "tone": "b" }
+    ] },
+    { "h": "Stay honest", "tone": "c", "kids": [
+      { "h": "Credit policy and exceptions", "x": "The bank's own lines and what happens outside them", "tone": "c" },
+      { "h": "Verify, then trust", "x": "Source documents, ties and plain reporting", "tone": "c" }
+    ] }
+  ] } },
+ "lessons": [
+  {
+   "id": "m02-l1",
+   "big": "Every credit decision answers four questions: who is borrowing, what the money is for, how it will be repaid, and what happens if that fails. Pin down the purpose first. It decides nearly everything else.",
+   "blocks": [
+    { "t": "p", "x": "A loan file can run to hundreds of pages. Underneath, the lender is asking four plain questions, always the same four. If you can answer each in a sentence, you understand the deal. If you cannot, no ratio will rescue the analysis." },
+    { "t": "viz", "kind": "flow", "title": "The four questions", "cap": "Asked in this order on every loan, from a truck to an office tower",
+      "nodes": [
+       { "h": "Who is borrowing", "x": "The legal borrower, its owners and its related companies" },
+       { "h": "What is the money for", "x": "The purpose, down to where each dollar goes" },
+       { "h": "How will it be repaid", "x": "The cash that retires the debt, and when it arrives" },
+       { "h": "What if that fails", "x": "Collateral and guarantors, and what they would really bring" }
+      ] },
+    { "t": "h", "x": "Who is borrowing" },
+    { "t": "p", "x": "The borrower is the legal person that signs the note. It may be a company, an individual or several of each. Start by drawing the family: who owns the borrower, what else those owners own, and where money moves between the pieces. Related companies are called [[affiliate|affiliates]]. Larkfield is two borrowers. One company makes boxes. A second, owned by the same two people, holds the plant and rents it to the first. Banks call this an [[opco-propco|operating company and property company]] setup, and neither half can be judged alone." },
+    { "t": "viz", "kind": "graph", "title": "Who is borrowing in the case", "cap": "The property company's only income is rent from the operating company, so one business supports all three loans",
+      "nodes": [
+       { "id": "owners", "h": "Dana Whitlock and Luis Serrano", "x": "Own 60% and 40% of both companies and guarantee every loan", "col": 2, "row": 1, "tone": "c" },
+       { "id": "opco", "h": "Larkfield Packaging", "x": "Makes boxes. Borrows the line of credit and the equipment loan", "col": 1, "row": 2, "tone": "a" },
+       { "id": "propco", "h": "Larkfield Industrial Holdings", "x": "Owns the plant. Borrows the real estate loan", "col": 3, "row": 2, "tone": "b" },
+       { "id": "bank", "h": "The bank", "x": "Three loans, $2,830,000 in all", "col": 2, "row": 3, "tone": "n" }
+      ],
+      "edges": [
+       { "from": "owners", "to": "opco", "label": "own" },
+       { "from": "owners", "to": "propco", "label": "own" },
+       { "from": "opco", "to": "propco", "label": "pays rent" },
+       { "from": "bank", "to": "opco", "label": "two loans" },
+       { "from": "bank", "to": "propco", "label": "one loan" }
+      ] },
+    { "t": "h", "x": "What is the money for" },
+    { "t": "p", "x": "Purpose is the use of each dollar. A request for working capital, with nothing more said, is not yet a purpose. The way to pin it down is a [[sources-and-uses|sources and uses]] table: every dollar going out on one side, every dollar coming in on the other. The two sides must be equal. If they are not, either money is missing or some of it is going somewhere nobody mentioned." },
+    { "t": "viz", "kind": "balance", "title": "Sources and uses for the Larkfield request", "cap": "Each loan lines up with its own use. The owners add $120,000 of cash toward the machine", "fmt": "usd",
+      "left": { "h": "Uses", "items": [
+        { "h": "Pay off the existing mortgage", "v": 1412000, "tone": "b" },
+        { "h": "New roof and dock doors", "v": 150000, "tone": "b" },
+        { "h": "Closing costs", "v": 38000, "tone": "b" },
+        { "h": "New converting line", "v": 600000, "tone": "c" },
+        { "h": "Refinance the existing line of credit", "v": 596519, "tone": "a" }
+      ] },
+      "right": { "h": "Sources", "items": [
+        { "h": "Real estate loan", "v": 1600000, "tone": "b" },
+        { "h": "Equipment loan", "v": 480000, "tone": "c" },
+        { "h": "Borrower cash", "v": 120000, "tone": "n" },
+        { "h": "Line of credit draw", "v": 596519, "tone": "a" }
+      ] } },
+    { "t": "callout", "kind": "watch", "h": "The stated purpose and the real one", "x": "The most dangerous requests name a sound purpose and fund something else. A line of credit asked for growth that really covers losses. An equipment loan with a little extra for the owners. Check each use against an invoice, a payoff letter or a purchase contract, and ask where any round, unexplained amount is going." },
+    { "t": "h", "x": "How it will be repaid, and what if it is not" },
+    { "t": "p", "x": "Repayment has to come from somewhere specific. For a loan that carries receivables, it is customers paying their invoices. For a machine, it is what the business earns over the years the machine runs. This is the [[primary-repayment|primary source of repayment]]. The fourth question assumes that source fails. What can the bank sell, and who else has promised to pay? Those are the [[secondary-repayment|secondary source]] and the [[guarantor|guarantors]], the subject of the next lesson." },
+    { "t": "table", "head": ["", "Line of credit", "Equipment loan", "Real estate loan"],
+      "rows": [
+       ["Who", "Larkfield Packaging", "Larkfield Packaging", "Larkfield Industrial Holdings"],
+       ["What for", "Carry receivables and inventory", "Buy a $600,000 converting line", "Refinance the plant, new roof and dock doors"],
+       ["Repaid from", "Customers paying their invoices", "Business earnings over 7 years", "Rent the operating company pays"],
+       ["If that fails", "Receivables and inventory, then the owners", "The machine, then the owners", "The plant, then the owners"]
+      ] },
+    { "t": "h", "x": "Purpose drives everything else" },
+    { "t": "p", "x": "Once you know the purpose, most of the loan designs itself. The purpose tells you what kind of loan fits, how long it should last and where repayment comes from. Read across each row." },
+    { "t": "viz", "kind": "matrix", "title": "From the need to the shape of the loan", "cap": "The last row is a real need with no loan that answers it", "corner": "The need",
+      "xs": ["Loan that fits", "How long", "Repaid from"],
+      "ys": ["Carry receivables and inventory", "Buy a machine", "Buy or refinance a building", "Buy a business", "Cover operating losses"],
+      "cells": [
+       ["Line of credit", "12 months, revolving", "Customers paying invoices"],
+       ["Term loan", "Shorter than the machine's working life", "Earnings over several years"],
+       ["Real estate loan", "A long payment schedule", "Rent, or the occupant's earnings"],
+       ["Term loan, often with an SBA guaranty", "Up to 10 years", "Earnings of the business bought"],
+       [{ "x": "None", "tone": "bad" }, { "x": "No end in sight", "tone": "bad" }, { "x": "Nothing: losses do not repay debt", "tone": "bad" }]
+      ] },
+    { "t": "callout", "kind": "key", "h": "A need with no repayment source is not a loan request", "x": "A business that needs cash to cover losses has a real need, but a loan does not fix it. Losses produce no cash to repay with, so the debt can only grow. Recognizing that row early is one of the most useful things an analyst does." },
+    { "t": "steps", "items": [
+      { "h": "Draw the borrower", "x": "Entities, owners, percentages and who pays whom. Mark which ones will sign." },
+      { "h": "Build sources and uses", "x": "Tie each use to a document. Make the two sides equal." },
+      { "h": "Write the repayment sentence", "x": "One sentence per loan naming the cash that repays it and how often it arrives." },
+      { "h": "Write the failure sentence", "x": "One sentence per loan naming what the bank would turn to and who stands ahead of it." }
+     ] }
+   ],
+   "terms": ["affiliate", "opco-propco", "sources-and-uses", "primary-repayment", "secondary-repayment", "guarantor", "line-of-credit", "term-loan"],
+   "quiz": [
+    { "q": "A distributor asks for a $300,000 line of credit for working capital. Sales have been flat for two years and the company lost money in both. What is the money most likely for?", "choices": ["Carrying a growing book of receivables", "Stocking up ahead of a busy season", "Covering losses, which produce no cash to repay it", "Paying suppliers early to earn discounts"], "answer": 2, "why": "Flat sales mean receivables and inventory are not growing, so there is nothing new to carry. The cash is replacing what the losses consumed. Working capital is the stated purpose and is tempting to accept, but the statements show the real one." },
+    { "q": "The borrower is a company that owns one building and leases it to the owners' operating business. Whose financial statements tell you most about whether the loan will be repaid?", "choices": ["The operating business's, because its rent is the borrower's only income", "The borrowing company's alone, because it signs the note", "The owners' personal statements alone, because they guarantee"], "answer": 0, "why": "The borrowing company can pay only if rent arrives, and rent arrives only if the operating business earns it. Stopping at the legal borrower is the tempting error: its statements show a tidy landlord and hide where the money comes from." },
+    { "q": "The uses of a loan are a $900,000 mortgage payoff, $100,000 of improvements and $25,000 of closing costs. The loan is $950,000. How much cash must the borrower bring?", "choices": ["$25,000", "$75,000", "$50,000", "Nothing"], "answer": 1, "why": "Uses total $1,025,000 and the loan supplies $950,000, so $75,000 has to come from the borrower. The $50,000 answer leaves out closing costs, which are a use like any other." },
+    { "q": "A new customer says only: we would like to borrow $500,000. Which question comes first?", "choices": ["What collateral can you offer", "What is the money for", "Who will guarantee it"], "answer": 1, "why": "Until the purpose is known you cannot tell what kind of loan it is, how long it should run or what repays it. Starting with collateral is the common habit, and it skips straight to the fourth question." }
+   ],
+   "practice": "From the case file, write the four answers for each of Larkfield's three loans, one line each, in your own words and with one number in every line. Then redraw the sources and uses yourself and check that both sides come to {{sourcesUses.total|usd}}.",
+   "deeper": [
+    { "label": "Fundamentals of Credit", "url": "https://www.coursera.org/learn/fundamentals-of-credit", "x": "A short free course that walks the same opening questions" }
+   ]
+  },
+  {
+   "id": "m02-l2",
+   "big": "A loan has three ways out, in a fixed order: cash flow, then collateral, then guarantors. Lend because the first is strong. Take the other two because the first can still fail.",
+   "blocks": [
+    { "t": "p", "x": "Bankers do not ask whether a loan is safe. They ask how it gets repaid, and then how it gets repaid if that does not work. The answers are ranked. Each has a name, and every credit memo states all three near the top." },
+    { "t": "viz", "kind": "stack", "title": "Three sources of repayment", "top": "Counted on first", "bottom": "Last resort", "cap": "Each step down costs the bank more time and money, and the borrower more damage",
+      "layers": [
+       { "h": "Primary: cash flow", "x": "Cash produced by the thing the loan paid for", "tone": "a" },
+       { "h": "Secondary: collateral", "x": "Property the bank can take and sell", "tone": "c" },
+       { "h": "Tertiary: guarantors", "x": "People who promised to pay if the borrower does not", "tone": "b" }
+      ] },
+    { "t": "h", "x": "Primary: cash flow" },
+    { "t": "p", "x": "The [[primary-repayment|primary source]] is the cash the loan's purpose produces. For Larkfield's business loans it is the company's own earnings: {{opco.coverage.cashAfterDistributions|usd}} of cash after owner distributions in FY2025, against {{opco.coverage.proposedDebtService|usd}} of payments on the proposed debt. That is {{opco.coverage.proposedDscrAfterDist|x}} coverage. The primary source is the only one that repays the loan on time, in full, with the customer still in business. Most of your analysis is spent on it for that reason." },
+    { "t": "h", "x": "Secondary: collateral" },
+    { "t": "p", "x": "The [[secondary-repayment|secondary source]] is [[collateral]]: property the bank can take and sell if payments stop. It is a real protection and a poor plan. Collateral brings less in a forced sale than its value on the books (the lower figure is its [[liquidation-value|liquidation value]]). Other lenders may be ahead of the bank. Selling takes months and legal fees. Larkfield's existing equipment shows how fast the number shrinks." },
+    { "t": "viz", "kind": "waterfall", "title": "Larkfield's existing equipment as a way out", "cap": "From the case file. Under a quarter of the book value would reach the bank, before any cost of selling", "fmt": "usd",
+      "items": [
+       { "label": "Value on the books", "v": 1385000, "kind": "start" },
+       { "label": "Discount in a forced sale", "v": 485000, "kind": "sub" },
+       { "label": "Liquidation value", "v": 900000, "kind": "total" },
+       { "label": "Owed to lenders ahead of the bank", "v": 581000, "kind": "sub" },
+       { "label": "Left for the bank", "v": 319000, "kind": "total" }
+      ] },
+    { "t": "p", "x": "The bank's claim on that equipment is a [[blanket-lien|blanket lien]] that sits behind the lenders who financed it. And think about what the sale means: the machines that were supposed to earn the money are gone, and the business with them. Using the secondary source usually destroys the primary one for good." },
+    { "t": "callout", "kind": "key", "h": "Collateral is never the reason to lend", "x": "If the honest case for a loan is that the bank will come out whole after selling the collateral, the bank is planning a foreclosure, not making a loan. Collateral limits the damage when a sound judgment about cash flow turns out wrong. It does not replace the judgment." },
+    { "t": "calc", "title": "If the new machine had to be sold", "x": "Larkfield's $480,000 equipment loan, two years in, with example sale assumptions",
+      "inputs": [
+       { "id": "cost", "label": "What the machine cost", "v": 600000, "fmt": "usd" },
+       { "id": "recov", "label": "Share of cost a forced sale brings", "v": 0.5, "fmt": "pct0", "min": 0.2, "max": 0.9, "step": 0.05, "hint": "Example. Used equipment prices vary widely" },
+       { "id": "costs", "label": "Selling and legal costs", "v": 0.1, "fmt": "pct0", "min": 0, "max": 0.25, "step": 0.05 },
+       { "id": "k", "label": "Monthly payments already made", "v": 24, "fmt": "num", "min": 0, "max": 84, "step": 12 }
+      ],
+      "outs": [
+       { "id": "owed", "label": "Still owed on the loan", "f": "bal(0.0725, 12, 84, 480000, k)", "fmt": "usd", "expect": 366643 },
+       { "id": "net", "label": "Cash from the sale after costs", "f": "cost * recov * (1 - costs)", "fmt": "usd", "expect": 270000 },
+       { "label": "Still owed after the sale", "f": "owed - net", "fmt": "usd", "key": true, "expect": 96643, "test": { "op": "<=", "v": 0, "pass": "The sale clears the loan", "fail": "The bank is short and turns to the guarantors" } }
+      ] },
+    { "t": "h", "x": "Tertiary: guarantors" },
+    { "t": "p", "x": "The [[tertiary-repayment|tertiary source]] is the guarantors: people who promise to pay if the borrower does not. The promise is worth what they could actually pay. A [[pfs|personal financial statement]] often shows a large net worth that is mostly the borrower itself. If the business fails, that part fails with it. So the bank strips it out to get an [[adjusted-net-worth|adjusted net worth]], and looks hardest at cash and securities, the guarantor's [[liquidity]]." },
+    { "t": "viz", "kind": "bars", "title": "What one guarantor is worth to the bank", "cap": "Dana Whitlock, from the case file. Most of her stated wealth is the two companies the bank is already lending to", "fmt": "usd",
+      "ref": { "v": 2830000, "label": "Loans she guarantees" },
+      "items": [
+       { "label": "Stated net worth", "v": 5226000, "tone": "n" },
+       { "label": "Adjusted net worth", "v": 1728000, "note": "Without the two companies, personal items and 40% of retirement", "tone": "b" },
+       { "label": "Liquid assets", "v": 550000, "note": "Cash and securities", "tone": "a" }
+      ] },
+    { "t": "h", "x": "Match the source to the loan" },
+    { "t": "table", "head": ["Loan", "Primary source", "Secondary source"],
+      "rows": [
+       ["Line of credit", "Customers paying the invoices the line financed", "The receivables and inventory, collected or sold by the bank"],
+       ["Equipment or term loan", "Business earnings over the life of the loan", "The equipment"],
+       ["Building the borrower occupies", "Earnings of the business inside it", "The building"],
+       ["Rental property", "Rent from tenants, after property expenses", "The building, sold or refinanced"],
+       ["Construction loan", "Sale of the finished project, or a permanent loan that pays it off", "The project, finished or not"],
+       ["SBA 7(a) loan", "Business earnings", "Collateral, then the SBA's guaranty of part of the loss"]
+      ],
+      "note": "In every row the guarantors stand third. An SBA guaranty protects the lender, not the borrower, and only when the lender has followed the program's rules." },
+    { "t": "callout", "kind": "watch", "h": "When the order is being bent", "x": "Be wary of a memo whose primary source is the sale of the collateral, a refinance by some other lender, or a guarantor's outside income. Each is legitimate in the right loan, such as a construction loan repaid by sale. In an ordinary business loan they are signs that the cash flow does not work." },
+    { "t": "steps", "items": [
+      { "h": "Name the cash", "x": "Write where the money to repay comes from and how often it arrives." },
+      { "h": "Measure it against the payments", "x": "Use the payments that will exist after closing, not last year's." },
+      { "h": "Value the collateral as a seller", "x": "Start from liquidation value, then subtract lenders ahead of the bank and the cost of selling." },
+      { "h": "Value the guarantor without the borrower", "x": "Take out the companies being financed and look at what is liquid." }
+     ] }
+   ],
+   "terms": ["primary-repayment", "secondary-repayment", "tertiary-repayment", "collateral", "liquidation-value", "blanket-lien", "pfs", "adjusted-net-worth", "liquidity"],
+   "quiz": [
+    { "q": "A company has lost money three years running. It offers real estate worth more than twice the loan it wants. Is the collateral a reason to make the loan?", "choices": ["Yes, the bank cannot lose", "No: with no cash flow, the bank would be lending in order to foreclose", "Yes, as long as a guarantor also signs"], "answer": 1, "why": "With no primary source, the only way out is to take and sell the property, which is slow, costly and uncertain. The value is tempting because it is large and easy to quote, but it answers the fourth question and leaves the third blank." },
+    { "q": "Equipment would bring $400,000 in a forced sale. Another lender is owed $150,000 ahead of the bank, and selling costs are $30,000. The bank's loan is $300,000. How much is the bank short?", "choices": ["Nothing, the loan is covered", "$50,000", "$100,000", "$80,000"], "answer": 3, "why": "$400,000 less $150,000 less $30,000 leaves $220,000 for a $300,000 loan, a shortfall of $80,000. The loan looks covered only if you compare it with the $400,000 and forget who gets paid first." },
+    { "q": "A garden supplier borrows on its line each spring to stock up and sells through the summer. What is the primary source of repayment for the line?", "choices": ["Collection of the season's sales", "The year's net profit", "The bank selling leftover inventory", "The owner's savings"], "answer": 0, "why": "The line financed inventory that becomes sales and then cash within months. That cash repays the line. Annual profit is the tempting answer because it repays term loans, but a seasonal line should be paid down long before the year's profit is known." },
+    { "q": "A guarantor's statement shows net worth of $4,000,000, of which $3,600,000 is her ownership of the borrowing company. Roughly how much support does that give the loan?", "choices": ["$4,000,000, the stated figure", "$3,600,000, the value of the company", "About $400,000 before a closer look, since the rest falls with the borrower"], "answer": 2, "why": "The guaranty matters only when the company cannot pay, and at that moment her stake in it is worth little. What is left is $400,000, and even that needs checking for how much is liquid." }
+   ],
+   "practice": "For each of Larkfield's three loans, write the primary, secondary and tertiary source on one line each, and beside each write the case file number that measures it. For the real estate loan, say who really pays the {{propco.underwritten.grossRent|usd}} of rent and what that means for calling rent the primary source.",
+   "deeper": [
+    { "label": "FDIC examination manual, Section 3.2 Loans", "url": "https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/section3-2.pdf", "x": "How examiners weigh paying capacity against collateral" }
+   ]
+  },
+  {
+   "id": "m02-l3",
+   "big": "The five Cs are character, capacity, capital, collateral and conditions. They are a checklist that makes sure nothing is skipped. They do not weigh the answers or reach a conclusion. That part is still analysis.",
+   "blocks": [
+    { "t": "p", "x": "Lenders have used the same five words for generations to describe what they look at. You will hear them in every bank, usually as a quick way to say what is right or wrong with a deal. Learn the [[five-cs|five Cs]] as a map of the file: five drawers, each holding one kind of evidence." },
+    { "t": "table", "head": ["C", "The question", "Evidence in the file"],
+      "rows": [
+       ["Character", "Will they pay if they can, and tell the truth meanwhile", "Credit reports, payment history, lien and court searches, taxes filed on time, how questions get answered"],
+       ["Capacity", "Can the cash flow carry the payments", "Spread statements, tax returns, coverage on the proposed debt, global cash flow"],
+       ["Capital", "How much of their own money is at risk", "Equity on the balance sheet, debt to worth, cash put into the project"],
+       ["Collateral", "What can the bank sell if payments stop", "Appraisals, equipment values, receivable agings, lien searches"],
+       ["Conditions", "What around the borrower could change the answer", "Industry and economy, customer concentration, interest rates, the loan's own purpose and terms"]
+      ] },
+    { "t": "viz", "kind": "tiles", "title": "The five Cs on Larkfield, one number each", "cap": "A number opens the conversation about each C. It does not close it",
+      "items": [
+       { "v": "782 and 741", "label": "Character", "note": "Owners' credit scores. Running the company since 2009", "tone": "n" },
+       { "v": 1.43, "fmt": "x", "label": "Capacity", "note": "Coverage of proposed payments, after distributions", "tone": "a" },
+       { "v": 1.42, "fmt": "x", "label": "Capital", "note": "Debt to worth at the end of FY2025", "tone": "b" },
+       { "v": 0.6038, "fmt": "pct", "label": "Collateral", "note": "Loan to value on the plant", "tone": "c" },
+       { "v": 0.22, "fmt": "pct0", "label": "Conditions", "note": "Largest customer's share of receivables", "tone": "d" }
+      ] },
+    { "t": "h3", "x": "Character" },
+    { "t": "p", "x": "Character comes first because nothing fixes its absence. A borrower who will mislead the bank makes every document in the file doubtful. The evidence is indirect: a [[credit-report|credit report]] showing debts paid as agreed, taxes filed on time, no hidden liens or lawsuits, straight answers to awkward questions. Larkfield's owners have [[credit-score|credit scores]] of {{owners.dana.creditScore|num}} and {{owners.luis.creditScore|num}} and have run the company since {{opco.formed|text}}. Those are good signs. They are not proof." },
+    { "t": "h3", "x": "Capacity" },
+    { "t": "p", "x": "Capacity is the ability to repay from cash flow, and it takes more of your hours than the other four together. It is measured by [[dscr|coverage]]: cash available divided by payments due. Larkfield's is {{opco.coverage.proposedDscrAfterDist|x}} on the proposed debt after owner distributions, and {{global.dscr|x}} once the property and the owners' households are added in, a view called [[global-cash-flow|global cash flow]]." },
+    { "t": "h3", "x": "Capital" },
+    { "t": "p", "x": "Capital is the owners' own money in the business, their [[equity]]. It matters twice. It absorbs losses before lenders are hurt, and it gives the owners a reason to stay and fight when times are bad. The usual measure is [[debt-to-worth|debt to worth]]: total liabilities divided by equity. Larkfield's equity has grown every year, but its debts have grown faster." },
+    { "t": "viz", "kind": "cols", "title": "Capital at Larkfield: equity against everything owed", "cap": "Debt to worth rose from 1.15x to 1.34x to 1.42x. Profit paid out to owners never becomes capital", "fmt": "usd", "xname": "Year end",
+      "cats": ["FY2023", "FY2024", "FY2025"],
+      "series": [
+       { "name": "Owners' equity", "tone": "a", "vals": [1348529, 1378307, 1547937] },
+       { "name": "Total liabilities", "tone": "b", "vals": [1554430, 1853408, 2200152] }
+      ] },
+    { "t": "h3", "x": "Collateral" },
+    { "t": "p", "x": "Collateral is the second way out, from the last lesson. The evidence is a value and a claim on it. The plant is appraised at {{propco.property.appraised|usd}} against a loan of {{request.cre.amount|usd}}, a [[ltv|loan to value]] of {{propco.underwritten.ltv|pct}}." },
+    { "t": "h3", "x": "Conditions" },
+    { "t": "p", "x": "Conditions are everything outside the borrower's control, plus the terms of the loan itself. For Larkfield that means demand from food processors, the price of paper, and one customer who makes up {{collateral.aging.largestCustomerShare|pct0}} of receivables, a [[concentration]]. Interest rates belong here too. The Federal Reserve raised rates in September and December 2026, which lifts the cost of every floating-rate loan." },
+    { "t": "h", "x": "Where the five Cs fall short" },
+    { "t": "viz", "kind": "compare", "title": "A checklist, not an analysis", "cap": "The right column is what the rest of this course teaches",
+      "cols": [
+       { "h": "What the five Cs give you", "tone": "a", "items": ["A checklist so no part of the file is skipped", "A shared vocabulary in any bank", "A quick way to say where a deal is weak", "A place to file each piece of evidence"] },
+       { "h": "What they leave out", "tone": "d", "items": ["Weights: which C matters most here", "Thresholds: how strong is strong enough", "Structure: term, payments, covenants", "Change: what happens under stress"] }
+      ] },
+    { "t": "p", "x": "The five Cs sort evidence. They do not tell you how much of one makes up for a shortage of another, and they do not produce a number. Two analysts can tick all five and disagree about the loan. In practice the Cs are not equal: without character and capacity most lenders stop, however good the other three look." },
+    { "t": "callout", "kind": "watch", "h": "Collateral is the C that flatters", "x": "When a file is thin on capacity, attention drifts to collateral, because a big appraisal is comforting and easy to quote. Notice when a memo spends its best paragraphs on the building and its shortest on cash flow." },
+    { "t": "callout", "kind": "job", "h": "How bankers really use them", "x": "As a closing check. After the analysis is written, run down the five and ask whether each one has evidence behind it or only adjectives. A C with no document under it is a gap in the file." }
+   ],
+   "terms": ["five-cs", "credit-report", "credit-score", "dscr", "global-cash-flow", "equity", "debt-to-worth", "ltv", "concentration"],
+   "quiz": [
+    { "q": "A borrower pays 20% of a machine's price from its own cash and borrows the rest. Which of the five Cs does that fact support most directly?", "choices": ["Character", "Collateral", "Capital", "Conditions"], "answer": 2, "why": "Cash the borrower puts in is its own money at risk, which is capital. Collateral is tempting because the machine secures the loan, but the down payment is evidence about the owner's stake, not about what the bank could sell." },
+    { "q": "A guarantor has a strong balance sheet and offers good collateral. Two years of tax returns were never filed, and a past lender was repaid only after a lawsuit. How should the five Cs be read?", "choices": ["Character is weak, and strength elsewhere does not repair it", "Four of five are strong, so the loan passes", "Conditions are weak"], "answer": 0, "why": "The Cs are not votes. A borrower who has avoided obligations before makes every other piece of evidence less reliable, including the balance sheet. Counting four out of five treats a checklist as a scorecard." },
+    { "q": "A company has total liabilities of $2,200,152 and equity of $1,547,937. What is its debt to worth?", "choices": ["0.70x", "1.42x", "2.42x"], "answer": 1, "why": "$2,200,152 divided by $1,547,937 is 1.42x. The 0.70x answer divides the wrong way round, and 2.42x divides total assets by equity." },
+    { "q": "Two analysts review the same file. Each finds evidence for all five Cs. One recommends approval and the other recommends decline. What does this show?", "choices": ["One of them made an arithmetic error", "The Cs were applied in the wrong order", "A sixth C is needed", "The five Cs organize evidence but do not weigh it, so judgment still decides"], "answer": 3, "why": "Nothing in the five Cs says how much capacity is enough or whether strong collateral offsets thin capital. Those calls come from analysis and from the bank's policy." }
+   ],
+   "practice": "Make a table with five rows for Larkfield. In each row write one piece of evidence from the case file, with its number, and one question the case file does not answer. Then rank the five from strongest to weakest for this borrower and defend the ranking in three sentences.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Commercial Loans booklet covers the same ground as examiners see it" }
+   ]
+  },
+  {
+   "id": "m02-l4",
+   "big": "Credit risk comes down to two numbers: how likely the borrower is to default, and how much the bank loses if it does. Multiply them and you have expected loss, which pricing, ratings and reserves are all built on.",
+   "blocks": [
+    { "t": "p", "x": "So far the questions have been in words. Behind them sit two quantities that turn judgment into something a bank can count. Neither is known exactly for any one loan. Both can be estimated well across many loans, and thinking in these terms sharpens everything else you do." },
+    { "t": "viz", "kind": "formula", "title": "Expected loss in one line", "cap": "Example values. The result is an average over many loans like this one, not a forecast for any single loan",
+      "parts": [
+       { "h": "Probability of default", "x": "Chance the borrower stops paying within a year", "v": 0.02, "fmt": "pct0", "tone": "d" },
+       { "h": "Loss given default", "x": "Share of the loan lost if that happens", "v": 0.3, "fmt": "pct0", "op": "×", "tone": "c" },
+       { "h": "Exposure", "x": "What is owed at that moment", "v": 1000000, "fmt": "usd", "op": "×", "tone": "b" }
+      ],
+      "result": { "h": "Expected loss", "x": "Average yearly cost of holding this loan", "v": 6000, "fmt": "usd" } },
+    { "t": "h", "x": "How likely: probability of default" },
+    { "t": "p", "x": "[[probability-of-default|Probability of default]] is the chance that a borrower stops paying as agreed, usually measured over one year. It is about the borrower: cash flow, debt load, management, industry. A company with thin coverage in a cyclical trade has a high one. Nobody can observe it for a single company. A 2% probability means that out of a hundred similar borrowers, about two will default this year." },
+    { "t": "h", "x": "How bad: loss given default" },
+    { "t": "p", "x": "[[loss-given-default|Loss given default]] is the share of the loan the bank fails to get back once a borrower has defaulted, after selling collateral, pursuing guarantors and paying the costs of collecting. It is about the loan: what secures it, the bank's place in line, how much was advanced against the collateral. One borrower can have a low-loss loan against a building and a high-loss unsecured loan at the same time." },
+    { "t": "viz", "kind": "tree", "title": "One hundred loans of $1,000,000, a year later", "cap": "Example. $600,000 lost across 100 loans is $6,000 a loan, the same answer the formula gives",
+      "root": { "h": "100 loans", "x": "Each with a 2% chance of default", "tone": "n", "kids": [
+        { "h": "98 pay as agreed", "edge": "98%", "x": "Nothing lost", "tone": "a" },
+        { "h": "2 default", "edge": "2%", "x": "$2,000,000 owed", "tone": "d", "kids": [
+          { "h": "Recovered", "edge": "70%", "x": "$1,400,000 from collateral and guarantors", "tone": "a" },
+          { "h": "Lost", "edge": "30%", "x": "$600,000", "tone": "d" }
+        ] }
+      ] } },
+    { "t": "viz", "kind": "compare", "title": "What moves each number", "cap": "One column is about the borrower. The other is about how the loan was built",
+      "cols": [
+       { "h": "Probability of default", "x": "About the borrower", "tone": "d", "items": ["Cash flow coverage of payments", "Total debt against earnings and equity", "Cash on hand and room on the line", "Depth and honesty of management", "Industry and customer concentration"] },
+       { "h": "Loss given default", "x": "About the loan", "tone": "c", "items": ["Type and value of collateral", "How much was lent against it", "Whether another lender is ahead", "Strength of the guarantors", "How quickly the bank acts"] }
+      ] },
+    { "t": "callout", "kind": "key", "h": "Two numbers, three sources", "x": "The probability of default is a judgment on the primary source of repayment. The loss given default is a judgment on the secondary and tertiary sources. More collateral lowers the loss if things go wrong. It does nothing to make the borrower less likely to fail." },
+    { "t": "h", "x": "Expected loss" },
+    { "t": "p", "x": "[[expected-loss|Expected loss]] is the two multiplied together, then multiplied by the amount owed. Because it is a product, a weakness in one can be offset by strength in the other, and a strength in one can be wasted. Read the grid below. A very safe borrower with a poorly secured loan (0.30%) costs more than a middling borrower with a well secured one (0.20%)." },
+    { "t": "viz", "kind": "matrix", "title": "Expected loss per year, as a share of the loan", "cap": "Each cell is the row times the column. Compare the two shaded cells", "corner": "", "ylabel": "probability of default", "xlabel": "loss given default",
+      "xs": ["Loses 10%", "Loses 30%", "Loses 60%"],
+      "ys": ["Defaults 0.5% of the time", "Defaults 2% of the time", "Defaults 8% of the time"],
+      "cells": [
+       ["0.05%", "0.15%", { "x": "0.30%", "tone": "b" }],
+       [{ "x": "0.20%", "tone": "b" }, "0.60%", "1.20%"],
+       ["0.80%", "2.40%", "4.80%"]
+      ] },
+    { "t": "calc", "title": "Work out an expected loss", "x": "Move each slider and see which one changes the answer more",
+      "inputs": [
+       { "id": "pd", "label": "Probability of default in a year", "v": 0.02, "fmt": "pct2", "min": 0.0025, "max": 0.15, "step": 0.0025 },
+       { "id": "lgd", "label": "Loss given default", "v": 0.3, "fmt": "pct0", "min": 0.05, "max": 1, "step": 0.05 },
+       { "id": "ead", "label": "Amount owed at default", "v": 1000000, "fmt": "usd", "min": 100000, "max": 3000000, "step": 50000 }
+      ],
+      "outs": [
+       { "label": "Lost if this loan defaults", "f": "lgd * ead", "fmt": "usd", "expect": 300000 },
+       { "label": "Expected loss per year", "f": "pd * lgd * ead", "fmt": "usd", "key": true, "expect": 6000 },
+       { "label": "Expected loss as a share of the loan", "f": "pd * lgd", "fmt": "pct2", "expect": 0.006 }
+      ] },
+    { "t": "p", "x": "The third term is [[exposure]], the amount owed at the moment of default. For a term loan it is the balance. For a line of credit the careful choice is the full [[commitment]], because a borrower in trouble draws whatever is left. Larkfield owes {{collateral.borrowingBase.outstanding|usd}} on its line today. The bank's exposure is the whole {{request.line.amount|usd}}." },
+    { "t": "h", "x": "What rests on these two numbers" },
+    { "t": "viz", "kind": "graph", "title": "From two estimates to three bank decisions", "cap": "Ratings, rates and reserves are three uses of the same pair of judgments",
+      "nodes": [
+       { "id": "pd", "h": "Probability of default", "x": "How likely", "col": 1, "row": 1, "tone": "d" },
+       { "id": "lgd", "h": "Loss given default", "x": "How bad", "col": 3, "row": 1, "tone": "c" },
+       { "id": "el", "h": "Expected loss", "x": "The two multiplied", "col": 2, "row": 2, "tone": "n" },
+       { "id": "rating", "h": "Risk rating", "x": "The bank's grade for the borrower", "col": 1, "row": 3, "tone": "b" },
+       { "id": "price", "h": "Pricing", "x": "The rate has to cover the expected loss", "col": 2, "row": 3, "tone": "b" },
+       { "id": "reserve", "h": "Reserves", "x": "Expected loss set aside in advance", "col": 3, "row": 3, "tone": "b" }
+      ],
+      "edges": [
+       { "from": "pd", "to": "el" },
+       { "from": "lgd", "to": "el" },
+       { "from": "pd", "to": "rating", "label": "sets the grade" },
+       { "from": "el", "to": "price", "label": "built in" },
+       { "from": "el", "to": "reserve", "label": "set aside" }
+      ] },
+    { "t": "p", "x": "A [[risk-rating|risk rating]] is the bank's grade for how likely a borrower is to default, and some banks grade the loss side separately. [[pricing|Pricing]] has to cover expected loss before the bank earns anything: a loan expected to lose 0.60% a year must be charged at least that much more than a riskless one. The [[allowance|allowance for credit losses]] is expected loss set aside in advance, under an accounting standard called [[cecl|CECL]] that looks across the whole life of each loan." },
+    { "t": "callout", "kind": "rule", "h": "Expected is the average, and averages hide the bad year", "x": "Reserves and pricing cover the losses a bank expects. In a recession defaults bunch together and collateral values fall at the same time, so losses run well above the average. That unexpected part is what a bank's [[capital|capital]] is for." }
+   ],
+   "terms": ["probability-of-default", "loss-given-default", "expected-loss", "exposure", "commitment", "risk-rating", "pricing", "allowance", "cecl", "capital"],
+   "quiz": [
+    { "q": "A loan of $800,000 has a 4% probability of default and a 25% loss given default. What is the expected loss per year?", "choices": ["$32,000", "$8,000", "$200,000", "$2,000"], "answer": 1, "why": "0.04 times 0.25 times $800,000 is $8,000. The $32,000 answer leaves out the loss given default and treats every default as a total loss. The $200,000 answer is what the bank loses if the default happens, not the average." },
+    { "q": "Loan A has a 1% probability of default and loses 60% in default. Loan B has a 4% probability and loses 10%. Which carries more expected loss per dollar lent?", "choices": ["Loan A, at 0.60% against 0.40%", "Loan B, because it defaults four times as often", "They are equal"], "answer": 0, "why": "A is 0.01 times 0.60, or 0.60%. B is 0.04 times 0.10, or 0.40%. B is tempting because its borrower is clearly weaker, but its loan is so well protected that each default costs little." },
+    { "q": "A weakening company pledges an extra building to secure its existing loan. What has changed?", "choices": ["Its probability of default is lower", "Both numbers are lower", "Loss given default is lower, and the company is just as likely to default", "Nothing has changed"], "answer": 2, "why": "The building improves what the bank recovers. It adds no cash flow, so the chance of default is the same. Treating new collateral as a cure for a weak borrower is the mistake this lesson is meant to prevent." },
+    { "q": "A borrower has a $500,000 line of credit with $200,000 drawn. Which exposure is the careful choice for estimating loss, and why?", "choices": ["$200,000, the amount owed today", "$350,000, the midpoint", "$500,000, because a borrower in trouble tends to draw what is left"], "answer": 2, "why": "The bank has promised the full amount, and companies short of cash use every source they have before they default. Today's balance understates what will be owed on the day it matters." }
+   ],
+   "practice": "On paper: a bank holds 200 loans of $500,000 each. Each has a 1.5% probability of default and a 40% loss given default. How many defaults should it expect in a year, how many dollars would those cost in total, and what yearly charge per loan, in dollars and as a percent, would exactly cover them? Then halve the loss given default and say which answers changed and which did not.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "Rating Credit Risk explains how a bank's grades relate to default and loss" }
+   ]
+  },
+  {
+   "id": "m02-l5",
+   "big": "A loan policy is the board's written answer to what the bank will lend on and how. A loan outside it is an exception, which can still be a good loan if the reason is sound, written down and counted.",
+   "blocks": [
+    { "t": "p", "x": "No analyst decides alone what a good loan is. The bank has already written it down. The [[credit-policy|loan policy]] is approved by the board of directors and tells every lender and analyst what the bank wants, what it will not touch and what numbers a loan should meet. Reading it is the first thing to do at any new bank." },
+    { "t": "viz", "kind": "anatomy", "doc": "Commercial loan policy", "sub": "Example table of contents at a community bank", "title": "What a loan policy contains", "cap": "Sections 5 and 9 are the ones an analyst opens most often",
+      "rows": [
+       { "sec": "Who may lend" },
+       { "line": "1", "label": "Lending authority", "v": "Dollar limits by officer and committee", "note": "Measured on total exposure to a borrower" },
+       { "line": "2", "label": "Loans to insiders", "v": "Directors, officers and their businesses", "note": "Governed by [[regulation-o|Regulation O]]" },
+       { "sec": "What the bank lends on" },
+       { "line": "3", "label": "Market area and loan types", "v": "Where and what the bank wants", "note": "Also lists what it will not finance" },
+       { "line": "4", "label": "Concentration limits", "v": "Caps by loan type, industry and borrower", "note": "Usually set as a share of capital" },
+       { "sec": "How each loan is underwritten" },
+       { "line": "5", "label": "Underwriting guidelines", "v": "Minimum coverage, maximum loan to value, maximum term", "note": "The numbers every file is tested against", "hl": true },
+       { "line": "6", "label": "Collateral and appraisals", "v": "Advance rates and how values are obtained" },
+       { "line": "7", "label": "Financial information", "v": "Which statements are required, and how often" },
+       { "line": "8", "label": "Risk rating", "v": "The grading scale and its definitions" },
+       { "sec": "When a loan does not fit" },
+       { "line": "9", "label": "Exceptions", "v": "How to approve, record and report them", "note": "The subject of this lesson", "hl": true },
+       { "line": "10", "label": "Problem loans and loan review", "v": "Who steps in, and who checks" }
+      ] },
+    { "t": "h", "x": "Underwriting guidelines" },
+    { "t": "p", "x": "The part you will use daily is the guidelines: a minimum for [[dscr|coverage]], a maximum [[ltv|loan to value]], maximum terms, and an [[advance-rate|advance rate]] for each kind of collateral. They are the bank's own lines, drawn inside whatever outer limits regulators set. Here are the ones in the case file, with where Larkfield stands on each." },
+    { "t": "table", "head": ["Guideline", "Policy in the case file", "Larkfield"],
+      "rows": [
+       ["Coverage on business debt, minimum", "1.25x", "1.43x after distributions"],
+       ["Loan to value on the plant, maximum", "75%", "60.4%"],
+       ["Advance on new equipment, maximum", "80% of cost", "80%: $480,000 on $600,000"],
+       ["Advance on eligible receivables", "80%", "Supports $946,422"],
+       ["Advance on eligible inventory", "50%, up to $300,000", "Held at the $300,000 cap"]
+      ],
+      "note": "Policies differ from bank to bank. These figures belong to the case file and are common but not universal." },
+    { "t": "viz", "kind": "scale", "title": "Loan to value on the plant, against two lines", "cap": "The bank's own line comes first. The regulators' line sits beyond it", "min": 0.4, "max": 1, "fmt": "pct",
+      "zones": [
+       { "to": 0.75, "label": "Within policy", "tone": "good" },
+       { "to": 0.85, "label": "Policy exception", "tone": "warn" },
+       { "to": 1, "label": "Above the regulators' limit", "tone": "bad" }
+      ],
+      "marks": [ { "v": 0.6038, "label": "Larkfield plant" } ] },
+    { "t": "callout", "kind": "law", "h": "The outer limits on real estate", "x": "Federal real estate lending standards require a written policy and set [[supervisory-ltv|supervisory limits]] on loan to value: 65% for raw land, 75% for land development, 80% for commercial and multifamily construction and 85% for improved property. A bank may go above them only for a limited total, capped at 100% of its capital across all such loans." },
+    { "t": "h", "x": "Exceptions" },
+    { "t": "p", "x": "A [[policy-exception|policy exception]] is a loan that misses a guideline and is approved anyway. That is allowed, and sometimes it is the right call: no policy can foresee every sound loan. What matters is the reason. A real reason is a [[mitigant]], a specific strength that offsets the specific weakness. Coverage of 1.15x where policy wants 1.25x can be offset by a guarantor holding cash equal to several years of payments. It is not offset by the borrower being well liked." },
+    { "t": "viz", "kind": "matrix", "title": "An exception is not the same thing as a bad loan", "cap": "Policy is a floor for discussion, not a substitute for judgment in either direction", "corner": "",
+      "xs": ["Within policy", "Outside policy"],
+      "ys": ["Repayment is sound", "Repayment is doubtful"],
+      "cells": [
+       [{ "x": "An ordinary approval", "tone": "good" }, { "x": "An exception: approve with a mitigant, record it, report it", "tone": "warn" }],
+       [{ "x": "Still a weak loan. Meeting policy is not a reason to lend", "tone": "warn" }, { "x": "Decline", "tone": "bad" }]
+      ] },
+    { "t": "viz", "kind": "flow", "title": "Handling an exception", "cap": "Five steps, and the analyst owns the first three",
+      "nodes": [
+       { "h": "Find it", "x": "Test every guideline without waiting to be asked" },
+       { "h": "Name it", "x": "The guideline, the actual figure and the gap" },
+       { "h": "Offset it", "x": "The mitigant that answers this weakness" },
+       { "h": "Approve it higher", "x": "Exceptions often need a more senior signature" },
+       { "h": "Count it", "x": "It goes on a report the board sees" }
+      ] },
+    { "t": "calc", "title": "How much room the policy leaves", "x": "Raise the loan on Larkfield's plant until it crosses the bank's 75% line",
+      "inputs": [
+       { "id": "loan", "label": "Loan amount", "v": 1600000, "fmt": "usd", "min": 1000000, "max": 2400000, "step": 50000 },
+       { "id": "value", "label": "Appraised value", "v": 2650000, "fmt": "usd" },
+       { "id": "policy", "label": "Policy maximum loan to value", "v": 0.75, "fmt": "pct0" }
+      ],
+      "outs": [
+       { "label": "Loan to value", "f": "loan / value", "fmt": "pct", "expect": 0.6038 },
+       { "id": "most", "label": "Largest loan inside policy", "f": "value * policy", "fmt": "usd", "expect": 1987500 },
+       { "label": "Room left under policy", "f": "most - loan", "fmt": "usd", "key": true, "expect": 387500, "test": { "op": ">=", "v": 0, "pass": "Within policy", "fail": "A policy exception" } },
+       { "label": "Largest loan inside the regulators' 85%", "f": "value * 0.85", "fmt": "usd", "expect": 2252500 }
+      ] },
+    { "t": "p", "x": "Suppose the owners asked for $2,100,000 on the plant. Loan to value becomes 79.2%: above the bank's 75% line and inside the regulators' 85%. That is an exception. The memo has to say so in plain words, with the mitigant beside it." },
+    { "t": "h", "x": "Tracking and credit culture" },
+    { "t": "p", "x": "Banks count exceptions by type, by lender and over time. One exception tells you about a loan. A rising share of new loans with exceptions tells you about the bank: either the policy no longer describes what the bank wants, or standards are slipping to win business. The habits behind the written rules are called credit culture. You see it in whether weaknesses are named early, whether a no from the credit side holds, and whether exceptions are rare and explained or routine and unremarked." },
+    { "t": "callout", "kind": "job", "h": "Your part", "x": "Test the file against every guideline and list each miss yourself, before the approver finds it. An exception named by the analyst is a disclosure. The same exception found later by [[loan-review|loan review]] is a finding against the bank." }
+   ],
+   "terms": ["credit-policy", "policy-exception", "mitigant", "dscr", "ltv", "advance-rate", "supervisory-ltv", "regulation-o", "loan-review"],
+   "quiz": [
+    { "q": "Policy sets minimum coverage at 1.25x. A loan shows 1.18x, loan to value of 50%, and guarantors holding cash equal to three times the loan. What is this?", "choices": ["A loan that must be declined", "A policy exception with real mitigants, which can be approved at the right level if it is recorded", "An ordinary approval, since the collateral is strong"], "answer": 1, "why": "It misses a guideline, so it is an exception no matter how strong the rest looks, and calling it ordinary would hide that from the board's report. It is not an automatic decline either, because the offsets are specific and large." },
+    { "q": "A property is appraised at $1,200,000 and policy allows 75% loan to value. The request is $960,000. By how much does it exceed policy?", "choices": ["$60,000", "$240,000", "$96,000", "It does not"], "answer": 0, "why": "75% of $1,200,000 is $900,000, so the request is $60,000 over. The $240,000 answer compares the loan with the full value, not with the policy limit." },
+    { "q": "Which of these is a true mitigant for a loan to value above policy?", "choices": ["The borrower has banked here for twenty years", "The loan officer is confident in the local market", "Extra monthly principal that brings the loan inside policy within two years"], "answer": 2, "why": "A mitigant has to act on the weakness itself. Faster principal reduction shrinks the loan against the value. A long relationship is tempting to cite, and it may be true, but it does nothing to the loan to value." },
+    { "q": "A bank's quarterly report shows that 40% of new loans carried an exception to minimum coverage, up from 10% two years ago. What is the most useful reading?", "choices": ["The analysts have become too strict", "Nothing, since each loan was approved properly", "The policy is working as intended", "Either the policy no longer matches what the bank wants or standards are slipping, and the board should decide which"], "answer": 3, "why": "Each approval may have been proper, which is why the second answer tempts. But the pattern is the message: a guideline missed four times in ten is no longer a guideline, and only the board can choose between changing the policy and enforcing it." }
+   ],
+   "practice": "Suppose Larkfield's owners asked for $2,100,000 on the plant instead of {{request.cre.amount|usd}}. Using the appraised value in the case file and the 75% policy limit, write the exception paragraph for the memo: the guideline, the actual figure, the dollar gap, and one mitigant drawn from real numbers in the case file. Then write one sentence on a mitigant you considered and rejected, and why.",
+   "deeper": [
+    { "label": "Real estate lending standards, 12 CFR Part 365", "url": "https://www.ecfr.gov/current/title-12/part-365", "x": "The rule that requires a written policy and sets the supervisory loan to value limits" },
+    { "label": "OCC banker education and the Director's Book", "url": "https://www.occ.gov/publications-and-resources/publications/banker-education/index-banker-education.html", "x": "What a board is expected to put in its loan policy" }
+   ]
+  },
+  {
+   "id": "m02-l6",
+   "big": "A number is only as good as the document it came from. Go to the source, tie each figure to a second document, and write what you found, whether or not it helps the loan.",
+   "blocks": [
+    { "t": "p", "x": "Almost everything in a loan file was prepared by someone who wants the loan to close: the borrower, a broker, sometimes the lender. That does not make it false. It makes it unverified. Checking it is called [[due-diligence|due diligence]], and the analyst is the one person in the chain whose job it is. The work has value only if it would have read the same had the facts been worse." },
+    { "t": "viz", "kind": "stack", "title": "How far to trust a piece of evidence", "top": "Most reliable", "bottom": "Least reliable", "cap": "Ask of every number: which rung did this come from",
+      "layers": [
+       { "h": "Records the borrower cannot edit", "x": "Tax transcripts from the IRS, statements straight from a bank, credit reports, public lien searches", "tone": "a" },
+       { "h": "Statements an outside accountant stands behind", "x": "[[audit|Audited]] first, then [[review|reviewed]]. A [[compilation|compiled statement]] carries no assurance", "tone": "a" },
+       { "h": "Filed tax returns", "x": "Signed under penalty of perjury, and a copy can be matched to a transcript", "tone": "b" },
+       { "h": "Company-prepared statements", "x": "Current and useful, but nobody outside has checked them", "tone": "c" },
+       { "h": "Summaries and schedules", "x": "A spreadsheet, a list of debts, a broker's package", "tone": "d" },
+       { "h": "What someone told you", "x": "A lead to follow, not a fact to spread", "tone": "d" }
+      ] },
+    { "t": "h", "x": "Source documents over summaries" },
+    { "t": "p", "x": "Work from the highest rung you can reach. If the package includes a one-page summary of three years of results, set it aside and spread from the returns and statements themselves. When a borrower hands over a tax return, the bank can ask the IRS for a [[tax-transcript|transcript]] of what was actually filed, using a signed [[form-4506c|Form 4506-C]], and compare the two. Larkfield's 2026 figures are [[company-prepared|company-prepared]], so they deserve more questions than the three years taken from filed returns." },
+    { "t": "h", "x": "Tie numbers across documents" },
+    { "t": "p", "x": "The strongest check costs nothing. The same fact usually appears in two documents prepared for different reasons. When both agree, you can lean on it. When they differ, you have found the most useful question in the file. The case offers several ties." },
+    { "t": "viz", "kind": "graph", "title": "Documents in the case that must agree with each other", "cap": "Every arrow is a figure that appears on both documents. All of them tie",
+      "nodes": [
+       { "id": "propco", "h": "Property company return", "x": "Rent received $228,000", "col": 1, "row": 1, "tone": "b" },
+       { "id": "opco", "h": "Business tax return, FY2025", "x": "Rent paid $228,000. Income before tax $558,000", "col": 2, "row": 1, "tone": "a" },
+       { "id": "k1", "h": "Owners' K-1s", "x": "$334,800 and $223,200", "col": 3, "row": 1, "tone": "c" },
+       { "id": "aging", "h": "Receivables aging", "x": "Total $1,279,817", "col": 1, "row": 2, "tone": "n" },
+       { "id": "bs", "h": "Balance sheet, 9/30/2026", "x": "Receivables $1,279,817. Line of credit $596,519", "col": 2, "row": 2, "tone": "a" },
+       { "id": "bbc", "h": "Borrowing base report", "x": "Line balance $596,519", "col": 3, "row": 2, "tone": "n" }
+      ],
+      "edges": [
+       { "from": "opco", "to": "propco", "label": "rent", "both": true },
+       { "from": "opco", "to": "k1", "label": "profit split", "both": true },
+       { "from": "bs", "to": "aging", "label": "receivables", "both": true },
+       { "from": "bs", "to": "bbc", "label": "line balance", "both": true }
+      ] },
+    { "t": "table", "head": ["Fact", "First document", "Second document", "Result"],
+      "rows": [
+       ["Receivables at 9/30/2026", "Balance sheet: $1,279,817", "Aging report: $1,279,817", "Ties"],
+       ["Rent for FY2025", "Business return, rent expense: $228,000", "Property company return, rent income: $228,000", "Ties"],
+       ["Income before tax, FY2025", "Business return: $558,000", "K-1s: $334,800 plus $223,200", "Ties"],
+       ["Distributions, FY2025", "Business records: $380,000", "Owners' records: $228,000 plus $152,000", "Ties"],
+       ["Line balance at 9/30/2026", "Balance sheet: $596,519", "Borrowing base report: $596,519", "Ties"]
+      ],
+      "note": "A [[k-1|K-1]] is the form that reports each owner's share of a company's income. An [[aging|aging report]] lists unpaid invoices by how old they are." },
+    { "t": "p", "x": "When two documents disagree, the gap has one of four causes: different dates, different accounting methods, an honest error, or someone shading the truth. The first three are common and harmless once explained. You cannot tell which you have until you ask. Do not average the two figures, and do not pick the one you like." },
+    { "t": "h", "x": "Skepticism and independence" },
+    { "t": "p", "x": "Professional skepticism is not suspicion of the borrower. It is the habit of asking how you know. Who prepared this, and what did they want? Does it agree with something they did not prepare? Does it make sense next to last year? Most answers are dull, and that is the point. A dull answer you checked is worth more than an exciting one you assumed." },
+    { "t": "callout", "kind": "job", "h": "Independence from the sale", "x": "The relationship manager is paid to bring in loans. The analyst is paid to be right. A bank keeps those two apart on purpose, and an outside underwriter should earn the same whether the answer is yes or no. If your conclusion moves because someone wants it to, the bank has two salespeople and no analyst." },
+    { "t": "h", "x": "Write what you found" },
+    { "t": "viz", "kind": "compare", "title": "The same file, written two ways", "cap": "The right column is longer, less flattering and the only one an approver can use",
+      "cols": [
+       { "h": "What was hoped", "tone": "n", "items": ["Sales are growing strongly and margins keep improving", "Receivables are of high quality", "The owners are very strong"] },
+       { "h": "What was found", "tone": "a", "items": ["Revenue rose 17.1% in FY2025. Gross margin was 30.5%, then 30.2% for the nine months to September 2026", "$76,789 of receivables is more than 90 days old, and one customer is 22% of the total", "Dana Whitlock's stated net worth is $5,226,000. Without the two companies, personal items and part of retirement it is $1,728,000"] }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "The sentence you are asked to leave out", "x": "Sooner or later someone will ask you to drop a fact because it will worry the approver. That is the fact the approver most needs. Keep it, state it plainly, and put the mitigant, if there is one, right beside it." },
+    { "t": "steps", "items": [
+      { "h": "Rank the evidence", "x": "For each period, note who prepared the statement and whether anyone outside checked it." },
+      { "h": "Spread from the source", "x": "Use the return or statement itself, never a summary of it." },
+      { "h": "Tie at least five facts", "x": "Revenue, receivables, debt balances, rent and owner income each appear in two places." },
+      { "h": "Explain every gap", "x": "Ask, get the answer in writing and keep it in the file." },
+      { "h": "Report it straight", "x": "Numbers first, then what they mean, then what you could not verify." }
+     ] }
+   ],
+   "terms": ["due-diligence", "tax-transcript", "form-4506c", "audit", "review", "compilation", "company-prepared", "k-1", "aging"],
+   "quiz": [
+    { "q": "A company's own income statement shows revenue of $4.2 million for last year. Its tax return for the same year shows $3.7 million. What do you do first?", "choices": ["Use $4.2 million, the more detailed document", "Average the two", "Ask for a reconciliation, and check whether the two use different accounting methods or periods", "Use $3.7 million and say nothing"], "answer": 2, "why": "A gap this size usually has an ordinary cause, such as a return prepared on a cash basis, but you do not know that until it is explained. Quietly taking the lower figure feels careful and still leaves an unexplained $500,000 in the file." },
+    { "q": "An aging report totals $1,310,000. The balance sheet on the same date shows receivables of $1,279,817. What is the gap, and what do you do with it?", "choices": ["$30,183, small enough to ignore", "$30,183, to be explained before either number is used", "$69,817, a sign of fraud"], "answer": 1, "why": "$1,310,000 less $1,279,817 is $30,183. It is small against the total, which makes it tempting to wave through. But the two reports should match to the dollar, and a difference means one of them is not what it claims to be." },
+    { "q": "The relationship manager's summary says coverage is 1.6x according to the borrower's accountant. What goes into your spread?", "choices": ["Your own figure, computed from the source statements", "1.6x, since an accountant produced it", "1.6x, with a note naming the source"], "answer": 0, "why": "You do not know which cash figure or which payments the accountant used. Citing the source is honest about where the number came from but still leaves the bank relying on a calculation nobody at the bank has seen." },
+    { "q": "You find that one customer is 22% of receivables. The relationship manager asks you to leave it out because it will worry the committee. What do you write?", "choices": ["Nothing, since the manager knows the customer", "A softer phrase such as some customer concentration", "The fact, in an appendix", "The fact and the number in the body of the memo, with whatever offsets it"], "answer": 3, "why": "The committee is deciding on the risks, so a known risk belongs where they will read it. The softer phrase is the tempting compromise, and it fails for the same reason: it is written to avoid the question the number would raise." }
+   ],
+   "practice": "Do the five ties in this lesson yourself on the case file, writing the two source figures side by side. Then find a sixth: tie the inventory on the 9/30/2026 balance sheet ({{opco.ytd2026.inventory|usd}}) to the three inventory categories in the collateral section. Last, list the three figures in the case file you would trust least, and name the document that would raise your confidence in each.",
+   "deeper": [
+    { "label": "FDIC examination manual, Section 3.2 Loans", "url": "https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/section3-2.pdf", "x": "What examiners expect a credit file to document" }
+   ]
+  }
+ ]
+}

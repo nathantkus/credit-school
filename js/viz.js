@@ -20,6 +20,7 @@ function dataTable(head, rows) {
 function svg(w, ht, inner) { const d = h('div', { class: 'scrollx' }); d.innerHTML = `<svg viewBox="0 0 ${w} ${ht}" role="img">${inner}</svg>`; return d; }
 function niceMax(v) { if (v <= 0) return 1; const p = 10 ** Math.floor(Math.log10(v)); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
 function countAxis(mx) { for (let p = 1; ; p *= 10) for (const m of [1, 2, 5]) { const st = m * p; if (mx / st <= 5) { const hi = st * Math.max(1, Math.ceil(mx / st)); return [hi, hi / st]; } } }
+function niceAxis(mn, mx) { const span = mx - mn || 1; for (let p = 10 ** Math.floor(Math.log10(span) - 1); ; p *= 10) for (const m of [1, 2, 2.5, 5]) { const st = m * p; const lo = Math.floor(mn / st) * st; const hi = Math.ceil(mx / st) * st; if ((hi - lo) / st <= 6) return [lo, hi, Math.round((hi - lo) / st)]; } }
 function ticks(lo, hi, n = 4) { const out = []; for (let i = 0; i <= n; i++) out.push(lo + ((hi - lo) * i) / n); return out; }
 const short = (v, kind) => { if (kind && kind.startsWith('usd')) { const a = Math.abs(v); if (a === 0) return '$0'; if (a >= 1e6) return (v < 0 ? '-' : '') + '$' + (a / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M'; if (a >= 1e3) return (v < 0 ? '-' : '') + '$' + Math.round(a / 1e3) + 'K'; } return fmt(v, kind); };
 
@@ -139,13 +140,13 @@ const draw = {
 
   waterfall(s) {
     const W = 640, H = 320, L = 56, Rr = 12, T = 22, B = 64; let run = 0; const steps = s.items.map((it) => { let a, b; if (it.kind === 'start' || it.kind === 'total') { a = 0; b = it.v; run = it.v; } else { a = run; run += it.kind === 'sub' ? -Math.abs(it.v) : it.v; b = run; } return { ...it, a, b }; });
-    const hi = niceMax(Math.max(...steps.map((x) => Math.max(x.a, x.b)))); const lo = Math.min(0, ...steps.map((x) => Math.min(x.a, x.b))); const y = (v) => T + (H - T - B) * (1 - (v - lo) / (hi - lo)); const gw = (W - L - Rr) / steps.length; const bw = Math.min(46, gw - 14);
-    let g = ''; for (const t of ticks(lo, hi)) g += `<line class="gridl" x1="${L}" x2="${W - Rr}" y1="${y(t)}" y2="${y(t)}"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${esc(short(t, s.fmt || 'usd'))}</text>`;
+    const [lo, hi, nt] = niceAxis(Math.min(0, ...steps.map((x) => Math.min(x.a, x.b))), Math.max(0, ...steps.map((x) => Math.max(x.a, x.b)))); const y = (v) => T + (H - T - B) * (1 - (v - lo) / (hi - lo)); const gw = (W - L - Rr) / steps.length; const bw = Math.min(46, gw - 14);
+    let g = ''; for (const t of ticks(lo, hi, nt)) g += `<line class="gridl" x1="${L}" x2="${W - Rr}" y1="${y(t)}" y2="${y(t)}"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${esc(short(t, s.fmt || 'usd'))}</text>`;
     steps.forEach((st, i) => { const x = L + gw * i + (gw - bw) / 2; const top = Math.min(y(st.a), y(st.b)); const ht = Math.max(Math.abs(y(st.a) - y(st.b)), 1.5); const solid = st.kind === 'start' || st.kind === 'total';
       const c = solid ? 'var(--ink)' : st.kind === 'sub' ? 'var(--s-d)' : 'var(--s-a)';
       g += `<rect x="${x}" y="${top}" width="${bw}" height="${ht}" rx="3" fill="${c}" tabindex="0" data-tip="${esc(`${st.label}: ${st.kind === 'sub' ? 'less ' : st.kind === 'add' ? 'plus ' : ''}${fmt(Math.abs(st.v), s.fmt || 'usd')}`)}"/>`;
       if (i < steps.length - 1) g += `<line x1="${x + bw}" x2="${x + gw}" y1="${y(st.b)}" y2="${y(st.b)}" stroke="var(--line-2)" stroke-width="1"/>`;
-      g += `<text class="lbl" x="${x + bw / 2}" y="${top - 6}" text-anchor="middle">${esc((st.kind === 'sub' ? '-' : '') + short(Math.abs(st.v), s.fmt || 'usd'))}</text>`;
+      g += `<text class="lbl" x="${x + bw / 2}" y="${top - 6}" text-anchor="middle">${esc((st.kind === 'sub' || (solid && st.v < 0) ? '-' : '') + short(Math.abs(st.v), s.fmt || 'usd'))}</text>`;
       const words = String(st.label).split(' '); const lines = ['']; for (const w of words) { if ((lines[lines.length - 1] + ' ' + w).trim().length > Math.max(9, Math.floor(gw / 6.4))) lines.push(w); else lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + w).trim(); }
       lines.slice(0, 3).forEach((ln, k) => { g += `<text x="${x + bw / 2}" y="${H - B + 18 + k * 14}" text-anchor="middle">${esc(ln)}</text>`; }); });
     g += `<line class="axis" x1="${L}" x2="${W - Rr}" y1="${y(0)}" y2="${y(0)}"/>`;

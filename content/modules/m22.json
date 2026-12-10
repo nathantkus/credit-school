@@ -1,0 +1,469 @@
+{
+ "id": "m22",
+ "viz": { "kind": "matrix", "title": "One framework, fourteen industries", "cap": "Lesson 1 gives the questions. Lessons 2 to 6 answer them for each group",
+  "xs": ["Industries", "Number to watch", "What usually breaks"],
+  "ys": ["Making and moving goods", "Building", "Serving people", "Selling", "Owning property"],
+  "cells": [
+   ["Manufacturing, wholesale distribution, trucking", "Cash cycle and operating ratio", "A lost customer or a cost spike"],
+   ["General and trade contractors", "Job profit on the work in progress schedule", "A bad estimate hidden by billings"],
+   ["Restaurants, hotels, healthcare, professional firms", "Prime cost, revenue per room, payer mix", "Fixed costs meet falling demand, or key people leave"],
+   ["Retail, auto dealers, franchises", "Same-store sales and inventory turns", "Stale inventory and heavy leases"],
+   ["Multifamily, self-storage, other rental property", "Rent in place and cap rate", "New supply and a higher cap rate at maturity"]
+  ] },
+ "lessons": [
+  {
+   "id": "m22-l1",
+   "big": "Every industry answers the same five questions differently: what drives demand, what the costs look like, how it moves with the economy, who competes, and who regulates. Answer them and you know where to look for trouble.",
+   "blocks": [
+    { "t": "p", "x": "A set of financial statements tells you what happened to one company. It does not tell you why, or whether it will keep happening. The industry does. A box maker, a restaurant and an apartment building can show the same [[dscr|coverage]] and carry very different risk, because their sales, costs and cash behave differently. You do not need to become an expert in each trade. You need one set of questions that works on all of them." },
+    { "t": "viz", "kind": "tree", "title": "Five questions for any industry", "cap": "Ask them in this order. Each answer points at a line in the financial statements",
+      "root": { "h": "How does this industry make and lose money?", "tone": "n", "kids": [
+        { "h": "Demand", "x": "Who buys, and what makes them buy more or less", "tone": "a" },
+        { "h": "Cost structure", "x": "Which costs are fixed and which move with sales", "tone": "b" },
+        { "h": "Cyclicality", "x": "What happens to sales in a recession", "tone": "c" },
+        { "h": "Competition", "x": "How easy it is to enter, and who sets the price", "tone": "d" },
+        { "h": "Regulation", "x": "What licence, permit or payer rule could stop the business", "tone": "n" }
+      ] } },
+    { "t": "h", "x": "Demand drivers" },
+    { "t": "p", "x": "Start with the customer. Who buys, how often, and what would make them stop? Most business demand is borrowed from someone else's demand. Larkfield Packaging sells boxes, but nobody wants a box. Its customers ship food and other goods, so box orders follow the volume of things shipped. Name the one or two outside forces that move sales: housing starts for a framing contractor, travel for a hotel, the number of insured patients for a clinic. If you cannot name the driver, you cannot judge a forecast." },
+    { "t": "h", "x": "Cost structure" },
+    { "t": "p", "x": "Next ask which costs stay the same when sales fall. Rent, salaried staff, equipment payments and insurance are fixed. Materials, hourly labor, fuel and sales commissions move with volume. A business with mostly fixed costs earns a lot on each extra sale once the fixed costs are covered, and loses just as fast on the way down. This is called operating leverage." },
+    { "t": "viz", "kind": "compare", "title": "Two cost structures", "cap": "The same drop in sales does very different damage",
+      "cols": [
+       { "h": "Mostly variable costs", "x": "Costs shrink when sales shrink", "tone": "a", "items": ["Distributors, staffing firms, general contractors", "Thin margin on every sale", "Profit falls roughly in step with sales", "Can survive a long slow period"] },
+       { "h": "Mostly fixed costs", "x": "Costs stay when sales leave", "tone": "d", "items": ["Hotels, plants with heavy equipment, clinics", "Wide margin on each extra sale", "Profit falls much faster than sales", "A short drop in volume can erase the year"] }
+      ] },
+    { "t": "calc", "title": "The same sales drop, two cost structures", "x": "Example: two companies that each earn $100,000 on $1,000,000 of sales",
+      "inputs": [
+       { "id": "sales", "label": "Sales", "v": 1000000, "fmt": "usd" },
+       { "id": "drop", "label": "Sales drop", "v": 0.15, "fmt": "pct0", "min": 0, "max": 0.4, "step": 0.01 },
+       { "id": "varA", "label": "Company A: variable costs as a share of sales", "v": 0.8, "fmt": "pct0" },
+       { "id": "fixA", "label": "Company A: fixed costs", "v": 100000, "fmt": "usd" },
+       { "id": "varB", "label": "Company B: variable costs as a share of sales", "v": 0.3, "fmt": "pct0" },
+       { "id": "fixB", "label": "Company B: fixed costs", "v": 600000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "label": "Profit before the drop, each company", "f": "sales * (1 - varA) - fixA", "fmt": "usd", "expect": 100000 },
+       { "id": "afterA", "label": "Company A profit after the drop", "f": "sales * (1 - drop) * (1 - varA) - fixA", "fmt": "usd", "expect": 70000 },
+       { "id": "afterB", "label": "Company B profit after the drop", "f": "sales * (1 - drop) * (1 - varB) - fixB", "fmt": "usd", "key": true, "expect": -5000,
+         "test": { "op": ">=", "v": 0, "pass": "Still profitable", "fail": "The drop in sales turned a profit into a loss" } }
+      ] },
+    { "t": "h", "x": "Cyclicality, competition and regulation" },
+    { "t": "viz", "kind": "matrix", "title": "The other three questions", "cap": "A borrower rarely sits in the same column on all three rows",
+      "xs": ["Ask", "Lower risk looks like", "Higher risk looks like"],
+      "ys": ["Cyclicality", "Competition", "Regulation"],
+      "cells": [
+       ["What did sales do in the last recession?", { "x": "Things people need: food, repairs, basic healthcare", "tone": "good" }, { "x": "Things people can put off: new buildings, travel, luxury goods", "tone": "warn" }],
+       ["Why does the customer pick this company?", { "x": "Hard to copy: location, licence, long contracts, know-how", "tone": "good" }, { "x": "Easy to enter, and the customer shops on price alone", "tone": "warn" }],
+       ["Who can change the rules or the payment?", { "x": "Few permits, private customers", "tone": "good" }, { "x": "A licence, a government payer or one rule the business depends on", "tone": "warn" }]
+      ] },
+    { "t": "h", "x": "NAICS codes" },
+    { "t": "p", "x": "To compare a borrower with its peers you need a label for its industry. The North American Industry Classification System (NAICS) gives every kind of business a six digit code. Each added digit narrows the group. Business tax returns ask for a business activity code that follows this system, and the bank records the code for every loan. Check it against what the company really does. Owners sometimes pick a code years ago and never update it." },
+    { "t": "viz", "kind": "anatomy", "doc": "NAICS code 322211", "sub": "Larkfield Packaging", "title": "Reading a NAICS code", "cap": "Benchmark data is sorted by the full code, so one wrong digit compares the borrower with the wrong peers",
+      "rows": [
+       { "line": "32", "label": "Manufacturing", "note": "The sector. Manufacturing runs from 31 to 33" },
+       { "line": "322", "label": "Paper manufacturing", "note": "The subsector" },
+       { "line": "3222", "label": "Converted paper products", "note": "Firms that turn paper into something else" },
+       { "line": "32221", "label": "Paperboard containers", "note": "Boxes, cartons and tubes" },
+       { "line": "322211", "label": "Corrugated and solid fiber boxes", "note": "The full code. Look up peers here", "hl": true }
+      ] },
+    { "t": "h", "x": "Where benchmark data comes from" },
+    { "t": "list", "items": [
+      "Peer statement studies: balance sheets, income statements and ratios pooled from thousands of bank borrowers, sorted by NAICS code and by company size, and shown as a middle value with an upper and lower quarter",
+      "Industry reports: written profiles of an industry's drivers, risks and outlook, bought by subscription",
+      "Trade associations and government statistics: volumes, prices and counts for one trade",
+      "The bank's own portfolio: how its other borrowers in the same trade have performed"
+     ] },
+    { "t": "p", "x": "This course does not quote benchmark figures, because they change every year and differ by size band. Look them up fresh for each file. Use the [[peer-comparison|comparison]] to raise questions, never to answer them." },
+    { "t": "callout", "kind": "watch", "h": "Three ways a benchmark misleads", "x": "The code is wrong or too broad. The size band is wrong, so a company with $9 million in sales is compared with ones ten times larger. Or the peers report differently: many small companies file on a tax basis and pay owners through wages, which moves profit around." },
+    { "t": "h", "x": "Writing the industry paragraph" },
+    { "t": "steps", "items": [
+      { "h": "Say what the company does and its code", "x": "One sentence a stranger would understand." },
+      { "h": "Name the demand driver and how cyclical it is", "x": "Tie it to the borrower's actual customers." },
+      { "h": "Describe the cost structure and the main cost risk", "x": "Say what moves margin and whether price increases can be passed on." },
+      { "h": "State where the borrower stands against peers", "x": "Two or three ratios, with the source and year of the data." },
+      { "h": "End with the industry risk that matters to this loan", "x": "And what in the structure answers it." }
+     ] },
+    { "t": "callout", "kind": "job", "h": "How it reads for the case", "x": "Larkfield makes corrugated boxes and custom packaging (NAICS 322211) for food processors and regional shippers. Demand follows the volume of goods shipped, and food packaging holds up better than most in a recession. The main raw material is paper, a commodity whose price swings, so margin depends on passing increases through. Gross margin rose from {{opco.fy2023.grossMargin|pct}} to {{opco.fy2025.grossMargin|pct}} in two years, which suggests it has. The plant is a fixed cost, so volume matters. The largest customer is {{collateral.aging.largestCustomerShare|pct0}} of receivables." }
+   ],
+   "terms": ["peer-comparison", "dscr", "gross-margin", "concentration", "credit-memo"],
+   "quiz": [
+    { "q": "A company has sales of $2,000,000, variable costs equal to 40% of sales and fixed costs of $1,000,000. Sales fall 10%. What is profit after the drop?", "choices": ["$180,000", "$80,000", "$200,000", "$120,000"], "answer": 1, "why": "Sales become $1,800,000. After variable costs of 40%, $1,080,000 is left, and fixed costs of $1,000,000 leave $80,000. The $180,000 answer assumes profit falls 10% like sales, which ignores the fixed costs." },
+    { "q": "A peer study shows the borrower collects its receivables more slowly than three quarters of its peers. What is the right first move?", "choices": ["Decline, because the borrower is below average", "Ignore it, because the borrower is profitable", "Confirm the code and size band fit, then ask about customers and payment terms"], "answer": 2, "why": "A benchmark raises a question. First make sure the peers are the right peers, then find the reason. Declining on one ratio treats the benchmark as an answer." },
+    { "q": "The tax return carries a code for packaging wholesalers. On the site visit you see the company making boxes on its own machines. Which peers do you use?", "choices": ["Box manufacturers, and note the mismatch in the file", "Packaging wholesalers, because the tax return controls", "Both, averaged"], "answer": 0, "why": "The comparison must match what the company does. A wholesaler carries no plant and earns a thinner margin, so its ratios would make a manufacturer look odd in every direction." },
+    { "q": "All else equal, which business is hurt most by a recession?", "choices": ["Sells a necessity and has mostly variable costs", "Sells a necessity and has mostly fixed costs", "Sells something customers can put off and has mostly fixed costs", "Sells something customers can put off and has mostly variable costs"], "answer": 2, "why": "Sales fall furthest when the purchase can wait, and profit falls fastest when costs do not shrink with sales. The last choice loses the same sales but can cut costs alongside them." }
+   ],
+   "practice": "Write the industry paragraph for Larkfield in six sentences, using the five questions, the case file and what you can reason out. Then list three ratios you would look up in a peer statement study for code {{opco.naics|text}} and say what each would tell you.",
+   "deeper": [
+    { "label": "Statement Studies", "url": "https://www.prosightfa.org/decision-support-solutions/statement-studies/", "x": "Industry ratio benchmarks sorted by NAICS code and company size" },
+    { "label": "IBISWorld industry reports", "url": "https://www.ibisworld.com/united-states/", "x": "Written industry profiles of the kind used for a memo's industry section" }
+   ]
+  },
+  {
+   "id": "m22-l2",
+   "big": "Makers, distributors and truckers all handle physical goods, so cash gets tied up in inventory, receivables and equipment. Margins are thin to moderate, and one lost customer or one cost spike can erase them.",
+   "blocks": [
+    { "t": "p", "x": "These three industries form one chain. A manufacturer turns materials into products, a distributor buys products in bulk and sells them in smaller lots, and a trucker carries them in between. All three need cash long before the customer pays. The differences are in where the cash sits and what can go wrong with it." },
+    { "t": "viz", "kind": "matrix", "title": "Three ways to make money on goods", "cap": "Read down a column to get the whole business in five lines",
+      "xs": ["Manufacturing", "Wholesale distribution", "Trucking"],
+      "ys": ["What drives sales", "Margins", "Cash cycle", "Where the money sits", "What goes wrong"],
+      "cells": [
+       ["Customers' own output and orders", "Volume through the warehouse and the breadth of product lines", "Freight volume and the rate per mile"],
+       ["Moderate gross margin, set by material cost and plant efficiency", "Thin gross margin, steady when cost changes pass through", "Thin: most of each dollar goes to drivers, fuel and trucks"],
+       ["Long: raw material, work in process, finished goods, then receivables", "Medium: stock on the shelf, then receivables", "Short: no inventory, but shippers and brokers pay slowly"],
+       ["Plant, machines and three kinds of inventory", "Inventory and receivables", "Tractors and trailers"],
+       ["A big customer leaves, material cost jumps, a machine goes down", "Stock goes stale, a supplier sells direct, a customer fails", "Fuel spikes, rates fall, drivers quit, one bad accident"]
+      ] },
+    { "t": "h", "x": "Manufacturing" },
+    { "t": "p", "x": "A manufacturer buys material, pays people and machines to change it, then waits to be paid. The [[cash-cycle|cash conversion cycle]] measures the wait. Larkfield holds inventory for {{opco.ytd2026.invDays|days}}, waits {{opco.ytd2026.arDays|days}} to collect, and takes {{opco.ytd2026.apDays|days}} to pay its suppliers." },
+    { "t": "viz", "kind": "formula", "title": "Larkfield's cash cycle at September 30, 2026", "cap": "Every day in this number is a day of sales the line of credit has to carry",
+      "parts": [
+       { "h": "Days inventory", "x": "Paper and boxes on the floor", "v": 56, "fmt": "days", "tone": "c" },
+       { "h": "Days receivable", "x": "Waiting for customers to pay", "v": 49, "fmt": "days", "op": "+", "tone": "a" },
+       { "h": "Days payable", "x": "Credit from suppliers", "v": 36, "fmt": "days", "op": "-", "tone": "d" }
+      ],
+      "result": { "h": "Cash cycle", "x": "Up from 60 days in FY2023", "v": 69, "fmt": "days" } },
+    { "t": "p", "x": "Inventory comes in three kinds, and they are not worth the same. Raw material can be sold to another plant. Work in process is worth almost nothing to anyone else. Finished goods made to one customer's design are only worth something to that customer." },
+    { "t": "viz", "kind": "segbar", "title": "Larkfield's inventory by kind", "fmt": "usd", "cap": "More than half is raw paper, the kind a buyer could use. The printed boxes fit one customer each",
+      "segs": [
+       { "label": "Raw materials", "v": 561511, "tone": "a" },
+       { "label": "Work in process", "v": 122511, "tone": "d" },
+       { "label": "Finished goods", "v": 336907, "tone": "c" }
+      ] },
+    { "t": "p", "x": "Then look at who buys. A plant runs on a few large accounts, and losing one leaves the fixed costs behind. [[concentration|Customer concentration]] is the first thing to ask a manufacturer about. The case file works out that a fall in revenue of {{opco.coverage.revenueDropToBreakeven|pct}} would take coverage after distributions down to 1.00x. Larkfield's largest customer is {{collateral.aging.largestCustomerShare|pct0}} of receivables." },
+    { "t": "viz", "kind": "bars", "title": "One customer against the cushion", "fmt": "pct", "cap": "If the largest customer is a similar share of sales, losing it is three times the drop the company can absorb at today's distributions",
+      "items": [
+       { "label": "Sales drop that takes coverage after distributions to 1.00x", "v": 0.0704, "tone": "n" },
+       { "label": "Largest customer's share of receivables", "v": 0.22, "tone": "d" }
+      ] },
+    { "t": "list", "items": [
+      "Who are the five largest customers, what share is each, and is there a contract?",
+      "When paper or resin prices rise, how fast and how fully do your prices follow?",
+      "How full is the plant, and what breaks first if orders rise?",
+      "How old are the main machines, and what will you spend on them in the next three years?"
+     ] },
+    { "t": "h", "x": "Wholesale distribution" },
+    { "t": "p", "x": "A distributor adds no value to the product itself. It earns a thin [[gross-margin|gross margin]] for holding stock close to the customer, breaking bulk and giving credit. Profit comes from volume and from turning inventory quickly. Because margin is thin, a small mistake is expensive: one large customer that does not pay can equal the profit on many months of sales. Growth is a second trap. Each new dollar of sales needs more inventory and more receivables first, so a growing distributor borrows more even while it earns more." },
+    { "t": "callout", "kind": "job", "h": "What an underwriter asks a distributor", "x": "How many times a year does inventory turn, and how much of it has not moved in six months? Which suppliers make up most of purchases, and can they sell direct to your customers? Do supplier rebates sit inside gross margin? Most distributors borrow on a [[line-of-credit|line of credit]] against a [[borrowing-base|borrowing base]], so the quality of receivables and inventory is the loan." },
+    { "t": "h", "x": "Trucking" },
+    { "t": "p", "x": "A trucking company sells miles. Revenue is loads times the rate per mile. Costs are drivers, fuel, the trucks themselves, insurance and repairs. The industry's own yardstick is the operating ratio: operating costs divided by revenue. A ratio of 94% leaves 6 cents of each dollar to pay interest and taxes and to replace trucks. Fuel is the cost that moves fastest. Carriers add a fuel surcharge to pass it on, but the surcharge often lags the pump price or covers only part of it." },
+    { "t": "calc", "title": "A fuel spike at a small carrier", "x": "Example: Tule River Freight, 20 trucks. Slide the surcharge to see how much protection it buys",
+      "inputs": [
+       { "id": "rev", "label": "Freight revenue", "v": 4000000, "fmt": "usd" },
+       { "id": "fuel", "label": "Fuel cost", "v": 900000, "fmt": "usd" },
+       { "id": "other", "label": "Drivers, trucks, insurance and other operating costs", "v": 2860000, "fmt": "usd" },
+       { "id": "rise", "label": "Rise in fuel price", "v": 0.2, "fmt": "pct0", "min": 0, "max": 0.5, "step": 0.01 },
+       { "id": "pass", "label": "Share of the rise recovered by a fuel surcharge", "v": 0, "fmt": "pct0", "min": 0, "max": 1, "step": 0.05 }
+      ],
+      "outs": [
+       { "label": "Operating ratio before", "f": "(fuel + other) / rev", "fmt": "pct", "expect": 0.94 },
+       { "id": "extra", "label": "Extra fuel cost", "f": "fuel * rise", "fmt": "usd", "expect": 180000 },
+       { "id": "rec", "label": "Recovered from customers", "f": "extra * pass", "fmt": "usd", "expect": 0 },
+       { "label": "Operating ratio after", "f": "(fuel + other + extra) / (rev + rec)", "fmt": "pct", "expect": 0.985 },
+       { "label": "Operating profit after", "f": "rev + rec - fuel - other - extra", "fmt": "usd", "key": true, "expect": 60000,
+         "test": { "op": ">=", "v": 100000, "pass": "Enough left to service truck loans in this example", "fail": "Little is left to pay for trucks and loans" } }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "The trucks are the collateral and the problem", "x": "Tractors wear out in a few years of hard use. Match each loan's [[term]] to the truck's [[useful-life|useful life]], and ask what the fleet's age means for repair costs and for the next round of buying. Used truck prices fall when freight is weak, which is when a lender would be selling. Also ask how much revenue comes through one broker or shipper, and read the insurance and safety record." },
+    { "t": "steps", "items": [
+      { "h": "Find where the cash sits", "x": "Inventory, receivables or equipment. That tells you which loan the business needs and what secures it." },
+      { "h": "Find the cost that moves", "x": "Material for a maker, purchase cost for a distributor, fuel and driver pay for a trucker. Ask how it is passed on." },
+      { "h": "Size the largest customer against the cushion", "x": "Compare its share with the sales drop the company can survive." },
+      { "h": "Compare with peers", "x": "Margin, the three turnover ratios and debt against equipment, from a peer study for the right code and size." }
+     ] }
+   ],
+   "terms": ["cash-cycle", "days-inventory", "days-receivable", "days-payable", "concentration", "gross-margin", "borrowing-base", "inventory", "useful-life"],
+   "quiz": [
+    { "q": "A manufacturer holds inventory for 70 days, collects receivables in 40 days and pays suppliers in 30 days. What is its cash cycle?", "choices": ["140 days", "60 days", "80 days"], "answer": 2, "why": "70 plus 40 less 30 is 80 days. Adding all three gives 140, which treats supplier credit as a use of cash when it is a source." },
+    { "q": "A distributor's sales grew 20%, profit grew too, and the line of credit is fully drawn. What is the most likely reason?", "choices": ["Growth tied up more cash in inventory and receivables than profit supplied", "The owners must be hiding losses", "The line was too small to begin with"], "answer": 0, "why": "Each new sale needs stock and credit to the customer before any cash returns. With thin margins, profit cannot fund that, so borrowing rises with sales. Nothing here suggests hidden losses." },
+    { "q": "A carrier has revenue of $5,000,000 and operating costs of $4,800,000. What is its operating ratio, and what does it mean?", "choices": ["104%, costs exceed revenue", "96%, four cents of each dollar are left for interest, taxes and new trucks", "4%, costs are a small share of revenue"], "answer": 1, "why": "Operating costs divided by revenue is 96%. The 4% figure is the margin left over, which is the other side of the same number. For this ratio, lower is better." },
+    { "q": "A box plant stops operating. Which part of its inventory is most likely to bring cash from an outside buyer?", "choices": ["Boxes printed with one customer's logo", "Half-finished work on the machines", "All three kinds equally", "Unprinted rolls of paper"], "answer": 3, "why": "Raw material is a commodity another plant can use. Printed boxes are only useful to one customer, who now has bargaining power, and work in process is scrap." }
+   ],
+   "practice": "From the case file, list Larkfield's days receivable, days inventory and days payable for FY2023, FY2024, FY2025 and September 2026, and work out the cash cycle for each. Which of the three moved most, and what two questions would you ask the owners about it?"
+  },
+  {
+   "id": "m22-l3",
+   "big": "A contractor's profit is an estimate until each job is finished. The work in progress schedule shows which jobs are making money, which are fading, and whether the cash in the bank belongs to the contractor or to unfinished work.",
+   "blocks": [
+    { "t": "p", "x": "A contractor sells a promise: to build a thing for a price agreed before the work starts. There is no inventory on a shelf. Revenue is booked as each job moves along, based on how much of the estimated cost has been spent. If the estimate is wrong, the profit already reported was never there. That is why contractor statements need a second document, the [[wip-schedule|work in progress schedule]], before they can be believed." },
+    { "t": "viz", "kind": "compare", "title": "Two kinds of contractor", "cap": "The general contractor carries the estimate risk. The trade contractor carries the payroll",
+      "cols": [
+       { "h": "General contractor", "x": "Wins the job from the owner and manages it", "tone": "b", "items": ["Hires trade contractors for most of the work", "Large revenue, thin fee", "Little equipment of its own", "Hurt by a bad bid or a trade contractor that fails mid job"] },
+       { "h": "Trade contractor", "x": "Does one part with its own crews", "tone": "c", "items": ["Electrical, plumbing, concrete, roofing", "Smaller revenue, wider margin", "Pays crews weekly, is paid a month or more later", "Paid only after the general contractor is paid"] }
+      ] },
+    { "t": "viz", "kind": "flow", "title": "How cash moves on a job", "cap": "Everyone waits on the party above, and the last slice waits until the very end",
+      "nodes": [
+       { "h": "Contractor bills for work done", "x": "Usually once a month", "tone": "n" },
+       { "h": "Owner approves and pays", "x": "Often 30 days or more later", "tone": "a" },
+       { "h": "Owner holds back a share", "x": "Retainage, kept until the job is finished", "tone": "d" },
+       { "h": "General contractor pays the trades", "x": "After its own payment arrives", "tone": "b" },
+       { "h": "Retainage is released", "x": "At completion, if nothing is in dispute", "tone": "a" }
+      ] },
+    { "t": "h", "x": "Backlog and bonding" },
+    { "t": "p", "x": "Backlog is signed work not yet earned. It is the contractor's order book. Too little means overhead with nothing to carry it. Too much, too fast, is worse: the company stretches its supervisors and its cash across more jobs than it can run. Compare backlog with a normal year's revenue and ask what margin was bid on it." },
+    { "t": "p", "x": "Public work and many large private jobs require a [[surety-bond|surety bond]]. A surety company promises the owner that the job will be finished and that workers and suppliers will be paid. The surety studies the contractor closely and sets a limit for one job and for all jobs together. Ask for those limits. A surety that is raising them is a second opinion in your favor, and one that is cutting them knows something." },
+    { "t": "callout", "kind": "watch", "h": "The surety may stand ahead of you", "x": "When a surety pays to finish a bonded job, it generally steps into the contractor's right to the money still owed on that job. That can put it ahead of the bank's lien on those receivables. Count bonded receivables with care and ask counsel how your state treats them." },
+    { "t": "h", "x": "Job profitability: the work in progress schedule" },
+    { "t": "viz", "kind": "anatomy", "doc": "Work in progress schedule", "sub": "Example: Harlan Mechanical, one job", "fmt": "usd", "title": "One line of a work in progress schedule", "cap": "Every figure below the estimate depends on the estimate being right",
+      "rows": [
+       { "label": "Contract price", "v": 2000000 },
+       { "label": "Estimated total cost", "v": 1800000, "note": "The contractor's own guess. Compare it with the estimate at the last statement date", "tone": "c" },
+       { "label": "Estimated gross profit", "v": 200000, "note": "Contract price less estimated cost" },
+       { "label": "Cost to date", "v": 900000 },
+       { "label": "Percent complete", "v": 0.5, "fmt": "pct0", "note": "Cost to date divided by estimated total cost" },
+       { "label": "Revenue earned", "v": 1000000, "note": "Percent complete times contract price. This is what the income statement shows" },
+       { "label": "Billed to date", "v": 1150000 },
+       { "label": "Overbilled", "v": 150000, "note": "Billed more than earned. A liability: the contractor owes this much work", "hl": true, "tone": "d" }
+      ] },
+    { "t": "calc", "title": "Change the estimate and watch the job", "x": "The same example job. Only the estimated total cost moves",
+      "inputs": [
+       { "id": "contract", "label": "Contract price", "v": 2000000, "fmt": "usd" },
+       { "id": "est", "label": "Estimated total cost", "v": 1800000, "fmt": "usd", "min": 1600000, "max": 2200000, "step": 10000, "hint": "Raise it to see profit fade" },
+       { "id": "cost", "label": "Cost to date", "v": 900000, "fmt": "usd" },
+       { "id": "billed", "label": "Billed to date", "v": 1150000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "pct", "label": "Percent complete", "f": "cost / est", "fmt": "pct", "expect": 0.5 },
+       { "id": "earned", "label": "Revenue earned", "f": "pct * contract", "fmt": "usd", "expect": 1000000 },
+       { "label": "Billed ahead of work (a negative means behind)", "f": "billed - earned", "fmt": "usd", "expect": 150000 },
+       { "label": "Work left to earn (backlog)", "f": "contract - earned", "fmt": "usd", "expect": 1000000 },
+       { "label": "Estimated gross profit", "f": "contract - est", "fmt": "usd", "key": true, "expect": 200000,
+         "test": { "op": ">", "v": 0, "pass": "The job still shows a profit", "fail": "The job is now a loss, and the whole loss is booked at once" } }
+      ] },
+    { "t": "h", "x": "Cash traps" },
+    { "t": "list", "items": [
+      "Overbilling that pays for other jobs: cash collected ahead on a new job is spent finishing an old one, and the new job starts in a hole",
+      "Underbilling that will never be billed: work done but not invoiced is often an unapproved change order or a loss nobody has admitted",
+      "Profit fade: a job's estimated profit shrinks from one statement to the next, which says the estimating is weak",
+      "Old retainage: money held back on jobs finished long ago usually means a dispute",
+      "A large cash balance with large overbillings: the cash is owed to future job costs and is not free"
+     ] },
+    { "t": "steps", "items": [
+      { "h": "Get the schedule with every statement", "x": "Year end and interim, covering jobs in progress and jobs completed during the year." },
+      { "h": "Tie it to the balance sheet", "x": "Total underbillings and overbillings on the schedule must equal the balance sheet lines." },
+      { "h": "Compare each job with its last report", "x": "Look for estimated profit that shrank and for jobs that sit at the same percent complete." },
+      { "h": "Net the overbillings against cash", "x": "What is left is the cash the contractor could really use." }
+     ] }
+   ],
+   "terms": ["wip-schedule", "surety-bond", "retainage", "gross-profit", "accounts-receivable", "early-warning"],
+   "quiz": [
+    { "q": "A job has a contract price of $1,000,000 and an estimated total cost of $800,000. Cost to date is $200,000 and $300,000 has been billed. Where does the job stand?", "choices": ["Underbilled by $50,000", "Overbilled by $100,000", "Overbilled by $50,000"], "answer": 2, "why": "The job is 25% complete ($200,000 of $800,000), so $250,000 is earned. Billing of $300,000 is $50,000 ahead. The $100,000 answer compares billing with cost and leaves out the profit earned so far." },
+    { "q": "A contractor shows a large cash balance, large overbillings on jobs that have barely started, and little equity. How should you read the cash?", "choices": ["Most of it is owed to future job costs, so it is not free liquidity", "It shows strong liquidity", "It should be paid out to the owners"], "answer": 0, "why": "Overbillings are a liability. The cash arrived ahead of the work and will be spent doing it. Counting it as liquidity counts money that already has a job." },
+    { "q": "Last year's schedule showed a job with estimated gross profit of 15% of the contract. The job is now finished at 4%. What does this tell you?", "choices": ["Nothing, since the job still made money", "The estimates behind the open jobs deserve less trust", "The contractor overbilled the owner"], "answer": 1, "why": "This is profit fade. One job can have a bad story, but fade is evidence about how the company estimates and manages work, and the same people estimated every job still open." },
+    { "q": "The borrower's surety has just cut its bonding limit. What do you do with that?", "choices": ["Treat it as the surety's business only", "Ask why, because the surety sees job detail sooner and more often than the bank", "Raise the line of credit to make up for it"], "answer": 1, "why": "A surety underwrites the same contractor with more frequent job reports. A cut is an [[early-warning|early warning]]. Lending more to replace bonding capacity adds exposure exactly where another expert reduced it." }
+   ],
+   "practice": "Take the example job and rework it by hand with an estimated total cost of $1,950,000 in place of $1,800,000. Find percent complete, revenue earned, the amount overbilled or underbilled and estimated gross profit. Write one sentence on what changed and why a banker cares."
+  },
+  {
+   "id": "m22-l4",
+   "big": "Service businesses sell hours, seats, rooms and visits. Little can be repossessed, so the loan rests on cash flow, and each trade has one number that tells you fastest whether the cash is there.",
+   "blocks": [
+    { "t": "p", "x": "A restaurant, a hotel, a medical practice and an engineering firm look nothing alike, but they share one thing a lender feels at once. What they sell cannot be stored. An empty table tonight, an empty room, an unbilled hour: each is gone for good. So the question is how full the business runs and what each unit of capacity brings in." },
+    { "t": "viz", "kind": "matrix", "title": "Four businesses that serve people", "cap": "The top row is the first number to ask for in each trade",
+      "xs": ["Restaurants", "Hotels", "Healthcare practices", "Professional firms"],
+      "ys": ["Number to watch", "What drives sales", "Cost structure", "What goes wrong", "Collateral"],
+      "cells": [
+       ["Prime cost: food, drink and labor against sales", "Revenue per available room", "Payer mix and days to collect", "Revenue per partner"],
+       ["Location, traffic, repeat guests", "Travel, local events, the brand, new hotels nearby", "Patient visits, providers on staff, what insurers pay", "Billable hours and client relationships"],
+       ["Mostly variable, plus a fixed lease", "Mostly fixed: the building costs the same full or empty", "Mostly people, with fixed rent and equipment", "Almost all people"],
+       ["Costs creep, tastes move, the lease resets", "A recession, a new competitor, a required renovation", "A payer cuts rates, a provider leaves, a billing audit", "A partner leaves with clients, or one client dominates"],
+       ["Used kitchen equipment and a lease", "The hotel, a building with one use", "Receivables from insurers, some equipment", "Receivables and little else"]
+      ] },
+    { "t": "h", "x": "Restaurants" },
+    { "t": "p", "x": "A restaurant has two costs it controls every day: what goes on the plate and who is on the clock. Added together they are called prime cost. Everything else, mainly rent, has to fit in what is left. Operators watch prime cost weekly, and so should the lender. Compare it with peers of the same format, because a counter service shop and a full service dining room run on very different numbers." },
+    { "t": "viz", "kind": "formula", "title": "Prime cost", "cap": "Example: on sales of $1,500,000 this takes 66 cents of each dollar, leaving 34 cents for rent, everything else, debt and the owner",
+      "parts": [
+       { "h": "Food and drink cost", "x": "What was bought and used", "v": 480000, "fmt": "usd", "tone": "c" },
+       { "h": "Labor", "x": "Wages, payroll taxes and benefits", "v": 510000, "fmt": "usd", "op": "+", "tone": "b" }
+      ],
+      "result": { "h": "Prime cost", "x": "Tracked as a share of sales", "v": 990000, "fmt": "usd" } },
+    { "t": "p", "x": "Restaurants fail often, and when one does there is little to sell: used equipment and improvements that belong to the landlord. Lenders lean on the owner's record in the trade, on cash put in by the owner, on the lease term matching the loan term, and on [[guaranty|guaranties]]. A second location is a new risk, since the first one's results do not travel with the name." },
+    { "t": "h", "x": "Hotels" },
+    { "t": "p", "x": "A hotel sells room nights. Two numbers set revenue: occupancy, the share of rooms sold, and the average daily rate. Multiply them and you get [[revpar|revenue per available room]], the one figure that lets you compare a hotel with last year and with its competitors. Most hotel costs are fixed, so a few points of occupancy move profit a great deal. Find the occupancy at which the hotel only just pays its bills." },
+    { "t": "calc", "title": "How far can occupancy fall?", "x": "Example: an 80 room roadside hotel. Fixed costs include debt service",
+      "inputs": [
+       { "id": "rooms", "label": "Rooms", "v": 80, "fmt": "num" },
+       { "id": "occ", "label": "Occupancy", "v": 0.68, "fmt": "pct0", "min": 0.3, "max": 0.95, "step": 0.01 },
+       { "id": "adr", "label": "Average daily rate", "v": 125, "fmt": "usd", "min": 60, "max": 250, "step": 5 },
+       { "id": "varCost", "label": "Cost to service one occupied room", "v": 30, "fmt": "usd" },
+       { "id": "fixed", "label": "Fixed costs for the year, with debt service", "v": 1500000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "label": "Revenue per available room", "f": "occ * adr", "fmt": "usd2", "expect": 85 },
+       { "label": "Room revenue for the year", "f": "rooms * 365 * occ * adr", "fmt": "usd", "expect": 2482000 },
+       { "label": "Cash left after all costs", "f": "rooms * 365 * occ * (adr - varCost) - fixed", "fmt": "usd", "key": true, "expect": 386320,
+         "test": { "op": ">=", "v": 0, "pass": "Covers its costs and its loan", "fail": "Does not cover its costs and its loan" } },
+       { "label": "Occupancy where cash left is zero", "f": "fixed / (rooms * 365 * (adr - varCost))", "fmt": "pct", "expect": 0.5407 }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "The brand has a say", "x": "Most hotels carry a franchise flag. The brand can require a renovation, called a property improvement plan, on a schedule the owner does not control, and the franchise agreement has its own end date. Check that the agreement outlasts the loan and that the cost of the next renovation is in the projections." },
+    { "t": "h", "x": "Healthcare practices" },
+    { "t": "p", "x": "A practice bills one price and collects another. Each insurer pays its own contracted rate, and government programs generally pay less than private insurance. So the mix of who pays, the payer mix, matters as much as how many patients come in. Gross charges are not revenue. Underwrite on cash collected." },
+    { "t": "viz", "kind": "segbar", "title": "Payer mix at a family practice", "fmt": "pct0", "cap": "Example: Cedar Fork Family Medicine. If the lowest paying slice grows, charges can rise while cash falls",
+      "segs": [
+       { "label": "Medicare", "v": 0.4, "tone": "b" },
+       { "label": "Private insurance", "v": 0.35, "tone": "a" },
+       { "label": "Medicaid", "v": 0.15, "tone": "c" },
+       { "label": "Patients paying themselves", "v": 0.1, "tone": "d" }
+      ] },
+    { "t": "p", "x": "Ask for the [[aging|receivables aging]] by payer. Claims that insurers have not paid after a few months are often denied claims. Ask how many providers produce the revenue, since a practice built on one doctor stops when that doctor does. And ask about licences, billing audits and any money a payer has asked to be paid back. Regulation here is a credit risk." },
+    { "t": "h", "x": "Professional firms" },
+    { "t": "p", "x": "Law, accounting, architecture and engineering firms own almost nothing. Their assets are people and client relationships, and both can walk out. The firm's revenue often rests on a few partners. Its statements can mislead in two ways. Partners take profit as draws, so reported profit depends on how they pay themselves. And work done but not yet billed sits beside receivables and needs its own aging." },
+    { "t": "list", "items": [
+      "How much of revenue does each partner bring in, and how old is each one?",
+      "What does the partnership agreement owe a partner who retires or leaves?",
+      "How much revenue comes from the largest three clients?",
+      "How old is unbilled work, and how much of last year's was written off?"
+     ] },
+    { "t": "callout", "kind": "key", "h": "The common thread", "x": "In all four trades the assets go home at night or belong to the landlord. Cash flow, the people and their guaranties carry the loan. Size the loan to proven cash flow, keep terms short, and treat whatever collateral there is as a bonus." }
+   ],
+   "terms": ["revpar", "breakeven", "guaranty", "aging", "accounts-receivable", "concentration", "peer-comparison", "collateral"],
+   "quiz": [
+    { "q": "A hotel has 100 rooms, occupancy of 70% and an average daily rate of $120. What is revenue per available room?", "choices": ["$120.00", "$84.00", "$171.43"], "answer": 1, "why": "Occupancy times rate: 0.70 times $120 is $84. The $171.43 answer divides the rate by occupancy, which would make an emptier hotel look better." },
+    { "q": "A restaurant has sales of $2,000,000, food and drink cost of $640,000, labor of $700,000 and rent of $200,000. How much of each sales dollar is left after prime cost and rent?", "choices": ["67 cents", "33 cents", "10 cents", "23 cents"], "answer": 3, "why": "Prime cost is $1,340,000, or 67 cents of each dollar. Rent takes another 10 cents. That leaves 23 cents for every other cost, loan payments and the owner. The 33 cent answer stops before rent." },
+    { "q": "A clinic's gross charges rose 15% while cash collected stayed flat, and the Medicaid share of visits grew. What happened?", "choices": ["More of the work is paid at lower rates, so charges overstate revenue", "The clinic became more profitable", "Collections staff must be stealing"], "answer": 0, "why": "Charges are list prices. A shift toward a payer with lower rates raises charges without raising cash. Theft is possible in any business, but the payer mix already explains the gap." },
+    { "q": "A four partner engineering firm wants a line of credit. One partner, aged 64, brings in 60% of revenue. What matters most?", "choices": ["Taking a lien on the office furniture", "Lengthening the term so payments are smaller", "How clients would be kept if that partner left, and insurance on that partner"], "answer": 2, "why": "The firm's earning power sits in one person near retirement. Furniture will not repay a line, and a longer term stretches the bank's exposure across the very years the risk arrives." }
+   ],
+   "practice": "Pick a restaurant, hotel or clinic you know. Write notes on it under the five questions from lesson 1, name the one number you would ask for first, and list three documents that would let you check that number."
+  },
+  {
+   "id": "m22-l5",
+   "big": "Stores, dealerships and franchises buy goods or a brand and resell to the public. Watch whether existing locations are growing, how fast inventory turns into cash, and how much of each sales dollar the landlord and the franchisor take first.",
+   "blocks": [
+    { "t": "p", "x": "Selling to the public looks simple: buy, mark up, sell. The hard parts are hidden. A store commits to a lease for years and to inventory for a season before it knows what customers want. A car dealer holds millions of dollars of vehicles it does not own outright. A franchisee pays for a brand whose health it does not control." },
+    { "t": "viz", "kind": "matrix", "title": "Three ways to sell to the public", "cap": "Fixed burden is the row to read twice. It is what remains when sales slip",
+      "xs": ["Retail stores", "Auto dealers", "Franchised units"],
+      "ys": ["What drives sales", "Margins", "Inventory", "Fixed burden", "What goes wrong"],
+      "cells": [
+       ["Foot traffic, season, taste, price against online sellers", "Car demand, interest rates, the brand's current models", "The brand's pull plus the local site"],
+       ["Moderate gross margin, eaten by markdowns", "Thin on new cars. Service, parts and finance carry the profit", "Set by the format, less royalty and ad fund off the top"],
+       ["Bought months ahead of the season", "Each car financed one at a time on a floor plan", "Usually light: food or supplies"],
+       ["Store leases", "A large facility the manufacturer can require to be upgraded", "Lease, royalty and required remodels"],
+       ["A bad buying season, a dying location, too many stores", "Cars sold but the lender not repaid, a brand out of favor", "The franchisor weakens, or new units take sales from old ones"]
+      ] },
+    { "t": "h", "x": "Retail" },
+    { "t": "p", "x": "A chain can grow total sales just by opening stores. Same-store sales strips that out. It compares only the stores that were open in both periods, so it tells you whether the existing business is gaining or losing customers." },
+    { "t": "calc", "title": "Total sales against same-store sales", "x": "Example: Marrow Creek Outfitters, which went from 10 stores to 12",
+      "inputs": [
+       { "id": "last", "label": "Sales last year, 10 stores", "v": 5000000, "fmt": "usd" },
+       { "id": "now", "label": "Sales this year, 12 stores", "v": 5600000, "fmt": "usd" },
+       { "id": "fresh", "label": "Sales from the 2 new stores", "v": 900000, "fmt": "usd", "min": 0, "max": 1500000, "step": 50000 }
+      ],
+      "outs": [
+       { "label": "Growth in total sales", "f": "now / last - 1", "fmt": "pct", "expect": 0.12 },
+       { "id": "same", "label": "This year's sales at the 10 older stores", "f": "now - fresh", "fmt": "usd", "expect": 4700000 },
+       { "label": "Same-store sales growth", "f": "same / last - 1", "fmt": "pct", "key": true, "expect": -0.06,
+         "test": { "op": ">=", "v": 0, "pass": "The existing stores grew", "fail": "The existing stores shrank while total sales rose" } }
+      ] },
+    { "t": "p", "x": "Next, inventory. Retail goods lose value on the shelf: seasons end and styles change. Inventory turns, [[cogs|cost of goods sold]] divided by average [[inventory]], says how many times a year the stock is sold and replaced. Slow turns mean markdowns ahead. Ask for inventory by age, and ask how much of last season's goods are still in the count." },
+    { "t": "viz", "kind": "formula", "title": "Inventory turns", "cap": "Example: four turns a year means goods sit about 91 days before they sell",
+      "parts": [
+       { "h": "Cost of goods sold", "x": "For the year", "v": 2400000, "fmt": "usd", "tone": "c" },
+       { "h": "Average inventory", "x": "At cost", "v": 600000, "fmt": "usd", "op": "÷", "tone": "b" }
+      ],
+      "result": { "h": "Turns", "x": "Times a year the stock is sold and replaced", "v": 4, "fmt": "x1" } },
+    { "t": "callout", "kind": "rule", "h": "Count the lease as debt", "x": "Rent comes due whether or not customers do. Divide rent by sales to see the lease burden, compare it with peers, and read each lease for its end date and renewal rent. A retailer with no bank debt and ten long leases is heavily obligated. The [[fccr|fixed charge coverage ratio]] exists for this: it adds rent to debt service on the bottom." },
+    { "t": "h", "x": "Auto dealers" },
+    { "t": "p", "x": "A dealership is several businesses under one roof: new cars, used cars, finance and insurance products, and the service and parts departments. New cars bring customers in at a thin margin. Service and parts are steadier, and strong dealers cover most of their overhead from them. The cars on the lot are financed on a floor plan, a line of credit where each vehicle has its own loan." },
+    { "t": "viz", "kind": "flow", "title": "One car on a floor plan", "cap": "The lender's collateral drives away at step three. Everything depends on step four",
+      "nodes": [
+       { "h": "Car is shipped", "x": "The floor plan lender pays the manufacturer", "tone": "d" },
+       { "h": "Car sits on the lot", "x": "Dealer pays interest. Stay too long and principal payments begin", "tone": "c" },
+       { "h": "Car is sold", "x": "The buyer or the buyer's lender pays the dealer", "tone": "a" },
+       { "h": "Dealer repays that car's loan", "x": "Within a few days, as the floor plan agreement requires", "tone": "a" }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Sold out of trust", "x": "A dealer short of cash can sell a car and use the money for payroll, leaving the car's loan unpaid. This is called selling out of trust, and it is the classic way a dealership fails. Floor plan lenders send people to count cars against the list, often without notice. If you lend to a dealer in any form, ask for the latest audit results." },
+    { "t": "h", "x": "Franchises" },
+    { "t": "p", "x": "A franchisee rents a brand and a system. In return it pays a royalty and an advertising fee as a share of sales, before any profit, and agrees to remodel when told. The lender underwrites two things: this operator at this site, and the franchisor. The franchisor's [[franchise-disclosure|Franchise Disclosure Document]] is the best single source on the second." },
+    { "t": "viz", "kind": "anatomy", "doc": "Franchise Disclosure Document", "sub": "The items a lender reads first", "title": "Where to look in a Franchise Disclosure Document", "cap": "Item 20 is the one franchisors cannot dress up: it counts units that closed",
+      "rows": [
+       { "line": "Items 3, 4", "label": "Litigation and bankruptcy", "note": "Is the franchisor being sued by its own franchisees?" },
+       { "line": "Items 5, 6", "label": "Initial fees and other fees", "note": "Royalty, advertising fund and other charges taken from sales" },
+       { "line": "Item 7", "label": "Estimated initial investment", "note": "Check the borrower's project budget against this range" },
+       { "line": "Item 19", "label": "Financial performance representations", "note": "Optional. Read what is included and which units were left out" },
+       { "line": "Item 20", "label": "Outlets and franchisee information", "note": "Units opened, closed and transferred over three years, with franchisee contacts", "hl": true },
+       { "line": "Item 21", "label": "Financial statements", "note": "The franchisor's own audited statements" }
+      ] },
+    { "t": "steps", "items": [
+      { "h": "Get results by location", "x": "For any borrower with more than one store or unit. A strong site can hide a failing one in the total." },
+      { "h": "Compare existing locations with last year", "x": "Total growth that comes only from new openings is bought with new leases and new debt." },
+      { "h": "Age the inventory", "x": "Old goods and old cars are worth less than the balance sheet says." },
+      { "h": "Add up what is owed before profit", "x": "Rent, royalty, advertising fund and floor plan interest, each as a share of sales." }
+     ] }
+   ],
+   "terms": ["franchise-disclosure", "inventory", "cogs", "days-inventory", "fccr", "gross-margin", "line-of-credit"],
+   "quiz": [
+    { "q": "A store has cost of goods sold of $3,000,000 and average inventory of $750,000. How fast does its inventory turn?", "choices": ["4 turns a year, about 91 days on the shelf", "0.25 turns a year, about 4 days on the shelf", "4 turns a year, about 4 days on the shelf"], "answer": 0, "why": "$3,000,000 divided by $750,000 is 4 turns. A year of 365 days divided by 4 turns is about 91 days. The other answers flip the division or confuse turns with days." },
+    { "q": "A chain opened three stores and total sales rose 10%. Same-store sales fell 5%. What does that tell you?", "choices": ["The chain is healthy, since sales rose", "The new stores are failing", "The older stores are losing ground, and growth is coming only from new leases"], "answer": 2, "why": "Same-store sales isolates the existing business, and it shrank. The new stores supplied all the growth, and each came with a new lease. Nothing here says the new stores themselves are failing." },
+    { "q": "A floor plan audit finds six cars on the lender's list missing from the lot. Dealer records show they were sold three weeks ago and their loans are unpaid. What is this?", "choices": ["A normal timing difference", "Sales out of trust: the collateral is gone and the cash went elsewhere", "An inventory counting error"], "answer": 1, "why": "Each car's loan is due within days of its sale. Three weeks unpaid means sale proceeds were used for something else. It is the most serious finding a floor plan audit can produce." },
+    { "q": "A franchisor's Item 19 shows strong average unit sales. Item 20 shows many units closed or changed hands in three years. Which do you weigh more?", "choices": ["Item 19, since it is about money", "Neither, since both come from the franchisor", "Item 20, since closures are counted facts and an average can leave out the failures"], "answer": 2, "why": "An average of surviving units says nothing about the ones that closed. Item 20 counts them, and it lists franchisees you can call. Both items are required disclosures, so they are evidence." }
+   ],
+   "practice": "Find a Franchise Disclosure Document for any brand. Several states post them in a public database. Locate Items 7, 19 and 20. Write down the initial investment range, what Item 19 includes and leaves out, and how many units opened and how many closed or transferred in the last three years."
+  },
+  {
+   "id": "m22-l6",
+   "big": "Rental property is an industry too. Rents rise when demand outruns supply and fall when builders catch up, and values move again on top of that when the cap rate changes.",
+   "blocks": [
+    { "t": "p", "x": "So far a building has been collateral. For [[investor-real-estate|investor real estate]] it is the business. Tenants' rent is the [[primary-repayment|primary source of repayment]], and each kind of property behaves like its own industry with its own customers, competitors and cycle. Apply the same five questions. Demand is who rents and why. Competition is every similar building nearby, including the ones not built yet." },
+    { "t": "viz", "kind": "cycle", "title": "The property cycle", "center": "Supply chases demand", "cap": "Building takes years, so new space keeps arriving after demand has turned",
+      "nodes": [
+       { "h": "Recovery", "x": "Vacancy falls, little new building" },
+       { "h": "Expansion", "x": "Rents rise, builders start projects" },
+       { "h": "Oversupply", "x": "New space opens faster than demand" },
+       { "h": "Downturn", "x": "Vacancy up, rents and values fall" }
+      ] },
+    { "t": "h", "x": "Supply" },
+    { "t": "p", "x": "Supply arrives in lumps. A developer decides to build when rents are high, and the building opens two or three years later into whatever market exists then. So look past today's [[vacancy]] to what is coming: units under construction and units with permits in the same submarket, compared with what already exists. Ask how hard it is to build there. Scarce land and slow approvals protect existing owners. Open land and quick permits do the opposite." },
+    { "t": "viz", "kind": "matrix", "title": "Property types as industries", "cap": "The shorter the lease, the faster good and bad news reaches the income",
+      "xs": ["Multifamily", "Self-storage", "Other rental property"],
+      "ys": ["Lease length", "Demand comes from", "Supply risk", "What goes wrong"],
+      "cells": [
+       ["About a year, so rents reset every year", "Month to month, so rents reset at once, up or down", "Several years: office, retail and industrial leases turn over slowly"],
+       ["Jobs, new households, the cost of buying a home", "People moving or downsizing and small businesses, all within a few miles", "The tenants' own industries"],
+       ["Large projects that take years and open all at once", "Cheap and quick to build, so competitors appear fast", "Differs by type and by market"],
+       ["New buildings offer free rent, costs outrun rents, rent rules change", "A new facility opens nearby and starts a price war", "A large tenant leaves and the space needs a costly refit"]
+      ] },
+    { "t": "h", "x": "Rent growth" },
+    { "t": "p", "x": "Every seller's package and many appraisals assume rents will rise. Sometimes they do. But the loan is repaid from rent that tenants pay today. Underwrite on rent in place, from the [[rent-roll|rent roll]] and from collections over the last twelve months. Look for free months and other concessions that make the stated rent higher than the cash. Then check expenses. Insurance and property taxes can rise faster than rents, and they come out first." },
+    { "t": "callout", "kind": "rule", "h": "Lend on today's rent", "x": "Treat projected rent growth as upside for the owner. If the loan only works when rents rise, the borrower is asking the bank to take an investor's risk for a lender's return." },
+    { "t": "h", "x": "Cap rate cycles" },
+    { "t": "p", "x": "Value is [[noi|net operating income]] divided by the [[cap-rate|cap rate]], the return buyers demand. Cap rates move with interest rates and with how eager investors are. When the cap rate rises, value falls even if every tenant keeps paying. The case building shows the effect. Its underwritten income is {{propco.underwritten.noi|usd}}, and at the case cap rate of {{propco.property.capRate|pct2}} that supports {{propco.underwritten.valueAtCap|usd}}." },
+    { "t": "viz", "kind": "bars", "title": "The Larkfield building at three cap rates", "fmt": "usd", "cap": "Same rent, same building. One point of cap rate moves value by more than $300,000 either way",
+      "ref": { "v": 1600000, "label": "Loan requested" },
+      "items": [
+       { "label": "Cap rate one point lower", "v": 3065632, "note": "6.25%", "tone": "a" },
+       { "label": "Cap rate in the case", "v": 2642786, "note": "7.25%", "tone": "b" },
+       { "label": "Cap rate one point higher", "v": 2322448, "note": "8.25%", "tone": "d" }
+      ] },
+    { "t": "calc", "title": "A cap rate move at maturity", "x": "Example: a 24 unit apartment building. Income and loan are held flat to isolate the cap rate",
+      "inputs": [
+       { "id": "noi", "label": "Net operating income", "v": 180000, "fmt": "usd" },
+       { "id": "cap1", "label": "Cap rate at closing", "v": 0.06, "fmt": "pct2", "min": 0.04, "max": 0.1, "step": 0.0025 },
+       { "id": "cap2", "label": "Cap rate at maturity", "v": 0.07, "fmt": "pct2", "min": 0.04, "max": 0.1, "step": 0.0025 },
+       { "id": "loan", "label": "Loan balance", "v": 2100000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "v1", "label": "Value at closing", "f": "noi / cap1", "fmt": "usd", "expect": 3000000 },
+       { "label": "Loan to value at closing", "f": "loan / v1", "fmt": "pct", "expect": 0.7 },
+       { "id": "v2", "label": "Value at maturity", "f": "noi / cap2", "fmt": "usd", "expect": 2571429 },
+       { "label": "Change in value", "f": "v2 / v1 - 1", "fmt": "pct", "expect": -0.1429 },
+       { "label": "Loan to value at maturity", "f": "loan / v2", "fmt": "pct", "key": true, "expect": 0.8167,
+         "test": { "op": "<=", "v": 0.75, "pass": "Within a 75% policy limit", "fail": "Above a 75% policy limit with the same rent and the same loan" } }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "The balloon meets the cycle", "x": "Most property loans end in a [[balloon|balloon payment]] that has to be refinanced. The new lender will use the cap rate and the interest rate of that day. As of December 2026 short-term rates are rising again. Test every property loan at a higher cap rate and a higher rate, and see what [[ltv|loan to value]] and coverage look like then." },
+    { "t": "steps", "items": [
+      { "h": "Define the submarket", "x": "The few miles or the few blocks where tenants would look for a substitute." },
+      { "h": "Count what is coming", "x": "Projects under construction and permitted, against existing stock and recent rates of lease-up." },
+      { "h": "Underwrite rent in place", "x": "Rent roll and twelve months of collections, with concessions taken out." },
+      { "h": "Stress the exit", "x": "Value the property at a higher cap rate and size the refinance at a higher rate." }
+     ] }
+   ],
+   "terms": ["investor-real-estate", "multifamily", "cap-rate", "noi", "vacancy", "rent-roll", "ltv", "balloon", "primary-repayment"],
+   "quiz": [
+    { "q": "A property earns net operating income of $240,000. The cap rate buyers demand moves from 6% to 8%. What happens to value?", "choices": ["It falls 2%", "It falls 25%", "It falls 33%"], "answer": 1, "why": "Value goes from $4,000,000 to $3,000,000, a fall of 25%. The 2% answer subtracts the cap rates. The 33% answer measures the rise in the cap rate, which is a different thing from the fall in value." },
+    { "q": "A new competitor opens nearby. Which property shows the effect in its income first?", "choices": ["A self-storage facility on month to month leases", "An office building on seven year leases", "Both at the same time"], "answer": 0, "why": "Month to month tenants can leave or demand a lower rent at once. Long leases delay the damage until each lease ends, which also means the office owner's trouble is only postponed." },
+    { "q": "An appraisal assumes rents rise 5% a year. Local records show a large number of new units under construction. How do you underwrite?", "choices": ["Use the appraisal's rents, since the appraiser is independent", "Decline every loan in that market", "Use rent in place, then test flat and lower rents against the new supply"], "answer": 2, "why": "The appraiser's forecast is one view. Repayment comes from rent collected today, and new supply is the main reason rents stall. Declining the whole market skips the analysis." },
+    { "q": "The Larkfield building has one tenant, the owners' own packaging company. Which industry do you study to judge the rent?", "choices": ["Industrial real estate only", "Box manufacturing, since the rent is paid from that business", "None, because the lease runs through 2035"], "answer": 1, "why": "The tenant is an [[affiliate]]. The rent is only as reliable as Larkfield Packaging's cash flow, whatever the lease says. The industrial property market matters second, for what the building would bring with a new tenant." }
+   ],
+   "practice": "For the case building, work out value from the underwritten net operating income of {{propco.underwritten.noi|usd}} at cap rates of 6.75%, 7.25% and 7.75%, and the loan to value at each on the {{request.cre.amount|usd}} loan. Then say which matters more for this loan, the cap rate or the health of Larkfield Packaging, and why."
+  }
+ ]
+}

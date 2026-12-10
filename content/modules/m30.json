@@ -1,0 +1,489 @@
+{
+ "id": "m30",
+ "viz": { "kind": "flow", "title": "The road a problem loan travels", "cap": "Most problem loans leave the road at the second or third stage. The later stages cost the most",
+  "nodes": [
+   { "h": "Recognize", "x": "Downgrade honestly and write an action plan" },
+   { "h": "Choose a road", "x": "Change the loan and keep the borrower, or exit" },
+   { "h": "Account for it", "x": "Nonaccrual, charge-off, disclosure" },
+   { "h": "Enforce", "x": "Foreclosure, receivership, sale of business assets" },
+   { "h": "Bankruptcy", "x": "What changes if the borrower files" },
+   { "h": "Learn", "x": "What the first underwriting missed" }
+  ] },
+ "lessons": [
+  {
+   "id": "m30-l1",
+   "big": "A problem loan is one where repayment as agreed is in doubt. The bank's response is orderly: downgrade it honestly, write an action plan, move it to people who do this full time, and aim to recover the most money.",
+   "blocks": [
+    { "t": "p", "x": "This module follows one invented borrower. Tollgate Cabinet Works builds cabinets for homebuilders. It owes the bank $1,300,000: a $900,000 loan on its shop and a $400,000 line of credit. A year ago it earned $330,000 of cash against $132,117 of yearly payments. Then its largest customer, 35% of sales, stopped ordering." },
+    { "t": "viz", "kind": "tiles", "title": "Tollgate Cabinet Works, a year ago and now", "cap": "Example. Payments did not change. The cash to make them did",
+      "items": [
+       { "v": 4200000, "fmt": "usdm", "label": "Sales a year ago", "tone": "n" },
+       { "v": 2900000, "fmt": "usdm", "label": "Sales now", "note": "Down 31%", "tone": "bad" },
+       { "v": 2.5, "fmt": "x", "label": "Coverage a year ago", "note": "$330,000 over $132,117", "tone": "n" },
+       { "v": 0.79, "fmt": "x", "label": "Coverage now", "note": "$105,000 over $132,117", "tone": "bad" }
+      ] },
+    { "t": "h", "x": "Downgrade" },
+    { "t": "p", "x": "The first act is to tell the truth about the [[risk-rating|risk rating]]. Regulators define the weak grades in words every bank uses. Special mention loans are called [[criticized]]. Substandard, doubtful and loss are called [[classified]]." },
+    { "t": "viz", "kind": "stack", "title": "The rating ladder", "top": "Stronger", "bottom": "Weaker", "cap": "Many banks add a watch grade inside pass. The four grades below pass are set by regulators",
+      "layers": [
+       { "h": "Pass", "x": "Repayment expected as agreed", "tone": "good" },
+       { "h": "Watch", "x": "A bank's own early flag. Still a pass, looked at more often", "tone": "n" },
+       { "h": "Special mention", "x": "Potential weaknesses that deserve management's close attention", "tone": "warn" },
+       { "h": "Substandard", "x": "A well-defined weakness puts repayment in jeopardy. Some loss is a distinct possibility", "tone": "d" },
+       { "h": "Doubtful", "x": "Substandard, and collection in full is highly questionable and improbable", "tone": "d" },
+       { "h": "Loss", "x": "Uncollectible. Not worth carrying as an asset", "tone": "bad" }
+      ] },
+    { "t": "p", "x": "Read the definitions against Tollgate. Its cash no longer covers its payments, and nothing in hand replaces the lost customer. That is a well-defined weakness, so the loan is [[substandard]], not [[special-mention|special mention]]. The value of the shop does not change the answer. Ratings start from the borrower's ability to pay. Collateral affects how much could be lost, and it is weighed after." },
+    { "t": "callout", "kind": "law", "h": "The words regulators use", "x": "A special mention asset 'has potential weaknesses that deserve management's close attention.' Substandard loans 'must have a well-defined weakness or weaknesses that jeopardize the liquidation of the debt' and carry 'the distinct possibility that the institution will sustain some loss if the deficiencies are not corrected.'" },
+    { "t": "h", "x": "The action plan" },
+    { "t": "p", "x": "A downgrade without a plan is only a label. Every criticized loan gets a written action plan, updated at least quarterly at most banks, that says what is wrong, what the bank wants to happen, and by when." },
+    { "t": "viz", "kind": "anatomy", "doc": "Problem loan action plan", "sub": "Tollgate Cabinet Works (example)", "fmt": "usd", "title": "An action plan, line by line", "cap": "The strategy line is the one that gets left vague. It needs a decision and a date",
+      "rows": [
+       { "label": "Exposure", "v": 1300000, "note": "Shop loan $900,000 and line $400,000, fully drawn" },
+       { "label": "Rating and accrual status", "v": "Substandard, accruing", "note": "Accrual is looked at again at each update" },
+       { "label": "Cause", "note": "Loss of a customer that was 35% of sales. No replacement yet", "hl": true },
+       { "label": "Primary repayment source", "note": "Cash flow, now 0.79x of payments", "hl": true, "tone": "bad" },
+       { "label": "Secondary source", "note": "Shop, receivables and inventory. New appraisal ordered" },
+       { "label": "Guarantor", "note": "The owner. Updated personal financial statement requested" },
+       { "label": "Document review", "note": "Counsel to confirm liens, guaranty and notices before any talks" },
+       { "label": "Strategy", "note": "Rehabilitate if a credible plan appears within 90 days. Otherwise exit", "hl": true },
+       { "label": "Next steps and dates", "note": "Meeting with the owner, a 13 week cash forecast, weekly receivables reports" },
+       { "label": "Estimated loss, if any", "note": "To be set when the appraisal arrives" }
+      ] },
+    { "t": "h", "x": "Transfer to special assets" },
+    { "t": "p", "x": "Most banks move seriously troubled loans to a separate group, often called special assets. The lender who made the loan has a relationship to protect and a decision to defend. A [[workout]] officer has neither. Policy sets the trigger, commonly a substandard rating or a set number of days past due." },
+    { "t": "viz", "kind": "compare", "title": "Why the loan changes hands", "cap": "The lender does not disappear. The decisions move",
+      "cols": [
+       { "h": "Relationship manager", "x": "Built the relationship", "tone": "a", "items": ["Knows the owner and the history", "Tends to hope and to wait", "Stays involved for facts and introductions"] },
+       { "h": "Special assets officer", "x": "Manages the cure or the exit", "tone": "d", "items": ["Has no stake in the original decision", "Knows the legal tools and what they cost", "Works with counsel and appraisers every day"] }
+      ] },
+    { "t": "h", "x": "The goals of a workout" },
+    { "t": "list", "items": [
+      "Recover the most money, measured after costs and time",
+      "Decide early between fixing the loan and getting out of it",
+      "Improve the bank's position: missing documents, added collateral, tighter controls",
+      "Stop the loss from growing: no new money without a reason and a plan",
+      "Treat the borrower fairly and keep a clean record of every conversation"
+     ] },
+    { "t": "viz", "kind": "timeline", "title": "Tollgate's first six months", "cap": "Example. Two months passed before the bank saw the first sign, and two more before the rating moved",
+      "items": [
+       { "when": "Month 0", "h": "Largest customer stops ordering", "x": "The owner does not tell the bank" },
+       { "when": "Month 2", "h": "Line fully drawn", "x": "Borrowing base certificate arrives late. Loan placed on watch", "tone": "warn" },
+       { "when": "Month 4", "h": "Year-end statements, 60 days late", "x": "Coverage 0.79x. Covenant default. Downgraded to substandard", "tone": "bad" },
+       { "when": "Month 4", "h": "Reservation of rights letter", "x": "The bank states the default and keeps its remedies" },
+       { "when": "Month 5", "h": "Transfer to special assets", "x": "Action plan written. Appraisal and document review ordered" },
+       { "when": "Month 6", "h": "Forbearance agreement", "x": "Six months of interest only in exchange for reporting and fixes to the file" }
+      ] },
+    { "t": "p", "x": "Notice what the delay cost. The line went from partly used to fully drawn before anyone asked a question, so the bank's exposure grew while its collateral shrank. Acting early in a workout is rarely about being tough. It is about deciding while there are still choices." },
+    { "t": "callout", "kind": "watch", "h": "Careful words", "x": "Once a loan is in trouble, what bank staff say and write can be used later. Do not promise more time, new money or forgiveness in conversation. Do not take over the borrower's business decisions. Confirm discussions in writing and let counsel review anything the borrower signs. The law on lender conduct differs by state, and this is teaching, not legal advice." }
+   ],
+   "terms": ["risk-rating", "pass", "special-mention", "substandard", "doubtful", "loss", "criticized", "classified", "workout"],
+   "quiz": [
+    { "q": "Tollgate's cash covers 0.79x of its payments, but the shop is worth more than the loan against it. What rating fits?", "choices": ["Pass, because collateral covers the debt", "Special mention, because no payment has been missed", "Substandard, because the ability to pay has a well-defined weakness"], "answer": 2, "why": "Ratings start with repayment ability, and cash that covers 79% of payments is a well-defined weakness, not a potential one. Collateral limits the loss. It does not make the borrower able to pay, which is why the pass answer tempts and fails." },
+    { "q": "Cash available has fallen to $105,000 and payments are $132,117 a year. How big is the yearly shortfall, and where can it come from?", "choices": ["$27,117, from savings, the owner or more borrowing", "$105,000, from the line", "There is no shortfall"], "answer": 0, "why": "$132,117 less $105,000 is $27,117. Coverage under 1.00x means the difference is being paid from somewhere other than operations, and each of those sources runs out." },
+    { "q": "Why do banks move troubled loans away from the lender who made them?", "choices": ["To punish the lender", "Because a person with no stake in the original decision weighs the options more clearly", "Because regulators forbid lenders from speaking with troubled borrowers"], "answer": 1, "why": "The original lender has a relationship and a past decision to defend, and both pull toward waiting. No rule forbids contact, and the lender usually stays involved for background." },
+    { "q": "The owner asks the lender by phone: 'You'll give us until spring, right?' What is the best answer?", "choices": ["Yes, of course", "No, we are foreclosing", "That any agreement on timing will be in writing, after the bank reviews what it has asked for"], "answer": 2, "why": "A casual yes can later be argued as a promise, and a threat made without a decision is no better. The honest answer is that nothing is agreed until it is written and approved." }
+   ],
+   "practice": "Write an action plan for an invented borrower of your own: a restaurant that lost its lease, or a trucking company whose main contract ended. Use the ten lines in the anatomy above. Make yourself fill in the strategy line with a decision and a date.",
+   "deeper": [
+    { "label": "FDIC examination manual, Section 3.2 Loans", "url": "https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/section3-2.pdf", "x": "The source of the classification definitions quoted in this lesson" }
+   ]
+  },
+  {
+   "id": "m30-l2",
+   "big": "A workout chooses between two roads: keep the borrower and change the loan, or end the loan and collect. Each tool on either road trades time, cash and control. Pick the one that leaves the bank with the most money.",
+   "blocks": [
+    { "t": "p", "x": "Tollgate Cabinet Works owes $1,300,000 and earns $105,000 of cash a year against $132,117 of payments. The owner believes two new builders will replace half the lost sales within a year. The bank has to decide what to do while that is still a belief." },
+    { "t": "viz", "kind": "tree", "title": "Workout options", "cap": "The first decision is which branch. The tools follow from it",
+      "root": { "h": "Problem loan", "x": "Repayment as agreed is in doubt", "kids": [
+        { "edge": "The business can recover", "h": "Rehabilitate", "x": "Keep the borrower, change the deal", "tone": "a", "kids": [
+          { "h": "Forbearance", "x": "Hold off on remedies for a set time, with conditions" },
+          { "h": "Modification", "x": "Change the rate, payment, term or amortization" },
+          { "h": "Added support", "x": "More collateral or another guarantor" },
+          { "h": "Note split", "x": "One note that performs, one that waits" } ] },
+        { "edge": "The business cannot recover", "h": "Exit", "x": "End the loan and collect what can be collected", "tone": "d", "kids": [
+          { "h": "Refinance elsewhere", "x": "Another lender pays the bank off" },
+          { "h": "Discounted payoff", "x": "Accept less than is owed, now, in cash" },
+          { "h": "Agreed sale", "x": "The borrower sells the collateral and pays the bank" },
+          { "h": "Enforcement", "x": "Foreclosure, repossession, suit on the guaranty" } ] }
+       ] } },
+    { "t": "h", "x": "Forbearance" },
+    { "t": "p", "x": "In a [[forbearance|forbearance agreement]] the bank agrees not to use its remedies for a fixed period, and the borrower agrees to conditions. The default is not forgiven. It is parked. A good agreement has the borrower admit the debt and the default in writing, give up claims against the bank, fix any document gaps, report cash weekly and hit dated milestones. It fits when a specific event could cure the problem within months." },
+    { "t": "calc", "title": "Does interest only buy enough room?", "x": "Tollgate during a six month forbearance",
+      "inputs": [
+       { "id": "cash", "label": "Cash available for payments", "v": 105000, "fmt": "usd", "min": 50000, "max": 200000, "step": 5000 },
+       { "id": "shop", "label": "Shop loan balance", "v": 900000, "fmt": "usd" },
+       { "id": "rate", "label": "Shop loan rate", "v": 0.075, "fmt": "pct2" },
+       { "id": "line", "label": "Line balance", "v": 400000, "fmt": "usd" },
+       { "id": "lineRate", "label": "Line rate", "v": 0.08, "fmt": "pct2" }
+      ],
+      "outs": [
+       { "id": "full", "label": "Full payments, 15 years left on the shop loan", "f": "pmt(rate, 12, 180, shop) * 12 + line * lineRate", "fmt": "usd", "expect": 132117 },
+       { "label": "Coverage on full payments", "f": "cash / full", "fmt": "x", "expect": 0.795, "test": { "op": ">=", "v": 1, "pass": "Payments are covered", "fail": "Payments exceed cash" } },
+       { "id": "io", "label": "Interest only on both loans", "f": "shop * rate + line * lineRate", "fmt": "usd", "expect": 99500 },
+       { "label": "Coverage on interest only", "f": "cash / io", "fmt": "x", "key": true, "expect": 1.055, "test": { "op": ">=", "v": 1, "pass": "Covered, with little to spare", "fail": "Still short" } }
+      ] },
+    { "t": "p", "x": "Interest only lifts coverage from 0.79x to 1.06x. That is enough to stay current and not enough to call the loan fixed. Forbearance buys time to learn whether the new builders are real. During that time principal does not fall, so the bank is betting that its collateral holds its value." },
+    { "t": "h", "x": "Modification, added collateral and guarantors" },
+    { "t": "p", "x": "A [[modification]] changes the loan for good: a longer amortization, a lower rate, a new maturity. It fits when the business is viable at a smaller payment. The price of any concession should be a better position for the bank. Ask for what was missing at the start: a lien on unpledged assets, a second lien on the owner's other property, a [[guaranty]] from another owner or an affiliate. New collateral taken for old debt can be challenged if the borrower files bankruptcy soon after, a point the bankruptcy lesson covers." },
+    { "t": "h", "x": "Note split" },
+    { "t": "p", "x": "When the debt is larger than the business can carry, the bank can split it. The A note is sized to what cash flow supports at a normal rate and coverage. The B note holds the rest, usually with no payments, and is often charged off while it remains legally owed. The borrower gets a payment it can make. The bank gets one performing loan and keeps its claim on the remainder if the business recovers or is sold." },
+    { "t": "calc", "title": "Size the A note", "x": "Tollgate, if cost cuts lift cash to $120,000",
+      "inputs": [
+       { "id": "cash", "label": "Cash available for payments", "v": 120000, "fmt": "usd", "min": 80000, "max": 200000, "step": 5000 },
+       { "id": "cover", "label": "Coverage the bank requires", "v": 1.2, "fmt": "x", "min": 1, "max": 1.5, "step": 0.05 },
+       { "id": "rate", "label": "Rate on the A note", "v": 0.075, "fmt": "pct2" },
+       { "id": "debt", "label": "Total debt", "v": 1300000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "carry", "label": "Yearly payments the business can carry", "f": "cash / cover", "fmt": "usd", "expect": 100000 },
+       { "id": "a", "label": "A note, on a 20 year amortization", "f": "pv(rate, 12, 240, carry / 12)", "fmt": "usd", "key": true, "expect": 1034434 },
+       { "id": "b", "label": "B note", "f": "debt - a", "fmt": "usd", "expect": 265566 },
+       { "label": "B note as a share of the debt", "f": "b / debt", "fmt": "pct", "expect": 0.2043 }
+      ] },
+    { "t": "h", "x": "Discounted payoff" },
+    { "t": "p", "x": "In a discounted payoff the bank accepts less than it is owed, in cash, and releases the borrower. It sounds like losing. It is the right answer when the cash offered today beats what enforcement would net later, after legal costs, selling costs, unpaid taxes and a year or more of waiting. The money often comes from a relative, an investor or a new lender. Verify the source, get the terms in writing, and compare the offer with an honest [[liquidation-value|liquidation]] estimate." },
+    { "t": "p", "x": "Two exits need no courtroom. The bank can give the borrower a deadline to refinance with another lender, often one that lends against assets at a higher rate. Or the borrower can sell the collateral itself, which usually brings a better price than a forced sale, because an owner can wait for a buyer and a foreclosure cannot. Both work only while the owner still cooperates, which is one more reason to act early." },
+    { "t": "viz", "kind": "bars", "title": "What each road might return on Tollgate", "fmt": "usd", "cap": "Example. The roads are closer than they look. Time, cost and certainty decide between them",
+      "ref": { "v": 1300000, "label": "Owed" },
+      "items": [
+       { "label": "Discounted payoff, cash in 60 days", "v": 1100000, "tone": "a" },
+       { "label": "Foreclose and liquidate, net, in 12 to 18 months", "v": 1078000, "tone": "d" },
+       { "label": "A note alone, if the plan works", "v": 1034434, "tone": "b", "note": "Plus whatever the B note recovers" }
+      ] },
+    { "t": "h", "x": "When each makes sense" },
+    { "t": "table", "head": ["Option", "Fits when", "Bank gives", "Bank gets"],
+      "rows": [
+       ["Forbearance", "A dated event could cure the default", "Time", "Admissions, reporting, fixes to documents"],
+       ["Modification", "The business works at a smaller payment", "A lower payment or a longer term", "A loan that performs, often with more collateral"],
+       ["Added collateral or guarantor", "Support exists that was never pledged", "Time or better terms", "A smaller loss if the plan fails anyway"],
+       ["Note split", "Debt exceeds what cash flow can carry", "Payments on part of the debt", "One performing note and a retained claim"],
+       ["Discounted payoff", "Cash now beats net recovery later", "Part of the balance", "Certainty and an end to costs"],
+       ["Enforcement", "No plan is credible, or trust is gone", "Nothing", "The collateral, less costs and time"]
+      ] },
+    { "t": "callout", "kind": "rule", "h": "New money", "x": "The hardest request in a workout is for more money. The usual answer is no, unless the advance clearly protects or raises the recovery: finishing a nearly complete building, paying insurance or property taxes on the collateral, funding orders whose collections the bank controls. Every dollar of new money should be the first dollar repaid." },
+    { "t": "callout", "kind": "watch", "h": "Hope is not a plan", "x": "Each option on the rehabilitate branch fails the same way: it is granted on the owner's forecast with no test. Tie every concession to milestones the bank can check, such as signed contracts, monthly sales and cash balances, and decide in advance what happens if they are missed." },
+    { "t": "steps", "items": [
+      { "h": "Estimate the exit first", "x": "What would enforcement net, after costs and time? This is the floor every other option must beat." },
+      { "h": "Test the business", "x": "Is there a believable path to cash flow that covers a market-rate payment?" },
+      { "h": "Check the bank's position", "x": "Documents, liens and guaranties. Fix weaknesses as the price of any concession." },
+      { "h": "Compare in dollars and months", "x": "Put each option's expected recovery and timing side by side." },
+      { "h": "Approve and paper it", "x": "Workout terms need authority and signed agreements, like any credit decision." }
+     ] }
+   ],
+   "terms": ["workout", "forbearance", "modification", "guaranty", "liquidation-value", "charge-off", "foreclosure"],
+   "quiz": [
+    { "q": "A borrower can carry $90,000 a year of payments at the bank's required coverage. At 7.5% over 20 years, each $1 of yearly payment supports about $10.34 of loan. Total debt is $1,200,000. About how large is the B note?", "choices": ["About $269,000", "About $931,000", "About $90,000", "Zero"], "answer": 0, "why": "$90,000 times 10.34 is about $931,000, the A note. The B note is the rest: $1,200,000 less $931,000, about $269,000. The $931,000 answer stops one step early." },
+    { "q": "An investor offers $1,100,000 in cash in 60 days to settle a $1,300,000 debt. The bank's liquidation estimate is $1,078,000 net after 12 to 18 months. What is the sound reading?", "choices": ["Refuse, a bank never takes less than it is owed", "The offer beats the likely net recovery and arrives sooner, so it deserves serious study once the funds are verified", "Accept without checking where the money comes from"], "answer": 1, "why": "The comparison is not the offer against the balance. It is the offer against what the bank would really collect, and when. Verifying the source matters because an unfunded offer only costs time." },
+    { "q": "During forbearance Tollgate pays interest only for six months. What happens to the bank's risk if the shop is losing value?", "choices": ["It falls, since payments are current", "It is unchanged", "It rises, since principal is not falling while collateral value is"], "answer": 2, "why": "Interest-only keeps the loan current and leaves the balance where it was. If the collateral is slipping, the gap between debt and value widens each month. Current payments are the tempting comfort." },
+    { "q": "The owner asks for another $150,000 on the line to get through the winter. Which fact would best support saying yes?", "choices": ["The owner is confident", "The advance funds signed orders whose collections come to an account the bank controls", "The borrower has been a customer for years"], "answer": 1, "why": "New money in a workout must raise or protect the recovery and come back first. Signed orders and controlled collections give a path to repayment. Confidence and history do not." }
+   ],
+   "practice": "For Tollgate, write the bank's side of a six month forbearance agreement as a list: five things the borrower must do or give, each with a date, and the two events that would end the forbearance early. Then work out coverage on interest only if cash falls to $95,000.",
+   "deeper": [
+    { "label": "Policy statement on real estate loan accommodations and workouts", "url": "https://www.occ.gov/news-issuances/bulletins/2023/bulletin-2023-23.html", "x": "How regulators view workouts, with worked examples of note splits" }
+   ]
+  },
+  {
+   "id": "m30-l3",
+   "big": "When full repayment is no longer expected, the bank's books must say so. Interest stops being counted as income, the loan is written down to what can be collected, and concessions to struggling borrowers are disclosed.",
+   "blocks": [
+    { "t": "p", "x": "A loan is an asset on the bank's balance sheet, and interest on it is income. Both figures rest on an assumption that the borrower will pay. When that assumption weakens, accounting rules make the bank stop counting income it may never collect and shrink the asset toward what it is worth. An analyst does not book the entries. Your rating, your collateral value and your judgment about repayment drive every one of them." },
+    { "t": "viz", "kind": "flow", "title": "How a troubled loan moves through the books", "cap": "The allowance exists before any one loan goes bad. The other three steps happen loan by loan",
+      "nodes": [
+       { "h": "Allowance", "x": "A reserve for expected losses, built by an expense called the provision", "tone": "b" },
+       { "h": "Nonaccrual", "x": "Interest stops being booked as income", "tone": "c" },
+       { "h": "Charge-off", "x": "The uncollectible part comes off the loan and out of the allowance", "tone": "d" },
+       { "h": "Recovery", "x": "Money collected later on a charged-off amount goes back into the allowance", "tone": "a" }
+      ] },
+    { "t": "h", "x": "Nonaccrual" },
+    { "t": "p", "x": "Banks normally book interest as it is earned, whether or not it has been paid. Placing a loan on [[nonaccrual]] stops that. Interest already booked and not collected is reversed out of income. Payments that come in afterward usually reduce principal, as long as collecting the full balance is in doubt." },
+    { "t": "callout", "kind": "law", "h": "When accrual must stop", "x": "Under the [[call-report|Call Report]] instructions (September 2026), a bank does not accrue interest when the asset is kept on a cash basis because the borrower's financial condition has deteriorated, when full payment of principal or interest is not expected, or when principal or interest has been in default for 90 days or more 'unless the asset is both well secured and in the process of collection.'" },
+    { "t": "viz", "kind": "tree", "title": "Should this loan stop accruing?", "cap": "Days past due is the second question, not the first",
+      "root": { "h": "Is full payment of principal and interest expected?", "kids": [
+        { "edge": "No", "h": "Nonaccrual", "x": "Whatever the days past due", "tone": "bad" },
+        { "edge": "Yes", "h": "Is it 90 days or more past due?", "kids": [
+          { "edge": "No", "h": "Keep accruing", "tone": "good" },
+          { "edge": "Yes", "h": "Well secured and in process of collection?", "kids": [
+            { "edge": "Both", "h": "May keep accruing", "x": "Write down why", "tone": "warn" },
+            { "edge": "Not both", "h": "Nonaccrual", "tone": "bad" } ] } ] }
+       ] } },
+    { "t": "p", "x": "Tollgate shows why days past due is not the whole test. Under forbearance it pays interest on time, so it is never 90 days late. If the bank no longer expects to collect the full $1,300,000, the loan belongs on nonaccrual anyway. A loan returns to accrual when the borrower has caught up, has paid as agreed for a sustained period, commonly at least six months, and full repayment is expected again. Policy sets the exact test." },
+    { "t": "h", "x": "The allowance" },
+    { "t": "p", "x": "Every bank holds an [[allowance|allowance for credit losses]], a reserve that reduces the loan portfolio on the balance sheet to the amount the bank expects to collect. Under [[cecl|CECL]], which now applies to all banks, the allowance covers losses expected over the life of the loans, estimated from history, current conditions and reasonable forecasts. Ratings feed the estimate. When you downgrade a loan, the reserve held against it usually rises." },
+    { "t": "h", "x": "Collateral-dependent loans" },
+    { "t": "p", "x": "A loan is collateral-dependent when the borrower is in financial difficulty and repayment is expected to come mostly from selling or operating the collateral. The expected loss is then measured from the collateral: its fair value, less the costs to sell when a sale is the plan. That is why problem loans get new appraisals, and why your reading of the appraisal matters." },
+    { "t": "calc", "title": "Measure the loss on a collateral-dependent loan", "x": "Tollgate, once repayment depends on the collateral (example)",
+      "inputs": [
+       { "id": "bal", "label": "Recorded loan balance", "v": 1300000, "fmt": "usd" },
+       { "id": "shop", "label": "Shop, new appraised value", "v": 1050000, "fmt": "usd", "min": 700000, "max": 1400000, "step": 50000 },
+       { "id": "sell", "label": "Costs to sell", "v": 0.08, "fmt": "pct0", "min": 0.04, "max": 0.12, "step": 0.01 },
+       { "id": "other", "label": "Receivables and inventory at liquidation value", "v": 218000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "shopNet", "label": "Shop, less costs to sell", "f": "shop * (1 - sell)", "fmt": "usd", "expect": 966000 },
+       { "id": "coll", "label": "Collateral the bank can count on", "f": "shopNet + other", "fmt": "usd", "expect": 1184000 },
+       { "id": "short", "label": "Shortfall to charge off", "f": "max(0, bal - coll)", "fmt": "usd", "key": true, "expect": 116000 },
+       { "label": "Carrying amount after the charge-off", "f": "bal - short", "fmt": "usd", "expect": 1184000 }
+      ] },
+    { "t": "h", "x": "Charge-offs and recoveries" },
+    { "t": "p", "x": "A [[charge-off]] removes the amount judged uncollectible from the loan balance and from the allowance. It is a bookkeeping act. The borrower still owes the full debt and the bank keeps pursuing it. Supervisory guidance generally expects the shortfall on a collateral-dependent loan to be charged off promptly once it is known. If money comes in later on a charged-off amount, from a sale or a guarantor, it is a recovery and goes back into the allowance." },
+    { "t": "viz", "kind": "waterfall", "title": "Tollgate's loan on the bank's books", "fmt": "usd", "cap": "Example. Total charged off: $222,000. A later $40,000 from the guarantor would be a recovery, for a net loss of $182,000",
+      "items": [
+       { "label": "Recorded balance", "v": 1300000, "kind": "start" },
+       { "label": "First charge-off, from the appraisal", "v": 116000, "kind": "sub" },
+       { "label": "Carrying amount", "v": 1184000, "kind": "total" },
+       { "label": "Second charge-off, after the sales", "v": 106000, "kind": "sub" },
+       { "label": "Net collected from collateral", "v": 1078000, "kind": "total" }
+      ] },
+    { "t": "h", "x": "Disclosure of modifications" },
+    { "t": "p", "x": "Until 2023 a concession to a troubled borrower was labeled a troubled debt restructuring and carried its own accounting. For banks on CECL that model is gone. Now a bank discloses each [[modification]] made to a borrower experiencing financial difficulty by type (principal forgiveness, rate reduction, significant payment delay, term extension) and reports how those loans perform afterward. The practical effect on you: when a change in terms is requested, record whether the borrower is in financial difficulty and why you think so." },
+    { "t": "callout", "kind": "watch", "h": "Three mistakes examiners find", "x": "Keeping a loan on accrual because the borrower is paying, when the payments come from an interest reserve or the bank's own advances. Delaying a charge-off while waiting for a better appraisal. Treating a charge-off as forgiveness and stopping collection. Each one makes the bank's reported earnings and capital wrong." },
+    { "t": "h3", "x": "If the bank ends up owning the property" },
+    { "t": "p", "x": "Real estate taken in foreclosure becomes [[oreo|other real estate owned]]. It is generally booked at fair value less estimated costs to sell, which becomes its new cost. The bank then pays the taxes, insurance and upkeep until it sells, and the law limits how long a bank may hold such property. The limits depend on the bank's charter." }
+   ],
+   "terms": ["nonaccrual", "allowance", "cecl", "charge-off", "modification", "oreo", "call-report"],
+   "quiz": [
+    { "q": "A borrower under forbearance has paid interest on time for five months. The bank's analysis shows it will likely collect only $1,184,000 of a $1,300,000 balance. What is the accrual status?", "choices": ["Accrual, since nothing is past due", "Nonaccrual, since full payment is not expected", "Accrual until the loan is 90 days past due"], "answer": 1, "why": "The first test is whether full payment is expected, and here it is not. The 90 day rule is a separate trigger, not a waiting period. A loan can be current and still belong on nonaccrual." },
+    { "q": "A loan balance is $800,000. The collateral is appraised at $850,000, costs to sell are 8%, and repayment depends on selling it. What is the shortfall?", "choices": ["None, the collateral exceeds the loan", "$68,000", "$18,000", "$50,000"], "answer": 2, "why": "$850,000 less 8% is $782,000. The loan is $800,000, so $18,000 is uncovered. The 'none' answer forgets costs to sell, and $68,000 is the selling cost, not the shortfall." },
+    { "q": "A bank charges off $116,000 of a loan. What does the borrower now owe?", "choices": ["The full balance. The charge-off changed only the bank's books", "The balance less $116,000", "Nothing on the charged-off part"], "answer": 0, "why": "A charge-off is an accounting entry, not forgiveness. The debt is unchanged and collection continues. Confusing the two is how banks stop pursuing money they are still owed." },
+    { "q": "Two years later the guarantor pays $40,000 toward the charged-off amount. How is it treated?", "choices": ["As interest income", "As a new loan", "As a recovery, credited to the allowance"], "answer": 2, "why": "Money collected on an amount already charged off is a recovery and rebuilds the allowance. It is not interest, because the bank is getting back principal it had written off." }
+   ],
+   "practice": "A bank holds a $600,000 loan on a small warehouse. The borrower has closed the business and listed the property. A new appraisal says $560,000 and selling costs are estimated at 7%. Work out the shortfall, say whether the loan should accrue interest, and write the two sentences you would put in the file to support each answer.",
+   "deeper": [
+    { "label": "Call Report glossary, September 2026", "url": "https://www.fdic.gov/bank-financial-reports/031-041-926gloss-9-30-2026-final.pdf", "x": "See the Nonaccrual Status entry for the rule quoted in this lesson" },
+    { "label": "FASB ASU 2022-02", "url": "https://storage.fasb.org/ASU%202022-02.pdf", "x": "The standard that replaced troubled debt restructuring accounting with disclosures" },
+    { "label": "FDIC examination manual", "url": "https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/", "x": "Section 3.6 covers other real estate" }
+   ]
+  },
+  {
+   "id": "m30-l4",
+   "big": "When a workout fails the bank uses the rights its documents gave it: declare default, demand payment, take and sell the collateral, and pursue anyone who still owes. Every step follows state law, and counsel leads.",
+   "blocks": [
+    { "t": "p", "x": "Suppose Tollgate's new customers never arrive. The forbearance ends, the owner stops reporting, and a payment is missed. The bank moves from negotiating to enforcing. This lesson covers what an analyst needs in order to follow the process and estimate what it will bring in. The rules for real estate come from each state's law and differ widely. Treat every statement here as general, and expect counsel to supply the local rule." },
+    { "t": "viz", "kind": "timeline", "title": "From default to recovery", "cap": "Example path. Timing varies by state, from a few months to more than a year",
+      "items": [
+       { "when": "Day 0", "h": "Default", "x": "A missed payment, or a breach the documents define as default" },
+       { "when": "Days 1 to 30", "h": "Notice and demand", "x": "Written notice, any cure period the documents or the law require, then demand for the full balance" },
+       { "when": "Months 1 to 2", "h": "Protect the collateral", "x": "Insurance, taxes, inspection. Ask a court for a receiver if rents or the property are at risk" },
+       { "when": "Months 2 to 4", "h": "Business assets", "x": "Collect receivables, take possession of equipment and inventory, sell under the UCC" },
+       { "when": "Months 3 to 18", "h": "Real estate", "x": "Foreclosure by a trustee's sale or through a court, depending on the state and the documents" },
+       { "when": "After the sales", "h": "Deficiency", "x": "What is still owed is pursued from the borrower and guarantors, where the law allows" },
+       { "when": "If the bank takes title", "h": "Other real estate owned", "x": "The bank holds, maintains and sells the property" }
+      ] },
+    { "t": "h", "x": "Default and demand" },
+    { "t": "p", "x": "Enforcement starts with the documents. They define what a default is, what notice the borrower must get and whether there is time to cure. Most notes let the bank accelerate after default, which means declaring the whole balance due now and not only the missed payments. The demand letter states the default, the amount and the deadline. A mistake at this step, such as the wrong notice period or a demand that ignores a waiver the bank gave earlier, can delay everything that follows." },
+    { "t": "h", "x": "Foreclosure" },
+    { "t": "p", "x": "[[foreclosure|Foreclosure]] is the legal process that turns a lien on real estate into a sale. It comes in two broad forms. Which one applies depends on the state and on whether the borrower signed a [[deed-of-trust|deed of trust]] or a [[mortgage]]." },
+    { "t": "viz", "kind": "compare", "title": "Two forms of foreclosure", "cap": "General patterns only. Some states allow both, and some give the borrower time after the sale to redeem the property",
+      "cols": [
+       { "h": "Nonjudicial", "x": "Sale by a trustee under a power of sale", "tone": "b", "items": ["Usually goes with a deed of trust", "No lawsuit, but notice steps and waiting periods are set by statute", "Often faster and cheaper", "Some states limit or bar a deficiency afterward"] },
+       { "h": "Judicial", "x": "Sale ordered by a court", "tone": "c", "items": ["Usually goes with a mortgage", "The lender sues, the court enters judgment, an officer sells", "Slower and more costly", "The court can also rule on the deficiency"] }
+      ] },
+    { "t": "p", "x": "At the sale the bank may bid what it is owed without paying cash, called a credit bid. If no one bids more, the bank becomes the owner and the property becomes [[oreo|other real estate owned]]. Before foreclosing on any property, and above all an industrial one, the bank orders an environmental review. Owning a contaminated site can cost more than the loan." },
+    { "t": "h", "x": "Receivership" },
+    { "t": "p", "x": "Foreclosure takes time, and a property can lose value while it runs. A [[receiver]] is a neutral person appointed by a court to take control of the property: collect rents, pay expenses, keep it insured and maintained, and sometimes sell it. Receivers fit income property whose owner is keeping the rents or neglecting the building. The [[assignment-of-rents|assignment of rents]] signed at closing is what gives the bank its claim to the rent." },
+    { "t": "h", "x": "Repossession and sale under the UCC" },
+    { "t": "p", "x": "Receivables, inventory and equipment follow Article 9 of the Uniform Commercial Code. After default the bank may tell the borrower's customers to pay it directly. It may take goods without going to court if it can do so without a breach of the peace. If the borrower objects at the door, the bank stops and goes to court. It must then give notice of the sale and sell in a commercially reasonable way. A careless sale can cost the bank its right to a deficiency. State versions of the code differ in details." },
+    { "t": "viz", "kind": "stack", "title": "Where sale proceeds go under the UCC", "top": "Paid first", "bottom": "Paid last", "cap": "If the money runs out before the debt is paid, the unpaid part is the deficiency",
+      "layers": [
+       { "h": "Costs of taking, holding and selling", "x": "Including attorney fees where the agreement and the law allow", "tone": "n" },
+       { "h": "The bank's secured debt", "x": "Principal, interest and charges under the note", "tone": "d" },
+       { "h": "Junior lienholders", "x": "Those behind the bank who make a written demand in time", "tone": "c" },
+       { "h": "Surplus to the borrower", "x": "Anything left belongs to the borrower", "tone": "a" }
+      ] },
+    { "t": "h", "x": "Deficiency" },
+    { "t": "p", "x": "A [[deficiency]] is what is still owed after the collateral is sold and the proceeds applied. The bank can seek a judgment for it against the borrower and each [[guarantor]], subject to state law. Some states restrict deficiencies after certain kinds of foreclosure, require the lender to go against the real estate first, or measure the deficiency from fair value and not from the sale price. This is where the liquidation estimate from the collateral module meets reality." },
+    { "t": "viz", "kind": "waterfall", "title": "Tollgate: from sale price to cash recovered", "fmt": "usd", "cap": "Example. The bank is owed $1,300,000, so $222,000 is left as a deficiency",
+      "items": [
+       { "label": "Sale price of the shop", "v": 1000000, "kind": "start" },
+       { "label": "Selling costs, 6%", "v": 60000, "kind": "sub" },
+       { "label": "Unpaid property taxes", "v": 28000, "kind": "sub" },
+       { "label": "Legal, receiver and holding costs", "v": 52000, "kind": "sub" },
+       { "label": "Net from the shop", "v": 860000, "kind": "total" },
+       { "label": "Receivables collected", "v": 156000, "kind": "add" },
+       { "label": "Inventory at auction", "v": 62000, "kind": "add" },
+       { "label": "Total recovered", "v": 1078000, "kind": "total" }
+      ] },
+    { "t": "calc", "title": "From sale price to deficiency", "x": "Change the sale price and costs to see how fast the deficiency moves",
+      "inputs": [
+       { "id": "sale", "label": "Sale price of the shop", "v": 1000000, "fmt": "usd", "min": 700000, "max": 1300000, "step": 50000 },
+       { "id": "sellPct", "label": "Selling costs", "v": 0.06, "fmt": "pct0", "min": 0.03, "max": 0.1, "step": 0.01 },
+       { "id": "taxes", "label": "Unpaid property taxes", "v": 28000, "fmt": "usd" },
+       { "id": "legal", "label": "Legal, receiver and holding costs", "v": 52000, "fmt": "usd" },
+       { "id": "other", "label": "Net from receivables and inventory", "v": 218000, "fmt": "usd" },
+       { "id": "debt", "label": "Debt owed", "v": 1300000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "shopNet", "label": "Net from the shop", "f": "sale * (1 - sellPct) - taxes - legal", "fmt": "usd", "expect": 860000 },
+       { "id": "total", "label": "Total recovered", "f": "shopNet + other", "fmt": "usd", "expect": 1078000 },
+       { "label": "Deficiency", "f": "max(0, debt - total)", "fmt": "usd", "key": true, "expect": 222000 },
+       { "label": "Recovery as a share of the debt", "f": "total / debt", "fmt": "pct", "expect": 0.8292 }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Value on paper and value at a sale", "x": "The appraisal said $1,050,000. The sale brought $1,000,000 and the bank kept $860,000 of it. Receivables with a book value of $260,000 brought 60 cents on the dollar once customers knew the company was closing, and inventory of $310,000 brought 20 cents. Every liquidation estimate should start from prices under pressure and subtract costs, taxes and time." },
+    { "t": "steps", "items": [
+      { "h": "Assemble the file", "x": "Notes, liens, guaranties, notices, payment history and every letter the bank has sent." },
+      { "h": "Update values", "x": "New appraisal, current aging, equipment list with serial numbers." },
+      { "h": "Estimate net recovery", "x": "Sale prices under pressure, less costs, taxes and prior liens, with a time line." },
+      { "h": "Size the deficiency and the guarantors", "x": "What is left, and what the guarantors' own statements show they could pay." },
+      { "h": "Keep the estimate current", "x": "Update it as each sale closes. It drives the charge-off." }
+     ] }
+   ],
+   "terms": ["foreclosure", "receiver", "deficiency", "oreo", "assignment-of-rents", "guarantor", "deed-of-trust", "mortgage"],
+   "quiz": [
+    { "q": "A building sells at foreclosure for $700,000. Selling costs are 6%, unpaid property taxes are $20,000, and legal and holding costs are $38,000. The debt is $760,000. What is the deficiency?", "choices": ["$60,000", "$160,000", "$102,000", "None"], "answer": 1, "why": "$700,000 less 6% is $658,000. Less $20,000 and $38,000 leaves $600,000. The debt is $760,000, so $160,000 is unpaid. The $60,000 answer compares the debt with the sale price and forgets every cost." },
+    { "q": "The bank's agent arrives to pick up a financed forklift. The owner stands in front of it and says no. What does the bank do?", "choices": ["Take it anyway, since the security agreement allows it", "Leave and seek a court order, since taking it over an objection risks a breach of the peace", "Ask the police to move the owner"], "answer": 1, "why": "Taking collateral without a court is allowed only if it can be done without a breach of the peace. An objection at the scene ends that option. The right to the forklift is intact. The method has to change." },
+    { "q": "A bank is owed $900,000 on an apartment building. The owner has stopped paying, still collects the rents and has let the insurance lapse. Foreclosure will take about a year in that state. Which tool addresses the problem now?", "choices": ["A receiver", "A deficiency judgment", "A discounted payoff"], "answer": 0, "why": "A receiver takes control of the rents and the building while foreclosure runs. A deficiency judgment comes after the sale. A discounted payoff needs a borrower with cash, and this one is keeping the rent." },
+    { "q": "Why can the same default lead to very different outcomes in two states?", "choices": ["Federal law sets different rates by state", "Appraisers use different methods", "Foreclosure procedure, redemption rights and deficiency rules come from state law"], "answer": 2, "why": "Real estate enforcement is state law. The time to a sale, whether the borrower can redeem afterward, and whether a deficiency can be collected all vary. That is why counsel sets the plan." }
+   ],
+   "practice": "Using the case file, estimate what a bank would net from Larkfield's plant in a forced sale. Start from {{propco.property.appraised|usd}}, assume the sale brings 85% of that, selling costs of 6% and $60,000 of legal and holding costs. Compare your answer with the {{request.cre.amount|usd}} loan. Then say what the estimate leaves out.",
+   "deeper": [
+    { "label": "FDIC examination manual", "url": "https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/", "x": "Section 3.6 covers other real estate acquired through foreclosure" },
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "See the booklets on commercial real estate lending and other real estate owned" }
+   ]
+  },
+  {
+   "id": "m30-l5",
+   "big": "Bankruptcy is a federal court process that freezes collection and sorts creditors into an order of payment. A secured lender keeps its lien but loses control of timing. What the bank gets depends on its collateral's value and its paperwork.",
+   "blocks": [
+    { "t": "p", "x": "A borrower in trouble has one move the bank cannot block: filing for [[bankruptcy]]. Bankruptcy law is federal, so the main rules are the same in every state, though state law still decides what the bank's lien covers. An analyst needs enough to read a file after a filing and to see, at underwriting, what a filing would do to the bank." },
+    { "t": "viz", "kind": "compare", "title": "The two chapters a business lender sees", "cap": "Individuals with regular income have a third route, Chapter 13, which this lesson leaves out",
+      "cols": [
+       { "h": "Chapter 7", "x": "Liquidation", "tone": "d", "items": ["A trustee takes over and sells what is not fully pledged or exempt", "The business usually stops", "Secured lenders look to their collateral", "Unsecured creditors share what is left, often little"] },
+       { "h": "Chapter 11", "x": "Reorganization", "tone": "b", "items": ["Management usually stays in control, as debtor in possession", "The business keeps running", "A plan proposes how each class of creditor is paid", "A simpler track exists for small businesses, with limits set by statute"] }
+      ] },
+    { "t": "p", "x": "In [[chapter-7|Chapter 7]] the question for a secured lender is how fast it can reach its collateral. In [[chapter-11|Chapter 11]] the question is what the business is worth alive, because a plan can stretch the bank's payments over years as long as the bank receives the value of its secured claim. Many small business cases that begin in Chapter 11 without a workable plan are later converted to Chapter 7 or dismissed." },
+    { "t": "h", "x": "The automatic stay" },
+    { "t": "p", "x": "The moment a petition is filed, the [[automatic-stay|automatic stay]] takes effect. Nearly all collection against the debtor stops: demand letters, foreclosure sales, repossessions, setoff against deposit accounts, even calls asking for payment. No court order is needed, and the stay binds the bank whether or not it has heard of the filing. Acts that violate it can be undone and punished. When a borrower files, stop, flag every account and call counsel." },
+    { "t": "viz", "kind": "flow", "title": "What the bank does when a borrower files", "cap": "The first step is the same day. The rest are counsel's, with your numbers",
+      "nodes": [
+       { "h": "Stop", "x": "All collection activity ends on the day of filing", "tone": "bad" },
+       { "h": "Freeze and flag", "x": "Code the accounts. Route every contact through counsel" },
+       { "h": "File a proof of claim", "x": "State what is owed and attach the note and lien documents" },
+       { "h": "Protect the collateral", "x": "Negotiate the use of cash collateral and ask for adequate protection" },
+       { "h": "Seek relief if needed", "x": "Ask the court to lift the stay so the bank can enforce its lien" }
+      ] },
+    { "t": "p", "x": "The stay protects the debtor. It generally does not protect a [[guarantor]] who has not filed, so the bank may still be able to pursue the owner on the guaranty. Courts sometimes extend protection in a business case, and timing matters, so that decision belongs to counsel." },
+    { "t": "h", "x": "Secured and unsecured claims" },
+    { "t": "p", "x": "Bankruptcy splits the bank's claim by the value of its collateral. Up to that value the claim is secured. Above it, the claim is unsecured and stands in line with suppliers. A lender whose collateral is worth more than its debt can also add interest after the filing. One that is undersecured cannot." },
+    { "t": "viz", "kind": "formula", "title": "Splitting an undersecured claim", "cap": "Example. The fight in many cases is over the middle number",
+      "parts": [
+       { "h": "Total claim", "x": "What Tollgate owes the bank", "v": 1300000, "fmt": "usd", "tone": "d" },
+       { "h": "Collateral value", "x": "As the court finds it. This much of the claim is secured", "v": 1150000, "fmt": "usd", "op": "-", "tone": "a" }
+      ],
+      "result": { "h": "Unsecured claim", "x": "Paid, if at all, alongside trade creditors", "v": 150000, "fmt": "usd" } },
+    { "t": "viz", "kind": "stack", "title": "Who gets paid in a liquidation", "top": "Paid first", "bottom": "Paid last", "cap": "Each layer is paid in full before the next receives anything. Most business liquidations run out in the upper layers",
+      "layers": [
+       { "h": "Secured creditors", "x": "From their own collateral, up to its value. Property tax liens on that collateral can come first", "tone": "a" },
+       { "h": "Costs of the bankruptcy case", "x": "Trustee, attorneys and other administrative expenses", "tone": "n" },
+       { "h": "Priority unsecured claims", "x": "Certain wages, benefits and taxes, within limits set by the statute", "tone": "c" },
+       { "h": "General unsecured claims", "x": "Suppliers, landlords and the unsecured part of a lender's claim, sharing in proportion", "tone": "b" },
+       { "h": "Subordinated debt", "x": "Debt that agreed to stand behind other creditors", "tone": "n" },
+       { "h": "Owners", "x": "Paid only if every creditor above is paid in full", "tone": "d" }
+      ] },
+    { "t": "h", "x": "Preferences" },
+    { "t": "p", "x": "The trustee can undo certain transfers made shortly before filing, so that no creditor is favored over the rest. The look-back is 90 days for most creditors and one year for insiders such as owners and relatives. A payment on old unsecured debt is the classic case. For a bank, the common risks are a lien perfected late and new collateral taken for an old loan. If Tollgate pledges more collateral in month six and files in month eight, that new lien can be attacked. Payments to a fully secured lender are generally safe." },
+    { "t": "viz", "kind": "timeline", "title": "The preference window, looking back from the filing date", "cap": "Collateral taken at closing, for new money, sits outside this problem. Collateral taken later for old debt may not",
+      "items": [
+       { "when": "1 year before", "h": "Insider window opens", "x": "Transfers to owners, relatives and affiliates can be reached from here" },
+       { "when": "90 days before", "h": "General window opens", "x": "Payments on old debt and new liens for old debt can be reached from here", "tone": "warn" },
+       { "when": "Filing date", "h": "Petition filed", "x": "The automatic stay begins", "tone": "bad" },
+       { "when": "After filing", "h": "Trustee reviews", "x": "Transfers inside the windows may be recovered for all creditors" }
+      ] },
+    { "t": "h", "x": "Cash collateral" },
+    { "t": "p", "x": "Cash, deposits, collections of pledged receivables and rents from pledged property are the bank's cash collateral. A debtor in Chapter 11 needs that cash to operate and may not spend it without the bank's consent or a court order. This is the bank's main point of influence early in a case. In exchange for consent the bank asks for adequate protection: a budget, regular reports, monthly payments, and liens on the new receivables and inventory that replace the old." },
+    { "t": "callout", "kind": "key", "h": "What underwriting decides years earlier", "x": "Bankruptcy rewards the lender with clean paper. A lien perfected at closing under the right name, a current appraisal, a properly signed guaranty and an [[assignment-of-rents|assignment of rents]] each convert directly into position in a case. A flaw in any of them can turn a secured claim into an unsecured one." },
+    { "t": "callout", "kind": "watch", "h": "A map, not a manual", "x": "Deadlines in bankruptcy are short and strict, and local practice varies by court. An analyst's job after a filing is to stop collection, gather the documents, value the collateral and support counsel. This lesson is teaching, not legal advice." }
+   ],
+   "terms": ["bankruptcy", "chapter-7", "chapter-11", "automatic-stay", "guarantor", "assignment-of-rents", "subordinated-debt", "perfection"],
+   "quiz": [
+    { "q": "A borrower files Chapter 11 on Monday. A foreclosure sale of its building is set for Wednesday. What happens to the sale?", "choices": ["It goes ahead, since it was scheduled first", "It is stayed. The bank must ask the court for relief before going ahead", "It is cancelled for good"], "answer": 1, "why": "The automatic stay stops the sale the moment the petition is filed, whatever was scheduled. The lien survives, so the sale is not cancelled forever. The bank can ask the court to lift the stay." },
+    { "q": "The bank is owed $2,000,000. Its collateral is valued at $1,400,000. How is the claim treated?", "choices": ["$1,400,000 secured and $600,000 unsecured", "$2,000,000 secured", "$600,000 secured and $1,400,000 unsecured"], "answer": 0, "why": "The claim is secured up to the value of the collateral and unsecured for the rest. Having a lien does not make the whole debt secured when the collateral is worth less than the debt." },
+    { "q": "Sixty days before filing, a struggling borrower gave the bank a new lien on unpledged equipment to support an existing loan. No new money was advanced. What is the risk?", "choices": ["None, the lien was signed before the filing", "The guaranty becomes void", "The lien may be undone as a preference, since it was given for old debt inside the 90 day window"], "answer": 2, "why": "A transfer for old debt inside the look-back period can be avoided so that one creditor is not favored. Signing before the filing is not enough. This is why added collateral in a workout is worth more the longer the borrower stays out of bankruptcy." },
+    { "q": "A Chapter 11 debtor wants to use collections from receivables pledged to the bank to make payroll. What does it need?", "choices": ["Nothing, the cash is its own", "The bank's consent or a court order, usually with protections for the bank", "Approval from its trade creditors"], "answer": 1, "why": "Collections of pledged receivables are the bank's cash collateral. The debtor may use them only with consent or a court order, and the bank can ask for adequate protection in return." }
+   ],
+   "practice": "Suppose Larkfield Packaging filed Chapter 11 the day after closing. List the bank's three loans. For each, name the collateral, say from the case file's collateral values whether you expect the claim to be fully secured, and name the one document whose defect would hurt most. Then list which of the company's cash would be cash collateral.",
+   "deeper": []
+  },
+  {
+   "id": "m30-l6",
+   "big": "Failed loans repeat a short list of causes, and nearly all were visible in the original file. Studying them turns hindsight into questions you ask before approval: what must go right, who must keep buying, and what if not?",
+   "blocks": [
+    { "t": "p", "x": "Every bank keeps an informal memory of the loans that went wrong. Read enough of those files and the stories stop feeling like bad luck. The same handful of causes repeat, and in most files the warning was on a page someone read and explained away. The four cases below are invented composites. No real bank or borrower is described." },
+    { "t": "viz", "kind": "compare", "title": "Four composite failures", "cap": "Invented examples built from common patterns",
+      "cols": [
+       { "h": "The framing contractor", "x": "Grew faster than its cash", "tone": "a", "items": ["Sales doubled in two years", "Profit was booked on jobs not yet finished", "The line funded losses on fixed-price work", "Failed when two jobs ran over"] },
+       { "h": "The strip center", "x": "One tenant was the loan", "tone": "b", "items": ["A grocery paid 60% of the rent", "Its lease ended in year three of a ten year loan", "It left, and small tenants followed", "Value fell by more than a third"] },
+       { "h": "The parts distributor", "x": "The collateral was not there", "tone": "c", "items": ["Borrowing base built from the borrower's own reports", "No field exam for three years", "Old invoices were given new dates to stay eligible", "Receivables collected at half of book value"] },
+       { "h": "The second restaurant", "x": "Repaid from a forecast", "tone": "d", "items": ["The first location earned well", "The loan for a second was sized on projections", "The owner put in little cash", "The new site never reached breakeven"] }
+      ] },
+    { "t": "h", "x": "Common root causes" },
+    { "t": "viz", "kind": "matrix", "title": "What the file said and what was never asked", "cap": "Every statement in the middle column was true", "corner": "Case",
+      "xs": ["Root cause", "What underwriting said", "The question not asked"],
+      "ys": ["Framing contractor", "Strip center", "Parts distributor", "Second restaurant", "Tollgate Cabinet Works"],
+      "cells": [
+       ["Growth outran cash and controls", "Strong EBITDA and a rising backlog", "What does the work in progress schedule show, job by job?"],
+       ["Lease rollover and one dominant tenant", "Coverage of 1.45x on rents in place", "What is coverage the day the grocery's lease ends?"],
+       ["Unverified collateral, then false reports", "The line is fully covered by the certificate", "When did anyone outside the company last test the aging?"],
+       ["Repayment depended on projections", "The owner has done it once already", "What repays the loan if the new site earns nothing for a year?"],
+       ["Customer concentration", "Coverage of 2.50x", "What is coverage without the largest customer?"]
+      ] },
+    { "t": "p", "x": "Look down the middle column. Coverage was 1.45x. EBITDA was strong. The failure was never a wrong number. It was a right number taken as the whole answer, with no test of the one thing it depended on." },
+    { "t": "p", "x": "The tools that would have caught each one are already in this course: the [[wip-schedule|work in progress schedule]] for the contractor, a [[rollover|lease rollover]] test for the center, a [[field-exam|field exam]] for the distributor, and a [[stress-test|stress test]] of the [[projections]] for the restaurant. Tollgate needed a [[concentration]] test." },
+    { "t": "h", "x": "What the original underwriting missed" },
+    { "t": "list", "items": [
+      "A single point of failure: one customer, one tenant, one contract or one person",
+      "Profit that was not cash: receivables, inventory and unfinished jobs absorbed every dollar",
+      "A structure that did not fit the purpose: a line of credit funding permanent needs or losses",
+      "Collateral valued from the borrower's own reports and never checked",
+      "Repayment that existed only in a forecast, with little owner cash behind it",
+      "Monitoring that lapsed: late statements accepted, covenants untested, ratings unchanged",
+      "An owner who stopped telling the truth, and a bank that did not verify"
+     ] },
+    { "t": "p", "x": "Most of these are caught by one habit: remove the thing the loan depends on and compute again. For the strip center that takes one line." },
+    { "t": "calc", "title": "Take out the anchor", "x": "Example strip center: coverage with and without its largest tenant",
+      "inputs": [
+       { "id": "rent", "label": "Rent from all tenants", "v": 600000, "fmt": "usd" },
+       { "id": "share", "label": "Share of rent paid by the grocery", "v": 0.6, "fmt": "pct0", "min": 0, "max": 0.8, "step": 0.05 },
+       { "id": "exp", "label": "Operating expenses", "v": 165000, "fmt": "usd" },
+       { "id": "ds", "label": "Yearly debt service", "v": 300000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "noi", "label": "Net operating income, all tenants", "f": "rent - exp", "fmt": "usd", "expect": 435000 },
+       { "label": "Coverage as underwritten", "f": "noi / ds", "fmt": "x", "expect": 1.45 },
+       { "id": "noi2", "label": "Net operating income without the grocery", "f": "rent * (1 - share) - exp", "fmt": "usd", "expect": 75000 },
+       { "label": "Coverage without the grocery", "f": "noi2 / ds", "fmt": "x", "key": true, "expect": 0.25, "test": { "op": ">=", "v": 1, "pass": "Rent still covers the payments", "fail": "Rent no longer covers the payments" } },
+       { "label": "Share of rent the center can lose and still pay", "f": "1 - (exp + ds) / rent", "fmt": "pct", "expect": 0.225 }
+      ] },
+    { "t": "viz", "kind": "timeline", "title": "How the strip center loan failed, and when it could have been caught", "cap": "Example. Three chances to act before the loss: at approval, at the first review, and when the rent roll changed",
+      "items": [
+       { "when": "Approval", "h": "Coverage 1.45x on rents in place", "x": "The grocery's lease has three years left. No test is run without it", "tone": "n" },
+       { "when": "Year 1", "h": "Annual review", "x": "Copies the approval. The lease expiry is not mentioned", "tone": "n" },
+       { "when": "Year 2", "h": "Grocery asks the owner for a rent cut", "x": "The owner tells the bank nothing. No rent roll is requested", "tone": "warn" },
+       { "when": "Year 3", "h": "Grocery leaves", "x": "Coverage falls to 0.25x", "tone": "bad" },
+       { "when": "Year 4", "h": "Small tenants follow", "x": "Downgrade, new appraisal, workout begins", "tone": "bad" }
+      ] },
+    { "t": "h", "x": "Lessons for the next file" },
+    { "t": "steps", "items": [
+      { "h": "Name the dependency", "x": "Write one sentence: this loan is repaid only if this one thing continues." },
+      { "h": "Stress that one thing", "x": "Compute coverage again without the customer, the tenant, the contract or the forecast." },
+      { "h": "Verify what you rely on", "x": "Collateral, receivables and owner cash are checked by someone other than the borrower." },
+      { "h": "Match structure to purpose", "x": "Short-term needs on lines, long-term needs on amortizing loans, covenants on what could break." },
+      { "h": "Keep asking after closing", "x": "The stress you ran at approval is the first thing to run again at every review." }
+     ] },
+    { "t": "callout", "kind": "key", "h": "Apply it to the case", "x": "Larkfield's largest customer is {{collateral.aging.largestCustomerShare|pct0}} of receivables. Coverage after distributions is {{opco.coverage.proposedDscrAfterDist|x}}, and the cushion above 1.00x is $153,451 a year. A complete file says what happens to that cushion if the largest customer leaves, and what the owners would cut first. The answer may be reassuring. The failure is not having asked." },
+    { "t": "callout", "kind": "watch", "h": "Hindsight is cheap", "x": "It is easy to read a failed file and feel that anyone would have seen it. The people who approved these loans were capable and busy, and each loan looked like dozens that paid as agreed. The discipline is not to be smarter. It is to run the same few tests on every file, including the ones that look fine." }
+   ],
+   "terms": ["concentration", "rollover", "wip-schedule", "field-exam", "projections", "stress-test"],
+   "quiz": [
+    { "q": "A center collects $600,000 of rent, has $165,000 of expenses and $300,000 of debt service. The grocery pays 60% of the rent. What is coverage if the grocery leaves and expenses stay the same?", "choices": ["1.45x", "0.58x", "0.25x", "0.80x"], "answer": 2, "why": "Rent falls to $240,000. Less $165,000 of expenses leaves $75,000, and over $300,000 that is 0.25x. The 0.58x answer cuts coverage by 60% and forgets that expenses do not fall with the rent." },
+    { "q": "A contractor's EBITDA doubled in two years and its line is always fully drawn. Which document best shows whether the profit is real?", "choices": ["The work in progress schedule, job by job", "The owner's personal financial statement", "The articles of incorporation"], "answer": 0, "why": "A contractor's profit is an estimate until each job is finished. The work in progress schedule shows which jobs are running over and whether billings are ahead of or behind the work, which is where the cash went." },
+    { "q": "The distributor's borrowing base certificates always showed the line fully covered. What was the underwriting failure?", "choices": ["The advance rate was too low", "Relying on reports the borrower prepared, with no independent test of the receivables", "Lending against receivables at all"], "answer": 1, "why": "A certificate is the borrower's own statement. Without a field exam or a test of the aging, the bank had no way to know the invoices were stale. Lending on receivables is ordinary. Lending on unverified ones is the failure." },
+    { "q": "Which sentence in a credit memo best protects against the failures in this lesson?", "choices": ["The borrower is well regarded in the community", "Coverage is strong at 1.45x", "Repayment depends on the grocery, whose lease ends in year three, and coverage without it is 0.25x"], "answer": 2, "why": "It names the dependency and shows the result of removing it, so the approver decides with the risk in view. 'Coverage is strong' is true and is exactly the sentence that hid the problem." }
+   ],
+   "practice": "Take the Larkfield file. Write the one-sentence dependency for each of the three loans (this loan is repaid only if...). Then stress the operating company: assume the largest customer is {{collateral.aging.largestCustomerShare|pct0}} of FY2025 sales and leaves, taking gross profit at the {{opco.fy2025.grossMargin|pct}} margin with it. Compute coverage after distributions again on {{opco.coverage.proposedDebtService|usd}} of payments. What would the owners have to cut, and is cutting enough?",
+   "deeper": [
+    { "label": "FDIC examination manual", "url": "https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual/", "x": "Section 3.2 lists the loan problems examiners see most often" }
+   ]
+  }
+ ]
+}

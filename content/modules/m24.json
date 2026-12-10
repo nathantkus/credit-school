@@ -1,0 +1,417 @@
+{
+ "id": "m24",
+ "viz": { "kind": "tree", "title": "The people behind the loan", "cap": "Five questions about the same few people, one lesson each",
+  "root": { "h": "Who stands behind this borrower?", "tone": "n", "kids": [
+    { "h": "What did they promise?", "x": "Kinds of guaranty", "tone": "a" },
+    { "h": "What could they pay?", "x": "Liquidity, adjusted net worth, personal cash flow", "tone": "b" },
+    { "h": "Who owns what?", "x": "Ownership charts, holding companies, trusts, spouses", "tone": "c" },
+    { "h": "Can they run it?", "x": "Experience, depth, succession", "tone": "d" },
+    { "h": "Who are they, legally?", "x": "Identity, owners, sanctions lists, authority to sign", "tone": "n" }
+   ] } },
+ "lessons": [
+  {
+   "id": "m24-l1",
+   "big": "A guaranty is a second person's promise to pay the borrower's debt. How much they promised, whether the bank can come to them first, and whether each signer owes all of it decide what the promise is worth.",
+   "blocks": [
+    { "t": "p", "x": "Larkfield Packaging is a corporation and Larkfield Industrial Holdings is an [[llc|LLC]]. Both exist so that their owners are not personally liable for company debts. A bank lending to either one can collect only from that company, unless the owners sign a separate promise. That promise is a [[guaranty]], and the person who signs it is a [[guarantor]]." },
+    { "t": "viz", "kind": "graph", "title": "Who borrows and who guarantees in the case", "cap": "Two borrowers, three loans, and two people who each stand behind all of it",
+      "nodes": [
+       { "id": "op", "h": "Larkfield Packaging", "x": "Borrows the line and the equipment loan", "col": 1, "row": 1, "tone": "a" },
+       { "id": "prop", "h": "Larkfield Industrial Holdings", "x": "Borrows the real estate loan", "col": 3, "row": 1, "tone": "b" },
+       { "id": "bank", "h": "The bank", "x": "Total request $2,830,000", "col": 2, "row": 2, "tone": "c" },
+       { "id": "dana", "h": "Dana Whitlock", "x": "Owns 60% of each company", "col": 1, "row": 3, "tone": "n" },
+       { "id": "luis", "h": "Luis Serrano", "x": "Owns 40% of each company", "col": 3, "row": 3, "tone": "n" }
+      ],
+      "edges": [
+       { "from": "op", "to": "bank", "label": "owes $1.23M" },
+       { "from": "prop", "to": "bank", "label": "owes $1.6M" },
+       { "from": "dana", "to": "bank", "label": "guarantees all", "dash": true },
+       { "from": "luis", "to": "bank", "label": "guarantees all", "dash": true },
+       { "from": "op", "to": "prop", "label": "pays rent" }
+      ] },
+    { "t": "h", "x": "Unlimited and limited" },
+    { "t": "viz", "kind": "compare", "title": "How much is promised", "cap": "For owners who run a closely held company, unlimited is the usual starting point",
+      "cols": [
+       { "h": "Unlimited guaranty", "x": "Everything the borrower owes this bank", "tone": "a", "items": ["Covers principal, interest and collection costs", "Usually covers later loans too, until the guarantor ends it in writing", "Expected from owners who control the company", "What both case owners are asked to sign"] },
+       { "h": "Limited guaranty", "x": "A stated part of the debt", "tone": "c", "items": ["Capped at a dollar amount or a share of the balance", "Or tied to one loan, or ending when a test is met", "Used for minority owners, outside investors and relatives who help", "Read exactly what the cap applies to"] }
+      ] },
+    { "t": "callout", "kind": "law", "h": "One program sets the rule for you", "x": "On an SBA 7(a) loan, every owner of 20% or more must give an [[unlimited-guaranty|unlimited guaranty]] of the full loan, as of December 2026. On conventional loans the bank's [[credit-policy|credit policy]] decides. Many policies require guaranties from every owner above a set share, often 20% or 25%." },
+    { "t": "h", "x": "Joint and several" },
+    { "t": "p", "x": "When two people guarantee the same debt, the form says how they share it. Joint and several means each owes the whole amount, and the bank may collect all of it from either one. The guarantors sort out their shares between themselves. Several means each owes only a stated share. Owners often ask to guarantee in line with ownership: Dana 60%, Luis 40%. That sounds fair, and it costs the bank whenever one guarantor cannot pay their share." },
+    { "t": "calc", "title": "What a several guaranty costs the bank", "x": "Example: the bank is owed $500,000 after the collateral is sold, and Luis has little cash left",
+      "inputs": [
+       { "id": "def", "label": "Still owed after collateral is sold", "v": 500000, "fmt": "usd", "min": 0, "max": 1000000, "step": 25000 },
+       { "id": "share", "label": "Dana's share under a several guaranty", "v": 0.6, "fmt": "pct0" },
+       { "id": "danaPay", "label": "What Dana can pay (her liquid assets)", "v": 550000, "fmt": "usd" },
+       { "id": "luisPay", "label": "What Luis can pay (example)", "v": 50000, "fmt": "usd", "min": 0, "max": 225000, "step": 5000 }
+      ],
+      "outs": [
+       { "id": "dShare", "label": "Dana's share if several", "f": "def * share", "fmt": "usd", "expect": 300000 },
+       { "id": "lShare", "label": "Luis's share if several", "f": "def * (1 - share)", "fmt": "usd", "expect": 200000 },
+       { "id": "sev", "label": "Collected under several guaranties", "f": "min(dShare, danaPay) + min(lShare, luisPay)", "fmt": "usd", "expect": 350000 },
+       { "id": "joint", "label": "Collected under joint and several", "f": "min(def, danaPay + luisPay)", "fmt": "usd", "key": true, "expect": 500000 },
+       { "label": "Lost by agreeing to several", "f": "joint - sev", "fmt": "usd", "expect": 150000 }
+      ] },
+    { "t": "h", "x": "Payment versus collection" },
+    { "t": "viz", "kind": "compare", "title": "When the bank may turn to the guarantor", "cap": "Bank forms are guaranties of payment. If a borrower's lawyer rewrites one, look for this change",
+      "cols": [
+       { "h": "Guaranty of payment", "x": "The guarantor owes when the borrower defaults", "tone": "a", "items": ["The bank may demand payment at once", "No need to sue the borrower or sell collateral first", "The guarantor is a real second source of repayment"] },
+       { "h": "Guaranty of collection", "x": "The guarantor owes only what cannot be collected", "tone": "d", "items": ["The bank must first pursue the borrower and the collateral", "Often needs a court judgment that goes unpaid", "Years can pass before the guarantor owes anything"] }
+      ] },
+    { "t": "h", "x": "Completion, carve-out and corporate guaranties" },
+    { "t": "viz", "kind": "matrix", "title": "Guaranties built for one purpose", "cap": "None of these is a promise to repay the whole loan on demand",
+      "xs": ["Who signs", "What is promised", "Where you see it"],
+      "ys": ["Completion guaranty", "Carve-out guaranty", "Corporate guaranty"],
+      "cells": [
+       ["The developer or sponsor", "The project will be finished and paid for, cost overruns included", "Construction loans"],
+       ["The sponsor of a loan with no personal liability", "Losses from listed bad acts: fraud, taking the rents, neglect, a bankruptcy filed to stall", "Larger investor real estate loans"],
+       ["A parent, subsidiary or sister company", "The other company's debt, backed by the signer's own assets", "Operating company and property company pairs"]
+      ] },
+    { "t": "p", "x": "A [[completion-guaranty|completion guaranty]] exists because a half-built building is poor collateral. A carve-out guaranty keeps an owner honest on a loan that otherwise looks only to the property. A corporate guaranty fits the case. The real estate loan is repaid from rent that Larkfield Packaging pays. The file does not list a guaranty from the operating company, but many banks would ask for one, so the company that earns the money is directly liable for the mortgage. It needs its own [[resolution|borrowing resolution]]." },
+    { "t": "callout", "kind": "watch", "h": "Three ways a guaranty fails on paper", "x": "The owner signs with a title, such as 'Dana Whitlock, President', and has arguably signed only for the company. The guaranty names one note, and that note is later renewed under a new number. Or one of several guarantors is released without the written consent of the rest. Read the signature block and the definition of the guaranteed debt on every form." },
+    { "t": "steps", "items": [
+      { "h": "List everyone who could be asked", "x": "Each owner, each affiliated company, and anyone outside the company who is offering support." },
+      { "h": "Decide who must sign under policy", "x": "And note any owner above the policy share who is not signing as an exception." },
+      { "h": "Choose the type for each", "x": "Unlimited or limited, joint and several or several. Write down the reason for any limit." },
+      { "h": "Match the documents to the approval", "x": "Before closing, read each guaranty against the memo: names, capacity, amount and which loans it covers." }
+     ] }
+   ],
+   "terms": ["guaranty", "guarantor", "unlimited-guaranty", "limited-guaranty", "completion-guaranty", "resolution", "credit-policy", "llc", "opco-propco"],
+   "quiz": [
+    { "q": "Three owners hold 50%, 30% and 20%. Each signs a several guaranty limited to their ownership share. After the collateral is sold the bank is still owed $400,000, and the 30% owner is insolvent. What is the most the bank can collect from the guarantors?", "choices": ["$400,000", "$280,000", "$120,000"], "answer": 1, "why": "The 50% owner owes $200,000 and the 20% owner $80,000. The insolvent owner's $120,000 share is lost, because nobody else promised it. Under joint and several guaranties the other two would owe the full $400,000." },
+    { "q": "A borrower defaults. The collateral has not been sold. The guarantor signed a guaranty of collection. Can the bank demand payment from the guarantor now?", "choices": ["Yes, a default is enough", "Yes, if the guarantor has cash", "No, it must first pursue the borrower and the collateral"], "answer": 2, "why": "A guaranty of collection makes the guarantor liable only for what cannot be collected elsewhere. The first answer describes a guaranty of payment, which is why banks insist on that form." },
+    { "q": "An outside investor owns 10%, has no role in running the company and has substantial wealth. The investor refuses an unlimited guaranty. What is a reasonable structure?", "choices": ["A limited guaranty with a stated cap, if the credit needs the support at all", "Decline the loan", "Drop the request and note nothing"], "answer": 0, "why": "A passive minority owner is the usual case for a limited guaranty. First decide whether the loan needs that support. If it does, a capped promise from a wealthy signer has real value. If policy required the signature, leaving it out is an exception that must be recorded." },
+    { "q": "The guaranty is signed 'Dana Whitlock, President, Larkfield Packaging, Inc.' What is the problem?", "choices": ["Nothing, the title only identifies her", "She may have signed for the company, which already owes the debt, and not for herself", "A president cannot guarantee company debt"], "answer": 1, "why": "A personal guaranty must be signed by the person as an individual. A signature with a corporate title invites the argument that only the company is bound. The fix is to have it signed again correctly before closing." }
+   ],
+   "practice": "List every signature the bank needs on the case's three loans: who signs each note as borrower, and who signs each guaranty and in what capacity. Then decide whether you would ask Larkfield Packaging to guarantee the real estate loan, and give your reason in two sentences."
+  },
+  {
+   "id": "m24-l2",
+   "big": "A guaranty is worth what the guarantor could pay on the day the business fails. Count cash they can reach, strip out the business itself, subtract what else they have promised, and ask whether they would pay.",
+   "blocks": [
+    { "t": "p", "x": "The [[pfs|personal financial statement]] is where guarantor analysis starts. It lists what a person owns and owes, in their own words and at their own values. Dana Whitlock's shows a net worth of {{owners.dana.pfs.netWorth|usd}}. Very little of that could repay a loan next month. Your job is to find the part that could." },
+    { "t": "viz", "kind": "anatomy", "doc": "Personal financial statement", "sub": "Dana Whitlock", "fmt": "usd", "title": "Reading a personal financial statement", "cap": "Two lines are liquid. More than half of total assets is the two companies the bank is lending to",
+      "rows": [
+       { "sec": "Assets" },
+       { "label": "Cash", "v": 240000, "note": "Liquid. Verify with bank statements", "tone": "a" },
+       { "label": "Marketable securities", "v": 310000, "note": "Liquid. Verify with brokerage statements", "tone": "a" },
+       { "label": "Retirement accounts", "v": 620000, "note": "Hard to reach: taxes, penalties and legal protection", "tone": "c" },
+       { "label": "Residence", "v": 1450000, "note": "Her own estimate. Who is on title?", "tone": "c" },
+       { "label": "Vehicles and personal property", "v": 150000, "note": "Worth little to a lender", "tone": "n" },
+       { "label": "Interest in Larkfield Packaging", "v": 2400000, "note": "Her own estimate. Worth least on the day the guaranty is called", "tone": "d" },
+       { "label": "Interest in Larkfield Industrial Holdings", "v": 700000, "note": "Equity in the building that already secures the loan", "tone": "d" },
+       { "label": "Total assets", "v": 5870000 },
+       { "sec": "Liabilities" },
+       { "label": "Home mortgage", "v": 610000 },
+       { "label": "Auto loan", "v": 28000 },
+       { "label": "Credit cards", "v": 6000 },
+       { "label": "Total liabilities", "v": 644000, "note": "Check each against the credit report", "tone": "n" },
+       { "sec": "Net worth, and what is not in it" },
+       { "label": "Net worth", "v": 5226000 },
+       { "label": "Contingent liabilities", "v": 2830000, "note": "The guaranties requested. They appear nowhere above", "hl": true, "tone": "d" }
+      ] },
+    { "t": "h", "x": "Liquidity after the deal" },
+    { "t": "p", "x": "[[liquidity|Liquidity]] is cash plus securities that can be sold within days. Dana has {{owners.dana.pfs.liquidAssets|usd}} and Luis has {{owners.luis.pfs.liquidAssets|usd}}. Measure it after closing. If a guarantor puts cash into the deal, that cash is gone. The case shows {{sourcesUses.sources.3.v|usd}} of borrower cash toward the new machine. Suppose the owners supplied it from their own accounts in line with ownership." },
+    { "t": "calc", "title": "Dana's liquidity after the deal", "x": "Example assumption: she funds 60% of the $120,000 down payment personally",
+      "inputs": [
+       { "id": "liquid", "label": "Cash and marketable securities", "v": 550000, "fmt": "usd" },
+       { "id": "into", "label": "Cash put into the deal", "v": 72000, "fmt": "usd", "min": 0, "max": 550000, "step": 1000 },
+       { "id": "living", "label": "Living expenses for a year", "v": 132000, "fmt": "usd" },
+       { "id": "debt", "label": "Personal debt payments for a year", "v": 58800, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "after", "label": "Liquidity after the deal", "f": "liquid - into", "fmt": "usd", "key": true, "expect": 478000 },
+       { "label": "Months of household costs it covers", "f": "after / ((living + debt) / 12)", "fmt": "num1", "expect": 30.06 },
+       { "label": "As a share of the $2,830,000 guaranteed", "f": "after / 2830000", "fmt": "pct", "expect": 0.1689 }
+      ] },
+    { "t": "h", "x": "Adjusted net worth" },
+    { "t": "p", "x": "[[adjusted-net-worth|Adjusted net worth]] removes what would not be there in a crisis. The value of the borrower comes out, since it is the thing that failed. The case file also removes the property company interest, vehicles and personal property, and 40% of retirement accounts. Banks differ on the exact haircuts. The idea does not change." },
+    { "t": "viz", "kind": "waterfall", "title": "Dana's net worth, adjusted", "fmt": "usd", "cap": "Two thirds of the stated figure disappears. What remains is mostly home equity and retirement savings",
+      "items": [
+       { "label": "Stated net worth", "v": 5226000, "kind": "start" },
+       { "label": "Larkfield Packaging", "v": 2400000, "kind": "sub" },
+       { "label": "Larkfield Industrial Holdings", "v": 700000, "kind": "sub" },
+       { "label": "Vehicles and personal property", "v": 150000, "kind": "sub" },
+       { "label": "40% of retirement accounts", "v": 248000, "kind": "sub" },
+       { "label": "Adjusted net worth", "v": 1728000, "kind": "total" }
+      ] },
+    { "t": "viz", "kind": "cols", "title": "Two guarantors, three measures", "fmt": "usd", "xname": "Measure", "cap": "Neither owner's liquid assets, nor adjusted net worth, comes near the debt each one guarantees",
+      "ref": { "v": 2830000, "label": "Debt each guarantees" },
+      "cats": ["Stated net worth", "Adjusted net worth", "Liquid assets"],
+      "series": [
+       { "name": "Dana Whitlock", "tone": "a", "vals": [5226000, 1728000, 550000] },
+       { "name": "Luis Serrano", "tone": "b", "vals": [3474000, 1160000, 225000] }
+      ] },
+    { "t": "h", "x": "Personal cash flow" },
+    { "t": "table", "head": ["Per year", "Dana Whitlock", "Luis Serrano"], "fmt": "usd",
+      "rows": [
+       ["Cash income before distributions", 301000, 212600],
+       ["Income taxes", -172000, -112000],
+       ["Living expenses", -132000, -96000],
+       { "cells": ["Left before distributions", -3000, 4600], "total": true },
+       ["Distributions from the two companies", 270000, 180000],
+       { "cells": ["Cash available for personal debt", 267000, 184600], "total": true },
+       ["Personal debt payments", 58800, 65400],
+       ["Personal coverage", "4.54x", "2.82x"]
+      ],
+      "note": "Dana's income includes {{owners.dana.spouseWages|usd}} earned by a spouse who is not a guarantor. Taxes include tax on the companies' profit, which passes through to the owners." },
+    { "t": "p", "x": "Coverage of 4.54x and 2.82x looks strong. Now read the middle line. Before [[distributions]], neither owner has enough left to make personal debt payments. Their surplus comes from the same two companies the bank is lending to. If Larkfield stopped paying distributions, the guarantors' cash flow would stop with it. Personal cash flow matters most when it comes from somewhere else: a spouse's salary, rental houses, another business." },
+    { "t": "h", "x": "Contingent liabilities" },
+    { "t": "p", "x": "A [[contingent-liability|contingent liability]] is a debt that becomes real only if something goes wrong. A guaranty is the main one. Each case owner will guarantee {{owners.dana.pfs.contingent|usd}}. Their adjusted net worth combined is $2,888,000, about equal to that. Always ask what else has been guaranteed: other banks, leases, a relative's loan, partnerships. These do not show on a [[credit-report|credit report]]." },
+    { "t": "viz", "kind": "scale", "title": "Liquid assets as a share of the debt guaranteed", "min": 0, "max": 0.5, "fmt": "pct0", "cap": "The zones are an example. Each bank draws its own lines, and many draw none",
+      "zones": [
+       { "to": 0.1, "label": "Thin", "tone": "warn" },
+       { "to": 0.25, "label": "Moderate", "tone": "n" },
+       { "to": 0.5, "label": "Strong", "tone": "good" }
+      ],
+      "marks": [
+       { "v": 0.0795, "label": "Luis" },
+       { "v": 0.1943, "label": "Dana" },
+       { "v": 0.2739, "label": "Both" }
+      ] },
+    { "t": "h", "x": "Willingness" },
+    { "t": "list", "items": [
+      "Credit history: scores of 782 and 741 say both owners have paid their own debts as agreed",
+      "Past trouble: how did they treat lenders the last time cash was short?",
+      "Money left in the company: owners who take every dollar out are telling you where they stand",
+      "Candor: a statement that agrees with the tax return and the credit report, with nothing left for you to find",
+      "Public records: lawsuits, judgments, liens and bankruptcies"
+     ] },
+    { "t": "callout", "kind": "watch", "h": "Four traps on the statement", "x": "Values are the owner's opinions, so verify what you rely on. Assets held jointly with a spouse who is not a guarantor are only partly reachable. Assets may sit in a trust or company that has not signed anything. And statements go stale: SBA lenders must use one dated within 90 days, and many banks apply a similar limit to all loans." }
+   ],
+   "terms": ["pfs", "liquidity", "adjusted-net-worth", "contingent-liability", "guarantor", "distributions", "credit-score", "credit-report"],
+   "quiz": [
+    { "q": "A guarantor's statement shows net worth of $3,000,000. It includes the borrower's stock at $1,800,000, retirement accounts of $500,000 and personal property of $100,000. Using this lesson's adjustments, what is adjusted net worth?", "choices": ["$1,200,000", "$900,000", "$600,000"], "answer": 1, "why": "Remove the stock ($1,800,000), personal property ($100,000) and 40% of retirement ($200,000) to get $900,000. The $1,200,000 answer removes only the stock. The $600,000 answer removes all of the retirement accounts." },
+    { "q": "A guarantor's personal coverage is 4.5x. Nearly all the cash comes from distributions paid by the borrower. What does that say about the guaranty as a second source of repayment?", "choices": ["Little, because the cash depends on the same business as the loan", "It is strong, since coverage is high", "It shows the guarantor is overpaid"], "answer": 0, "why": "A second source has to survive the failure of the first. Distributions stop when the borrower struggles, so this coverage would vanish when the guaranty is needed. Look to liquidity and to income from outside the business." },
+    { "q": "Guarantor A has net worth of $6,000,000, mostly the business and a home, with $100,000 liquid. Guarantor B has net worth of $1,500,000 with $900,000 liquid. Who gives more real support to a $1,000,000 loan?", "choices": ["A, because net worth is four times larger", "They are equal", "B, because B could write a check for most of the loan"], "answer": 2, "why": "Support means cash the bank could collect without a long fight. A's wealth is tied to the business that would have failed and to a home that is slow to reach. Net worth is tempting because it is the bigger number." },
+    { "q": "A statement lists no contingent liabilities and the credit report is clean. The tax return shows income from three real estate partnerships the guarantor did not mention. What is the next step?", "choices": ["Nothing, the credit report settles it", "Ask whether those partnerships have debt, and whether the guarantor guaranteed any of it", "Add the partnership income to cash flow and move on"], "answer": 1, "why": "Guaranties of business debt do not appear on a personal credit report. The tax return is evidence that other ventures exist, and real estate partnerships usually borrow. Counting the income without asking about the debt is half the picture." }
+   ],
+   "practice": "Build Luis Serrano's adjusted net worth by hand from the case file, line by line, the way the waterfall does for Dana, and check it against {{owners.luis.pfs.adjustedNetWorth|usd}}. Then look at the company balance sheet, which shows {{opco.ytd2026.dueFromOwner|usd}} due from owners. Is that debt on either owner's personal statement? Write the question you would ask."
+  },
+  {
+   "id": "m24-l3",
+   "big": "Before you can decide who must sign, you have to know who owns what. Draw the chart down to living people, then ask which of them, and which entities and trusts between, stand behind the loan.",
+   "blocks": [
+    { "t": "p", "x": "Borrowers are rarely one company owned by one person. There may be an operating company, a property company, a holding company above them and a family trust above that. Each layer is a separate legal person. A guaranty from one does not reach the assets of another. So the first document in any file is a chart." },
+    { "t": "viz", "kind": "graph", "title": "The case ownership chart", "cap": "Same two owners, same shares, two companies. The bank treats all four as one relationship",
+      "nodes": [
+       { "id": "dana", "h": "Dana Whitlock", "x": "President", "col": 2, "row": 1, "tone": "n" },
+       { "id": "op", "h": "Larkfield Packaging, Inc.", "x": "S corporation. Runs the business", "col": 1, "row": 2, "tone": "a" },
+       { "id": "prop", "h": "Larkfield Industrial Holdings, LLC", "x": "Owns the building", "col": 3, "row": 2, "tone": "b" },
+       { "id": "luis", "h": "Luis Serrano", "x": "Vice President, Operations", "col": 2, "row": 3, "tone": "n" }
+      ],
+      "edges": [
+       { "from": "dana", "to": "op", "label": "60%" },
+       { "from": "dana", "to": "prop", "label": "60%" },
+       { "from": "luis", "to": "op", "label": "40%" },
+       { "from": "luis", "to": "prop", "label": "40%" },
+       { "from": "op", "to": "prop", "label": "pays rent" }
+      ] },
+    { "t": "p", "x": "This is the [[opco-propco|operating company and property company]] pattern. Owners use it to keep the building away from the business's risks and for tax and estate reasons. For credit, the two companies are [[affiliate|affiliates]] and rise or fall together. The rent one pays is the other's only income, so you analyze them as one, in a [[global-cash-flow|global cash flow]]." },
+    { "t": "h", "x": "Holding companies" },
+    { "t": "p", "x": "A holding company owns shares of other companies and often does nothing else. When one sits above the borrower, find out where the cash and the other assets are. A guaranty from a holding company whose only asset is the borrower's stock adds nothing. One that also owns other healthy businesses adds a great deal. Follow ownership through each layer until you reach people." },
+    { "t": "viz", "kind": "tree", "title": "An ownership chart with layers", "cap": "Example: Brightwater Supply. Read from the borrower out to the people",
+      "root": { "h": "Brightwater Supply, LLC", "x": "The borrower", "tone": "a", "kids": [
+        { "edge": "70%", "h": "Brightwater Holdings, Inc.", "x": "Holding company", "tone": "b", "kids": [
+          { "edge": "60%", "h": "Reyes Family Trust", "x": "Trustee: Marta Reyes", "tone": "c" },
+          { "edge": "40%", "h": "Marta Reyes", "x": "Individual", "tone": "n" }
+         ] },
+        { "edge": "30%", "h": "Owen Pike", "x": "Individual, owns directly", "tone": "n" }
+       ] } },
+    { "t": "calc", "title": "Ownership through a holding company", "x": "Multiply down each chain, then add the chains that end at the same owner",
+      "inputs": [
+       { "id": "hold", "label": "Holding company's share of the borrower", "v": 0.7, "fmt": "pct0", "min": 0.1, "max": 1, "step": 0.05 },
+       { "id": "martaH", "label": "Marta's share of the holding company", "v": 0.4, "fmt": "pct0" },
+       { "id": "trustH", "label": "The trust's share of the holding company", "v": 0.6, "fmt": "pct0" },
+       { "id": "direct", "label": "Marta's direct share of the borrower", "v": 0, "fmt": "pct0", "min": 0, "max": 0.3, "step": 0.05 }
+      ],
+      "outs": [
+       { "label": "Marta Reyes, in her own name", "f": "direct + hold * martaH", "fmt": "pct0", "key": true, "expect": 0.28,
+         "test": { "op": ">=", "v": 0.25, "pass": "At or above 25%, the line banks use to identify owners", "fail": "Below 25% in her own name" } },
+       { "label": "Reyes Family Trust", "f": "hold * trustH", "fmt": "pct0", "expect": 0.42 },
+       { "label": "Owen Pike", "f": "1 - hold - direct", "fmt": "pct0", "expect": 0.3 }
+      ] },
+    { "t": "h", "x": "Trusts as owners and guarantors" },
+    { "t": "viz", "kind": "compare", "title": "Two kinds of trust", "cap": "Ask for the trust document or a certificate of trust before counting on either",
+      "cols": [
+       { "h": "Revocable living trust", "x": "The person who made it can change or cancel it", "tone": "a", "items": ["That person still controls the assets", "The trustee signs for the trust, often the same person", "Banks commonly take a guaranty from the person and from the trust", "Becomes fixed when that person dies"] },
+       { "h": "Irrevocable trust", "x": "The assets were given away for good", "tone": "d", "items": ["A trustee decides, bound by the trust's terms", "The trust may have no power to guarantee or pledge", "A guaranty from the giver alone does not reach these assets", "Have counsel read it before relying on it"] }
+      ] },
+    { "t": "p", "x": "Trusts show up in two places. As an owner of the borrower, a trust may need to guarantee: on SBA loans, as of December 2026, a trust holding 20% or more must guarantee, and so must the person who created it. And on a [[pfs|personal financial statement]], the house and the brokerage account are often titled in a trust. If the trust has not signed, the bank cannot count on those assets." },
+    { "t": "h", "x": "Spouses, community property and Regulation B" },
+    { "t": "p", "x": "[[regulation-b|Regulation B]] carries out the [[ecoa|Equal Credit Opportunity Act]]. One of its rules surprises new lenders: a bank may not require a guarantor's spouse to sign just because they are married. If the guarantor qualifies alone, the spouse stays off the guaranty. The rule protects spouses from being made liable for debts they have no part in." },
+    { "t": "viz", "kind": "tree", "title": "When may a bank ask for a spouse's signature?", "cap": "A summary of the rule. The bank's compliance staff and counsel decide the documents",
+      "root": { "h": "Does the guarantor qualify alone?", "x": "On their own income and on assets they can reach without anyone else", "tone": "n", "kids": [
+        { "edge": "Yes", "h": "No spouse guaranty may be required", "x": "Marriage is never the reason for a signature", "tone": "good", "kids": [
+          { "edge": "But", "h": "Jointly owned property is pledged or relied on", "x": "The co-owner may be asked to sign the document that lets the bank reach it, such as a deed of trust", "tone": "c" }
+         ] },
+        { "edge": "No", "h": "The bank may ask for more support", "x": "Another guarantor or more collateral", "tone": "warn", "kids": [
+          { "h": "The applicant chooses who", "x": "A spouse may offer, but the bank cannot make the spouse its condition", "tone": "c" }
+         ] }
+       ] } },
+    { "t": "p", "x": "The case is in California, a community property state, where most of what either spouse earns or acquires during a marriage belongs to both. Dana is married. Regulation B lets a bank ask for a spouse's signature on a document that state law requires to make community property reachable, when the guarantor relies on that property to qualify. Which document that is, is a question for counsel. It is not automatically a guaranty." },
+    { "t": "callout", "kind": "watch", "h": "A joint statement is not a joint application", "x": "Married guarantors often hand in a personal financial statement signed by both spouses. The regulation's official commentary says signatures on a joint statement do not show that the spouse is applying for credit. Record in the file how each guarantor qualified and why any spouse signed anything." },
+    { "t": "steps", "items": [
+      { "h": "Draw the chart to living people", "x": "With percentages, entity types and states of organization. Get the operating agreements, stock records and trust certificates that prove it." },
+      { "h": "Mark each box", "x": "Borrower, guarantor or neither. Explain every neither above the policy ownership share." },
+      { "h": "Find where the assets are titled", "x": "Individual, joint, trust or entity. Only signers' assets count." },
+      { "h": "Write down the spouse analysis", "x": "Who qualified alone, what joint property is relied on, and which document a spouse signs, if any." }
+     ] }
+   ],
+   "terms": ["opco-propco", "affiliate", "global-cash-flow", "regulation-b", "ecoa", "guarantor", "pfs", "llc", "s-corporation", "beneficial-owner"],
+   "quiz": [
+    { "q": "A person owns 20% of the borrower directly and 50% of a holding company that owns 30% of the borrower. What share of the borrower does the person own in all?", "choices": ["50%", "35%", "20%"], "answer": 1, "why": "Half of the holding company's 30% is 15%. Add the 20% held directly to get 35%. Stopping at 20% misses the indirect stake, which is how owners above a policy line go unnoticed." },
+    { "q": "A guarantor qualifies on her own income and separately owned assets. The loan officer wants her husband to guarantee too, 'because we always get both spouses'. What is the problem?", "choices": ["Requiring it would violate Regulation B", "Nothing, more guarantors are always better", "The husband must also own part of the company first"], "answer": 0, "why": "When the applicant qualifies alone, a spouse's signature cannot be required. A blanket practice of taking both spouses is the exact conduct the rule forbids. Ownership would be a separate, valid reason to ask, but marriage is not." },
+    { "q": "A guarantor's statement lists a house and a brokerage account. Both are titled in an irrevocable trust for his children. How much do they support his personal guaranty?", "choices": ["Fully, since he listed them", "Half", "Probably not at all, unless the trust itself can and does guarantee"], "answer": 2, "why": "Assets given to an irrevocable trust no longer belong to him, so his creditors cannot reach them through his guaranty. Listing them on his statement does not change who owns them." },
+    { "q": "The bank will take a second deed of trust on a home owned jointly by a guarantor and a spouse who is not a guarantor. What may it ask the spouse to sign?", "choices": ["The guaranty", "The deed of trust, so the lien on the jointly owned home is valid", "Nothing"], "answer": 1, "why": "A co-owner must sign the document that creates the lien, or the bank holds a lien on half a house at best. That is a permitted signature. It does not make the spouse liable for the debt, which a guaranty would." }
+   ],
+   "practice": "Draw the full ownership chart for the case on one page: people at the top, companies below, with percentages, entity types and the loans each company borrows. Mark each box B for borrower or G for guarantor. Then write one sentence on whether Dana's spouse needs to sign anything, and the question you would put to counsel.",
+   "deeper": [
+    { "label": "Regulation B, 12 CFR 1002.7", "url": "https://www.ecfr.gov/current/title-12/section-1002.7", "x": "The signature rules, including the exceptions for jointly owned and community property" }
+   ]
+  },
+  {
+   "id": "m24-l4",
+   "big": "Numbers are the trail management leaves behind. Judge the people by what they have done before, who else could do it, how they behaved when times were bad, and what happens to the loan if one of them is gone.",
+   "blocks": [
+    { "t": "p", "x": "In a company the size of Larkfield, the owners are the managers and the guarantors. Two of the [[five-cs|five Cs of credit]], character and capacity, are judgments about them. A good business with weak managers becomes a weak business. This is the hardest part of a file to measure and the easiest to be charmed by, so use a fixed set of questions and look for evidence under each." },
+    { "t": "viz", "kind": "matrix", "title": "What to look for in management", "cap": "Every cell should point to something you can check: a date, a document, a number",
+      "xs": ["Good sign", "Warning sign"],
+      "ys": ["Experience", "Depth", "Record in a downturn", "Financial control", "Succession"],
+      "cells": [
+       [{ "x": "Years in this trade and this role, through a full cycle", "tone": "good" }, { "x": "New to the trade, or a past success in an unrelated field", "tone": "warn" }],
+       [{ "x": "Other people can run sales, operations and finance", "tone": "good" }, { "x": "One person sells, buys, signs and keeps the books", "tone": "warn" }],
+       [{ "x": "Cut costs early, told lenders first, stayed current", "tone": "good" }, { "x": "Surprises, late statements, a past default explained away", "tone": "warn" }],
+       [{ "x": "Monthly statements on time, a budget, answers without looking them up", "tone": "good" }, { "x": "Statements arrive late and change after questions", "tone": "warn" }],
+       [{ "x": "A named successor and a funded agreement to buy out an owner", "tone": "good" }, { "x": "No plan, and the owner is the business", "tone": "warn" }]
+      ] },
+    { "t": "h", "x": "Experience and depth" },
+    { "t": "p", "x": "The case file gives the outline. Larkfield was formed in {{opco.formed|text}} and employs {{opco.employees|num}} people. Dana Whitlock, {{owners.dana.age|num}}, is President and owns {{owners.dana.share|pct0}}. Luis Serrano, {{owners.luis.age|num}}, runs operations and owns {{owners.luis.share|pct0}}. Two owner-managers with different jobs is better than one. The file does not say what each did before, who runs finance, or who is next in line under either of them. Those are your first questions." },
+    { "t": "h", "x": "Track record: read it in the numbers" },
+    { "t": "p", "x": "Management's record is in the statements. Sales grew from {{opco.fy2023.revenue|usdm}} to {{opco.fy2025.revenue|usdm}} in two years while [[gross-margin|gross margin]] widened. That is good management of price and cost. Now look at what growth did to working capital." },
+    { "t": "viz", "kind": "line", "title": "Larkfield's collection, stock and payment days", "fmt": "days", "xname": "Period", "cap": "Receivables and inventory both slowed a little every period. Small moves, one direction. Ask who watches them",
+      "x": ["FY2023", "FY2024", "FY2025", "Sep 2026"],
+      "series": [
+       { "name": "Days receivable", "tone": "a", "vals": [44, 46, 47, 49] },
+       { "name": "Days inventory", "tone": "b", "vals": [50, 53, 55, 56] },
+       { "name": "Days payable", "tone": "c", "vals": [34, 35, 37, 36] }
+      ] },
+    { "t": "viz", "kind": "cols", "title": "What the company earned and what the owners took", "fmt": "usd", "xname": "Year", "cap": "In FY2023 the owners took more than the company earned. By FY2025 they took about 69% of it",
+      "cats": ["FY2023", "FY2024", "FY2025"],
+      "series": [
+       { "name": "Net income", "tone": "a", "vals": [188529, 329778, 549630] },
+       { "name": "Distributions", "tone": "b", "vals": [250000, 300000, 380000] }
+      ] },
+    { "t": "p", "x": "A downturn is the real test, and the file holds none. It starts in FY2023. The company has been open since 2009, so ask for the 2020 and 2021 statements and for the story: what happened to orders, what the owners cut, whether they kept their lenders informed. Note also what the bank receives today: tax returns and [[company-prepared|company-prepared]] interim statements. Ask who prepares them and how soon after month end." },
+    { "t": "h", "x": "Succession and key-person risk" },
+    { "t": "p", "x": "Loans outlive plans. Put the owners' ages beside the loan's dates. Key-person risk is the chance that losing one person stops the business: the one who holds the customer relationships, or the only one who can run the plant." },
+    { "t": "calc", "title": "How old are the owners when the balloon comes due?", "x": "The case real estate loan: a 10 year term on a 25 year payment schedule",
+      "inputs": [
+       { "id": "amount", "label": "Loan amount", "v": 1600000, "fmt": "usd" },
+       { "id": "rate", "label": "Rate", "v": 0.07, "fmt": "pct2" },
+       { "id": "term", "label": "Term in years", "v": 10, "fmt": "num", "min": 3, "max": 15, "step": 1 },
+       { "id": "amort", "label": "Payment schedule in years", "v": 25, "fmt": "num" },
+       { "id": "dana", "label": "Dana's age today", "v": 52, "fmt": "num" },
+       { "id": "luis", "label": "Luis's age today", "v": 47, "fmt": "num" }
+      ],
+      "outs": [
+       { "label": "Balloon due at maturity", "f": "bal(rate, 12, amort * 12, amount, term * 12)", "fmt": "usd", "expect": 1258134 },
+       { "label": "Dana's age at maturity", "f": "dana + term", "fmt": "num", "key": true, "expect": 62 },
+       { "label": "Luis's age at maturity", "f": "luis + term", "fmt": "num", "expect": 57 },
+       { "label": "Dana's age if the loan ran its full schedule", "f": "dana + amort", "fmt": "num", "expect": 77 }
+      ] },
+    { "t": "viz", "kind": "timeline", "title": "The case on one line", "cap": "The lease that pays the real estate loan ends before the loan does",
+      "items": [
+       { "when": "2009", "h": "Company formed", "tone": "n" },
+       { "when": "2017", "h": "Building bought", "x": "Through the property company", "tone": "n" },
+       { "when": "2026", "h": "Loan request", "x": "Dana is 52 and Luis is 47", "tone": "a" },
+       { "when": "2035", "h": "Lease to the operating company ends", "x": "A lease between affiliates, easy to extend. Ask for it", "tone": "c" },
+       { "when": "About 2037", "h": "Balloon comes due", "x": "Dana is about 62 and Luis about 57. Who owns and runs the company then?", "tone": "d" }
+      ] },
+    { "t": "h", "x": "Life insurance on key people" },
+    { "t": "p", "x": "Where one person's death would threaten repayment, banks commonly require life insurance on that person, assigned to the bank. The assignment is a signed form that the insurer acknowledges. Without it, the money goes to the named beneficiary and the bank has no claim. The amount is commonly tied to the loan balance or to the part of it the business could not carry alone. Term insurance is enough. Ask about disability too, which is more likely than death." },
+    { "t": "callout", "kind": "job", "h": "What to ask the two owners", "x": "If one of you could not work for six months, who does that job on Monday? If one of you died, who would own those shares, and is there a signed agreement and insurance to buy them back? Does either of you plan to retire or sell before this loan matures? A 60 and 40 split means one owner's heirs could end up as the majority partner of the other." },
+    { "t": "callout", "kind": "watch", "h": "Confidence is not evidence", "x": "The owners you like most are the hardest to judge. Check the story against documents: past statements, a credit report, public records, references from suppliers and a prior lender. A manager who knows the numbers and volunteers bad news early is worth more than one who presents well." }
+   ],
+   "terms": ["five-cs", "gross-margin", "distributions", "company-prepared", "balloon", "days-receivable", "days-inventory"],
+   "quiz": [
+    { "q": "An owner is 58. The bank is asked for a loan with a 7 year term on a 20 year payment schedule. What follows?", "choices": ["The owner will be 65 at maturity, so ask now who will own and run the company then", "The owner will be 78 at maturity, so the loan is too long", "Nothing, since age has no bearing on a company loan"], "answer": 0, "why": "The loan matures in 7 years, when the owner is 65 and a balloon has to be refinanced. That is a succession question to raise today. The 78 figure uses the payment schedule, which the loan never reaches." },
+    { "q": "A founder does all the selling and quoting and handles the bank herself, with a part-time bookkeeper. The company is very profitable. What is the main management risk?", "choices": ["Too much profit", "The bookkeeper is part-time", "The business depends on one person with nobody behind her"], "answer": 2, "why": "Profit earned by one person's effort stops when she does. This is a lack of depth, and it calls for a succession discussion and usually insurance. The bookkeeper is a symptom of the same thing." },
+    { "q": "A borrower's statements arrive four months late each year and differ from the tax return. Sales are growing. What do you conclude?", "choices": ["Growth excuses the delay", "Financial control is weak, so every number in the file deserves less trust", "The accountant is at fault, so it does not reflect on management"], "answer": 1, "why": "Managers who cannot produce timely, consistent numbers are steering without them, and growth makes that more dangerous. Who the owners hire and what they tolerate is a management decision." },
+    { "q": "A company buys a $1,000,000 policy on its president's life. The policy is never assigned to the bank. The president dies. Who receives the money?", "choices": ["The named beneficiary, and the bank has no direct claim", "The bank, as the largest creditor", "The bank and the beneficiary equally"], "answer": 0, "why": "An insurer pays whoever the policy names. Only an assignment acknowledged by the insurer puts the bank ahead. Requiring the policy without the assignment is a common closing miss." }
+   ],
+   "practice": "Write five questions you would ask Dana Whitlock and Luis Serrano in a first meeting, one for each row of the matrix. Under each, note what a strong answer and a weak answer would sound like, and which document would confirm it."
+  },
+  {
+   "id": "m24-l5",
+   "big": "Before a bank lends, it must know who it is dealing with: that the company exists, who owns and controls it, that none of them is on a sanctions list, and that the person signing has the power to sign.",
+   "blocks": [
+    { "t": "p", "x": "[[kyc|Know your customer]] is the name for a set of checks every bank runs before it opens an account or makes a loan. Some come from the [[bsa-aml|Bank Secrecy Act and anti-money-laundering rules]], which aim to keep criminals from hiding behind companies. Others are plain credit sense. A loan to a company that has been dissolved, signed by someone with no authority, may not be collectible from anyone." },
+    { "t": "viz", "kind": "flow", "title": "Four checks before closing", "cap": "The first three are compliance. The fourth decides whether the loan documents bind anyone",
+      "nodes": [
+       { "h": "Identify", "x": "Collect and verify name, address, date of birth and tax number", "tone": "a" },
+       { "h": "Find the owners", "x": "Each person with 25% or more, plus one person in control", "tone": "b" },
+       { "h": "Screen", "x": "Check every name against government sanctions lists", "tone": "c" },
+       { "h": "Confirm entity and authority", "x": "The company exists, is in good standing and approved this loan", "tone": "d" }
+      ] },
+    { "t": "h", "x": "Customer identification" },
+    { "t": "p", "x": "Every bank has a written [[cip|customer identification program]]. Before opening an account, which includes a loan, it collects four items: name, address, an identification number such as a taxpayer number, and for a person, date of birth. Then it verifies them. For a person that usually means a driver's licence or passport. For a company it means formation documents and its tax number. The bank keeps a record of what it relied on." },
+    { "t": "h", "x": "Beneficial owners" },
+    { "t": "p", "x": "A company is a customer, but people stand behind it. A [[beneficial-owner|beneficial owner]] is a person who owns a large share of a company or controls it, whether directly or through other entities. The bank must find those people and identify each one the same way it identifies any individual customer." },
+    { "t": "callout", "kind": "law", "h": "The beneficial ownership rule, as of December 2026", "x": "Banks identify each individual who owns 25% or more of a legal entity customer, and one individual with significant responsibility to control or manage it. Under an order of February 13, 2026, a bank must do this when a customer first opens an account, when facts cast doubt on what it holds, or when its own risk procedures call for it. A rule proposed November 19, 2026 would make that permanent. Domestic companies no longer report their owners to the government, so the bank has to ask." },
+    { "t": "viz", "kind": "bars", "title": "Who crosses the 25% line", "fmt": "pct0", "cap": "Example: an LLC with four members. Two are beneficial owners by share. The bank still needs one control person, who may be any of them or a hired manager",
+      "ref": { "v": 0.25, "label": "25%" },
+      "items": [
+       { "label": "Avery Lin", "v": 0.3, "tone": "a" },
+       { "label": "Blake Osei", "v": 0.26, "tone": "a" },
+       { "label": "Casey Moran", "v": 0.24, "tone": "n" },
+       { "label": "Devon Hale", "v": 0.2, "tone": "n" }
+      ] },
+    { "t": "viz", "kind": "anatomy", "doc": "Beneficial owner certification", "sub": "Larkfield Packaging, Inc.", "title": "The form, filled in for the case", "cap": "A second form is needed for Larkfield Industrial Holdings, with the same two names",
+      "rows": [
+       { "sec": "Individuals who own 25% or more" },
+       { "label": "Dana Whitlock", "v": "60%", "note": "Name, date of birth, address and identification number, each verified" },
+       { "label": "Luis Serrano", "v": "40%", "note": "The same four items" },
+       { "sec": "One individual with significant responsibility to control or manage" },
+       { "label": "Dana Whitlock", "v": "President", "note": "May be an owner already listed, or someone with no ownership" },
+       { "sec": "Certification" },
+       { "label": "Signed by the person opening the account", "note": "States that the information is complete and correct to the best of their knowledge", "tone": "n" }
+      ] },
+    { "t": "h", "x": "OFAC screening" },
+    { "t": "p", "x": "The Treasury's Office of Foreign Assets Control, [[ofac|OFAC]], publishes lists of people, companies and countries that US persons may not do business with. Banks screen the borrower, its owners, the guarantors and the signers before closing, and commonly anyone the loan money goes to, such as the seller of the new converting line. Most matches are false: a common name shared with a listed person. Compare dates of birth and addresses, clear it or send it to compliance, and write down what you did. Nothing closes while a match is open." },
+    { "t": "h", "x": "Entity documents, good standing and authority" },
+    { "t": "viz", "kind": "matrix", "title": "The entity file for each case borrower", "cap": "The names differ by entity type. The questions are the same",
+      "xs": ["Larkfield Packaging, Inc.", "Larkfield Industrial Holdings, LLC"],
+      "ys": ["Proves it exists", "Its internal rules", "Still in good standing", "Who may sign", "Approved this loan"],
+      "cells": [
+       ["Articles of incorporation filed with the state", "Articles of organization filed with the state"],
+       ["Bylaws", "Operating agreement"],
+       ["Certificate of good standing, dated close to closing", "Certificate of good standing, dated close to closing"],
+       ["Officers named in a certificate signed by the corporate secretary", "Managers or members named in the operating agreement"],
+       ["Board resolution approving the line, the equipment loan and the liens", "Member or manager resolution approving the loan and the deed of trust"]
+      ] },
+    { "t": "p", "x": "A [[good-standing|certificate of good standing]] is the state's confirmation that the company exists and has kept up its filings and fees. Companies that fall behind can be suspended, and a suspended company may be unable to sign binding contracts. A [[resolution|borrowing resolution]] is the company's own record that the right people approved this loan and named who may sign. Read the operating agreement or bylaws before you accept it. They may require both owners, or a vote, for borrowing or for pledging the building." },
+    { "t": "callout", "kind": "watch", "h": "Signals worth a second look", "x": "Owners who will not say who the owners are. Layers of companies with no business reason. A company formed days before the request. Names that differ slightly between the tax return, the state record and the application. A signer who appears in none of the entity documents. Any one may be innocent. Each needs an answer in the file." },
+    { "t": "steps", "items": [
+      { "h": "List every party", "x": "Borrowers, guarantors, owners at 25% or more, control persons, signers, and where policy says so, payees." },
+      { "h": "Collect and verify identity", "x": "The four items for each person and each entity, and note what you checked them against." },
+      { "h": "Screen every name", "x": "Before closing, and keep proof of the result." },
+      { "h": "Pull the entity documents and a fresh good standing certificate", "x": "From the state itself where you can. Match legal names letter for letter." },
+      { "h": "Read the rules, then get the resolution", "x": "Make sure the approval follows what the bylaws or operating agreement require." }
+     ] }
+   ],
+   "terms": ["kyc", "bsa-aml", "cip", "beneficial-owner", "ofac", "good-standing", "resolution", "due-diligence", "llc"],
+   "quiz": [
+    { "q": "An LLC is owned 40% by A, 35% by B, 15% by C and 10% by D. A hired chief executive, E, runs it and owns nothing. Whom must the bank identify under the beneficial ownership rule?", "choices": ["All four owners", "A and B only", "A and B as owners, plus one control person, who could be E"], "answer": 2, "why": "A and B each hold 25% or more. The rule also requires one individual who controls or manages the company, and a hired executive qualifies. C and D are below the line unless the bank's own policy reaches lower." },
+    { "q": "An OFAC screen returns a possible match on a guarantor with a common name. What do you do?", "choices": ["Compare date of birth and address, clear it or escalate it, and document the result before closing", "Ignore it, since common names always match", "Decline the loan at once"], "answer": 0, "why": "Most hits are false, but each must be resolved and recorded. Ignoring one risks dealing with a blocked person. Declining at once punishes a customer for sharing a name." },
+    { "q": "An LLC's operating agreement requires written consent of all members for any loan above $250,000. The managing member alone signs for $1,600,000. What is the issue?", "choices": ["None, a managing member can always bind the LLC", "The loan may not be properly authorized, so get all members' consent before closing", "The loan must be cut to $250,000"], "answer": 1, "why": "The company's own rules limit who can commit it. A loan signed outside those rules can be challenged later. The cure is simple and costs nothing if it is done before closing." },
+    { "q": "The file holds a certificate of good standing dated fourteen months ago. Closing is next week. What do you do?", "choices": ["Use it, since the company has not changed", "Ask the borrower to confirm by email", "Order a new one, because a company's status can change at any time"], "answer": 2, "why": "Good standing is a status on a date. A company can be suspended for a missed filing or unpaid fee without its owners noticing. A current certificate from the state is quick to get." }
+   ],
+   "practice": "Make the know-your-customer checklist for the case. List every person and entity the bank must identify, every name it must screen, and every document that proves each company exists and that its signers have authority. Mark which items must be collected twice because there are two borrowers.",
+   "deeper": [
+    { "label": "Beneficial ownership rule, 31 CFR 1010.230", "url": "https://www.ecfr.gov/current/title-31/section-1010.230", "x": "The 25% ownership test and the control person test" },
+    { "label": "FinCEN order of February 13, 2026", "url": "https://www.fincen.gov/system/files/2026-02/FinCEN-Order-CCDExceptiveRelief.pdf", "x": "When a bank must identify and verify beneficial owners under the current relief" }
+   ]
+  }
+ ]
+}

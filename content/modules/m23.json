@@ -1,0 +1,592 @@
+{
+ "id": "m23",
+ "viz": { "kind": "flow", "title": "Seven questions about collateral", "cap": "One lesson each. The last one puts the first six into a single table",
+  "nodes": [
+   { "h": "What is it for?", "x": "Cuts the loss, gives control", "tone": "n" },
+   { "h": "What is it worth?", "x": "Appraisals, agings, liquidation values", "tone": "a" },
+   { "h": "How much will we lend on it?", "x": "Advance rates and lendable value", "tone": "b" },
+   { "h": "Do we really have it?", "x": "Liens, perfection and priority", "tone": "c" },
+   { "h": "Is it protected?", "x": "Title and insurance", "tone": "d" },
+   { "h": "How do loans share it?", "x": "Cross-collateral and releases", "tone": "b" },
+   { "h": "What is left after a sale?", "x": "The liquidation analysis", "tone": "a" }
+  ] },
+ "lessons": [
+  {
+   "id": "m23-l1",
+   "big": "Collateral does not make a borrower more likely to pay. It lowers what the bank loses if the borrower stops, gives the bank control, and gives the borrower a reason to keep trying.",
+   "blocks": [
+    { "t": "p", "x": "[[collateral|Collateral]] is property a borrower pledges so the bank can take and sell it if the loan is not repaid. It is the bank's second way out. Bankers say it that way on purpose. The first way out is the cash the business earns, and a loan is approved because that cash is enough. Collateral is there for the day the first way fails." },
+    { "t": "viz", "kind": "flow", "title": "Three ways out of the Larkfield loans", "cap": "Each one is slower, costlier and less certain than the one before it",
+      "nodes": [
+       { "h": "Primary: cash flow", "x": "The business earns enough to make the payments. Coverage after distributions", "v": 1.43, "fmt": "x", "tone": "a" },
+       { "h": "Secondary: collateral", "x": "Receivables, inventory, equipment and the building are sold", "tone": "b" },
+       { "h": "Tertiary: guarantors", "x": "Dana Whitlock and Luis Serrano pay from what they own", "tone": "c" }
+      ] },
+    { "t": "h", "x": "It reduces loss, not default" },
+    { "t": "p", "x": "Risk on a loan has two separate parts. The first is the chance the borrower stops paying, the [[probability-of-default|probability of default]]. The second is how much of the loan is lost if that happens, the [[loss-given-default|loss given default]]. Multiply them by the amount owed and you have [[expected-loss|expected loss]]. Collateral works on the second part only. A company with a lien on its building runs out of cash exactly as fast as one without." },
+    { "t": "viz", "kind": "formula", "title": "Where collateral acts", "cap": "Cash flow analysis sets the first box. Collateral and guaranties set the second",
+      "parts": [
+       { "h": "Chance of default", "x": "Set by cash flow, the industry and the people", "tone": "a" },
+       { "h": "Loss if it defaults", "x": "Set by collateral and guaranties", "op": "×", "tone": "b" },
+       { "h": "Amount owed", "x": "The balance at the time", "op": "×", "tone": "n" }
+      ],
+      "result": { "h": "Expected loss", "x": "What the bank should expect to lose on average" } },
+    { "t": "calc", "title": "Same borrower, with and without collateral", "x": "Example loan. The chance of default is the same in both cases",
+      "inputs": [
+       { "id": "amt", "label": "Loan amount", "v": 1000000, "fmt": "usd" },
+       { "id": "pd", "label": "Chance of default", "v": 0.03, "fmt": "pct", "min": 0.005, "max": 0.2, "step": 0.005 },
+       { "id": "recU", "label": "Share recovered if unsecured", "v": 0.3, "fmt": "pct0", "min": 0, "max": 1, "step": 0.05 },
+       { "id": "recS", "label": "Share recovered with good collateral", "v": 0.8, "fmt": "pct0", "min": 0, "max": 1, "step": 0.05 }
+      ],
+      "outs": [
+       { "id": "lossU", "label": "Loss if it defaults, unsecured", "f": "amt * (1 - recU)", "fmt": "usd", "expect": 700000 },
+       { "label": "Expected loss, unsecured", "f": "pd * lossU", "fmt": "usd", "expect": 21000 },
+       { "id": "lossS", "label": "Loss if it defaults, secured", "f": "amt * (1 - recS)", "fmt": "usd", "expect": 200000 },
+       { "label": "Expected loss, secured", "f": "pd * lossS", "fmt": "usd", "key": true, "expect": 6000 }
+      ] },
+    { "t": "h", "x": "Control and incentive" },
+    { "t": "viz", "kind": "compare", "title": "Three jobs collateral does", "cap": "Only the first shows up in a liquidation table. The other two work every day the loan is open",
+      "cols": [
+       { "h": "Cuts the loss", "x": "Something to sell", "tone": "b", "items": ["Sale proceeds repay part or all of the loan", "Worth only what a buyer pays on a bad day", "Measured in the liquidation analysis"] },
+       { "h": "Gives control", "x": "A place at the front of the line", "tone": "a", "items": ["The borrower cannot sell or pledge the asset freely", "Other creditors stand behind the bank", "The bank has a seat at the table in a workout or bankruptcy"] },
+       { "h": "Changes behavior", "x": "Something to lose", "tone": "c", "items": ["Owners fight harder for a business when their plant or home is pledged", "They call the bank sooner when trouble starts", "They are less likely to walk away"] }
+      ] },
+    { "t": "p", "x": "The second and third jobs explain why banks take liens on assets they never expect to sell. A [[blanket-lien|blanket lien]] on a company's assets may bring little at auction. But it stops the next lender from taking those assets first, and it means nothing leaves without the bank's consent." },
+    { "t": "h", "x": "Why a loan is never made on collateral alone" },
+    { "t": "list", "items": [
+      "Values fall when you need them: the downturn that breaks the borrower also thins out buyers for its equipment and its building",
+      "Selling is slow and costly: months of legal work, taxes, insurance and upkeep before any cash arrives",
+      "A closed business is worth less: receivables are harder to collect and inventory sells for a fraction",
+      "The bank is not in the business of owning plants: every sale takes staff time and can strain the bank's name in a small town",
+      "Examiners look at repayment first: a loan that can only be repaid by selling its collateral is criticized however good the collateral"
+     ] },
+    { "t": "callout", "kind": "law", "h": "How the regulators word it", "x": "The agencies' definition of a Substandard loan begins: 'inadequately protected by the current sound worth and paying capacity of the obligor or of the collateral pledged, if any.' Paying capacity comes first, and 'if any' tells you collateral is optional. Capacity to pay is not." },
+    { "t": "callout", "kind": "watch", "h": "The words 'well secured'", "x": "When a memo leans on 'well secured' to excuse thin coverage, stop. Ask what happens between the first missed payment and the day the collateral is sold, who pays the costs in between, and what the asset will bring then. If the honest plan is to foreclose, the bank is buying the asset, and it should decide whether it wants to." },
+    { "t": "steps", "items": [
+      { "h": "Ask what it is worth", "x": "To a stranger, soon, with the bank as seller. Lessons 2 and 3." },
+      { "h": "Ask whether the bank really has it", "x": "A valid lien, properly recorded, ahead of everyone else, on property that is insured. Lessons 4 and 5." },
+      { "h": "Ask what is left after a sale", "x": "After costs, time and anyone ahead of the bank. Lessons 6 and 7." }
+     ] }
+   ],
+   "terms": ["collateral", "primary-repayment", "secondary-repayment", "tertiary-repayment", "probability-of-default", "loss-given-default", "expected-loss", "blanket-lien", "substandard"],
+   "quiz": [
+    { "q": "A $500,000 loan has a 4% chance of default. If it defaults, the bank expects to recover 70%. What is the expected loss?", "choices": ["$14,000", "$6,000", "$20,000"], "answer": 1, "why": "The loss in a default is 30% of $500,000, or $150,000. Four percent of that is $6,000. The $14,000 answer uses the share recovered where the share lost belongs." },
+    { "q": "A borrower's coverage is 0.9x and falling. It offers real estate appraised at three times the loan. What is the right view?", "choices": ["Approve, since the bank cannot lose", "Approve at a higher rate to pay for the risk", "The collateral does not repair repayment, so this is a plan to foreclose"], "answer": 2, "why": "Collateral lowers the loss and leaves the chance of default where it was. With coverage under 1.00x, default is the expected outcome. A higher rate makes the payments harder still." },
+    { "q": "Which of these is the control job of collateral?", "choices": ["A second lender cannot take a first lien on the borrower's receivables", "An auction of equipment repays 60% of the loan", "The appraisal comes in above the purchase price"], "answer": 0, "why": "Control means the bank's lien stands ahead of others and the borrower cannot pledge the asset elsewhere. The auction is the loss reduction job. An appraisal is a measurement." },
+    { "q": "A paving contractor defaults in a construction slump. Why is its equipment likely to sell poorly?", "choices": ["Paving equipment has no resale market", "Other contractors are in the same slump, so there are many sellers and few buyers", "The bank's lien lowers the value"], "answer": 1, "why": "The cause of the default also hits the natural buyers. Collateral values and defaults in one industry move together. A lien affects who gets the proceeds and has no effect on the price." }
+   ],
+   "practice": "For each of Larkfield's three loans, write one line naming the primary, secondary and tertiary source of repayment. Then write, for each loan, what would have to happen before the bank needed the second source."
+  },
+  {
+   "id": "m23-l2",
+   "big": "Every asset has several values at once. The useful one for a lender is what a stranger would pay, soon, with the bank as seller, and each kind of collateral has its own way of finding that number.",
+   "blocks": [
+    { "t": "p", "x": "A machine has a price when new, a value on the balance sheet, a value to the company using it and a value at auction. They can differ by half or more. Before any discount or [[advance-rate|advance rate]] is applied, you need a starting value you can defend, and you need to know who produced it and when." },
+    { "t": "viz", "kind": "matrix", "title": "How each kind of collateral is valued", "cap": "The last column is why the starting number is never the lendable number",
+      "xs": ["Who values it", "Starting number", "What shrinks it"],
+      "ys": ["Real estate", "Equipment", "Receivables", "Inventory", "Securities", "Cash value life insurance"],
+      "cells": [
+       ["An independent appraiser, or an evaluation for small loans", "Market value as the property stands", "Time to sell, a design that suits one user, condition"],
+       ["An equipment appraiser or published used prices", "Orderly liquidation value", "Wear, cost to remove, few buyers"],
+       ["The bank, from the aging and a field exam", "Eligible receivables", "Old invoices, offsets, disputes"],
+       ["The bank or an inventory appraiser", "Cost of eligible stock", "Unfinished or custom goods, spoilage"],
+       ["The market, every day", "Current market price", "Price swings, one large holding"],
+       ["The insurance company's statement", "Cash surrender value", "Policy loans, unpaid premiums"]
+      ] },
+    { "t": "h", "x": "Real estate: appraisals and evaluations" },
+    { "t": "p", "x": "An [[appraisal]] is a written opinion of value by a state licensed or certified appraiser. The bank orders it, never the borrower, and the staff who order and review it should be independent of the people making the loan. An [[evaluation]] is a simpler estimate of market value that federal rules allow for smaller loans. It can be done by a qualified person who is not an appraiser, but it must still be written, supported and independent." },
+    { "t": "viz", "kind": "tiles", "title": "Appraisal thresholds", "cap": "As of December 2026. Above the amount an appraisal is required. Below it an evaluation is still required",
+      "items": [
+       { "v": 400000, "fmt": "usd", "label": "Residential real estate loan", "tone": "a" },
+       { "v": 500000, "fmt": "usd", "label": "Commercial real estate loan", "tone": "b" },
+       { "v": 1000000, "fmt": "usd", "label": "Business loan not repaid mainly from sale or rental of real estate", "tone": "c" }
+      ] },
+    { "t": "p", "x": "Many banks set their own lines lower. Read which value the report gives. [[as-is-value|As-is value]] is the property today. [[as-completed-value|As-completed]] and [[as-stabilized-value|as-stabilized]] values assume construction is finished or the building is leased up, and they are not yet real. The Larkfield building was appraised at {{propco.property.appraised|usd}} in {{propco.property.appraisalDate|text}}. Always test an appraisal against the property's own income." },
+    { "t": "calc", "title": "Check the appraisal with the income", "x": "The case building: underwritten income divided by the cap rate",
+      "inputs": [
+       { "id": "noi", "label": "Underwritten net operating income", "v": 191602, "fmt": "usd" },
+       { "id": "cap", "label": "Cap rate", "v": 0.0725, "fmt": "pct2", "min": 0.05, "max": 0.1, "step": 0.0025 },
+       { "id": "appr", "label": "Appraised value", "v": 2650000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "val", "label": "Value from income", "f": "noi / cap", "fmt": "usd", "key": true, "expect": 2642786 },
+       { "label": "Gap from the appraisal", "f": "val / appr - 1", "fmt": "pct", "expect": -0.0027 }
+      ] },
+    { "t": "h", "x": "Equipment" },
+    { "t": "viz", "kind": "compare", "title": "Three values for the same machine", "cap": "Lenders work from the middle or the right column, never the left",
+      "cols": [
+       { "h": "Fair market value in place", "x": "Installed and running", "tone": "n", "items": ["A willing buyer and seller, no pressure", "Assumes the buyer keeps using it where it stands", "The highest of the three"] },
+       { "h": "Orderly liquidation value", "x": "Sold piece by piece with time to find buyers", "tone": "b", "items": ["Seller must sell, but has a few months", "Buyer pays to remove and move it", "The usual basis for a loan"] },
+       { "h": "Forced liquidation value", "x": "Sold at auction on short notice", "tone": "d", "items": ["Everything goes on one day", "Whoever shows up sets the price", "The lowest of the three"] }
+      ] },
+    { "t": "viz", "kind": "bars", "title": "Larkfield's existing equipment", "fmt": "usd", "cap": "Book value is cost less depreciation. It says nothing about what a buyer would pay",
+      "items": [
+       { "label": "Book value at the end of FY2025", "v": 1385000, "tone": "n" },
+       { "label": "Liquidation value in the file", "v": 900000, "tone": "b" },
+       { "label": "Left after the existing equipment notes", "v": 319000, "tone": "a" }
+      ] },
+    { "t": "h", "x": "Receivables and inventory" },
+    { "t": "p", "x": "Receivables are valued from the [[aging|aging report]], which sorts unpaid invoices by how old they are. Old invoices are usually disputed or uncollectible, so the bank removes them before it counts anything. What is left is [[eligible-receivables|eligible receivables]]. A [[field-exam|field exam]] tests whether the aging is true by tracing invoices to shipping records and cash receipts." },
+    { "t": "viz", "kind": "anatomy", "doc": "Accounts receivable aging", "sub": "Larkfield Packaging, September 30, 2026", "fmt": "usd", "title": "From the aging to eligible receivables", "cap": "About 14% of the total is more than 60 days old. Ask which customers",
+      "rows": [
+       { "label": "Current", "v": 793487 },
+       { "label": "31 to 60 days", "v": 307156 },
+       { "label": "61 to 90 days", "v": 102385, "note": "Still counted here. Watch whether it grows", "tone": "c" },
+       { "label": "Over 90 days", "v": 76789, "note": "Too old to lend against", "tone": "d" },
+       { "label": "Total receivables", "v": 1279817 },
+       { "sec": "Taken out before lending" },
+       { "label": "Over 90 days", "v": -76789 },
+       { "label": "Contra accounts", "v": -20000, "note": "Customers Larkfield also owes. They can net the two and pay nothing", "tone": "d" },
+       { "label": "Eligible receivables", "v": 1183028, "hl": true }
+      ] },
+    { "t": "p", "x": "Inventory is valued at cost, by kind. Of Larkfield's {{collateral.inventory.total|usd}}, raw paper is {{collateral.inventory.rawMaterials|usd}} and finished boxes are {{collateral.inventory.finished|usd}}. Work in process of {{collateral.inventory.wip|usd}} is left out, because half-made goods have no buyer." },
+    { "t": "h", "x": "Securities and life insurance" },
+    { "t": "p", "x": "Listed stocks, bonds and funds have a price every day, so their value is easy to find and easy to lose. Ask how concentrated the account is and how thinly each holding trades. Retirement accounts generally cannot be pledged. Life insurance is collateral only if the policy has built up cash value. Ask the insurer in writing for the cash surrender value net of any policy loans. Term insurance has none." },
+    { "t": "callout", "kind": "watch", "h": "Every value has a date", "x": "A value is a photograph. Write the date beside each one and ask what has changed since. Banks commonly refresh values at renewal, when the market moves sharply, when a loan becomes a problem and before any foreclosure." }
+   ],
+   "terms": ["appraisal", "evaluation", "as-is-value", "as-completed-value", "as-stabilized-value", "aging", "eligible-receivables", "field-exam", "fair-market-value", "liquidation-value"],
+   "quiz": [
+    { "q": "A bank is asked for a $350,000 loan secured by a small commercial building. What do the federal appraisal rules require as of December 2026?", "choices": ["An appraisal, because all real estate loans need one", "Nothing, because the loan is under $500,000", "At least an evaluation, and the bank's own policy may still call for an appraisal"], "answer": 2, "why": "Below the $500,000 commercial threshold an appraisal is not required, but an evaluation is. Small loans are not free of valuation rules, and many banks choose to appraise anyway." },
+    { "q": "An aging totals $800,000. Invoices over 90 days are $60,000 and contra accounts are $15,000. At an 80% advance rate, how much can be borrowed?", "choices": ["$640,000", "$580,000", "$725,000"], "answer": 1, "why": "Eligible receivables are $800,000 less $60,000 less $15,000, or $725,000. Eighty percent of that is $580,000. The $640,000 answer skips the ineligibles, and $725,000 is the eligible amount before the advance rate." },
+    { "q": "A machine cost $400,000 two years ago and sits on the books at $280,000. An appraiser gives $190,000 at orderly liquidation and $130,000 at forced liquidation. Where does collateral analysis start?", "choices": ["$190,000, or $130,000 if a quick sale is likely", "$280,000, the book value", "$400,000, what it cost"], "answer": 0, "why": "The bank would be a seller under pressure, so liquidation value is the relevant one. Cost and book value are accounting figures that describe the past." },
+    { "q": "A guarantor offers $300,000 of stock in one small, thinly traded company. Compared with $300,000 in a broad index fund, how should the bank treat it?", "choices": ["The same, since both are worth $300,000 today", "As worthless, since it is a single stock", "Lend a smaller share against it, since the price can fall fast and a sale could move the market"], "answer": 2, "why": "Both have a market price, but one holding in a thin market can drop sharply and may be hard to sell in size. It has value, so calling it worthless goes too far. The answer is a lower advance rate." }
+   ],
+   "practice": "Using the case aging, work out eligible receivables by hand. Then find the share of total receivables that is more than 60 days old, and say whether that fits with days receivable of {{opco.ytd2026.arDays|days}} or raises a question.",
+   "deeper": [
+    { "label": "Appraisal rule, 12 CFR 323.3", "url": "https://www.ecfr.gov/current/title-12/section-323.3", "x": "When an appraisal is required and when an evaluation will do" },
+    { "label": "Interagency Appraisal and Evaluation Guidelines", "url": "https://www.occ.gov/news-issuances/bulletins/2010/bulletin-2010-42.html", "x": "What regulators expect in an appraisal, an evaluation and the bank's review of each" }
+   ]
+  },
+  {
+   "id": "m23-l3",
+   "big": "Lendable value is the bank's haircut on market value: value times an advance rate. The riskier, slower or harder to sell the asset, the smaller the share a bank will lend against it.",
+   "blocks": [
+    { "t": "p", "x": "Once you have a value, you do not lend all of it. You lend a share, called the [[advance-rate|advance rate]], and the result is the [[lendable-value|lendable value]]. The gap between the two is the bank's margin for being wrong about the value, for the cost of selling, and for the interest that builds up while it waits." },
+    { "t": "viz", "kind": "formula", "title": "Lendable value of the Larkfield building", "cap": "The $662,500 left out is the cushion",
+      "parts": [
+       { "h": "Appraised value", "x": "October 2026", "v": 2650000, "fmt": "usd", "tone": "n" },
+       { "h": "Advance rate", "x": "The bank's policy for this kind of property", "v": 0.75, "fmt": "pct0", "op": "×", "tone": "b" }
+      ],
+      "result": { "h": "Lendable value", "x": "The most the bank would lend on this asset", "v": 1987500, "fmt": "usd" } },
+    { "t": "h", "x": "Typical rates by asset" },
+    { "t": "table", "head": ["Asset", "Commonly", "Why"],
+      "rows": [
+       ["Cash on deposit at the bank", "95% to 100%", "Nothing to sell"],
+       ["Treasury and high grade bonds", "80% to 90%", "Priced daily, small swings"],
+       ["Listed stocks and stock funds", "50% to 75%", "Priced daily, large swings"],
+       ["Cash value life insurance", "90% to 95% of surrender value", "The insurer pays on request"],
+       ["Eligible receivables", "75% to 85%", "Turn to cash in weeks if the customers are sound"],
+       ["Inventory", "25% to 50%, often with a dollar cap", "Must be sold, then collected"],
+       ["New equipment", "Up to 80% of cost", "Loses value the day it is installed"],
+       ["Used equipment", "50% to 80% of liquidation value", "Narrow market, cost to remove"],
+       ["Improved commercial real estate", "65% to 80%", "Slow to sell, costly to hold"],
+       ["Raw land", "50% to 65%", "No income, few buyers"]
+      ],
+      "note": "These are common practice, not rules. Each bank sets its own rates in [[credit-policy|credit policy]], and they differ by bank and by borrower." },
+    { "t": "p", "x": "The pattern is simple. The closer an asset is to cash, and the steadier its price, the higher the rate. Receivables are one step from cash: a customer has to pay. Inventory is two steps: it must be sold, then the customer has to pay. That is why inventory gets a lower rate and often a cap. The case uses {{collateral.borrowingBase.invRate|pct0}} of eligible inventory, which works out to $449,209, capped at {{collateral.borrowingBase.invCap|usd}}." },
+    { "t": "callout", "kind": "law", "h": "Real estate has ceilings set by regulators", "x": "Federal guidelines set supervisory [[ltv|loan to value]] limits: 65% for raw land, 75% for land development, 80% for commercial and multifamily construction, and 85% for improved property. All of a bank's loans above the limits together may not exceed 100% of its capital, with a tighter 30% cap for loans other than those on one to four family homes. Bank policy is usually stricter than the limits. The case bank lends up to 75% on improved commercial property." },
+    { "t": "viz", "kind": "scale", "title": "Where the Larkfield real estate loan falls", "min": 0, "max": 1, "fmt": "pct0", "cap": "Loan of $1,600,000 against an appraised value of $2,650,000",
+      "zones": [
+       { "to": 0.75, "label": "Within the case bank's policy", "tone": "good" },
+       { "to": 0.85, "label": "Policy exception", "tone": "warn" },
+       { "to": 1, "label": "Over the supervisory limit", "tone": "bad" }
+      ],
+      "marks": [ { "v": 0.6038, "label": "Loan to value" } ] },
+    { "t": "h", "x": "The case, asset by asset" },
+    { "t": "viz", "kind": "cols", "title": "Value against lendable value", "fmt": "usd", "xname": "Collateral", "cap": "Inventory loses the most. It is discounted, and then it is capped",
+      "cats": ["Receivables", "Inventory", "New equipment", "Building"],
+      "series": [
+       { "name": "Value in the file", "tone": "a", "vals": [1279817, 1020929, 600000, 2650000] },
+       { "name": "Lendable value", "tone": "b", "vals": [946422, 300000, 480000, 1987500] }
+      ] },
+    { "t": "calc", "title": "Build the case's lendable value", "x": "Change a rate to see what it does to coverage of the $2,830,000 requested",
+      "inputs": [
+       { "id": "ar", "label": "Eligible receivables", "v": 1183028, "fmt": "usd" },
+       { "id": "arRate", "label": "Receivables advance rate", "v": 0.8, "fmt": "pct0", "min": 0.5, "max": 0.9, "step": 0.05 },
+       { "id": "inv", "label": "Eligible inventory", "v": 898418, "fmt": "usd" },
+       { "id": "invRate", "label": "Inventory advance rate, capped at $300,000", "v": 0.5, "fmt": "pct0", "min": 0, "max": 0.6, "step": 0.05 },
+       { "id": "eq", "label": "Cost of the new converting line", "v": 600000, "fmt": "usd" },
+       { "id": "eqRate", "label": "Equipment advance rate", "v": 0.8, "fmt": "pct0", "min": 0.5, "max": 1, "step": 0.05 },
+       { "id": "re", "label": "Appraised value of the building", "v": 2650000, "fmt": "usd" },
+       { "id": "reRate", "label": "Real estate advance rate", "v": 0.75, "fmt": "pct0", "min": 0.5, "max": 0.85, "step": 0.05 }
+      ],
+      "outs": [
+       { "id": "arL", "label": "Receivables", "f": "ar * arRate", "fmt": "usd", "expect": 946422 },
+       { "id": "invL", "label": "Inventory", "f": "min(inv * invRate, 300000)", "fmt": "usd", "expect": 300000 },
+       { "id": "eqL", "label": "New equipment", "f": "eq * eqRate", "fmt": "usd", "expect": 480000 },
+       { "id": "reL", "label": "Building", "f": "re * reRate", "fmt": "usd", "expect": 1987500 },
+       { "id": "tot", "label": "Total lendable value", "f": "arL + invL + eqL + reL", "fmt": "usd", "expect": 3713922 },
+       { "label": "Collateral coverage of all three loans", "f": "tot / 2830000", "fmt": "x", "key": true, "expect": 1.3123,
+         "test": { "op": ">=", "v": 1, "pass": "Lendable value covers the loans", "fail": "Lendable value falls short of the loans" } }
+      ] },
+    { "t": "h", "x": "Loan to value versus collateral coverage" },
+    { "t": "p", "x": "These are the same idea turned over. [[ltv|Loan to value]] divides the loan by the market value of one asset, and lower is safer. It is the usual measure for real estate. Collateral coverage divides collateral by the loan, and higher is safer. It is usually figured on lendable value, across everything pledged. The building shows both: loan to value is {{collateral.realEstate.ltv|pct}} on market value, and coverage is 1.24x on lendable value." },
+    { "t": "table", "head": ["Loan", "Amount", "Lendable collateral", "Coverage"], "fmt": "usd",
+      "rows": [
+       ["Line of credit", 750000, 1246422, "1.66x"],
+       ["Equipment loan", 480000, 480000, "1.00x"],
+       ["Real estate loan", 1600000, 1987500, "1.24x"],
+       { "cells": ["All three", 2830000, 3713922, "1.31x"], "total": true }
+      ],
+      "note": "The line is shown at its full commitment. Its collateral is the borrowing base before the commitment limit is applied." },
+    { "t": "callout", "kind": "watch", "h": "What is not in the total", "x": "The existing equipment is left out. Other lenders hold first liens for {{collateral.equipmentExisting.priorLiens|usd}} against a liquidation value of {{collateral.equipmentExisting.liquidationValue|usd}}. The $319,000 behind them is real support, but a second position is too uncertain to lend against. Note it in the memo as extra and keep it out of lendable value." },
+    { "t": "steps", "items": [
+      { "h": "Start from a supported value", "x": "An appraisal, an aging, an invoice or a liquidation estimate, each with its date." },
+      { "h": "Remove what is ineligible", "x": "Old receivables, work in process, assets with someone else's lien ahead of yours." },
+      { "h": "Apply the policy advance rate and any cap", "x": "Use the bank's own rates, and flag every place you went above them." },
+      { "h": "Compare with the loan both ways", "x": "Loan to value for each real estate loan, and collateral coverage for each loan and for the relationship." }
+     ] }
+   ],
+   "terms": ["advance-rate", "lendable-value", "ltv", "supervisory-ltv", "credit-policy", "policy-exception", "borrowing-base", "eligible-receivables", "collateral"],
+   "quiz": [
+    { "q": "Used equipment has an orderly liquidation value of $300,000 and policy allows 70%. The borrower asks for $240,000. What do you find?", "choices": ["Lendable value is $210,000, so the request is $30,000 over", "Lendable value is $240,000, so the request fits", "Lendable value is $300,000, so there is $60,000 to spare"], "answer": 0, "why": "Seventy percent of $300,000 is $210,000. The request needs $30,000 more collateral, a smaller loan, or an approved exception. The other answers skip the advance rate or apply it to the wrong number." },
+    { "q": "A loan to value of 80% is the same as collateral coverage, on market value, of what?", "choices": ["0.80x", "1.20x", "1.25x"], "answer": 2, "why": "Coverage is value divided by loan: 100 divided by 80 is 1.25x. The 1.20x answer adds the 20% cushion to 1, which measures the cushion against the value when it should be against the loan." },
+    { "q": "Why does inventory get a lower advance rate than receivables?", "choices": ["Inventory is always worth less than receivables", "Inventory must still be sold and then collected, and it sells poorly when a business closes", "Regulators set the inventory rate"], "answer": 1, "why": "Inventory is two steps from cash and loses the most value in a liquidation. Its size against receivables has nothing to do with it, and advance rates on business assets are bank policy." },
+    { "q": "Bank policy allows 75% on improved commercial property. The supervisory limit is 85%. A loan is proposed at 80%. What is it?", "choices": ["Fine, since it is under the supervisory limit", "A policy exception that needs approval and tracking, though it is within the supervisory limit", "Not allowed under any approval"], "answer": 1, "why": "The bank's own policy is the first test, and 80% breaks it. That makes it a [[policy-exception|policy exception]] with a stated reason and the right approval. The supervisory limit is a separate, higher ceiling." }
+   ],
+   "practice": "Rebuild the case's lendable value by hand: receivables, inventory with the cap, the new converting line and the building. Check your total against the worked example. Then work out the total with the inventory cap removed, and write one sentence on why a bank keeps the cap.",
+   "deeper": [
+    { "label": "Real estate lending standards, 12 CFR Part 365", "url": "https://www.ecfr.gov/current/title-12/part-365", "x": "The supervisory loan to value limits and how loans above them are counted" }
+   ]
+  },
+  {
+   "id": "m23-l4",
+   "big": "A lien is only as good as three steps: the borrower grants it in writing, the bank puts the world on notice in the right place, and nobody else got there first.",
+   "blocks": [
+    { "t": "p", "x": "A [[lien]] is the bank's legal claim on a specific asset. Listing an asset in the credit memo does not create one. A lien that was never granted, or was filed in the wrong place, or sits behind someone else's, can leave the bank with nothing but a place in line with the unsecured creditors." },
+    { "t": "viz", "kind": "flow", "title": "Three steps to a lien that works", "cap": "Miss the second step and the lien can lose to a later lender or a bankruptcy trustee",
+      "nodes": [
+       { "h": "Grant", "x": "The owner of the asset signs a security agreement, deed of trust or mortgage", "tone": "a" },
+       { "h": "Perfect", "x": "The bank gives public notice in the way the law requires for that kind of asset", "tone": "b" },
+       { "h": "Check priority", "x": "The bank searches for anyone who filed, recorded or took control earlier", "tone": "c" }
+      ] },
+    { "t": "h", "x": "How each kind of asset is perfected" },
+    { "t": "p", "x": "[[perfection|Perfection]] is the step that makes the lien good against other creditors. The method depends on the asset. Real estate liens are recorded in county land records. Most business assets are covered by a [[ucc-1|UCC-1 financing statement]], a one page public notice filed with a state. Some assets need more than a filing." },
+    { "t": "viz", "kind": "matrix", "title": "Granting and perfecting, asset by asset", "cap": "Under the uniform text of the Uniform Commercial Code. Each state enacts its own version",
+      "xs": ["Document that grants the lien", "How the bank perfects", "Where"],
+      "ys": ["Real estate", "Receivables, inventory, equipment", "Titled vehicles", "Deposit accounts", "Securities accounts", "Stock certificates and notes", "Life insurance"],
+      "cells": [
+       ["Deed of trust or mortgage", "Record it", "The county where the property sits"],
+       ["Security agreement", "File a UCC-1", "The state where the borrower is organized"],
+       ["Security agreement", "Have the lien noted on the certificate of title", "The state motor vehicle agency"],
+       ["Security agreement", "Control: hold the account, or sign a control agreement with the bank that does", "No public filing"],
+       ["Security or pledge agreement", "Control agreement with the broker", "A filing is possible but ranks behind control"],
+       ["Pledge agreement", "Possession: the bank holds the original", "The bank's vault"],
+       ["Assignment of the policy", "The insurer acknowledges the assignment", "The insurance company's records"]
+      ] },
+    { "t": "p", "x": "A [[deed-of-trust|deed of trust]] and a [[mortgage]] do the same job. A deed of trust adds a neutral trustee who holds a power of sale, which in many states lets the lender foreclose without a court case. Which one is used depends on the state. The case property is in California, and the file calls for a first deed of trust with an [[assignment-of-rents|assignment of rents]]." },
+    { "t": "callout", "kind": "law", "h": "Four rules about UCC filings", "x": "Under the uniform text, which states adopt with small changes: a financing statement lasts five years. It can be continued only in the six months before it lapses. A corporation or LLC is located in the state where it was organized, which is not always where its plant is. And a lender that finances the purchase of equipment can come ahead of an earlier blanket lien on that equipment if it perfects within 20 days after the borrower receives it." },
+    { "t": "viz", "kind": "timeline", "title": "The life of a UCC-1", "cap": "A continuation filed too early does not count, and one filed late finds the lien already gone",
+      "items": [
+       { "when": "Day 1", "h": "Filed", "x": "Priority dates from here", "tone": "a" },
+       { "when": "Years 1 to 4.5", "h": "In effect", "x": "No action needed. Amend it if the borrower changes its name", "tone": "n" },
+       { "when": "Last 6 months", "h": "Continuation window", "x": "The only time a continuation can be filed. Put it on a tickler at closing", "tone": "c" },
+       { "when": "Year 5", "h": "Lapses", "x": "Unless continued. The lien becomes unperfected and can drop behind others", "tone": "d" }
+      ] },
+    { "t": "h", "x": "First versus second position" },
+    { "t": "p", "x": "[[priority|Priority]] is the order in which liens on the same asset are paid. The general rule is first in time: the first to file or record comes first. The first lienholder is paid in full before the second gets a dollar. Larkfield's existing equipment shows what second position means. Other lenders financed those machines and hold the [[first-lien|first liens]]. Our bank's [[blanket-lien|blanket lien]] picks up the same machines, but behind them." },
+    { "t": "viz", "kind": "stack", "title": "Who is paid from $900,000 of existing equipment", "fmt": "usd", "scale": true, "top": "Paid first", "bottom": "Paid last", "cap": "The second lien absorbs every dollar of lost value before the first lien loses one",
+      "layers": [
+       { "h": "Existing equipment notes, other lenders", "x": "First liens", "v": 581000, "tone": "d" },
+       { "h": "Our bank's blanket lien", "x": "Second position: whatever is left", "v": 319000, "tone": "a" }
+      ] },
+    { "t": "calc", "title": "What a fall in value does to a second lien", "x": "The case's existing equipment. The first lien stays the same size as value falls",
+      "inputs": [
+       { "id": "val", "label": "Liquidation value", "v": 900000, "fmt": "usd" },
+       { "id": "prior", "label": "First liens ahead of the bank", "v": 581000, "fmt": "usd" },
+       { "id": "drop", "label": "Fall in value", "v": 0.3, "fmt": "pct0", "min": 0, "max": 0.6, "step": 0.05 }
+      ],
+      "outs": [
+       { "id": "now", "label": "Left for the second lien today", "f": "val - prior", "fmt": "usd", "expect": 319000 },
+       { "id": "later", "label": "Left for the second lien after the fall", "f": "max(0, val * (1 - drop) - prior)", "fmt": "usd", "key": true, "expect": 49000 },
+       { "label": "Share of the second lien's value lost", "f": "1 - later / now", "fmt": "pct", "expect": 0.8464 }
+      ] },
+    { "t": "h", "x": "Purchase-money priority" },
+    { "t": "p", "x": "There is one large exception to first in time. A lender whose money buys a specific asset holds a [[pmsi|purchase-money security interest]] and can come ahead of an earlier blanket lien on that asset. For equipment the lender must perfect within 20 days after delivery. For inventory it must also notify the earlier lender first. The new converting line is financed this way. It is also why you check whether the existing equipment lenders claim only their own machines or all equipment." },
+    { "t": "viz", "kind": "graph", "title": "Liens on the case collateral after closing", "cap": "Our bank is first on everything except the machines other lenders financed",
+      "nodes": [
+       { "id": "bldg", "h": "The building", "x": "Appraised at $2,650,000", "col": 1, "row": 1, "tone": "n" },
+       { "id": "arinv", "h": "Receivables and inventory", "x": "Secure the line of credit", "col": 2, "row": 1, "tone": "n" },
+       { "id": "newline", "h": "New converting line", "x": "Cost $600,000", "col": 3, "row": 1, "tone": "n" },
+       { "id": "bank", "h": "Our bank", "x": "Three new loans", "col": 2, "row": 2, "tone": "a" },
+       { "id": "oldeq", "h": "Existing equipment", "x": "Liquidation value $900,000", "col": 2, "row": 3, "tone": "n" },
+       { "id": "others", "h": "Other equipment lenders", "x": "Notes of $581,000", "col": 4, "row": 3, "tone": "d" }
+      ],
+      "edges": [
+       { "from": "bank", "to": "bldg", "label": "First deed" },
+       { "from": "bank", "to": "arinv", "label": "First, UCC-1" },
+       { "from": "bank", "to": "newline", "label": "First, purchase-money" },
+       { "from": "bank", "to": "oldeq", "label": "Second, blanket" },
+       { "from": "others", "to": "oldeq", "label": "First" }
+      ] },
+    { "t": "h", "x": "Prior liens you did not expect" },
+    { "t": "list", "items": [
+      "Unpaid property taxes, which come ahead of a mortgage almost everywhere",
+      "Tax liens and court judgments filed against the borrower",
+      "Liens of contractors and suppliers who were not paid for work on the building",
+      "The old lender's filing, still on record because nobody terminated it at payoff",
+      "A landlord's claim on equipment that sits in leased space"
+     ] },
+    { "t": "steps", "items": [
+      { "h": "Search before you lend", "x": "UCC, tax lien and judgment searches on the exact legal name of each borrower, and a title search on the real estate." },
+      { "h": "Get the grant signed by the owner of the asset", "x": "The property company signs the deed of trust. The operating company signs the security agreement." },
+      { "h": "Perfect in the right place", "x": "Record, file, take control or take possession, as the asset requires. For equipment bought with the loan, within 20 days of delivery." },
+      { "h": "Search again after closing", "x": "Confirm your filing appears, that paid-off liens are gone and that nothing slipped in ahead of you." },
+      { "h": "Calendar the continuation", "x": "Set a [[tickler]] for four and a half years out, on the day you file." }
+     ] }
+   ],
+   "terms": ["lien", "perfection", "priority", "ucc-1", "security-agreement", "deed-of-trust", "mortgage", "pmsi", "blanket-lien", "first-lien"],
+   "quiz": [
+    { "q": "A UCC-1 was filed on March 1, 2022. When can the bank file a continuation?", "choices": ["Any time before March 1, 2027", "Only between September 1, 2026 and March 1, 2027", "Any time, even after it lapses"], "answer": 1, "why": "A financing statement lasts five years and can be continued only in the last six months. Filing earlier has no effect, which is the trap in the first answer. After the lapse the lien is unperfected." },
+    { "q": "Equipment brings $500,000 at liquidation. A first lien of $350,000 is ahead of the bank's $200,000 second lien loan. What does the bank recover?", "choices": ["Nothing", "$200,000", "$500,000", "$150,000"], "answer": 3, "why": "The first lien takes $350,000 and the bank gets the remaining $150,000, leaving it $50,000 short. The $200,000 answer forgets that the first lien is paid in full before the second receives anything." },
+    { "q": "A borrower is a Delaware LLC whose only plant is in Ohio. Where does the bank file the UCC-1 on its equipment?", "choices": ["Delaware", "Ohio", "The county where the plant sits"], "answer": 0, "why": "A registered organization is located in its state of organization, so the filing goes to Delaware. Filing only where the plant sits is a common and costly mistake. County records are for real estate." },
+    { "q": "A machine is delivered June 1. The lender that financed it files its UCC-1 on June 30. Another bank has an older blanket lien on all equipment. Who is first on the machine?", "choices": ["The purchase-money lender, because its money bought the machine", "They share equally", "The blanket lender, because the purchase-money filing missed the 20 day window"], "answer": 2, "why": "Purchase-money priority on equipment depends on perfecting within 20 days after the borrower receives it. June 30 is 29 days. The lien is still valid, but it ranks by filing date, behind the older blanket lien." }
+   ],
+   "practice": "Draw the lien picture for the case after closing: one box for each asset, with the lenders stacked on it in order of priority. Mark the asset where our bank is second. Then list the three searches you would order before closing and what each could turn up.",
+   "deeper": [
+    { "label": "UCC 9-515, duration of a financing statement", "url": "https://www.law.cornell.edu/ucc/9/9-515", "x": "The five year life and the six month continuation window" },
+    { "label": "UCC 9-307, location of the debtor", "url": "https://www.law.cornell.edu/ucc/9/9-307", "x": "Why a company is located where it was organized" },
+    { "label": "UCC 9-324, purchase-money priority", "url": "https://www.law.cornell.edu/ucc/9/9-324", "x": "The 20 day rule for goods and the notice rule for inventory" }
+   ]
+  },
+  {
+   "id": "m23-l5",
+   "big": "A lien on real estate is worth what the title behind it is worth, and a building is worth nothing as collateral the day after an uninsured fire. Title insurance and property insurance close those two gaps.",
+   "blocks": [
+    { "t": "p", "x": "Two things can make good collateral worthless without any change in the market. Someone else can turn out to have a better claim to the property. Or the property can burn, flood or blow down. The bank cannot prevent either, so it makes sure someone else pays if they happen." },
+    { "t": "h", "x": "Title insurance" },
+    { "t": "p", "x": "A lender's [[title-insurance|title insurance]] policy insures that the bank's deed of trust is a valid lien in the position stated, subject only to the exceptions listed in the policy. It is paid for once, at closing, and lasts as long as the loan. Before it issues a policy, the title company searches the public record and sends a commitment, called a preliminary report in some states. That document is the one to read." },
+    { "t": "viz", "kind": "anatomy", "doc": "Title commitment", "sub": "Example for the Larkfield building. The exceptions shown are illustrations", "title": "Reading a title commitment", "cap": "Schedule A says what will be insured. Schedule B says what must happen first and what will be left out",
+      "rows": [
+       { "sec": "Schedule A: what will be insured" },
+       { "label": "Proposed insured", "v": "Our bank", "note": "Must name the lender exactly" },
+       { "label": "Policy amount", "v": 1600000, "fmt": "usd", "note": "Matches the loan" },
+       { "label": "Title is held by", "v": "Larkfield Industrial Holdings, LLC", "note": "Must be the party that signs the deed of trust", "hl": true },
+       { "label": "The land", "v": "Legal description", "note": "Same parcel as the appraisal and the survey?" },
+       { "sec": "Schedule B, part 1: requirements" },
+       { "label": "Pay off and release the existing deed of trust", "v": 1412000, "fmt": "usd", "note": "Until the other bank's lien is released, ours is second", "tone": "d" },
+       { "label": "Entity documents and signing authority", "note": "The title company checks who may sign for the LLC" },
+       { "sec": "Schedule B, part 2: exceptions the policy will not cover" },
+       { "label": "Property taxes not yet due", "note": "Normal. Taxes past due are not", "tone": "n" },
+       { "label": "Utility easement along one boundary", "note": "Usually harmless. Check that it does not run under the building", "tone": "n" },
+       { "label": "Matters a survey would show", "note": "Removed when the bank supplies a survey", "tone": "c" },
+       { "label": "Unrecorded liens for construction work", "note": "A live risk here: the loan pays for a new roof and dock doors", "tone": "d" },
+       { "label": "Rights of tenants in possession", "note": "The tenant is Larkfield Packaging, under its lease through 2035", "tone": "n" }
+      ] },
+    { "t": "p", "x": "Every exception is something the policy will not pay for. Sort them into three piles: clear it before closing, accept it, or ask a question. Old liens must be paid and released. Easements and restrictions are usually fine once you know where they run, which is what a [[survey]] shows. Construction is a special case. In many states a contractor's lien can reach back to the day work began, ahead of a deed of trust recorded later. Ask the title company for coverage against those liens and collect a [[lien-waiver|lien waiver]] with each payment." },
+    { "t": "h", "x": "Hazard insurance" },
+    { "t": "p", "x": "[[hazard-insurance|Hazard insurance]] pays to repair or replace property damaged by fire, wind and similar events. The bank needs to be named on the policy in the right way, or the insurer will pay the borrower alone. How it is named depends on what is insured." },
+    { "t": "viz", "kind": "compare", "title": "Three ways a bank appears on a policy", "cap": "Only the first two bring the bank money after a loss to its collateral",
+      "cols": [
+       { "h": "Mortgagee", "x": "On the policy covering the building", "tone": "a", "items": ["Claims on the building are paid to the bank and the owner together", "The bank stays protected even if the owner's own act voids the policy", "The bank is told before the policy is cancelled"] },
+       { "h": "Lender loss payee", "x": "On the policy covering equipment and inventory", "tone": "b", "items": ["Does for business property what the mortgagee clause does for buildings", "Ask for the lender's form, which carries the same protections", "Needed for every loan secured by equipment or inventory"] },
+       { "h": "Additional insured", "x": "On the liability policy", "tone": "n", "items": ["Protects the bank if it is sued over an injury at the property", "Pays nothing toward a damaged building", "Often supplied by mistake in place of the other two"] }
+      ] },
+    { "t": "list", "items": [
+      "The named insured is the entity that owns the asset: the property company for the building, the operating company for equipment and inventory",
+      "The coverage amount would rebuild or replace, and is at least what policy requires against the loan",
+      "The bank's name and address are exactly right on the mortgagee or loss payee line",
+      "The policy covers lost income while the plant is rebuilt",
+      "The expiration date is on a [[tickler]], with proof of renewal required before it passes"
+     ] },
+    { "t": "h", "x": "Flood insurance" },
+    { "t": "p", "x": "Standard hazard policies do not cover flood. Federal law puts the duty on the bank: before it makes a loan secured by a building, it must find out whether the building is in a [[flood-zone|special flood hazard area]], and if so, see that [[flood-insurance|flood insurance]] is in place." },
+    { "t": "viz", "kind": "flow", "title": "The flood steps on a real estate loan", "cap": "The first step applies to every loan secured by a building, whatever the weather history",
+      "nodes": [
+       { "h": "Order a flood determination", "x": "On the standard federal form, for each building taken as collateral", "tone": "n" },
+       { "h": "In a special flood hazard area?", "x": "If not, the law requires nothing more. Keep the form in the file", "tone": "c" },
+       { "h": "Give the borrower the required notice", "x": "In time for coverage to be bought before closing", "tone": "b" },
+       { "h": "Insurance in place at closing", "x": "With the bank named, and proof in the file", "tone": "a" },
+       { "h": "Keep it in force", "x": "For the life of the loan, through every renewal", "tone": "a" }
+      ] },
+    { "t": "callout", "kind": "law", "h": "What the flood rule says", "x": "A bank may not make, increase, extend or renew a loan secured by a building in a special flood hazard area unless the building is covered by flood insurance, for at least the lesser of the loan balance or the most the national program offers. The bank must accept private flood policies that meet the rule's terms. Loans of $5,000 or less with a term of one year or less are exempt. As of December 9, 2026, the national program's authority was set to expire on December 11, 2026, after two lapses in the prior fourteen months. Check its status." },
+    { "t": "callout", "kind": "watch", "h": "Insurance lapses quietly", "x": "Coverage is checked at closing and then forgotten. A borrower short of cash stops paying premiums before it stops paying the bank. Loan documents let the bank buy coverage and charge the borrower when a policy lapses. That only works if someone is watching the expiration dates." },
+    { "t": "steps", "items": [
+      { "h": "Order title and the flood determination early", "x": "Both take time to clear, and both can stop a closing." },
+      { "h": "Read every exception", "x": "Pull the recorded document behind any exception you do not understand." },
+      { "h": "Collect insurance evidence before funding", "x": "Building, business property, lost income, liability, and flood if required, each naming the bank correctly." },
+      { "h": "Get the final policy after closing", "x": "Compare it with the commitment and confirm the old lien was released." }
+     ] }
+   ],
+   "terms": ["title-insurance", "survey", "lien-waiver", "hazard-insurance", "flood-insurance", "flood-zone", "deed-of-trust", "tickler"],
+   "quiz": [
+    { "q": "The commitment shows title held by the two owners personally. The borrower, and the party set to sign the deed of trust, is their LLC. What do you do?", "choices": ["Close, since the same people are behind both", "Stop: the party granting the lien must hold title, so title must move to the LLC or the owners must sign", "Raise the policy amount"], "answer": 1, "why": "A deed of trust signed by an entity that does not own the property creates no lien. Common ownership does not fix that. The policy amount has nothing to do with who holds title." },
+    { "q": "A building in a special flood hazard area secures a $1,600,000 loan. Suppose the most the national program will write on that building is $500,000. What is the least flood coverage the rule requires?", "choices": ["$500,000", "$1,600,000", "None, because it is a business loan"], "answer": 0, "why": "The rule requires the lesser of the loan balance or the program maximum, which here is $500,000. Bank policy may ask for more through private coverage. The rule applies to business loans as well as home loans." },
+    { "q": "A fire destroys a plant. The bank is named as additional insured on the liability policy and nowhere on the property policy. Who is paid for the building?", "choices": ["The bank, as additional insured", "The bank and the owner together", "The owner alone, and the bank has no direct claim on the proceeds"], "answer": 2, "why": "Additional insured status covers liability claims. Without a mortgagee clause on the property policy, the insurer pays its policyholder. The bank is left to chase the money under its loan documents." },
+    { "q": "A loan will pay for renovations, and the commitment excepts unrecorded liens for construction work. What is the best response?", "choices": ["Accept it, since every commitment has it", "Ask the title company for coverage against those liens and collect lien waivers with each payment", "Cancel the renovation"], "answer": 1, "why": "The exception is standard, but here the risk is live because work is about to start. Title coverage and lien waivers together protect the bank's first position. Accepting it unread ignores the one exception this loan creates." }
+   ],
+   "practice": "Using the example commitment, sort every Schedule B item into three piles: must be cleared before closing, acceptable as it stands, and needs a question. For each item in the third pile, write the question and who you would ask.",
+   "deeper": [
+    { "label": "Flood insurance rule, 12 CFR 339.3", "url": "https://www.ecfr.gov/current/title-12/section-339.3", "x": "The requirement to have flood insurance before making a loan on a building in a flood hazard area" },
+    { "label": "National Flood Insurance Program reauthorization", "url": "https://www.fema.gov/flood-insurance/rules-legislation/congressional-reauthorization", "x": "Whether the national program is currently authorized to write policies" }
+   ]
+  },
+  {
+   "id": "m23-l6",
+   "big": "Tying loans together lets strong collateral on one loan cover a weak spot on another. Extra collateral taken only as a precaution adds comfort and incentive, but it must never be the reason the loan was approved.",
+   "blocks": [
+    { "t": "p", "x": "A borrower with three loans has three sets of collateral. Left alone, each loan stands on its own. Two clauses change that, and they are easy to confuse." },
+    { "t": "viz", "kind": "compare", "title": "Two clauses that tie loans together", "cap": "Banks usually ask for both. Only the second moves collateral",
+      "cols": [
+       { "h": "Cross-default", "x": "A default on one loan is a default on all", "tone": "c", "items": ["Lets the bank act on every loan at once", "Stops a borrower from paying one loan and starving another", "Adds no collateral to any loan"] },
+       { "h": "Cross-collateralization", "x": "Each loan's collateral also secures the others", "tone": "a", "items": ["A surplus on one loan covers a shortfall on another", "Must be written into every security document", "Makes it harder to release one asset later"] }
+      ] },
+    { "t": "h", "x": "The case, loan by loan" },
+    { "t": "p", "x": "Take the lendable values from lesson 3 and set each loan against its own collateral. The line and the real estate loan have room to spare. The equipment loan has none: it was sized at exactly {{collateral.equipmentNew.advance|pct0}} of the machine's cost." },
+    { "t": "viz", "kind": "bars", "title": "Lendable value above each loan, standing alone", "fmt": "usd", "cap": "The equipment loan has no cushion of its own on the day it closes",
+      "items": [
+       { "label": "Line of credit", "v": 496422, "tone": "a" },
+       { "label": "Equipment loan", "v": 0, "tone": "d" },
+       { "label": "Real estate loan", "v": 387500, "tone": "b" }
+      ] },
+    { "t": "viz", "kind": "balance", "title": "The same loans as one pool", "fmt": "usd", "cap": "With cross-collateralization, the whole cushion stands behind each loan",
+      "left": { "h": "Lendable collateral", "items": [
+        { "h": "Receivables", "v": 946422, "tone": "a" },
+        { "h": "Inventory", "v": 300000, "tone": "a" },
+        { "h": "New converting line", "v": 480000, "tone": "c" },
+        { "h": "Building", "v": 1987500, "tone": "b" }
+       ] },
+      "right": { "h": "Loans and cushion", "items": [
+        { "h": "Line of credit", "v": 750000, "tone": "a" },
+        { "h": "Equipment loan", "v": 480000, "tone": "c" },
+        { "h": "Real estate loan", "v": 1600000, "tone": "b" },
+        { "h": "Cushion over all three", "v": 883922, "tone": "n" }
+       ] } },
+    { "t": "p", "x": "The case file does not say whether the three loans are [[cross-collateral|cross-collateralized]]. Many banks would propose it, along with a [[cross-default|cross-default]] clause. There is one wrinkle. The loans have two borrowers. For the building to secure the operating company's loans, the property company must pledge its property for someone else's debt, and its owners must approve that in writing. Counsel drafts this with care." },
+    { "t": "h", "x": "Junior liens on residences" },
+    { "t": "p", "x": "When business collateral falls short, banks often look to the owners' homes. The bank takes a second deed of trust behind the home mortgage. What it is worth depends on the room between the first mortgage and a safe share of the home's value, measured by [[cltv|combined loan to value]]." },
+    { "t": "calc", "title": "Room behind a first mortgage", "x": "Dana Whitlock's home, from the personal financial statement. The value is her own estimate",
+      "inputs": [
+       { "id": "home", "label": "Home value", "v": 1450000, "fmt": "usd" },
+       { "id": "first", "label": "First mortgage balance", "v": 610000, "fmt": "usd" },
+       { "id": "limit", "label": "Combined loan to value limit", "v": 0.8, "fmt": "pct0", "min": 0.6, "max": 0.9, "step": 0.05 },
+       { "id": "drop", "label": "Fall in home prices", "v": 0.2, "fmt": "pct0", "min": 0, "max": 0.4, "step": 0.05 }
+      ],
+      "outs": [
+       { "label": "Equity on paper", "f": "home - first", "fmt": "usd", "expect": 840000 },
+       { "label": "Room for a second lien at the limit", "f": "max(0, home * limit - first)", "fmt": "usd", "key": true, "expect": 550000 },
+       { "label": "Room after the fall in prices", "f": "max(0, home * (1 - drop) * limit - first)", "fmt": "usd", "expect": 318000 }
+      ] },
+    { "t": "list", "items": [
+      "A spouse who co-owns the home must sign the deed of trust, even if the spouse does not guarantee the loan",
+      "The home needs its own valuation, title work and flood determination",
+      "State law may protect part of the equity from creditors",
+      "The first mortgage lender is paid in full before the bank sees a dollar",
+      "Foreclosing on a family home is slow, and no bank enjoys it"
+     ] },
+    { "t": "h", "x": "Abundance of caution" },
+    { "t": "p", "x": "Sometimes a loan stands on its own and the bank takes extra collateral anyway. That is collateral taken in an [[abundance-of-caution|abundance of caution]]. It adds incentive and a little protection. The test is one question: would the bank make this loan, on these terms, without it? If yes, the label fits. If the analysis only reaches policy coverage when the extra asset is counted, the bank is relying on it, and it must be valued, perfected and insured like any other collateral." },
+    { "t": "callout", "kind": "law", "h": "Why the label matters for appraisals", "x": "The federal appraisal rule exempts a lien on real estate taken in an abundance of caution. The exemption is narrow. The file must show that the loan was well supported by other sources of repayment and collateral without the real estate. Calling relied-upon collateral 'abundance of caution' to skip an appraisal is a finding waiting for an examiner." },
+    { "t": "h", "x": "Releasing collateral" },
+    { "t": "steps", "items": [
+      { "h": "Treat every release as a credit decision", "x": "It needs the same level of approval as the loan, however small the asset or routine the request." },
+      { "h": "Rerun coverage without the asset", "x": "For the loan and, where loans are cross-collateralized, for the whole relationship." },
+      { "h": "Check the release terms written at closing", "x": "A required paydown, a minimum coverage after release, and no default." },
+      { "h": "Document it", "x": "A partial release of the deed of trust or an amendment to the UCC filing, with the approval in the file." }
+     ] }
+   ],
+   "terms": ["cross-collateral", "cross-default", "abundance-of-caution", "cltv", "deed-of-trust", "lendable-value", "opco-propco", "appraisal"],
+   "quiz": [
+    { "q": "A home is worth $800,000 with a first mortgage of $500,000. At a combined loan to value limit of 80%, how much room is there for a second lien?", "choices": ["$300,000", "$140,000", "$640,000"], "answer": 1, "why": "Eighty percent of $800,000 is $640,000. Less the $500,000 first mortgage, $140,000 is left. The $300,000 answer is equity on paper, which ignores the cushion a lender needs." },
+    { "q": "Loans A and B are cross-defaulted but not cross-collateralized. Both default. A's collateral sells for $200,000 more than loan A. Can the bank apply that surplus to loan B under its lien?", "choices": ["Yes, cross-default covers it", "Yes, any surplus belongs to the bank", "No, the lien on that collateral secured only loan A"], "answer": 2, "why": "Cross-default lets the bank call both loans. It does not extend A's lien to B's debt. The surplus goes to junior lienholders and then the borrower, and the bank must pursue it as an ordinary creditor." },
+    { "q": "A memo says a lien on the owner's home is taken 'in an abundance of caution'. The collateral analysis reaches policy coverage only when the home equity is counted. What is wrong?", "choices": ["The bank is relying on the home, so it is real collateral and must be valued and perfected as such", "Nothing, the label is the lender's choice", "Homes cannot secure business loans"], "answer": 0, "why": "Abundance of caution means the loan works without the asset. Here it does not. The label would also be used to claim an appraisal exemption the loan does not qualify for." },
+    { "q": "A borrower with cross-collateralized loans asks the bank to release its lien on the building so the building can be sold. What comes first?", "choices": ["Sign the release, since the sale helps the borrower", "Rerun coverage without the building, check the release terms and the paydown, and get approval", "Refuse, since collateral is never released"], "answer": 1, "why": "A release is a credit decision. The question is what supports the remaining loans once the building and its cushion are gone, and how much of the sale price comes to the bank. Refusing outright can block a sale that would reduce the debt." }
+   ],
+   "practice": "Using the lendable values from lesson 3, name the one case loan with no collateral cushion of its own. Write two sentences for the memo explaining how cross-collateralization answers that, and one sentence on what the bank gives up if it later releases the building.",
+   "deeper": [
+    { "label": "Appraisal rule, 12 CFR 323.3", "url": "https://www.ecfr.gov/current/title-12/section-323.3", "x": "Lists the abundance of caution exemption among the transactions that do not need an appraisal" }
+   ]
+  },
+  {
+   "id": "m23-l7",
+   "big": "A liquidation analysis is a rehearsal of the worst day: sell everything at distressed prices, pay the costs and anyone ahead of you, and see whether what is left covers the loans.",
+   "blocks": [
+    { "t": "p", "x": "Lendable value answers how much to lend. A liquidation analysis answers a harder question: if this borrower failed and the bank had to sell, how much would come back, and how much would be lost? The answer is the [[loss-given-default|loss given default]] in dollars. Every credit memo for a secured loan should carry one." },
+    { "t": "viz", "kind": "stack", "title": "Who is paid from a sale, in order", "top": "Paid first", "bottom": "Paid last", "cap": "The bank is never at the top. Find out who is above it before you count on the proceeds",
+      "layers": [
+       { "h": "Costs of the sale", "x": "Auctioneer or broker, legal fees, repairs, storage", "tone": "n" },
+       { "h": "Claims that come first by law", "x": "Unpaid property taxes and some other liens", "tone": "d" },
+       { "h": "First lien", "x": "Paid in full before anyone below", "tone": "a" },
+       { "h": "Second lien", "x": "Gets what the first leaves", "tone": "b" },
+       { "h": "Unsecured creditors", "x": "Suppliers, landlords, any shortfall owed to lenders", "tone": "c" },
+       { "h": "The owners", "x": "Only if everyone above is paid", "tone": "n" }
+      ] },
+    { "t": "h", "x": "Sale value less costs, time and prior liens" },
+    { "t": "p", "x": "Start with what the asset would bring in a sale the bank controls, which is a [[liquidation-value|liquidation value]] and never book value. Take off the costs of selling. Take off the cost of time: taxes, insurance, security and unpaid interest while the asset waits for a buyer. Then take off every lien ahead of the bank. Here is the case building, assuming a quick sale brings 20% less than the appraisal and that selling and carrying costs take 10% of the price." },
+    { "t": "viz", "kind": "waterfall", "title": "The Larkfield building, from appraisal to what the bank keeps", "fmt": "usd", "cap": "A loan at 60% of value ends with a cushion of about 12% of value once the sale is real",
+      "items": [
+       { "label": "Appraised value", "v": 2650000, "kind": "start" },
+       { "label": "Quick sale discount", "v": 530000, "kind": "sub" },
+       { "label": "Selling and carrying costs", "v": 212000, "kind": "sub" },
+       { "label": "Net to the bank", "v": 1908000, "kind": "total" },
+       { "label": "Real estate loan", "v": 1600000, "kind": "sub" },
+       { "label": "Cushion", "v": 308000, "kind": "total" }
+      ] },
+    { "t": "viz", "kind": "bars", "title": "Three values for one building", "fmt": "usd", "cap": "Lendable value and the liquidation estimate land close together. An advance rate is shorthand for this analysis",
+      "ref": { "v": 1600000, "label": "Loan" },
+      "items": [
+       { "label": "Appraised market value", "v": 2650000, "tone": "n" },
+       { "label": "Lendable value at 75%", "v": 1987500, "tone": "b" },
+       { "label": "Net liquidation estimate", "v": 1908000, "tone": "a" }
+      ] },
+    { "t": "h", "x": "The case collateral table" },
+    { "t": "table", "head": ["Collateral", "Value in the file", "Assumed recovery", "Liquidation value", "Prior liens", "Net to the bank"], "fmt": "usd",
+      "rows": [
+       ["Eligible receivables", 1183028, "70%", 828120, 0, 828120],
+       ["Inventory", 1020929, "25%", 255232, 0, 255232],
+       ["New converting line", 600000, "50%", 300000, 0, 300000],
+       ["Existing equipment", 1385000, "Estimate in the file", 900000, 581000, 319000],
+       ["The building", 2650000, "72%", 1908000, 0, 1908000],
+       { "cells": ["Total", 6838957, "", 4191352, 581000, 3610352], "total": true }
+      ],
+      "note": "The recovery rates are this lesson's assumptions. They are not case facts and not rules, and each bank sets its own. Receivables and inventory are shown after the cost of collecting and selling. The building's 72% is the 20% discount followed by 10% in costs. Existing equipment starts from book value and uses the liquidation value in the case file." },
+    { "t": "p", "x": "Why these rates? Customers of a closed company pay slowly and find reasons to pay less. Printed boxes fit one customer, and work in process is scrap. A converting line that cost $600,000 has to be taken apart and moved by its next owner. None of these numbers is exact. The point is to be roughly right and to show your assumptions so a reader can change them." },
+    { "t": "calc", "title": "Run the case liquidation yourself", "x": "Recovery rates are assumptions. Existing equipment is fixed at $319,000 after prior liens",
+      "inputs": [
+       { "id": "ar", "label": "Eligible receivables", "v": 1183028, "fmt": "usd" },
+       { "id": "arRec", "label": "Receivables recovery", "v": 0.7, "fmt": "pct0", "min": 0.3, "max": 0.95, "step": 0.05 },
+       { "id": "inv", "label": "Inventory", "v": 1020929, "fmt": "usd" },
+       { "id": "invRec", "label": "Inventory recovery", "v": 0.25, "fmt": "pct0", "min": 0, "max": 0.6, "step": 0.05 },
+       { "id": "eq", "label": "New converting line, at cost", "v": 600000, "fmt": "usd" },
+       { "id": "eqRec", "label": "New equipment recovery", "v": 0.5, "fmt": "pct0", "min": 0.2, "max": 0.8, "step": 0.05 },
+       { "id": "re", "label": "Building, appraised value", "v": 2650000, "fmt": "usd" },
+       { "id": "reRec", "label": "Building recovery after discount and costs", "v": 0.72, "fmt": "pct0", "min": 0.4, "max": 0.9, "step": 0.01 }
+      ],
+      "outs": [
+       { "id": "work", "label": "Receivables and inventory", "f": "ar * arRec + inv * invRec", "fmt": "usd", "expect": 1083352 },
+       { "id": "equip", "label": "New and existing equipment", "f": "eq * eqRec + 319000", "fmt": "usd", "expect": 619000 },
+       { "id": "bldg", "label": "Building", "f": "re * reRec", "fmt": "usd", "expect": 1908000 },
+       { "id": "tot", "label": "Total net recovery", "f": "work + equip + bldg", "fmt": "usd", "expect": 3610352 },
+       { "label": "Coverage of $2,830,000 in loans", "f": "tot / 2830000", "fmt": "x", "expect": 1.2757 },
+       { "label": "Surplus, or shortfall if negative", "f": "tot - 2830000", "fmt": "usd", "key": true, "expect": 780352,
+         "test": { "op": ">=", "v": 0, "pass": "The collateral covers the loans in a liquidation", "fail": "A shortfall the guarantors would be asked to cover" } }
+      ] },
+    { "t": "h", "x": "The shortfall" },
+    { "t": "p", "x": "Taken together, the collateral covers the loans 1.28 times in a liquidation, with the line counted at its full {{request.line.amount|usd}} commitment. Now set each loan against only its own collateral. A shortfall is what the bank would still be owed after the sale. Lawyers call that amount a [[deficiency]]." },
+    { "t": "viz", "kind": "cols", "title": "Each loan against its own collateral in a liquidation", "fmt": "usd", "xname": "Loan", "cap": "The equipment loan is $180,000 short on the new machine alone",
+      "cats": ["Line of credit", "Equipment loan", "Real estate loan"],
+      "series": [
+       { "name": "Loan", "tone": "a", "vals": [750000, 480000, 1600000] },
+       { "name": "Net recovery from its own collateral", "tone": "b", "vals": [1083352, 300000, 1908000] }
+      ] },
+    { "t": "callout", "kind": "key", "h": "A shortfall is a finding, not a verdict", "x": "New equipment almost always shows a gap on day one. The analysis tells you what closes it: the second lien on existing equipment worth $319,000 after prior liens, cross-collateralization with the other two loans, the guaranties, and principal payments that shrink the loan faster than the machine loses value." },
+    { "t": "callout", "kind": "watch", "h": "Five common mistakes", "x": "Using book value. Forgetting liens ahead of the bank. Counting a line at today's balance when the borrower can draw the rest. Counting the same asset under two loans. Leaving out the cost of time." },
+    { "t": "steps", "items": [
+      { "h": "List every asset and its supported value", "x": "With the source and date of each." },
+      { "h": "Apply a recovery rate and state why", "x": "Use policy rates where the bank has them." },
+      { "h": "Subtract costs and prior liens", "x": "Asset by asset, so second positions are visible." },
+      { "h": "Compare with each loan and with the total", "x": "Use full commitments. Show the surplus or shortfall for each." },
+      { "h": "Say what covers any shortfall", "x": "Other collateral, guarantor liquidity or structure." }
+     ] }
+   ],
+   "terms": ["liquidation-value", "loss-given-default", "deficiency", "priority", "first-lien", "lendable-value", "cross-collateral", "commitment"],
+   "quiz": [
+    { "q": "Equipment has an orderly liquidation value of $400,000. Selling costs are 10% of that. Another lender has a first lien of $150,000. The bank's loan is $250,000. What does the analysis show?", "choices": ["A $150,000 surplus", "The loan is exactly covered", "A $40,000 shortfall"], "answer": 2, "why": "$400,000 less $40,000 in costs less the $150,000 prior lien leaves $210,000 for a $250,000 loan. The surplus answer ignores both deductions, and 'exactly covered' forgets the costs." },
+    { "q": "Why does a liquidation analysis count a line of credit at its full commitment when less is drawn today?", "choices": ["Borrowers in trouble draw everything they can before they fail", "Lines are always fully drawn", "Regulators require it"], "answer": 0, "why": "The bank's exposure is what the borrower can draw. A company running short of cash uses its line first. Using today's balance understates the loan on the day that matters." },
+    { "q": "On its own collateral, the case equipment loan is $180,000 short in a liquidation. What is the best reading?", "choices": ["Decline the equipment loan", "A known day one gap to be covered by other collateral, guaranties and amortization", "An error, since the loan is only 80% of cost"], "answer": 1, "why": "Eighty percent of cost is not 80% of resale value. New equipment drops in value once installed, so a gap is normal and the structure should answer it. Declining for that alone would rule out most equipment loans." },
+    { "q": "A liquidation analysis was built from the borrower's balance sheet. Which input is most likely to be too high?", "choices": ["The loan balance", "Prior liens", "Inventory and equipment carried at book value"], "answer": 2, "why": "Book value records cost less depreciation. It is not a sale price, and for inventory and equipment the gap is widest. Loan balances and prior liens are known amounts." }
+   ],
+   "practice": "Rebuild the case liquidation table by hand with harsher assumptions: receivables at 60%, inventory at 15%, the new converting line at 40% and the building at 65% of appraised value. Find total net recovery, coverage of the {{request.total|usd}} in loans, and each loan's surplus or shortfall on its own collateral."
+  }
+ ]
+}

@@ -1,0 +1,454 @@
+{
+ "id": "m18",
+ "viz": { "kind": "tree", "title": "Three questions behind every term loan", "cap": "Lessons one to three cover what is bought, lesson four whether it can be repaid, lesson five what secures it",
+  "root": { "h": "A multi-year business loan", "x": "Repaid from earnings, in level payments", "tone": "n", "kids": [
+    { "edge": "What does it buy", "h": "Purpose sets the term", "x": "Term loans in general", "tone": "b", "kids": [
+      { "h": "Equipment", "x": "Sized to cost, life and cash flow", "tone": "b" },
+      { "h": "A business", "x": "Mostly goodwill, with a seller note", "tone": "c" }
+     ] },
+    { "edge": "Can it be repaid", "h": "Leverage and fixed charges", "x": "Debt against earnings, cash against every fixed bill", "tone": "a" },
+    { "edge": "What secures it", "h": "Security interest under the UCC", "x": "Attach, perfect, keep priority", "tone": "d" }
+   ] } },
+ "lessons": [
+  {
+   "id": "m18-l1",
+   "big": "A term loan pays for something that lasts for years and is repaid from the profits of those years. The asset's useful life sets the longest sensible term, and the borrower's cash flow sets the largest sensible payment.",
+   "blocks": [
+    { "t": "p", "x": "A line of credit funds assets that turn into cash within weeks. A [[term-loan|term loan]] funds assets that do not: a machine, a truck, a building improvement, another company, or the permanent layer of working capital. The asset earns its keep over years, so the loan is repaid over years, in regular payments, from the cash the business produces. The analysis asks three questions in order: what is being bought, how long will it last, and can earnings carry the payment." },
+    { "t": "viz", "kind": "flow", "title": "The logic of a term loan", "cap": "Each step limits the next",
+      "nodes": [
+       { "h": "Purpose", "x": "What the money buys", "tone": "n" },
+       { "h": "Useful life", "x": "How long that thing keeps earning", "tone": "c" },
+       { "h": "Term", "x": "No longer than the life, usually shorter", "tone": "b" },
+       { "h": "Payment", "x": "Principal and interest on a schedule", "tone": "d" },
+       { "h": "Coverage", "x": "Cash flow divided by all payments", "tone": "a" }
+      ] },
+    { "t": "h", "x": "Purpose sets the term" },
+    { "t": "p", "x": "The rule is to match the loan to the thing it pays for. If the loan outlives the asset, the borrower ends up paying for something that is worn out, usually while borrowing again for its replacement. [[useful-life|Useful life]] here means economic life: the years the asset will actually be productive, not the years the tax return uses to depreciate it." },
+    { "t": "table", "head": ["Purpose", "Common term", "Why"],
+      "rows": [
+       ["Vehicles and computers", "3 to 5 years", "Short lives, fast loss of value"],
+       ["Production equipment", "5 to 10 years", "Long-lived, but resale value falls early"],
+       ["Permanent working capital", "3 to 5 years", "No asset behind it, so repay quickly from profit"],
+       ["Buying a business", "5 to 10 years", "Mostly goodwill, repaid only from earnings"],
+       ["Owner-occupied real estate", "15 to 25 year amortization", "Covered in the real estate modules"]
+      ],
+      "note": "Typical ranges. Each bank's policy sets its own, and guaranteed programs such as SBA loans allow longer terms." },
+    { "t": "h", "x": "Amortization" },
+    { "t": "p", "x": "[[amortization|Amortization]] is the schedule that pays a loan to zero. With a level payment, each month's payment is the same, but its makeup shifts: mostly [[interest]] at the start, mostly [[principal]] at the end. Larkfield's requested equipment loan is {{request.equip.amount|usd}} over {{request.equip.years|yrs}} at {{request.equip.rate|pct2}}. The payment is {{request.equip.monthly|usd2}} a month, or {{request.equip.annual|usd}} a year." },
+    { "t": "viz", "kind": "line", "title": "Larkfield's equipment loan balance against what the machine might sell for", "fmt": "usdk", "cap": "The loan balances are exact. The resale path is an example, not from the case file: new equipment often loses value fastest in its first years",
+      "x": ["Start", "Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6", "Year 7"],
+      "series": [
+       { "name": "Loan balance", "tone": "a", "vals": [480000, 425369, 366643, 303515, 235654, 162707, 84293, 0] },
+       { "name": "Resale value, example", "tone": "b", "vals": [420000, 380000, 345000, 315000, 290000, 265000, 245000, 225000] }
+      ] },
+    { "t": "p", "x": "In the example the loan is larger than the resale value for the first two years, even with 20% down. That is normal for new equipment, and it is the reason a term loan is underwritten on cash flow. The collateral catches up only because the loan amortizes." },
+    { "t": "calc", "title": "Term changes the payment and the coverage", "x": "Larkfield's equipment loan, with FY2025 cash flow and the other proposed payments",
+      "inputs": [
+       { "id": "amount", "label": "Loan amount", "v": 480000, "fmt": "usd" },
+       { "id": "rate", "label": "Rate", "v": 0.0725, "fmt": "pct2", "min": 0.05, "max": 0.11, "step": 0.0025 },
+       { "id": "years", "label": "Term", "v": 7, "fmt": "yrs", "min": 3, "max": 10, "step": 1 },
+       { "id": "other", "label": "Other yearly debt service after closing", "v": 267540, "fmt": "usd", "hint": "Existing notes of $209,415 plus line interest of $58,125" },
+       { "id": "cash", "label": "Cash after taxes and distributions", "v": 508630, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "pay", "label": "Monthly payment", "f": "pmt(rate, 12, years * 12, amount)", "fmt": "usd2", "expect": 7303.29 },
+       { "id": "yearly", "label": "Yearly payment", "f": "pay * 12", "fmt": "usd", "expect": 87639 },
+       { "id": "total", "label": "All debt service after closing", "f": "yearly + other", "fmt": "usd", "expect": 355179 },
+       { "label": "Coverage after distributions", "f": "cash / total", "fmt": "x", "key": true, "expect": 1.43, "test": { "op": ">=", "v": 1.25, "pass": "Meets a 1.25x minimum", "fail": "Below a 1.25x minimum" } },
+       { "label": "Interest paid over the life of the loan", "f": "pay * years * 12 - amount", "fmt": "usd", "expect": 133476 }
+      ] },
+    { "t": "p", "x": "Stretch the term to ten years and the payment falls, coverage rises and total interest goes up. Shorten it to five and the opposite happens. The term is a trade between a payment the business can carry and a balance that stays near the value of the asset." },
+    { "t": "h", "x": "Common structures" },
+    { "t": "viz", "kind": "compare", "title": "Four ways to schedule repayment",
+      "cols": [
+       { "h": "Fully amortizing", "x": "Level payments to zero", "tone": "a", "items": ["The standard for equipment", "No balance left at maturity", "Larkfield's equipment loan"] },
+       { "h": "Balloon", "x": "Term shorter than the amortization", "tone": "b", "items": ["Payments sized as if the loan ran longer", "Remaining balance due at maturity", "Standard for real estate"] },
+       { "h": "Interest-only period", "x": "Then amortizing", "tone": "c", "items": ["Used while equipment is installed or a project ramps up", "Pushes principal later", "Keep the period short"] },
+       { "h": "Equal principal", "x": "Same principal each period, interest on top", "tone": "n", "items": ["Payments start high and fall", "Balance drops fastest", "Seen in farm and some equipment loans"] }
+      ] },
+    { "t": "callout", "kind": "key", "h": "Repaid from cash flow", "x": "Collateral secures a term loan. It does not repay it. Repayment comes from [[ebitda|earnings]] left after taxes, owner [[distributions]] and the spending the business needs to stay in place. That is why the test is the [[dscr|debt service coverage ratio]] on all [[debt-service|debt service]] after closing, and why term loans carry a [[financial-covenant|financial covenant]] or two that let the bank act while the business is still earning." },
+    { "t": "callout", "kind": "watch", "h": "Mismatches to look for", "x": "Long-term assets bought with the line of credit, which uses up working capital and leaves a balance that never comes down. A term loan longer than the asset's life. A [[balloon]] with no believable way to refinance it. An interest-only period that hides a payment the business cannot make." },
+    { "t": "steps", "items": [
+      { "h": "State the purpose in one line", "x": "What is bought, from whom, for how much, and what it will do for earnings." },
+      { "h": "Set the term from the life", "x": "Economic life, with a margin, inside policy limits." },
+      { "h": "Compute the payment", "x": "Then add it to every other payment the borrower will owe after closing." },
+      { "h": "Test coverage and stress it", "x": "On last year's cash flow, on the trailing twelve months, and with earnings down." }
+     ] }
+   ],
+   "terms": ["term-loan", "useful-life", "amortization", "interest", "principal", "balloon", "dscr", "debt-service", "distributions", "financial-covenant"],
+   "quiz": [
+    { "q": "A company wants to finance delivery vans it replaces every four years with a seven-year loan, to get a lower payment. What is the problem?", "choices": ["Nothing, a lower payment is always safer", "The loan outlives the asset, so the company will still owe on vans it has already replaced", "Vans cannot secure a loan"], "answer": 1, "why": "After year four the company is paying for vans it no longer has while borrowing for new ones. A lower payment bought with a term longer than the asset's life stacks debt on debt." },
+    { "q": "A $300,000 loan can be repaid over 5 years at about $72,000 a year, or over 10 years at about $43,000. Cash available is $90,000 and other debt service is $20,000. Which statement is right?", "choices": ["Only the 10-year term covers, so the term must be justified by the asset's life and not by the payment", "Both terms give coverage above 1.25x", "Neither term covers"], "answer": 0, "why": "At 5 years, coverage is $90,000 over $92,000, or 0.98x. At 10 years it is $90,000 over $63,000, or 1.43x. A longer term fixes the ratio, but only an asset that lasts 10 years justifies it." },
+    { "q": "What is the primary source of repayment for an equipment term loan?", "choices": ["Sale of the equipment", "The owner's guaranty", "Cash flow from operating the business"], "answer": 2, "why": "The machine and the guaranty are what the bank falls back on if cash flow fails. Selling the equipment would end the business the loan was meant to support." },
+    { "q": "A borrower used $400,000 of its line of credit last year to buy machinery. What should the bank consider at renewal?", "choices": ["Raising the line limit by $400,000", "Moving the $400,000 to an amortizing term loan, so the line is free for working capital", "Requiring a clean-up within 30 days"], "answer": 1, "why": "A machine does not turn back into cash in a season, so the line cannot repay itself. A term loan matches the machine's life. A clean-up demand would only force the borrower to starve its working capital." }
+   ],
+   "practice": "Using the payment calculator, compute the monthly payment on Larkfield's {{request.equip.amount|usd}} loan at 5, 7 and 10 years. For each, add the other proposed debt service and compute coverage after distributions from the case file. Which term would you recommend, and what would you want to know about the machine first?",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Commercial Loans booklet covers term loan purpose, structure and repayment" }
+   ]
+  },
+  {
+   "id": "m18-l2",
+   "big": "An equipment loan is sized three ways: a share of what the machine costs, a term inside its working life, and a payment the business can cover. The machine itself is only the backup.",
+   "blocks": [
+    { "t": "p", "x": "Larkfield wants to buy a new converting line, the machinery that turns corrugated sheet into finished boxes, to add capacity. The vendor has quoted {{request.equip.cost|usd}}. The company asks the bank for {{request.equip.amount|usd}} and will pay the remaining {{sourcesUses.sources.3.v|usd}} itself. This is the most common [[term-loan|term loan]] a commercial bank makes, and the file is short. Everything starts from one document: the vendor's quote or invoice." },
+    { "t": "viz", "kind": "anatomy", "doc": "Vendor quote", "sub": "What to read on Larkfield's equipment quote", "title": "An equipment quote, line by line", "cap": "The price is the only number, but every other line can change what the bank should lend",
+      "rows": [
+       { "label": "Seller", "v": "Maker or dealer", "note": "Confirm it is an established vendor and not related to the borrower" },
+       { "label": "Equipment", "v": "Converting line, new", "note": "Get make, model and serial numbers for the security agreement" },
+       { "label": "Quoted price", "v": 600000, "fmt": "usd", "hl": true, "note": "The base for the advance rate", "tone": "b" },
+       { "label": "What the price includes", "v": "Check each item", "note": "Freight, installation, training and tax are soft costs with no resale value" },
+       { "label": "Deposit and payment terms", "v": "Check", "note": "A deposit already paid counts toward the borrower's share" },
+       { "label": "Delivery date", "v": "Check", "note": "Sets when the loan funds and when payments start" },
+       { "label": "Quote valid until", "v": "Check", "note": "After that date the price may have changed" }
+      ] },
+    { "t": "h", "x": "Test one: cost" },
+    { "t": "viz", "kind": "formula", "title": "Sizing Larkfield's loan to cost",
+      "parts": [
+       { "h": "Quoted cost", "v": 600000, "fmt": "usd", "tone": "n" },
+       { "h": "Advance rate", "x": "Share of cost the bank will lend", "v": 0.8, "fmt": "pct0", "op": "×", "tone": "b" }
+      ],
+      "result": { "h": "Loan", "x": "Larkfield pays the other $120,000", "v": 480000, "fmt": "usd" } },
+    { "t": "p", "x": "The [[advance-rate|advance rate]] leaves the borrower with money in the machine, and leaves the bank a margin against the drop in value that comes the day equipment is delivered. For new equipment, banks commonly lend 75% to 90% of invoice cost, and some lend all of it to strong borrowers. Policy varies. Soft costs such as freight and installation are real expenses but add nothing to what the machine would sell for, so many policies limit how much of them is financed." },
+    { "t": "h", "x": "Test two: life" },
+    { "t": "p", "x": "The term should sit inside the machine's [[useful-life|useful life]], with room to spare. Seven years is a common term for heavy production equipment, which often runs far longer if maintained. Ask the borrower how long the machine being replaced lasted, and ask the vendor what a ten year old unit sells for. Technology matters as much as wear: a machine that still runs but has been overtaken by faster models has a short economic life." },
+    { "t": "viz", "kind": "compare", "title": "New or used",
+      "cols": [
+       { "h": "New", "x": "Priced by an invoice", "tone": "a", "items": ["Value is the invoice, less a first-day drop", "Warranty and vendor support", "Full useful life ahead", "Higher advance, longer term"] },
+       { "h": "Used", "x": "Priced by an appraisal", "tone": "c", "items": ["The seller's price proves little, so get an appraisal", "Lend on liquidation value, not asking price", "Shorter remaining life", "Lower advance, shorter term"] }
+      ] },
+    { "t": "p", "x": "For used equipment the bank commonly orders an appraisal that gives an orderly [[liquidation-value|liquidation value]], what the machine would bring if sold over a few months, and a forced value, what it would bring at auction. The loan is sized on those, not on the purchase price. The case file shows why: Larkfield's existing equipment is on the books at {{collateral.equipmentExisting.bookValue|usd}} and would bring an estimated {{collateral.equipmentExisting.liquidationValue|usd}} in liquidation." },
+    { "t": "h", "x": "Test three: cash flow" },
+    { "t": "calc", "title": "The case equipment loan", "x": "From the quote to the payment. Change the cost, the advance rate or the term",
+      "inputs": [
+       { "id": "cost", "label": "Equipment cost", "v": 600000, "fmt": "usd", "min": 300000, "max": 900000, "step": 10000 },
+       { "id": "adv", "label": "Advance rate", "v": 0.8, "fmt": "pct0", "min": 0.5, "max": 1, "step": 0.05 },
+       { "id": "rate", "label": "Rate", "v": 0.0725, "fmt": "pct2", "min": 0.05, "max": 0.11, "step": 0.0025 },
+       { "id": "years", "label": "Term", "v": 7, "fmt": "yrs", "min": 3, "max": 10, "step": 1 }
+      ],
+      "outs": [
+       { "id": "loan", "label": "Loan", "f": "cost * adv", "fmt": "usd", "expect": 480000 },
+       { "label": "Borrower's share", "f": "cost - loan", "fmt": "usd", "expect": 120000 },
+       { "id": "pay", "label": "Monthly payment", "f": "pmt(rate, 12, years * 12, loan)", "fmt": "usd2", "expect": 7303.29 },
+       { "label": "Yearly payment", "f": "pay * 12", "fmt": "usd", "key": true, "expect": 87639 },
+       { "label": "Balance after 3 years", "f": "bal(rate, 12, years * 12, loan, 36)", "fmt": "usd", "expect": 303515 }
+      ] },
+    { "t": "viz", "kind": "tiles", "title": "Three tests on the case loan", "cap": "The loan passes all three. Coverage is the one that would fail first if earnings fell",
+      "items": [
+       { "v": 0.8, "fmt": "pct0", "label": "Of cost", "note": "Larkfield puts in $120,000", "tone": "b" },
+       { "v": 7, "fmt": "yrs", "label": "Term", "note": "Inside the life of heavy production equipment", "tone": "c" },
+       { "v": 87639, "fmt": "usd", "label": "Yearly payment", "note": "$7,303.29 a month", "tone": "d" },
+       { "v": 1.43, "fmt": "x", "label": "Coverage after distributions", "note": "All proposed debt against FY2025 cash flow", "tone": "good" }
+      ] },
+    { "t": "p", "x": "Cash flow is tested on all the borrower's debt, not on the new loan alone. With the new payment, Larkfield's debt service rises to {{opco.coverage.proposedDebtService|usd}}, and [[dscr|coverage]] after distributions is {{opco.coverage.proposedDscrAfterDist|x}}. Do not count the extra profit the new machine is supposed to bring unless you can support it. The payment is certain and the new sales are a forecast." },
+    { "t": "h", "x": "Titled or untitled, loan or lease" },
+    { "t": "table", "head": ["Kind of equipment", "How the lien is perfected", "What to check"],
+      "rows": [
+       ["Untitled: machinery, tools, computers", "UCC-1 financing statement filed with the state", "Earlier filings against the borrower"],
+       ["Titled: trucks, trailers, cars", "Lien noted on the certificate of title", "The title itself, with the bank shown as lienholder"],
+       ["Fixtures: equipment built into a building", "Fixture filing in the real estate records", "Who owns and who finances the building"]
+      ],
+      "note": "State law governs each. Because this loan pays for the machine, the bank's lien is a [[pmsi|purchase-money security interest]], perfected by a [[ucc-1|UCC-1]]. The last lesson of this module explains both." },
+    { "t": "viz", "kind": "compare", "title": "Loan or lease",
+      "cols": [
+       { "h": "Loan", "x": "The borrower owns the machine", "tone": "a", "items": ["Bank holds a lien", "Borrower depreciates the asset", "Usually needs a down payment", "Shows as debt on the balance sheet"] },
+       { "h": "Lease", "x": "The lessor owns the machine", "tone": "b", "items": ["Lessee pays to use it for a set term", "Often finances the full cost", "At the end: return it, renew, or buy it", "Count the payments as debt service either way"] }
+      ] },
+    { "t": "p", "x": "An [[lease-finance|equipment lease]] is another way to finance the same machine. Some leases are loans in all but name: the lessee can buy the machine for a dollar at the end. Others are true rentals. For credit analysis the difference matters less than people expect. Lease payments are fixed obligations, so find them in the footnotes or the expense lines and include them when you compute coverage. And equipment the borrower leases is not the borrower's to pledge." },
+    { "t": "callout", "kind": "watch", "h": "Where equipment loans go wrong", "x": "The bank funds before delivery and the vendor fails. The invoice is inflated, or comes from a related company. The same machine is financed twice. The lien is filed late or against the wrong name, so another lender's blanket lien comes first. Pay the vendor directly, inspect the machine after delivery, and file on time." },
+    { "t": "steps", "items": [
+      { "h": "Read the quote", "x": "Seller, description, price, what is included, delivery." },
+      { "h": "Size to cost", "x": "Advance rate on hard cost, with the borrower's share verified." },
+      { "h": "Set the term inside the life", "x": "Shorter for used, fast-changing or heavily used equipment." },
+      { "h": "Test coverage on all debt", "x": "Without counting unproven new earnings." },
+      { "h": "Perfect the lien", "x": "Search first, pay the vendor directly, file on time, and insure the equipment with the bank named." }
+     ] }
+   ],
+   "terms": ["advance-rate", "useful-life", "liquidation-value", "dscr", "pmsi", "ucc-1", "lease-finance", "term-loan"],
+   "quiz": [
+    { "q": "A vendor quotes $400,000 for a machine, including $40,000 of freight and installation. Policy is 80% of hard cost only. What is the largest loan?", "choices": ["$320,000", "$288,000", "$360,000", "$400,000"], "answer": 1, "why": "Hard cost is $360,000, and 80% of that is $288,000. The $320,000 answer applies the rate to the full quote, including costs that add nothing to resale value." },
+    { "q": "A borrower wants a 10-year loan on a used machine that is 12 years old and has an expected life of 15 years. What is wrong?", "choices": ["Used equipment cannot be financed", "The rate should be fixed", "The term runs 7 years past the machine's remaining life"], "answer": 2, "why": "Three years of life remain. A 10-year loan would leave the borrower paying for a scrapped machine for seven years." },
+    { "q": "Cash available before any lease or loan payments is $420,000. Loans require $200,000 a year and equipment leases another $90,000. What is the more honest coverage figure?", "choices": ["2.10x", "1.45x", "4.67x"], "answer": 1, "why": "Leases are fixed payments just like loans. $420,000 over $290,000 is 1.45x. The 2.10x figure leaves the leases out of the bottom." },
+    { "q": "Why does the bank pay the vendor directly instead of advancing the money to the borrower?", "choices": ["To be sure the loan buys the machine it is secured by", "To earn a fee from the vendor", "Because the UCC requires it"], "answer": 0, "why": "Direct payment ties the loan to the collateral and supports the bank's purchase-money position. No rule requires it, and no fee is involved." }
+   ],
+   "practice": "Larkfield's existing equipment has a book value of {{collateral.equipmentExisting.bookValue|usd}}, an estimated liquidation value of {{collateral.equipmentExisting.liquidationValue|usd}} and {{collateral.equipmentExisting.priorLiens|usd}} of loans against it. Work out liquidation value as a share of book value, and what would be left for a second lienholder after the existing notes are paid.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "See the Commercial Loans and Lease Financing booklets" }
+   ]
+  },
+  {
+   "id": "m18-l3",
+   "big": "When a business is bought, most of the price pays for future earnings, not for things. The loan is repaid only if those earnings continue under a new owner, and little is left to collect if they do not.",
+   "blocks": [
+    { "t": "p", "x": "An acquisition loan pays one person to walk away from a business so another can take it over. Nothing new is built or bought for the company itself. Yesterday it had no debt, today it has a great deal, and the person who knew how to run it has just been paid to leave. The example for this lesson: Marcus Hale is buying Dellwood Mechanical Services, a commercial heating and cooling contractor, from its founder for $3,000,000." },
+    { "t": "h", "x": "What the price buys" },
+    { "t": "viz", "kind": "segbar", "title": "Example: what $3,000,000 buys at Dellwood", "fmt": "usd", "cap": "Almost two thirds of the price is goodwill, which cannot be sold apart from the business",
+      "segs": [
+       { "label": "Receivables", "v": 450000, "tone": "a" },
+       { "label": "Inventory", "v": 150000, "tone": "b" },
+       { "label": "Trucks and equipment", "v": 500000, "tone": "c" },
+       { "label": "Goodwill", "v": 1900000, "tone": "d" }
+      ] },
+    { "t": "p", "x": "The price of a business is usually set as a multiple of its earnings. Dellwood has [[ebitda|EBITDA]] of $750,000 after paying a manager's salary, and the price is 4.0 times that. The assets you can touch are worth $1,100,000. The other $1,900,000 is [[goodwill]]: the customer list, the reputation, the trained crews, the name. Goodwill is real to the buyer and close to worthless to a lender in a liquidation. So this is a loan against earnings, and the first job is to decide whether $750,000 is the true number." },
+    { "t": "callout", "kind": "watch", "h": "Test the earnings before anything else", "x": "Sellers present adjusted earnings, with an [[add-back|add-back]] for the owner's pay, family on the payroll, personal expenses and one-time costs. Each one raises the price and the loan. Accept only what you can trace to tax returns and bank statements, and subtract a market salary for whoever will do the seller's job. On larger deals the buyer hires an accounting firm for a [[quality-of-earnings|quality of earnings]] report. Ask for it." },
+    { "t": "h", "x": "Sources and uses" },
+    { "t": "viz", "kind": "balance", "title": "Example: paying for Dellwood", "fmt": "usd", "cap": "Three sources. Only one of them is the bank",
+      "left": { "h": "Uses", "items": [
+        { "h": "Purchase price", "v": 3000000, "tone": "n" },
+        { "h": "Closing costs", "v": 100000, "tone": "n" }
+       ] },
+      "right": { "h": "Sources", "items": [
+        { "h": "Bank term loan", "x": "Senior, 7 years", "v": 1800000, "tone": "d" },
+        { "h": "Seller note", "x": "Paid after the bank", "v": 600000, "tone": "c" },
+        { "h": "Buyer cash", "x": "First to be lost", "v": 700000, "tone": "a" }
+       ] } },
+    { "t": "p", "x": "The [[sources-and-uses|sources and uses]] show three kinds of money. A [[seller-note|seller note]] means the seller takes part of the price as an IOU from the buyer instead of cash. Lenders like seller notes for two reasons. The seller keeps money at risk after the sale, a sign the earnings are what the seller said. And the note fills part of the gap between what the bank will lend and what the buyer can pay. The condition is [[subordination]]: a written agreement that the seller collects nothing in a default until the bank is whole." },
+    { "t": "viz", "kind": "stack", "title": "Example: who gets paid first at Dellwood", "top": "Paid first, loses last", "bottom": "Paid last, loses first", "scale": true, "share": true, "cap": "Shares are of the $3,100,000 total",
+      "layers": [
+       { "h": "Bank term loan", "x": "First lien on all business assets, 2.4 times EBITDA", "v": 1800000, "fmt": "usd", "tone": "d" },
+       { "h": "Seller note", "x": "Subordinated, brings total debt to 3.2 times EBITDA", "v": 600000, "fmt": "usd", "tone": "c" },
+       { "h": "Buyer equity", "x": "Cash from the buyer's own savings", "v": 700000, "fmt": "usd", "tone": "a" }
+      ] },
+    { "t": "viz", "kind": "compare", "title": "Three ways to cover the part the bank will not lend",
+      "cols": [
+       { "h": "Buyer equity", "x": "Cash from the buyer", "tone": "a", "items": ["Shows commitment and absorbs the first loss", "Verify the source: savings, not another loan", "The required share varies by bank and by program"] },
+       { "h": "Seller note", "x": "A fixed IOU to the seller", "tone": "c", "items": ["Fixed amount, rate and schedule", "Subordinated to the bank in writing", "Counts as debt in leverage and coverage"] },
+       { "h": "Earnout", "x": "Extra price paid only if targets are met", "tone": "b", "items": ["Tied to future sales or profit", "Lowers the price paid up front", "A claim on future cash the bank must limit"] }
+      ] },
+    { "t": "p", "x": "An [[earnout]] is a part of the price that is paid later, and only if the business performs. It bridges a disagreement about value: the buyer pays more only if the seller's higher figure proves true. For the lender an earnout is a future drain on the same cash that repays the loan, so the loan agreement should block earnout payments unless coverage stays above the minimum. Program rules differ: as of December 2026, seller earnouts are not allowed in a change of ownership financed with an SBA 7(a) loan." },
+    { "t": "h", "x": "Leverage and coverage" },
+    { "t": "calc", "title": "Example: can Dellwood carry the debt", "x": "Seller note at 6%, interest only. Slide EBITDA down to test a bad first year",
+      "inputs": [
+       { "id": "ebitda", "label": "EBITDA", "v": 750000, "fmt": "usd", "min": 400000, "max": 1000000, "step": 10000 },
+       { "id": "out", "label": "Taxes and replacement capital spending", "v": 190000, "fmt": "usd" },
+       { "id": "bank", "label": "Bank term loan", "v": 1800000, "fmt": "usd", "min": 1000000, "max": 2600000, "step": 50000 },
+       { "id": "rate", "label": "Bank rate", "v": 0.08, "fmt": "pct2", "min": 0.06, "max": 0.11, "step": 0.0025 },
+       { "id": "years", "label": "Bank term", "v": 7, "fmt": "yrs", "min": 5, "max": 10, "step": 1 },
+       { "id": "seller", "label": "Seller note", "v": 600000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "label": "Senior debt to EBITDA", "f": "bank / ebitda", "fmt": "x", "expect": 2.4 },
+       { "label": "Total debt to EBITDA", "f": "(bank + seller) / ebitda", "fmt": "x", "expect": 3.2 },
+       { "id": "pay", "label": "Bank payments for a year", "f": "pmt(rate, 12, years * 12, bank) * 12", "fmt": "usd", "expect": 336662 },
+       { "id": "sint", "label": "Seller note interest for a year", "f": "seller * 0.06", "fmt": "usd", "expect": 36000 },
+       { "id": "cash", "label": "Cash available", "f": "ebitda - out", "fmt": "usd", "expect": 560000 },
+       { "label": "Coverage", "f": "cash / (pay + sint)", "fmt": "x", "key": true, "expect": 1.5, "test": { "op": ">=", "v": 1.25, "pass": "Meets a 1.25x minimum", "fail": "Below a 1.25x minimum" } }
+      ] },
+    { "t": "p", "x": "Dellwood starts with debt of 3.2 times EBITDA and coverage of 1.50x. That is workable. Now slide EBITDA down 20%, to $600,000, which is what losing two large service contracts might do in the first year under a new owner. Coverage falls to 1.10x. An acquisition loan has less room for error than its opening numbers suggest, because [[debt-to-ebitda|debt to EBITDA]] is at its highest on the day of closing, exactly when the business is going through its biggest change." },
+    { "t": "h", "x": "What remains if it fails" },
+    { "t": "viz", "kind": "bars", "title": "Example: Dellwood's assets in a liquidation", "fmt": "usd", "cap": "Example discounts. The collateral covers about a third of the loan. The rest is secured in name only",
+      "ref": { "v": 1800000, "label": "Bank loan" },
+      "items": [
+       { "label": "Receivables at 70%", "v": 315000, "tone": "a" },
+       { "label": "Inventory at 30%", "v": 45000, "tone": "b" },
+       { "label": "Trucks and equipment at 50%", "v": 250000, "tone": "c" },
+       { "label": "Goodwill", "v": 0, "tone": "d" },
+       { "label": "Total recovered", "v": 610000, "tone": "n" }
+      ] },
+    { "t": "p", "x": "The uncovered $1,190,000 is the price of lending against goodwill. Banks make these loans anyway, on the strength of other things: a buyer who has run this kind of business, real equity, a seller note that waits behind the bank, a personal [[guaranty]] backed by outside assets, life insurance on the buyer, and a term short enough to pay the debt down quickly. For smaller deals an [[sba-7a|SBA 7(a)]] guaranty is the usual answer to thin collateral, and that program has its own module." },
+    { "t": "steps", "items": [
+      { "h": "Rebuild the earnings", "x": "Three years of tax returns, add-backs you can prove, and a market salary for the manager." },
+      { "h": "Lay out sources and uses", "x": "Every dollar of price and cost, and where each comes from. Verify the buyer's cash." },
+      { "h": "Compute leverage and coverage at closing", "x": "Senior and total debt to EBITDA, and coverage with the seller note included." },
+      { "h": "Stress the first two years", "x": "Lost customers, a slow handover, higher rates." },
+      { "h": "Size the gap", "x": "The loan less liquidation value. List what stands behind it." },
+      { "h": "Judge the buyer", "x": "Experience in the industry, a plan for the handover, and whether the seller stays on for a period." }
+     ] }
+   ],
+   "terms": ["ebitda", "goodwill", "add-back", "quality-of-earnings", "sources-and-uses", "seller-note", "subordination", "earnout", "debt-to-ebitda", "guaranty"],
+   "quiz": [
+    { "q": "A business with EBITDA of $500,000 sells for $2,500,000. The bank lends $1,500,000 and the seller carries a $400,000 note. What is total debt to EBITDA?", "choices": ["3.0x", "3.8x", "5.0x", "0.8x"], "answer": 1, "why": "Total debt is $1,900,000, which is 3.8 times $500,000. The 3.0x figure is senior debt alone. The 5.0x figure is the price multiple, not leverage." },
+    { "q": "In the same deal, the tangible assets would bring $450,000 in a liquidation. How much of the bank's loan depends on something other than collateral?", "choices": ["$450,000", "$1,500,000", "$1,050,000"], "answer": 2, "why": "$1,500,000 less $450,000 leaves $1,050,000 that only continuing earnings, the guarantor or other support can repay." },
+    { "q": "The seller refuses to carry any note, wants all cash at closing and will leave the next day. What does that suggest to a lender?", "choices": ["Nothing unusual", "The seller has nothing at risk if earnings fall, so test them harder and plan the handover", "The price is too low"], "answer": 1, "why": "A seller note and a transition period both keep the seller tied to the outcome. A seller who wants neither may simply want to retire, but the bank loses its best check on the numbers." },
+    { "q": "The seller's adjusted EBITDA of $600,000 includes a $150,000 add-back for the owner's salary. The buyer will hire a general manager at $120,000. What EBITDA should the bank use?", "choices": ["$480,000", "$600,000", "$450,000", "$720,000"], "answer": 0, "why": "Someone still has to run the company. Adding back the owner's pay is fair only if the cost of a replacement is taken out: $600,000 less $120,000 is $480,000." },
+    { "q": "Why should the loan agreement restrict payments on a seller note or an earnout?", "choices": ["Because such payments are illegal", "Because they are paid from the same cash flow that repays the bank, and the bank's claim should come first", "Because sellers prefer it"], "answer": 1, "why": "Subordination only works if cash cannot leak to the junior claim while the senior loan is in trouble. The payments are legal. The agreement decides their order." }
+   ],
+   "practice": "Rework the Dellwood example at a price of 5.0 times EBITDA ($3,750,000), with the same $100,000 of closing costs, $700,000 of buyer cash and $600,000 seller note. How large is the bank loan, what are senior and total debt to EBITDA, and what is coverage at a 7-year term and 8% rate? Would you make this loan?",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "See the Commercial Loans and Leveraged Lending booklets on acquisition financing" }
+   ]
+  },
+  {
+   "id": "m18-l4",
+   "big": "Leverage says how many years of earnings it would take to repay the debt. Fixed charge coverage says whether this year's cash pays this year's bills. A borrower must pass both, after the spending that keeps the business running.",
+   "blocks": [
+    { "t": "p", "x": "Coverage looks at one year: cash in against payments due. It can be made to look fine by stretching the term, adding a balloon or starting with interest only. [[leverage|Leverage]] is harder to dress up. It compares everything the company owes with what it earns in a year, whatever the repayment schedule. Term lenders use the two together, and for loans with a lot of debt they add a stricter version of coverage that counts every fixed bill." },
+    { "t": "viz", "kind": "formula", "title": "Larkfield's leverage at the end of FY2025",
+      "parts": [
+       { "h": "Total debt", "x": "Line, term notes and subordinated debt", "v": 1359529, "fmt": "usd", "tone": "d" },
+       { "h": "EBITDA", "x": "FY2025", "v": 897000, "fmt": "usd", "op": "÷", "tone": "a" }
+      ],
+      "result": { "h": "Debt to EBITDA", "x": "About a year and a half of earnings", "v": 1.52, "fmt": "x" } },
+    { "t": "h", "x": "Senior and total" },
+    { "t": "p", "x": "[[debt-to-ebitda|Debt to EBITDA]] comes in two versions. Senior debt is the debt that is paid first: bank loans with first claims on the assets. Total debt adds whatever ranks behind, such as a seller note or [[subordinated-debt|subordinated debt]] owed to the owners. Senior leverage tells the bank about its own position. Total leverage tells it how much weight the business carries altogether. Read [[ebitda|EBITDA]] with care: an inflated bottom number flatters both." },
+    { "t": "viz", "kind": "cols", "title": "Larkfield's leverage, three years", "fmt": "x", "cap": "Debt rose every year, but earnings rose faster, so leverage fell",
+      "cats": ["FY2023", "FY2024", "FY2025"],
+      "series": [
+       { "name": "Senior debt to EBITDA", "tone": "a", "vals": [1.8, 1.64, 1.35] },
+       { "name": "Total debt to EBITDA", "tone": "b", "vals": [2.14, 1.88, 1.52] }
+      ] },
+    { "t": "calc", "title": "Leverage after the request", "x": "Larkfield Packaging only, balances at September 30, 2026, trailing twelve month EBITDA",
+      "inputs": [
+       { "id": "term", "label": "Existing equipment notes", "v": 581000, "fmt": "usd" },
+       { "id": "line", "label": "Line of credit balance", "v": 596519, "fmt": "usd", "min": 0, "max": 750000, "step": 1, "hint": "Slide to $750,000 to assume the line is fully drawn" },
+       { "id": "equip", "label": "New equipment loan", "v": 480000, "fmt": "usd" },
+       { "id": "sub", "label": "Subordinated debt", "v": 150000, "fmt": "usd" },
+       { "id": "ebitda", "label": "EBITDA, trailing twelve months", "v": 984790, "fmt": "usd", "min": 500000, "max": 1200000, "step": 1 }
+      ],
+      "outs": [
+       { "id": "senior", "label": "Senior debt", "f": "term + line + equip", "fmt": "usd", "expect": 1657519 },
+       { "id": "total", "label": "Total debt", "f": "senior + sub", "fmt": "usd", "expect": 1807519 },
+       { "label": "Senior debt to EBITDA", "f": "senior / ebitda", "fmt": "x", "expect": 1.6831 },
+       { "label": "Total debt to EBITDA", "f": "total / ebitda", "fmt": "x", "key": true, "expect": 1.8354, "test": { "op": "<=", "v": 4, "pass": "Below an example 4.0x ceiling", "fail": "Above an example 4.0x ceiling" } }
+      ] },
+    { "t": "p", "x": "After closing, Larkfield's own debt is about 1.8 times EBITDA, and still under 2.0 times with the line fully drawn. The real estate loan belongs to the property company and is tested in the global analysis. This is a lightly leveraged borrower, which is why the request can be judged mainly on coverage. The acquisition in the last lesson started at 3.2 times, and that leaves far less room for a bad year." },
+    { "t": "viz", "kind": "scale", "title": "Where total debt to EBITDA falls", "min": 0, "max": 7, "fmt": "x1", "cap": "Example zones. Each bank sets its own, often by industry",
+      "zones": [
+       { "to": 2, "label": "Light", "tone": "a" },
+       { "to": 4, "label": "Usual range for term and acquisition debt", "tone": "c" },
+       { "to": 7, "label": "Often defined as leveraged", "tone": "d" }
+      ],
+      "marks": [ { "v": 1.84, "label": "Larkfield after closing" }, { "v": 3.2, "label": "Dellwood example" } ] },
+    { "t": "h", "x": "Fixed charge coverage" },
+    { "t": "p", "x": "The [[fccr|fixed charge coverage ratio]] (FCCR) is coverage with nowhere to hide. The top starts with EBITDA and takes out the cash that is not available to lenders: taxes, [[distributions]] and the part of [[capex|capital spending]] the company paid for itself instead of financing. The bottom is every fixed payment: principal, interest, and in many definitions lease and rent payments. Definitions differ from one loan agreement to the next, so always read the one in front of you." },
+    { "t": "viz", "kind": "waterfall", "title": "Larkfield FY2025: cash left for fixed charges", "fmt": "usd", "cap": "Capital spending was $420,000, and new term notes of $260,000 paid for part of it",
+      "items": [
+       { "label": "EBITDA", "v": 897000, "kind": "start" },
+       { "label": "Taxes", "v": 8370, "kind": "sub" },
+       { "label": "Distributions", "v": 380000, "kind": "sub" },
+       { "label": "Capital spending paid in cash", "v": 160000, "kind": "sub" },
+       { "label": "Cash for fixed charges", "v": 348630, "kind": "total" }
+      ] },
+    { "t": "calc", "title": "Fixed charge coverage on the proposed debt", "x": "One common definition, applied to Larkfield's FY2025 cash and the payments after closing",
+      "inputs": [
+       { "id": "ebitda", "label": "EBITDA", "v": 897000, "fmt": "usd" },
+       { "id": "taxes", "label": "Taxes paid by the company", "v": 8370, "fmt": "usd" },
+       { "id": "dist", "label": "Distributions to owners", "v": 380000, "fmt": "usd", "min": 0, "max": 700000, "step": 5000 },
+       { "id": "capex", "label": "Capital spending paid in cash", "v": 160000, "fmt": "usd", "min": 0, "max": 500000, "step": 10000, "hint": "FY2025: $420,000 spent, $260,000 of new term notes" },
+       { "id": "ds", "label": "Proposed debt service", "v": 355179, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "cash", "label": "Cash for fixed charges", "f": "ebitda - taxes - dist - capex", "fmt": "usd", "expect": 348630 },
+       { "label": "Fixed charge coverage", "f": "cash / ds", "fmt": "x", "key": true, "expect": 0.9816, "test": { "op": ">=", "v": 1, "pass": "Fixed charges are covered", "fail": "Short: something has to give" } },
+       { "label": "Debt service coverage, ignoring capital spending", "f": "(ebitda - taxes - dist) / ds", "fmt": "x", "expect": 1.432 },
+       { "label": "Capital spending the business can pay in cash at 1.00x", "f": "ebitda - taxes - dist - ds", "fmt": "usd", "expect": 153451 }
+      ] },
+    { "t": "p", "x": "If Larkfield repeated FY2025 with the new payments, paying $160,000 of capital spending from its own cash, fixed charge coverage would be 0.98x. The {{opco.coverage.proposedDscrAfterDist|x}} [[dscr|coverage]] figure did not lie, but it left out a real use of cash. In practice the new loan finances the next large purchase, so the cash outlay should be lower. The point for the memo: distributions of {{opco.fy2025.distributions|usd}} and self-funded equipment cannot both continue at the new level of debt." },
+    { "t": "callout", "kind": "rule", "h": "Spending the business cannot skip", "x": "Some capital spending is a choice: a new line to add capacity. Some is not: replacing what wears out. The second kind comes out of cash every year whether or not anyone plans for it. A quick check is to compare capital spending with [[depreciation]] over several years. A company that spends far less than it depreciates may be letting its plant run down to make cash flow look better." },
+    { "t": "h", "x": "How regulators view highly leveraged loans" },
+    { "t": "viz", "kind": "timeline", "title": "Leveraged lending guidance, 2013 to December 2026", "cap": "The same loan can now sit under different guidance depending on which agency supervises the bank",
+      "items": [
+       { "when": "2013", "h": "Interagency guidance issued", "x": "OCC, FDIC and Federal Reserve set expectations for loans to heavily indebted companies", "tone": "n" },
+       { "when": "2014", "h": "Questions and answers added", "x": "The agencies explain how they apply it", "tone": "n" },
+       { "when": "December 5, 2025", "h": "OCC and FDIC withdraw", "x": "No replacement. Their banks apply general safe and sound lending principles and their own definition of a leveraged loan", "tone": "c" },
+       { "when": "December 2026", "h": "Federal Reserve guidance still listed", "x": "SR 13-3 has not been withdrawn", "tone": "b" }
+      ] },
+    { "t": "callout", "kind": "law", "h": "What this means today", "x": "A [[leveraged-loan|leveraged loan]] has no single legal definition. The 2013 guidance left the definition to each bank and gave common markers: total debt above 4 times EBITDA, or senior debt above 3 times. It also said total debt above 6 times raises concern in most industries, and asked whether the borrower could repay all senior debt or half of total debt from cash flow within five to seven years. As of December 2026, banks supervised by the OCC and FDIC are no longer under that guidance, and the Federal Reserve still lists it. Either way, a bank needs its own written definition and limits." },
+    { "t": "steps", "items": [
+      { "h": "Compute senior and total leverage", "x": "At closing, on EBITDA you have tested, with the line at its limit." },
+      { "h": "Compare with policy and the bank's leveraged definition", "x": "If the loan is leveraged, extra approval and reporting usually apply." },
+      { "h": "Compute fixed charge coverage as the loan agreement defines it", "x": "Include taxes, distributions, cash capital spending and leases." },
+      { "h": "Ask how fast the debt comes down", "x": "Project leverage for three years. It should fall every year on assumptions you would defend." }
+     ] }
+   ],
+   "terms": ["leverage", "debt-to-ebitda", "subordinated-debt", "ebitda", "fccr", "distributions", "capex", "dscr", "depreciation", "leveraged-loan"],
+   "quiz": [
+    { "q": "A company has a $2,000,000 bank term loan, a $500,000 line fully drawn, a $700,000 subordinated seller note and EBITDA of $800,000. What are senior and total debt to EBITDA?", "choices": ["2.5x and 3.4x", "3.1x and 4.0x", "3.1x and 3.4x"], "answer": 1, "why": "Senior debt is the term loan plus the line, $2,500,000, or 3.1 times. Adding the seller note gives $3,200,000, or 4.0 times. The 2.5x answer leaves the line out of senior debt." },
+    { "q": "EBITDA is $1,000,000. Taxes are $100,000, distributions $200,000 and capital spending paid in cash $250,000. Principal and interest total $400,000. What is fixed charge coverage?", "choices": ["2.50x", "1.75x", "1.13x", "0.88x"], "answer": 2, "why": "$1,000,000 less $550,000 leaves $450,000, and $450,000 over $400,000 is 1.13x. The 1.75x answer forgets capital spending, and 2.50x forgets everything." },
+    { "q": "Two borrowers each show 1.40x debt service coverage. One has debt of 1.5 times EBITDA on a 5-year term. The other has 5 times EBITDA with a balloon. What does leverage tell you that coverage did not?", "choices": ["Nothing, coverage is the same", "The second depends on refinancing and has far less room if earnings fall", "The first is riskier because its payments are higher"], "answer": 1, "why": "The second borrower reaches 1.40x only because most of its principal is pushed into a balloon. Leverage shows the size of the debt that coverage hid." },
+    { "q": "A manufacturer reports depreciation of $500,000 a year and capital spending of $100,000 a year, four years running. What should you suspect?", "choices": ["It is putting off replacing equipment, so future cash needs are understated", "It is investing too much", "Its depreciation is computed wrongly"], "answer": 0, "why": "Spending a fifth of depreciation for years usually means worn equipment is not being replaced. Cash flow looks strong now, and a large bill is building." }
+   ],
+   "practice": "From the case file, compute senior and total debt to EBITDA for FY2024 using {{opco.fy2024.seniorDebt|usd}}, {{opco.fy2024.totalDebt|usd}} and {{opco.fy2024.ebitda|usd}}. Then compute fixed charge coverage for FY2024: cash is EBITDA less taxes, distributions and capital spending of {{opco.fy2024.capex|usd}} net of {{opco.uca2024.newTermDebt|usd}} of new term debt. Fixed charges are the prior year's current portion of long-term debt ({{opco.fy2023.cpltd|usd}}) plus interest ({{opco.fy2024.interest|usd}}).",
+   "deeper": [
+    { "label": "OCC Bulletin 2025-44", "url": "https://occ.gov/news-issuances/bulletins/2025/bulletin-2025-44.html", "x": "The OCC's withdrawal from the 2013 leveraged lending guidance" },
+    { "label": "Federal Reserve SR 13-3", "url": "https://www.federalreserve.gov/supervisionreg/srletters/sr1303.htm", "x": "The 2013 interagency guidance, still listed by the Federal Reserve as of December 2026" }
+   ]
+  },
+  {
+   "id": "m18-l5",
+   "big": "A lien on business assets takes two steps. A signed agreement creates it. A public filing makes it good against everyone else. Whoever files first usually wins, and a filing lapses after five years unless continued.",
+   "blocks": [
+    { "t": "p", "x": "A real estate [[lien]] is recorded against a piece of land. Business assets move, wear out, get sold and get replaced, so the law handles them differently. In the United States the rules are in Article 9 of the Uniform Commercial Code (UCC), a model law the states have adopted with small differences. An analyst does not need to be a lawyer, but does need to know what makes a lien valid, what makes it first, and how a first lien is lost by mistake." },
+    { "t": "viz", "kind": "flow", "title": "From a promise to a first lien", "cap": "Attachment makes the lien real. Perfection makes it count against others. Priority ranks it",
+      "nodes": [
+       { "h": "Security agreement", "x": "Borrower signs, granting the bank an interest in described collateral", "tone": "b" },
+       { "h": "Attachment", "x": "The lien exists between bank and borrower", "tone": "b" },
+       { "h": "Filing", "x": "A UCC-1 goes on the public record", "tone": "c" },
+       { "h": "Perfection", "x": "The lien is good against other creditors", "tone": "c" },
+       { "h": "Priority", "x": "Rank among everyone with a claim on the same assets", "tone": "a" }
+      ] },
+    { "t": "h", "x": "Attachment, then perfection" },
+    { "t": "p", "x": "A lien on business assets is called a security interest. It attaches, meaning it becomes enforceable against the borrower, when three things are true. The bank has given value, usually the loan. The borrower has rights in the collateral. And the borrower has signed a [[security-agreement|security agreement]] that describes the collateral. No signed agreement, no lien, whatever else is in the file." },
+    { "t": "p", "x": "An attached lien binds the borrower. It does not hold up against the borrower's other creditors, or a bankruptcy trustee, until it is perfected. For most business assets [[perfection]] is done by filing a [[ucc-1|UCC-1 financing statement]], a short public notice that says this lender claims an interest in this debtor's assets. It contains no loan amount and no terms. Its only job is to warn anyone who searches." },
+    { "t": "viz", "kind": "anatomy", "doc": "UCC-1 financing statement", "sub": "Example: the bank's filing against Larkfield Packaging", "title": "A UCC-1, line by line", "cap": "Four short boxes. The first one causes most of the losses",
+      "rows": [
+       { "line": "1", "label": "Debtor's exact legal name", "v": "Larkfield Packaging, Inc.", "hl": true, "note": "Must match the state's formation record. A trade name or a small error can make the filing ineffective", "tone": "d" },
+       { "line": "2", "label": "Debtor's mailing address", "v": "Central Valley, California", "note": "For notices" },
+       { "line": "3", "label": "Secured party", "v": "The bank", "note": "Who claims the lien" },
+       { "line": "4", "label": "Collateral", "v": "All assets, or one machine", "hl": true, "note": "A broad description is allowed here. The security agreement must describe the collateral by type or item", "tone": "b" },
+       { "sec": "Not printed on the form, but decisive" },
+       { "label": "Where it is filed", "v": "State of organization", "note": "A corporation or LLC is located in the state where it was formed, not where the plant sits", "tone": "c" },
+       { "label": "When it was filed", "v": "Date and time stamp", "note": "Priority usually runs from this moment", "tone": "a" },
+       { "label": "When it lapses", "v": "Five years later", "note": "Unless a continuation is filed in the last six months", "tone": "d" }
+      ] },
+    { "t": "callout", "kind": "law", "h": "Other ways to perfect", "x": "Filing covers most collateral, but not all. Vehicles with certificates of title are perfected by noting the lien on the title. Deposit accounts are perfected by control: the account is at the lender, or the lender has a control agreement with the account's bank. Some collateral, such as stock certificates, can be perfected by holding it. Using the wrong method leaves the lien unperfected. This describes the uniform text, and state versions vary." },
+    { "t": "h", "x": "Priority: who is paid first" },
+    { "t": "p", "x": "[[priority|Priority]] is the order in which lenders are paid from the same asset. The general rule is first in time: the earlier filing or perfection wins. Dates of loans do not matter. Dates of filing do. This is why a lender may file its UCC-1 before closing, with the borrower's consent, and why a [[blanket-lien|blanket lien]], a filing that covers all of a company's assets, is so strong. It reaches everything the borrower owns now and everything it gets later, including a machine bought next year with someone else's money." },
+    { "t": "viz", "kind": "compare", "title": "Blanket lien and purchase-money lien",
+      "cols": [
+       { "h": "Blanket lien", "x": "All business assets, owned now or acquired later", "tone": "b", "items": ["Receivables, inventory, equipment and intangibles", "The usual security for a line of credit", "Priority from its filing date", "Catches new equipment automatically"] },
+       { "h": "Purchase-money security interest", "x": "Only the asset the loan paid for", "tone": "c", "items": ["The loan must actually buy the item", "Can rank ahead of an earlier blanket lien", "Equipment: perfect within 20 days after the borrower takes possession", "Inventory: perfect first and notify the earlier lender"] }
+      ] },
+    { "t": "p", "x": "The [[pmsi|purchase-money security interest]] (PMSI) is the main exception to first in time. Without it, no one would finance new equipment for a company that already has a blanket lien. With it, the lender that pays for a machine comes first on that machine, if it files in time. Larkfield's new converting line is this case: the bank's {{request.equip.amount|usd}} loan pays the vendor, so its lien on that machine is purchase-money. The deadline is short, and missing it drops the lender behind every earlier filing." },
+    { "t": "viz", "kind": "stack", "title": "Lien priority on Larkfield's existing equipment", "top": "Paid first", "bottom": "Paid last", "cap": "Estimated liquidation value of $900,000, less $581,000 of earlier liens, leaves $319,000 for the blanket lien",
+      "layers": [
+       { "h": "Existing equipment notes", "x": "Earlier lenders, first claim on the machines they financed", "v": 581000, "fmt": "usd", "tone": "d" },
+       { "h": "The bank's blanket lien", "x": "Second claim: whatever the equipment brings above the notes", "v": 319000, "fmt": "usd", "tone": "b" },
+       { "h": "Unsecured creditors", "x": "Paid only if anything is left", "tone": "n" }
+      ] },
+    { "t": "calc", "title": "What a second lien is worth", "x": "Larkfield's existing equipment. Slide the liquidation value down",
+      "inputs": [
+       { "id": "value", "label": "Liquidation value of the equipment", "v": 900000, "fmt": "usd", "min": 300000, "max": 1400000, "step": 10000 },
+       { "id": "prior", "label": "Earlier liens", "v": 581000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "label": "Left for the blanket lien", "f": "max(0, value - prior)", "fmt": "usd", "key": true, "expect": 319000 },
+       { "label": "Fall in value that wipes it out", "f": "(value - prior) / value", "fmt": "pct", "expect": 0.3544 }
+      ] },
+    { "t": "p", "x": "A second lien is thin protection: a 35% fall in equipment values leaves it with nothing. This is why a memo lists each piece of collateral with its value, the liens ahead of the bank and what is left, and never just says secured by all business assets." },
+    { "t": "h", "x": "Searches" },
+    { "t": "p", "x": "Before closing, the bank orders a UCC search under the borrower's exact legal name in its state of organization. The search lists every financing statement on file. Read each one: who filed it, when, and against what. Then decide what must happen before the loan funds. A lender being paid off files a termination. A lender staying in place may need to sign a [[subordination]] or an [[intercreditor|intercreditor agreement]]. Search again after filing to confirm the bank's position. Searches for tax liens and judgments are ordered at the same time." },
+    { "t": "h", "x": "Five years, then lapse" },
+    { "t": "viz", "kind": "timeline", "title": "The life of a financing statement", "cap": "A lapsed filing loses its place in line. A new one puts the bank behind everyone who filed in the meantime",
+      "items": [
+       { "when": "Day 0", "h": "UCC-1 filed", "x": "The priority date is set", "tone": "a" },
+       { "when": "Year 4, month 6", "h": "Continuation window opens", "x": "A continuation filed before this date is not effective", "tone": "c" },
+       { "when": "Year 5", "h": "Lapse date", "x": "Without a continuation the filing ends and perfection is lost", "tone": "d" },
+       { "when": "Year 10", "h": "Next lapse date", "x": "A timely continuation adds five years, and can be repeated", "tone": "n" }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "How a first lien is lost", "x": "Three clerical errors cause most losses. The debtor's name on the UCC-1 does not match the formation document. The filing is made in the wrong state. The five year date passes with no continuation because nobody put it on a [[tickler]]. A fourth happens later: the borrower changes its name or its state of organization and the bank does not update its filing. None of these is a credit judgment, and each can turn a secured loan into an unsecured one." },
+    { "t": "steps", "items": [
+      { "h": "Confirm the legal name and state", "x": "From the formation documents and a [[good-standing|certificate of good standing]], not from letterhead." },
+      { "h": "Search and clear", "x": "Read every filing found. Get terminations, payoffs or subordinations in writing." },
+      { "h": "Sign, then file", "x": "A security agreement describing the collateral, and a UCC-1 in the right state. For a purchase-money equipment loan, file no later than 20 days after delivery." },
+      { "h": "Calendar the lapse", "x": "Set the continuation reminder inside the six month window." }
+     ] }
+   ],
+   "terms": ["lien", "security-agreement", "perfection", "ucc-1", "priority", "blanket-lien", "pmsi", "subordination", "intercreditor", "tickler"],
+   "quiz": [
+    { "q": "Bank A lends in January and files its UCC-1 on March 10. Bank B lends in February and files on February 20. Both claim all assets of the same borrower. Who has priority?", "choices": ["Bank B, because it filed first", "Bank A, because it lent first", "They share equally"], "answer": 0, "why": "Priority runs from filing or perfection, not from the date of the loan. Bank A lent first but left its lien unperfected for two months." },
+    { "q": "A lender filed a UCC-1 on June 1, 2022. When may it file a continuation?", "choices": ["Any time before June 1, 2027", "Between December 1, 2026 and June 1, 2027", "Only after June 1, 2027", "Within 20 days after June 1, 2027"], "answer": 1, "why": "The filing lapses five years after it was made, and a continuation is effective only in the six months before that date. Filing too early is as useless as filing too late." },
+    { "q": "A company formed in Delaware runs its only plant in Ohio. Where is the UCC-1 against its equipment and receivables filed?", "choices": ["Ohio, where the collateral is", "Both states are required", "Delaware, where the company is organized"], "answer": 2, "why": "A registered organization is located in its state of organization. The plant's address is the tempting answer, and it is the wrong office." },
+    { "q": "A bank finances a new press for a borrower whose line lender holds an earlier blanket lien. The press is delivered May 1 and the bank files its UCC-1 on June 15. Who is first on the press?", "choices": ["The bank, because its loan bought the press", "The line lender, because the bank missed the 20-day window for purchase-money priority", "Neither, until a court decides"], "answer": 1, "why": "Purchase-money priority in equipment requires perfection within 20 days after the borrower takes possession. June 15 is 45 days later, so the ordinary first-to-file rule applies and the blanket lien wins." },
+    { "q": "The UCC-1 names the debtor as Larkfield Box Company, the name on its trucks. The formation document says Larkfield Packaging, Inc. What is the risk?", "choices": ["None, everyone knows who it is", "The interest rate may be wrong", "A search under the legal name may not find the filing, so the lien may be unperfected"], "answer": 2, "why": "The filing system is indexed by the debtor's legal name. A filing that a standard search under that name does not turn up may not perfect the lien." }
+   ],
+   "practice": "Write the collateral section of a memo for the Larkfield equipment loan and line of credit in five lines: what secures each loan, how each lien is perfected, where it is filed, what liens rank ahead ({{collateral.equipmentExisting.priorLiens|usd}} on existing equipment), and the dates you would calendar for continuation if the filings are made on January 15, 2027.",
+   "deeper": [
+    { "label": "UCC 9-515, duration of a financing statement", "url": "https://www.law.cornell.edu/ucc/9/9-515", "x": "Five years, lapse and the six month continuation window" },
+    { "label": "UCC 9-324, purchase-money priority", "url": "https://www.law.cornell.edu/ucc/9/9-324", "x": "The 20-day rule for goods and the notice rule for inventory" },
+    { "label": "UCC 9-307, location of the debtor", "url": "https://www.law.cornell.edu/ucc/9/9-307", "x": "Why a registered organization is located in its state of organization" }
+   ]
+  }
+ ]
+}

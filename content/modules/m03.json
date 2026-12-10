@@ -1,0 +1,439 @@
+{
+ "id": "m03",
+ "viz": { "kind": "stack", "title": "How this module fits together", "top": "The whole menu", "bottom": "One signed page", "cap": "Each lesson narrows the view, from every kind of loan down to the terms of a single one",
+  "layers": [
+   { "h": "A map of loan types", "x": "The families, and the split between commercial and consumer purpose", "tone": "n" },
+   { "h": "Match the loan to the need", "x": "Short loans for short-lived assets, long loans for long-lived ones", "tone": "a" },
+   { "h": "The parts of every loan", "x": "Ten parts, with term and amortization kept apart", "tone": "b" },
+   { "h": "How rates are set", "x": "Index plus spread, fixed or floating", "tone": "c" },
+   { "h": "Reading a term sheet", "x": "All of it on one page, and what an underwriter pulls from it", "tone": "d" }
+  ] },
+ "lessons": [
+  {
+   "id": "m03-l1",
+   "big": "Every loan belongs to one of a few families, sorted first by purpose: commercial or consumer. Each family has its own repayment source, its own shape and its own rules. Name the family and you know where to start.",
+   "blocks": [
+    { "t": "p", "x": "A bank's loan list looks endless: lines, term loans, mortgages, construction loans, letters of credit, programs with numbers for names. Underneath are a handful of families. This lesson is the map. Later modules take each family in turn, so the aim here is only to recognize which one you are looking at and what sets it apart." },
+    { "t": "viz", "kind": "tree", "title": "The loan families", "cap": "Purpose splits the tree first. What is being paid for splits it next",
+      "root": { "h": "Every loan a bank makes", "tone": "n", "kids": [
+        { "h": "Commercial purpose", "x": "Business, investment or farming", "tone": "a", "kids": [
+          { "h": "Real estate", "tone": "a", "kids": [
+            { "h": "Owner-occupied", "tone": "a" },
+            { "h": "Investor property", "tone": "a" },
+            { "h": "Construction and land", "tone": "a" }
+          ] },
+          { "h": "Business", "tone": "b", "kids": [
+            { "h": "Lines of credit", "tone": "b" },
+            { "h": "Term and equipment loans", "tone": "b" }
+          ] },
+          { "h": "Guaranteed", "x": "SBA, USDA and farm programs", "tone": "c" },
+          { "h": "Specialty", "x": "Farms, nonprofits, contractors, letters of credit", "tone": "c" }
+        ] },
+        { "h": "Consumer purpose", "x": "Personal, family or household", "tone": "d", "kids": [
+          { "h": "Secured by a home", "x": "Mortgages, home equity loans and lines", "tone": "d" },
+          { "h": "Other consumer", "x": "Auto, card and personal loans", "tone": "d" }
+        ] }
+      ] } },
+    { "t": "h", "x": "The first split: commercial or consumer purpose" },
+    { "t": "p", "x": "The first question is what the money is for. A loan for a business, an investment or a farm has a commercial purpose. A loan for personal, family or household use has a consumer purpose. The split follows the purpose, not the borrower and not the collateral. A baker who pledges her house to buy ovens has a commercial loan. A company owner who borrows to remodel his kitchen has a consumer loan." },
+    { "t": "viz", "kind": "compare", "title": "Two worlds inside one bank", "cap": "Commercial lending runs on judgment about one borrower. Consumer lending runs on rules applied to many",
+      "cols": [
+       { "h": "Commercial purpose", "x": "Business, investment or farming", "tone": "a", "items": ["Borrower is often a company, with owners guaranteeing", "Repaid from business cash flow or rents", "Terms negotiated loan by loan", "Analysis of statements, tax returns and coverage", "Fewer disclosure rules, more judgment"] },
+       { "h": "Consumer purpose", "x": "Personal, family or household", "tone": "d", "items": ["Borrower is a person", "Repaid from wages and other personal income", "Standard products and forms", "Analysis of income, debts and credit score", "Detailed disclosure and fairness rules"] }
+      ] },
+    { "t": "callout", "kind": "law", "h": "Why the split matters legally", "x": "The [[tila|Truth in Lending Act]] and its disclosures, including the [[apr|annual percentage rate]], apply to consumer credit. Credit extended mainly for a business, commercial or agricultural purpose is generally outside it, even when a home is the collateral. Fair lending law covers both kinds. Module 20 takes up the consumer rules." },
+    { "t": "h", "x": "The families at a glance" },
+    { "t": "table", "head": ["Family", "Pays for", "Repaid from", "Usual shape", "Module"],
+      "rows": [
+       ["Commercial real estate", "A building to use or to rent out", "The occupant's earnings, or tenants' rent", "5 to 10 year term on a 20 to 25 year schedule", "14, 15"],
+       ["Construction", "Building something new", "Sale, or a permanent loan once it is finished", "Short, interest only, paid out in stages", "16"],
+       ["Line of credit", "Receivables and inventory", "Customers paying their invoices", "12 months, revolving, interest only", "17"],
+       ["Term and equipment", "Machines, vehicles, buying a business", "Earnings over the life of the asset", "3 to 10 years, level payments", "18"],
+       ["SBA and other guaranteed", "Sound needs a bank would decline alone", "The same sources, with a government guaranty behind part", "Up to 10 years, or 25 for real estate", "19"],
+       ["Consumer and home equity", "Personal, family and household needs", "Wages and other personal income", "Set by the product and by consumer rules", "20"],
+       ["Specialty", "Crops, clinics, contracts, trade", "Depends on the niche", "Built around the borrower's own cycle", "21"]
+      ],
+      "note": "Shapes are typical, not fixed. Every bank's policy sets its own maximum terms." },
+    { "t": "p", "x": "Real estate loans split by who fills the building. If the borrower's own business occupies it, the loan is [[owner-occupied|owner-occupied]] and the business repays it. If tenants occupy it, the loan is [[investor-real-estate|investor real estate]] and the rents repay it. A construction loan pays for something that does not exist yet, which is why it is the riskiest of the three." },
+    { "t": "p", "x": "Business loans split by how long the need lasts. A [[line-of-credit|line of credit]] carries short-lived assets and is drawn and repaid over and over. A [[term-loan|term loan]] pays for something that lasts years and is paid down on a schedule. That split is the subject of the next lesson." },
+    { "t": "h", "x": "Guaranteed loans" },
+    { "t": "p", "x": "Some sound businesses do not fit a bank's ordinary box: too little collateral, too short a history, too small a down payment. Government programs fill the gap by taking on part of the bank's risk. The largest are the [[sba-7a|SBA 7(a) loan]], a general business loan, and the [[sba-504|SBA 504 loan]], for buildings and heavy equipment. The bank still underwrites the loan, and the loan still has to be repaid from cash flow." },
+    { "t": "viz", "kind": "tiles", "title": "Guaranteed loans in three facts, December 2026", "cap": "Program terms change often. Module 19 carries the current rules in full",
+      "items": [
+       { "v": "$5,000,000", "label": "Largest 7(a) loan", "note": "The SBA guarantees 75% above $150,000 and 85% at or below", "tone": "a" },
+       { "v": "50 / 40 / 10", "label": "A standard 504 project", "note": "Bank loan, SBA-backed debenture, borrower's cash", "tone": "b" },
+       { "v": "25 years", "label": "Longest 7(a) term for real estate", "note": "Generally 10 years for other purposes", "tone": "c" }
+      ] },
+    { "t": "h", "x": "Consumer and specialty" },
+    { "t": "p", "x": "Consumer loans reach a commercial analyst in two ways. Owners carry them, so mortgages, car loans and a [[heloc|home equity line of credit]] appear among every guarantor's debts. And small business owners sometimes borrow personally to fund the business. Specialty lending covers borrowers whose cash arrives in an unusual pattern: farms paid at harvest, contractors paid by the job, nonprofits paid by donors and grants. It also covers the [[letter-of-credit|letter of credit]], where the bank promises to pay a third party if its customer does not." },
+    { "t": "viz", "kind": "segbar", "title": "One borrower, three items from the menu", "cap": "Larkfield's request. One relationship often spans several families, and each loan is analyzed on its own terms", "fmt": "usd",
+      "segs": [
+       { "label": "Real estate loan, owner-occupied", "v": 1600000, "tone": "a" },
+       { "label": "Line of credit", "v": 750000, "tone": "b" },
+       { "label": "Equipment term loan", "v": 480000, "tone": "c" }
+      ] },
+    { "t": "steps", "items": [
+      { "h": "Ask the purpose", "x": "Business, investment or farm is commercial. Personal, family or household is consumer." },
+      { "h": "Ask what is being paid for", "x": "A building, something being built, short-lived assets, long-lived assets or a whole business." },
+      { "h": "Ask what repays it", "x": "The answer usually confirms the family. When it does not, the request needs another look." },
+      { "h": "Ask whether a guaranty program is involved", "x": "If so, the program's rules sit on top of the bank's own." }
+     ] }
+   ],
+   "terms": ["owner-occupied", "investor-real-estate", "line-of-credit", "term-loan", "sba-7a", "sba-504", "heloc", "letter-of-credit", "tila", "apr"],
+   "quiz": [
+    { "q": "The owner of a bakery pledges her house as collateral to borrow $150,000 for new ovens. What kind of loan is it?", "choices": ["Commercial, because the money is for the business", "Consumer, because the collateral is her home", "Consumer, because she signs personally"], "answer": 0, "why": "Purpose decides. The house and her signature are how the loan is protected, not what it is for. The home as collateral is the tempting clue, and it is the wrong one." },
+    { "q": "A dentist's company buys a building that her practice will fill completely. Which family is the loan in, and what repays it?", "choices": ["Investor real estate, repaid from rent", "A term loan, repaid from sale of the building", "Owner-occupied real estate, repaid from the practice's earnings", "Construction, repaid from a permanent loan"], "answer": 2, "why": "The borrower's own business occupies the building, so the practice's cash flow is what pays. There may be a lease between her two companies, which makes investor real estate tempting, but the rent only moves her own earnings from one pocket to another." },
+    { "q": "A toy wholesaler needs $200,000 each August to stock up and is paid by its customers by January. Which loan fits?", "choices": ["A five year term loan", "A line of credit", "A commercial real estate loan", "An SBA 504 loan"], "answer": 1, "why": "The need is short and repeats, and it is repaid when customers pay. That is a line of credit. A term loan would leave the wholesaler making payments for years on stock it sold in one season." },
+    { "q": "An experienced manager wants to buy the company he works for. He has 10% to put down and the business owns few hard assets. Which family is the most likely home for the loan?", "choices": ["Investor real estate", "A conventional line of credit", "A home equity loan", "An SBA 7(a) loan"], "answer": 3, "why": "A purchase with a small down payment and thin collateral is the gap the 7(a) guaranty was built to fill. A line of credit is for short-lived assets and would never be repaid by a purchase price." }
+   ],
+   "practice": "List every debt in the case file: the three loans requested, the existing mortgage and equipment notes, and each owner's personal debts. Place each one on the map from this lesson and write what repays it. One of the owners' personal debts finances an investment and not a household need. Find it and say why the difference matters.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "One booklet for each loan family, from Commercial Real Estate Lending to Agricultural Lending" },
+    { "label": "SBA Standard Operating Procedure 50 10", "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs", "x": "The rulebook for 7(a) and 504 loans" }
+   ]
+  },
+  {
+   "id": "m03-l2",
+   "big": "Lend short against things that turn into cash soon, and long against things that earn their keep over years. When the loan and the asset run on different clocks, a sound business can still run out of cash.",
+   "blocks": [
+    { "t": "p", "x": "Every asset a business owns turns back into cash at its own speed. Inventory becomes a sale, the sale becomes an invoice and the invoice becomes cash, all within weeks. A machine gives its value back slowly, through the profit it helps earn over years. A well-built loan is repaid at the speed of the asset it paid for. Bankers call this asset conversion." },
+    { "t": "viz", "kind": "cycle", "title": "How a line of credit repays itself", "center": "About 69 days at Larkfield", "cap": "The cash that repays each draw comes from the very sale the draw financed",
+      "nodes": [
+       { "h": "Draw on the line", "x": "Cash arrives from the bank" },
+       { "h": "Buy materials", "x": "Cash becomes paperboard" },
+       { "h": "Make and ship", "x": "Paperboard becomes an invoice" },
+       { "h": "Customer pays", "x": "The invoice becomes cash" },
+       { "h": "Pay down the line", "x": "Room opens for the next order" }
+      ] },
+    { "t": "h", "x": "Short-lived assets and the cash cycle" },
+    { "t": "p", "x": "Follow one order at Larkfield. The company buys paperboard, turns it into boxes, ships them and waits to be paid. Between paying the supplier and collecting from the customer there is a gap, and something has to fund it. The gap is the [[cash-cycle|cash conversion cycle]], and it is measured in days from three figures: [[days-receivable|days receivable]], [[days-inventory|days inventory]] and [[days-payable|days payable]]." },
+    { "t": "viz", "kind": "formula", "title": "Larkfield's cash cycle at 9/30/2026", "cap": "Suppliers fund 36 days of it for free. The company and its line fund the rest",
+      "parts": [
+       { "h": "Days receivable", "x": "From invoice to cash", "v": 49, "fmt": "days", "tone": "a" },
+       { "h": "Days inventory", "x": "From materials to shipped boxes", "v": 56, "fmt": "days", "op": "+", "tone": "a" },
+       { "h": "Days payable", "x": "How long suppliers wait to be paid", "v": 36, "fmt": "days", "op": "-", "tone": "d" }
+      ],
+      "result": { "h": "Cash cycle", "x": "Days the company must fund", "v": 69, "fmt": "days" } },
+    { "t": "p", "x": "For {{opco.ytd2026.cashCycle|days}} of every order, Larkfield's cash is tied up in paper and invoices. A [[line-of-credit|line of credit]] is built for exactly this. The company draws when it buys, repays when it collects and draws again, which is why this kind of loan is called a [[revolver|revolving]] one. Each draw repays itself from the sale it financed. No profit is needed to retire it, only a customer who pays." },
+    { "t": "h", "x": "Long-lived assets and earnings" },
+    { "t": "p", "x": "A machine or a building never turns into cash on its own. It is repaid from what the business earns, a little each month, for years. So it gets a [[term-loan|term loan]] with regular payments that retire the debt, called [[amortization]], set to finish before the asset wears out. The time an asset stays productive is its [[useful-life|useful life]], and the loan should be shorter than that." },
+    { "t": "viz", "kind": "compare", "title": "Two clocks, two kinds of loan", "cap": "Everything about the loan follows from how the asset turns into cash",
+      "cols": [
+       { "h": "Short-lived assets", "x": "Receivables and inventory", "tone": "a", "items": ["Turn into cash in weeks or months", "Repaid by collection, not by profit", "Line of credit, renewed each year", "Interest only, balance rises and falls", "Watched through agings and a borrowing base"] },
+       { "h": "Long-lived assets", "x": "Equipment and buildings", "tone": "b", "items": ["Give their value back over years", "Repaid from earnings", "Term loan or real estate loan", "Level payments that retire the debt", "Watched through coverage of payments"] }
+      ] },
+    { "t": "viz", "kind": "balance", "title": "Larkfield's balance sheet, sorted by clock", "cap": "At 9/30/2026. Long-term money covers every long-lived asset and $870,116 of the short-lived ones", "fmt": "usd",
+      "left": { "h": "What it owns", "items": [
+        { "h": "Short-lived assets", "x": "Cash, receivables, inventory", "v": 2516746, "tone": "a" },
+        { "h": "Long-lived assets", "x": "Equipment and other", "v": 1405000, "tone": "b" }
+      ] },
+      "right": { "h": "How it is funded", "items": [
+        { "h": "Due within a year", "x": "Suppliers, the line, loan payments coming due", "v": 1646630, "tone": "a" },
+        { "h": "Long-term debt", "v": 566000, "tone": "b" },
+        { "h": "Owners' equity", "v": 1709116, "tone": "c" }
+      ] } },
+    { "t": "p", "x": "That $870,116 is Larkfield's [[working-capital|working capital]]: the part of its short-lived assets that long-term money pays for. When the figure is comfortably positive, the clocks are matched with room to spare. When it is negative, short-term debt is paying for long-lived assets, and the next section shows where that leads." },
+    { "t": "h", "x": "What goes wrong when a line funds a building" },
+    { "t": "p", "x": "Suppose a company puts a machine or a building addition on its line because the line is there and the paperwork is quick. For a while nothing looks wrong. The payment is even lower, since a line charges interest only. The trouble arrives in three steps." },
+    { "t": "steps", "items": [
+      { "h": "The line stops revolving", "x": "No sale will ever repay that draw, so the balance sits at its high mark all year. Bankers call a line that never comes down [[evergreen|evergreen]]." },
+      { "h": "Working capital has nowhere to go", "x": "The room meant for receivables and inventory is used up. When a big order comes, the company cannot buy materials and starts paying suppliers late." },
+      { "h": "Maturity forces the issue", "x": "The line comes due in twelve months. An asset that needs years to pay for itself is now funded by debt the bank can call this year." }
+     ] },
+    { "t": "calc", "title": "The same $480,000, two ways", "x": "Larkfield's machine on its 7 year term loan, and on a line that is never paid down",
+      "inputs": [
+       { "id": "amt", "label": "Amount borrowed", "v": 480000, "fmt": "usd" },
+       { "id": "lineRate", "label": "Rate on the line", "v": 0.0775, "fmt": "pct2", "min": 0.05, "max": 0.11, "step": 0.0025 },
+       { "id": "termRate", "label": "Rate on the term loan", "v": 0.0725, "fmt": "pct2" }
+      ],
+      "outs": [
+       { "id": "lineCost", "label": "Paid each year on the line, interest only", "f": "amt * lineRate", "fmt": "usd", "expect": 37200 },
+       { "id": "termCost", "label": "Paid each year on the term loan", "f": "pmt(termRate, 12, 84, amt) * 12", "fmt": "usd", "expect": 87639 },
+       { "label": "Owed on the line after 7 years", "f": "amt", "fmt": "usd", "expect": 480000 },
+       { "label": "Owed on the term loan after 7 years", "f": "round(bal(termRate, 12, 84, amt, 84), 0)", "fmt": "usd", "key": true, "expect": 0 }
+      ] },
+    { "t": "p", "x": "The line looks about $50,000 a year cheaper. It is cheaper because nothing is being repaid. Seven years on, the machine is worn and every dollar is still owed." },
+    { "t": "callout", "kind": "watch", "h": "The mismatch runs the other way too", "x": "A five year term loan used to buy one season's inventory is also wrong. The inventory is sold and collected within months, the cash drifts into other uses, and the company is left paying for goods that are long gone. Short needs get short loans so that the cash meant to repay them does." },
+    { "t": "callout", "kind": "job", "h": "Signs of a mismatch in a real file", "x": "A line balance that never drops during the year. A line that grew in the same year fixed assets grew, with no new term debt. A renewal that asks for a higher limit while sales are flat. Each is a reason to ask what the line really paid for." }
+   ],
+   "terms": ["cash-cycle", "days-receivable", "days-inventory", "days-payable", "working-capital", "line-of-credit", "revolver", "term-loan", "useful-life", "evergreen"],
+   "quiz": [
+    { "q": "A company collects from customers in 40 days, holds inventory for 60 days and pays suppliers in 30 days. How long is its cash cycle?", "choices": ["130 days", "70 days", "10 days", "100 days"], "answer": 1, "why": "40 plus 60 less 30 is 70 days. The 100 day answer forgets that suppliers fund part of the wait, and 130 adds the payable days when they should be subtracted." },
+    { "q": "A company drew $400,000 on its line of credit to build a warehouse addition. A year later sales jump and it needs to buy far more inventory. What is the most likely result?", "choices": ["The line stretches to cover the new inventory", "The addition is sold quickly to free up the line", "The line has no room left, and the company pays suppliers late or asks the bank to restructure", "Nothing, because the payments are current"], "answer": 2, "why": "The room meant for inventory is sitting in the warehouse walls, and a building addition cannot be sold in a week. Current payments make the fourth answer tempting, but on a line they only show that interest was paid." },
+    { "q": "A restaurant is buying $90,000 of kitchen equipment expected to last about ten years. Which structure fits?", "choices": ["A term loan of five to seven years with level payments", "A draw on its line of credit", "A twenty five year loan, like a mortgage"], "answer": 0, "why": "The equipment pays for itself over years, so it needs a loan that is paid down over years and ends before the equipment does. The line would never be repaid by a sale, and a twenty five year loan would outlast the ovens." },
+    { "q": "A landscaper asks for a five year term loan to cover spring payroll and materials, which customers will pay for by autumn. Why is that the wrong shape?", "choices": ["The rate would be too high", "Term loans cannot be used for payroll", "Five years is too short", "The need ends in months, so the cash that should repay the loan gets spent elsewhere while the debt remains"], "answer": 3, "why": "By autumn the customers have paid and the reason for the loan is gone, but four and a half years of payments are not. A line that is drawn in spring and repaid by autumn fits the cash." }
+   ],
+   "practice": "Take Larkfield's balance sheet at 9/30/2026 from the case file. For each asset line, write how it turns into cash and roughly how long that takes. Then match each of the three requested loans to the assets it finances, and check your matching against the purpose stated for each loan. Last, recompute the cash cycle for FY2023 from the days figures in the case file and say what the change since then means for the size of the line.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "Accounts Receivable and Inventory Financing covers how lines of credit are meant to behave" }
+   ]
+  },
+  {
+   "id": "m03-l3",
+   "big": "Every loan has the same ten parts. Two are easy to confuse: the term says when the loan comes due, and the amortization says how fast it is paid down. The gap between them is the balloon.",
+   "blocks": [
+    { "t": "p", "x": "A loan is a short list of promises. Learn the list once and you can read any loan a bank makes, because only the values change. The ten parts sort into three groups: the money, the timing and the protection." },
+    { "t": "viz", "kind": "tree", "title": "The ten parts of a loan", "cap": "Any loan request can be laid out on this frame, and a blank box is a question to ask",
+      "root": { "h": "A loan", "tone": "n", "kids": [
+        { "h": "The money", "tone": "a", "kids": [
+          { "h": "Amount", "x": "How much, and for what", "tone": "a" },
+          { "h": "Rate", "x": "The yearly price", "tone": "a" },
+          { "h": "Fees", "x": "Paid once or along the way", "tone": "a" }
+        ] },
+        { "h": "The timing", "tone": "b", "kids": [
+          { "h": "Term", "x": "When it is due in full", "tone": "b" },
+          { "h": "Amortization", "x": "The schedule behind the payment", "tone": "b" },
+          { "h": "Payment", "x": "What is due each month", "tone": "b" }
+        ] },
+        { "h": "The protection", "tone": "c", "kids": [
+          { "h": "Collateral", "x": "What the bank can sell", "tone": "c" },
+          { "h": "Guarantors", "x": "Who else has promised to pay", "tone": "c" },
+          { "h": "Covenants", "x": "Promises kept during the loan", "tone": "c" },
+          { "h": "Conditions", "x": "What must be true before funding", "tone": "c" }
+        ] }
+      ] } },
+    { "t": "table", "head": ["Part", "Line of credit", "Equipment loan", "Real estate loan"],
+      "rows": [
+       ["Amount", "$750,000", "$480,000", "$1,600,000"],
+       ["Rate", "Prime plus 0.50%, floating: 7.75%", "7.25% fixed", "7.00% fixed"],
+       ["Term", "12 months, renewable", "7 years", "10 years"],
+       ["Amortization", "None", "7 years", "25 years"],
+       ["Monthly payment", "Interest on what is drawn", "$7,303.29", "$11,308.47"],
+       ["Due at maturity", "Whatever is drawn", "Nothing", "$1,258,134"],
+       ["Collateral", "Receivables, inventory and other business assets", "The new machine", "First deed of trust on the plant"],
+       ["Guarantors", "Both owners", "Both owners", "Both owners"]
+      ],
+      "note": "From the case file, which assumes the two term loans carry fixed rates. It does not set fees or covenants. Those are questions to ask." },
+    { "t": "h", "x": "The money" },
+    { "t": "p", "x": "The amount is the most the bank will advance, tied to the purpose and nothing more. On a line of credit it is a [[commitment]]: a limit the borrower may draw against, repay and draw again. The rate is the yearly price, and the next lesson takes it apart. Fees are everything else the borrower pays: an [[origination-fee|origination fee]] at closing, sometimes a charge for repaying early, and the outside costs of appraisals and attorneys." },
+    { "t": "h", "x": "The timing: term, amortization and the balloon" },
+    { "t": "p", "x": "These two words cause more confusion than any others in lending. The [[term]] is how long the loan lasts. On its last day, the [[maturity]], everything still owed is due. The [[amortization]] is the schedule used to work out the payment, as if the loan ran that long. When the two are the same, the last payment brings the balance to zero. When the amortization is longer than the term, payments are smaller and a lump is left at maturity. That lump is the [[balloon|balloon]]." },
+    { "t": "viz", "kind": "compare", "title": "Three ways term and amortization combine", "cap": "Larkfield's three loans happen to show all three",
+      "cols": [
+       { "h": "Term equals amortization", "x": "The equipment loan", "tone": "a", "items": ["7 year term, 7 year schedule", "84 payments of $7,303.29", "Nothing owed at the end"] },
+       { "h": "Amortization longer than term", "x": "The real estate loan", "tone": "b", "items": ["10 year term, 25 year schedule", "120 payments of $11,308.47", "$1,258,134 due at maturity"] },
+       { "h": "No amortization", "x": "The line of credit", "tone": "c", "items": ["12 month term", "[[interest-only|Interest only]] on what is drawn", "Whole balance due at maturity"] }
+      ] },
+    { "t": "callout", "kind": "key", "h": "The payment is a result, not a choice", "x": "Amount, rate and amortization fix the payment. Change any one of them and the payment changes. That is why you can, and should, recompute it on every file." },
+    { "t": "viz", "kind": "line", "title": "The real estate loan on its 25 year schedule", "cap": "The loan ends at year 10. About a fifth of it has been repaid by then, because early payments are mostly interest", "fmt": "usd", "xname": "Time since closing", "zero": true,
+      "x": ["Start", "Year 5", "Year 10", "Year 15", "Year 20", "Year 25"],
+      "series": [ { "name": "Balance owed", "tone": "a", "vals": [1600000, 1458594, 1258134, 973957, 571100, 0] } ],
+      "ref": { "v": 1258134, "label": "Balloon at the 10 year maturity" } },
+    { "t": "calc", "title": "Find the balloon", "x": "Larkfield's real estate loan. Change the schedule or the term and watch the payment and the balloon trade places",
+      "inputs": [
+       { "id": "amount", "label": "Loan amount", "v": 1600000, "fmt": "usd" },
+       { "id": "rate", "label": "Rate", "v": 0.07, "fmt": "pct2", "min": 0.05, "max": 0.1, "step": 0.0025 },
+       { "id": "amort", "label": "Amortization", "v": 25, "fmt": "yrs", "min": 10, "max": 30, "step": 5 },
+       { "id": "term", "label": "Term", "v": 10, "fmt": "yrs", "min": 3, "max": 10, "step": 1 }
+      ],
+      "outs": [
+       { "id": "pay", "label": "Monthly payment", "f": "pmt(rate, 12, amort * 12, amount)", "fmt": "usd2", "expect": 11308.47 },
+       { "label": "Yearly debt service", "f": "pay * 12", "fmt": "usd", "expect": 135702 },
+       { "id": "balloon", "label": "Balloon at maturity", "f": "bal(rate, 12, amort * 12, amount, term * 12)", "fmt": "usd", "key": true, "expect": 1258134 },
+       { "label": "Share of the loan repaid by maturity", "f": "(amount - balloon) / amount", "fmt": "pct", "expect": 0.2137 }
+      ] },
+    { "t": "p", "x": "Shorten the schedule to 15 years and the balloon falls sharply while the payment jumps. That trade, between the size of the payment and how much is left at the end, is the main thing a lender adjusts when shaping a real estate loan. Nobody expects the balloon to be paid in cash. It is refinanced, which means the loan is underwritten again at whatever rates and values exist that year." },
+    { "t": "h", "x": "The protection" },
+    { "t": "p", "x": "[[collateral|Collateral]] and guarantors are the second and third ways out. Two more parts protect the bank while the loan is alive. A [[covenant]] is a promise the borrower keeps for the life of the loan, such as holding coverage above 1.25x or sending statements every quarter. A [[condition-precedent|condition]] is something that must be true before the bank funds, such as an appraisal at or above a stated value. A condition is met once. A covenant is tested again and again." },
+    { "t": "callout", "kind": "watch", "h": "Breaking a covenant is a default, even with payments current", "x": "A borrower that misses a covenant has defaulted under its loan agreement though it has never missed a payment. That is the purpose. The covenant gives the bank the right to sit down with the borrower early, while there is still something to fix." },
+    { "t": "steps", "items": [
+      { "h": "Start with the amount and purpose", "x": "Check that the amount equals the uses it is meant to fund." },
+      { "h": "Find the rate and whether it can change", "x": "Fixed or floating, and for how long." },
+      { "h": "Write the term and the amortization side by side", "x": "If they differ, compute the balloon." },
+      { "h": "Compute the payment yourself", "x": "Do not copy it from the request." },
+      { "h": "List the protection", "x": "Collateral, guarantors, covenants and conditions. Note any that are missing." }
+     ] }
+   ],
+   "terms": ["commitment", "origination-fee", "term", "maturity", "amortization", "balloon", "interest-only", "collateral", "covenant", "condition-precedent"],
+   "quiz": [
+    { "q": "A $1,000,000 loan at 7.00% has a 20 year amortization and a 5 year term. About how much is still owed at maturity?", "choices": ["Nothing", "About $750,000", "About $863,000", "$1,000,000"], "answer": 2, "why": "After 60 payments on a 240 payment schedule the balance is about $862,600. The $750,000 answer assumes a quarter of the time repays a quarter of the loan, but early payments are mostly interest, so principal falls slowly at first." },
+    { "q": "A borrower wants a lower monthly payment. The bank will not change the rate or the 10 year term. What change delivers it, and at what cost?", "choices": ["A longer amortization, which leaves a larger balloon", "A shorter amortization, which leaves a smaller balloon", "A higher origination fee"], "answer": 0, "why": "Spreading principal over more years lowers each payment and repays less by maturity. A shorter schedule does the reverse. A fee changes what the borrower pays at closing and does nothing to the monthly amount." },
+    { "q": "A borrower has made every payment on time. Its loan agreement requires coverage of at least 1.25x, and this year's figure is 1.10x. Where does the loan stand?", "choices": ["In good standing, since payments are current", "In default under the loan agreement, which gives the bank the right to act", "Due in full automatically the next day"], "answer": 1, "why": "A covenant is a promise separate from the payments, and missing it is a default. Nothing happens automatically, though. The bank decides whether to waive it, change the loan or do more, and that choice is the point of having the covenant." },
+    { "q": "An approval says: borrower to provide proof of insurance on the building before funding. Which part of the loan is this?", "choices": ["A covenant", "A fee", "Collateral", "A condition"], "answer": 3, "why": "It must be satisfied once, before money moves, which makes it a condition. Keeping the insurance in force afterward would be a covenant, which is why the two are easy to mix up." }
+   ],
+   "practice": "Write the ten parts for Larkfield's equipment loan on one page, using the case file. Where the case file is silent, as it is on fees and covenants, write the question you would ask the relationship manager. Then recompute the monthly payment from the amount, rate and term and confirm that it matches {{request.equip.monthly|usd2}}.",
+   "deeper": [
+    { "label": "OCC glossary of banking terms", "url": "https://www.helpwithmybank.gov/glossary/index-glossary.html", "x": "Plain definitions for amortization, balloon, maturity and the rest" }
+   ]
+  },
+  {
+   "id": "m03-l4",
+   "big": "A loan's rate is an index the bank does not control plus a spread it does. A fixed rate holds still and a floating rate follows the index. Floors, ceilings and swaps decide who pays when rates move.",
+   "blocks": [
+    { "t": "p", "x": "A rate looks like a single number. It is really two. One part is a published market rate that moves with the economy. The other is the bank's own markup for this borrower and this loan. Once you can see the two parts, every rate quote makes sense." },
+    { "t": "viz", "kind": "formula", "title": "Index plus spread", "cap": "The index is the same for every borrower. The spread is where risk, cost and competition show up",
+      "parts": [
+       { "h": "Index", "x": "Prime, a published rate that moves", "v": 0.0725, "fmt": "pct2", "tone": "b" },
+       { "h": "Spread", "x": "Set by the bank for this loan", "v": 0.005, "fmt": "pct2", "op": "+", "tone": "c" }
+      ],
+      "result": { "h": "Rate on Larkfield's line", "x": "Changes whenever Prime changes", "v": 0.0775, "fmt": "pct2" } },
+    { "t": "h", "x": "The three indexes you will meet" },
+    { "t": "viz", "kind": "tiles", "title": "Where the indexes stood in December 2026", "cap": "Rates change daily. A quote without a date cannot be checked",
+      "items": [
+       { "v": 0.0725, "fmt": "pct2", "label": "Prime", "note": "The case file's figure for December 2026", "tone": "a" },
+       { "v": 0.03936, "fmt": "pct2", "label": "SOFR, 30 day average", "note": "December 9, 2026", "tone": "b" },
+       { "v": 0.0478, "fmt": "pct2", "label": "5 year Treasury yield", "note": "December 9, 2026", "tone": "c" },
+       { "v": 0.0492, "fmt": "pct2", "label": "10 year Treasury yield", "note": "December 9, 2026", "tone": "c" }
+      ] },
+    { "t": "viz", "kind": "compare", "title": "Three indexes, three jobs", "cap": "Short floating loans lean on Prime or SOFR. Fixed rates are built on Treasury yields",
+      "cols": [
+       { "h": "Prime", "x": "Each bank's posted base rate", "tone": "a", "items": ["Follows the Federal Reserve's target", "Moves only when that target moves", "Lines of credit and small business loans", "A common base for SBA loans"] },
+       { "h": "SOFR", "x": "Secured Overnight Financing Rate", "tone": "b", "items": ["The cost of borrowing overnight against Treasury bonds", "Published every business day", "Larger floating rate loans", "The floating side of most swaps"] },
+       { "h": "Treasury yields", "x": "What the US government pays to borrow", "tone": "c", "items": ["A different yield for each length of time", "Set by the bond market", "The starting point for fixed rates", "A 5 year fixed rate looks to the 5 year yield"] }
+      ] },
+    { "t": "p", "x": "[[prime-rate|Prime]] is the one borrowers know. By long convention banks set it 3 percentage points above the top of the Federal Reserve's target range. The Federal Reserve raised that range to 4.00% to 4.25% on December 9, 2026, which points to the {{request.rates.prime|pct2}} the case file uses. [[sofr|SOFR]] and [[treasury-yield|Treasury yields]] are set in markets and move every day." },
+    { "t": "h", "x": "Fixed or floating" },
+    { "t": "p", "x": "A [[fixed-rate|fixed rate]] stays the same for a stated period, so the payment is known. A [[floating-rate|floating rate]] is the [[index|index]] plus the [[spread-over-index|spread]], recalculated whenever the index moves. The choice decides who carries the risk of rising rates. With a fixed rate it is the bank, whose own [[cost-of-funds|cost of funds]] can climb while the loan keeps paying the old rate. With a floating rate it is the borrower, whose payment climbs." },
+    { "t": "table", "head": ["", "Fixed rate", "Floating rate"],
+      "rows": [
+       ["In the case file", "Equipment loan at 7.25%, real estate loan at 7.00%", "Line of credit at Prime plus 0.50%"],
+       ["Payment", "Known in advance", "Moves with the index"],
+       ["Who bears rising rates", "The bank", "The borrower"],
+       ["Paying off early", "Often carries a charge", "Usually free"],
+       ["What the analyst tests", "The rate at the next reset or at maturity", "Coverage at a higher rate"]
+      ],
+      "note": "A fixed rate is priced off the Treasury yield for a similar length of time. The real estate loan's 7.00% sits 2.08 points above the 10 year yield of December 9, 2026." },
+    { "t": "h", "x": "Floors, ceilings and resets" },
+    { "t": "p", "x": "A [[rate-floor|floor]] is a minimum: the borrower's rate will not fall below it however far the index drops. It protects the bank's margin. A ceiling is a maximum that protects the borrower, and it is much rarer. The reset period says how often a rate is recalculated. A Prime loan changes the day Prime changes. A SOFR loan usually resets monthly. And many fixed rates are fixed for only part of the loan: three, five or seven years, then reset for the years that remain." },
+    { "t": "viz", "kind": "scale", "title": "A floating rate with a floor and a ceiling", "cap": "Example terms. Larkfield's line in the case file has neither", "min": 0.04, "max": 0.12, "fmt": "pct2",
+      "zones": [
+       { "to": 0.06, "label": "Floor holds the rate at 6.00%", "tone": "c" },
+       { "to": 0.1, "label": "Rate follows index plus spread", "tone": "a" },
+       { "to": 0.12, "label": "Ceiling holds it at 10.00%", "tone": "b" }
+      ],
+      "marks": [ { "v": 0.0775, "label": "Prime plus 0.50% today" } ] },
+    { "t": "calc", "title": "Reprice Larkfield's line", "x": "Move Prime and see the rate, the floor and a year of interest on a fully drawn line",
+      "inputs": [
+       { "id": "prime", "label": "Prime", "v": 0.0725, "fmt": "pct2", "min": 0.03, "max": 0.1, "step": 0.0025 },
+       { "id": "spread", "label": "Spread", "v": 0.005, "fmt": "pct2" },
+       { "id": "floor", "label": "Floor", "v": 0.06, "fmt": "pct2", "hint": "Example. The case file has no floor" },
+       { "id": "amount", "label": "Amount drawn", "v": 750000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "label": "Index plus spread", "f": "prime + spread", "fmt": "pct2", "expect": 0.0775 },
+       { "id": "rate", "label": "Rate the borrower pays", "f": "max(floor, prime + spread)", "fmt": "pct2", "expect": 0.0775 },
+       { "label": "Interest for a year, fully drawn", "f": "amount * rate", "fmt": "usd", "key": true, "expect": 58125 },
+       { "label": "Change in yearly interest for each 1 point move", "f": "amount * 0.01", "fmt": "usd", "expect": 7500 }
+      ] },
+    { "t": "viz", "kind": "timeline", "title": "A 10 year loan with a rate fixed for 5", "cap": "Example. The borrower has a known payment for five years and an unknown one after that",
+      "items": [
+       { "when": "Closing", "h": "Rate set at 7.00%", "x": "Fixed for the first five years", "tone": "a" },
+       { "when": "Year 5", "h": "Rate resets", "x": "New rate is the 5 year Treasury yield on that day plus the agreed spread", "tone": "c" },
+       { "when": "Year 10", "h": "Maturity", "x": "The balloon is refinanced at whatever rates exist then", "tone": "d" }
+      ] },
+    { "t": "h", "x": "A first look at swaps" },
+    { "t": "p", "x": "Some borrowers want a fixed payment on a loan the bank would sooner make floating. An [[interest-rate-swap|interest rate swap]] gives each side what it wants. It is a separate contract that sits beside the loan. The borrower pays a fixed rate into the swap and receives the floating rate back, which cancels the floating interest it owes on the loan. What is left is a fixed cost." },
+    { "t": "viz", "kind": "graph", "title": "How a swap turns floating into fixed", "cap": "The floating amount received from the swap cancels the floating interest owed on the loan",
+      "nodes": [
+       { "id": "borrower", "h": "Borrower", "x": "Ends up with a fixed cost", "col": 1, "row": 1, "tone": "n" },
+       { "id": "loan", "h": "The loan", "x": "Floating: SOFR plus a spread", "col": 3, "row": 1, "tone": "b" },
+       { "id": "swap", "h": "The swap", "x": "A separate contract, often with the same bank", "col": 2, "row": 2, "tone": "c" }
+      ],
+      "edges": [
+       { "from": "borrower", "to": "loan", "label": "floating interest" },
+       { "from": "borrower", "to": "swap", "label": "fixed for floating", "both": true }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "A swap has a value of its own", "x": "If the loan is paid off early, the swap has to be ended too, and one side pays the other depending on where rates have gone. A borrower can owe a large sum to end a swap after rates have fallen. Swaps are mostly used on larger loans, and practice varies widely from bank to bank." },
+    { "t": "steps", "items": [
+      { "h": "Split the rate", "x": "Write the index, the spread and the rate they add up to today." },
+      { "h": "Find what can change it", "x": "Fixed or floating, how often it resets, any floor or ceiling." },
+      { "h": "Test coverage at a higher rate", "x": "The case file adds 2 percentage points. Each bank's policy sets its own figure." },
+      { "h": "Date the quote", "x": "Write the date beside every rate you use." }
+     ] }
+   ],
+   "terms": ["index", "spread-over-index", "prime-rate", "sofr", "treasury-yield", "fixed-rate", "floating-rate", "rate-floor", "interest-rate-swap", "cost-of-funds"],
+   "quiz": [
+    { "q": "A loan is priced at Prime plus 1.00% with a floor of 7.50%. Prime falls from 7.25% to 6.00%. What rate does the borrower pay?", "choices": ["7.00%", "6.00%", "7.50%", "8.25%"], "answer": 2, "why": "Prime plus the spread is now 7.00%, which is below the floor, so the floor applies and the rate is 7.50%. The 7.00% answer is the formula without the floor, which is exactly what a floor exists to override." },
+    { "q": "A $400,000 line of credit stays fully drawn all year. Prime rises by 0.75 of a percentage point. How much more interest does the borrower pay over a year?", "choices": ["$300", "$3,000", "$30,000", "$4,000"], "answer": 1, "why": "$400,000 times 0.0075 is $3,000. The $30,000 answer treats 0.75 of a point as 7.5%." },
+    { "q": "A bank makes a 10 year fixed rate loan and funds it with deposits whose rates change every few months. Rates rise sharply. Who is hurt?", "choices": ["The bank, whose funding cost rises while the loan's rate stays put", "The borrower, whose payment rises", "Nobody, because the rate is fixed"], "answer": 0, "why": "Fixed means fixed for the borrower. The risk does not vanish. It moves to the bank, which is why fixed rates cost more and often carry a charge for early payoff." },
+    { "q": "A borrower has a floating rate loan and a swap in which it pays 6.50% fixed and receives the floating rate. The index jumps 2 percentage points. What happens to its net interest cost?", "choices": ["It rises 2 points", "It falls 2 points", "It rises 1 point", "It stays about the same, because the swap pays it the extra it now owes on the loan"], "answer": 3, "why": "The loan costs 2 points more and the swap pays 2 points more, so the two cancel and the fixed leg is what remains. Looking only at the loan gives the first answer and misses the second contract." },
+    { "q": "A real estate loan is described as 10 years, fixed at 6.75%. The documents say the rate resets after year 5. What must the analysis include?", "choices": ["Nothing more, since the rate is fixed", "A test of coverage at a higher rate for the second five years", "A swap"], "answer": 1, "why": "The payment is known for only half the loan. If the property barely covers its payments at 6.75%, a reset could push coverage below 1.00x, and the approver needs to see that before year 5 arrives." }
+   ],
+   "practice": "Look up today's Prime, 30 day average SOFR, and 5 and 10 year Treasury yields from the links below, and write each one down with its date. Reprice Larkfield's line at today's Prime plus 0.50% and work out a year of interest if all {{request.line.amount|usd}} is drawn. Then say how far today's 10 year Treasury yield is from the {{request.cre.rate|pct2}} on the real estate loan.",
+   "deeper": [
+    { "label": "Federal Reserve H.15 selected interest rates", "url": "https://www.federalreserve.gov/releases/h15/", "x": "Prime and Treasury yields, published each business day" },
+    { "label": "New York Fed SOFR averages", "url": "https://www.newyorkfed.org/markets/reference-rates/sofr-averages-and-index", "x": "The 30 day average SOFR used in many loan documents" },
+    { "label": "Treasury daily yield curve", "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/", "x": "Yields for every length of time from one month to thirty years" }
+   ]
+  },
+  {
+   "id": "m03-l5",
+   "big": "A term sheet is a proposal, a commitment letter is a promise, and the loan documents are the contract. An underwriter reads the term sheet for the deal facts and checks each one against the file.",
+   "blocks": [
+    { "t": "p", "x": "Before a bank lends, the deal is written down three times, each time with more weight. Knowing which paper you are holding tells you how firm its terms are. For an underwriter the earliest one matters most, because it usually arrives with the file and says what you are being asked to analyze." },
+    { "t": "viz", "kind": "flow", "title": "Three papers, in order", "cap": "The terms can change at every arrow. Only the last box is the contract",
+      "nodes": [
+       { "h": "Letter of intent or term sheet", "x": "The proposed deal on a page or two, for discussion", "tone": "n" },
+       { "h": "Underwriting and approval", "x": "The bank tests the proposal and may change it", "tone": "a" },
+       { "h": "Commitment letter", "x": "The approved terms, offered in writing for the borrower to accept", "tone": "b" },
+       { "h": "Loan documents", "x": "Signed at closing", "tone": "c" }
+      ] },
+    { "t": "h", "x": "What each paper is" },
+    { "t": "p", "x": "A letter of intent and a [[term-sheet|term sheet]] do the same job, and the names are often swapped. Each sets out the main terms someone proposes: amount, rate, term, collateral, guarantors. Each usually says in so many words that it is not a commitment and is subject to credit approval. A [[commitment-letter|commitment letter]] is different. It comes after approval, states the terms the bank has agreed to, lists the conditions and carries an expiry date. Once the borrower signs, both sides are bound, as long as the conditions are met." },
+    { "t": "p", "x": "The loan documents, led by the [[promissory-note|promissory note]] and the [[loan-agreement|loan agreement]], are the contract itself. Where they differ from an earlier paper, the signed documents normally control." },
+    { "t": "viz", "kind": "matrix", "title": "Which paper binds whom", "cap": "Typical practice. The paper's own wording always decides", "corner": "",
+      "xs": ["When it appears", "Binds the bank", "Binds the borrower"],
+      "ys": ["Letter of intent", "Term sheet", "Commitment letter", "Loan documents"],
+      "cells": [
+       ["Early, sometimes written by the borrower or a broker", "No", "Mostly no"],
+       ["Before or during underwriting", { "x": "No. Subject to credit approval", "tone": "warn" }, "Only on side terms such as costs and deposits"],
+       ["After credit approval", { "x": "Yes, if conditions are met before it expires", "tone": "good" }, "Yes once signed, often with a fee"],
+       ["At closing", { "x": "Yes", "tone": "good" }, "Yes. This is the contract"]
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Papers marked non-binding usually have a few binding lines", "x": "Even a paper marked for discussion only can bind on side points: who pays for the appraisal and legal work if the loan does not close, confidentiality, and sometimes a promise not to shop the deal elsewhere for a period. Read the last paragraph of any term sheet before calling it non-binding." },
+    { "t": "h", "x": "Reading one" },
+    { "t": "viz", "kind": "anatomy", "doc": "Summary of proposed terms", "sub": "Example term sheet for the Larkfield real estate loan. For discussion only", "title": "A term sheet, line by line", "cap": "Figures are from the case file. Lines marked as examples are terms the case file does not set",
+      "rows": [
+       { "sec": "Parties" },
+       { "label": "Borrower", "v": "Larkfield Industrial Holdings, LLC", "note": "The property company, not the operating company. Check the exact legal name" },
+       { "label": "Guarantors", "v": "Dana Whitlock and Luis Serrano", "note": "Each one needs a personal financial statement and tax returns" },
+       { "sec": "The loan" },
+       { "label": "Amount", "v": 1600000, "fmt": "usd", "note": "Ties to the uses: payoff $1,412,000, improvements $150,000, closing costs $38,000", "hl": true },
+       { "label": "Purpose", "v": "Refinance the plant; new roof and dock doors" },
+       { "label": "Interest rate", "v": "7.00% fixed", "note": "The case file assumes fixed. A real sheet says for how long" },
+       { "label": "Term", "v": "10 years", "note": "The maturity" },
+       { "label": "Amortization", "v": "25 years", "note": "Longer than the term, so expect a balloon" },
+       { "label": "Monthly payment", "v": 11308.47, "fmt": "usd2", "note": "Principal and interest. $135,702 a year" },
+       { "label": "Balloon at maturity", "v": 1258134, "fmt": "usd", "note": "Rarely printed on a term sheet. Compute it yourself", "hl": true },
+       { "sec": "Protection" },
+       { "label": "Collateral", "v": "First deed of trust and assignment of rents", "note": "Plant appraised at $2,650,000, so loan to value is 60.4%" },
+       { "label": "Financial covenant", "v": "Coverage of at least 1.25x, tested yearly", "note": "Example term, set at the policy minimum in the case" },
+       { "label": "Fees", "v": "Origination fee plus outside costs", "note": "Example line. The case file shows $38,000 of closing costs in all" },
+       { "label": "Prepayment", "v": "Charge if repaid early", "note": "Example line. Common on fixed rates, and the formula matters" },
+       { "sec": "Fine print" },
+       { "label": "Conditions", "v": "Appraisal, environmental review, title insurance, property insurance", "note": "Each becomes a line on the closing checklist" },
+       { "label": "Status", "v": "Not a commitment. Subject to credit approval", "note": "The sentence that tells you which paper this is", "hl": true, "tone": "c" }
+      ] },
+    { "t": "p", "x": "Two terms in the collateral line are worth knowing now. A [[deed-of-trust|deed of trust]] is the document that pledges real estate to the lender. An [[assignment-of-rents|assignment of rents]] lets the lender collect the rent directly if the borrower defaults. A charge for early payoff is a [[prepayment-penalty|prepayment penalty]]." },
+    { "t": "p", "x": "Read a term sheet twice. The first time, read it as the borrower would: what am I being offered? The second time, read it as the analyst: what does each line commit me to check? The amount has to match the uses. The payment has to match the rate, term and amortization. The collateral has to be something the borrower actually owns." },
+    { "t": "table", "head": ["Fact on the term sheet", "What the underwriter does with it"],
+      "rows": [
+       ["Borrower and guarantors", "Decides whose statements to spread and whose cash flow to combine"],
+       ["Amount and purpose", "Builds sources and uses and checks that they are equal"],
+       ["Rate, term, amortization", "Computes the payment, the yearly debt service and any balloon"],
+       ["Collateral", "Reviews the valuation and computes loan to value"],
+       ["Covenants", "Tests each one on past years to see whether the borrower would have passed"],
+       ["Conditions", "Turns each into a line on the closing checklist"]
+      ] },
+    { "t": "callout", "kind": "job", "h": "When the term sheet and the file disagree", "x": "It happens constantly. The email says a 20 year loan and the sheet says a 5 year term on a 20 year amortization. The sheet names one borrower and the deed shows another. Underwrite what is written, point out the difference, and get it settled before the memo goes forward." },
+    { "t": "steps", "items": [
+      { "h": "Find the sentence that says what the paper is", "x": "Proposal, commitment or contract." },
+      { "h": "Copy the deal facts into your own summary", "x": "Borrower, guarantors, amount, purpose, rate, term, amortization, collateral." },
+      { "h": "Recompute every number", "x": "Payment, balloon, loan to value and the total of the uses." },
+      { "h": "List what is missing", "x": "A term sheet with no covenants or no fees is unfinished, not generous." }
+     ] }
+   ],
+   "terms": ["term-sheet", "commitment-letter", "promissory-note", "loan-agreement", "deed-of-trust", "assignment-of-rents", "prepayment-penalty", "balloon", "condition-precedent"],
+   "quiz": [
+    { "q": "A term sheet shows a 5 year term on a 20 year amortization. The relationship manager's email calls it a 20 year loan. What do you underwrite?", "choices": ["A 20 year fully amortizing loan, as the email says", "The written terms, with a balloon at year 5, after pointing out the difference and getting it confirmed", "Whichever version gives better coverage"], "answer": 1, "why": "The payment is the same either way, which is why the email's shorthand is tempting. But a 5 year term leaves most of the loan due as a balloon, and that refinancing risk has to be in the analysis." },
+    { "q": "A borrower signs a term sheet marked for discussion purposes only, subject to credit approval, and pays a deposit toward the appraisal. Is the bank bound to make the loan?", "choices": ["No, though the terms about the deposit and costs may bind", "Yes, because the borrower signed and paid", "Yes, unless the appraisal comes in low"], "answer": 0, "why": "The paper says in its own words that it is not a commitment, and a signature does not change that. Paying money makes it feel like a deal, but the deposit covers costs. It does not buy an approval." },
+    { "q": "A term sheet shows a loan of $1,600,000. The uses listed are a $1,412,000 payoff, $150,000 of improvements, $38,000 of closing costs and $50,000 of cash to the owners. What do you notice?", "choices": ["Nothing, the figures are fine", "The loan is $50,000 too large", "The uses add to $1,650,000, so $50,000 is unfunded, and cash to the owners changes the purpose"], "answer": 2, "why": "The uses are $50,000 more than the loan, so either the amount is wrong or someone is bringing cash. And money going out to the owners is a new purpose that needs its own answer about repayment." },
+    { "q": "Which paper's terms must the bank honor if the borrower accepts in time and meets every condition?", "choices": ["The letter of intent", "The term sheet", "The relationship manager's email", "The commitment letter"], "answer": 3, "why": "Only the commitment letter comes after credit approval and is offered for acceptance. The term sheet looks similar and often carries the same numbers, but it was written before anyone with authority agreed to them." }
+   ],
+   "practice": "Write a one page term sheet for Larkfield's equipment loan, using the same sections as the example in this lesson. Take every figure you can from the case file and mark each remaining line as a question to ask. Then check your own sheet: does the loan plus the owners' cash equal the price of the machine, and does the payment match the rate and term?",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "Commercial Real Estate Lending describes the terms examiners expect to see set out before closing" }
+   ]
+  }
+ ]
+}

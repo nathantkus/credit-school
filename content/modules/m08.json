@@ -1,0 +1,482 @@
+{
+ "id": "m08",
+ "viz": { "kind": "tree", "title": "Five families of ratios and the question each one answers", "cap": "One lesson per family, then a lesson on reading them together",
+  "root": { "h": "Can this borrower repay?", "x": "Each family looks at one part of the answer", "kids": [
+   { "h": "Liquidity", "x": "Can it pay the bills due this year?", "tone": "a" },
+   { "h": "Activity", "x": "How fast do sales turn into cash?", "tone": "b" },
+   { "h": "Leverage", "x": "Who has more at stake, owners or creditors?", "tone": "d" },
+   { "h": "Coverage", "x": "Do earnings cover the payments?", "tone": "c" },
+   { "h": "Profitability and growth", "x": "Does it earn enough, and can it fund its own pace?", "tone": "n" }
+  ] } },
+ "lessons": [
+  {
+   "id": "m08-l1",
+   "big": "Liquidity ratios ask whether the assets that turn to cash this year cover the debts due this year. Above 1.00x there is a cushion. How thick it must be depends on how good the receivables and inventory are.",
+   "blocks": [
+    { "t": "p", "x": "[[liquidity|Liquidity]] is the ability to pay what is due, when it is due. Three measures use the same two totals from the balance sheet: current assets and current liabilities. Each is quick to compute and easy to misread." },
+    { "t": "viz", "kind": "compare", "title": "Three measures from the same two totals", "cap": "The first two are ratios. The third is a dollar amount",
+      "cols": [
+       { "h": "Current ratio", "x": "Current assets ÷ current liabilities", "tone": "a", "items": ["Counts everything current, including inventory and prepaid items", "The most common liquidity covenant", "Larkfield FY2025: 1.51x"] },
+       { "h": "Quick ratio", "x": "Cash plus receivables ÷ current liabilities", "tone": "b", "items": ["Leaves out inventory and prepaid items", "Shows what is left if inventory is slow to sell", "Larkfield FY2025: 0.85x"] },
+       { "h": "Working capital", "x": "Current assets less current liabilities", "tone": "c", "items": ["Grows with the size of the company", "Often set as a minimum dollar covenant", "Larkfield FY2025: $767,937"] }
+      ] },
+    { "t": "calc", "title": "Larkfield's liquidity at December 31, 2025", "x": "Use the last input to see what borrowing on the line does to the ratios",
+      "inputs": [
+       { "id": "cash", "label": "Cash", "v": 140000, "fmt": "usd" },
+       { "id": "ar", "label": "Accounts receivable", "v": 1146027, "fmt": "usd" },
+       { "id": "inv", "label": "Inventory", "v": 932062, "fmt": "usd" },
+       { "id": "other", "label": "Prepaid and other", "v": 60000, "fmt": "usd" },
+       { "id": "cl", "label": "Current liabilities", "v": 1510152, "fmt": "usd" },
+       { "id": "draw", "label": "New draw on the line to buy inventory", "v": 0, "fmt": "usd", "min": 0, "max": 500000, "step": 25000, "hint": "Adds the same amount to inventory and to current liabilities" }
+      ],
+      "outs": [
+       { "id": "ca", "label": "Current assets", "f": "cash + ar + inv + other + draw", "fmt": "usd", "expect": 2278089 },
+       { "label": "Current ratio", "f": "ca / (cl + draw)", "fmt": "x", "key": true, "expect": 1.51, "test": { "op": ">=", "v": 1.25, "pass": "Above an example covenant of 1.25x", "fail": "Below an example covenant of 1.25x" } },
+       { "label": "Quick ratio", "f": "(cash + ar) / (cl + draw)", "fmt": "x", "expect": 0.85 },
+       { "label": "Working capital", "f": "ca - cl - draw", "fmt": "usd", "expect": 767937 }
+      ] },
+    { "t": "h", "x": "Reading the current ratio" },
+    { "t": "p", "x": "A [[current-ratio|current ratio]] of 1.51x means Larkfield holds $1.51 of current assets for each $1.00 due within a year. Put another way, current assets could shrink by about a third and still cover those debts. Below 1.00x, [[working-capital|working capital]] is negative: the business depends on new cash arriving on time, or on its lenders, to pay what it already owes." },
+    { "t": "viz", "kind": "scale", "title": "Where Larkfield's current ratio falls", "cap": "The zones are a rule of thumb. What counts as enough differs by industry and by bank", "min": 0.75, "max": 2.25, "fmt": "x",
+      "zones": [
+       { "to": 1, "label": "Debts due exceed current assets", "tone": "d" },
+       { "to": 1.5, "label": "Thin cushion", "tone": "c" },
+       { "to": 2.25, "label": "More room", "tone": "a" }
+      ],
+      "marks": [ { "v": 1.71, "label": "2023" }, { "v": 1.51, "label": "2025" } ] },
+    { "t": "callout", "kind": "rule", "h": "Rules of thumb, not rules", "x": "Many banks like to see a current ratio somewhere above 1.20x to 1.50x for a company that carries inventory, and a quick ratio near 1.00x. These are habits. A business paid in cash at the register can run well below them, and one that waits months to be paid needs more. Compare the borrower with its own history and with its industry before you call a number weak." },
+    { "t": "h", "x": "The quick ratio" },
+    { "t": "p", "x": "The [[quick-ratio|quick ratio]] asks a harder question: if nothing more were sold, would cash and collections cover what is due? It leaves out inventory, which takes time and a buyer, and prepaid items, which never become cash. Larkfield's is 0.85x, so the answer is no. It depends on turning inventory into sales. The gap between its two ratios is the size of that dependence." },
+    { "t": "viz", "kind": "line", "title": "Both ratios have slipped as the company grew", "cap": "Each year a larger share of current assets was paid for with short-term debt", "fmt": "x", "zero": true, "xname": "Year end",
+      "x": ["FY2023", "FY2024", "FY2025"],
+      "ref": { "v": 1, "label": "Assets equal debts due" },
+      "series": [
+       { "name": "Current ratio", "tone": "a", "vals": [1.71, 1.55, 1.51] },
+       { "name": "Quick ratio", "tone": "b", "vals": [1, 0.89, 0.85] }
+      ] },
+    { "t": "h", "x": "What a low ratio means for a line of credit" },
+    { "t": "p", "x": "A [[line-of-credit|line of credit]] is itself a current liability. Every dollar drawn to buy inventory adds a dollar to both the top and the bottom of the ratio. When the ratio is above 1.00x, that pulls it down toward 1.00x. Try a $300,000 draw in the calculator: the current ratio falls from 1.51x to 1.42x with nothing wrong in the business. A borrower that funds its growth on a line will show a falling ratio for that reason alone." },
+    { "t": "p", "x": "So a low or falling ratio tells the line lender three things. The bank, not the owners, is paying for most of the working assets. There is little slack if a large customer pays late. And the line is unlikely to rest at zero at any point in the year." },
+    { "t": "list", "items": [
+      "Tie advances to a [[borrowing-base|borrowing base]] so the line follows good receivables and inventory",
+      "Ask for a receivables aging and an inventory report every month",
+      "Set a minimum current ratio or working capital as a [[financial-covenant|covenant]]",
+      "Move permanent needs to a term loan so the line can rise and fall"
+     ] },
+    { "t": "callout", "kind": "watch", "h": "One-day ratios can be dressed up", "x": "Paying down payables with cash just before year-end lifts a ratio that is above 1.00x. So does holding the books open to catch a few more collections. Ask for month-end balances through the year, not only the statement date." }
+   ],
+   "terms": ["liquidity", "current-ratio", "quick-ratio", "working-capital", "line-of-credit", "borrowing-base", "financial-covenant"],
+   "quiz": [
+    { "q": "Current assets are $900,000, of which inventory is $400,000 and prepaid items are $20,000. Current liabilities are $600,000. What is the quick ratio?", "choices": ["1.50x", "0.83x", "0.80x", "0.67x"], "answer": 2, "why": "$900,000 less $400,000 less $20,000 leaves $480,000 of cash and receivables. Divided by $600,000 that is 0.80x. The 0.83x answer takes out inventory and forgets the prepaid items." },
+    { "q": "A company with a current ratio of 1.60x draws $200,000 on its line of credit to buy inventory. What happens to the ratio?", "choices": ["It falls toward 1.00x", "It rises", "It does not change, since both sides rise by the same amount"], "answer": 0, "why": "Adding the same amount to the top and bottom of a ratio above 1.00x moves it closer to 1.00x. The third choice is the tempting one: equal dollars are not equal percentages." },
+    { "q": "Two borrowers each show a current ratio of 1.40x. One sells to large food processors on 30-day terms. The other holds two years of slow-moving parts. Which statement is right?", "choices": ["They are equally liquid", "The first is more liquid, because the ratio says nothing about how fast or how surely assets turn to cash", "The second is more liquid, because inventory is a hard asset"], "answer": 1, "why": "The ratio counts a dollar of fresh receivables and a dollar of stale parts the same. Quality and speed decide liquidity, which is why you read the aging and the inventory listing behind the number." }
+   ],
+   "practice": "Compute Larkfield's current and quick ratios at September 30, 2026 from the case file balances and check them against the case values. Then work out what the current ratio would be if the whole {{request.line.amount|usd}} line were drawn, with the extra borrowing spent on inventory."
+  },
+  {
+   "id": "m08-l2",
+   "big": "Activity ratios turn balance sheet amounts into days: how long customers take to pay, how long stock sits, how long suppliers wait. Add the first two, subtract the third, and you have the days the business must fund.",
+   "blocks": [
+    { "t": "p", "x": "A receivable of {{opco.fy2025.ar|usd}} means little alone. Divide it by what the company sells in a day and it becomes a number anyone can judge: {{opco.fy2025.arDays|days}} to get paid. Activity ratios do this for receivables, inventory and payables." },
+    { "t": "viz", "kind": "timeline", "title": "One load of board, from purchase to payment", "cap": "Cash is out from day 37 to day 102: a gap of 65 days that someone must fund",
+      "items": [
+       { "when": "Day 0", "h": "Board arrives", "x": "Larkfield now owes its supplier", "tone": "n" },
+       { "when": "Day 37", "h": "Supplier is paid", "x": "Cash leaves", "tone": "d" },
+       { "when": "Day 55", "h": "Boxes ship", "x": "Inventory becomes a receivable", "tone": "b" },
+       { "when": "Day 102", "h": "Customer pays", "x": "Cash returns", "tone": "a" }
+      ] },
+    { "t": "h", "x": "Three counts of days" },
+    { "t": "table", "head": ["Measure", "Formula", "Larkfield FY2025"],
+      "rows": [
+       ["Days receivable", "Receivables ÷ (sales ÷ 365)", "47 days"],
+       ["Days inventory", "Inventory ÷ (cost of goods sold ÷ 365)", "55 days"],
+       ["Days payable", "Payables ÷ (cost of goods sold ÷ 365)", "37 days"]
+      ],
+      "note": "Receivables are measured against sales because they are stated at selling price. Inventory and payables are measured against cost of goods sold because they are carried at cost." },
+    { "t": "calc", "title": "Turn balances into days", "x": "Larkfield's FY2025 income statement and year-end balance sheet",
+      "inputs": [
+       { "id": "sales", "label": "Sales", "v": 8900000, "fmt": "usd" },
+       { "id": "cogs", "label": "Cost of goods sold", "v": 6185500, "fmt": "usd" },
+       { "id": "ar", "label": "Accounts receivable", "v": 1146027, "fmt": "usd" },
+       { "id": "inv", "label": "Inventory", "v": 932062, "fmt": "usd" },
+       { "id": "ap", "label": "Accounts payable", "v": 627023, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "daySales", "label": "Sales per day", "f": "sales / 365", "fmt": "usd", "expect": 24384 },
+       { "id": "dayCost", "label": "Cost of goods sold per day", "f": "cogs / 365", "fmt": "usd", "expect": 16947 },
+       { "id": "arDays", "label": "Days receivable", "f": "ar / daySales", "fmt": "num1", "expect": 47 },
+       { "id": "invDays", "label": "Days inventory", "f": "inv / dayCost", "fmt": "num1", "expect": 55 },
+       { "id": "apDays", "label": "Days payable", "f": "ap / dayCost", "fmt": "num1", "expect": 37 },
+       { "label": "Cash conversion cycle, in days", "f": "arDays + invDays - apDays", "fmt": "num1", "key": true, "expect": 65 }
+      ] },
+    { "t": "p", "x": "Read [[days-receivable|days receivable]] against the terms the company gives. If invoices are due in 30 days and the count is 47, customers are taking 17 extra days, or some invoices are very old. [[days-inventory|Days inventory]] is the time from buying to selling. When it rises, the company is buying ahead of sales or holding stock that is not moving. [[days-payable|Days payable]] is how long suppliers wait. A rise can mean better terms were negotiated, or that the company cannot pay on time. Ask which." },
+    { "t": "h3", "x": "Turnover is the same fact upside down" },
+    { "t": "p", "x": "Some reports show turnover in place of days. Sales divided by receivables is 7.8 times a year for Larkfield. Cost of goods sold divided by inventory is 6.6 times. Divide 365 by the turnover and you are back at days. Higher turnover means fewer days. Use whichever your bank's [[spread]] shows. Days are easier to explain to an owner." },
+    { "t": "h", "x": "The cash conversion cycle" },
+    { "t": "viz", "kind": "formula", "title": "Larkfield's cash conversion cycle, FY2025", "cap": "The longer the cycle, the more cash sits in operations and the larger the line of credit",
+      "parts": [
+       { "h": "Days receivable", "x": "Waiting for customers", "v": 47, "fmt": "days", "tone": "a" },
+       { "h": "Days inventory", "x": "Stock on the floor", "v": 55, "fmt": "days", "op": "+", "tone": "b" },
+       { "h": "Days payable", "x": "Credit from suppliers", "v": 37, "fmt": "days", "op": "-", "tone": "c" }
+      ],
+      "result": { "h": "Cash conversion cycle", "x": "Days of operations the company must fund", "v": 65, "fmt": "days" } },
+    { "t": "p", "x": "The [[cash-cycle|cash conversion cycle]] joins the three counts into one. It is the number of days between paying for materials and being paid for the finished goods. Someone funds every one of those days: the owners through equity, or a lender through a line." },
+    { "t": "viz", "kind": "line", "title": "Every part of the cycle has lengthened", "cap": "Customers pay 3 days slower and stock sits 5 days longer. Paying suppliers 3 days later gave back part of it", "fmt": "days", "zero": true, "xname": "Year",
+      "x": ["FY2023", "FY2024", "FY2025"],
+      "series": [
+       { "name": "Days receivable", "tone": "a", "vals": [44, 46, 47] },
+       { "name": "Days inventory", "tone": "b", "vals": [50, 53, 55] },
+       { "name": "Days payable", "tone": "c", "vals": [34, 35, 37] },
+       { "name": "Cash conversion cycle", "tone": "d", "vals": [60, 64, 65] }
+      ] },
+    { "t": "h", "x": "What one extra day costs" },
+    { "t": "p", "x": "Days become dollars when you multiply by a day's volume. One day of Larkfield's sales is $24,384, so each extra day customers take ties up that much cash. One day of cost of goods sold is $16,947, which prices a day of inventory or of payables. Between FY2023 and FY2025 the cycle grew by five days. At FY2025 volume that is $107,044 of cash the company would not need if it still ran at the old pace." },
+    { "t": "viz", "kind": "bars", "title": "Cash tied up by the longer cycle, at FY2025 volume", "cap": "Slower payment to suppliers gave back about a third of what receivables and inventory absorbed", "fmt": "usd",
+      "items": [
+       { "label": "Receivables, 3 more days", "v": 73151, "tone": "a" },
+       { "label": "Inventory, 5 more days", "v": 84733, "tone": "b" },
+       { "label": "Payables, 3 more days", "v": -50840, "tone": "c" },
+       { "label": "Net cash tied up", "v": 107044, "tone": "n" }
+      ] },
+    { "t": "calc", "title": "Price one day", "x": "What slower collection costs at the proposed line of credit rate",
+      "inputs": [
+       { "id": "sales", "label": "Yearly sales", "v": 8900000, "fmt": "usd" },
+       { "id": "days", "label": "Extra days to collect", "v": 1, "fmt": "num", "min": 0, "max": 30, "step": 1 },
+       { "id": "rate", "label": "Line of credit rate", "v": 0.0775, "fmt": "pct2" }
+      ],
+      "outs": [
+       { "id": "tied", "label": "Cash tied up in receivables", "f": "sales / 365 * days", "fmt": "usd", "expect": 24384 },
+       { "label": "Yearly interest to carry it", "f": "tied * rate", "fmt": "usd", "key": true, "expect": 1890 }
+      ] },
+    { "t": "p", "x": "One day looks small: about $1,900 of interest a year. Ten days is $244,000 of borrowing the company would not otherwise need. A lender sizing a line of credit starts with this arithmetic." },
+    { "t": "callout", "kind": "watch", "h": "Three ways the day counts mislead", "x": "The formulas set one day's balance against a full year of sales, so a seasonal business measured at its low point looks faster than it is. On interim statements, divide by the days in the period, not 365. And when sales are growing fast, the year-end balance reflects the latest, higher rate of sales, so days look a little longer than they are." },
+    { "t": "steps", "items": [
+      { "h": "Compute the three day counts", "x": "Do it for three year-ends and the latest interim period." },
+      { "h": "Compare days receivable with stated terms", "x": "A gap of more than a week or two sends you to the aging." },
+      { "h": "Put a dollar figure on each change", "x": "Change in days times sales per day, or cost per day." },
+      { "h": "Ask management why", "x": "New customers on longer terms, a planned stock build and a collection problem all look the same in the ratio." }
+     ] }
+   ],
+   "terms": ["days-receivable", "days-inventory", "days-payable", "cash-cycle", "spread", "accounts-receivable", "inventory", "accounts-payable"],
+   "quiz": [
+    { "q": "Sales are $7,300,000 and receivables are $1,000,000. How many days of sales are in receivables?", "choices": ["37 days", "50 days", "73 days", "7 days"], "answer": 1, "why": "$7,300,000 divided by 365 is $20,000 a day. $1,000,000 divided by $20,000 is 50 days. The 7 answer is the turnover, 7.3 times, not the days." },
+    { "q": "Cost of goods sold runs $10,000 a day. A supplier shortens its terms, and days payable fall from 45 to 30. Roughly how much more cash does the business need?", "choices": ["$150,000", "$300,000", "$450,000"], "answer": 0, "why": "Fifteen fewer days of supplier credit at $10,000 a day is $150,000. The $450,000 answer is the whole payables balance at the old terms, not the change." },
+    { "q": "Days payable rise from 35 to 58 while the line of credit is fully drawn. What is the best reading?", "choices": ["The company has become more efficient", "Inventory is turning faster", "Suppliers are being stretched because cash is short, so ask for a payables aging"], "answer": 2, "why": "Longer supplier credit can be good news, but next to a fully drawn line it usually means bills are being held. The payables aging shows whether suppliers are past due." },
+    { "q": "Nine months of sales are $6,000,000 and receivables are $800,000. What are days receivable?", "choices": ["37 days", "49 days", "27 days"], "answer": 0, "why": "Nine months is about 274 days, so sales run $21,900 a day and receivables are 37 days. The 49 answer divides nine months of sales by 365, which understates daily sales." }
+   ],
+   "practice": "Compute the three day counts and the cash conversion cycle for Larkfield at September 30, 2026 from the case file. Use nine months of days. Then price the change in the cycle since December 31, 2025 in dollars, the way this lesson did."
+  },
+  {
+   "id": "m08-l3",
+   "big": "Leverage ratios compare what a business owes with what its owners have in it, and with the cash it earns. The more the creditors have put in, the less room there is for anything to go wrong.",
+   "blocks": [
+    { "t": "p", "x": "[[leverage|Leverage]] means using borrowed money. A little lets owners do more with their capital. A lot means a small drop in asset values or earnings wipes out the owners and starts eating into the lenders. Leverage ratios measure how far along that road a borrower is." },
+    { "t": "viz", "kind": "segbar", "title": "Who funds Larkfield's assets, December 31, 2025", "cap": "Creditors have put in $1.42 for every $1.00 of the owners' money", "fmt": "usd", "totalLabel": "Total assets",
+      "segs": [
+       { "label": "Creditors: total liabilities", "v": 2200152, "tone": "d" },
+       { "label": "Owners: equity", "v": 1547937, "tone": "c" }
+      ] },
+    { "t": "h", "x": "Balance sheet leverage" },
+    { "t": "p", "x": "[[debt-to-worth|Debt to worth]], also called debt to equity, is total liabilities divided by equity. It counts everything owed, not only loans, because suppliers are creditors too. Larkfield's is {{opco.fy2025.debtToWorth|x}}. Read it as a cushion: equity is 41% of assets, so the assets could lose 41% of their book value before creditors as a group lost a dollar." },
+    { "t": "p", "x": "Debt to [[tangible-net-worth|tangible net worth]] is the stricter version. It removes intangibles and amounts due from owners from equity. Many banks go one step further when owner loans are [[subordinated-debt|subordinated]] in writing: they take those loans out of liabilities and add them to net worth. The same balance sheet can give three answers, so always say which one you mean." },
+    { "t": "calc", "title": "Three ways to state balance sheet leverage", "x": "Larkfield at December 31, 2025",
+      "inputs": [
+       { "id": "liab", "label": "Total liabilities", "v": 2200152, "fmt": "usd" },
+       { "id": "equity", "label": "Book equity", "v": 1547937, "fmt": "usd" },
+       { "id": "owner", "label": "Due from owner", "v": 85000, "fmt": "usd" },
+       { "id": "intang", "label": "Intangibles", "v": 0, "fmt": "usd", "min": 0, "max": 500000, "step": 25000 },
+       { "id": "sub", "label": "Subordinated owner loans", "v": 150000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "label": "Total liabilities to equity", "f": "liab / equity", "fmt": "x", "expect": 1.42 },
+       { "id": "tnw", "label": "Tangible net worth", "f": "equity - owner - intang", "fmt": "usd", "expect": 1462937 },
+       { "label": "Liabilities to tangible net worth", "f": "liab / tnw", "fmt": "x", "expect": 1.5 },
+       { "label": "With owner loans counted as equity", "f": "(liab - sub) / (tnw + sub)", "fmt": "x", "key": true, "expect": 1.27 }
+      ] },
+    { "t": "viz", "kind": "scale", "title": "Debt to worth on a rough scale", "cap": "A rule of thumb only. Many banks grow cautious somewhere above 3x to 4x for an operating company, and norms differ by industry", "min": 0, "max": 5, "fmt": "x",
+      "zones": [
+       { "to": 1, "label": "Owners have more at stake", "tone": "a" },
+       { "to": 3, "label": "Creditors have more: a common range", "tone": "c" },
+       { "to": 5, "label": "Heavy: little cushion", "tone": "d" }
+      ],
+      "marks": [ { "v": 1.42, "label": "Larkfield FY2025" } ] },
+    { "t": "viz", "kind": "line", "title": "Balance sheet leverage has crept up", "cap": "Liabilities grew faster than kept profit in both years", "fmt": "x", "zero": true, "xname": "Year end",
+      "x": ["FY2023", "FY2024", "FY2025"],
+      "series": [
+       { "name": "Total liabilities to equity", "tone": "a", "vals": [1.15, 1.34, 1.42] },
+       { "name": "Liabilities to effective tangible net worth", "tone": "b", "vals": [0.98, 1.16, 1.27] }
+      ] },
+    { "t": "h3", "x": "Debt to capitalization" },
+    { "t": "p", "x": "A third measure looks only at borrowed money and leaves out payables and accruals. Total debt divided by total debt plus equity is debt to capitalization. Larkfield's borrowed money is {{opco.fy2025.totalDebt|usd}} and its equity is {{opco.fy2025.equity|usd}}, so lenders supply 47% of its capital and the owners 53%. You will see this one more often with larger companies." },
+    { "t": "h", "x": "Cash flow leverage" },
+    { "t": "p", "x": "The measures so far compare debt with a balance. Loans are repaid from cash, so a second family compares debt with a year of cash earnings. [[debt-to-ebitda|Debt to EBITDA]] is total debt divided by [[ebitda|EBITDA]]: the years it would take to repay everything if every dollar earned went to lenders. Larkfield's is {{opco.fy2025.debtToEbitda|x}}. Senior debt to EBITDA leaves out the subordinated owner loans and counts only the debt that ranks first, {{opco.fy2025.seniorDebt|usd}}, which gives 1.35x." },
+    { "t": "viz", "kind": "cols", "title": "Debt against a year of cash earnings", "cap": "Debt rose 45% in two years, but EBITDA doubled, so this measure improved", "fmt": "x", "xname": "Year",
+      "cats": ["FY2023", "FY2024", "FY2025"],
+      "series": [
+       { "name": "Total debt to EBITDA", "tone": "a", "vals": [2.14, 1.88, 1.52] },
+       { "name": "Senior debt to EBITDA", "tone": "b", "vals": [1.8, 1.64, 1.35] }
+      ] },
+    { "t": "callout", "kind": "key", "h": "Two families, two answers", "x": "Larkfield's balance sheet leverage is rising while its cash flow leverage is falling. Both are true. The first says the owners are funding a smaller share of the business each year. The second says earnings are outrunning debt. The second holds only as long as the earnings do." },
+    { "t": "callout", "kind": "rule", "h": "Rules of thumb for cash flow leverage", "x": "Many lenders are comfortable with total debt under about 3x to 4x EBITDA for a stable company and treat more than that as a [[leveraged-loan|leveraged loan]]. As of December 2026 the OCC and the FDIC leave the definition of a leveraged loan to each bank's own policy. Cyclical or thin-margin businesses can carry less." },
+    { "t": "callout", "kind": "watch", "h": "Leverage that is not on this balance sheet", "x": "Larkfield's building belongs to a sister company with a mortgage of {{propco.existing.balance|usd}}. None of it appears in the ratios above, yet the same owners and the same rent support it. Leases and debts of affiliates sit outside the borrower's balance sheet, and a full view of an [[opco-propco|operating company and its property company]] adds them back." },
+    { "t": "steps", "items": [
+      { "h": "Compute total liabilities to equity", "x": "Three years and the latest interim." },
+      { "h": "Restate on tangible net worth", "x": "Remove intangibles and amounts due from owners." },
+      { "h": "Decide how to treat owner loans", "x": "Count them as equity only with a signed subordination agreement." },
+      { "h": "Compute total and senior debt to EBITDA", "x": "Use twelve months of EBITDA, never a partial year." },
+      { "h": "Run it again with the new loans", "x": "The request changes every one of these numbers." }
+     ] }
+   ],
+   "terms": ["leverage", "debt-to-worth", "tangible-net-worth", "subordinated-debt", "debt-to-ebitda", "ebitda", "leveraged-loan", "opco-propco"],
+   "quiz": [
+    { "q": "Total liabilities are $3,000,000. Equity is $1,000,000 and includes $200,000 of goodwill. Owner loans of $300,000, inside total liabilities, are subordinated in writing. What is liabilities to effective tangible net worth?", "choices": ["3.00x", "3.75x", "2.45x", "2.70x"], "answer": 2, "why": "Tangible net worth is $800,000. Moving the $300,000 of owner loans gives liabilities of $2,700,000 over net worth of $1,100,000, or 2.45x. The 3.75x answer removes goodwill and gives no credit for the subordination." },
+    { "q": "Debt to worth rose from 1.2x to 1.9x in a year when the company was profitable. Which is the most likely explanation?", "choices": ["Assets grew faster than kept profit, and debt funded the difference", "Depreciation was too high", "Sales fell"], "answer": 0, "why": "Leverage rises in a profitable year when growth, equipment or distributions need more money than the profit left in the company. Depreciation lowers profit a little but does not move the ratio this far." },
+    { "q": "Company A has debt to worth of 0.8x and debt to EBITDA of 6.0x. Company B has debt to worth of 2.5x and debt to EBITDA of 1.5x. Which description fits?", "choices": ["A is safer on every measure", "A has a thick equity cushion but weak earnings against its debt, and B is thinly capitalized but repays quickly from cash", "B is safer on every measure"], "answer": 1, "why": "The two families measure different things. A could take years to repay from earnings despite its equity. B has little cushion if asset values fall but strong cash against its debt. A memo should say both." },
+    { "q": "Why do many banks count subordinated owner loans as equity when they measure leverage?", "choices": ["Owners never charge interest", "The loans are small", "A signed agreement keeps the money in the company until the bank is repaid"], "answer": 2, "why": "What makes the loan equity-like is the written promise not to be repaid ahead of the bank. Without the agreement the same loan is ordinary debt, whatever its size or rate." }
+   ],
+   "practice": "Compute Larkfield's total liabilities to equity, liabilities to effective tangible net worth and total debt to EBITDA at September 30, 2026. For debt to EBITDA use trailing twelve month EBITDA of {{opco.ttm.ebitda|usd}}, then compare with the case value of {{opco.ytd2026.debtToEbitda|x}}, which multiplies nine months of EBITDA up to a year. Why do the two differ?"
+  },
+  {
+   "id": "m08-l4",
+   "big": "Coverage ratios put a year of earnings over a year of obligations. Interest coverage asks if the business can pay its interest. Debt service coverage adds principal. Fixed charge coverage adds rent and other payments that cannot be skipped.",
+   "blocks": [
+    { "t": "p", "x": "Leverage compares debt with a balance. Coverage compares a year of earnings with a year of payments. Lenders care about this family most, because loans are repaid from earnings, month by month. This lesson is a first look. Module 9 builds the cash flow behind it." },
+    { "t": "viz", "kind": "compare", "title": "Four coverage ratios, from loosest to strictest", "cap": "Each one adds an obligation the one before it ignored",
+      "cols": [
+       { "h": "Interest coverage on EBITDA", "x": "EBITDA ÷ interest", "tone": "a", "items": ["Cash earnings against interest only", "Ignores principal and equipment wear", "A quick first screen"] },
+       { "h": "Interest coverage on EBIT", "x": "EBIT ÷ interest", "tone": "b", "items": ["Charges depreciation as a real cost", "Still ignores principal", "Fairer for equipment-heavy companies"] },
+       { "h": "Debt service coverage", "x": "Cash available ÷ principal and interest", "tone": "c", "items": ["The main test for a loan that amortizes", "Most covenants use it", "Module 9 covers it in full"] },
+       { "h": "Fixed charge coverage", "x": "Cash available plus rent ÷ principal, interest and rent", "tone": "d", "items": ["Adds payments that act like debt", "Matters most when rent is large", "Defined differently in each loan agreement"] }
+      ] },
+    { "t": "h", "x": "Where the top numbers come from" },
+    { "t": "viz", "kind": "anatomy", "title": "The lower half of the income statement", "cap": "EBIT and EBITDA are subtotals you build. Most statements do not print them", "doc": "Larkfield Packaging income statement", "sub": "FY2025, from operating profit down", "fmt": "usd",
+      "rows": [
+       { "label": "Operating profit", "v": 625000 },
+       { "label": "Plus other income", "v": 12000 },
+       { "label": "EBIT", "v": 637000, "note": "Earnings before interest and taxes", "hl": true, "tone": "b" },
+       { "label": "Less interest expense", "v": 79000, "note": "The bottom of both interest coverage ratios", "tone": "d" },
+       { "label": "Pretax profit", "v": 558000 },
+       { "label": "Less income taxes", "v": 8370, "note": "Small, because an S corporation's owners pay the tax", "tone": "n" },
+       { "label": "Net income", "v": 549630 },
+       { "sec": "Built by the analyst" },
+       { "label": "EBIT", "v": 637000 },
+       { "label": "Plus depreciation", "v": 260000, "note": "An expense with no cash payment this year", "tone": "n" },
+       { "label": "EBITDA", "v": 897000, "note": "Earnings before interest, taxes, depreciation and amortization", "hl": true, "tone": "a" }
+      ] },
+    { "t": "h", "x": "Interest coverage" },
+    { "t": "p", "x": "[[interest-coverage|Interest coverage]] divides earnings by interest expense. On [[ebit|EBIT]] Larkfield covers its interest 8.06 times. On [[ebitda|EBITDA]] it is {{opco.fy2025.interestCoverage|x}}, the version the case file reports. EBIT treats depreciation as a real cost: equipment wears out and must be replaced, so it is the fairer long-run number for a manufacturer. EBITDA is closer to this year's cash. Neither is wrong. Label the one you use." },
+    { "t": "viz", "kind": "line", "title": "Interest coverage, FY2023 to FY2025", "cap": "Interest expense rose 36% in two years. Earnings rose much faster", "fmt": "x", "zero": true, "xname": "Year",
+      "x": ["FY2023", "FY2024", "FY2025"],
+      "series": [
+       { "name": "On EBITDA", "tone": "a", "vals": [7.58, 9.33, 11.35] },
+       { "name": "On EBIT", "tone": "b", "vals": [4.3, 6.07, 8.06] }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Interest coverage flatters a borrower with term debt", "x": "A company can cover its interest ten times and still be unable to pay its principal. Interest coverage suits debt with no scheduled principal, such as a line of credit, and quick comparisons between companies. For anything that amortizes, go on to debt service coverage." },
+    { "t": "h", "x": "Debt service coverage" },
+    { "t": "p", "x": "The [[dscr|debt service coverage ratio]] (DSCR) puts principal in the bottom. [[debt-service|Debt service]] for FY2025 was {{opco.coverage.historicalDebtService|usd}}: the {{opco.fy2024.cpltd|usd}} [[cpltd|current portion of long-term debt]] shown at the end of FY2024, plus {{opco.fy2025.interest|usd}} of interest. The top is cash available, here EBITDA less taxes, {{opco.coverage.cashBeforeDistributions|usd}}. That gives {{opco.coverage.historicalDscr|x}}. Take out the {{opco.fy2025.distributions|usd}} the owners drew and it is {{opco.coverage.historicalDscrAfterDist|x}}." },
+    { "t": "viz", "kind": "scale", "title": "Debt service coverage after distributions", "cap": "The request moves Larkfield from far above a common 1.25x minimum to modestly above it", "min": 0.5, "max": 3, "fmt": "x",
+      "zones": [
+       { "to": 1, "label": "Payments not covered", "tone": "d" },
+       { "to": 1.25, "label": "Thin", "tone": "c" },
+       { "to": 3, "label": "Above a common minimum", "tone": "a" }
+      ],
+      "marks": [ { "v": 2.27, "label": "FY2025 debt" }, { "v": 1.43, "label": "With the new loans" } ] },
+    { "t": "h", "x": "Fixed charge coverage" },
+    { "t": "p", "x": "Some payments are as hard to skip as a loan payment. Rent is the usual one. The [[fccr|fixed charge coverage ratio]] adds such charges to both the top and the bottom. Larkfield pays {{opco.fy2025.rent|usd}} a year in rent, so cash available plus rent is $1,116,630 and principal, interest and rent total $452,000. The ratio is 2.47x. There is no single definition. Some agreements also subtract distributions, taxes or equipment spending from the top, so read the definition in the [[loan-agreement|loan agreement]] before you compute it." },
+    { "t": "calc", "title": "All four on the case", "x": "Larkfield FY2025, on the debt it already had",
+      "inputs": [
+       { "id": "ebit", "label": "EBIT", "v": 637000, "fmt": "usd" },
+       { "id": "dep", "label": "Depreciation", "v": 260000, "fmt": "usd" },
+       { "id": "interest", "label": "Interest expense", "v": 79000, "fmt": "usd" },
+       { "id": "taxes", "label": "Income taxes", "v": 8370, "fmt": "usd" },
+       { "id": "principal", "label": "Principal due in the year", "v": 145000, "fmt": "usd" },
+       { "id": "rent", "label": "Rent", "v": 228000, "fmt": "usd" },
+       { "id": "dist", "label": "Distributions", "v": 380000, "fmt": "usd", "min": 0, "max": 700000, "step": 5000 }
+      ],
+      "outs": [
+       { "label": "Interest coverage on EBIT", "f": "ebit / interest", "fmt": "x", "expect": 8.06 },
+       { "id": "ebitda", "label": "EBITDA", "f": "ebit + dep", "fmt": "usd", "expect": 897000 },
+       { "label": "Interest coverage on EBITDA", "f": "ebitda / interest", "fmt": "x", "expect": 11.35 },
+       { "label": "Debt service coverage", "f": "(ebitda - taxes) / (principal + interest)", "fmt": "x", "expect": 3.97 },
+       { "label": "Debt service coverage after distributions", "f": "(ebitda - taxes - dist) / (principal + interest)", "fmt": "x", "key": true, "expect": 2.27, "test": { "op": ">=", "v": 1.25, "pass": "Meets a 1.25x minimum", "fail": "Below a 1.25x minimum" } },
+       { "label": "Fixed charge coverage", "f": "(ebitda - taxes + rent) / (principal + interest + rent)", "fmt": "x", "expect": 2.47 }
+      ] },
+    { "t": "viz", "kind": "bars", "title": "One year, four coverage numbers", "cap": "The number shrinks as obligations are added. Always say which ratio you mean", "fmt": "x",
+      "items": [
+       { "label": "Interest coverage on EBITDA", "v": 11.35, "tone": "a" },
+       { "label": "Interest coverage on EBIT", "v": 8.06, "tone": "b" },
+       { "label": "Debt service coverage", "v": 3.97, "tone": "c" },
+       { "label": "Fixed charge coverage", "v": 2.47, "tone": "d" }
+      ] },
+    { "t": "callout", "kind": "rule", "h": "Common minimums", "x": "For debt service coverage many banks set a floor of 1.20x to 1.25x in [[credit-policy|credit policy]]. Floors for fixed charge coverage are usually a little lower, because the bottom number is larger. Both vary by bank and by industry." },
+    { "t": "steps", "items": [
+      { "h": "Find EBIT and EBITDA", "x": "Pretax profit plus interest is EBIT. Add depreciation and amortization for EBITDA." },
+      { "h": "Find the principal due", "x": "Use the current portion of long-term debt on the prior year-end balance sheet." },
+      { "h": "Find rent and similar charges", "x": "Rent is on the income statement or the tax return. Ask about equipment leases." },
+      { "h": "Compute and label each ratio", "x": "State what is on top, what is on the bottom, and the period." },
+      { "h": "Repeat with the proposed debt", "x": "Coverage of old payments says little about new ones." }
+     ] }
+   ],
+   "terms": ["interest-coverage", "ebit", "ebitda", "dscr", "debt-service", "cpltd", "fccr", "loan-agreement", "credit-policy"],
+   "quiz": [
+    { "q": "EBIT is $300,000, depreciation is $100,000, interest is $50,000 and principal due is $150,000. Ignore taxes. What are interest coverage on EBIT and debt service coverage on EBITDA?", "choices": ["6.0x and 2.0x", "8.0x and 2.0x", "6.0x and 1.5x", "8.0x and 8.0x"], "answer": 0, "why": "$300,000 over $50,000 is 6.0x. EBITDA of $400,000 over debt service of $200,000 is 2.0x. The 8.0x figure is interest coverage on EBITDA, a different ratio." },
+    { "q": "A retailer leases all of its stores. Debt service coverage is 4.0x, but rent is five times its loan payments. Which ratio tells the lender more?", "choices": ["Interest coverage", "Fixed charge coverage, because rent is the larger fixed obligation", "Debt to worth"], "answer": 1, "why": "With little debt, coverage of loan payments is easy. The obligation that could sink this business is rent, and only fixed charge coverage counts it." },
+    { "q": "A company covers its interest 9 times. EBITDA is $450,000, interest is $50,000 and its $2,000,000 term loan repays evenly over 5 years. Is the loan comfortably covered?", "choices": ["Yes, 9 times is very strong", "It cannot be told without the balance sheet", "No, principal of $400,000 plus interest uses all of EBITDA, so coverage is 1.00x"], "answer": 2, "why": "Principal is $400,000 a year. With interest, debt service is $450,000, exactly equal to EBITDA. Interest coverage hid the problem because it leaves principal out." },
+    { "q": "Larkfield has cash available of $888,630, rent of $228,000 and proposed debt service of $355,179. What is fixed charge coverage on the proposed debt?", "choices": ["2.50x", "1.91x", "3.14x"], "answer": 1, "why": "$888,630 plus $228,000 is $1,116,630. $355,179 plus $228,000 is $583,179. The ratio is 1.91x. The 3.14x answer adds rent to the top and forgets to add it to the bottom." }
+   ],
+   "practice": "From the case file, compute interest coverage on EBIT and on EBITDA for FY2023 and FY2024. Then compute debt service coverage for FY2024, using the current portion of long-term debt at the end of FY2023 plus FY2024 interest as debt service, and EBITDA less taxes as cash available. Has every measure improved each year?"
+  },
+  {
+   "id": "m08-l5",
+   "big": "Profitability ratios show what the business earns on each dollar of sales, of assets and of the owners' money. Growth ratios show how fast it is expanding, and whether its own profit can pay for that pace.",
+   "blocks": [
+    { "t": "p", "x": "Profit alone repays nothing, but no cash flow lasts without it. This family measures how well the business turns sales and assets into earnings, and whether growth is being paid for from inside or with borrowed money." },
+    { "t": "h", "x": "Margins" },
+    { "t": "viz", "kind": "line", "title": "Larkfield's margins, FY2023 to FY2025", "cap": "Gross margin gained 1.7 points. Net margin more than doubled, because fixed costs were spread over more sales", "fmt": "pct", "zero": true, "xname": "Year",
+      "x": ["FY2023", "FY2024", "FY2025"],
+      "series": [
+       { "name": "Gross margin", "tone": "a", "vals": [0.288, 0.296, 0.305] },
+       { "name": "EBITDA margin", "tone": "b", "vals": [0.0646, 0.081, 0.1008] },
+       { "name": "Net margin", "tone": "c", "vals": [0.0277, 0.0434, 0.0618] }
+      ] },
+    { "t": "p", "x": "A margin is a profit line divided by sales. [[gross-margin|Gross margin]] reflects pricing and the cost of making the product. EBITDA margin adds the cost of running the company. Net margin is what is left after everything. Read them down the page. If gross margin holds and net margin falls, overhead or interest is growing faster than sales. If gross margin itself falls, the cause is prices or input costs." },
+    { "t": "callout", "kind": "watch", "h": "Pass-through margins do not compare cleanly", "x": "Larkfield is an S corporation, so its {{opco.fy2025.netMargin|pct}} net margin is before the owners' income tax. The same business taxed as a C corporation would show less. [[officer-compensation|Officer pay]] moves profit too: owners who pay themselves little show high margins, and the reverse. Put taxes and owner pay on the same footing before you compare two companies." },
+    { "t": "h", "x": "Returns" },
+    { "t": "p", "x": "[[roa|Return on assets]] is net income divided by total assets: {{opco.fy2025.returnOnAssets|pct}} for Larkfield. It shows how hard the assets work. [[roe|Return on equity]] is net income divided by equity: {{opco.fy2025.returnOnEquity|pct}}. It shows what the owners earn on their stake. The case file uses year-end balances. Some analysts use the average of the opening and closing balance, so say which." },
+    { "t": "viz", "kind": "formula", "title": "Why return on equity is so high: three levers", "cap": "The third lever is leverage. Borrowing lifts return on equity without making the business any better",
+      "parts": [
+       { "h": "Net margin", "x": "Profit per dollar of sales", "v": 0.0618, "fmt": "pct", "tone": "a" },
+       { "h": "Asset turnover", "x": "Sales per dollar of assets", "v": 2.37, "fmt": "x", "op": "×", "tone": "b" },
+       { "h": "Assets to equity", "x": "Assets per dollar of the owners' money", "v": 2.42, "fmt": "x", "op": "×", "tone": "d" }
+      ],
+      "result": { "h": "Return on equity", "x": "Net income ÷ equity", "v": 0.3551, "fmt": "pct" } },
+    { "t": "callout", "kind": "key", "h": "Lenders prefer return on assets", "x": "A high return on equity built on thin equity is not strength. Return on assets cannot be raised by borrowing, so it is the fairer measure of the business itself." },
+    { "t": "h", "x": "Growth" },
+    { "t": "p", "x": "Growth is this year divided by last year, less one. Larkfield's sales grew {{opco.fy2025.salesGrowth|pct}} in FY2025 and its net income grew 67%. Growth is good news with a cost attached. Assets must grow along with sales, and if equity does not keep pace, debt fills the gap." },
+    { "t": "viz", "kind": "bars", "title": "What grew in FY2025, and how fast", "cap": "Receivables, inventory and liabilities all outgrew sales. Equity grew slowest", "fmt": "pct",
+      "items": [
+       { "label": "Sales", "v": 0.1711, "tone": "n" },
+       { "label": "EBITDA", "v": 0.4566, "tone": "a" },
+       { "label": "Receivables", "v": 0.1965, "tone": "b" },
+       { "label": "Inventory", "v": 0.1997, "tone": "b" },
+       { "label": "Total liabilities", "v": 0.1871, "tone": "d" },
+       { "label": "Equity", "v": 0.1231, "tone": "c" }
+      ] },
+    { "t": "h3", "x": "Sustainable growth" },
+    { "t": "p", "x": "The [[sustainable-growth|sustainable growth rate]] is the pace a company can grow using only the profit it keeps, without raising its leverage. A simple version: profit kept, divided by equity at the start of the year. Larkfield kept $169,630 of its {{opco.fy2025.netIncome|usd}} profit, on opening equity of {{opco.fy2024.equity|usd}}. That is 12.3%. Sales grew 17.1%. When a company grows faster than its sustainable rate, leverage has to rise, and Larkfield's debt to worth went from {{opco.fy2024.debtToWorth|x}} to {{opco.fy2025.debtToWorth|x}}." },
+    { "t": "calc", "title": "Sustainable growth against actual growth", "x": "Larkfield FY2025. Slide distributions to see what the owners' draw does",
+      "inputs": [
+       { "id": "ni", "label": "Net income", "v": 549630, "fmt": "usd" },
+       { "id": "dist", "label": "Distributions", "v": 380000, "fmt": "usd", "min": 0, "max": 545000, "step": 5000 },
+       { "id": "equity", "label": "Equity at the start of the year", "v": 1378307, "fmt": "usd" },
+       { "id": "growth", "label": "Actual sales growth", "v": 0.1711, "fmt": "pct" }
+      ],
+      "outs": [
+       { "id": "kept", "label": "Profit kept in the business", "f": "ni - dist", "fmt": "usd", "expect": 169630 },
+       { "label": "Share of profit kept", "f": "kept / ni", "fmt": "pct", "expect": 0.3086 },
+       { "id": "sgr", "label": "Sustainable growth rate", "f": "kept / equity", "fmt": "pct", "key": true, "expect": 0.1231 },
+       { "label": "Growth beyond what kept profit funds", "f": "growth - sgr", "fmt": "pct", "expect": 0.048, "test": { "op": "<=", "v": 0, "pass": "Growth is funded from kept profit", "fail": "Leverage has to rise to fund this pace" } }
+      ] },
+    { "t": "p", "x": "Slide distributions down to about $315,000 and the two rates meet. That is the conversation a lender has with the owners of a fast-growing company: the growth can be paid for by leaving more profit in, or by borrowing more." }
+   ],
+   "terms": ["gross-margin", "roa", "roe", "sustainable-growth", "officer-compensation", "leverage", "distributions", "net-income"],
+   "quiz": [
+    { "q": "Net income is $200,000, distributions are $120,000 and equity at the start of the year was $1,000,000. Sales are growing 15%. What is the sustainable growth rate, and what follows?", "choices": ["20%, so growth is easily funded", "8%, so leverage will rise if 15% growth continues", "12%, so growth is roughly funded"], "answer": 1, "why": "The company keeps $80,000 on $1,000,000 of equity, or 8%. Growing at 15% needs more than that, so debt must grow faster than equity. The 20% answer uses all of net income and forgets the distributions." },
+    { "q": "Two companies each earn a 30% return on equity. One has debt to worth of 0.5x, the other 5.0x. What does a lender conclude?", "choices": ["They are equally strong", "The second is the better credit, because it uses capital efficiently", "The second owes its return mostly to leverage and has far less cushion"], "answer": 2, "why": "Return on equity rises with leverage. At 5.0x the second company's return on assets is much lower, and a small loss would erase its equity. Efficient use of capital is the owner's view, not the lender's." },
+    { "q": "Gross margin held at 30% for three years while net margin fell from 6% to 3%. Where do you look?", "choices": ["Operating expenses and interest, which are growing faster than sales", "Supplier prices", "Customer pricing"], "answer": 0, "why": "Pricing and input costs show up in gross margin, which did not move. The squeeze is below that line: overhead, owner pay or interest." }
+   ],
+   "practice": "From the case file, compute sustainable growth for FY2024: profit kept in FY2024 divided by equity at the end of FY2023. Compare it with FY2024 sales growth of {{opco.fy2024.salesGrowth|pct}}. What happened to debt to worth that year, and does it fit?"
+  },
+  {
+   "id": "m08-l6",
+   "big": "No single ratio decides a loan. Read them as a set, against the borrower's own past and against its industry. Each ratio that moves is a question to take to the owner, not an answer.",
+   "blocks": [
+    { "t": "p", "x": "You can now compute about twenty ratios. The skill is reading them together. A ratio alone is a fact without a cause. Laid side by side over three years, the same numbers tell a story you can check with the owner." },
+    { "t": "table", "head": ["Larkfield Packaging", "FY2023", "FY2024", "FY2025"],
+      "rows": [
+       { "cells": ["Current ratio", 1.71, 1.55, 1.51], "fmt": "x" },
+       { "cells": ["Quick ratio", 1, 0.89, 0.85], "fmt": "x" },
+       { "cells": ["Days receivable", 44, 46, 47], "fmt": "num" },
+       { "cells": ["Days inventory", 50, 53, 55], "fmt": "num" },
+       { "cells": ["Days payable", 34, 35, 37], "fmt": "num" },
+       { "cells": ["Cash conversion cycle, days", 60, 64, 65], "fmt": "num" },
+       { "cells": ["Total liabilities to equity", 1.15, 1.34, 1.42], "fmt": "x" },
+       { "cells": ["Liabilities to effective tangible net worth", 0.98, 1.16, 1.27], "fmt": "x" },
+       { "cells": ["Total debt to EBITDA", 2.14, 1.88, 1.52], "fmt": "x" },
+       { "cells": ["Interest coverage on EBITDA", 7.58, 9.33, 11.35], "fmt": "x" },
+       { "cells": ["Gross margin", 0.288, 0.296, 0.305], "fmt": "pct" },
+       { "cells": ["Net margin", 0.0277, 0.0434, 0.0618], "fmt": "pct" },
+       { "cells": ["Return on assets", 0.0649, 0.102, 0.1466], "fmt": "pct" },
+       { "cells": ["Return on equity", 0.1398, 0.2393, 0.3551], "fmt": "pct" },
+       { "cells": ["Sales growth", "n/a", 0.1176, 0.1711], "fmt": "pct" }
+      ],
+      "note": "Every value comes from the case file. Debt service coverage has its own lesson in module 9." },
+    { "t": "h", "x": "Trend over level" },
+    { "t": "p", "x": "A level tells you where the borrower stands. A trend tells you which way it is heading, and that matters more. Larkfield's current ratio of 1.51x is acceptable, but it has fallen three years in a row. Its debt to EBITDA has improved three years in a row. A good ratio that keeps getting worse deserves more of your time than a middling one that holds steady. This is [[trend-analysis|trend analysis]], and it needs at least three year-ends plus the latest interim period." },
+    { "t": "viz", "kind": "matrix", "title": "Level and direction together", "cap": "The bottom right corner is where a memo has to spend its words", "corner": "Level", "xlabel": "three-year trend", "ylabel": "level against peers",
+      "xs": ["Improving", "Steady", "Worsening"],
+      "ys": ["Stronger than peers", "Near peers", "Weaker than peers"],
+      "cells": [
+       [ { "x": "A strength: will it last", "tone": "a" }, "A strength", "Ask why now" ],
+       [ "A good sign", "Nothing to explain", "Find the cause" ],
+       [ "A recovery: is it real", "A known weakness: what offsets it", { "x": "A main risk: address it directly", "tone": "d" } ]
+      ] },
+    { "t": "h", "x": "Industry benchmarks" },
+    { "t": "p", "x": "[[peer-comparison|Peer comparison]] sets the borrower beside companies in the same business. Published studies group companies by industry code and by size, and give each ratio's middle value and the cut points for the strongest and weakest quarters. Larkfield's code is {{opco.naics|text}}, corrugated box manufacturing. Banks buy this data by subscription. Without it you can still compare against other borrowers in the same trade." },
+    { "t": "viz", "kind": "scale", "title": "Example: how a benchmark places one ratio", "cap": "Example numbers, not real industry data. A real study gives these cut points for each ratio, by industry and size", "min": 0.8, "max": 2.6, "fmt": "x",
+      "zones": [
+       { "to": 1.1, "label": "Weakest quarter of peers", "tone": "d" },
+       { "to": 1.9, "label": "Middle half", "tone": "n" },
+       { "to": 2.6, "label": "Strongest quarter", "tone": "a" }
+      ],
+      "marks": [ { "v": 1.35, "label": "Example borrower" } ] },
+    { "t": "callout", "kind": "watch", "h": "Benchmarks are a rough guide", "x": "The companies in a study differ in size, age, accounting method and year-end. Many are owner-run, so their profits depend on what the owners pay themselves. A borrower outside the middle half is not wrong. It is a reason to ask what it does differently." },
+    { "t": "h", "x": "A ratio is a question" },
+    { "t": "table", "head": ["What moved, FY2023 to FY2025", "The question for the owner"],
+      "rows": [
+       ["Days receivable, 44 to 47", "Which customers are paying slower, and have terms changed"],
+       ["Days inventory, 50 to 55", "What are you holding more of, and why"],
+       ["Line of credit, up 87%", "When does it come down, and what would bring it down"],
+       ["Total liabilities to equity, 1.15x to 1.42x", "How much profit will you leave in the company next year"],
+       ["Gross margin, 28.8% to 30.5%", "Is this pricing, product mix or cheaper board, and will it hold"]
+      ] },
+    { "t": "viz", "kind": "graph", "title": "How Larkfield's ratios connect", "cap": "Two chains from the same growth: one thins the balance sheet, the other strengthens earnings",
+      "nodes": [
+       { "id": "g", "h": "Sales up 31% in two years", "col": 1, "row": 1, "tone": "n" },
+       { "id": "w", "h": "Receivables and inventory up 40%", "x": "Cash cycle 60 to 65 days", "col": 2, "row": 1, "tone": "b" },
+       { "id": "l", "h": "Line of credit up 87%", "col": 3, "row": 1, "tone": "d" },
+       { "id": "r", "h": "Current ratio down, debt to worth up", "col": 4, "row": 1, "tone": "d" },
+       { "id": "e", "h": "EBITDA doubled", "x": "Margins widened as fixed costs were spread", "col": 2, "row": 2, "tone": "a" },
+       { "id": "c", "h": "Coverage up, debt to EBITDA down", "col": 3, "row": 2, "tone": "a" }
+      ],
+      "edges": [
+       { "from": "g", "to": "w", "label": "needs" },
+       { "from": "w", "to": "l", "label": "funded by" },
+       { "from": "l", "to": "r", "label": "weakens" },
+       { "from": "g", "to": "e", "label": "lifts" },
+       { "from": "e", "to": "c", "label": "improves" }
+      ] },
+    { "t": "p", "x": "Read this way, the whole page says one thing. Larkfield is growing fast and profitably, and it is paying for the growth with short-term debt in place of kept profit. Its earnings ratios got better while its balance sheet ratios got thinner. The credit question is whether to keep funding that pattern, and on what terms." },
+    { "t": "widget", "name": "ratios" },
+    { "t": "callout", "kind": "job", "h": "In the memo", "x": "A good [[credit-memo|credit memo]] does not list twenty ratios. It names the three or four that moved, gives the reason in plain words, and says whether the analyst believes the reason." },
+    { "t": "steps", "items": [
+      { "h": "Spread three years and the latest interim", "x": "Same layout for every period, so columns can be compared." },
+      { "h": "Mark each ratio better, worse or flat", "x": "Then compare the level with peers in the same industry and size." },
+      { "h": "Group the changes that share a cause", "x": "Slower collections, a bigger line and a lower current ratio are one story, not three." },
+      { "h": "Write the questions and ask them", "x": "Put the owner's answers, and your view of them, in the file." }
+     ] }
+   ],
+   "terms": ["trend-analysis", "peer-comparison", "current-ratio", "cash-cycle", "debt-to-worth", "debt-to-ebitda", "credit-memo", "spread"],
+   "quiz": [
+    { "q": "A borrower's days receivable are 62 against an industry middle value of 45. The owner says its customers are large grocery chains that pay on 60-day terms. What should you do?", "choices": ["Treat it as a weakness and move on", "Check the aging and a few invoices to confirm the terms, then record that the gap is explained", "Ignore the benchmark, since owners know their business"], "answer": 1, "why": "A benchmark gap is a question. The answer may be sound, but it has to be tested against documents. Accepting it untested and rejecting it unheard are both mistakes." },
+    { "q": "Sales rose 20%. Days receivable and days inventory each rose 6 days, the line of credit doubled and EBITDA rose 30%. Which summary fits best?", "choices": ["Profitable growth funded with short-term debt, so ask how working capital will be financed", "A company in decline", "A company with no need for credit"], "answer": 0, "why": "Earnings are up, so it is not in decline. The cash cycle and the line show growth absorbing cash faster than profit supplies it. The structure of the funding is the open question." },
+    { "q": "A borrower's current ratio was 1.9x, then 1.6x, then 1.3x. The industry middle value is 1.3x. What is the best reading?", "choices": ["In line with peers, so no concern", "Stronger than peers", "At the middle today but falling fast, so find what is driving it"], "answer": 2, "why": "The level is ordinary. The direction is not: another year at this pace puts it near 1.0x. Trend outweighs level." },
+    { "q": "Why is it risky to compare an S corporation's net margin with a published industry figure?", "choices": ["Owner pay and income taxes are handled differently from company to company", "S corporations do not report sales", "Published figures are always out of date"], "answer": 0, "why": "Net margin sits below owner pay and taxes, and both depend on how each company is set up. Gross margin and EBITDA before owner pay compare more cleanly." }
+   ],
+   "practice": "Add a fourth column to the ratio page for the nine months to September 30, 2026, using the case file. Mark each ratio better, worse or flat against FY2025, then write the three questions you would ask Dana Whitlock.",
+   "deeper": [
+    { "label": "ProSight Statement Studies, formerly RMA", "url": "https://www.prosightfa.org/decision-support-solutions/statement-studies/", "x": "Industry ratio benchmarks by industry code and size, sold by subscription" }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,424 @@
+{
+ "id": "m01",
+ "viz": { "kind": "flow", "title": "How this module fits together", "cap": "Start with why a bank lends at all, end with the piece of work you will hand it",
+  "nodes": [
+   { "h": "The business of a bank", "x": "Deposits in, loans out, a thin margin and a cushion of capital" },
+   { "h": "The life of a loan", "x": "Nine stages from first request to payoff" },
+   { "h": "Who does what", "x": "The people at each stage and who checks whom" },
+   { "h": "Kinds of lenders", "x": "Why two lenders give one borrower two answers" },
+   { "h": "What an underwriter delivers", "x": "Spread, analysis, memo, recommendation" }
+  ] },
+ "lessons": [
+  {
+   "id": "m01-l1",
+   "big": "A bank rents money from depositors and lends it out at a higher rate. The gap is thin, so one lost loan erases the profit on many good ones. Capital is the owners' money that absorbs the loss.",
+   "blocks": [
+    { "t": "p", "x": "A bank is a business with a simple model. It takes in [[deposit|deposits]], pays the depositors a little, lends most of the money to borrowers who pay more, and lives on the difference. Everything a credit analyst does protects that difference. To see why, start with what a bank owns and what it owes." },
+    { "t": "viz", "kind": "balance", "title": "An example bank with $500 million in assets", "cap": "Example. For every $10 of assets, $9 came from depositors and other lenders and $1 from the owners", "fmt": "usdm",
+      "left": { "h": "What the bank owns", "items": [
+        { "h": "Loans", "x": "Money lent to businesses and households", "v": 350000000, "tone": "a" },
+        { "h": "Securities", "x": "Bonds it can sell if it needs cash", "v": 100000000, "tone": "b" },
+        { "h": "Cash", "x": "On hand and at other banks", "v": 30000000, "tone": "b" },
+        { "h": "Buildings and other", "v": 20000000, "tone": "n" }
+      ] },
+      "right": { "h": "Who paid for it", "items": [
+        { "h": "Deposits", "x": "Owed back to customers, much of it on demand", "v": 425000000, "tone": "d" },
+        { "h": "Borrowings", "x": "Owed to other lenders", "v": 25000000, "tone": "d" },
+        { "h": "Capital", "x": "The owners' stake", "v": 50000000, "tone": "c" }
+      ] } },
+    { "t": "p", "x": "Read the picture from right to left. Depositors and other lenders supplied $450 million. The owners supplied $50 million, which is called [[capital|capital]]. The bank turned the whole $500 million into loans, bonds and cash. Loans are the largest asset and the one that pays best. They are also the one that can go wrong, and a deposit has to be repaid in full whether or not the borrower repays the bank." },
+    { "t": "h", "x": "How the bank earns its living" },
+    { "t": "p", "x": "The example bank earns 7.0% on its loans and 4.0% on its bonds and cash: $29.7 million a year. It pays 2.4% on deposits and 5.2% on borrowings: $11.5 million. That second number is its [[cost-of-funds|cost of funds]]. The $18.2 million left over is net interest income. Divide it by the assets that earn interest and you have the [[net-interest-margin|net interest margin]], which bankers watch the way a shop owner watches gross margin." },
+    { "t": "viz", "kind": "formula", "title": "Net interest margin at the example bank", "cap": "Loans, bonds and cash earn interest. Buildings do not, so they are left out of the bottom",
+      "parts": [
+       { "h": "Net interest income", "x": "Interest earned less interest paid", "v": 18200000, "fmt": "usdm", "tone": "a" },
+       { "h": "Earning assets", "x": "Loans, securities and cash", "v": 480000000, "fmt": "usdm", "op": "÷", "tone": "b" }
+      ],
+      "result": { "h": "Net interest margin", "x": "Kept on each dollar put to work", "v": 0.0379, "fmt": "pct2" } },
+    { "t": "viz", "kind": "tiles", "title": "Real margins, third quarter of 2026", "cap": "FDIC Quarterly Banking Profile. Across the industry a bank keeps a little over a penny a year on each dollar of assets",
+      "items": [
+       { "v": 0.0339, "fmt": "pct2", "label": "Net interest margin, all insured banks", "tone": "a" },
+       { "v": 0.0394, "fmt": "pct2", "label": "Net interest margin, community banks", "tone": "a" },
+       { "v": 0.0128, "fmt": "pct2", "label": "Return on assets, all insured banks", "note": "Net income divided by total assets", "tone": "c" }
+      ] },
+    { "t": "viz", "kind": "waterfall", "title": "From interest earned to profit, one year at the example bank", "cap": "Example. Of $29.7 million earned, $4.8 million reaches the owners", "fmt": "usdm",
+      "items": [
+       { "label": "Interest earned", "v": 29700000, "kind": "start" },
+       { "label": "Interest paid", "v": 11500000, "kind": "sub" },
+       { "label": "Net interest income", "v": 18200000, "kind": "total" },
+       { "label": "Fees and other income", "v": 2300000, "kind": "add" },
+       { "label": "People, buildings, systems", "v": 13500000, "kind": "sub" },
+       { "label": "Normal loan losses", "v": 1000000, "kind": "sub" },
+       { "label": "Profit before tax", "v": 6000000, "kind": "total" },
+       { "label": "Income tax", "v": 1200000, "kind": "sub" },
+       { "label": "Net income", "v": 4800000, "kind": "total" }
+      ] },
+    { "t": "h", "x": "Why one bad loan hurts so much" },
+    { "t": "p", "x": "A good loan pays the bank a thin slice each year. A bad loan can cost the whole dollar. Before tax, the example bank keeps $6.0 million on $500 million of assets, which is 1.2 cents per dollar. Suppose one $1,000,000 loan is lost in full. Divide the loss by 1.2 cents and you find how many good dollars must work for a full year to get back to even: about $83 million. One lost loan undoes a year of work on more than eighty others the same size." },
+    { "t": "calc", "title": "What a bad year costs", "x": "Slide the share of loans lost and watch a normal year's profit disappear",
+      "inputs": [
+       { "id": "loans", "label": "Total loans", "v": 350000000, "fmt": "usd" },
+       { "id": "lossRate", "label": "Share of loans lost this year", "v": 0.01, "fmt": "pct2", "min": 0, "max": 0.03, "step": 0.0025, "hint": "Beyond the normal losses already counted" },
+       { "id": "profit", "label": "Profit before tax in a normal year", "v": 6000000, "fmt": "usd" }
+      ],
+      "outs": [
+       { "id": "loss", "label": "Dollars lost", "f": "loans * lossRate", "fmt": "usd", "expect": 3500000 },
+       { "label": "Share of the year's profit used up", "f": "loss / profit", "fmt": "pct0", "expect": 0.5833 },
+       { "label": "Profit left", "f": "profit - loss", "fmt": "usd", "key": true, "expect": 2500000, "test": { "op": ">=", "v": 0, "pass": "Earnings absorb the loss", "fail": "Earnings are gone and capital shrinks" } },
+       { "label": "Loss rate that erases the whole year", "f": "profit / loans", "fmt": "pct2", "expect": 0.0171 }
+      ] },
+    { "t": "p", "x": "Lose one loan dollar in a hundred and more than half the year's profit is gone. At 1.7% the year is erased. This is the arithmetic behind every cautious habit in lending. The bank is paid a little to be right and charged a lot to be wrong, so being right nearly every time is the business." },
+    { "t": "h", "x": "Capital is the cushion" },
+    { "t": "viz", "kind": "stack", "title": "Who absorbs a loan loss, in order", "top": "Hit first", "bottom": "Never meant to be reached",
+      "cap": "Each layer protects the ones below it",
+      "layers": [
+       { "h": "Allowance for credit losses", "x": "Set aside in advance, out of past earnings, for losses the bank expects", "tone": "n" },
+       { "h": "This year's earnings", "x": "$6.0 million before tax at the example bank", "tone": "a" },
+       { "h": "Capital", "x": "$50 million of the owners' money, 10% of assets", "tone": "c" },
+       { "h": "Depositors and the insurance fund", "x": "Protected by everything above", "tone": "d" }
+      ] },
+    { "t": "p", "x": "When a loan cannot be collected the bank writes it off, which is called a [[charge-off]]. The loss lands first on the [[allowance|allowance for credit losses]], then on the year's earnings, then on capital. Capital is small next to the loans it stands behind. At the example bank, losing 14% of loans would use up all $50 million, and regulators step in long before that point." },
+    { "t": "callout", "kind": "law", "h": "A floor under capital", "x": "Regulators set minimum capital for every bank. Under the simplest test, open to qualifying banks with less than $10 billion in assets, the leverage ratio must stay above 8% (the figure since July 1, 2026). Larger banks follow more detailed rules." },
+    { "t": "steps", "items": [
+      { "h": "Find total assets and total loans", "x": "Loans as a share of assets tells you how much of the bank is credit risk." },
+      { "h": "Find deposits", "x": "Compare them with loans. A bank that lends out most of its deposits has little room to fund more." },
+      { "h": "Find capital", "x": "Divide by assets. This is the cushion." },
+      { "h": "Find the margin and the return on assets", "x": "Together they show how thin the slice is that pays for mistakes." }
+     ] },
+    { "t": "callout", "kind": "key", "h": "Why this matters to your work", "x": "Depositors lend to the bank without reading a single credit file. The analysis you write is how the bank keeps its promise to them." }
+   ],
+   "terms": ["deposit", "capital", "net-interest-margin", "cost-of-funds", "allowance", "charge-off", "community-bank"],
+   "quiz": [
+    { "q": "A bank earns $12 million of interest in a year, pays $4 million of interest to depositors and has $200 million of earning assets. What is its net interest margin?", "choices": ["6.00%", "2.00%", "4.00%", "8.00%"], "answer": 2, "why": "$12 million less $4 million is $8 million of net interest income. Divided by $200 million of earning assets, that is 4.00%. The 6.00% answer forgets to subtract what the bank paid for its money." },
+    { "q": "A bank keeps 1.25 cents before tax, each year, on every dollar it lends. It loses $500,000 on one loan. How many dollars of good loans must work for a full year to earn that back?", "choices": ["$6.25 million", "$40 million", "$4 million", "$500,000"], "answer": 1, "why": "$500,000 divided by 0.0125 is $40 million. The tempting answer is $500,000, as if a dollar of new loans replaced a dollar lost. A good loan returns only its thin margin, not its balance." },
+    { "q": "Two banks hold the same loans. Bank A's capital is 12% of assets and Bank B's is 8%. In a bad year each loses 3% of assets beyond what earnings cover. Which statement is right?", "choices": ["Both are equally safe because the loans are the same", "Bank A loses more because it has more capital to lose", "Bank B is left with far less room for a second bad year"], "answer": 2, "why": "The loss is the same size, but A still has 9% and B has 5%. Capital is the cushion, so the same loans are a larger threat to the thinner bank. Loan quality alone does not tell you how close a bank is to trouble." },
+    { "q": "Most of a bank's loans carry fixed rates. Its depositors start demanding 1 percentage point more on their accounts. What happens first?", "choices": ["The margin narrows, because funding costs rise while loan income stays put", "Nothing, because deposits are insured", "The margin widens, because rates are higher", "Capital rises"], "answer": 0, "why": "The bank pays more for its money while its loans keep earning the old rate, so the gap shrinks. Higher rates help a bank only when its loans reprice faster than its deposits." }
+   ],
+   "practice": "Pick any bank you know and look it up on the FDIC's BankFind tool. Write down total assets, total loans, total deposits and total equity capital. Work out capital as a share of assets and loans as a share of deposits, then compare both with the example bank in this lesson (10% and about 82%).",
+   "deeper": [
+    { "label": "FDIC Quarterly Banking Profile", "url": "https://www.fdic.gov/quarterly-banking-profile", "x": "Industry margins, earnings and the number of banks, updated every quarter" },
+    { "label": "FDIC BankFind Suite", "url": "https://banks.data.fdic.gov/bankfind-suite/", "x": "Look up any insured bank and its financial reports" },
+    { "label": "Basics for Bank Directors", "url": "https://www.kansascityfed.org/banking/basics-bank-directors/", "x": "A plain guide to reading a bank's own numbers, from the Federal Reserve Bank of Kansas City" }
+   ]
+  },
+  {
+   "id": "m01-l2",
+   "big": "A loan passes through nine stages, from a first conversation to the final payoff. Each stage hands a specific piece of work to the next. Know what is produced where and you know where every document belongs.",
+   "blocks": [
+    { "t": "p", "x": "From the outside a loan looks like one event: the bank says yes and money appears. Inside the bank it is a chain of handoffs that can run for years. Six stages come before the money moves. Three more repeat for as long as the loan is on the books." },
+    { "t": "viz", "kind": "flow", "title": "Before the money moves", "cap": "Each stage ends with something another person can pick up and use",
+      "nodes": [
+       { "h": "Request", "x": "The borrower says what it wants and why" },
+       { "h": "Application", "x": "The borrower hands over the documents" },
+       { "h": "Underwriting", "x": "The bank tests whether the loan can be repaid" },
+       { "h": "Approval", "x": "Someone with authority says yes, no, or yes if" },
+       { "h": "Closing", "x": "Loan papers are signed and liens are put in place" },
+       { "h": "Funding", "x": "The money is paid out and the loan is booked" }
+      ] },
+    { "t": "viz", "kind": "cycle", "title": "After the money moves", "center": "Until payoff", "cap": "The loop turns once a year. Payoff is the only way out of it",
+      "nodes": [
+       { "h": "Servicing", "x": "Collect payments, chase documents" },
+       { "h": "Annual review", "x": "Fresh statements, new spread, rating checked" },
+       { "h": "Renewal", "x": "A maturing loan is approved again" }
+      ] },
+    { "t": "table", "head": ["Stage", "Who leads", "What it produces"],
+      "rows": [
+       ["Request", "Relationship manager", "Call notes, a rough ask, a list of documents needed"],
+       ["Application", "Relationship manager and borrower", "A complete package: tax returns, statements, personal financial statements, a schedule of debts"],
+       ["Underwriting", "Credit analyst or underwriter", "The spread, the analysis, a proposed risk rating, the credit memo"],
+       ["Approval", "Credit officer or loan committee", "A signed approval with conditions, then a commitment letter"],
+       ["Closing", "Closer and attorney", "Signed note, loan agreement and guaranties; recorded liens"],
+       ["Funding", "Loan operations", "Money wired, the loan set up on the bank's system"],
+       ["Servicing", "Loan servicing and the relationship manager", "Payment history, reminders for documents due, covenant tests"],
+       ["Annual review", "Analyst or portfolio manager", "An updated spread, a review memo, a confirmed or changed rating"],
+       ["Renewal or payoff", "The same chain, in short form", "A new approval, or a paid note and released liens"]
+      ] },
+    { "t": "h", "x": "Getting to yes or no" },
+    { "t": "p", "x": "The **request** is a conversation. The [[relationship-manager|relationship manager]] learns the amount, the purpose and the timing, and leaves the borrower a list of what the bank needs. The **application** is complete when everything on that list has arrived. Most delay in lending happens here, waiting for a missing return or an unsigned statement, and an underwriter who starts on half a file usually does the work twice." },
+    { "t": "callout", "kind": "law", "h": "The clock starts at a complete application", "x": "Regulation B requires a lender to tell an applicant its decision within 30 days of receiving a completed application. For a business with revenue above $1 million the standard is a reasonable time. Either way, knowing the date the file became complete is part of the job." },
+    { "t": "p", "x": "**Underwriting** is where you will work. The [[underwriter]] turns the documents into a [[spread|spread]], tests repayment, values the collateral and writes the [[credit-memo|credit memo]]. **Approval** belongs to an officer or committee with the authority to commit the bank. Approvals nearly always carry conditions, such as an appraisal at or above a stated value. The approved terms then go to the borrower in a [[commitment-letter|commitment letter]]." },
+    { "t": "p", "x": "At **closing** the borrower signs the loan documents and the bank takes its liens. Each [[condition-precedent|condition]] from the approval is ticked off on a [[closing-checklist|closing checklist]] first. **Funding** is the moment money leaves the bank: a payoff wired to the old lender, a check to the equipment seller. From that day the loan is an asset on the bank's balance sheet." },
+    { "t": "callout", "kind": "watch", "h": "Approved is not closed, and closed is not funded", "x": "A loan approved with five conditions is not ready until all five are met. When a borrower pushes for a fast closing, the first thing to check is which conditions are still open. Funding with one missing is how a bank ends up with a loan it never approved." },
+    { "t": "h", "x": "Living with the loan" },
+    { "t": "p", "x": "**Servicing** collects payments and keeps the file current. A reminder system, often called a [[tickler]], flags each statement, tax return and insurance certificate as it comes due. Once a year the bank does an [[annual-review|annual review]]: new numbers go into the spread, promises in the loan agreement are tested and the risk rating is confirmed or changed. It is underwriting again, in short form, on a borrower the bank already knows." },
+    { "t": "p", "x": "Every loan ends at its [[maturity]]. A term loan is paid down to zero or leaves a final balance to repay or refinance. A line of credit usually matures every twelve months, so it comes back for [[renewal]] each year and someone must approve it again. Payoff closes the file: the note is marked paid and the liens are released." },
+    { "t": "viz", "kind": "timeline", "title": "The case on a calendar", "cap": "Three loans made on one day come back to the bank's desk on three different schedules",
+      "items": [
+       { "when": "November 2026", "h": "Request received", "x": "Three loans totaling $2,830,000", "tone": "n" },
+       { "when": "December 2026", "h": "Underwriting", "x": "Spread, analysis, the October 2026 appraisal, credit memo", "tone": "a" },
+       { "when": "Early 2027", "h": "Approval, closing, funding", "x": "Example timing. It has to finish before the old mortgage comes due", "tone": "a" },
+       { "when": "March 2027", "h": "Existing mortgage matures", "x": "$1,412,000 owed to another bank is paid off at closing", "tone": "d" },
+       { "when": "Every year", "h": "Annual review", "x": "New tax returns and statements, covenant tests, rating", "tone": "b" },
+       { "when": "12 months after closing", "h": "Line of credit matures", "x": "Renewed for another year, or repaid", "tone": "b" },
+       { "when": "7 years after closing", "h": "Equipment loan paid off", "x": "The last of 84 payments of $7,303.29", "tone": "c" },
+       { "when": "10 years after closing", "h": "Real estate loan matures", "x": "$1,258,134 is still owed and must be repaid or refinanced", "tone": "c" }
+      ] },
+    { "t": "callout", "kind": "job", "h": "Where an underwriter shows up again", "x": "Most of an underwriter's files are not new loans. They are annual reviews, renewals and changes to loans already made. The stages are the same and the question is the same: can this borrower repay, on what is known today?" },
+    { "t": "steps", "items": [
+      { "h": "Name the stage", "x": "When a document or a task reaches you, ask which of the nine stages it belongs to." },
+      { "h": "Name what it feeds", "x": "A tax return feeds the spread. An appraisal feeds the collateral section and clears a condition." },
+      { "h": "Name who is waiting", "x": "Every stage has a person downstream who cannot start until your piece is done." }
+     ] }
+   ],
+   "terms": ["relationship-manager", "underwriter", "spread", "credit-memo", "commitment-letter", "condition-precedent", "closing-checklist", "tickler", "annual-review", "renewal"],
+   "quiz": [
+    { "q": "A loan was approved on the condition that the appraisal comes in at $2,000,000 or more. The borrower wants to close on Friday. The appraisal is not back. What should happen?", "choices": ["Close and fund, then file the appraisal when it arrives", "Close on Friday but hold back part of the money", "Wait: an approval with an unmet condition is not yet an approval to fund"], "answer": 2, "why": "The approval was given only if the value is there, and nobody knows yet whether it is. Holding back part of the money sounds careful, but the bank would still have a signed loan on terms nobody approved." },
+    { "q": "Which stage does a 12 month line of credit pass through every year that a 7 year equipment loan does not?", "choices": ["Annual review", "Renewal", "Servicing"], "answer": 1, "why": "Both loans are serviced and both get an annual review. Only the line reaches its maturity each year, so only the line needs a new approval to continue." },
+    { "q": "Six months after funding, a borrower stops sending the quarterly statements its loan agreement requires. Payments are current. Which stage is built to notice?", "choices": ["Servicing, through a reminder that flags the missing statements", "Underwriting", "Loan committee", "No stage, since payments are current"], "answer": 0, "why": "Servicing tracks documents as well as payments. Current payments are tempting comfort, but missing statements are often the first sign of trouble and the bank cannot test its covenants without them." },
+    { "q": "During underwriting the analyst finds a tax lien the borrower did not mention. The relationship manager has already sent a term sheet. What is true?", "choices": ["The term sheet binds the bank, so the lien is ignored", "The file returns to the request stage and starts over", "Nothing is approved yet: the finding goes in the memo and the approver may add a condition or decline", "The analyst should ask the borrower to pay the lien and say nothing"], "answer": 2, "why": "A term sheet comes before approval and does not commit the bank. Underwriting exists to find exactly this kind of fact, and the approver decides what to do with it." }
+   ],
+   "practice": "Draw the nine stages down the left side of a page. Next to each, write the one document it would produce for Larkfield's real estate loan of {{request.cre.amount|usd}}. Then date the first six stages by working backward from {{propco.existing.matures|text}}, when the existing mortgage comes due, and say which stage you would least want to be late.",
+   "deeper": [
+    { "label": "Regulation B, notifications", "url": "https://www.ecfr.gov/current/title-12/section-1002.9", "x": "The rule that sets the timing of a lender's answer to an applicant" },
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Lending and Loan Portfolio Risk Management booklet walks the same stages from an examiner's side" }
+   ]
+  },
+  {
+   "id": "m01-l3",
+   "big": "A loan is sold by one person, analyzed by a second, approved by a third and checked later by a fourth. The split is deliberate: nobody who gains from a yes should be the only one saying it.",
+   "blocks": [
+    { "t": "p", "x": "Ten kinds of people touch a commercial loan. Titles change from bank to bank and small banks fold several jobs into one person, but the jobs themselves are always there. Learn the jobs and you can find your place in any bank's process." },
+    { "t": "viz", "kind": "graph", "title": "Who hands what to whom", "cap": "Solid arrows carry the loan forward. Dashed arrows are the people who check the work afterward",
+      "nodes": [
+       { "id": "borrower", "h": "Borrower", "col": 1, "row": 1, "tone": "n" },
+       { "id": "rm", "h": "Relationship manager", "x": "Owns the customer", "col": 2, "row": 1, "tone": "a" },
+       { "id": "uw", "h": "Analyst or underwriter", "x": "Builds the spread and the memo", "col": 3, "row": 1, "tone": "a" },
+       { "id": "officer", "h": "Credit officer", "x": "Approves within authority", "col": 3, "row": 2, "tone": "b" },
+       { "id": "committee", "h": "Loan committee", "x": "Approves larger loans", "col": 4, "row": 2, "tone": "b" },
+       { "id": "closer", "h": "Processor and closer", "x": "Documents and liens", "col": 2, "row": 2, "tone": "a" },
+       { "id": "servicing", "h": "Loan servicing", "x": "Payments and reminders", "col": 1, "row": 2, "tone": "a" },
+       { "id": "review", "h": "Loan review", "x": "Rereads files after the fact", "col": 3, "row": 3, "tone": "c" },
+       { "id": "exam", "h": "Examiners", "x": "Test the whole bank from outside", "col": 4, "row": 3, "tone": "n" }
+      ],
+      "edges": [
+       { "from": "borrower", "to": "rm", "label": "request" },
+       { "from": "rm", "to": "uw", "label": "the file" },
+       { "from": "uw", "to": "officer", "label": "the memo" },
+       { "from": "officer", "to": "committee", "label": "larger loans" },
+       { "from": "officer", "to": "closer", "label": "approval" },
+       { "from": "closer", "to": "servicing", "label": "booked loan" },
+       { "from": "review", "to": "officer", "label": "checks", "dash": true },
+       { "from": "exam", "to": "review", "label": "tests", "dash": true }
+      ] },
+    { "t": "table", "head": ["Role", "The job in one line", "Hands on"],
+      "rows": [
+       ["Relationship manager", "Finds the customer, gathers the file, proposes terms", "A complete file and a request"],
+       ["Credit analyst", "Spreads the statements and drafts the analysis", "The spread and working papers"],
+       ["Underwriter", "Owns the full analysis and the recommendation", "The credit memo"],
+       ["Credit officer", "Approves, changes or declines within a set limit", "A signed decision with conditions"],
+       ["Loan committee", "Decides loans above any one officer's limit", "Minutes recording the vote"],
+       ["Processor", "Orders appraisals, searches and reports; tracks the file", "A file ready to document"],
+       ["Closer", "Prepares documents, clears conditions, perfects liens", "A signed, funded loan"],
+       ["Loan servicing", "Books the loan, collects payments, tracks what is due", "Payment and document history"],
+       ["Loan review", "Samples loans to test ratings and compliance with policy", "Findings to the board"],
+       ["Examiners", "Judge the bank's condition and its credit process", "A report and ratings for the bank"]
+      ] },
+    { "t": "p", "x": "The line between [[credit-analyst|credit analyst]] and [[underwriter]] moves. At many banks the analyst spreads and drafts while the underwriter owns the conclusion. At a small bank one person does both, and at some the lender writes the memo. Many banks also have a [[portfolio-manager|portfolio manager]] who takes over the analysis once the loan is made." },
+    { "t": "p", "x": "The quieter roles carry as much risk as the visible ones. A processor who orders the wrong appraisal costs three weeks. A closer who files a lien under a misspelled name can leave the bank unsecured. Servicing is where a late statement or a lapsed insurance policy is caught or missed. A sound credit decision can still become a loss through a mistake made after the memo was signed." },
+    { "t": "h", "x": "Who can say yes" },
+    { "t": "p", "x": "The board of directors owns the power to lend and hands pieces of it down. Each officer and committee gets a dollar limit, called [[lending-authority|lending authority]]. The limit is measured against everything the borrower and its related companies will owe the bank, its total [[exposure]], not against the new loan alone. Above all of it sits the [[legal-lending-limit|legal lending limit]], the most the law lets a bank lend to one borrower." },
+    { "t": "viz", "kind": "scale", "title": "An example authority ladder at a $500 million bank", "cap": "Example. Larkfield's three loans are judged as one $2,830,000 relationship, so they go to committee", "min": 0, "max": 7500000, "fmt": "usdm",
+      "zones": [
+       { "to": 750000, "label": "One officer", "tone": "n" },
+       { "to": 2000000, "label": "Two signatures", "tone": "a" },
+       { "to": 4000000, "label": "Loan committee", "tone": "b" },
+       { "to": 7500000, "label": "Board committee", "tone": "c" }
+      ],
+      "marks": [ { "v": 2830000, "label": "Larkfield, all three loans" } ] },
+    { "t": "h", "x": "Three lines of defense" },
+    { "t": "p", "x": "Banks sort these roles into three groups by how far each stands from the sale. The idea is simple: the people who make a loan are checked by people who did not, and both are tested by people who answer to the board." },
+    { "t": "viz", "kind": "compare", "title": "The three lines", "cap": "Banks draw the lines in slightly different places. What matters is that a checker never reports to the person being checked",
+      "cols": [
+       { "h": "First line", "x": "Makes and manages the loan", "tone": "a", "items": ["Relationship manager", "Analyst and underwriter", "Processor, closer, servicing", "Owns the risk it takes on"] },
+       { "h": "Second line", "x": "Sets the rules and checks them", "tone": "b", "items": ["Credit administration", "Credit policy and approval standards", "Compliance", "Can change or stop a deal"] },
+       { "h": "Third line", "x": "Tests the other two", "tone": "c", "items": ["Loan review", "Internal audit", "Reports to the board, not to lenders", "Works after the fact"] }
+      ] },
+    { "t": "p", "x": "The third line matters most to an analyst. [[loan-review|Loan review]] picks files a year or two after closing and asks whether the rating was right, whether policy was followed and whether the memo supported the decision. Its findings go to the board. A memo that reads well only to someone who was in the meeting will not survive that reading." },
+    { "t": "callout", "kind": "law", "h": "Examiners stand outside all three", "x": "Every insured bank is examined by a government agency. The cycle is 12 months, or 18 months for well-rated banks under $6 billion in assets (a threshold raised in September 2026). Examiners grade six areas known as [[camels|CAMELS]]. The A is asset quality, and for most banks that is a judgment on its loans." },
+    { "t": "callout", "kind": "job", "h": "Where you sit", "x": "An underwriter works in the first line, whether employed by the bank or by an outside firm. Your memo will be read by an approver now, by loan review in a year, and possibly by an examiner after that. Write it for the reader who was not in the room." },
+    { "t": "list", "items": [
+      "Who approves a loan of this size, counting everything the borrower already owes",
+      "Whether the person who analyzes reports to sales or to credit",
+      "Who rereads the file after closing, and to whom they report"
+     ] }
+   ],
+   "terms": ["relationship-manager", "credit-analyst", "underwriter", "portfolio-manager", "loan-committee", "lending-authority", "exposure", "legal-lending-limit", "loan-review", "camels"],
+   "quiz": [
+    { "q": "A borrower already owes the bank $900,000 and asks for a new $400,000 loan. One officer may approve up to $750,000 alone. Who must approve?", "choices": ["The officer alone, because $400,000 is under $750,000", "Whoever holds authority for $1,300,000, the total the borrower would owe", "Nobody, since the first loan was already approved"], "answer": 1, "why": "Authority is measured on total exposure to the borrower. Looking only at the new loan is the tempting mistake, and it would let a large relationship be built in small steps that no senior person ever saw." },
+    { "q": "At a small bank the lender finds the deal, writes the analysis and is paid on loan volume. What does this setup need most?", "choices": ["A longer memo template", "More collateral on every loan", "A second lender to share the work", "An approver or reviewer who gains nothing from the yes"], "answer": 3, "why": "The weakness is that one person both benefits from the loan and judges it. A second lender paid the same way does not fix that. Someone independent of the sale has to look." },
+    { "q": "Loan review reads a file a year after closing and concludes the risk rating is too generous. Why does it matter that loan review reports to the board and not to the head of lending?", "choices": ["So its finding cannot be set aside by the people whose work it is grading", "So it can approve new loans faster", "So examiners do not need to visit"], "answer": 0, "why": "A check is only worth something if the person checked cannot overrule it. Loan review never approves loans, and examiners come regardless." },
+    { "q": "What do bank examiners do with an individual loan?", "choices": ["Approve it before it funds", "Negotiate its rate with the borrower", "Sample it afterward to test the bank's rating and its process", "Collect it if it defaults"], "answer": 2, "why": "Examiners judge the bank, not the borrower. They read a sample of files after the fact to see whether the bank's own ratings and controls can be relied on. The lending decision is always the bank's." }
+   ],
+   "practice": "Take Larkfield's request from the case file. On one page, write the ten roles from this lesson in the order they would touch it, and next to each write one specific thing that person would do or produce for this borrower. Then mark which roles gain something if the loan closes and which do not.",
+   "deeper": [
+    { "label": "OCC banker education and the Director's Book", "url": "https://www.occ.gov/publications-and-resources/publications/banker-education/index-banker-education.html", "x": "How a board delegates authority and oversees lending" },
+    { "label": "Lending limits, 12 CFR 32.3", "url": "https://www.ecfr.gov/current/title-12/section-32.3", "x": "The rule behind the legal lending limit for national banks" }
+   ]
+  },
+  {
+   "id": "m01-l4",
+   "big": "Lenders differ in where their money comes from, who watches them and how large a loan they can hold. Those three facts explain most of what each one will and will not lend on.",
+   "blocks": [
+    { "t": "p", "x": "A borrower turned down by one lender is often approved by another a week later. Neither is wrong. Each lender has its own source of money, its own rulebook and its own size, and those shape what it wants. This lesson sorts lenders into six kinds you will meet." },
+    { "t": "table", "head": ["Lender", "Money comes from", "Known for", "Watched by"],
+      "rows": [
+       ["Community bank", "Local insured deposits", "Relationship loans to local businesses and real estate", "A federal bank regulator, plus the state for state charters"],
+       ["Regional or large bank", "Deposits across many markets, plus the bond market", "Larger loans, specialist teams, standard products", "The same regulators, with heavier rules as size grows"],
+       ["Credit union", "Members' insured savings", "Consumer loans first, some business lending", "The National Credit Union Administration or a state"],
+       ["CDFI", "Grants, investors and low-cost loans", "Borrowers and places other lenders pass over", "Certified by the Treasury; regulated according to its type"],
+       ["SBA lender", "Its own funds, with a federal guaranty on part of each loan", "Loans it would not make without the guaranty", "Its own regulator, plus SBA program rules"],
+       ["Nonbank or private lender", "Investors and borrowed money, no insured deposits", "Speed, higher risk, higher price", "No bank examiner; state licensing in some cases"]
+      ],
+      "note": "CDFI stands for community development financial institution. A CDFI can be a bank, a credit union or a loan fund. An SBA lender is usually a bank or credit union using a federal program, not a separate kind of company." },
+    { "t": "viz", "kind": "segbar", "title": "FDIC-insured institutions, third quarter of 2026", "cap": "Nine in ten are community banks. Source: FDIC Quarterly Banking Profile", "fmt": "num",
+      "segs": [
+       { "label": "Community banks", "v": 3783, "tone": "a" },
+       { "label": "All other insured banks", "v": 422, "tone": "b" }
+      ] },
+    { "t": "h", "x": "Charters and regulators at a glance" },
+    { "t": "p", "x": "A charter is a lender's license to take deposits. It comes from the federal government or from a state, and it decides which agency sends the examiners. Every insured bank has one main federal regulator. A state-chartered bank has its state regulator as well." },
+    { "t": "viz", "kind": "tree", "title": "Who chartered it decides who examines it", "cap": "The FDIC insures deposits at all of the banks shown. Most credit union savings are insured through the National Credit Union Administration",
+      "root": { "h": "A lender", "tone": "n", "kids": [
+        { "h": "National bank", "x": "Chartered and examined by the OCC", "tone": "a" },
+        { "h": "State bank", "x": "Chartered by its state", "tone": "b", "kids": [
+          { "h": "Federal Reserve member", "x": "Examined by the Federal Reserve and the state", "tone": "b" },
+          { "h": "Not a member", "x": "Examined by the FDIC and the state", "tone": "b" }
+        ] },
+        { "h": "Credit union", "x": "Owned by its members", "tone": "c", "kids": [
+          { "h": "Federal charter", "x": "Examined by the National Credit Union Administration", "tone": "c" },
+          { "h": "State charter", "x": "Examined by its state", "tone": "c" }
+        ] },
+        { "h": "Nonbank lender", "x": "No charter, no deposits, no bank examiner", "tone": "d" }
+      ] } },
+    { "t": "p", "x": "The [[occ|OCC]] is the Office of the Comptroller of the Currency. The [[federal-reserve|Federal Reserve]] and the [[fdic|FDIC]] split the state banks between them. You do not need to memorize the chart. You need to know that a bank's regulator is a fact you can look up, and that its rulebook shapes the bank's policy." },
+    { "t": "h", "x": "Why size shapes appetite" },
+    { "t": "p", "x": "Size sets a hard ceiling. A bank may lend one borrower only a fixed share of its own [[capital|capital]], so a small bank cannot hold a large loan however good the borrower is. To keep the customer it sells part of the loan to another lender, which is called a [[participation|participation]]." },
+    { "t": "viz", "kind": "bars", "title": "The most one borrower can owe, at 15% of capital and surplus", "cap": "Example banks. The smallest could not hold Larkfield's request alone. The middle one could, with almost no room left", "fmt": "usdm",
+      "ref": { "v": 2830000, "label": "Larkfield's total request" },
+      "items": [
+       { "label": "Bank with $10 million of capital and surplus", "v": 1500000 },
+       { "label": "Bank with $20 million of capital and surplus", "v": 3000000 },
+       { "label": "Bank with $50 million of capital and surplus", "v": 7500000 }
+      ] },
+    { "t": "callout", "kind": "law", "h": "The legal lending limit", "x": "A national bank may lend one borrower no more than 15% of its capital and surplus, plus another 10% if that extra part is fully secured by collateral that can be sold readily in a market. State banks follow their own state's limit. Most banks set a lower house limit of their own." },
+    { "t": "p", "x": "Size also shapes habits. A small bank knows its town and can weigh things that do not fit a form: thirty years of history with a family, or a building it has watched for decades. A large bank handles volume with standard products and specialist teams, so an unusual small loan may fit nowhere. A [[nonbank-lender|nonbank lender]] has no depositors to protect and prices for the risk a bank would decline." },
+    { "t": "viz", "kind": "compare", "title": "How each tends to decide", "cap": "Tendencies, not rules. Every lender publishes less about its appetite than you would like",
+      "cols": [
+       { "h": "Community bank", "x": "Relationship and judgment", "tone": "a", "items": ["Knows the borrower and the market", "Decision makers are close to the deal", "Loan size capped by small capital", "Often concentrated in local real estate"] },
+       { "h": "Regional or large bank", "x": "Scale and specialization", "tone": "b", "items": ["Scorecards for small loans", "Industry teams for large ones", "Can hold big loans alone", "Less room for a deal that fits no box"] },
+       { "h": "Nonbank or private lender", "x": "Collateral and price", "tone": "d", "items": ["Fast answers, lighter paperwork", "Higher rates and fees", "Lends where banks will not", "Money can leave in a downturn"] }
+      ] },
+    { "t": "callout", "kind": "law", "h": "What an SBA guaranty changes", "x": "In the SBA 7(a) program the largest loan is $5,000,000. The SBA guarantees 85% of a loan of $150,000 or less and 75% of a larger one, so the lender carries only the rest of the risk. Lenders in the [[plp|Preferred Lender Program]] make the credit decision themselves. These are the terms in force in December 2026." },
+    { "t": "list", "items": [
+      "Where does this lender's money come from, and who can ask for it back",
+      "Who examines it, and under which rulebook",
+      "What is the most it can lend to one borrower"
+     ] },
+    { "t": "callout", "kind": "job", "h": "Read the decline correctly", "x": "When a lender says no, ask whether the no is about the borrower or about the lender. A loan can be too large, too small, too far away or the wrong type for one institution and ordinary business for the next." }
+   ],
+   "terms": ["community-bank", "credit-union", "nonbank-lender", "occ", "fdic", "federal-reserve", "legal-lending-limit", "participation", "sba-7a", "plp"],
+   "quiz": [
+    { "q": "A national bank has capital and surplus of $40 million. A strong customer asks for a $9 million unsecured loan. What can the bank do?", "choices": ["Lend the full $9 million, since the customer is strong", "Lend up to $6 million itself and sell the rest to another lender", "Lend $9 million if the board votes for it", "Nothing at all"], "answer": 1, "why": "15% of $40 million is $6 million. A board vote cannot lift a legal limit, and the borrower's strength does not enter the formula. Selling a participation keeps the customer and keeps the bank inside the law." },
+    { "q": "Which lender's money does not come from insured deposits?", "choices": ["A community bank", "A credit union", "A private credit fund"], "answer": 2, "why": "A fund lends its investors' money and money it has borrowed. With no depositors to protect it has no bank examiner, which is why it can take risks a bank cannot and why it charges more." },
+    { "q": "A couple is buying an established restaurant with 10% down. The only collateral is the business itself. Which channel fits best?", "choices": ["A bank using the SBA 7(a) guaranty", "A conventional bank term loan with no guaranty", "A credit union auto loan"], "answer": 0, "why": "A purchase with thin collateral is what the guaranty is for: the SBA covers 75% of a loan above $150,000, so a lender can accept the shortfall when cash flow supports the debt. A conventional loan is tempting because it is simpler, but most banks would decline it for lack of collateral." },
+    { "q": "A large bank declines a $250,000 loan to a machine shop. A community bank approves it a week later on similar terms. What is the most likely explanation?", "choices": ["The community bank is careless", "The large bank had reached its legal lending limit", "The two lenders have different appetites: the loan was small and unusual for one and ordinary for the other"], "answer": 2, "why": "A $250,000 loan is far below any large bank's legal limit, so the limit is not the reason. Small business loans at large banks often run through scorecards that have no place for a borrower who does not fit, while a community bank can weigh what it knows." }
+   ],
+   "practice": "Choose three lenders that operate where you live: one bank, one credit union and one lender that is neither. For each, find out from public sources who chartered it, who examines it and roughly how large it is. For the bank, look up its equity capital on the FDIC's BankFind tool and estimate the largest loan it could make to one borrower at 15%.",
+   "deeper": [
+    { "label": "FDIC BankFind Suite", "url": "https://banks.data.fdic.gov/bankfind-suite/", "x": "Charter type, regulator and capital for any insured bank" },
+    { "label": "SBA lenders", "url": "https://www.sba.gov/sba-lenders", "x": "How banks and other lenders take part in SBA programs" },
+    { "label": "Lending limits, 12 CFR 32.3", "url": "https://www.ecfr.gov/current/title-12/section-32.3", "x": "The 15% and 10% limits in the rule's own words" }
+   ]
+  },
+  {
+   "id": "m01-l5",
+   "big": "An underwriter turns a stack of documents into four things: a spread, an analysis, a credit memo and a recommendation. The bank's approver makes the decision. Your job is to make that decision easy to make well.",
+   "blocks": [
+    { "t": "p", "x": "At the end of underwriting, an approver with twenty minutes and a full inbox has to commit the bank's money. What you hand over decides whether those twenty minutes are spent understanding the loan or hunting for numbers. There are four pieces, and each is built on the one before." },
+    { "t": "viz", "kind": "flow", "title": "From documents to decision", "cap": "The first five boxes are the underwriter's. The last one never is",
+      "nodes": [
+       { "h": "Source documents", "x": "Tax returns, statements, personal financials, appraisal", "tone": "n" },
+       { "h": "Spread", "x": "Every period's numbers in the same rows, side by side", "tone": "a" },
+       { "h": "Analysis", "x": "Ratios, cash flow, coverage, collateral, guarantors, stress", "tone": "a" },
+       { "h": "Credit memo", "x": "The written case and the numbers behind it", "tone": "a" },
+       { "h": "Recommendation", "x": "Approve, change or decline, and on what terms", "tone": "a" },
+       { "h": "Decision", "x": "Made by a bank officer or committee with authority", "tone": "c" }
+      ] },
+    { "t": "h", "x": "The spread" },
+    { "t": "p", "x": "A [[spread|spread]] is the borrower's financial statements retyped into the bank's standard layout, one column per period. Borrowers and accountants label things in their own ways. Spreading forces every company into the same rows, so three years can be read across and one borrower can be compared with another. Here is a small slice of Larkfield's." },
+    { "t": "table", "head": ["Larkfield Packaging", "FY2023", "FY2024", "FY2025"],
+      "rows": [
+       { "cells": ["Revenue", 6800000, 7600000, 8900000], "fmt": "usd" },
+       { "cells": ["EBITDA", 439400, 615800, 897000], "fmt": "usd" },
+       { "cells": ["EBITDA as a share of revenue", 0.0646, 0.081, 0.1008], "fmt": "pct" },
+       { "cells": ["Debt to EBITDA", 2.14, 1.88, 1.52], "fmt": "x" }
+      ],
+      "note": "EBITDA is earnings before interest, taxes, depreciation and amortization, a rough measure of cash earned from operations. Four rows of a spread already tell a story: sales up, margin up, debt lighter against earnings." },
+    { "t": "h", "x": "The analysis" },
+    { "t": "p", "x": "The analysis is what you do with the spread. You compute ratios, rebuild cash flow, measure [[dscr|coverage]] of the proposed payments, value the collateral, weigh the guarantors and test what happens if things get worse. For Larkfield that work produces a few headline numbers: business coverage of {{opco.coverage.proposedDscrAfterDist|x}} after owner distributions, [[global-cash-flow|global]] coverage of {{global.dscr|x}} and a real estate loan at {{propco.underwritten.ltv|pct}} of appraised value. Every one must trace back to a page in the file." },
+    { "t": "h", "x": "The credit memo and the recommendation" },
+    { "t": "p", "x": "The [[credit-memo|credit memo]] is the document the approver reads. It states the request, explains how the loan will be repaid and what stands behind it, names the risks and ends with a recommendation. Its first page, often called the [[executive-summary|executive summary]], should let a reader decide whether the rest holds any surprises." },
+    { "t": "viz", "kind": "anatomy", "doc": "Credit memo, page one", "sub": "Larkfield relationship, built from the case file", "title": "What an approver sees first", "cap": "Request, repayment, support, conclusion. If page one is clear, the other pages are evidence",
+      "rows": [
+       { "sec": "Request" },
+       { "label": "Borrowers", "v": "Larkfield Packaging and Larkfield Industrial Holdings", "note": "Name the legal entities exactly as they will sign" },
+       { "label": "Total request", "v": 2830000, "fmt": "usd", "note": "Line $750,000, equipment loan $480,000, real estate loan $1,600,000", "hl": true },
+       { "label": "Purpose", "v": "Working capital, a new converting line, refinance of the plant", "note": "Purpose drives how each loan is built" },
+       { "sec": "Repayment" },
+       { "label": "Business cash after distributions, FY2025", "v": 508630, "fmt": "usd" },
+       { "label": "Proposed business debt service", "v": 355179, "fmt": "usd" },
+       { "label": "Business coverage", "v": 1.43, "fmt": "x", "note": "Against a 1.25x policy minimum in the case", "hl": true },
+       { "label": "Property coverage, underwritten", "v": 1.41, "fmt": "x" },
+       { "label": "Global coverage", "v": 1.81, "fmt": "x", "note": "Business, property and both owners together" },
+       { "sec": "Support" },
+       { "label": "Real estate loan to value", "v": 0.6038, "fmt": "pct", "note": "$1,600,000 against an appraised $2,650,000" },
+       { "label": "Guarantors", "v": "Dana Whitlock and Luis Serrano", "note": "Each guarantees the full $2,830,000" },
+       { "sec": "Conclusion" },
+       { "label": "Strengths and risks", "v": "A few of each, with numbers" },
+       { "label": "Recommendation", "v": "Approve, change or decline", "note": "One plain line. The underwriter recommends and the bank decides", "tone": "c" }
+      ] },
+    { "t": "p", "x": "The recommendation is yours to give honestly. It can be to approve as asked, to approve with different terms, or to decline. It is still only a recommendation. The power to lend sits with the officer or committee holding [[lending-authority|lending authority]], and it stays there no matter who prepared the file." },
+    { "t": "viz", "kind": "compare", "title": "Two owners, two jobs", "cap": "A memo that hides a weakness to help a loan through has taken the approver's decision away without telling them",
+      "cols": [
+       { "h": "The underwriter delivers", "tone": "a", "items": ["A spread that ties to the source documents", "Analysis with its assumptions stated", "Every material risk named, with what offsets it", "A clear recommendation"] },
+       { "h": "The bank decides", "tone": "c", "items": ["Whether to lend at all", "Rate, structure and conditions", "The risk rating of record", "Any exception to its own policy"] }
+      ] },
+    { "t": "callout", "kind": "law", "h": "The credit decision belongs to the bank", "x": "When a bank hires an outside firm to underwrite, the bank stays responsible for the work and for the decision. Interagency guidance on third-party relationships (June 2023, still in force in December 2026, with a replacement proposed) says using a third party does not reduce a bank's own responsibility. Module 32 returns to this." },
+    { "t": "h", "x": "What good work looks like to an approver" },
+    { "t": "table", "head": ["A weak memo says", "A strong memo says"],
+      "rows": [
+       ["Sales have grown nicely", "Revenue rose 17.1% to $8,900,000 in FY2025"],
+       ["Coverage is adequate", "Coverage after distributions is 1.43x against a 1.25x minimum"],
+       ["The owners are strong", "Dana Whitlock holds $550,000 in liquid assets and adjusted net worth of $1,728,000"],
+       ["Collateral is sufficient", "The loan is 60.4% of the October 2026 appraised value of $2,650,000"]
+      ] },
+    { "t": "list", "items": [
+      "The conclusion comes first and the support follows",
+      "Every number can be traced to a document in the file",
+      "The same figure is the same on every page",
+      "Assumptions are stated where they are used",
+      "Nothing is left out that the approver would want to have known"
+     ] },
+    { "t": "callout", "kind": "watch", "h": "One wrong number costs the whole memo", "x": "An approver who finds a figure that does not tie stops trusting the others. Accuracy is not one quality of good work among several. It is the condition for any of it being read." },
+    { "t": "steps", "items": [
+      { "h": "Tie the spread to the source", "x": "Revenue, net income, total assets and total debt in each column must match the document they came from." },
+      { "h": "Rebuild the key ratios by hand", "x": "Recompute coverage and loan to value once on paper before the memo leaves you." },
+      { "h": "Read page one cold", "x": "Ask whether someone who has never heard of the borrower could say what is requested, how it is repaid and what you recommend." },
+      { "h": "List what you could not verify", "x": "Say so in the memo. An open item named is a condition. An open item hidden is a surprise." }
+     ] }
+   ],
+   "terms": ["spread", "credit-memo", "executive-summary", "underwriter", "lending-authority", "dscr", "global-cash-flow", "ebitda", "ltv"],
+   "quiz": [
+    { "q": "Larkfield's FY2025 cash before distributions was $888,630 and proposed debt service is $355,179. An approver asks what coverage would have been if the owners had taken $450,000 instead of $380,000. What do you answer?", "choices": ["1.43x", "2.50x", "1.23x", "1.25x"], "answer": 2, "why": "$888,630 less $450,000 leaves $438,630. Divided by $355,179 that is 1.23x, just under a 1.25x minimum. The 1.43x answer is coverage at the actual $380,000 of distributions." },
+    { "q": "After finishing the analysis you believe a loan should be declined. The relationship manager is sure it will be approved and asks you to recommend approval. What goes in the memo?", "choices": ["A recommendation to approve, since the manager knows the customer", "Your own finding and recommendation, with the reasons", "No recommendation, to avoid the conflict"], "answer": 1, "why": "The approver is relying on an independent view. Leaving the recommendation blank looks neutral but withholds the one thing you were asked for. The approver can still say yes. They should do it knowing what you found." },
+    { "q": "A draft memo says: coverage is strong and trending favorably. What is missing?", "choices": ["The ratio, the period it covers, how it was computed and the minimum it is measured against", "An adjective with more force", "The name of the analyst"], "answer": 0, "why": "Strong is a conclusion the reader cannot check. Two analysts can compute coverage a full turn apart from the same file, so the number means little without its definition and period." },
+    { "q": "A bank sends its underwriting to an outside firm, which returns a complete memo recommending approval. Who has approved the loan?", "choices": ["The outside firm", "Nobody yet: a bank officer or committee with authority still has to decide", "The relationship manager who ordered the work", "The borrower, by accepting the terms"], "answer": 1, "why": "A memo is advice. The decision and the responsibility for it stay with the bank, whoever wrote the analysis." }
+   ],
+   "practice": "Open the case file and write five lines for an approver, each a single sentence: what is requested, what it is for, how the business loans will be repaid (with the coverage number), what stands behind the real estate loan (with the loan to value), and what you would want answered before recommending. Use only figures you can point to in the case file.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "Rating Credit Risk shows what examiners expect a credit file to support" },
+    { "label": "Interagency guidance on third-party relationships", "url": "https://www.occ.gov/news-issuances/bulletins/2023/bulletin-2023-17.html", "x": "Why a bank's responsibility does not move when the work does" }
+   ]
+  }
+ ]
+}

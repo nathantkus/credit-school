@@ -1,0 +1,3167 @@
+[
+  {
+    "id": "revolving-line-of-credit",
+    "name": "Revolving line of credit",
+    "family": "Business loans",
+    "tone": "a",
+    "x": "A reusable borrowing limit that funds inventory and receivables, then is paid down as customers pay",
+    "viz": {
+      "kind": "cycle",
+      "title": "What a line of credit funds, and what repays it",
+      "cap": "The balance should rise and fall with this loop. A balance that never falls is long-term debt in disguise",
+      "center": "Line balance rises, then falls",
+      "nodes": [
+        {
+          "h": "Draw on the line",
+          "x": "Cash is short before sales arrive"
+        },
+        {
+          "h": "Buy inventory",
+          "x": "Materials, goods and labor"
+        },
+        {
+          "h": "Sell on credit",
+          "x": "Inventory becomes a receivable"
+        },
+        {
+          "h": "Collect",
+          "x": "Customers pay their invoices"
+        },
+        {
+          "h": "Pay the line down",
+          "x": "Room to borrow is restored"
+        }
+      ]
+    },
+    "purpose": "Short-term needs that turn back into cash within the year: buying inventory, carrying [[accounts-receivable|receivables]], covering payroll between a sale and its collection. It is not meant for buildings, equipment or losses.",
+    "repay": "Collected receivables pay the line down. The balance should move with the [[cash-cycle|cash conversion cycle]], and a balance that never falls is really long-term debt.",
+    "terms": [
+      "Commitment for one year, renewed after a fresh look at the financials",
+      "[[interest-only|Interest-only]] each month, with principal borrowed and repaid at will",
+      "[[floating-rate|Floating rate]] over an index such as Prime or SOFR",
+      "An annual fee or a fee on the unused part is common; amounts vary by bank",
+      "Some banks require a [[cleanup|clean-up period]] at zero each year"
+    ],
+    "size": [
+      "Start from the peak need: receivables plus inventory less payables in the busiest month",
+      "Test the request against days receivable, days inventory and days payable",
+      "Larger or weaker borrowers get a [[borrowing-base|borrowing base]] that caps draws at a share of eligible collateral",
+      "Leave room for growth, but not so much that the line can fund losses"
+    ],
+    "ratios": [
+      "[[current-ratio|Current ratio]] and [[quick-ratio|quick ratio]]",
+      "[[days-receivable|Days receivable]], [[days-inventory|days inventory]] and [[days-payable|days payable]] against prior years",
+      "[[debt-to-worth|Debt to worth]]",
+      "[[dscr|Debt service coverage]] with line interest included",
+      "Highest, lowest and average line balance over the past year"
+    ],
+    "docs": [
+      "Three years of business tax returns or statements, plus a current [[interim-statement|interim statement]]",
+      "Receivables and payables [[aging|agings]]",
+      "Inventory listing",
+      "Debt schedule",
+      "Guarantor [[pfs|personal financial statement]] and tax returns",
+      "Recent business bank statements when the borrower is small"
+    ],
+    "risks": [
+      "The line becomes [[evergreen|evergreen]]: fully drawn all year because it funded losses or fixed assets",
+      "Receivables slow down, or one large customer fails to pay",
+      "Inventory builds up and cannot be sold at cost",
+      "Fast growth uses cash faster than profit supplies it",
+      "Owner distributions drain the cash the cycle needs"
+    ],
+    "structure": [
+      "[[blanket-lien|Blanket lien]] on business assets, [[perfection|perfected]] by a [[ucc-1|UCC-1]]",
+      "Personal [[guaranty|guaranties]] from the owners",
+      "Agings and [[borrowing-base-certificate|borrowing base certificates]] on a set schedule",
+      "[[financial-covenant|Financial covenants]] tested from annual and interim statements",
+      "One-year maturity, so the bank underwrites again every year"
+    ],
+    "module": "m17"
+  },
+  {
+    "id": "asset-based-line",
+    "name": "Asset-based line of credit",
+    "family": "Business loans",
+    "tone": "a",
+    "x": "A line that lends a set share of eligible receivables and inventory, with the bank watching collateral closely",
+    "viz": {
+      "kind": "waterfall",
+      "title": "Example: from receivables to room to borrow",
+      "cap": "Example: an 80% advance on eligible receivables, plus 50% of $500,000 of eligible inventory. Rates vary by lender",
+      "fmt": "usd",
+      "items": [
+        {
+          "label": "Total receivables",
+          "v": 1200000,
+          "kind": "start"
+        },
+        {
+          "label": "Ineligible accounts",
+          "v": 200000,
+          "kind": "sub"
+        },
+        {
+          "label": "Share not advanced",
+          "v": 200000,
+          "kind": "sub"
+        },
+        {
+          "label": "Inventory availability",
+          "v": 250000,
+          "kind": "add"
+        },
+        {
+          "label": "Borrowing base",
+          "v": 1050000,
+          "kind": "total"
+        },
+        {
+          "label": "Already borrowed",
+          "v": 700000,
+          "kind": "sub"
+        },
+        {
+          "label": "Room to borrow",
+          "v": 350000,
+          "kind": "total"
+        }
+      ]
+    },
+    "purpose": "Working capital for a business whose earnings are thin, uneven or growing too fast for an ordinary line. The bank lends against the collateral itself, counts it often and controls the cash it produces.",
+    "repay": "Customer payments go to an account the bank controls and pay the loan down as they arrive. New sales create new receivables, which create new room to borrow.",
+    "terms": [
+      "Commitment often runs longer than one year; length varies by lender",
+      "Floating rate, usually priced above an ordinary line",
+      "Interest-only, with a balance that moves daily as cash comes in and draws go out",
+      "Fees for [[field-exam|field exams]], monitoring and unused commitment are common"
+    ],
+    "size": [
+      "[[eligible-receivables|Eligible receivables]] times an [[advance-rate|advance rate]], plus eligible inventory times a lower rate",
+      "Ineligible items come out first: old invoices, related-party and foreign accounts, contra accounts, [[concentration|concentrations]] over a cap",
+      "Inventory is often capped in dollars or as a share of the base",
+      "Availability is the [[borrowing-base|borrowing base]] less what is already drawn"
+    ],
+    "ratios": [
+      "Excess availability after the first draw",
+      "[[dilution|Dilution]]: credits, returns and write-offs as a share of sales",
+      "Receivable turnover and the share past due",
+      "Inventory turnover and appraised liquidation value",
+      "[[fccr|Fixed charge coverage]], often tested only when availability runs low"
+    ],
+    "docs": [
+      "Receivables and payables agings, monthly or more often",
+      "Inventory listing by type and location",
+      "[[borrowing-base-certificate|Borrowing base certificate]] on a set schedule",
+      "Field exam report before closing and on a regular cycle after",
+      "Inventory appraisal when inventory is a large share of the base",
+      "Financial statements and projections by month"
+    ],
+    "risks": [
+      "Fraud: invoices for goods never shipped, or collections kept from the bank",
+      "Dilution rises and receivables collect for less than face value",
+      "Inventory sells for far less in a liquidation than its book cost",
+      "The base shrinks just when the borrower needs cash most",
+      "Reporting falls behind and the bank lends against stale numbers"
+    ],
+    "structure": [
+      "First lien on receivables, inventory and their proceeds",
+      "Customer payments directed to an account the bank controls",
+      "Advance rates, ineligibles and caps written into the loan agreement",
+      "Reserves the bank may set against the base",
+      "Field exams and collateral reports required as [[affirmative-covenant|covenants]]"
+    ],
+    "module": "m17"
+  },
+  {
+    "id": "term-loan",
+    "name": "Term loan",
+    "family": "Business loans",
+    "tone": "a",
+    "x": "A fixed amount borrowed once and repaid in level payments over several years from business earnings",
+    "viz": {
+      "kind": "cols",
+      "title": "Example: where each year of payments goes",
+      "cap": "Example: $500,000 over 7 years at 7.50%. The payment is level at about $92,030 a year, and the interest share shrinks as the balance falls",
+      "fmt": "usd",
+      "xname": "Year",
+      "cats": [
+        "Year 1",
+        "Year 2",
+        "Year 3",
+        "Year 4",
+        "Year 5",
+        "Year 6",
+        "Year 7"
+      ],
+      "series": [
+        {
+          "name": "Principal",
+          "tone": "a",
+          "vals": [
+            56444,
+            60826,
+            65548,
+            70636,
+            76120,
+            82029,
+            88397
+          ]
+        },
+        {
+          "name": "Interest",
+          "tone": "b",
+          "vals": [
+            35586,
+            31204,
+            26482,
+            21393,
+            15910,
+            10000,
+            3632
+          ]
+        }
+      ]
+    },
+    "purpose": "A lasting need: equipment, a build-out, a partner buyout, or turning a stuck line balance into scheduled debt. The benefit lasts for years, so the loan does too.",
+    "repay": "Monthly principal and interest come from the cash the business earns after its other costs. The bank measures that with the [[dscr|debt service coverage ratio]].",
+    "terms": [
+      "[[term|Term]] matched to the [[useful-life|useful life]] of what is financed",
+      "Fully [[amortization|amortizing]] level payments are most common",
+      "Fixed or floating rate",
+      "[[origination-fee|Origination fee]] at closing, and a [[prepayment-penalty|prepayment penalty]] on some fixed-rate loans"
+    ],
+    "size": [
+      "Start with the cost of what is financed, less the cash the borrower puts in",
+      "Work out yearly [[debt-service|debt service]] on the new loan and add it to existing debt",
+      "Shrink the loan or lengthen the term until coverage meets policy",
+      "Check the loan against collateral value at the bank's advance rates"
+    ],
+    "ratios": [
+      "[[dscr|Debt service coverage]] on historical cash flow with the new payment included",
+      "[[debt-to-ebitda|Debt to EBITDA]]",
+      "[[debt-to-worth|Debt to worth]]",
+      "[[global-cash-flow|Global coverage]] when the owners guarantee",
+      "Coverage after a [[stress-test|stress]] on sales, margin or rate"
+    ],
+    "docs": [
+      "Three years of business tax returns or statements and a current interim",
+      "Debt schedule listing every loan, payment and maturity",
+      "Quote, invoice or contract for what the loan pays for",
+      "Guarantor personal financial statement and returns",
+      "[[projections|Projections]] when repayment depends on growth or a change in the business"
+    ],
+    "risks": [
+      "Earnings fall and the fixed payment does not",
+      "The term outlasts the asset, leaving debt with nothing behind it",
+      "Capital spending or [[distributions|distributions]] take the cash meant for payments",
+      "Loss of a key customer or key person",
+      "A balloon comes due when the business cannot refinance"
+    ],
+    "structure": [
+      "Lien on the asset financed, often with a blanket lien on all business assets",
+      "Owner guaranties",
+      "Covenants on coverage, leverage and added debt",
+      "Annual statements and tax returns required by the loan agreement",
+      "[[cross-default|Cross-default]] with the borrower's other loans at the bank"
+    ],
+    "module": "m18"
+  },
+  {
+    "id": "equipment-loan",
+    "name": "Equipment loan",
+    "family": "Business loans",
+    "tone": "a",
+    "x": "A term loan for a machine or vehicle, secured by that asset and repaid over its working life",
+    "viz": {
+      "kind": "flow",
+      "title": "An equipment loan from quote to payoff",
+      "cap": "The loan balance has to fall faster than the resale value of the equipment",
+      "nodes": [
+        {
+          "h": "Quote or invoice",
+          "x": "Make, model, serial number and price from the vendor"
+        },
+        {
+          "h": "Bank advances a share of cost",
+          "x": "The borrower pays the rest in cash"
+        },
+        {
+          "h": "Lien is perfected",
+          "x": "UCC-1 filed, or lien noted on the title"
+        },
+        {
+          "h": "Level payments",
+          "x": "Over a term no longer than the useful life"
+        },
+        {
+          "h": "Payoff",
+          "x": "Lien released"
+        }
+      ]
+    },
+    "purpose": "Buying a specific piece of equipment or a vehicle, new or used, that the business will use to earn revenue.",
+    "repay": "Business cash flow makes the payments. The equipment is the fallback, and its resale value falls every year, so the loan has to fall faster.",
+    "terms": [
+      "Term no longer than the useful life, and shorter for used or fast-aging equipment",
+      "Fully amortizing monthly payments",
+      "Fixed rate is common",
+      "Funds usually go straight to the vendor against the invoice"
+    ],
+    "size": [
+      "Invoice cost times the bank's [[advance-rate|advance rate]]; the borrower pays the rest",
+      "Lower advance for used, custom or hard-to-move equipment",
+      "Freight, installation and training are often limited or left out",
+      "Confirm coverage with the new payment added"
+    ],
+    "ratios": [
+      "Debt service coverage with the new payment",
+      "Loan to cost at closing",
+      "Loan balance against estimated resale value in each year of the term",
+      "Debt to worth after the purchase"
+    ],
+    "docs": [
+      "Vendor quote or invoice with make, model and serial number",
+      "Business tax returns or statements and an interim",
+      "Debt schedule",
+      "UCC search to find liens already on the borrower's assets",
+      "Title or registration for vehicles and other titled equipment",
+      "Proof of insurance naming the bank"
+    ],
+    "risks": [
+      "Resale value drops faster than the loan balance",
+      "The equipment is tied to one contract or one customer",
+      "An earlier blanket lien from another lender claims the same asset",
+      "Hard use or poor maintenance shortens its life",
+      "Newer technology makes it obsolete before the loan is paid"
+    ],
+    "structure": [
+      "[[pmsi|Purchase-money security interest]] perfected within 20 days of the borrower taking possession, which the UCC rewards with priority on non-inventory goods",
+      "Lien noted on the certificate of title for titled vehicles",
+      "Down payment from the borrower",
+      "Insurance on the equipment with the bank named",
+      "Owner guaranties"
+    ],
+    "module": "m18"
+  },
+  {
+    "id": "equipment-lease",
+    "name": "Equipment lease",
+    "family": "Business loans",
+    "tone": "a",
+    "x": "The lessor owns the equipment and the business pays for its use over a set term",
+    "viz": {
+      "kind": "compare",
+      "title": "Loan or lease: who owns the equipment",
+      "cols": [
+        {
+          "h": "Equipment loan",
+          "x": "The business owns it",
+          "tone": "a",
+          "items": [
+            "Business holds title; the lender holds a lien",
+            "Down payment is usual",
+            "Business keeps whatever the equipment is worth at the end",
+            "Shows on the balance sheet as an asset and a debt"
+          ]
+        },
+        {
+          "h": "Equipment lease",
+          "x": "The lessor owns it",
+          "tone": "b",
+          "items": [
+            "Lessor holds title; the business has the right to use it",
+            "Little cash up front is common",
+            "At the end: return it, renew, or buy it, as the lease says",
+            "Payments are a fixed charge whether or not they show as debt"
+          ]
+        }
+      ]
+    },
+    "purpose": "Getting the use of equipment without buying it. Leases are common where equipment ages quickly, where the business wants low cash up front, or where the vendor arranges the financing.",
+    "repay": "Lease payments come from business cash flow, the same source as a loan payment. At the end the business returns the equipment, renews or buys it, as the lease says.",
+    "terms": [
+      "Term set against the equipment's expected life",
+      "Fixed periodic payments, often due in advance",
+      "End-of-term choices written into the lease: return, renew or purchase",
+      "Some leases pass ownership at the end and work like a loan in all but name"
+    ],
+    "size": [
+      "Equipment cost, less any payment up front, less the value the lessor expects at the end",
+      "In a true lease a wrong guess about end value is the lessor's risk",
+      "Payments must pass the same coverage test a loan payment would"
+    ],
+    "ratios": [
+      "[[fccr|Fixed charge coverage]], which counts lease and rent payments with debt service",
+      "Total lease payments still owed, read from the notes to the financial statements",
+      "Debt to worth with lease obligations included",
+      "Remaining lease term against remaining useful life"
+    ],
+    "docs": [
+      "Lease agreement and equipment schedule",
+      "Vendor quote or invoice",
+      "Business financial statements with their notes on leases",
+      "Debt schedule that lists leases as well as loans",
+      "Insurance evidence on the leased equipment"
+    ],
+    "risks": [
+      "An analyst who counts only loans misses the lease payments",
+      "The business needs the equipment longer than the lease runs and must pay again",
+      "Return conditions and end-of-term charges cost more than expected",
+      "A lease that works like a sale may be treated as a secured loan"
+    ],
+    "structure": [
+      "Lessor keeps title to the equipment",
+      "Lessors commonly file a UCC-1 as a precaution",
+      "Owner guaranty of the lease",
+      "Insurance and maintenance duties placed on the lessee",
+      "Bank lenders count lease payments as a fixed charge in every coverage test"
+    ],
+    "module": "m18"
+  },
+  {
+    "id": "business-acquisition-loan",
+    "name": "Business acquisition loan",
+    "family": "Business loans",
+    "tone": "a",
+    "x": "A term loan to buy an existing business, where much of the price pays for goodwill and not hard assets",
+    "viz": {
+      "kind": "balance",
+      "title": "Example: sources and uses in a business purchase",
+      "cap": "Example: both sides must equal. Here the bank funds 75%, the seller carries 10% and the buyer brings 15% in cash",
+      "fmt": "usd",
+      "left": {
+        "h": "Uses",
+        "items": [
+          {
+            "h": "Purchase price",
+            "x": "Equipment, inventory and goodwill",
+            "v": 2000000,
+            "tone": "b"
+          },
+          {
+            "h": "Working capital",
+            "v": 150000,
+            "tone": "b"
+          },
+          {
+            "h": "Closing costs",
+            "v": 50000,
+            "tone": "n"
+          }
+        ]
+      },
+      "right": {
+        "h": "Sources",
+        "items": [
+          {
+            "h": "Bank term loan",
+            "v": 1650000,
+            "tone": "d"
+          },
+          {
+            "h": "Seller note",
+            "x": "Subordinated to the bank",
+            "v": 220000,
+            "tone": "c"
+          },
+          {
+            "h": "Buyer cash",
+            "x": "Goes in first",
+            "v": 330000,
+            "tone": "a"
+          }
+        ]
+      }
+    },
+    "purpose": "Buying a company or buying out a partner. The price usually exceeds the value of the equipment, inventory and receivables, and the difference is [[goodwill|goodwill]].",
+    "repay": "The cash flow of the business being bought repays the loan, under a new owner. The seller's past earnings are the evidence, and whether the buyer can keep them is the open question.",
+    "terms": [
+      "Fully amortizing term loan, over a period set by policy for loans with little hard collateral",
+      "Fixed or floating rate",
+      "A [[seller-note|seller note]] often fills part of the price and sits behind the bank",
+      "Many small acquisitions use an [[sba-7a|SBA 7(a)]] guaranty because collateral is short"
+    ],
+    "size": [
+      "Build [[sources-and-uses|sources and uses]]: price, working capital and costs against bank loan, seller note and buyer cash",
+      "Buyer cash goes in first; the share required is set by policy or program rules",
+      "Size the bank loan to coverage on the seller's historical cash flow, adjusted for the buyer's costs",
+      "Compare price to [[ebitda|EBITDA]] to see how many years of earnings are being paid for"
+    ],
+    "ratios": [
+      "Senior and total [[debt-to-ebitda|debt to EBITDA]] at closing",
+      "Debt service coverage after a market salary for the new owner",
+      "[[fccr|Fixed charge coverage]]",
+      "Tangible collateral against the loan, and the shortfall",
+      "Buyer's remaining [[liquidity|liquidity]] after closing"
+    ],
+    "docs": [
+      "Signed purchase agreement or letter of intent",
+      "Several years of the seller's business tax returns and current interim statements",
+      "Buyer's resume, personal financial statement and proof of the cash going in",
+      "Projections with written assumptions",
+      "Seller note and its [[subordination|subordination]] or standby agreement",
+      "A [[quality-of-earnings|quality of earnings]] review on larger deals"
+    ],
+    "risks": [
+      "Customers or key staff leave with the seller",
+      "[[add-back|Add-backs]] in the seller's numbers do not hold up",
+      "The buyer has not run this kind of business before",
+      "Little to sell if it fails: goodwill has no liquidation value",
+      "An [[earnout|earnout]] or other seller payment drains cash the bank counted on"
+    ],
+    "structure": [
+      "Blanket lien on all business assets and a pledge of the ownership interests",
+      "Seller note subordinated, often on [[standby-debt|standby]]",
+      "Non-compete and transition agreement with the seller",
+      "Life insurance on the buyer assigned to the bank",
+      "Covenants on coverage, leverage and distributions"
+    ],
+    "module": "m18"
+  },
+  {
+    "id": "letter-of-credit",
+    "name": "Letter of credit",
+    "family": "Business loans",
+    "tone": "a",
+    "x": "The bank's written promise to pay a third party if its customer does not",
+    "viz": {
+      "kind": "graph",
+      "title": "Three parties to a standby letter of credit",
+      "cap": "Nothing is funded unless the beneficiary draws. If it does, the customer owes the bank at once",
+      "nodes": [
+        {
+          "id": "cust",
+          "h": "Customer",
+          "x": "Owes a duty to the beneficiary",
+          "col": 1,
+          "row": 2,
+          "tone": "a"
+        },
+        {
+          "id": "bank",
+          "h": "Issuing bank",
+          "x": "Lends its credit, not its cash",
+          "col": 2,
+          "row": 1,
+          "tone": "b"
+        },
+        {
+          "id": "ben",
+          "h": "Beneficiary",
+          "x": "Landlord, supplier, insurer or city",
+          "col": 3,
+          "row": 2,
+          "tone": "c"
+        }
+      ],
+      "edges": [
+        {
+          "from": "cust",
+          "to": "bank",
+          "label": "repays any draw"
+        },
+        {
+          "from": "bank",
+          "to": "ben",
+          "label": "promises to pay"
+        },
+        {
+          "from": "cust",
+          "to": "ben",
+          "label": "owes performance",
+          "dash": true
+        }
+      ]
+    },
+    "purpose": "Backing a customer's obligation to someone else, such as a landlord, a supplier, an insurer or a city that requires site work. A standby letter is a backstop, and a commercial letter is the way a purchase of goods gets paid.",
+    "repay": "If the letter is drawn, the bank pays the beneficiary and the customer must reimburse it at once. An unpaid draw becomes a loan, so the bank underwrites the letter as if it were already one.",
+    "terms": [
+      "Issued for a stated amount and expiry date, often one year",
+      "Many standby letters renew automatically unless the bank gives notice",
+      "A fee is charged on the face amount; interest runs only if it is drawn",
+      "Usually carved out of the customer's [[line-of-credit|line of credit]]"
+    ],
+    "size": [
+      "The amount the beneficiary requires under the lease, contract or bond",
+      "Counted in full against the borrower's total [[exposure|exposure]] and the bank's [[legal-lending-limit|legal lending limit]]",
+      "Reduces availability on the line it is issued under"
+    ],
+    "ratios": [
+      "The same coverage and leverage tests as a loan of the same amount",
+      "Liquidity available to reimburse a draw",
+      "Total exposure including undrawn letters"
+    ],
+    "docs": [
+      "Letter of credit application and reimbursement agreement",
+      "The underlying contract, lease or bond requirement",
+      "Business and guarantor financials, as for any loan",
+      "The exact wording the beneficiary requires"
+    ],
+    "risks": [
+      "A draw comes when the customer is already in trouble",
+      "The bank must pay against conforming documents even if the customer disputes the claim",
+      "Automatic renewal keeps the exposure alive for years",
+      "Nothing is funded, so the [[off-balance-sheet|off-balance-sheet]] exposure is easy to overlook"
+    ],
+    "structure": [
+      "Reimbursement agreement signed by the customer",
+      "Secured by the same collateral as the line, or by cash",
+      "Guaranties, as on a loan",
+      "A clear expiry date and a notice period for non-renewal",
+      "Draw conditions kept simple and based on documents"
+    ],
+    "module": "m21"
+  },
+  {
+    "id": "owner-occupied-real-estate",
+    "name": "Owner-occupied real estate loan",
+    "family": "Real estate loans",
+    "tone": "b",
+    "x": "A mortgage on the building a business works in, repaid by the business and not by outside tenants",
+    "viz": {
+      "kind": "graph",
+      "title": "Who pays whom when the owners hold the building separately",
+      "cap": "The rent is set by the owners, so the real test is the operating company's cash flow",
+      "nodes": [
+        {
+          "id": "own",
+          "h": "Owners",
+          "x": "Own both companies",
+          "col": 2,
+          "row": 1,
+          "tone": "n"
+        },
+        {
+          "id": "op",
+          "h": "Operating company",
+          "x": "Earns the cash",
+          "col": 1,
+          "row": 2,
+          "tone": "a"
+        },
+        {
+          "id": "prop",
+          "h": "Property company",
+          "x": "Owns the building and borrows",
+          "col": 2,
+          "row": 2,
+          "tone": "b"
+        },
+        {
+          "id": "bank",
+          "h": "Bank",
+          "x": "First lien on the building",
+          "col": 3,
+          "row": 2,
+          "tone": "d"
+        }
+      ],
+      "edges": [
+        {
+          "from": "own",
+          "to": "op",
+          "label": "own"
+        },
+        {
+          "from": "own",
+          "to": "prop",
+          "label": "own"
+        },
+        {
+          "from": "op",
+          "to": "prop",
+          "label": "pays rent"
+        },
+        {
+          "from": "prop",
+          "to": "bank",
+          "label": "loan payments"
+        },
+        {
+          "from": "own",
+          "to": "bank",
+          "label": "guarantee",
+          "dash": true
+        }
+      ]
+    },
+    "purpose": "Buying, refinancing or improving the property a business uses for its own operations. The owners often hold the building in a separate company that leases it to the business.",
+    "repay": "The operating business earns the cash, pays rent to the property company, and the property company pays the bank. The real test is the business's cash flow and the [[global-cash-flow|global]] picture.",
+    "terms": [
+      "Long amortization with a shorter term and a [[balloon|balloon]] at maturity is common",
+      "Rate fixed for a set period, or floating",
+      "Supervisory loan to value limit for improved property is 85%; bank policy is often lower",
+      "[[prepayment-penalty|Prepayment penalty]] on many fixed-rate loans"
+    ],
+    "size": [
+      "Lower of [[appraisal|appraised value]] or cost, times the policy loan to value",
+      "Coverage on the operating business with rent taken out and the real loan payment put in",
+      "Combined coverage for the [[opco-propco|operating company and property company]] together",
+      "Special-purpose buildings get a lower advance and a shorter amortization"
+    ],
+    "ratios": [
+      "[[ltv|Loan to value]]",
+      "Combined business and property [[dscr|debt service coverage]]",
+      "Global coverage including the owners",
+      "Business [[debt-to-worth|debt to worth]] with the property debt counted"
+    ],
+    "docs": [
+      "Three years of returns and statements for the business and for the property company",
+      "The lease between the two related companies",
+      "Appraisal, or an [[evaluation|evaluation]] at or under the $1 million business loan threshold when repayment does not depend on rent or sale of the property",
+      "[[phase-i|Phase I]] or other environmental screen, title commitment, survey, flood determination",
+      "Guarantor personal financial statements and returns",
+      "Property insurance evidence"
+    ],
+    "risks": [
+      "The business fails and the building is empty on the same day",
+      "Related-party rent is set to suit taxes, so the property company's income is not market evidence",
+      "A special-purpose building has few other users",
+      "Contamination from the business's own operations",
+      "The balloon comes due after rates or the business have changed"
+    ],
+    "structure": [
+      "First [[deed-of-trust|deed of trust]] or mortgage with an [[assignment-of-rents|assignment of rents]]",
+      "Guaranty from the operating company and from the owners",
+      "The related lease subordinated to the bank's lien",
+      "[[cross-default|Cross-default]], and often [[cross-collateral|cross-collateral]], with the business loans",
+      "Covenants tested on the business, not only on the property"
+    ],
+    "module": "m15"
+  },
+  {
+    "id": "multifamily",
+    "name": "Multifamily loan",
+    "family": "Real estate loans",
+    "tone": "b",
+    "x": "A loan on an apartment building, repaid from many small rents",
+    "viz": {
+      "kind": "bars",
+      "title": "Example: three tests, and the smallest one sets the loan",
+      "cap": "Example: net operating income of $260,000 and a value of $4,000,000. Tests used: 75% loan to value, 1.25x coverage at 7.00% over 25 years, 9% debt yield",
+      "fmt": "usd",
+      "multi": true,
+      "items": [
+        {
+          "label": "Loan to value test",
+          "v": 3000000,
+          "note": "75% of value",
+          "tone": "b"
+        },
+        {
+          "label": "Debt yield test",
+          "v": 2888889,
+          "note": "Income divided by 9%",
+          "tone": "c"
+        },
+        {
+          "label": "Coverage test",
+          "v": 2452440,
+          "note": "The payment that income covers 1.25 times",
+          "tone": "a"
+        }
+      ]
+    },
+    "purpose": "Buying or refinancing a building of five or more rental homes. Many tenants on short leases make income steady, and quick to reprice in either direction.",
+    "repay": "Rents less operating costs leave [[noi|net operating income]], and that pays the loan. A sale or refinance repays the balloon.",
+    "terms": [
+      "Long amortization with a shorter term and a [[balloon|balloon]] at maturity is common",
+      "Fixed or floating rate",
+      "Supervisory loan to value limit of 85% for improved property; policy limits are often lower",
+      "Recourse to the owners is usual at community banks"
+    ],
+    "size": [
+      "Underwrite income from the [[rent-roll|rent roll]] and [[operating-statement|operating statement]], using the bank's own vacancy, management fee and reserves",
+      "Loan to value: value times the policy limit",
+      "Coverage: income divided by the required ratio gives the payment the property can carry",
+      "[[debt-yield|Debt yield]]: income divided by the required yield",
+      "The loan is the smallest of the three"
+    ],
+    "ratios": [
+      "[[dscr|Debt service coverage]] on underwritten income",
+      "[[ltv|Loan to value]]",
+      "Debt yield",
+      "Occupancy by unit count and by dollars collected",
+      "Expense ratio against similar buildings",
+      "Breakeven occupancy"
+    ],
+    "docs": [
+      "Rent roll with unit type, rent, lease dates and deposits",
+      "Operating statements for several years and the trailing twelve months",
+      "Appraisal with an [[income-approach|income approach]]",
+      "Environmental screen, title commitment, survey, flood determination",
+      "Owner's tax returns, personal financial statement and schedule of real estate owned",
+      "Insurance evidence"
+    ],
+    "risks": [
+      "New buildings nearby pull rents and occupancy down",
+      "The owner's reported expenses leave out management, repairs or reserves",
+      "Deferred maintenance: roofs, plumbing, parking",
+      "Local rent rules limit increases",
+      "Concessions hide the rent actually collected"
+    ],
+    "structure": [
+      "First lien with an assignment of rents",
+      "Owner guaranty",
+      "Reserves or covenants for repairs and replacements",
+      "Annual rent roll and operating statement required",
+      "Minimum coverage covenant tested yearly"
+    ],
+    "module": "m15"
+  },
+  {
+    "id": "retail",
+    "name": "Retail property loan",
+    "family": "Real estate loans",
+    "tone": "b",
+    "x": "A loan on a shopping center or store building, repaid from tenant rents that depend on shopper traffic",
+    "viz": {
+      "kind": "segbar",
+      "title": "Example: who pays the rent in a neighborhood center",
+      "cap": "Example: one grocery anchor pays close to half the rent. Ask what the center earns without it",
+      "fmt": "usd",
+      "totalLabel": "Yearly base rent",
+      "segs": [
+        {
+          "label": "Grocery anchor",
+          "v": 420000
+        },
+        {
+          "label": "Pharmacy",
+          "v": 150000
+        },
+        {
+          "label": "Restaurant",
+          "v": 110000
+        },
+        {
+          "label": "Six small shops",
+          "v": 220000
+        }
+      ]
+    },
+    "purpose": "Buying or refinancing a strip center, a single-tenant store or a larger shopping center leased to retailers, restaurants and service businesses.",
+    "repay": "Tenant rents and expense reimbursements pay the loan. How long each lease runs and how strong each tenant is decide how reliable that rent is.",
+    "terms": [
+      "Long amortization with a shorter term and a [[balloon|balloon]] at maturity is common",
+      "Term often set with the anchor tenant's lease expiry in mind",
+      "Supervisory limit of 85% for improved property; retail policy limits are often lower",
+      "Recourse is common"
+    ],
+    "size": [
+      "Underwritten income from the rent roll and leases, with reimbursements checked against actual expenses",
+      "Vacancy at the higher of actual or the bank's floor",
+      "Allow for [[tenant-improvements|tenant improvements]] and [[leasing-commissions|leasing commissions]] on leases that expire during the loan",
+      "Smallest of loan to value, coverage and debt yield"
+    ],
+    "ratios": [
+      "Debt service coverage, with and without the largest tenant",
+      "Loan to value",
+      "Share of rent from the anchor and from the top three tenants",
+      "[[walt|Weighted average lease term]] against the loan term",
+      "Tenant sales per square foot and rent as a share of sales, where tenants report sales"
+    ],
+    "docs": [
+      "Rent roll and every lease, with amendments",
+      "Operating statements and reimbursement reconciliations",
+      "Sales reports and financials for major tenants",
+      "[[estoppel|Tenant estoppels]] and [[snda|non-disturbance agreements]] for major tenants",
+      "Appraisal, environmental screen, title, survey, flood determination"
+    ],
+    "risks": [
+      "The anchor leaves, and small tenants follow or pay less under co-tenancy clauses",
+      "Leases [[rollover|roll over]] in a weak market",
+      "Local tenants with thin finances",
+      "Re-leasing costs money before any new rent arrives",
+      "A former dry cleaner or gas station on the site"
+    ],
+    "structure": [
+      "First lien and assignment of rents and leases",
+      "Guaranty from the owners",
+      "Reserve or cash sweep if the anchor gives notice",
+      "Bank approval of major new leases",
+      "Coverage covenant tested on actual income"
+    ],
+    "module": "m15"
+  },
+  {
+    "id": "office",
+    "name": "Office property loan",
+    "family": "Real estate loans",
+    "tone": "b",
+    "x": "A loan on an office building, where a few leases expiring together can empty the income",
+    "viz": {
+      "kind": "cols",
+      "title": "Example: share of rent expiring in each year of a 5 year loan",
+      "cap": "Example: 40% of the rent expires in year 3, two years before the loan matures. That year needs a plan and a reserve",
+      "fmt": "pct0",
+      "xname": "Loan year",
+      "cats": [
+        "Year 1",
+        "Year 2",
+        "Year 3",
+        "Year 4",
+        "Year 5"
+      ],
+      "series": [
+        {
+          "name": "Share of rent expiring",
+          "tone": "a",
+          "vals": [
+            0.05,
+            0.1,
+            0.4,
+            0.15,
+            0.1
+          ]
+        }
+      ]
+    },
+    "purpose": "Buying or refinancing an office building, from a small professional building to a tower with many tenants.",
+    "repay": "Tenant rents pay the loan. Office leases run for years and cost a lot to replace, so the schedule of lease expirations matters as much as today's income.",
+    "terms": [
+      "Long amortization with a shorter term and a [[balloon|balloon]] at maturity is common",
+      "Many banks lend less against office than against apartments or industrial buildings",
+      "Supervisory limit of 85% for improved property; office policy limits are often well below it",
+      "Recourse is common"
+    ],
+    "size": [
+      "Underwritten income with vacancy at the higher of actual, market or the bank's floor",
+      "Subtract a yearly allowance for tenant improvements and leasing commissions",
+      "Mark rents above market down to market when the lease expires",
+      "Smallest of loan to value, coverage and debt yield"
+    ],
+    "ratios": [
+      "Debt service coverage after re-leasing costs",
+      "Loan to value",
+      "Share of rent expiring before maturity",
+      "Weighted average lease term",
+      "Coverage if the largest tenant leaves"
+    ],
+    "docs": [
+      "Rent roll with lease start, end, options and rent steps",
+      "Leases and amendments",
+      "Operating statements for several years and the trailing twelve months",
+      "Financials for the largest tenants",
+      "Appraisal with support for market rent and vacancy",
+      "Environmental screen, title, survey, flood determination"
+    ],
+    "risks": [
+      "Tenants shrink their space at renewal",
+      "Market vacancy is high, so empty space stays empty",
+      "Re-tenanting costs more than a year of the new rent",
+      "One tenant supplies most of the income",
+      "Older buildings lose tenants to newer ones"
+    ],
+    "structure": [
+      "First lien and assignment of leases",
+      "Reserves for tenant improvements and commissions, funded at closing or from cash flow",
+      "Cash sweep triggered by a major tenant's notice",
+      "Owner guaranty, sometimes reduced as leasing risk clears",
+      "Estoppels and non-disturbance agreements from major tenants"
+    ],
+    "module": "m15"
+  },
+  {
+    "id": "industrial",
+    "name": "Industrial property loan",
+    "family": "Real estate loans",
+    "tone": "b",
+    "x": "A loan on a warehouse, distribution or manufacturing building, often leased to a single tenant",
+    "viz": {
+      "kind": "matrix",
+      "title": "How tenant strength and lease length combine",
+      "corner": "Tenant",
+      "xlabel": "when the lease ends",
+      "ylabel": "who pays the rent",
+      "xs": [
+        "Lease runs past loan maturity",
+        "Lease ends during the loan"
+      ],
+      "ys": [
+        "One strong tenant",
+        "One weaker tenant",
+        "Several tenants"
+      ],
+      "cells": [
+        [
+          {
+            "x": "Steady income for the whole loan",
+            "tone": "good"
+          },
+          {
+            "x": "Renewal risk: plan for an empty building",
+            "tone": "warn"
+          }
+        ],
+        [
+          {
+            "x": "The lease is only as good as the tenant behind it",
+            "tone": "warn"
+          },
+          {
+            "x": "Two risks at once: lower advance, faster payback",
+            "tone": "bad"
+          }
+        ],
+        [
+          {
+            "x": "Income is spread; check each lease",
+            "tone": "good"
+          },
+          {
+            "x": "Some space turns over; budget re-leasing costs",
+            "tone": "warn"
+          }
+        ]
+      ]
+    },
+    "purpose": "Buying or refinancing warehouse, distribution, flex or light manufacturing space that is leased to others.",
+    "repay": "Rent pays the loan. Many industrial buildings have one tenant, so the income is either all there or all gone.",
+    "terms": [
+      "Long amortization with a shorter term and a [[balloon|balloon]] at maturity is common",
+      "Loan term often tied to the main lease",
+      "Supervisory limit of 85% for improved property",
+      "Recourse is common"
+    ],
+    "size": [
+      "Income from the lease, usually [[triple-net|triple net]], less a vacancy and management allowance",
+      "Compare contract rent with market rent for similar buildings",
+      "Value the building for general users: clear height, loading doors, truck access",
+      "Smallest of loan to value, coverage and debt yield"
+    ],
+    "ratios": [
+      "Debt service coverage",
+      "Loan to value",
+      "Remaining lease term against the loan term",
+      "Loan per square foot against recent sales",
+      "The tenant's own financial strength"
+    ],
+    "docs": [
+      "Lease and amendments",
+      "Tenant financial statements",
+      "Operating statements",
+      "Appraisal, Phase I, title, survey, flood determination",
+      "Owner's returns, personal financial statement and schedule of real estate owned"
+    ],
+    "risks": [
+      "The single tenant leaves and all income stops",
+      "The building is fitted to one user and costs money to convert",
+      "Contamination from past industrial use",
+      "The lease ends before the loan does",
+      "The tenant's business weakens while the lease still looks fine on paper"
+    ],
+    "structure": [
+      "First lien and assignment of the lease",
+      "Loan term kept inside the lease term, or amortized faster",
+      "Owner guaranty",
+      "Tenant estoppel and non-disturbance agreement",
+      "Phase I before closing and an environmental indemnity from the borrower"
+    ],
+    "module": "m15"
+  },
+  {
+    "id": "hotel",
+    "name": "Hotel loan",
+    "family": "Real estate loans",
+    "tone": "b",
+    "x": "A loan on a property that rents every room again every night, so it is part real estate and part business",
+    "viz": {
+      "kind": "formula",
+      "title": "Example: the number a hotel lender watches",
+      "cap": "Example. Both inputs move daily, and either one falling pulls revenue per available room down",
+      "parts": [
+        {
+          "h": "Occupancy",
+          "x": "Share of rooms sold",
+          "v": 0.68,
+          "fmt": "pct0",
+          "tone": "a"
+        },
+        {
+          "h": "Average daily rate",
+          "x": "Room revenue per room sold",
+          "v": 140,
+          "fmt": "usd2",
+          "op": "×",
+          "tone": "b"
+        }
+      ],
+      "result": {
+        "h": "Revenue per available room",
+        "x": "Room revenue spread over every room, sold or not",
+        "v": 95.2,
+        "fmt": "usd2"
+      }
+    },
+    "purpose": "Buying, refinancing or renovating a hotel or motel. Income depends on travel demand, the brand and the operator, and it changes daily.",
+    "repay": "Room revenue less the cost of running the hotel pays the loan. There are no leases to fall back on.",
+    "terms": [
+      "Shorter amortization and a lower advance than other income property at most banks",
+      "Supervisory limit of 85% for improved property; hotel policy limits are usually much lower",
+      "The franchise agreement should run past loan maturity",
+      "Recourse is usual"
+    ],
+    "size": [
+      "Start with occupancy times average daily rate to get [[revpar|revenue per available room]]",
+      "Deduct operating costs, franchise and management fees, and a reserve for furniture and fixtures even if the owner sets none aside",
+      "Use several years of results, not one strong year",
+      "Smallest of loan to value, coverage and debt yield, with a higher coverage floor than for leased property"
+    ],
+    "ratios": [
+      "Debt service coverage after fees and reserves",
+      "Occupancy, average daily rate and revenue per available room against competing hotels",
+      "Loan to value and loan per room",
+      "Breakeven occupancy",
+      "Debt yield"
+    ],
+    "docs": [
+      "Operating statements by month for several years and the trailing twelve months",
+      "Franchise agreement and any improvement plan the brand requires",
+      "Management agreement",
+      "Report on competing hotels in the market",
+      "Appraisal, Phase I, title, survey, flood determination",
+      "Owner's financials and hotel experience"
+    ],
+    "risks": [
+      "Demand falls quickly in a downturn and costs do not",
+      "A new hotel opens nearby",
+      "The brand requires an expensive renovation",
+      "Loss of the franchise flag",
+      "Value includes a business and furniture, not only real estate"
+    ],
+    "structure": [
+      "First lien on the real estate plus a lien on furniture, fixtures and revenues",
+      "Reserve for furniture, fixtures and equipment",
+      "Comfort letter from the franchisor",
+      "Owner guaranty",
+      "Coverage covenant tested on the trailing twelve months"
+    ],
+    "module": "m15"
+  },
+  {
+    "id": "self-storage",
+    "name": "Self-storage loan",
+    "family": "Real estate loans",
+    "tone": "b",
+    "x": "A loan on storage units rented month to month, with low costs and many small tenants",
+    "viz": {
+      "kind": "scale",
+      "title": "Example: occupancy against the breakeven point",
+      "cap": "Example levels. Breakeven is the occupancy at which rent just covers operating costs and loan payments",
+      "min": 0.5,
+      "max": 1,
+      "fmt": "pct0",
+      "zones": [
+        {
+          "to": 0.7,
+          "label": "Below breakeven",
+          "tone": "bad"
+        },
+        {
+          "to": 0.85,
+          "label": "Thin cushion",
+          "tone": "warn"
+        },
+        {
+          "to": 1,
+          "label": "Stabilized",
+          "tone": "good"
+        }
+      ],
+      "marks": [
+        {
+          "v": 0.7,
+          "label": "Breakeven"
+        },
+        {
+          "v": 0.9,
+          "label": "Today"
+        }
+      ]
+    },
+    "purpose": "Buying, refinancing or expanding a self-storage facility.",
+    "repay": "Monthly unit rents less modest operating costs pay the loan. Leases run month to month, so rents can be raised quickly and tenants can leave quickly.",
+    "terms": [
+      "Long amortization with a shorter term and a [[balloon|balloon]] at maturity is common",
+      "Supervisory limit of 85% for improved property",
+      "Lower advance for new facilities that are still filling",
+      "Recourse is common"
+    ],
+    "size": [
+      "Underwrite from collected rent, not posted street rates",
+      "Use economic occupancy: dollars collected against dollars possible",
+      "Add a management fee and reserves even when the owner manages it personally",
+      "Smallest of loan to value, coverage and debt yield"
+    ],
+    "ratios": [
+      "Physical and economic occupancy",
+      "Debt service coverage",
+      "Loan to value",
+      "Breakeven occupancy",
+      "Street rate against the rent existing tenants actually pay"
+    ],
+    "docs": [
+      "Unit mix and occupancy report from the management software",
+      "Operating statements for several years and the trailing twelve months",
+      "Rate history and discounts",
+      "Study of competing facilities",
+      "Appraisal, environmental screen, title, survey, flood determination"
+    ],
+    "risks": [
+      "New facilities open nearby; storage is quick to build",
+      "Discounts and free months lift occupancy but not income",
+      "A new facility takes longer to fill than planned",
+      "Owner-run records are thin",
+      "The layout suits few other uses"
+    ],
+    "structure": [
+      "First lien and assignment of rents",
+      "Owner guaranty",
+      "Occupancy reports each month or quarter while the facility fills",
+      "Interest reserve or a longer interest-only period during lease-up",
+      "Coverage covenant once stabilized"
+    ],
+    "module": "m15"
+  },
+  {
+    "id": "construction-loan",
+    "name": "Construction loan",
+    "family": "Real estate loans",
+    "tone": "b",
+    "x": "Money advanced in stages to build something, repaid when the finished property is sold or refinanced",
+    "viz": {
+      "kind": "timeline",
+      "title": "A construction loan from first dollar to takeout",
+      "cap": "No income arrives until the last two steps, so every delay before them costs money",
+      "items": [
+        {
+          "when": "Before closing",
+          "h": "Plans, budget and equity",
+          "x": "Permits, contract, appraisal and cost review. Borrower cash goes in first",
+          "tone": "n"
+        },
+        {
+          "when": "Closing",
+          "h": "First advance",
+          "x": "Land and early costs",
+          "tone": "b"
+        },
+        {
+          "when": "Building",
+          "h": "Monthly draws",
+          "x": "Inspection, lien waivers and a title update before each one. Interest is paid from the reserve",
+          "tone": "b"
+        },
+        {
+          "when": "Completion",
+          "h": "Certificate of occupancy",
+          "x": "Retainage released once the work is accepted",
+          "tone": "c"
+        },
+        {
+          "when": "Lease-up or sale",
+          "h": "Income begins",
+          "x": "Units lease or sell at the pace the market allows",
+          "tone": "c"
+        },
+        {
+          "when": "Takeout",
+          "h": "Loan repaid",
+          "x": "Permanent loan or sale proceeds pay it off",
+          "tone": "a"
+        }
+      ]
+    },
+    "purpose": "Building a new property or carrying out a major renovation. The collateral does not exist at closing, so the bank funds it piece by piece as it is built.",
+    "repay": "The first source is the [[takeout|takeout]]: a sale, or a permanent loan once the building is finished and earning. Interest during the build usually comes from an [[interest-reserve|interest reserve]] inside the loan.",
+    "terms": [
+      "Short term covering the build plus time to lease or sell",
+      "Interest-only on the amount drawn, at a floating rate",
+      "Supervisory loan to value limits: 80% for commercial, multifamily and other nonresidential construction, 85% for 1 to 4 family construction",
+      "Often written to convert into a [[mini-perm|mini-perm]] on completion"
+    ],
+    "size": [
+      "Total cost from the [[construction-budget|construction budget]]: land, [[hard-costs|hard costs]], [[soft-costs|soft costs]], [[contingency|contingency]], interest reserve",
+      "Borrower equity goes in first and the loan funds the rest, tested as [[ltc|loan to cost]]",
+      "Loan to value on the [[as-completed-value|as-completed]] and [[as-stabilized-value|as-stabilized]] values",
+      "Check that the finished property supports a permanent loan large enough to pay this one off"
+    ],
+    "ratios": [
+      "Loan to cost",
+      "Loan to as-completed and as-stabilized value",
+      "Projected debt service coverage at stabilization",
+      "Borrower cash equity as a share of cost",
+      "Guarantor liquidity against possible cost overruns"
+    ],
+    "docs": [
+      "Budget, plans, specifications and permits",
+      "Construction contract, with the builder's resume and financials",
+      "Appraisal with as-is, as-completed and as-stabilized values",
+      "Cost review by an engineer or inspector the bank picks",
+      "Each [[draw|draw]] request with an inspection report, [[lien-waiver|lien waivers]] and a title update",
+      "Pre-leases or pre-sales, and any takeout commitment"
+    ],
+    "risks": [
+      "Costs run over and the loan falls out of balance",
+      "The builder fails or walks off the job",
+      "Delays use up the interest reserve",
+      "The finished building leases or sells slower or cheaper than planned",
+      "Unpaid subcontractors file liens ahead of the bank",
+      "No lender will make the takeout loan"
+    ],
+    "structure": [
+      "Borrower equity spent before the first loan dollar",
+      "Draws only against inspected work in place",
+      "[[retainage|Retainage]] held from each draw until completion",
+      "[[completion-guaranty|Completion guaranty]] from the owners",
+      "Loan kept in balance: the borrower pays any overrun at once",
+      "Borrower capital of 15% of as-completed value, put in before funding on a loan within supervisory limits, keeps it out of the [[hvcre|HVCRE]] capital category"
+    ],
+    "module": "m16"
+  },
+  {
+    "id": "land-and-lot",
+    "name": "Land and lot loan",
+    "family": "Real estate loans",
+    "tone": "b",
+    "x": "A loan on raw or improved land that earns nothing until something is built on it or it is sold",
+    "viz": {
+      "kind": "bars",
+      "title": "Supervisory loan to value limits by stage of the land",
+      "cap": "From the interagency real estate lending standards. The less finished the property, the less a bank should lend against it",
+      "fmt": "pct0",
+      "items": [
+        {
+          "label": "Raw land",
+          "v": 0.65,
+          "tone": "d"
+        },
+        {
+          "label": "Land development",
+          "v": 0.75,
+          "tone": "c"
+        },
+        {
+          "label": "Commercial and multifamily construction",
+          "v": 0.8,
+          "tone": "b"
+        },
+        {
+          "label": "1 to 4 family construction",
+          "v": 0.85,
+          "tone": "b"
+        },
+        {
+          "label": "Improved property",
+          "v": 0.85,
+          "tone": "a"
+        }
+      ]
+    },
+    "purpose": "Buying land to hold, to develop into lots, or to build on later. Lot loans finance finished building sites.",
+    "repay": "Land produces no income, so payments come from the borrower's other cash flow. Principal is repaid from a sale, or from a construction loan that pays this one off.",
+    "terms": [
+      "Short term, often interest-only or with fast principal reduction",
+      "Supervisory loan to value limits: 65% for raw land, 75% for land development",
+      "Required paydowns as lots sell or by fixed dates",
+      "Floating rate is common"
+    ],
+    "size": [
+      "Lower of cost or appraised value, times a low advance rate",
+      "For lot development, a release price per lot high enough to repay the loan before the last lots sell",
+      "Carrying cost for the whole holding period: interest, taxes, insurance",
+      "The borrower's outside cash flow must cover that carry"
+    ],
+    "ratios": [
+      "Loan to value against the supervisory limit for the stage of the land",
+      "Guarantor liquidity measured in months of carrying cost",
+      "Global debt service coverage",
+      "[[absorption|Absorption]]: lots sold per month against lots left"
+    ],
+    "docs": [
+      "Purchase agreement",
+      "Appraisal stating as-is value and, for development, the value of finished lots",
+      "Zoning, approvals and proof that utilities are available",
+      "Phase I, title commitment, survey",
+      "Development budget and lot sale contracts",
+      "Guarantor financial statements showing liquidity"
+    ],
+    "risks": [
+      "No income: every month of delay costs the borrower cash",
+      "Land values fall first and furthest in a downturn",
+      "Approvals or utilities do not arrive",
+      "Lots sell slower than planned",
+      "The exit depends on another lender's construction loan"
+    ],
+    "structure": [
+      "Low advance against value and real borrower cash in the deal",
+      "Short maturity with required paydowns",
+      "Guaranties from owners with proven liquidity",
+      "Lots released only on payment of the release price",
+      "Interest paid from the borrower's own funds, or from a reserve sized to the full hold"
+    ],
+    "module": "m16"
+  },
+  {
+    "id": "bridge-and-mini-perm",
+    "name": "Bridge and mini-perm loan",
+    "family": "Real estate loans",
+    "tone": "b",
+    "x": "A short loan that carries a property until its income is steady enough for permanent debt",
+    "viz": {
+      "kind": "flow",
+      "title": "From an unsettled property to permanent debt",
+      "cap": "The loan is only as good as the last box: someone has to be willing to refinance or buy",
+      "nodes": [
+        {
+          "h": "Property not yet stabilized",
+          "x": "Just built, part empty or in need of repair",
+          "tone": "d"
+        },
+        {
+          "h": "Short loan",
+          "x": "A few years, often interest-only at first",
+          "tone": "b"
+        },
+        {
+          "h": "Lease-up or repairs",
+          "x": "Paid from reserves or borrower cash",
+          "tone": "c"
+        },
+        {
+          "h": "Stabilized income",
+          "x": "Occupancy and rents hold at market levels",
+          "tone": "a"
+        },
+        {
+          "h": "Takeout",
+          "x": "Permanent loan or sale repays the balance",
+          "tone": "a"
+        }
+      ]
+    },
+    "purpose": "Holding a property while it leases up after construction, is repaired or changes hands, until its income is steady enough for a permanent loan.",
+    "repay": "Property income covers interest, and often some principal, during the term. A refinance or a sale repays the balance once the property is stabilized.",
+    "terms": [
+      "Term of a few years, sometimes with extension options tied to performance tests",
+      "Interest-only at first, then payments on a long amortization",
+      "Floating rate is common on bridge loans",
+      "A [[mini-perm|mini-perm]] often follows the bank's own construction loan"
+    ],
+    "size": [
+      "Loan to value on as-is value at closing and on as-stabilized value for the exit",
+      "Test today's income against interest, and stabilized income against a full amortizing payment",
+      "Size the exit: the permanent loan that stabilized income would support at a stressed rate",
+      "Fund leasing costs and repairs inside the budget or from the borrower"
+    ],
+    "ratios": [
+      "In-place and stabilized debt service coverage",
+      "Loan to as-is and as-stabilized value",
+      "Debt yield at exit",
+      "Share leased today and the pace of new leasing",
+      "Guarantor liquidity"
+    ],
+    "docs": [
+      "Current rent roll and list of leases under negotiation",
+      "Business plan and budget for repairs and leasing",
+      "Appraisal with as-is and as-stabilized values",
+      "Operating statements to date",
+      "Environmental screen, title, survey, flood determination",
+      "Guarantor financials"
+    ],
+    "risks": [
+      "Lease-up takes longer than the loan term",
+      "Stabilized rents come in below the plan",
+      "Rates are higher at exit and the permanent loan is smaller than the balance",
+      "Repair costs overrun",
+      "Extensions pile up and the short loan becomes a long one"
+    ],
+    "structure": [
+      "Extension options earned by meeting coverage or occupancy tests",
+      "Reserves for interest, leasing costs and repairs",
+      "Owner guaranty, sometimes stepping down as tests are met",
+      "Cash sweep until stabilization",
+      "Required principal paydown if tests are missed"
+    ],
+    "module": "m16"
+  },
+  {
+    "id": "sba-7a",
+    "name": "SBA 7(a) loan",
+    "family": "Guaranteed loans",
+    "tone": "c",
+    "x": "A bank loan to a small business with part of any loss covered by a federal guaranty",
+    "viz": {
+      "kind": "segbar",
+      "title": "Example: who bears the loss on a $1,000,000 7(a) loan",
+      "cap": "Example. The guaranty is 75% on loans above $150,000, and it pays only if the lender followed the program rules",
+      "fmt": "usd",
+      "totalLabel": "Loan amount",
+      "segs": [
+        {
+          "label": "Guaranteed by the SBA",
+          "v": 750000,
+          "tone": "c"
+        },
+        {
+          "label": "The bank's own risk",
+          "v": 250000,
+          "tone": "d"
+        }
+      ]
+    },
+    "purpose": "Working capital, equipment, real estate, refinancing and business purchases for a small business that cannot get credit on reasonable terms without the guaranty. The bank makes the loan and the SBA guarantees a share of it.",
+    "repay": "Business cash flow repays it, as with any business loan. The guaranty pays the bank part of a loss after default, and only if the bank followed the rules in the [[sop|SOP]].",
+    "terms": [
+      "Maximum loan $5,000,000; guaranty of 85% on loans of $150,000 or less and 75% above",
+      "Maturity up to 10 years for working capital, equipment and acquisitions, and up to 25 years for real estate",
+      "Variable rate capped at Prime plus 3.0% above $350,000, with higher caps on smaller loans",
+      "FY2027 upfront [[guaranty-fee|guaranty fee]] charged on the guaranteed portion, in tiers by loan size",
+      "No lender prepayment fees; an SBA fee applies to early prepayment of loans of 15 years or more"
+    ],
+    "size": [
+      "Total project cost in sources and uses, less the required [[equity-injection|equity injection]]",
+      "Injection of at least 10% for start-ups and changes of ownership; the lender may reduce it for some expansions and owner buyouts",
+      "Coverage of 1.15 on historical or projected business cash flow, and 1:1 on a global basis",
+      "Changes of ownership are tested on historical figures: 1.25 for an initial acquisition",
+      "Total SBA guaranty to one borrower and its affiliates is capped at $3,750,000"
+    ],
+    "ratios": [
+      "Debt service coverage: 1.15 for the business, 1:1 global",
+      "Equity injection as a share of project cost",
+      "Collateral at SBA's adjusted values against the loan amount",
+      "Size test: the industry standard, or tangible net worth of $20 million or less and two-year average net income of $6.5 million or less"
+    ],
+    "docs": [
+      "SBA Form 1919 from each co-borrower",
+      "SBA Form 413, or the lender's equivalent, from 20% owners and guarantors",
+      "Business tax returns, interim statements and a debt schedule",
+      "IRS [[form-4506c|Form 4506-C]] to verify tax transcripts before the first disbursement",
+      "Projections with written assumptions where repayment relies on them",
+      "Purchase agreement, and a quality of earnings report at a price of $3 million or more"
+    ],
+    "risks": [
+      "The guaranty is reduced or denied because the lender missed a rule",
+      "An ineligible owner: since March 1, 2026 every owner must be a US citizen or national living in the US",
+      "The injection is not truly the buyer's own cash",
+      "Projections drive the approval and prove too hopeful",
+      "A collateral shortfall is allowed, so recovery after default can be small"
+    ],
+    "structure": [
+      "Unlimited personal guaranty from every owner of 20% or more",
+      "All available business fixed assets taken; on a shortfall, available equity in personal real estate",
+      "Seller debt counted as injection stays on full [[standby-debt|standby]] for the life of the loan",
+      "The lender names the [[credit-elsewhere|credit elsewhere]] reason in the credit memo",
+      "Loan closed to the terms of the SBA authorization, with every condition documented"
+    ],
+    "module": "m19"
+  },
+  {
+    "id": "sba-7a-small",
+    "name": "SBA 7(a) Small loan",
+    "family": "Guaranteed loans",
+    "tone": "c",
+    "x": "The 7(a) loan for $350,000 or less, with lighter credit rules",
+    "viz": {
+      "kind": "compare",
+      "title": "Three ways into the 7(a) program",
+      "cap": "Rules under SOP 50 10 8.1, in effect since October 1, 2026",
+      "cols": [
+        {
+          "h": "Standard 7(a)",
+          "x": "Up to $5,000,000",
+          "tone": "c",
+          "items": [
+            "Guaranty 85% at $150,000 or less, 75% above",
+            "Coverage 1.15 business, 1:1 global",
+            "Must be fully secured by available assets",
+            "Form 1050 at first disbursement"
+          ]
+        },
+        {
+          "h": "7(a) Small",
+          "x": "Term loans of $350,000 or less",
+          "tone": "a",
+          "items": [
+            "Same guaranty shares",
+            "Coverage 1.10, historical or projected",
+            "Two months of bank statements reviewed",
+            "No collateral required at $50,000 or less",
+            "Form 1050 not required"
+          ]
+        },
+        {
+          "h": "SBA Express",
+          "x": "Up to $500,000",
+          "tone": "b",
+          "items": [
+            "Guaranty 50%",
+            "Lender uses its own process and forms",
+            "No collateral required at $50,000 or less",
+            "Form 1050 not required"
+          ]
+        }
+      ]
+    },
+    "purpose": "The same uses as any 7(a) loan, for term loans of $350,000 or less. The rules are simpler because the amounts are small.",
+    "repay": "Business cash flow, judged by the lender's own credit analysis. SBA stopped using its SBSS score on March 1, 2026, so there is no minimum score.",
+    "terms": [
+      "Term loans of $350,000 or less",
+      "Guaranty of 85% at $150,000 or less, 75% above",
+      "Variable rate caps over Prime: 6.5% at $50,000 or less, 6.0% up to $250,000, 4.5% up to $350,000",
+      "Same maturities as other 7(a) loans"
+    ],
+    "size": [
+      "Coverage of 1.10 on either a historical or a projected basis, for loans that are not acquisitions",
+      "Changes of ownership use the acquisition coverage levels on historical figures",
+      "Injection of 10% for start-ups and changes of ownership",
+      "Review of two months of bank statements"
+    ],
+    "ratios": [
+      "Debt service coverage of 1.10 for the business",
+      "Global coverage of 1:1 on changes of ownership",
+      "Injection as a share of project cost",
+      "Average balance and overdrafts in the two months of bank statements"
+    ],
+    "docs": [
+      "SBA Form 1919",
+      "SBA Form 413, or an equivalent, for 20% owners and guarantors",
+      "Two months of business bank statements",
+      "Business tax returns and IRS Form 4506-C for transcripts",
+      "Credit reports on each individual guarantor"
+    ],
+    "risks": [
+      "Lighter rules leave fewer checks between a weak borrower and an approval",
+      "Two months of bank statements can miss a seasonal low",
+      "New businesses with no history rely on projections",
+      "A missed program step puts the guaranty at risk"
+    ],
+    "structure": [
+      "Personal guaranties from owners of 20% or more",
+      "No collateral required at $50,000 or less",
+      "Above $50,000, collateral follows the SOP and the lender's own practice",
+      "Citizenship and eligibility certified by the lender, as on any 7(a) loan"
+    ],
+    "module": "m19"
+  },
+  {
+    "id": "sba-express",
+    "name": "SBA Express loan",
+    "family": "Guaranteed loans",
+    "tone": "c",
+    "x": "A faster 7(a) loan or line of up to $500,000 where the bank uses its own process and keeps half the risk",
+    "viz": {
+      "kind": "tiles",
+      "title": "SBA Express in four numbers",
+      "cap": "As of December 2026",
+      "items": [
+        {
+          "v": "$500,000",
+          "label": "Maximum loan",
+          "tone": "c"
+        },
+        {
+          "v": "50%",
+          "label": "SBA guaranty",
+          "note": "Against 75% or 85% on other 7(a) loans",
+          "tone": "d"
+        },
+        {
+          "v": "$50,000",
+          "label": "No collateral required at or below",
+          "tone": "b"
+        },
+        {
+          "v": "$0",
+          "label": "Upfront fee, veteran-owned businesses",
+          "note": "FY2027, veterans and their spouses",
+          "tone": "a"
+        }
+      ]
+    },
+    "purpose": "Smaller term loans and lines of credit made quickly under the lender's own procedures and forms. The price of that speed is a lower guaranty.",
+    "repay": "Business cash flow, judged by the lender's own credit analysis.",
+    "terms": [
+      "Maximum loan $500,000",
+      "SBA guaranty of 50%",
+      "Often used for small revolving lines as well as term loans",
+      "No upfront fee in FY2027 for businesses owned by veterans or their spouses",
+      "Rate caps follow the 7(a) limits by loan size"
+    ],
+    "size": [
+      "The lender's own credit standards for similar loans",
+      "Changes of ownership follow the SOP coverage levels on historical figures",
+      "The guaranteed part counts toward the borrower's $3,750,000 SBA guaranty limit"
+    ],
+    "ratios": [
+      "Debt service coverage under the lender's policy",
+      "Line use and clean-up, for revolving lines",
+      "Guarantor credit and liquidity"
+    ],
+    "docs": [
+      "SBA Form 1919",
+      "The lender's own application and loan documents",
+      "Business and guarantor tax returns, with Form 4506-C",
+      "Personal financial statement for 20% owners and guarantors"
+    ],
+    "risks": [
+      "Half of any loss stays with the bank",
+      "Speed leaves less time to verify",
+      "Revolving lines can go [[evergreen|evergreen]]",
+      "Program rules still apply, and missing one can cost the guaranty"
+    ],
+    "structure": [
+      "Personal guaranties from owners of 20% or more",
+      "No collateral required at $50,000 or less",
+      "Above $50,000, collateral follows the SOP and the lender's practice for similar loans",
+      "Form 1050 is not required",
+      "Eligibility and citizenship rules are the same as for any 7(a) loan"
+    ],
+    "module": "m19"
+  },
+  {
+    "id": "sba-504",
+    "name": "SBA 504 loan",
+    "family": "Guaranteed loans",
+    "tone": "c",
+    "x": "Three layers of money for a building or heavy equipment: a bank loan, an SBA-backed debenture and borrower cash",
+    "viz": {
+      "kind": "stack",
+      "title": "The three layers of a 504 project",
+      "cap": "The borrower's share rises to 15% for a new business or a special-purpose property, and to 20% for both",
+      "scale": true,
+      "fmt": "pct0",
+      "top": "Paid first if the property is sold",
+      "bottom": "Takes the first loss",
+      "layers": [
+        {
+          "h": "Bank loan",
+          "x": "First lien, no guaranty",
+          "v": 0.5,
+          "tone": "b"
+        },
+        {
+          "h": "CDC debenture",
+          "x": "Second lien, backed by the SBA",
+          "v": 0.4,
+          "tone": "c"
+        },
+        {
+          "h": "Borrower cash",
+          "x": "Equity in the project",
+          "v": 0.1,
+          "tone": "a"
+        }
+      ]
+    },
+    "purpose": "Fixed assets only: buying or building owner-occupied real estate and buying long-lived equipment. It does not pay for working capital or inventory.",
+    "repay": "The business's cash flow pays both loans: the bank's first mortgage and the [[cdc|development company]]'s second, each with its own payment.",
+    "terms": [
+      "Usual split: bank 50%, CDC [[debenture|debenture]] 40%, borrower 10%",
+      "Borrower share of 15% for a new business or a special-purpose property, and 20% for both",
+      "Debenture up to $5,000,000, or $5,500,000 per project for small manufacturers and energy projects",
+      "Debenture terms of 10, 20 or 25 years",
+      "The borrower must occupy 51% of an existing building or 60% of new construction"
+    ],
+    "size": [
+      "Total project cost: purchase or construction, equipment, soft costs, contingency",
+      "Apply the three-way split to that cost",
+      "Coverage on business cash flow with both payments included",
+      "The bank's loan to value is low because it lends only half the cost in first position",
+      "Job goal: one job per $95,000 of debenture, or per $150,000 for small manufacturers and energy projects"
+    ],
+    "ratios": [
+      "Debt service coverage on both loans together",
+      "The bank's first-lien loan to value",
+      "Borrower injection as a share of cost",
+      "Global coverage with the owners"
+    ],
+    "docs": [
+      "Purchase agreement, or construction contract and budget",
+      "Business tax returns, interims and projections",
+      "Appraisal and environmental report",
+      "Personal financial statements for owners and guarantors",
+      "The CDC's application package and the SBA authorization for the debenture",
+      "Third-party lender credit memo for projects of $5 million or more"
+    ],
+    "risks": [
+      "The bank usually carries the CDC's share on an interim loan until the debenture funds",
+      "Special-purpose buildings have few buyers",
+      "Construction risk when the project is built from the ground up",
+      "The occupancy rule is broken if the business shrinks or sublets too much",
+      "Ownership rule: every owner must be a US citizen or national living in the US"
+    ],
+    "structure": [
+      "Bank first lien on the project assets; CDC second lien",
+      "Personal guaranties from the principal owners",
+      "Interim loan documented with repayment from the debenture",
+      "Bank's credit analysis shared with the CDC",
+      "Appraisal and environmental report addressed to both lenders"
+    ],
+    "module": "m19"
+  },
+  {
+    "id": "sba-caplines",
+    "name": "SBA CAPLines",
+    "family": "Guaranteed loans",
+    "tone": "c",
+    "x": "The 7(a) program's lines of credit for seasonal swings, contracts and short-term working capital",
+    "viz": {
+      "kind": "cycle",
+      "title": "The short cycle a CAPLine is built to fund",
+      "cap": "Each draw has a named source of repayment: this season's sales or this contract's payment",
+      "center": "One season or one contract",
+      "nodes": [
+        {
+          "h": "Contract or season",
+          "x": "A known need with an end date"
+        },
+        {
+          "h": "Draw",
+          "x": "For labor, materials or inventory"
+        },
+        {
+          "h": "Perform or sell",
+          "x": "Work is done, goods are sold"
+        },
+        {
+          "h": "Invoice",
+          "x": "The customer is billed"
+        },
+        {
+          "h": "Collect and repay",
+          "x": "Payment brings the line down"
+        }
+      ]
+    },
+    "purpose": "Short-term and cyclical working capital under an SBA guaranty: building inventory for a season, performing a specific contract, or carrying receivables.",
+    "repay": "The cash cycle repays each draw. The season's sales are collected, or the contract's customer pays, and the line comes down.",
+    "terms": [
+      "Active under SOP 50 10 8.1",
+      "Maturity up to 10 years",
+      "Revolving, or tied to a single contract or season, depending on the type of CAPLine",
+      "As a 7(a) loan, the $5,000,000 maximum applies"
+    ],
+    "size": [
+      "The cost of the season's build-up or of performing the contract",
+      "A borrowing base of receivables and inventory, for general working capital lines",
+      "Repayment timing matched to when the season or contract pays"
+    ],
+    "ratios": [
+      "Coverage on business cash flow",
+      "Cash conversion cycle in days",
+      "Contract profit margin and billing terms",
+      "Line use across the year"
+    ],
+    "docs": [
+      "SBA Form 1919, and Form 413 or an equivalent",
+      "Contract, purchase orders or seasonal sales history",
+      "Agings and inventory reports",
+      "Monthly cash budget for the season or contract",
+      "Business tax returns and interims"
+    ],
+    "risks": [
+      "The contract runs over cost, or the customer disputes the work",
+      "The season disappoints and inventory is left over",
+      "Draws are used for something other than the stated purpose",
+      "Monitoring duties are heavy, and missing them risks the guaranty"
+    ],
+    "structure": [
+      "Lien on receivables and inventory, with contract proceeds assigned to the lender",
+      "Personal guaranties from owners of 20% or more",
+      "Borrowing base certificates or contract status reports",
+      "Draws tied to documented costs",
+      "Rules differ by type of CAPLine; check the current SOP for the one in use"
+    ],
+    "module": "m19"
+  },
+  {
+    "id": "usda-business-industry",
+    "name": "USDA Business and Industry loan",
+    "family": "Guaranteed loans",
+    "tone": "c",
+    "x": "A federal guaranty on larger loans to businesses in rural areas",
+    "viz": {
+      "kind": "tree",
+      "title": "The USDA Business and Industry guarantee at a glance",
+      "cap": "Fees are those last published for FY2026. New applications are paused from November 20, 2026 until a new lender portal opens in January 2027",
+      "root": {
+        "h": "USDA Business and Industry guarantee",
+        "x": "A lender's loan to a rural business",
+        "tone": "c",
+        "kids": [
+          {
+            "edge": "Where",
+            "h": "Rural area",
+            "x": "Not in a city or town of more than 50,000 people",
+            "tone": "n"
+          },
+          {
+            "edge": "How much",
+            "h": "Up to $25 million per borrower",
+            "tone": "b",
+            "kids": [
+              {
+                "edge": "Under $5 million",
+                "h": "85% guaranteed",
+                "tone": "a"
+              },
+              {
+                "edge": "$5 million or more",
+                "h": "80% guaranteed",
+                "tone": "a"
+              }
+            ]
+          },
+          {
+            "edge": "Cost",
+            "h": "Fees",
+            "x": "3% initial and 0.55% a year",
+            "tone": "n"
+          },
+          {
+            "edge": "Support",
+            "h": "Collateral and guaranties",
+            "x": "Discounted collateral at least equal to the loan; guaranties from 20% owners",
+            "tone": "n"
+          }
+        ]
+      }
+    },
+    "purpose": "Business loans in rural places, including real estate, equipment, working capital and acquisitions. Loans can be larger than the SBA allows.",
+    "repay": "Business cash flow. The lender underwrites with its own [[five-cs|five Cs]] analysis, and USDA guarantees a share of any loss.",
+    "terms": [
+      "Up to $25 million per borrower",
+      "Guarantee of 85% on loans under $5 million and 80% at $5 million or more",
+      "Fees last published for FY2026: 3% initial and 0.55% a year",
+      "Rural means not in a city or town of more than 50,000 people",
+      "New applications paused from November 20, 2026 until a new lender portal opens in January 2027"
+    ],
+    "size": [
+      "Project cost less borrower equity",
+      "Discounted collateral must at least equal the loan",
+      "Coverage under the lender's own policy",
+      "The current rule sets no fixed percentage of tangible balance sheet equity"
+    ],
+    "ratios": [
+      "Debt service coverage",
+      "Discounted collateral against the loan",
+      "Tangible balance sheet equity",
+      "Debt to worth"
+    ],
+    "docs": [
+      "The lender's credit analysis covering the five Cs",
+      "Business financial statements and projections",
+      "Appraisals of the collateral",
+      "Environmental review",
+      "Guaranties from owners of 20% or more"
+    ],
+    "risks": [
+      "Thin rural markets: few buyers for collateral and few replacement customers",
+      "Large single-purpose plants",
+      "Program pauses and rule changes delay closings",
+      "Some project types are ineligible or paused, such as wind and solar"
+    ],
+    "structure": [
+      "Guaranties from owners of 20% or more",
+      "Collateral discounted to cover the full loan",
+      "Covenants and reporting set by the lender",
+      "Project type checked against USDA's ineligible and paused lists before work begins"
+    ],
+    "module": "m19"
+  },
+  {
+    "id": "fsa-guaranteed",
+    "name": "Farm Service Agency guaranteed loan",
+    "family": "Guaranteed loans",
+    "tone": "c",
+    "x": "A federal guaranty that lets a bank lend to a family farm it could not otherwise approve",
+    "viz": {
+      "kind": "tiles",
+      "title": "Farm Service Agency guarantees in three numbers",
+      "cap": "As of December 2026",
+      "items": [
+        {
+          "v": "$2,558,000",
+          "label": "Loan limit for FY2027",
+          "note": "Ownership, operating and conservation loans, alone or combined",
+          "tone": "c"
+        },
+        {
+          "v": "90%",
+          "label": "Usual maximum guarantee",
+          "tone": "a"
+        },
+        {
+          "v": "95%",
+          "label": "Guarantee in special cases",
+          "note": "Beginning farmers, down payment program loans, refinancing an FSA direct loan",
+          "tone": "b"
+        }
+      ]
+    },
+    "purpose": "Farm ownership loans for land and buildings, operating loans for the year's inputs and equipment, and conservation loans. They serve family farms that cannot get credit without the [[fsa|guarantee]].",
+    "repay": "Farm income: crop and livestock sales less operating costs and family living. The guarantee covers most of the bank's loss if that fails.",
+    "terms": [
+      "FY2027 limit of $2,558,000 for guaranteed ownership, operating and conservation loans, alone or combined",
+      "Guarantee up to 90%",
+      "Up to 95% for beginning farmers, down payment program loans and refinancing an FSA direct loan",
+      "Borrower must operate a family farm and be unable to get credit without the guarantee",
+      "US citizen or legal resident alien, with acceptable credit and no delinquent federal debt"
+    ],
+    "size": [
+      "Operating: the year's cash budget for inputs, less what the farm funds itself",
+      "Ownership: price or appraised value at the lender's advance",
+      "Total guaranteed debt kept within the program limit",
+      "Repayment tested on a projected farm budget with realistic yields and prices"
+    ],
+    "ratios": [
+      "Coverage of term debt from the farm budget",
+      "Working capital at the start of the season",
+      "Debt to assets on a market-value balance sheet",
+      "Collateral coverage"
+    ],
+    "docs": [
+      "Three years of [[schedule-f|Schedule F]] with the full Form 1040",
+      "Farm balance sheet at market value, dated near year end",
+      "Projected cash flow budget for the coming year",
+      "Crop insurance and production records",
+      "FSA guarantee application completed by the lender",
+      "Appraisal for real estate"
+    ],
+    "risks": [
+      "Prices or yields fall below the budget",
+      "Carryover debt from a bad year stacks on next year's line",
+      "Land values and rents move with crop prices",
+      "Off-farm income the family relies on stops",
+      "The guarantee is at risk if the lender does not follow program rules"
+    ],
+    "structure": [
+      "First lien on crops, livestock and equipment for operating loans; a mortgage for ownership loans",
+      "Assignment of crop insurance and government payments",
+      "Yearly renewal analysis with an updated balance sheet",
+      "Since October 1, 2026, Preferred lenders certify creditworthiness, feasibility and collateral themselves"
+    ],
+    "module": "m19"
+  },
+  {
+    "id": "home-equity-loan",
+    "name": "Home equity loan",
+    "family": "Consumer loans",
+    "tone": "d",
+    "x": "A fixed second mortgage on a home, sized by the equity left above the first mortgage",
+    "viz": {
+      "kind": "stack",
+      "title": "Example: who has a claim on a $400,000 home",
+      "cap": "Example. First mortgage plus the new loan is $300,000, so combined loan to value is 75%",
+      "scale": true,
+      "share": true,
+      "fmt": "usd",
+      "top": "Lost first if the value falls",
+      "bottom": "Paid first in a sale",
+      "layers": [
+        {
+          "h": "Owner's equity",
+          "x": "What is left for the homeowner",
+          "v": 100000,
+          "tone": "a"
+        },
+        {
+          "h": "Home equity loan",
+          "x": "Second lien",
+          "v": 60000,
+          "tone": "c"
+        },
+        {
+          "h": "First mortgage",
+          "x": "First lien, often at another lender",
+          "v": 240000,
+          "tone": "d"
+        }
+      ]
+    },
+    "purpose": "A one-time personal need paid for by borrowing against a home, such as a renovation, tuition or paying off other debt. It is a consumer loan, so consumer protection rules apply.",
+    "repay": "The homeowner's income makes the monthly payment. The house is the fallback, behind the first mortgage.",
+    "terms": [
+      "Closed-end: one advance, fixed payments, fixed term",
+      "Fixed rate is common",
+      "Second lien behind the first mortgage in most cases",
+      "Consumer disclosures apply under the [[tila|Truth in Lending Act]]"
+    ],
+    "size": [
+      "[[cltv|Combined loan to value]]: first mortgage balance plus the new loan, divided by the home's value",
+      "Maximum combined loan to value set by bank policy",
+      "[[dti|Debt to income]] with the new payment included",
+      "Value from an appraisal, or from an evaluation at or under the $400,000 residential threshold"
+    ],
+    "ratios": [
+      "Combined loan to value",
+      "Debt to income",
+      "[[credit-score|Credit score]] and payment history",
+      "Income left after all payments, at some lenders"
+    ],
+    "docs": [
+      "Application",
+      "Pay stubs and W-2s, or tax returns for the self-employed",
+      "[[credit-report|Credit report]]",
+      "First mortgage statement showing balance and payment",
+      "Home valuation",
+      "Title search, flood determination and homeowner's insurance"
+    ],
+    "risks": [
+      "The home's value falls and the second lien is left with no equity",
+      "Income drops, and a household has no business to restructure",
+      "The first mortgage lender forecloses and the second lien is wiped out",
+      "The money really went into a business, which changes the rules that apply",
+      "Disclosure errors carry legal penalties"
+    ],
+    "structure": [
+      "Recorded deed of trust or mortgage in second position",
+      "Policy cap on combined loan to value",
+      "Flood insurance if the home is in a [[flood-zone|special flood hazard area]]",
+      "Homeowner's insurance naming the bank",
+      "Income and debts verified under the [[ability-to-repay|ability to repay]] rule"
+    ],
+    "module": "m20"
+  },
+  {
+    "id": "home-equity-line",
+    "name": "Home equity line of credit",
+    "family": "Consumer loans",
+    "tone": "d",
+    "x": "A revolving line secured by a home, drawn as needed for a set period and then repaid",
+    "viz": {
+      "kind": "timeline",
+      "title": "The two periods of a home equity line",
+      "cap": "The payment jumps at the end of the draw period. Underwrite to that later payment, not the first one",
+      "items": [
+        {
+          "when": "Opening",
+          "h": "Limit set",
+          "x": "From combined loan to value, income and credit",
+          "tone": "n"
+        },
+        {
+          "when": "Draw period",
+          "h": "Borrow, repay, borrow again",
+          "x": "Variable rate; low or interest-only minimum payments at many banks",
+          "tone": "b"
+        },
+        {
+          "when": "End of draw",
+          "h": "Line closes to new draws",
+          "x": "The balance on that day becomes a loan to repay",
+          "tone": "c"
+        },
+        {
+          "when": "Repayment period",
+          "h": "Principal and interest",
+          "x": "A higher payment on the same balance",
+          "tone": "d"
+        },
+        {
+          "when": "Payoff",
+          "h": "Lien released",
+          "tone": "a"
+        }
+      ]
+    },
+    "purpose": "Ongoing or uncertain personal needs, such as a renovation paid in stages or a reserve for emergencies. The borrower draws, repays and draws again during the draw period.",
+    "repay": "Household income. Payments are often interest-only during the draw period, then rise when principal repayment begins.",
+    "terms": [
+      "Open-end: a limit, a draw period, then a repayment period",
+      "Variable rate tied to an index such as Prime",
+      "Interest-only or low minimum payments while drawing, at many banks",
+      "Usually a second lien; a first lien if there is no other mortgage"
+    ],
+    "size": [
+      "[[cltv|Combined loan to value]] using the full line limit, not today's balance",
+      "Debt to income using a payment on the full limit",
+      "Value by appraisal, or by evaluation at or under the $400,000 residential threshold"
+    ],
+    "ratios": [
+      "Combined loan to value at the full limit",
+      "Debt to income at a fully drawn, amortizing payment",
+      "Credit score",
+      "Line use over time, once open"
+    ],
+    "docs": [
+      "Application and income verification",
+      "Credit report",
+      "First mortgage statement",
+      "Home valuation",
+      "Title search, flood determination, insurance"
+    ],
+    "risks": [
+      "Payment shock when the draw period ends",
+      "Rates rise on a variable line",
+      "Home values fall after the line is fully drawn",
+      "Borrowers draw most when their finances are weakest",
+      "A business owner uses the line to fund the business"
+    ],
+    "structure": [
+      "Recorded lien on the home",
+      "Agreement lets the bank suspend or reduce the line in stated circumstances",
+      "Underwriting to the full limit and the repayment-period payment",
+      "Flood and hazard insurance",
+      "Periodic check of credit and value on larger lines"
+    ],
+    "module": "m20"
+  },
+  {
+    "id": "residential-mortgage",
+    "name": "Residential mortgage",
+    "family": "Consumer loans",
+    "tone": "d",
+    "x": "A long loan to buy or refinance a home, underwritten by rule from income, credit and value",
+    "viz": {
+      "kind": "formula",
+      "title": "Example: debt to income",
+      "cap": "Example. The limit a lender accepts depends on the loan program and its own policy",
+      "parts": [
+        {
+          "h": "Monthly debt payments",
+          "x": "Housing payment, car loans, cards, student loans",
+          "v": 2800,
+          "fmt": "usd",
+          "tone": "d"
+        },
+        {
+          "h": "Gross monthly income",
+          "x": "Before taxes, verified",
+          "v": 8000,
+          "fmt": "usd",
+          "op": "÷",
+          "tone": "a"
+        }
+      ],
+      "result": {
+        "h": "Debt to income",
+        "x": "Share of income already promised to lenders",
+        "v": 0.35,
+        "fmt": "pct0"
+      }
+    },
+    "purpose": "Buying or refinancing a house the borrower lives in. It is covered briefly here, because most are underwritten to standard investor rules and not by commercial judgment.",
+    "repay": "Wages or other steady household income pay the loan each month over many years.",
+    "terms": [
+      "Long amortization, fully paid at maturity",
+      "Fixed or adjustable rate",
+      "First lien on the home",
+      "No supervisory loan to value limit on owner-occupied 1 to 4 family homes, but credit enhancement such as mortgage insurance is needed at 90% or more"
+    ],
+    "size": [
+      "Loan to value on the lower of price or appraised value",
+      "[[dti|Debt to income]]: all monthly debt payments over gross monthly income",
+      "Self-employed income worked out from tax returns, for example on Fannie Mae Form 1084",
+      "Cash for the down payment and reserves verified from statements"
+    ],
+    "ratios": [
+      "Debt to income",
+      "Loan to value",
+      "Credit score",
+      "Months of reserves after closing"
+    ],
+    "docs": [
+      "Application",
+      "Pay stubs, W-2s and tax returns",
+      "Bank and brokerage statements",
+      "Credit report",
+      "Appraisal, required above the $400,000 residential threshold",
+      "Title, flood determination and insurance"
+    ],
+    "risks": [
+      "Job loss, illness or divorce",
+      "Income that was not stable or likely to continue",
+      "Value falls below the balance",
+      "Disclosure and fair lending errors",
+      "Self-employed income overstated by ignoring the business's own debts"
+    ],
+    "structure": [
+      "First lien with title insurance",
+      "Escrow for taxes and insurance on many loans",
+      "Mortgage insurance at high loan to value",
+      "[[ability-to-repay|Ability to repay]] documented",
+      "Copy of the appraisal given to the applicant, as [[regulation-b|Regulation B]] requires for first-lien dwelling loans"
+    ],
+    "module": "m20"
+  },
+  {
+    "id": "auto-and-consumer",
+    "name": "Auto and other consumer loans",
+    "family": "Consumer loans",
+    "tone": "d",
+    "x": "Fixed-payment loans to people for cars, boats and other personal purchases, usually secured by the item",
+    "viz": {
+      "kind": "line",
+      "title": "Example: loan balance against the car's value",
+      "cap": "Example: $30,000 borrowed for six years at 8% on a $32,000 car that loses 20% of its value in year one and 15% a year after",
+      "fmt": "usd",
+      "xname": "Time",
+      "x": [
+        "Start",
+        "Year 1",
+        "Year 2",
+        "Year 3",
+        "Year 4",
+        "Year 5",
+        "Year 6"
+      ],
+      "series": [
+        {
+          "name": "Loan balance",
+          "tone": "a",
+          "vals": [
+            30000,
+            25941,
+            21546,
+            16786,
+            11630,
+            6047,
+            0
+          ]
+        },
+        {
+          "name": "Car value",
+          "tone": "b",
+          "vals": [
+            32000,
+            25600,
+            21760,
+            18496,
+            15722,
+            13363,
+            11359
+          ]
+        }
+      ]
+    },
+    "purpose": "Buying a car, truck, boat, recreational vehicle or other personal item, or borrowing against savings or a certificate of deposit.",
+    "repay": "Monthly payments from household income. The item can be repossessed and sold, but early in the loan it often sells for less than is owed.",
+    "terms": [
+      "Fixed rate and level monthly payments",
+      "Term set by the age and type of the collateral",
+      "Lien noted on the certificate of title",
+      "Rate tiers by credit score are common"
+    ],
+    "size": [
+      "Purchase price or guide value, times the policy advance",
+      "Debt to income with the new payment",
+      "Shorter terms and lower advances for older vehicles",
+      "Loans secured by a deposit are sized to the deposit"
+    ],
+    "ratios": [
+      "Debt to income",
+      "Credit score",
+      "Loan to value against a published price guide",
+      "Payment as a share of monthly income"
+    ],
+    "docs": [
+      "Application",
+      "Proof of income: pay stubs or tax returns",
+      "Credit report",
+      "Purchase order or bill of sale",
+      "Title application showing the bank's lien",
+      "Proof of insurance"
+    ],
+    "risks": [
+      "The collateral loses value faster than the loan pays down",
+      "Long terms leave the borrower owing more than the car is worth",
+      "Income is interrupted",
+      "The lien is never recorded on the title",
+      "Loans bought through dealers the bank does not watch closely"
+    ],
+    "structure": [
+      "Lien on the title, or control of the pledged deposit",
+      "Down payment",
+      "Insurance with the bank as loss payee",
+      "Term limits by collateral age",
+      "Automatic payment from a deposit account, where offered"
+    ],
+    "module": "m20"
+  },
+  {
+    "id": "unsecured-personal",
+    "name": "Unsecured personal loan",
+    "family": "Consumer loans",
+    "tone": "d",
+    "x": "A loan to a person with no collateral, resting only on income and credit history",
+    "viz": {
+      "kind": "compare",
+      "title": "What stands behind a consumer loan",
+      "cols": [
+        {
+          "h": "Secured loan",
+          "x": "A car, boat, deposit or home is pledged",
+          "tone": "a",
+          "items": [
+            "Two ways out: income, then collateral",
+            "Lower rate",
+            "Larger amounts and longer terms",
+            "The lien has to be perfected"
+          ]
+        },
+        {
+          "h": "Unsecured loan",
+          "x": "Nothing is pledged",
+          "tone": "d",
+          "items": [
+            "One way out: income",
+            "Higher rate, to pay for higher loss",
+            "Smaller amounts and shorter terms",
+            "The decision rests on credit history"
+          ]
+        }
+      ]
+    },
+    "purpose": "Smaller personal needs: consolidating card debt, a medical bill, a one-time expense. It may be a fixed loan or a small revolving line.",
+    "repay": "Household income only. If payments stop, the bank has no asset to take and must rely on collection.",
+    "terms": [
+      "Short term",
+      "Smaller amounts than secured loans",
+      "Higher rate than secured credit",
+      "Fixed payments, or a revolving limit with a minimum payment"
+    ],
+    "size": [
+      "Policy limits by credit score and income",
+      "Debt to income with the new payment",
+      "Total unsecured debt already owed, from the credit report",
+      "Larger loans to wealthy individuals are sized to verified liquidity and net worth"
+    ],
+    "ratios": [
+      "Credit score",
+      "Debt to income",
+      "Revolving credit in use against limits",
+      "Liquid assets against total unsecured debt"
+    ],
+    "docs": [
+      "Application",
+      "Proof of income",
+      "Credit report",
+      "Personal financial statement and bank statements on larger requests"
+    ],
+    "risks": [
+      "Nothing to recover if the borrower defaults",
+      "Unsecured debts are paid last in a bankruptcy",
+      "The borrower takes on more debt elsewhere after closing",
+      "The stated purpose was personal but the money went into a business"
+    ],
+    "structure": [
+      "Tight limits on amount and term",
+      "Pricing that reflects expected loss",
+      "Co-signer on weaker requests",
+      "Automatic payment",
+      "[[adverse-action|Adverse action notice]] with specific reasons when the request is declined"
+    ],
+    "module": "m20"
+  },
+  {
+    "id": "agricultural-operating-line",
+    "name": "Agricultural operating line",
+    "family": "Specialty loans",
+    "tone": "n",
+    "x": "A one-season line that pays to plant and grow a crop and is repaid when the crop is sold",
+    "viz": {
+      "kind": "timeline",
+      "title": "One crop year on an operating line",
+      "cap": "The line should reach zero after the crop is sold. Whatever is left is carryover debt",
+      "items": [
+        {
+          "when": "Winter",
+          "h": "Budget and approval",
+          "x": "Last year's results are in; this year's plan and line are set",
+          "tone": "n"
+        },
+        {
+          "when": "Spring",
+          "h": "Planting draws",
+          "x": "Seed, fertilizer, fuel and land rent",
+          "tone": "b"
+        },
+        {
+          "when": "Summer",
+          "h": "Growing season",
+          "x": "More draws for labor and chemicals; crop insurance in force",
+          "tone": "b"
+        },
+        {
+          "when": "Fall",
+          "h": "Harvest",
+          "x": "Balance peaks; the crop goes to storage or sale",
+          "tone": "c"
+        },
+        {
+          "when": "After harvest",
+          "h": "Sale and payoff",
+          "x": "Proceeds pay the line down",
+          "tone": "a"
+        },
+        {
+          "when": "Year end",
+          "h": "Review",
+          "x": "Any balance left needs a plan before a new line is set",
+          "tone": "d"
+        }
+      ]
+    },
+    "purpose": "The year's inputs: seed, fertilizer, chemicals, fuel, labor, land rent and feed. The line follows the crop or livestock cycle and should return to zero once a year.",
+    "repay": "Sale of the crop or livestock the line paid to produce. [[crop-insurance|Crop insurance]] and government payments are the fallback when yield or price fails.",
+    "terms": [
+      "One year or one season, renewed after harvest results are in",
+      "Interest-only, with principal due as the crop is sold",
+      "Floating rate is common",
+      "A Farm Service Agency guarantee is available for family farms that qualify"
+    ],
+    "size": [
+      "A cash budget for the season: input costs by month against expected sales",
+      "Expected income from realistic yields and prices, checked against the farm's own history",
+      "Less what the farm pays from its own working capital",
+      "Insured revenue as the floor"
+    ],
+    "ratios": [
+      "Working capital at the start of the season",
+      "Projected coverage of term debt after the line is repaid",
+      "Debt to assets on a market-value balance sheet",
+      "Operating expense as a share of gross farm income",
+      "Carryover debt from earlier years"
+    ],
+    "docs": [
+      "Three years of [[schedule-f|Schedule F]] with the full Form 1040",
+      "Year-end farm balance sheet at market value, with crop and input inventories",
+      "Projected cash flow for the season",
+      "Crop insurance policy and production history",
+      "Leases for rented ground",
+      "Marketing contracts, if any"
+    ],
+    "risks": [
+      "Weather, pests or disease cut the yield",
+      "Prices fall between planting and sale",
+      "Cash-basis returns hide inventory and unpaid bills, so income needs accrual adjustment",
+      "An unpaid balance is carried into next year on top of a new line",
+      "Landlord or input supplier liens ahead of the bank"
+    ],
+    "structure": [
+      "First lien on crops, livestock, inventory and receivables, filed under the UCC",
+      "Assignment of crop insurance and program payments",
+      "Sale proceeds paid jointly to the farmer and the bank",
+      "Draws that follow the budget",
+      "Any carryover moved to a term loan with real collateral and a payment plan"
+    ],
+    "module": "m21"
+  },
+  {
+    "id": "farm-real-estate",
+    "name": "Farm real estate loan",
+    "family": "Specialty loans",
+    "tone": "n",
+    "x": "A long mortgage on farmland, repaid over many years from what the land produces",
+    "viz": {
+      "kind": "flow",
+      "title": "From Schedule F to the cash that pays a land loan",
+      "cap": "Line numbers are from Schedule F for tax year 2025. Use several years, because one good year proves little",
+      "dir": "v",
+      "nodes": [
+        {
+          "h": "Gross farm income",
+          "x": "Schedule F, line 9",
+          "tone": "a"
+        },
+        {
+          "h": "Net farm profit",
+          "x": "Schedule F, line 34, after all farm expenses",
+          "tone": "a"
+        },
+        {
+          "h": "Add back depreciation and interest",
+          "x": "Lines 14, 21a and 21b",
+          "tone": "b"
+        },
+        {
+          "h": "Less family living and income tax",
+          "x": "Cash the household takes out",
+          "tone": "d"
+        },
+        {
+          "h": "Cash available for term debt",
+          "tone": "c"
+        },
+        {
+          "h": "Land and equipment payments",
+          "x": "Principal and interest due in the year",
+          "tone": "d"
+        }
+      ]
+    },
+    "purpose": "Buying farmland, refinancing it, or building permanent improvements such as orchards, irrigation, barns and storage.",
+    "repay": "Net farm income after operating costs and family living, year after year. Land does not wear out, so loans run long, but the farm must carry the payment through bad years as well as good.",
+    "terms": [
+      "Long amortization; yearly or half-yearly payments timed to crop sales are common",
+      "Fixed or adjustable rate",
+      "First mortgage on the land",
+      "Farm Service Agency guarantees of farm ownership loans up to $2,558,000 in FY2027 for family farms that qualify",
+      "SBA 7(a) allows up to 20 years on farm real estate"
+    ],
+    "size": [
+      "Appraised value times a conservative advance; farmland policies are often tighter than the supervisory limits",
+      "Payment tested against average net farm income over several years",
+      "Permanent crops such as orchards need extra time before they bear",
+      "Off-farm income counted only if verified and steady"
+    ],
+    "ratios": [
+      "Term debt coverage from farm and off-farm income",
+      "Loan to value",
+      "Debt to assets on a market-value balance sheet",
+      "Land payment per acre against income per acre"
+    ],
+    "docs": [
+      "Three to five years of Schedule F and Form 1040",
+      "Market-value farm balance sheet",
+      "Appraisal of the land and improvements",
+      "Title commitment and legal description, with a survey where needed",
+      "Water rights, leases and conservation contracts",
+      "Environmental questionnaire or [[phase-i|Phase I]]; ASTM E2247-23 is the recognized standard for forest and rural land"
+    ],
+    "risks": [
+      "Several poor years in a row",
+      "Land values fall when crop prices fall",
+      "Water supply or water rights change",
+      "Trees or vines die or need replanting",
+      "The operator retires or dies with no successor"
+    ],
+    "structure": [
+      "First lien with title insurance",
+      "Payments scheduled after harvest",
+      "Cross-collateral with the operating line and equipment",
+      "Assignment of leases, water rights and program payments",
+      "Life insurance on the operator in some cases"
+    ],
+    "module": "m21"
+  },
+  {
+    "id": "nonprofit",
+    "name": "Nonprofit loan",
+    "family": "Specialty loans",
+    "tone": "n",
+    "x": "A loan to an organization with no owners, repaid from program revenue and gifts",
+    "viz": {
+      "kind": "segbar",
+      "title": "Example: where a nonprofit clinic's revenue comes from",
+      "cap": "Example. Program fees repeat every year. Gifts and grants can stop, and some arrive with restrictions",
+      "fmt": "usd",
+      "totalLabel": "Total revenue",
+      "segs": [
+        {
+          "label": "Program service revenue",
+          "v": 1800000,
+          "tone": "a"
+        },
+        {
+          "label": "Contributions and grants",
+          "v": 900000,
+          "tone": "c"
+        },
+        {
+          "label": "Investment and other income",
+          "v": 100000,
+          "tone": "n"
+        }
+      ]
+    },
+    "purpose": "Buildings, equipment and working capital for a clinic, school, church, charity or association. Lines often bridge the wait for grants and pledges to arrive.",
+    "repay": "Operating surplus: revenue less expenses, before depreciation. Program fees are steadier than gifts, and money restricted by donors cannot pay debt.",
+    "terms": [
+      "Term loans and mortgages much like those for a business",
+      "Lines of credit timed to grant and pledge collections",
+      "No owners, so usually no personal guaranties",
+      "Nonprofits are not eligible for SBA 7(a) or 504 loans"
+    ],
+    "size": [
+      "Recurring surplus plus depreciation and interest, against the new payment",
+      "Count only net assets without donor restrictions",
+      "Pledges discounted for timing and for donors who do not pay",
+      "Real estate at loan to value, with care for single-purpose buildings"
+    ],
+    "ratios": [
+      "Debt service coverage on operating results",
+      "Days of cash on hand",
+      "Contributions against program service revenue as shares of the total",
+      "Net assets without donor restrictions against debt",
+      "Reliance on the largest funder"
+    ],
+    "docs": [
+      "Three years of [[form-990|Form 990]]",
+      "Audited financial statements with notes on restrictions",
+      "Current budget and year-to-date results",
+      "Board resolution approving the loan",
+      "List of pledges and grants with dates and conditions",
+      "Appraisal and the usual real estate reports, for a mortgage"
+    ],
+    "risks": [
+      "A major grant or donor is lost",
+      "Restricted funds are counted as if they were free cash",
+      "Capital campaign pledges come in late or not at all",
+      "Board and management turnover",
+      "Foreclosing on a church or a clinic is hard in practice"
+    ],
+    "structure": [
+      "Lien on real estate, or on receivables and pledges",
+      "Covenants on liquidity and coverage",
+      "Deposit accounts kept at the bank",
+      "Annual audit required",
+      "Board resolution and proof of authority to borrow"
+    ],
+    "module": "m21"
+  },
+  {
+    "id": "medical-and-professional-practice",
+    "name": "Medical and professional practice loan",
+    "family": "Specialty loans",
+    "tone": "n",
+    "x": "Loans to doctors, dentists and other licensed professionals, repaid from fees a few people earn",
+    "viz": {
+      "kind": "flow",
+      "title": "From a patient visit to a loan payment",
+      "cap": "Underwrite from collections, not billed charges, and decide what the providers must be paid before debt",
+      "nodes": [
+        {
+          "h": "Visits and procedures",
+          "x": "The work providers do",
+          "tone": "n"
+        },
+        {
+          "h": "Billed charges",
+          "x": "List prices, never fully paid",
+          "tone": "n"
+        },
+        {
+          "h": "Collections",
+          "x": "What insurers and patients actually pay",
+          "tone": "a"
+        },
+        {
+          "h": "Overhead",
+          "x": "Staff, rent, supplies, lab fees",
+          "tone": "d"
+        },
+        {
+          "h": "Provider pay",
+          "x": "What the owners take home",
+          "tone": "c"
+        },
+        {
+          "h": "Debt service",
+          "x": "Paid from what is left",
+          "tone": "d"
+        }
+      ]
+    },
+    "purpose": "Starting, buying into or buying a practice, and paying for equipment, an office build-out and working capital. Practices of doctors, dentists, veterinarians, accountants and lawyers share the same shape.",
+    "repay": "Collections from patients, insurers or clients, less overhead and less what the professionals take home. Owner pay is flexible, which helps, but the income leaves if the provider does.",
+    "terms": [
+      "Term loans for equipment, build-out and buy-ins",
+      "A small line for working capital",
+      "A real estate loan when the practice owns its office",
+      "Acquisition loans carry [[goodwill|goodwill]] and little hard collateral"
+    ],
+    "size": [
+      "Collections, not billed charges",
+      "Cash flow before owner pay, less a market salary for each provider",
+      "Equipment and build-out at cost times the policy advance",
+      "For a purchase, price against collections and against cash flow"
+    ],
+    "ratios": [
+      "Debt service coverage after provider pay",
+      "Collections per provider",
+      "Overhead as a share of collections",
+      "Payer mix: share from each insurer, government program and self-pay",
+      "Days in receivables"
+    ],
+    "docs": [
+      "Three years of practice tax returns and current interims",
+      "Production and collection reports by provider",
+      "Receivables aging by payer",
+      "Licenses, and any employment or buy-in agreements",
+      "Personal returns and financial statements of each owner",
+      "Lease for the office"
+    ],
+    "risks": [
+      "A key provider leaves, is disabled or loses a license",
+      "Insurers or government programs cut what they pay",
+      "Patient or client relationships are the real asset and cannot be seized and sold",
+      "A build-out has no resale value",
+      "Owners take out all the profit every year, leaving thin equity"
+    ],
+    "structure": [
+      "Lien on equipment, receivables and other business assets",
+      "Personal guaranties from the professionals",
+      "Life and disability insurance assigned to the bank",
+      "Limits on distributions if coverage falls",
+      "Non-compete from a selling professional"
+    ],
+    "module": "m21"
+  },
+  {
+    "id": "contractor-line",
+    "name": "Contractor line of credit",
+    "family": "Specialty loans",
+    "tone": "n",
+    "x": "A working capital line for a builder, underwritten from the jobs in progress and not from last year's profit alone",
+    "viz": {
+      "kind": "formula",
+      "title": "Example: is this job underbilled or overbilled",
+      "cap": "Example: costs so far of $450,000 against $750,000 expected in total make the job 60% complete. A negative answer would be an overbilling",
+      "parts": [
+        {
+          "h": "Revenue earned",
+          "x": "60% of a $1,000,000 contract",
+          "v": 600000,
+          "fmt": "usd",
+          "tone": "a"
+        },
+        {
+          "h": "Billed to date",
+          "x": "Invoices sent to the project owner",
+          "v": 520000,
+          "fmt": "usd",
+          "op": "-",
+          "tone": "b"
+        }
+      ],
+      "result": {
+        "h": "Underbilling",
+        "x": "Work done but not yet billed",
+        "v": 80000,
+        "fmt": "usd"
+      }
+    },
+    "purpose": "Paying labor, materials and subcontractors between the day work is done and the day the project owner pays, including the share held back as [[retainage|retainage]].",
+    "repay": "Progress billings collected on jobs. Each job is its own small business, so one bad job can use up the profit of many good ones.",
+    "terms": [
+      "One-year revolving line, interest-only",
+      "Sometimes governed by a borrowing base of eligible billed receivables",
+      "Retainage receivable is often excluded or advanced at a low rate",
+      "The [[surety-bond|bonding company]] has requirements of its own beside the bank's"
+    ],
+    "size": [
+      "Peak cash need from a month-by-month job cash flow",
+      "Billed receivables less retainage and disputed amounts",
+      "Underbillings examined closely before any credit is given for them",
+      "Compare the line to working capital and to backlog"
+    ],
+    "ratios": [
+      "Working capital, alone and against backlog",
+      "Underbillings and overbillings from the [[wip-schedule|work in progress schedule]]",
+      "Gross profit by job: estimate against actual",
+      "Debt to worth",
+      "Backlog in months of revenue"
+    ],
+    "docs": [
+      "Work in progress schedule, at year end and current",
+      "Completed jobs schedule",
+      "Reviewed or audited statements on the percentage of completion method",
+      "Receivables aging showing retainage separately",
+      "Backlog report and major contracts",
+      "Surety letter with bonding limits"
+    ],
+    "risks": [
+      "A fixed-price job runs over cost",
+      "Underbillings that are really losses not yet admitted",
+      "Overbillings spent on other jobs",
+      "A project owner or general contractor does not pay",
+      "The surety pays claims and asserts rights to bonded job receivables",
+      "Rapid growth into bigger or unfamiliar work"
+    ],
+    "structure": [
+      "Lien on receivables, equipment and other business assets",
+      "Regular work in progress schedules and agings",
+      "Covenants on working capital, net worth and leverage",
+      "Owner guaranties",
+      "A clear understanding with the surety on who has a claim to what"
+    ],
+    "module": "m21"
+  },
+  {
+    "id": "franchise",
+    "name": "Franchise loan",
+    "family": "Specialty loans",
+    "tone": "n",
+    "x": "A loan to open or buy a branded outlet, where the franchisor's rules shape revenue, costs and term",
+    "viz": {
+      "kind": "waterfall",
+      "title": "Example: one franchise unit for one year",
+      "cap": "Example: a restaurant with royalty and advertising fees of 8% of sales. The brand is paid before the bank",
+      "fmt": "usd",
+      "items": [
+        {
+          "label": "Sales",
+          "v": 1500000,
+          "kind": "start"
+        },
+        {
+          "label": "Food, labor and supplies",
+          "v": 930000,
+          "kind": "sub"
+        },
+        {
+          "label": "Royalty and ad fund",
+          "v": 120000,
+          "kind": "sub"
+        },
+        {
+          "label": "Rent and other costs",
+          "v": 270000,
+          "kind": "sub"
+        },
+        {
+          "label": "Unit cash flow",
+          "v": 180000,
+          "kind": "total"
+        },
+        {
+          "label": "Loan payments",
+          "v": 120000,
+          "kind": "sub"
+        },
+        {
+          "label": "Left over",
+          "v": 60000,
+          "kind": "total"
+        }
+      ]
+    },
+    "purpose": "Opening a new franchise unit, buying existing ones, remodeling to brand standards or adding locations. The brand brings a tested model and takes a share of sales for it.",
+    "repay": "Unit-level cash flow after royalties, advertising fees and rent. For an operator with several units, the strong stores carry the weak ones.",
+    "terms": [
+      "Term loans for build-out, equipment and purchase price",
+      "Loan term kept inside the remaining franchise and lease terms",
+      "Often an SBA 7(a) loan for new or small operators",
+      "Real estate, if owned, is financed on its own loan"
+    ],
+    "size": [
+      "Total project cost from the franchisor's disclosure and actual bids",
+      "Borrower cash goes in first",
+      "Sales and margins from the operator's own stores or from comparable units, not the best in the system",
+      "Payment tested after royalties, ad fund and rent"
+    ],
+    "ratios": [
+      "Unit-level cash flow and coverage",
+      "Fixed charge coverage including rent",
+      "Rent as a share of sales",
+      "Debt to EBITDA across all units",
+      "Same-store sales trend"
+    ],
+    "docs": [
+      "Franchise agreement and the [[franchise-disclosure|Franchise Disclosure Document]]",
+      "Sales and profit reports for each unit",
+      "Leases for each location",
+      "Operator's business and personal returns",
+      "Construction budget and equipment list for a new unit",
+      "Projections with a ramp-up period"
+    ],
+    "risks": [
+      "A new unit takes longer to reach planned sales",
+      "The franchisor requires a costly remodel",
+      "The franchise or lease expires before the loan",
+      "The brand loses favor or the franchisor weakens",
+      "Rapid growth on borrowed money across many units",
+      "Build-out and branded equipment have little resale value"
+    ],
+    "structure": [
+      "Lien on unit assets, and an assignment of the franchise agreement where allowed",
+      "Guaranties from the owners and from affiliated operating companies",
+      "Landlord consent or waiver",
+      "Franchisor acknowledgment of the lender's rights",
+      "Covenants tested on the whole operator, with unit reports"
+    ],
+    "module": "m21"
+  },
+  {
+    "id": "real-estate-investor-portfolio",
+    "name": "Real estate investor portfolio",
+    "family": "Specialty loans",
+    "tone": "n",
+    "x": "Lending to a person or family who owns many rental properties, judged on the whole portfolio at once",
+    "viz": {
+      "kind": "bars",
+      "title": "Example: yearly cash flow after debt service, by property",
+      "cap": "Example: five properties bring in $30,000 in total, but one loses money every year and the others must carry it",
+      "fmt": "usd",
+      "multi": true,
+      "items": [
+        {
+          "label": "Fourplex",
+          "v": 14000,
+          "tone": "a"
+        },
+        {
+          "label": "Duplex",
+          "v": 9000,
+          "tone": "a"
+        },
+        {
+          "label": "Small retail building",
+          "v": 6500,
+          "tone": "a"
+        },
+        {
+          "label": "Rental house 1",
+          "v": 4000,
+          "tone": "a"
+        },
+        {
+          "label": "Rental house 2",
+          "v": -3500,
+          "tone": "d"
+        }
+      ]
+    },
+    "purpose": "Buying or refinancing one property for an investor who already owns several, or one loan covering a group of them. The new loan cannot be judged without the other properties and their debts.",
+    "repay": "Net rents from the financed property first, then the surplus from the rest of the portfolio and the owner's other income. One weak property can absorb the cash from several good ones.",
+    "terms": [
+      "Investor real estate terms: long amortization, shorter maturity, balloon",
+      "Several properties may be cross-collateralized on one loan",
+      "Recourse to the individual, and often to the holding entities",
+      "Release prices set if properties may be sold one at a time"
+    ],
+    "size": [
+      "The financed property on its own: loan to value and coverage",
+      "Then the whole [[global-cash-flow|global cash flow]]: every property's net operating income against every property's debt service",
+      "Each entity counted at the owner's share",
+      "Maturities across the portfolio laid out by year"
+    ],
+    "ratios": [
+      "Property-level and global debt service coverage",
+      "Portfolio loan to value",
+      "Liquidity against total debt and against one year of total payments",
+      "[[contingent-liability|Contingent liabilities]] from guaranties of other loans",
+      "Debt maturing in the next few years"
+    ],
+    "docs": [
+      "Schedule of real estate owned with value, debt, lender, payment, maturity and ownership share",
+      "Form 1040 with [[schedule-e|Schedule E]], and entity returns with [[form-8825|Form 8825]] and K-1s",
+      "Rent rolls and operating statements for the larger properties",
+      "Personal financial statement with bank and brokerage statements",
+      "Mortgage statements or notes for other lenders' debt"
+    ],
+    "risks": [
+      "Many balloons come due in the same years",
+      "Values on the owner's schedule are optimistic",
+      "Cash is thin because every dollar of equity is reinvested",
+      "Guaranties given to other banks",
+      "Tax returns show losses from depreciation while cash flow is positive, or the reverse",
+      "A sale under a like-kind exchange leaves no cash to pay down debt"
+    ],
+    "structure": [
+      "Guaranty from the individual, with liquidity and net worth covenants",
+      "Cross-collateral and cross-default among the bank's loans",
+      "Yearly schedule of real estate owned, returns and statements",
+      "Limits on added debt and on guaranties to others",
+      "Entity structure charted, with each borrowing entity's authority documented"
+    ],
+    "module": "m21"
+  },
+  {
+    "id": "loan-participation",
+    "name": "Loan participation",
+    "family": "Specialty loans",
+    "tone": "n",
+    "x": "One loan shared among banks: the lead keeps the customer and the others buy a piece",
+    "viz": {
+      "kind": "graph",
+      "title": "Who deals with whom in a participation",
+      "cap": "The participants have no contract with the borrower. Everything reaches them through the lead bank",
+      "nodes": [
+        {
+          "id": "bor",
+          "h": "Borrower",
+          "x": "Signs loan documents with the lead only",
+          "col": 1,
+          "row": 1,
+          "tone": "a"
+        },
+        {
+          "id": "lead",
+          "h": "Lead bank",
+          "x": "Originates, services and keeps a share",
+          "col": 2,
+          "row": 1,
+          "tone": "b"
+        },
+        {
+          "id": "p1",
+          "h": "Participant bank",
+          "x": "Buys a share and underwrites it independently",
+          "col": 3,
+          "row": 1,
+          "tone": "c"
+        },
+        {
+          "id": "p2",
+          "h": "Second participant",
+          "x": "Same loan, its own credit decision",
+          "col": 3,
+          "row": 2,
+          "tone": "c"
+        }
+      ],
+      "edges": [
+        {
+          "from": "bor",
+          "to": "lead",
+          "label": "pays"
+        },
+        {
+          "from": "lead",
+          "to": "p1",
+          "label": "passes its share"
+        },
+        {
+          "from": "lead",
+          "to": "p2",
+          "label": "passes its share"
+        }
+      ]
+    },
+    "purpose": "Letting a bank make a loan larger than its [[legal-lending-limit|legal lending limit]] or its appetite by selling shares to other banks. It also lets a bank with spare funds buy into loans it did not originate.",
+    "repay": "The borrower pays the lead bank as on any loan. The lead passes each [[participation|participant]] its share of principal and interest, and its share of any loss.",
+    "terms": [
+      "The underlying loan can be of any type",
+      "Each participant owns a stated percentage",
+      "The lead services the loan and usually keeps a fee or a slice of the rate",
+      "Terms between the banks sit in a participation agreement, not in the borrower's loan documents"
+    ],
+    "size": [
+      "The lead holds what fits its lending limit: for national banks, 15% of capital and surplus, plus 10% more if fully secured by readily marketable collateral",
+      "The rest is sold in pieces",
+      "A buyer sizes its share to its own limits and concentrations"
+    ],
+    "ratios": [
+      "Every ratio the underlying loan type calls for, worked out by the buyer itself",
+      "Share of the loan the lead keeps",
+      "The buyer's exposure to the borrower, the industry and the lead bank"
+    ],
+    "docs": [
+      "Participation agreement",
+      "The lead's full credit file: memo, financials, appraisal, loan documents",
+      "The buyer's own credit memo and approval",
+      "Ongoing financials, covenant tests and risk rating changes sent by the lead"
+    ],
+    "risks": [
+      "The buyer relies on the lead's analysis and does no work of its own",
+      "The lead is slow to share bad news",
+      "Banks disagree on what to do in a workout",
+      "The buyer has no direct claim on the borrower",
+      "The lead bank itself fails"
+    ],
+    "structure": [
+      "Independent underwriting by each buyer, to its own policy",
+      "Agreement states who decides on waivers, changes and enforcement",
+      "Right to receive the same information the lead has",
+      "Sale without recourse to the lead, so the buyer truly owns its share of the risk",
+      "Lead keeps a meaningful share of the loan"
+    ],
+    "module": "m21"
+  }
+]

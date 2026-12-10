@@ -1,0 +1,517 @@
+{
+ "id": "m17",
+ "viz": { "kind": "flow", "title": "How a working capital loan is built and watched", "cap": "Each lesson answers the question the one before it raises",
+  "nodes": [
+   { "h": "The cash cycle", "x": "What creates the need to borrow", "tone": "a" },
+   { "h": "The line of credit", "x": "The loan shaped to fund it", "tone": "d" },
+   { "h": "Agings", "x": "How good the receivables and payables are", "tone": "b" },
+   { "h": "Borrowing base", "x": "How much may be owed today", "tone": "b" },
+   { "h": "Monitoring", "x": "Whether the formula still holds", "tone": "c" },
+   { "h": "Level of control", "x": "Cash flow lending or asset-based lending", "tone": "n" }
+  ] },
+ "lessons": [
+  {
+   "id": "m17-l1",
+   "big": "A business pays for materials and labor weeks before its customers pay it. The gap, measured in days, is the cash cycle. A line of credit exists to fund that gap, and growth makes the gap bigger in dollars.",
+   "blocks": [
+    { "t": "p", "x": "Larkfield Packaging buys paper, turns it into boxes, ships the boxes and waits to be paid. Every dollar it earns makes that trip. While the dollar is on its way, it is not in the bank account, and suppliers and employees still have to be paid. This lesson measures the trip. Once you can measure it, you can say how much a company needs to borrow, why, and whether the need will go away." },
+    { "t": "viz", "kind": "cycle", "title": "The cash cycle at Larkfield, September 30, 2026", "center": "69 days", "cap": "Cash leaves at the top and comes back 69 days later, after counting the 36 days of credit suppliers give",
+      "nodes": [
+       { "h": "Cash", "x": "Starts and ends here" },
+       { "h": "Buy materials", "x": "Suppliers wait 36 days to be paid" },
+       { "h": "Inventory", "x": "Paper and boxes sit 56 days" },
+       { "h": "Receivables", "x": "Customers take 49 days to pay" }
+      ] },
+    { "t": "h", "x": "Three counts of days" },
+    { "t": "p", "x": "Each stage has a clock. [[days-inventory|Days inventory]] is how long goods sit before they are sold. [[days-receivable|Days receivable]] is how long customers take to pay. [[days-payable|Days payable]] is how long the company takes to pay its suppliers, which is financing it does not pay interest on. Add the first two and subtract the third to get the [[cash-cycle|cash conversion cycle]]." },
+    { "t": "viz", "kind": "formula", "title": "Larkfield's cash cycle at September 30, 2026", "cap": "Interim figures are annualized: nine months of sales and costs are scaled up to twelve",
+      "parts": [
+       { "h": "Days inventory", "x": "Inventory ÷ cost of goods sold × 365", "v": 56, "fmt": "days", "tone": "c" },
+       { "h": "Days receivable", "x": "Receivables ÷ sales × 365", "v": 49, "fmt": "days", "op": "+", "tone": "b" },
+       { "h": "Days payable", "x": "Payables ÷ cost of goods sold × 365", "v": 36, "fmt": "days", "op": "-", "tone": "a" }
+      ],
+      "result": { "h": "Cash cycle", "x": "Days the company must fund itself", "v": 69, "fmt": "days" } },
+    { "t": "viz", "kind": "line", "title": "Each clock at Larkfield, FY2023 to September 2026", "fmt": "num", "xname": "Days", "cap": "Inventory and receivables each slowed by five or six days. Payables barely moved, so the cycle grew from 60 days to 69",
+      "x": ["FY2023", "FY2024", "FY2025", "Sept 2026"],
+      "series": [
+       { "name": "Days inventory", "tone": "a", "vals": [50, 53, 55, 56] },
+       { "name": "Days receivable", "tone": "b", "vals": [44, 46, 47, 49] },
+       { "name": "Days payable", "tone": "c", "vals": [34, 35, 37, 36] },
+       { "name": "Cash cycle", "tone": "d", "vals": [60, 64, 65, 69] }
+      ] },
+    { "t": "p", "x": "Nine days does not sound like much. In dollars it is. On trailing twelve month sales of {{opco.ttm.revenue|usd}}, one day of sales is about $26,000, and one day of cost of goods is about $18,000. Five more days of receivables and six more days of inventory, less two more days of supplier credit, is roughly $200,000 of cash that used to sit in the account." },
+    { "t": "h", "x": "What growth does" },
+    { "t": "p", "x": "Even if the clocks never change, growth raises the need. More sales means more [[accounts-receivable|receivables]] and more [[inventory]] at every moment, and they must be paid for before the new sales are collected. This is why a profitable, growing company can run out of cash. Between FY2023 and FY2025 Larkfield's sales rose from {{opco.fy2023.revenue|usdm}} to {{opco.fy2025.revenue|usdm}}, and the money tied up in the cycle rose with them." },
+    { "t": "viz", "kind": "cols", "title": "Cash tied up in Larkfield's cycle, and the line that helps fund it", "fmt": "usdk", "cap": "The line has more than doubled. Profit was strong every year, so this is growth being financed, not losses",
+      "cats": ["FY2023", "FY2024", "FY2025", "Sept 2026"],
+      "series": [
+       { "name": "Receivables plus inventory less payables", "tone": "a", "vals": [1031961, 1221663, 1451066, 1644435] },
+       { "name": "Line of credit balance", "tone": "b", "vals": [270232, 417956, 504529, 596519] }
+      ] },
+    { "t": "calc", "title": "Size the need", "x": "Larkfield's FY2025 sales and days. Change growth or any clock",
+      "inputs": [
+       { "id": "sales", "label": "Sales", "v": 8900000, "fmt": "usd" },
+       { "id": "cogs", "label": "Cost of goods sold, share of sales", "v": 0.695, "fmt": "pct" },
+       { "id": "ar", "label": "Days receivable", "v": 47, "fmt": "days", "min": 30, "max": 75, "step": 1 },
+       { "id": "inv", "label": "Days inventory", "v": 55, "fmt": "days", "min": 30, "max": 90, "step": 1 },
+       { "id": "ap", "label": "Days payable", "v": 37, "fmt": "days", "min": 20, "max": 60, "step": 1 },
+       { "id": "growth", "label": "Sales growth next year", "v": 0.1, "fmt": "pct0", "min": 0, "max": 0.4, "step": 0.01 }
+      ],
+      "outs": [
+       { "id": "rec", "label": "Receivables", "f": "sales * ar / 365", "fmt": "usd", "expect": 1146027 },
+       { "id": "stock", "label": "Inventory", "f": "sales * cogs * inv / 365", "fmt": "usd", "expect": 932062 },
+       { "id": "pay", "label": "Payables", "f": "sales * cogs * ap / 365", "fmt": "usd", "expect": 627023 },
+       { "id": "need", "label": "Cash tied up in the cycle", "f": "rec + stock - pay", "fmt": "usd", "key": true, "expect": 1451066 },
+       { "label": "Cash cycle", "f": "ar + inv - ap", "fmt": "days", "expect": 65 },
+       { "label": "Extra cash needed for the growth", "f": "need * growth", "fmt": "usd", "expect": 145107 }
+      ] },
+    { "t": "p", "x": "At 10% growth with no change in the clocks, Larkfield needs about $145,000 more. Some comes from profit left in the company. The rest comes from the line. Now add five days to receivables and watch the need jump. Slow collection and growth together are the usual reason a line fills up." },
+    { "t": "h", "x": "What seasons do" },
+    { "t": "p", "x": "Some businesses sell most of their goods in a few months. They build inventory before the season, carry receivables during it, and collect afterward. The need rises and then falls back to nothing. That pattern is what a [[line-of-credit|line of credit]] was invented for: borrow to build, repay from collections." },
+    { "t": "viz", "kind": "line", "title": "Example: a garden supply wholesaler through one year", "fmt": "usdk", "cap": "Inventory peaks first, receivables next, and the line is repaid in full by late summer",
+      "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "series": [
+       { "name": "Inventory", "tone": "a", "vals": [300000, 500000, 700000, 650000, 450000, 300000, 200000, 180000, 180000, 180000, 200000, 240000] },
+       { "name": "Receivables", "tone": "b", "vals": [80000, 100000, 250000, 500000, 600000, 450000, 250000, 120000, 80000, 80000, 80000, 80000] },
+       { "name": "Line balance", "tone": "c", "vals": [100000, 300000, 600000, 750000, 650000, 350000, 100000, 0, 0, 0, 0, 50000] }
+      ] },
+    { "t": "callout", "kind": "key", "h": "Two kinds of need", "x": "A seasonal need rises and falls back to zero within a year, and the business repays it by turning inventory and receivables into cash. A need created by growth or by slower clocks does not fall back. It stays as long as sales stay at the new level, as a permanent layer of [[working-capital|working capital]]. Larkfield's line has risen at every period end since FY2023, which tells you most of it is the second kind. The next lesson shows why that decides how the loan should be structured." },
+    { "t": "steps", "items": [
+      { "h": "Compute the three counts of days for each period", "x": "Use the same formula every year, and annualize interim periods." },
+      { "h": "Find which clock moved", "x": "A longer cycle always has a cause: a slow-paying customer, overbuying, or suppliers tightening terms." },
+      { "h": "Put a dollar figure on it", "x": "One day of sales, or one day of cost of goods, times the days that changed." },
+      { "h": "Separate season from growth", "x": "Ask for month-end balances of receivables, inventory, [[accounts-payable|payables]] and the line for the last 24 months." }
+     ] }
+   ],
+   "terms": ["cash-cycle", "days-inventory", "days-receivable", "days-payable", "accounts-receivable", "inventory", "accounts-payable", "line-of-credit", "working-capital"],
+   "quiz": [
+    { "q": "A distributor has 40 days of inventory, 35 days of receivables and 30 days of payables. Its main supplier cuts terms, so payables fall to 15 days. What is the new cash cycle?", "choices": ["45 days", "30 days", "60 days", "90 days"], "answer": 2, "why": "40 plus 35 less 15 is 60 days. The 45 day answer is the cycle before the supplier changed terms. Losing supplier credit lengthens the cycle just as slow customers do." },
+    { "q": "Sales are $7,300,000 a year. Customers go from paying in 40 days to paying in 50. About how much more cash is tied up in receivables?", "choices": ["$200,000", "$20,000", "$73,000", "$1,000,000"], "answer": 0, "why": "One day of sales is $7,300,000 divided by 365, or $20,000. Ten more days is $200,000. The $20,000 answer is one day, not ten." },
+    { "q": "A company's profit doubled over two years, yet its line of credit balance also doubled and never drops. Which explanation fits best?", "choices": ["The company is secretly losing money", "Growth has raised receivables and inventory faster than profit can fund them", "The bank set the limit too low"], "answer": 1, "why": "Growth ties up cash in the cycle before the new sales are collected. A rising line next to rising profit is the normal picture of a growing company, and it means the need is permanent." },
+    { "q": "Which business has a need that a line of credit can fully repay each year?", "choices": ["A fast-growing software reseller with steady monthly sales", "A manufacturer whose customers have slowed from 30 to 60 days", "A ski shop that buys stock in the fall and sells it by spring"], "answer": 2, "why": "The ski shop's inventory turns back into cash when the season ends. The other two have needs that last as long as sales stay high or customers stay slow." }
+   ],
+   "practice": "Open the case file and compute days receivable, days inventory and days payable for FY2024 from the balance sheet and income statement. Check your answers against {{opco.fy2024.arDays|days}}, {{opco.fy2024.invDays|days}} and {{opco.fy2024.apDays|days}}. Then say which of the three clocks moved most between FY2023 and September 2026.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Accounts Receivable and Inventory Financing booklet explains the operating cycle from the lender's side" }
+   ]
+  },
+  {
+   "id": "m17-l2",
+   "big": "A line of credit is a loan the borrower can draw, repay and draw again up to a limit. It should rise and fall with receivables and inventory. A line that never falls is a term loan in disguise.",
+   "blocks": [
+    { "t": "p", "x": "A [[line-of-credit|line of credit]] is the simplest loan to describe and one of the hardest to manage. The bank sets a limit, called the [[commitment]]. The borrower draws when it needs cash and pays down when customers pay. Because the same dollars can be borrowed again, it is a [[revolver|revolving]] loan. Larkfield is asking for a {{request.line.amount|usd}} line priced at prime plus 0.50%, to replace a line at another bank that stood at {{collateral.borrowingBase.outstanding|usd}} on September 30, 2026." },
+    { "t": "viz", "kind": "tiles", "title": "The Larkfield line in five numbers", "cap": "Rate as of December 2026",
+      "items": [
+       { "v": 750000, "fmt": "usd", "label": "Commitment", "note": "The most the bank has agreed to lend", "tone": "n" },
+       { "v": 596519, "fmt": "usd", "label": "Owed", "note": "The balance to be refinanced from the other bank", "tone": "d" },
+       { "v": 153481, "fmt": "usd", "label": "Unused", "note": "Still available to draw", "tone": "a" },
+       { "v": 0.0775, "fmt": "pct2", "label": "Rate", "note": "Prime plus 0.50%, floating", "tone": "n" },
+       { "v": 12, "fmt": "mos", "label": "Term", "note": "Then renewed, or not", "tone": "n" }
+      ] },
+    { "t": "h", "x": "Three features" },
+    { "t": "viz", "kind": "compare", "title": "What makes a line different from a term loan",
+      "cols": [
+       { "h": "Revolving", "x": "Draw, repay, draw again", "tone": "a", "items": ["Balance moves daily or weekly", "Repaid from collections, not from profit", "Interest is charged only on what is drawn"] },
+       { "h": "Interest only", "x": "No scheduled principal", "tone": "b", "items": ["Monthly payment is interest alone", "Principal comes back as receivables are collected", "Nothing forces the balance down"] },
+       { "h": "Short term", "x": "Commonly 12 months", "tone": "c", "items": ["Whole balance is due at maturity", "Bank decides each year whether to renew", "Renewal is a new credit decision"] }
+      ] },
+    { "t": "p", "x": "[[interest-only|Interest-only]] payments and yearly [[renewal]] fit a loan that repays itself from the cash cycle. They are dangerous on a loan that does not. With no scheduled principal, the only evidence that a line can be repaid is its own history: did the balance come down when the season ended? At each [[maturity]] the bank underwrites the borrower again with fresh statements, and it is free to renew, reduce, restructure or ask to be paid off." },
+    { "t": "calc", "title": "What the line costs", "x": "Larkfield's line at the December 2026 rate",
+      "inputs": [
+       { "id": "limit", "label": "Commitment", "v": 750000, "fmt": "usd" },
+       { "id": "drawn", "label": "Balance drawn", "v": 596519, "fmt": "usd", "min": 0, "max": 750000, "step": 1 },
+       { "id": "rate", "label": "Rate", "v": 0.0775, "fmt": "pct2", "min": 0.05, "max": 0.11, "step": 0.0025 }
+      ],
+      "outs": [
+       { "label": "Interest for one month at this balance", "f": "drawn * rate / 12", "fmt": "usd2", "expect": 3852.52 },
+       { "label": "Interest for a year at this balance", "f": "drawn * rate", "fmt": "usd", "expect": 46230 },
+       { "label": "Interest for a year if fully drawn", "f": "limit * rate", "fmt": "usd", "key": true, "expect": 58125 },
+       { "label": "Unused commitment", "f": "limit - drawn", "fmt": "usd", "expect": 153481 }
+      ] },
+    { "t": "p", "x": "Banks compute interest by the day, so a real bill will differ a little from one twelfth of a year. In coverage tests the bank assumes the line is fully drawn, which for Larkfield is {{request.line.annualInterest|usd}} a year, because the borrower can draw the rest at any time." },
+    { "t": "h", "x": "Seasonal need and permanent need" },
+    { "t": "viz", "kind": "line", "title": "Example: two lines with the same limit, month by month", "fmt": "usdk", "cap": "The first line returns to zero. The second only climbs, because there is no season to repay it",
+      "ref": { "v": 750000, "label": "Limit" },
+      "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "series": [
+       { "name": "Seasonal borrower", "tone": "a", "vals": [100000, 300000, 600000, 750000, 650000, 350000, 100000, 0, 0, 0, 0, 50000] },
+       { "name": "Permanent borrower", "tone": "b", "vals": [560000, 580000, 600000, 640000, 620000, 610000, 630000, 650000, 640000, 660000, 680000, 700000] }
+      ] },
+    { "t": "p", "x": "Seasonal [[working-capital|working capital]] is the bulge: extra inventory and receivables that appear for part of the year and then turn back into cash. Permanent working capital is the base level a company carries all year just to operate at its size. A growing company adds to that base every year. A line can fund the bulge. The base should be funded by [[equity]], by profit kept in the business, or by a [[term-loan|term loan]] that is paid down from earnings." },
+    { "t": "h", "x": "Clean-up periods and the evergreen line" },
+    { "t": "p", "x": "To prove a line is seasonal, some banks require a [[cleanup|clean-up period]]: the balance must be at zero, or under a set low amount, for a stretch each year, commonly 30 days in a row. A borrower that cannot clean up is using the line for something permanent. A line that is renewed year after year without ever being paid down is called an [[evergreen|evergreen line]]." },
+    { "t": "viz", "kind": "bars", "title": "Larkfield's line balance at each period end", "fmt": "usd", "cap": "Up every period, with no low point in the file. Ask for month-end balances to see whether it ever dips",
+      "ref": { "v": 750000, "label": "Requested limit" },
+      "items": [
+       { "label": "FY2023", "v": 270232, "tone": "d" },
+       { "label": "FY2024", "v": 417956, "tone": "d" },
+       { "label": "FY2025", "v": 504529, "tone": "d" },
+       { "label": "September 2026", "v": 596519, "tone": "d" }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "The evergreen problem", "x": "An evergreen line has no source of repayment you can point to. The borrower cannot repay it from collections, because new receivables replace the old ones. It is repaid only if the company shrinks, is sold, or another lender takes it out. Left alone, the balance drifts to the limit, and the first bad year arrives with no room left." },
+    { "t": "callout", "kind": "job", "h": "What banks do about it", "x": "There are three honest answers. Move the permanent part into a term loan that amortizes over a few years, and keep a smaller line for the swings. Or keep the line but control it with a [[borrowing-base|borrowing base]] and monthly reporting, accepting that it is permanent and lending only against collateral that is really there. Or ask the owners to leave more profit in the company. Larkfield's request takes the second route." },
+    { "t": "steps", "items": [
+      { "h": "Read the balance history", "x": "Month-end balances for two years, with the high, the low and the average." },
+      { "h": "Match the highs to the business", "x": "A peak should line up with a season or a known large order." },
+      { "h": "Split the need", "x": "The lowest balance of the year is permanent. The rest is the swing." },
+      { "h": "Structure to the split", "x": "Term debt or equity for the base, the line for the swing, and controls sized to how permanent the balance is." }
+     ] }
+   ],
+   "terms": ["line-of-credit", "commitment", "revolver", "interest-only", "renewal", "maturity", "working-capital", "cleanup", "evergreen", "borrowing-base"],
+   "quiz": [
+    { "q": "A landscaping supplier's line peaks at $400,000 in May and sits at $380,000 or more in every other month. How much of this need is seasonal?", "choices": ["All of it", "About $20,000", "About $380,000", "It cannot be known"], "answer": 1, "why": "The lowest balance of the year, $380,000, is permanent. Only the $20,000 swing above it is seasonal. Calling the whole line seasonal because the business is seasonal is the common mistake." },
+    { "q": "A $500,000 line at 8% averages $300,000 drawn over the year. Roughly what interest does the borrower pay, and what does the bank use in its coverage test?", "choices": ["Pays $40,000, test uses $40,000", "Pays $24,000, test uses $24,000", "Pays $24,000, test uses $40,000"], "answer": 2, "why": "Interest is charged on what is drawn: $300,000 at 8% is $24,000. The coverage test assumes the full $500,000 is drawn, or $40,000, because the borrower can take the rest at any time." },
+    { "q": "Why is yearly renewal more than paperwork on a line of credit?", "choices": ["With no scheduled principal, renewal is the bank's one regular chance to decide the credit again", "Regulators cap every line at 12 months", "Rates can only change at renewal"], "answer": 0, "why": "A term loan shrinks every month whether or not anyone looks at it. A line does not, so the maturity date is what forces a fresh look at the borrower." },
+    { "q": "A profitable borrower has been at 95% of its limit for three years and asks for a higher limit. What structure addresses the real need?", "choices": ["Raise the limit and renew", "Term out the permanent balance with amortization, and keep a smaller line for swings", "Require a clean-up next month"], "answer": 1, "why": "Three years at the limit is permanent working capital. A term loan gives it a repayment schedule. A clean-up demand sounds disciplined, but a borrower with a permanent need has no way to meet it." }
+   ],
+   "practice": "Using the case file, list the line balance at each period end from FY2023 to September 30, 2026, next to revenue for the same period. Write two sentences: is this line seasonal or permanent, and what one document would you ask for to be sure?",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "See the Commercial Loans and Accounts Receivable and Inventory Financing booklets on revolving credit" }
+   ]
+  },
+  {
+   "id": "m17-l3",
+   "big": "An aging sorts every unpaid invoice by how old it is. Old invoices are less likely to be paid, so the aging shows how much of a company's receivables a lender can really count on, and who owes it.",
+   "blocks": [
+    { "t": "p", "x": "The balance sheet gives [[accounts-receivable|accounts receivable]] as one number: {{collateral.aging.total|usd}} for Larkfield at September 30, 2026. That number is a pile of individual invoices owed by individual customers, and they are not all equally good. An [[aging|aging report]] lists them by customer and sorts each customer's balance into columns by age. It is the most useful single page in a working capital file, and it comes straight out of the borrower's accounting system." },
+    { "t": "viz", "kind": "anatomy", "doc": "Accounts receivable aging, summary", "sub": "Larkfield Packaging, as of September 30, 2026", "fmt": "usd", "title": "The totals row of a receivable aging", "cap": "Columns count days from the invoice date. Some reports count days past the due date instead, so check which",
+      "rows": [
+       { "label": "Current, 0 to 30 days", "v": 793487, "note": "62% of the total. Invoices inside normal terms", "tone": "a" },
+       { "label": "31 to 60 days", "v": 307156, "note": "24%. A little late, usually still collected", "tone": "b" },
+       { "label": "61 to 90 days", "v": 102385, "note": "8%. Ask why for each large one", "tone": "c" },
+       { "label": "Over 90 days", "v": 76789, "hl": true, "note": "6%. Most lenders give these no value", "tone": "d" },
+       { "label": "Total receivables", "v": 1279817, "hl": true, "note": "Must equal the balance sheet on the same date", "tone": "n" },
+       { "sec": "Notes an analyst adds" },
+       { "label": "Contra accounts", "v": 20000, "note": "Owed by customers Larkfield also owes money to", "tone": "n" },
+       { "label": "Largest customer, share of total", "v": 0.22, "fmt": "pct0", "note": "About $282,000 from one name", "tone": "n" }
+      ] },
+    { "t": "viz", "kind": "segbar", "title": "Larkfield's receivables by age", "fmt": "usdk", "cap": "About six of every seven dollars are under 60 days old",
+      "segs": [
+       { "label": "Current", "v": 793487, "tone": "a" },
+       { "label": "31 to 60 days", "v": 307156, "tone": "b" },
+       { "label": "61 to 90 days", "v": 102385, "tone": "c" },
+       { "label": "Over 90 days", "v": 76789, "tone": "d" }
+      ] },
+    { "t": "h", "x": "Past due buckets" },
+    { "t": "p", "x": "Read the aging from right to left. The oldest column is where losses come from: a customer in dispute, a customer in trouble, or an invoice that should have been written off. Compare the columns with the terms the company gives. If terms are 30 days and a quarter of the book is older than that, customers are stretching. Then compare with last quarter's aging. A balance that marches one column to the right every month is not being collected." },
+    { "t": "calc", "title": "Past due share", "x": "Larkfield's aging. Slide the oldest column to see the share change",
+      "inputs": [
+       { "id": "cur", "label": "Current and 31 to 60 days", "v": 1100643, "fmt": "usd" },
+       { "id": "d61", "label": "61 to 90 days", "v": 102385, "fmt": "usd" },
+       { "id": "d90", "label": "Over 90 days", "v": 76789, "fmt": "usd", "min": 0, "max": 400000, "step": 1 }
+      ],
+      "outs": [
+       { "id": "total", "label": "Total receivables", "f": "cur + d61 + d90", "fmt": "usd", "expect": 1279817 },
+       { "label": "Over 60 days, share of total", "f": "(d61 + d90) / total", "fmt": "pct", "expect": 0.14 },
+       { "label": "Over 90 days, share of total", "f": "d90 / total", "fmt": "pct", "key": true, "expect": 0.06, "test": { "op": "<=", "v": 0.1, "pass": "Under an example watch level of 10%", "fail": "Above an example watch level of 10%" } }
+      ] },
+    { "t": "h", "x": "Concentrations" },
+    { "t": "p", "x": "A [[concentration]] is too much owed by one customer. If that customer fails, or simply delays, a large share of the collateral stops turning into cash at once. Lenders commonly limit how much of any one customer they will count, often to 25% of total receivables, and treat the excess as ineligible. Larkfield's largest customer is {{collateral.aging.largestCustomerShare|pct0}} of the book." },
+    { "t": "viz", "kind": "scale", "title": "Largest customer as a share of receivables", "min": 0, "max": 0.5, "fmt": "pct0", "cap": "Example limit of 25%. Policy varies, and a very strong customer may be given a higher limit",
+      "zones": [
+       { "to": 0.1, "label": "Well spread", "tone": "a" },
+       { "to": 0.25, "label": "Watch the name", "tone": "c" },
+       { "to": 0.5, "label": "Excess often ineligible", "tone": "d" }
+      ],
+      "marks": [ { "v": 0.22, "label": "Larkfield" } ] },
+    { "t": "h", "x": "Contra accounts and dilution" },
+    { "t": "p", "x": "A contra account arises when a customer is also a supplier. Larkfield sells boxes to a company and buys something from the same company. If Larkfield fails, that customer will not pay its invoice in full. It will subtract what Larkfield owes it and pay the difference. So the lender removes the offsetting amount, {{collateral.aging.contra|usd}} here, from the receivables it is willing to count, which are called [[eligible-receivables|eligible receivables]]." },
+    { "t": "p", "x": "[[dilution|Dilution]] is everything that reduces an invoice other than payment: returns, credits for damaged goods, volume rebates, discounts for paying early, and write-offs. A $10,000 invoice that is settled with $9,500 of cash and a $500 credit was diluted 5%. Dilution matters because the lender advanced against the full invoice. It is the main reason an [[advance-rate|advance rate]] is below 100%." },
+    { "t": "viz", "kind": "formula", "title": "Example: measuring dilution over a year", "cap": "A low figure. Lenders commonly cut the advance rate as dilution rises above about 5%",
+      "parts": [
+       { "h": "Credits, returns, discounts and write-offs", "v": 190000, "fmt": "usd", "tone": "d" },
+       { "h": "Gross sales billed", "v": 9500000, "fmt": "usd", "op": "÷", "tone": "n" }
+      ],
+      "result": { "h": "Dilution", "x": "Two cents of every billed dollar never arrives as cash", "v": 0.02, "fmt": "pct" } },
+    { "t": "h", "x": "The payable aging" },
+    { "t": "p", "x": "The same report exists for what the company owes: the [[accounts-payable|accounts payable]] aging. Here old is bad in a different way. A borrower short of cash pays the bank on time and makes its suppliers wait, so stretched payables are often the first visible sign of trouble. Look for balances over 60 days, suppliers who have moved the company to cash on delivery, and past-due taxes. Use the payable aging to find contra accounts too: names that appear on both lists." },
+    { "t": "viz", "kind": "compare", "title": "Two agings, two questions",
+      "cols": [
+       { "h": "Receivable aging", "x": "Will this collateral turn into cash", "tone": "a", "items": ["Old balances are doubtful collateral", "One big customer is a concentration", "Credits and returns show dilution", "Total ties to receivables on the balance sheet"] },
+       { "h": "Payable aging", "x": "Is the borrower paying its bills", "tone": "d", "items": ["Old balances mean cash is short", "One big supplier can stop shipments", "Past-due taxes and rent are warnings", "Total ties to payables on the balance sheet"] }
+      ] },
+    { "t": "callout", "kind": "watch", "h": "Ways an aging misleads", "x": "An old invoice is cancelled and billed again with a new date, which is called re-aging. Credits sit in the old columns and hide past-due invoices when netted. Invoices are billed before the goods ship. Sales are made to related companies. Each makes the book look younger or bigger than it is. Tie the total to the balance sheet, test a few invoices to shipping papers, and compare against the last aging." },
+    { "t": "steps", "items": [
+      { "h": "Tie the total", "x": "The aging must equal receivables on the balance sheet for the same date." },
+      { "h": "Compute the past due shares", "x": "Over 60 and over 90 days, against the prior quarter." },
+      { "h": "List the top five customers", "x": "Share of total, and how each one is aging." },
+      { "h": "Find offsets", "x": "Match customer names against the payable aging." },
+      { "h": "Ask about anything old and large", "x": "Every big balance past 60 days has a story. Get it." }
+     ] }
+   ],
+   "terms": ["aging", "accounts-receivable", "concentration", "eligible-receivables", "dilution", "advance-rate", "accounts-payable"],
+   "quiz": [
+    { "q": "An aging totals $800,000: $520,000 current, $160,000 at 31 to 60 days, $72,000 at 61 to 90 and $48,000 over 90. What share is over 60 days?", "choices": ["6%", "9%", "15%", "35%"], "answer": 2, "why": "$72,000 plus $48,000 is $120,000, which is 15% of $800,000. The 6% answer counts only the over 90 column." },
+    { "q": "One customer owes $300,000 of a $1,000,000 receivable book. The lender counts no more than 25% from any one customer. How much is excluded?", "choices": ["$50,000", "$250,000", "$300,000", "Nothing"], "answer": 0, "why": "25% of $1,000,000 is $250,000, so the $50,000 above that is ineligible. The limit removes the excess, not the whole customer." },
+    { "q": "A borrower sells $60,000 of product to a company and owes the same company $25,000 for freight. How much of that receivable should a lender count?", "choices": ["$60,000", "$35,000", "$25,000"], "answer": 1, "why": "The customer can offset the $25,000 it is owed, so only the $35,000 difference is reliable collateral." },
+    { "q": "The receivable aging looks clean, but the payable aging shows half the balance over 60 days and two suppliers on cash on delivery. What is the most likely reading?", "choices": ["The suppliers are disorganized", "The company negotiated longer terms", "Cash is tight and suppliers are financing the business unwillingly"], "answer": 2, "why": "Suppliers who agree to longer terms do not move a customer to cash on delivery. That step means they have stopped trusting the company to pay." },
+    { "q": "This month's aging shows a $90,000 invoice in the current column for a customer that had a $90,000 balance over 90 days last month, with no payment recorded. What should you suspect?", "choices": ["The customer paid in full", "The invoice was re-aged", "Dilution has fallen"], "answer": 1, "why": "With no cash received, an old balance cannot become current on its own. Someone cancelled the old invoice and billed it again, which hides a past-due account." }
+   ],
+   "practice": "Using the case aging, work out the dollar amount Larkfield's largest customer owes, and how much larger that balance could grow before passing a 25% limit if total receivables stay the same. Then name two facts about that customer you would want before counting the balance in full.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Accounts Receivable and Inventory Financing booklet covers agings, concentrations and dilution" }
+   ]
+  },
+  {
+   "id": "m17-l4",
+   "big": "A borrowing base is a formula that limits a line of credit to a share of the collateral that is really there today. Good receivables count most, inventory counts less, and anything doubtful counts for nothing.",
+   "blocks": [
+    { "t": "p", "x": "A [[commitment]] says how much the bank is willing to lend. A [[borrowing-base|borrowing base]] says how much it will lend today. It ties the line to the assets that repay it, so that when receivables shrink, the amount the borrower may owe shrinks with them. The formula has the same moves at every bank: take the collateral, remove what you do not trust, multiply by an [[advance-rate|advance rate]], and compare with the commitment." },
+    { "t": "viz", "kind": "flow", "title": "The moves in every borrowing base", "cap": "What is left at the end is called availability",
+      "nodes": [
+       { "h": "Start with the agings", "x": "Total receivables and inventory, by type", "tone": "n" },
+       { "h": "Take out ineligibles", "x": "Old, offset, concentrated or unsaleable items", "tone": "d" },
+       { "h": "Apply advance rates", "x": "A percentage of what is left", "tone": "b" },
+       { "h": "Compare with the commitment", "x": "The lower of the two is the most that may be owed", "tone": "c" },
+       { "h": "Subtract what is owed", "x": "The rest is room to draw", "tone": "a" }
+      ] },
+    { "t": "h", "x": "Eligible receivables" },
+    { "t": "p", "x": "[[eligible-receivables|Eligible receivables]] are the invoices the bank is willing to lend against. The loan agreement defines them by listing what is left out. The list differs from bank to bank, but the logic is constant: leave out anything that may not be collected in the ordinary way, in a reasonable time, without an argument." },
+    { "t": "table", "head": ["Commonly ineligible", "Why"],
+      "rows": [
+       ["Invoices more than 90 days from invoice date", "Age is the best predictor of loss"],
+       ["Every invoice of a customer with much of its balance past due", "A customer paying some bills late may pay none. Called cross-aging"],
+       ["Contra accounts", "The customer can offset what the borrower owes it"],
+       ["Amounts over the concentration limit", "Too much riding on one name"],
+       ["Owed by affiliates, owners or employees", "Not an arm's-length sale"],
+       ["Foreign customers without credit insurance", "Hard to collect across borders"],
+       ["Government invoices", "Special rules govern assigning them to a lender"],
+       ["Disputed, billed in advance or on consignment", "The sale is not finished"]
+      ],
+      "note": "Larkfield's [[aging]] has two of these: {{collateral.aging.d90|usd}} over 90 days and {{collateral.aging.contra|usd}} of contra accounts. Its largest customer is under the [[concentration]] limit." },
+    { "t": "viz", "kind": "waterfall", "title": "From total to eligible receivables at Larkfield", "fmt": "usd", "cap": "$96,789 comes out, about 8% of the book",
+      "items": [
+       { "label": "Total receivables", "v": 1279817, "kind": "start" },
+       { "label": "Over 90 days", "v": 76789, "kind": "sub" },
+       { "label": "Contra accounts", "v": 20000, "kind": "sub" },
+       { "label": "Eligible receivables", "v": 1183028, "kind": "total" }
+      ] },
+    { "t": "h", "x": "Eligible inventory" },
+    { "t": "p", "x": "[[inventory|Inventory]] is weaker collateral than receivables. A receivable is one step from cash. Inventory still has to be sold, and in a liquidation it is sold by someone else, in a hurry, with no warranty. So lenders count only the parts that have a ready market. Raw materials can go back to the market they came from. Finished goods can be sold to customers. Work in process, half-made product, is commonly excluded, as are slow-moving, obsolete or consigned goods." },
+    { "t": "viz", "kind": "segbar", "title": "Larkfield's inventory by stage, September 30, 2026", "fmt": "usdk", "cap": "Raw materials and finished goods are eligible: $898,418. Work in process is not",
+      "segs": [
+       { "label": "Raw materials", "v": 561511, "tone": "a" },
+       { "label": "Work in process", "v": 122511, "tone": "n" },
+       { "label": "Finished goods", "v": 336907, "tone": "b" }
+      ] },
+    { "t": "callout", "kind": "rule", "h": "Advance rates and caps", "x": "Advance rates are practice, not law, and every [[credit-policy|credit policy]] sets its own. Commonly, banks advance 75% to 85% against eligible receivables and up to about 50% against eligible inventory, with the inventory piece often capped at a fixed dollar amount or at a share of the whole base. Larkfield's proposed formula is {{collateral.borrowingBase.arRate|pct0}} of eligible receivables plus {{collateral.borrowingBase.invRate|pct0}} of eligible inventory, with inventory capped at {{collateral.borrowingBase.invCap|usd}}." },
+    { "t": "h", "x": "The certificate" },
+    { "t": "p", "x": "The borrower reports the formula on a [[borrowing-base-certificate|borrowing base certificate]], usually monthly, signed by an officer, with the agings attached. It is a one-page worksheet that ends in one number: how much more may be drawn, or how much must be paid back. Here is Larkfield's, built from the September 30, 2026 agings." },
+    { "t": "viz", "kind": "anatomy", "doc": "Borrowing base certificate", "sub": "Larkfield Packaging, as of September 30, 2026", "fmt": "usd", "title": "The case line's borrowing base certificate", "cap": "Collateral supports $1,246,422. The commitment stops the line at $750,000",
+      "rows": [
+       { "sec": "Receivables" },
+       { "line": "1", "label": "Total accounts receivable", "v": 1279817, "note": "Ties to the aging and the balance sheet" },
+       { "line": "2", "label": "Less ineligible receivables", "v": -96789, "note": "Over 90 days $76,789 and contra $20,000" },
+       { "line": "3", "label": "Eligible receivables", "v": 1183028 },
+       { "line": "4", "label": "Available at 80%", "v": 946422, "hl": true, "tone": "b" },
+       { "sec": "Inventory" },
+       { "line": "5", "label": "Total inventory", "v": 1020929 },
+       { "line": "6", "label": "Less work in process", "v": -122511 },
+       { "line": "7", "label": "Eligible inventory", "v": 898418 },
+       { "line": "8", "label": "50% of eligible inventory", "v": 449209, "note": "Before the cap" },
+       { "line": "9", "label": "Available, capped at $300,000", "v": 300000, "hl": true, "note": "The cap removes $149,209", "tone": "c" },
+       { "sec": "Availability" },
+       { "line": "10", "label": "Borrowing base, line 4 plus line 9", "v": 1246422, "hl": true, "tone": "a" },
+       { "line": "11", "label": "Line commitment", "v": 750000 },
+       { "line": "12", "label": "Most that may be owed, lower of 10 and 11", "v": 750000, "note": "The commitment binds, not the collateral" },
+       { "line": "13", "label": "Loan balance", "v": 596519, "tone": "d" },
+       { "line": "14", "label": "Room to draw", "v": 153481, "hl": true, "note": "A negative number here is an over-advance", "tone": "a" }
+      ] },
+    { "t": "calc", "title": "Build the base", "x": "The Larkfield certificate as a formula. Change the ineligibles, the rates or the cap",
+      "inputs": [
+       { "id": "ar", "label": "Total receivables", "v": 1279817, "fmt": "usd" },
+       { "id": "inel", "label": "Ineligible receivables", "v": 96789, "fmt": "usd", "min": 0, "max": 900000, "step": 1, "hint": "Slide up to see what a worse aging does" },
+       { "id": "arRate", "label": "Advance rate on receivables", "v": 0.8, "fmt": "pct0", "min": 0.6, "max": 0.9, "step": 0.05 },
+       { "id": "inv", "label": "Eligible inventory", "v": 898418, "fmt": "usd" },
+       { "id": "invRate", "label": "Advance rate on inventory", "v": 0.5, "fmt": "pct0", "min": 0.2, "max": 0.65, "step": 0.05 },
+       { "id": "cap", "label": "Inventory cap", "v": 300000, "fmt": "usd", "min": 0, "max": 600000, "step": 25000 },
+       { "id": "commit", "label": "Commitment", "v": 750000, "fmt": "usd" },
+       { "id": "owed", "label": "Loan balance", "v": 596519, "fmt": "usd", "min": 0, "max": 750000, "step": 1 }
+      ],
+      "outs": [
+       { "id": "elig", "label": "Eligible receivables", "f": "ar - inel", "fmt": "usd", "expect": 1183028 },
+       { "id": "arAvail", "label": "Receivables availability", "f": "elig * arRate", "fmt": "usd", "expect": 946422 },
+       { "id": "invAvail", "label": "Inventory availability", "f": "min(inv * invRate, cap)", "fmt": "usd", "expect": 300000 },
+       { "id": "base", "label": "Borrowing base", "f": "arAvail + invAvail", "fmt": "usd", "expect": 1246422 },
+       { "id": "most", "label": "Most that may be owed", "f": "min(base, commit)", "fmt": "usd", "expect": 750000 },
+       { "label": "Room to draw", "f": "most - owed", "fmt": "usd", "key": true, "expect": 153481, "test": { "op": ">=", "v": 0, "pass": "Within the formula", "fail": "Over-advanced: pay down the difference" } }
+      ] },
+    { "t": "p", "x": "Three things stand out. The base is {{collateral.borrowingBase.base|usd}} against a commitment of {{collateral.borrowingBase.commitment|usd}}, so eligible collateral covers the full line about 1.7 times. The inventory cap is doing real work: without it, inventory would add $449,209. And the limit that binds is the commitment. Larkfield could lose about half of its eligible receivables before the formula, and not the commitment, set the ceiling." },
+    { "t": "callout", "kind": "key", "h": "What availability means", "x": "Availability is the lower of the borrowing base and the commitment, less what is already owed. It is the one number on the certificate the borrower can act on. When the base is above the commitment, as at Larkfield, the commitment is the limit and the extra collateral is cushion. When the base drops below the commitment, the base becomes the limit, and the line shrinks without the bank changing a word of the loan agreement." },
+    { "t": "p", "x": "The calculator below works the same formula with every line open. Use it to test different agings, rates and caps." },
+    { "t": "widget", "name": "borrowingBase" },
+    { "t": "callout", "kind": "watch", "h": "What the formula cannot see", "x": "A borrowing base is only as true as the agings behind it. It will not catch invoices for goods that never shipped, inventory that is counted but cannot be sold, or a customer who quietly stopped paying this month. It also measures a single day. That is why the formula comes with monitoring: regular certificates, tests of the agings and, on larger lines, a [[field-exam|field exam]]." },
+    { "t": "steps", "items": [
+      { "h": "Get the agings and the inventory listing for the same date", "x": "They must tie to the balance sheet." },
+      { "h": "Strip the ineligibles", "x": "Work down the loan agreement's list one item at a time, and show each deduction." },
+      { "h": "Apply the rates and the cap", "x": "Receivables first, then inventory, then the cap." },
+      { "h": "Take the lower of base and commitment", "x": "Then subtract the loan balance and any letters of credit issued under the line." },
+      { "h": "Stress it", "x": "Recompute with the over 60 day column removed, and with the largest customer gone. See whether the balance would still be covered." }
+     ] }
+   ],
+   "terms": ["borrowing-base", "commitment", "advance-rate", "eligible-receivables", "aging", "concentration", "inventory", "borrowing-base-certificate", "credit-policy", "field-exam"],
+   "quiz": [
+    { "q": "Receivables total $900,000. $60,000 is over 90 days and $40,000 is owed by the owner's other company. The advance rate is 80%. What is receivables availability?", "choices": ["$720,000", "$640,000", "$672,000", "$800,000"], "answer": 1, "why": "Both items are ineligible, leaving $800,000. At 80% that is $640,000. The $672,000 answer removes the old invoices but still counts the affiliate's." },
+    { "q": "Eligible inventory is $1,000,000, advanced at 50% with a $350,000 cap. Receivables availability is $500,000. The commitment is $1,000,000 and $780,000 is owed. What is the room to draw?", "choices": ["$220,000", "$0, the line is over-advanced", "$720,000", "$70,000"], "answer": 3, "why": "Inventory adds $350,000 after the cap, so the base is $850,000. That is below the commitment, so it sets the ceiling. Less $780,000 owed leaves $70,000. The $220,000 answer uses the commitment instead of the base." },
+    { "q": "Why is work in process commonly left out of eligible inventory?", "choices": ["It has no accounting value", "A half-made product has almost no buyers in a liquidation", "Regulation prohibits lending on it"], "answer": 1, "why": "Raw materials can be resold and finished goods can be shipped. A half-made box is worth little to anyone but the company that was making it. It has a book value, but the rule is practice, not regulation." },
+    { "q": "Larkfield's base is well above its commitment. What does that tell the analyst?", "choices": ["The line is fully covered by eligible collateral today, with room for the collateral to shrink", "The line could be raised with no further analysis", "The borrowing base is unnecessary"], "answer": 0, "why": "Excess base is cushion. It does not by itself justify a bigger line, because the line also has to be supported by cash flow, and the base is what protects the bank if the collateral later shrinks." },
+    { "q": "A customer owes $100,000, of which $60,000 is over 90 days. The loan agreement excludes all of a customer's invoices once half its balance is past 90 days. How much of this customer is ineligible?", "choices": ["$60,000", "$40,000", "$100,000"], "answer": 2, "why": "More than half the balance is over 90 days, so the cross-aging rule removes the whole customer, including the $40,000 that is still current." }
+   ],
+   "practice": "Rebuild Larkfield's certificate on paper with two changes: the 61 to 90 day column ({{collateral.aging.d61|usd}}) becomes ineligible, and the inventory cap is removed. What is the new borrowing base, and does the commitment still bind?",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Asset-Based Lending booklet describes borrowing bases, ineligibles and advance rates" }
+   ]
+  },
+  {
+   "id": "m17-l5",
+   "big": "Collateral on a line changes every day, so a line is underwritten again every month. Certificates, exams and control of the cash tell the bank whether the formula still holds, and what to do the day it does not.",
+   "blocks": [
+    { "t": "p", "x": "A building is still there next month. Receivables are not: by next month most of today's invoices will have been collected and replaced by new ones. A line of credit secured by them is only as safe as the bank's latest information. So a line comes with a calendar of reports and tests, set out in the loan agreement as [[reporting-requirement|reporting requirements]]. A missed report is itself a warning." },
+    { "t": "viz", "kind": "timeline", "title": "A year of monitoring on a line like Larkfield's", "cap": "Example schedule. The loan agreement sets the real dates",
+      "items": [
+       { "when": "Every month", "h": "Borrowing base certificate", "x": "With receivable and payable agings, commonly due 15 to 20 days after month end", "tone": "a" },
+       { "when": "Every quarter", "h": "Financial statements and compliance certificate", "x": "An officer certifies the covenant tests", "tone": "b" },
+       { "when": "Once a year", "h": "Field exam", "x": "Examiners test the books behind the certificates, on larger or riskier lines", "tone": "c" },
+       { "when": "Once a year", "h": "Year-end statements and tax returns", "x": "For the company and for the owners who guarantee", "tone": "n" },
+       { "when": "At maturity", "h": "Renewal", "x": "A full new credit decision", "tone": "d" }
+      ] },
+    { "t": "h", "x": "The monthly certificate" },
+    { "t": "p", "x": "Each month you do four things with the [[borrowing-base-certificate|borrowing base certificate]]. Tie its receivable total to the aging and the balance sheet. Recompute the ineligibles yourself from the aging, because borrowers under pressure tend to miscount in their own favor. Compare availability with the loan balance on the bank's own system. Then look at the trend: total receivables, the share over 60 days, the largest customer and availability, month against month." },
+    { "t": "viz", "kind": "line", "title": "Example: a line heading for an over-advance", "fmt": "usdk", "cap": "The base falls while the balance rises. The two cross in month 6, before anyone has missed a payment",
+      "x": ["Month 1", "Month 2", "Month 3", "Month 4", "Month 5", "Month 6"],
+      "series": [
+       { "name": "Borrowing base", "tone": "a", "vals": [1250000, 1180000, 1090000, 980000, 850000, 720000] },
+       { "name": "Loan balance", "tone": "b", "vals": [600000, 640000, 690000, 720000, 740000, 750000] }
+      ] },
+    { "t": "h", "x": "Field exams and control of cash" },
+    { "t": "p", "x": "A [[field-exam|field exam]] is an on-site test of the collateral, done by the bank's own examiners or an outside firm. They trace invoices to shipping documents and to cash received, test the aging for re-dated invoices, count or sample inventory, check that payroll taxes are paid, and measure [[dilution]]. The result is a report on whether the certificates can be trusted. Asset-based lines are commonly examined more than once a year. Smaller borrowing base lines may be examined yearly, or only when something looks wrong." },
+    { "t": "viz", "kind": "graph", "title": "A lockbox: collections reach the bank first", "cap": "With a lockbox the bank sees every collection. In the tightest arrangements, collections pay down the line every day",
+      "nodes": [
+       { "id": "borr", "h": "Borrower", "x": "Ships goods and sends invoices", "col": 1, "row": 1, "tone": "a" },
+       { "id": "cust", "h": "Customers", "x": "Pay to the lockbox address", "col": 2, "row": 1, "tone": "n" },
+       { "id": "box", "h": "Lockbox", "x": "Mail address run by the bank", "col": 3, "row": 1, "tone": "b" },
+       { "id": "coll", "h": "Collection account", "x": "Held at the lender", "col": 4, "row": 1, "tone": "b" },
+       { "id": "line", "h": "Line of credit", "x": "Paid down by collections", "col": 4, "row": 2, "tone": "d" },
+       { "id": "oper", "h": "Operating account", "x": "Borrower pays its bills from here", "col": 2, "row": 2, "tone": "a" }
+      ],
+      "edges": [
+       { "from": "borr", "to": "cust", "label": "Invoices" },
+       { "from": "cust", "to": "box", "label": "Payments" },
+       { "from": "box", "to": "coll", "label": "Deposits" },
+       { "from": "coll", "to": "line", "label": "Pays down" },
+       { "from": "line", "to": "oper", "label": "New advances" }
+      ] },
+    { "t": "p", "x": "Without a lockbox, customers pay the borrower, and the borrower decides what to do with the money. In good times that is fine. In bad times collections go to payroll and suppliers while the loan balance stays put, and the collateral melts. A lockbox, an agreement giving the lender control of the deposit account, or simply requiring the borrower to keep its operating accounts at the bank each give the lender a view of the cash and, in a default, a claim on it." },
+    { "t": "h", "x": "Covenant tests" },
+    { "t": "p", "x": "The formula watches collateral. A [[financial-covenant|financial covenant]] watches the business. Covenants are tested quarterly or yearly on a [[compliance-certificate|compliance certificate]]. On a line, the usual set covers cash flow, [[leverage]] and liquidity. The levels below are examples of where a bank might set them for Larkfield, next to the latest figures from the case file." },
+    { "t": "table", "head": ["Covenant", "Example level", "Larkfield", "Result"],
+      "rows": [
+       ["Debt service coverage after distributions", "At least 1.25x", "1.43x on proposed debt, FY2025", "Pass"],
+       ["Debt to worth", "No more than 2.50x", "1.29x at September 2026", "Pass"],
+       ["Current ratio", "At least 1.25x", "1.53x at September 2026", "Pass"]
+      ],
+      "note": "Example levels only. A failed test is a [[covenant-default|covenant default]] even if every payment has been made on time." },
+    { "t": "h", "x": "Over-advances" },
+    { "t": "p", "x": "An over-advance is a loan balance above what the formula allows. It can happen without a single new draw: a big customer slips past 90 days, a concentration builds, inventory is written down, or sales fall and receivables shrink. The loan agreement requires the borrower to pay the excess down at once. What the bank actually does depends on why it happened." },
+    { "t": "calc", "title": "Test for an over-advance", "x": "Larkfield's September 30, 2026 numbers. Slide receivables down and the balance up",
+      "inputs": [
+       { "id": "elig", "label": "Eligible receivables", "v": 1183028, "fmt": "usd", "min": 0, "max": 1500000, "step": 1 },
+       { "id": "rate", "label": "Advance rate on receivables", "v": 0.8, "fmt": "pct0" },
+       { "id": "inv", "label": "Inventory availability after the cap", "v": 300000, "fmt": "usd" },
+       { "id": "commit", "label": "Commitment", "v": 750000, "fmt": "usd" },
+       { "id": "owed", "label": "Loan balance", "v": 596519, "fmt": "usd", "min": 0, "max": 750000, "step": 1 }
+      ],
+      "outs": [
+       { "id": "base", "label": "Borrowing base", "f": "elig * rate + inv", "fmt": "usd", "expect": 1246422 },
+       { "id": "most", "label": "Most that may be owed", "f": "min(base, commit)", "fmt": "usd", "expect": 750000 },
+       { "label": "Room to draw", "f": "max(0, most - owed)", "fmt": "usd", "expect": 153481 },
+       { "label": "Over-advance", "f": "max(0, owed - most)", "fmt": "usd", "key": true, "expect": 0, "test": { "op": "<=", "v": 0, "pass": "Within the formula", "fail": "Over-advanced" } },
+       { "label": "Eligible receivables that just cover this balance", "f": "max(0, (owed - inv) / rate)", "fmt": "usd", "expect": 370649 }
+      ] },
+    { "t": "p", "x": "Larkfield has a long way to fall: eligible receivables could drop to about $371,000 before today's balance was uncovered. Now set the balance to the full $750,000 and eligible receivables to $500,000. The base is $700,000 and the line is over-advanced by $50,000." },
+    { "t": "viz", "kind": "tree", "title": "An over-advance appears. What now", "cap": "The cure depends on the cause",
+      "root": { "h": "Balance is above the formula", "x": "Find the cause before choosing the cure", "tone": "n", "kids": [
+        { "edge": "Timing", "h": "Seasonal or one-time", "x": "Agree a short written plan: extra paydowns, an end date, a fee", "tone": "c" },
+        { "edge": "Collateral", "h": "Receivables or inventory worsened", "x": "Require a paydown, add collateral or a guaranty, raise reporting to weekly", "tone": "d" },
+        { "edge": "Reporting", "h": "Certificates were wrong", "x": "Stop advances, order a field exam, move the loan to special handling", "tone": "d" }
+       ] } },
+    { "t": "callout", "kind": "watch", "h": "Do not paper over it", "x": "The tempting fix is to raise the advance rate, count the work in process, or lift the cap so the numbers work again. That changes the formula to fit the loan, which is the opposite of what a formula is for. If the bank agrees to carry an over-advance, it should be approved as an exception, in writing, with an end date, and reflected in the [[risk-rating|risk rating]]." },
+    { "t": "steps", "items": [
+      { "h": "Log every report against its due date", "x": "Late or missing certificates are an early warning by themselves." },
+      { "h": "Recompute, do not accept", "x": "Rebuild ineligibles and availability from the agings each month." },
+      { "h": "Watch the trend", "x": "Aging, concentration, dilution and availability, month over month." },
+      { "h": "Act on the first breach", "x": "A covenant default or over-advance gets a written response: a [[waiver]], a cure plan, or a letter reserving the bank's rights." }
+     ] }
+   ],
+   "terms": ["reporting-requirement", "borrowing-base-certificate", "field-exam", "dilution", "financial-covenant", "compliance-certificate", "leverage", "covenant-default", "risk-rating", "waiver"],
+   "quiz": [
+    { "q": "The base is $900,000, the commitment is $1,000,000 and the balance is $940,000. What is the over-advance?", "choices": ["$60,000", "$40,000", "$100,000", "None"], "answer": 1, "why": "The most that may be owed is the lower of base and commitment, $900,000. The balance is $40,000 above it. Measuring against the commitment makes it look as if there is $60,000 of room." },
+    { "q": "A borrower's certificate has arrived late three months in a row, each time showing availability of a few thousand dollars. What is the best reading?", "choices": ["Nothing, small companies are always late", "The advance rate is too low", "The borrower may be shaping the numbers to stay just inside the formula, so recompute from the agings"], "answer": 2, "why": "Late reports with availability that is always barely positive suggest the certificate is being worked backward from the answer. The response is to rebuild it yourself, and consider a field exam." },
+    { "q": "Why does a lockbox matter most when a borrower is in trouble?", "choices": ["It makes sure collections reduce the loan before the borrower can spend them elsewhere", "It speeds up customer payments", "It replaces the borrowing base"], "answer": 0, "why": "A struggling borrower will use collections for payroll and suppliers first. A lockbox routes the cash to the bank, so the loan falls as the collateral is collected." },
+    { "q": "A line goes $80,000 over-advanced because the largest customer's invoices crossed 90 days. The customer is in a billing dispute with the borrower. Which response fits?", "choices": ["Raise the advance rate to 90% so the line is back in formula", "Leave it until renewal", "Require a paydown or added collateral, and get the facts on the dispute"], "answer": 2, "why": "The collateral has worsened, so the cure is less loan or more collateral, plus information. Raising the advance rate hides the problem by changing the formula." }
+   ],
+   "practice": "Take the case certificate and write the monthly review note an analyst would file: four lines covering whether it ties to the balance sheet, the past due share, the largest customer and the room to draw. Then say what single change next month would worry you most.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "The Asset-Based Lending booklet covers field exams, cash dominion and over-advances" },
+    { "label": "Federal Reserve Commercial Bank Examination Manual", "url": "https://www.federalreserve.gov/publications/supervision_cbem.htm", "x": "Section 2160, Asset-Based Lending" }
+   ]
+  },
+  {
+   "id": "m17-l6",
+   "big": "A cash flow lender trusts the borrower's earnings and checks in a few times a year. An asset-based lender trusts the collateral and watches it constantly. The weaker the earnings, the tighter the control has to be.",
+   "blocks": [
+    { "t": "p", "x": "There are two ways to feel safe making a working capital loan. One is to believe the business will keep earning enough to pay you. The other is to hold collateral you could collect yourself, and to know at all times exactly how much of it there is. Banks call the first cash flow lending and the second [[abl|asset-based lending]], or ABL. Most [[line-of-credit|lines of credit]] sit somewhere between, and knowing where a deal sits tells you how to structure and monitor it." },
+    { "t": "viz", "kind": "compare", "title": "Two ways to lend against the same business",
+      "cols": [
+       { "h": "Cash flow lending", "x": "Repayment from earnings", "tone": "a", "items": ["Sized on coverage and leverage", "Collateral is a backup, often a blanket lien", "Quarterly statements and covenants", "Borrower controls its own cash", "Costs less to run, priced lower"] },
+       { "h": "Asset-based lending", "x": "Repayment from collateral turning into cash", "tone": "b", "items": ["Sized on a borrowing base", "Collateral is the first line of defense", "Weekly or monthly reporting, plus field exams", "Collections flow through the lender", "Costs more to run, priced higher"] }
+      ] },
+    { "t": "h", "x": "A range, not two boxes" },
+    { "t": "viz", "kind": "flow", "title": "More doubt about earnings, more control over collateral", "cap": "Larkfield's proposed line sits at the third step",
+      "nodes": [
+       { "h": "Unsecured line", "x": "Strongest borrowers only, yearly statements", "tone": "a" },
+       { "h": "Secured line, no formula", "x": "Blanket lien, quarterly statements", "tone": "a" },
+       { "h": "Borrowing base line", "x": "Monthly certificate and agings", "tone": "b" },
+       { "h": "Full asset-based line", "x": "Lockbox, frequent reporting, regular field exams", "tone": "c" },
+       { "h": "Factoring", "x": "The financer buys the invoices outright", "tone": "d" }
+      ] },
+    { "t": "p", "x": "Where does Larkfield belong? Its earnings are strong: proposed [[dscr|coverage]] is {{opco.coverage.proposedDscr|x}} before distributions and {{opco.coverage.proposedDscrAfterDist|x}} after. That supports a cash flow loan. But the line has grown every year and never cleans up, so the bank wants to know the collateral is there. The answer is a cash flow underwrite with a monthly [[borrowing-base|borrowing base]] on top: the middle of the range. No lockbox and no weekly reporting, because the earnings do not call for them." },
+    { "t": "h", "x": "When each one fits" },
+    { "t": "viz", "kind": "matrix", "title": "Which approach fits which borrower", "xlabel": "Earnings", "ylabel": "Receivables and inventory", "cap": "Move right or down and the bank needs more control, until no amount of control is enough",
+      "xs": ["Strong and steady", "Thin or volatile", "Losing money"],
+      "ys": ["High quality, easy to verify", "Mixed quality or concentrated", "Little, or hard to value"],
+      "cells": [
+       [{ "x": "Cash flow line, light controls", "tone": "a" }, { "x": "Borrowing base or full asset-based line", "tone": "b" }, { "x": "Asset-based line with tight control", "tone": "c" }],
+       [{ "x": "Cash flow line with a borrowing base", "tone": "a" }, { "x": "Asset-based line at lower advance rates", "tone": "c" }, { "x": "Usually declined by a bank", "tone": "d" }],
+       [{ "x": "Cash flow term debt with covenants", "tone": "a" }, { "x": "Hard to finance at a bank", "tone": "d" }, { "x": "Decline", "tone": "d" }]
+      ] },
+    { "t": "p", "x": "Asset-based lending suits companies whose collateral is better than their income statement: fast growers that burn cash, seasonal businesses with big swings, companies in a turnaround, and thin-margin distributors. Done properly it is not a loan of last resort, but it only works with the full set of controls, including a regular [[field-exam|field exam]]. The common failure is a bank that takes on a weak-earnings borrower, calls the loan asset-based, and then monitors it like a cash flow loan." },
+    { "t": "callout", "kind": "key", "h": "The trade", "x": "In cash flow lending the bank gives up control and relies on judgment about the future. In asset-based lending the bank gives up reliance on the future and pays for control: staff, systems, exams. A line with weak earnings and weak control has neither protection." },
+    { "t": "h", "x": "Two relatives: floor plan and factoring" },
+    { "t": "viz", "kind": "compare", "title": "Floor plan and factoring in brief",
+      "cols": [
+       { "h": "Floor plan", "x": "Financing large inventory one unit at a time", "tone": "c", "items": ["Used by dealers of cars, boats, farm equipment and similar goods", "Each unit is financed when it arrives, by serial number", "The loan on a unit is repaid when that unit is sold", "Lender audits the lot to confirm unsold units are there", "A unit sold but not paid off is called sold out of trust"] },
+       { "h": "Factoring", "x": "Selling invoices instead of borrowing against them", "tone": "d", "items": ["The factor buys invoices and advances most of the face amount", "The customer pays the factor directly", "The rest, less a fee, is paid when the invoice is collected", "Priced as a discount on each invoice, not as a loan rate", "Common for young or fast-growing firms banks will not yet finance"] }
+      ] },
+    { "t": "p", "x": "Both are built on the same principle as the borrowing base: tie each dollar advanced to a specific asset, and get repaid when that asset turns into cash. Floor plan does it unit by unit. Factoring does it invoice by invoice. When you see either on a borrower's balance sheet, find out which assets are already pledged, because the bank's [[blanket-lien|blanket lien]] will sit behind them unless the lenders sign an [[intercreditor|intercreditor agreement]]." },
+    { "t": "steps", "items": [
+      { "h": "Rate the earnings", "x": "Coverage, its trend, and how it holds up under stress." },
+      { "h": "Rate the collateral", "x": "Quality, how easily it can be verified, and how fast it turns into cash." },
+      { "h": "Pick the level of control to match", "x": "Formula, reporting frequency, exams and control of collections." },
+      { "h": "Price for the work", "x": "More monitoring costs more to run, and the rate and fees should reflect it." }
+     ] }
+   ],
+   "terms": ["abl", "dscr", "borrowing-base", "field-exam", "blanket-lien", "intercreditor", "line-of-credit"],
+   "quiz": [
+    { "q": "A distributor's sales doubled in two years. It lost money last year from the cost of growing, but its receivables are owed by large, well-known retailers that pay in 35 days. Which structure fits?", "choices": ["An unsecured cash flow line", "An asset-based line with a borrowing base and control of collections", "A seven-year term loan"], "answer": 1, "why": "Earnings cannot support the loan today, but the collateral is strong and easy to verify. That is the case asset-based lending is built for. A term loan would fund a revolving need with a fixed schedule the company cannot meet." },
+    { "q": "A bank calls a line asset-based, but receives a certificate once a quarter, has never done a field exam and lets the borrower collect its own receivables. The borrower's coverage is 0.9x. What protects the bank?", "choices": ["The collateral, fully", "The quarterly certificate", "Very little: earnings are weak and the collateral is unverified"], "answer": 2, "why": "Asset-based lending replaces reliance on earnings with control over collateral. Here there is neither. The label on the loan does not supply the controls." },
+    { "q": "A boat dealer sells a boat that was financed on its floor plan and uses the money for payroll instead of paying off that unit. What has happened?", "choices": ["A normal use of working capital", "A sale out of trust, the most serious warning sign in floor plan lending", "A clean-up period"], "answer": 1, "why": "Each unit secures its own advance, and the sale proceeds belong to the lender first. Keeping them means the loan is now backed by a boat the dealer no longer owns." },
+    { "q": "Why does factoring usually cost a business more than a bank line?", "choices": ["The factor does the work of checking and collecting every invoice, and finances firms banks will not", "Factors are regulated more heavily than banks", "Factoring uses longer terms"], "answer": 0, "why": "The price covers invoice-level work and higher risk. Regulation and term length are not the reason." }
+   ],
+   "practice": "Pick three businesses you know: one steady, one fast-growing, one seasonal. Place each on the matrix in this lesson, and write one sentence for each on what reporting you would require and why.",
+   "deeper": [
+    { "label": "OCC Comptroller's Handbook index", "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html", "x": "See the Asset-Based Lending and Floor Plan Lending booklets" }
+   ]
+  }
+ ]
+}
