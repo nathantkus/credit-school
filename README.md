@@ -10,7 +10,7 @@ Free, open-source visual courses in one site, for anyone who wants to understand
 
 Every lesson is built from figures, a worked example or simulator, and a quiz. The Software and AI schools share one fictional company, Quillbay, at three sizes.
 
-**Start learning: https://nathantkus.github.io/credit-school/** (no sign-up, nothing to install)
+**Start learning: https://kiminai.com/school/** (no sign-up, nothing to install)
 
 It is a plain static site. There is no build step and no server.
 
